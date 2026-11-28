@@ -2,10 +2,10 @@
 
 use crate::app::App;
 use crate::event::Event;
-use crate::parts::panel::{is_open, set_open, toggle_listed};
 use crate::parts::selection::known;
 use crate::state::Panel;
 use crate::text;
+use crate::variables::panel::{is_open, set_open, toggle_listed};
 use std::collections::{BTreeMap, HashSet};
 
 impl App {

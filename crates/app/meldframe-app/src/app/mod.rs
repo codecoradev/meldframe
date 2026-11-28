@@ -2,5 +2,11 @@
 
 pub(crate) mod document;
 mod machine;
+mod manage;
+mod manage_ui;
+mod panel;
+mod picker;
+mod variables;
+mod variables_io;
 
 pub use machine::App;

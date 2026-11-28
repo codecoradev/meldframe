@@ -8,12 +8,12 @@
 use crate::app::App;
 use crate::nudge::{can_nudge, nudge};
 use crate::parts::document::{apply_all, move_by, move_to};
-use crate::parts::panel::selected_node;
 use crate::parts::properties::Drawn;
 use crate::rules::arrow::arrow_commands;
 use crate::rules::drop::{Drag, Slot, drop_commands, drop_slot};
 use crate::rules::multi::{DragMany, Preview, drop_many_commands, drop_many_preview, top_nodes};
 use crate::rules::resize::resize;
+use crate::variables::panel::selected_node;
 use meldframe_app_model::Direction;
 use meldframe_check::ApplyError;
 use meldframe_layout::Rect;

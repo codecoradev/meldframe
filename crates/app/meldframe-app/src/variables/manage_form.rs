@@ -1,6 +1,6 @@
 //! The pure helpers of the Variables manage view: the collection shown, a typed text as the state keeps it, the names a new thing
 //! is compared with, the command of a rename and a form's draft with its check. They read the variables and what they are given,
-//! and hold no state; the transitions that use them are `manage_ui.rs` of `meldframe-app`.
+//! and hold no state; the transitions that use them are `app/manage_ui.rs` of `meldframe-app`.
 
 use super::manage_names::check_name;
 use meldframe_app_model::{ManageTarget, NameDraft, VariableEntity};

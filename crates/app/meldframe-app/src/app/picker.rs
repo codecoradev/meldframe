@@ -3,7 +3,7 @@
 
 use crate::app::App;
 use crate::app::document::refuse;
-use crate::parts::picker::{is_open_valid, open_refusal, picker_view};
+use crate::variables::picker::{is_open_valid, open_refusal, picker_view};
 use meldframe_app_model::{BindField, Event, Picker};
 
 /// The longest search text, in characters.

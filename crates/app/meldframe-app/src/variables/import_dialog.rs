@@ -9,7 +9,7 @@
 //! An import is at most [`MAX_VARIABLES`] variables: the browser sends one request for each op. An import only adds. Ids come from names (`col-root`, `var-root-brand`), so text that names a collection or a
 //! variable the file already holds fails at its first such command with `E_DUPLICATE_ID`, and the result names it.
 
-use crate::rules::modes::{EditRefusal, check_edit_at};
+use crate::variables::modes::{EditRefusal, check_edit_at};
 use meldframe_app_model::{
     ImportAt, ImportEntry, ImportEntryKind, ImportReport, ImportStatus, VariableEntity,
     VariablesImportResult,
