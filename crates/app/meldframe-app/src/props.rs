@@ -3,7 +3,7 @@
 
 use crate::action::Property;
 use crate::app::App;
-use crate::document::refuse;
+use crate::app::document::refuse;
 use crate::parts::document::{move_to, update};
 use crate::parts::property::property_patch;
 use crate::parts::typed::{Typed, typed};

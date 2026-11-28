@@ -4,7 +4,7 @@
 //! of them is one undo step.
 
 use crate::app::App;
-use crate::document::refuse;
+use crate::app::document::refuse;
 use crate::event::Event;
 use crate::parts::manage::{self, Target};
 use crate::rules::modes::check_group;

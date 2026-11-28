@@ -5,7 +5,7 @@
 //! while the revert and the restore themselves are `review.rs` and the fetch is `activity.rs`.
 
 use crate::app::App;
-use crate::document::refuse;
+use crate::app::document::refuse;
 use crate::effect::Effect;
 use crate::event::Event;
 use meldframe_app_model::{Action, ActivityOp, BatchRef, Confirm, RightTab};

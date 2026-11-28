@@ -9,7 +9,7 @@
 
 use crate::action::Action;
 use crate::app::App;
-use crate::document::refuse;
+use crate::app::document::refuse;
 use crate::effect::Effect;
 use crate::parts::document::{code, new_node};
 use crate::rules::draw::{DrawPreview, container_for, drawn_box};

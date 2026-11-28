@@ -2,7 +2,7 @@
 //! and never otherwise, as view state: nothing is written to the file and the undo history does not change.
 
 use crate::app::App;
-use crate::document::refuse;
+use crate::app::document::refuse;
 use crate::parts::picker::{is_open_valid, open_refusal, picker_view};
 use meldframe_app_model::{BindField, Event, Picker};
 

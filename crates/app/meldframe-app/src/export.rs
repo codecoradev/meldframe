@@ -4,7 +4,7 @@
 //! nothing is written to the file and the undo history does not change.
 
 use crate::app::App;
-use crate::document::refuse;
+use crate::app::document::refuse;
 use crate::event::Event;
 use crate::export_dialog::{dialog, target};
 use meldframe_app_model::{Connection, ExportDialog, ExportFormat};

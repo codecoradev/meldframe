@@ -4,7 +4,7 @@
 //! `crate::rules::checkpoints` and `meldframe-checkpoints`.
 
 use crate::app::App;
-use crate::document::refuse;
+use crate::app::document::refuse;
 use crate::effect::Effect;
 use crate::event::Event;
 use crate::rules::checkpoints::{Taken, Waiting, merge, take};

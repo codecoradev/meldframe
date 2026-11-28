@@ -5,7 +5,7 @@
 //! numbers of a question, a field whose target another actor removed) up to date once per dispatch.
 
 use crate::app::App;
-use crate::document::refuse;
+use crate::app::document::refuse;
 use crate::event::Event;
 use crate::parts::manage::Target;
 use crate::parts::manage_form::{draft, kept, rename_command, shown};

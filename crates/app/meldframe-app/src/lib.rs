@@ -19,7 +19,6 @@ mod camera;
 mod canvas;
 mod checkpoints;
 mod confirm_ui;
-mod document;
 mod export;
 pub mod export_dialog;
 mod frames;
