@@ -44,7 +44,7 @@ activity = ["mcp", "dep:activity-store", "meldframe-http/activity"]
 # Postgres with the files, the list and create routes and the live frame. Left out, there is no run sink, no route and
 # no registry entry. The sink reads through the MCP reader, so it needs `mcp`, and the people who may make a checkpoint
 # are the reviewers of the activity module, so it needs `activity`.
-checkpoints = ["mcp", "activity", "dep:checkpoint-store", "dep:meldframe-http-checkpoints"]
+checkpoints = ["mcp", "activity", "dep:checkpoint-store", "meldframe-http/checkpoints"]
 
 [dependencies]
 meldframe-http = { path = "../../crates/integrations/meldframe-http" }
@@ -64,7 +64,6 @@ variables-import = { path = "../../crates/features/variables-import/variables-im
 html-import = { path = "../../crates/features/html-import/html-import", optional = true }
 activity-store = { path = "../../crates/features/activity/activity-store", optional = true }
 checkpoint-store = { path = "../../crates/features/activity/checkpoint-store", optional = true }
-meldframe-http-checkpoints = { path = "../../crates/integrations/meldframe-http-checkpoints", optional = true }
 meldframe-protocol = { path = "../../crates/core/meldframe-protocol" }
 meldframe-stream = { path = "../../crates/core/meldframe-stream" }
 meldframe-text = { path = "../../crates/core/meldframe-text" }

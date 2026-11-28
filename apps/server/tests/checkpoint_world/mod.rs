@@ -9,11 +9,11 @@ pub use common::*;
 use futures_util::{SinkExt, StreamExt};
 use meldframe_checkpoints::{Checkpoint, NewCheckpoint};
 use meldframe_host::{Accepted, Op, Principal, StoredOp};
-use meldframe_http::mcp::{McpConfig, Reader};
-use meldframe_http::{Config, DevTokens, Failure, Guard, Rate, Submitter};
-use meldframe_http_checkpoints::{
+use meldframe_http::checkpoints::{
     Checkpoints, Gate, Log, Past, Publish, StateLimits, install_with,
 };
+use meldframe_http::mcp::{McpConfig, Reader};
+use meldframe_http::{Config, DevTokens, Failure, Guard, Rate, Submitter};
 use meldframe_module::Policy;
 use meldframe_protocol::Doc;
 use meldframe_server::{Server, SharedServer};

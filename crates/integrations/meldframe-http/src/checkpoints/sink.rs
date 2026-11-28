@@ -1,14 +1,14 @@
 //! The run sink of the server: the detector, the store the rows go to and the reader that finds what a failed call wrote.
 
-use crate::gate::{Clock, Publish, StateLimits};
-use crate::wire;
+use super::gate::{Clock, Publish, StateLimits};
+use super::wire;
+use crate::Shared;
+use crate::mcp::Reader;
 use checkpoint_store::CheckpointStore;
 use meldframe_checkpoints::{
     NewCheckpoint, RunCall, RunSink, RunWatch, is_agent, seq_before_first,
 };
 use meldframe_host::Principal;
-use meldframe_http::Shared;
-use meldframe_http::mcp::Reader;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{SystemTime, UNIX_EPOCH};
@@ -86,7 +86,7 @@ impl Checkpoints {
     }
 
     /// The head of a file, a read that is not a call of its own.
-    pub(crate) fn head(&self, who: &Principal, file: &str) -> Result<u64, meldframe_http::Failure> {
+    pub(crate) fn head(&self, who: &Principal, file: &str) -> Result<u64, crate::Failure> {
         self.reader.head(who, file)
     }
 
@@ -119,7 +119,7 @@ impl Checkpoints {
 
     fn failed(&self, what: &str, why: &dyn std::fmt::Display) {
         self.failures.fetch_add(1, Ordering::SeqCst);
-        eprintln!("meldframe-http-checkpoints: {what}: {why}");
+        eprintln!("meldframe-http: checkpoints: {what}: {why}");
     }
 }
 

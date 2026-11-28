@@ -121,10 +121,10 @@ fn serve(
         batches_policy.reviewers.clone(),
         server
             .registry()
-            .policy_for(meldframe_http_checkpoints::CREATE_TOOL),
+            .policy_for(meldframe_http::checkpoints::CREATE_TOOL),
         server
             .registry()
-            .policy_for(meldframe_http_checkpoints::STATE_TOOL),
+            .policy_for(meldframe_http::checkpoints::STATE_TOOL),
     );
     #[cfg(feature = "export")]
     let export_policy = server.registry().policy_for(export::TOOL);
@@ -191,7 +191,7 @@ fn serve(
         #[cfg(feature = "checkpoints")]
         {
             let may = Arc::new(move |actor: &str| reviewers.contains(actor));
-            let gate = meldframe_http_checkpoints::Gate {
+            let gate = meldframe_http::checkpoints::Gate {
                 may,
                 policy: create_policy,
                 state_policy,
@@ -199,7 +199,7 @@ fn serve(
                 past: shared.clone(),
             };
             let reader = shared.clone();
-            app = app.merge(meldframe_http_checkpoints::install(
+            app = app.merge(meldframe_http::checkpoints::install(
                 &state,
                 checkpoints,
                 reader,

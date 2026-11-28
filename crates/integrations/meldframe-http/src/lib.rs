@@ -13,6 +13,8 @@ pub mod assets;
 mod auth;
 #[cfg(feature = "capture")]
 pub mod capture;
+#[cfg(feature = "checkpoints")]
+pub mod checkpoints;
 mod config;
 mod conn;
 #[cfg(feature = "export")]

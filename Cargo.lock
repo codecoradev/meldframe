@@ -1417,6 +1417,7 @@ dependencies = [
  "axum",
  "base64 0.22.1",
  "capture",
+ "checkpoint-store",
  "design-review",
  "export",
  "futures-util",
@@ -1436,6 +1437,7 @@ dependencies = [
  "meldframe-protocol",
  "meldframe-ratelimit",
  "meldframe-render",
+ "meldframe-revert",
  "meldframe-stream",
  "meldframe-text",
  "meldframe-variant",
@@ -1446,24 +1448,6 @@ dependencies = [
  "tokio",
  "tower",
  "variables-import",
-]
-
-[[package]]
-name = "meldframe-http-checkpoints"
-version = "0.0.0"
-dependencies = [
- "axum",
- "checkpoint-store",
- "meldframe-checkpoints",
- "meldframe-host",
- "meldframe-http",
- "meldframe-module",
- "meldframe-protocol",
- "meldframe-revert",
- "meldframe-text",
- "serde",
- "serde_json",
- "tokio",
 ]
 
 [[package]]
@@ -1594,7 +1578,6 @@ dependencies = [
  "meldframe-history",
  "meldframe-host",
  "meldframe-http",
- "meldframe-http-checkpoints",
  "meldframe-module",
  "meldframe-protocol",
  "meldframe-render",

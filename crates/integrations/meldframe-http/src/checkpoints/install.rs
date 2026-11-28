@@ -1,11 +1,11 @@
 //! The one call the binary makes to wire checkpoints, and its variant for a sink built by the caller.
 
-use crate::gate::Gate;
-use crate::routes;
-use crate::sink::Checkpoints;
+use super::gate::Gate;
+use super::routes;
+use super::sink::Checkpoints;
+use crate::Shared;
+use crate::mcp::Reader;
 use checkpoint_store::CheckpointStore;
-use meldframe_http::Shared;
-use meldframe_http::mcp::Reader;
 use std::sync::Arc;
 
 /// Everything the server wires for checkpoints in one call: the sink is set on `shared`, so every write of an agent is
