@@ -12,11 +12,8 @@
 //! An [`Action`] is an input to this layer. It is not a [`meldframe_protocol::Command`]: the command is the
 //! change to the file, and the app layer works out the commands from what the person meant.
 
-mod activity;
 mod app;
 mod camera;
-mod checkpoints;
-mod confirm_ui;
 mod export;
 pub mod export_dialog;
 mod keys;
@@ -29,7 +26,7 @@ pub mod parts;
 pub mod pointer_machine;
 pub mod properties;
 mod raster;
-mod review;
+pub mod review;
 pub mod rules;
 mod scene;
 mod text;

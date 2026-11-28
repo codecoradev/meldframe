@@ -1,7 +1,10 @@
 //! The state machine of the app layer: the [`App`] that owns the state and the replica, and the actions it handles.
 
+mod activity;
 mod assets;
 mod canvas;
+mod checkpoints;
+mod confirm_ui;
 pub(crate) mod document;
 mod frames;
 mod gesture;
@@ -16,6 +19,7 @@ mod picker;
 mod pointer;
 mod props;
 mod retry;
+mod review;
 mod variables;
 mod variables_io;
 
