@@ -15,8 +15,8 @@
 use super::reviewers::Reviewers;
 use super::route::Routed;
 use super::service::Publish;
-use super::sink::now_ms;
 use super::wire::{frame, row};
+use crate::adapter::now_ms;
 use crate::mcp::Reader;
 use crate::{Reply, Shared, bearer, peer, valid_file};
 use activity_store::ActivityError;

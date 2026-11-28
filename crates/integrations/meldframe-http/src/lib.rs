@@ -8,6 +8,8 @@
 
 #[cfg(feature = "activity")]
 pub mod activity;
+#[cfg(feature = "mcp")]
+mod adapter;
 #[cfg(feature = "assets")]
 pub mod assets;
 mod auth;
