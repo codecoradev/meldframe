@@ -246,23 +246,23 @@ required-features = ["export"]
 
 [[test]]
 name = "checkpoint_frames"
-required-features = ["checkpoints"]
+required-features = ["checkpoints", "example"]
 
 [[test]]
 name = "checkpoint_routes"
-required-features = ["checkpoints"]
+required-features = ["checkpoints", "example"]
 
 [[test]]
 name = "checkpoint_state"
-required-features = ["checkpoints"]
+required-features = ["checkpoints", "example"]
 
 [[test]]
 name = "checkpoint_state_log"
-required-features = ["checkpoints"]
+required-features = ["checkpoints", "example"]
 
 [[test]]
 name = "run_start"
-required-features = ["checkpoints"]
+required-features = ["checkpoints", "example"]
 
 [[test]]
 name = "import"
