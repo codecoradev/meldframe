@@ -79,7 +79,7 @@ Branches 1 to 3 prove the mechanism on one crate, a crate with a fixture and a w
 | `meldframe-app-export-tests` | 1,507 (8) | `meldframe-app` | app stack 2 |
 | `meldframe-app-inspector-tests` | 1,525 (4) | `meldframe-app` | app stack 3 |
 | `meldframe-app-layout-tests` | 2,108 (10) | `meldframe-app` | stays: same |
-| `meldframe-app-review-tests` | 1,760 (6) | `meldframe-app` | stays: same |
+| `meldframe-app-review-tests` | 1,760 (6) | `meldframe-app` | app stack 4 |
 | `meldframe-variables-panel-tests` | 1,318 (6) | `meldframe-app` | app stack 1 |
 | `meldframe-variables-manage-tests` | 2,166 (10) | `meldframe-app` | stays: same |
 | `meldframe-app-tests` | 1,704 (7) | `meldframe-app-harness` | stays: harness cycle |
