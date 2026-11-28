@@ -5,9 +5,9 @@ use crate::app::App;
 use crate::effect::Effect;
 use crate::parts::answers::ask_is_safe;
 use crate::rules::png::{Env, Rasters};
+use crate::rules::raster::Scene;
 use crate::state::Connection;
 use meldframe_app_model::PngOp;
-use meldframe_app_rules::raster::Scene;
 use meldframe_render::HitIndex;
 
 impl App {

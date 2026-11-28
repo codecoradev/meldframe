@@ -10,12 +10,12 @@
 
 use super::code::code as safe;
 use super::jobs::{Job, Jobs, Kind, MAX_CAPTURES, MAX_WAIT_MS, Stage, message};
+use super::raster::{
+    Planned, Refusal, Scene, drawn_refusal, is_capture_scale, is_export_scale, plan, png_plan,
+};
 use meldframe_app_model::{
     CAPTURE_MAX_BYTES, CaptureAsk, EXPORT_MAX_PIXELS, Effect, Event, ExportState, PngOp, PngPlan,
     PngSink,
-};
-use meldframe_app_rules::raster::{
-    Planned, Refusal, Scene, drawn_refusal, is_capture_scale, is_export_scale, plan, png_plan,
 };
 
 /// What the plans of the export were worked out from: the epoch of the scene (the document, the measurer, the flag and the

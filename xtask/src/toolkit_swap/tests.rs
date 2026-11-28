@@ -19,13 +19,12 @@ fn clean() -> Vec<Package> {
         pkg("meldframe-render", "core", &["meldframe-protocol"]),
         pkg("meldframe-layout", "core", &["meldframe-protocol"]),
         pkg("meldframe-app-model", "core", &["meldframe-camera"]),
-        pkg("meldframe-app-rules", "core", &["meldframe-app-model"]),
         pkg("dialog", "feature", &["meldframe-protocol"]),
         pkg(
             "meldframe-app",
             "app",
             &[
-                "meldframe-app-rules",
+                "meldframe-app-model",
                 "meldframe-render",
                 "meldframe-layout",
                 "dialog",
@@ -102,7 +101,12 @@ fn a_front_end_reached_through_a_core_crate_names_the_path() {
         .iter()
         .find(|x| x.starts_with("meldframe-app: reaches web"))
         .unwrap();
-    assert!(hit.contains("web (bin) through meldframe-app -> meldframe-app-rules -> meldframe-app-model -> meldframe-camera -> web"), "{hit}");
+    assert!(
+        hit.contains(
+            "web (bin) through meldframe-app -> meldframe-app-model -> meldframe-camera -> web"
+        ),
+        "{hit}"
+    );
 }
 
 #[test]
@@ -168,7 +172,7 @@ fn a_dev_dependency_on_a_front_end_fails_for_the_app_layer_the_core_and_the_harn
     for root in [
         "meldframe-app",
         "meldframe-render",
-        "meldframe-app-rules",
+        "meldframe-app-model",
         HARNESS,
     ] {
         let mut v = clean();
@@ -190,7 +194,7 @@ fn a_test_crate_is_found_by_what_it_depends_on_and_not_by_a_list() {
     // A crate nobody listed, which tests a core crate of the app layer: its dev-dependencies count.
     let mut v = clean();
     let mut p = pkg("meldframe-new-props", "tool", &[]);
-    p.dev_dependencies = vec!["meldframe-app-rules".into(), "meldframe-ui".into()];
+    p.dev_dependencies = vec!["meldframe-app-model".into(), "meldframe-ui".into()];
     v.push(p);
     let m = messages(&v);
     assert!(
@@ -261,7 +265,7 @@ fn a_crate_the_check_stands_on_that_is_gone_fails_instead_of_passing_on_nothing(
         HARNESS,
         "meldframe-app",
         "meldframe-render",
-        "meldframe-app-rules",
+        "meldframe-app-model",
     ] {
         let v: Vec<Package> = clean().into_iter().filter(|p| p.name != gone).collect();
         assert!(
@@ -316,13 +320,13 @@ fn the_wasm_tests_are_a_step_of_their_own_and_only_for_crates_that_run_under_was
 fn a_crate_that_is_not_in_the_workspace_is_left_out_of_the_plan() {
     let v: Vec<Package> = clean()
         .into_iter()
-        .filter(|p| p.name != "meldframe-app-rules")
+        .filter(|p| p.name != "meldframe-app-model")
         .collect();
     assert!(
         !plan(&v, false)[0]
             .args
             .iter()
-            .any(|a| a == "meldframe-app-rules")
+            .any(|a| a == "meldframe-app-model")
     );
 }
 

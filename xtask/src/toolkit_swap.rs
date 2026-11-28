@@ -24,7 +24,6 @@ use crate::rules::{Kind, Package};
 pub const INNER: &[&str] = &[
     "meldframe-app",
     "meldframe-app-model",
-    "meldframe-app-rules",
     "meldframe-camera",
     "meldframe-render",
     "meldframe-layout",

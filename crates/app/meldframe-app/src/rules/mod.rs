@@ -20,5 +20,8 @@ pub mod modes;
 pub mod multi;
 pub mod palette;
 pub mod png;
+pub mod raster;
+pub mod resize;
 pub mod retry;
 pub mod review;
+pub mod subscribe;
