@@ -1,8 +1,8 @@
 //! The hook on the live sockets: an editor announces `capture`, refuses a request, or goes away.
 
-use crate::hub::Hub;
+use super::hub::Hub;
+use crate::live::ClientHook;
 use meldframe_host::Principal;
-use meldframe_http::live::ClientHook;
 use meldframe_protocol::{ClientMsg, ServerMsg};
 use meldframe_stream::StreamId;
 use std::sync::Arc;

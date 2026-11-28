@@ -18,16 +18,16 @@
 //! false and sends no frame; the same key with another request is `key_reused`, whose error carries the first row's `n`; a row that was made is queued as a
 //! `checkpoint` frame to every stream of the file.
 
-use crate::state::{StateCache, state};
-use crate::wire::row;
-use crate::{CREATE_TOOL, Checkpoints, Gate};
+use super::state::{StateCache, state};
+use super::wire::row;
+use super::{CREATE_TOOL, Checkpoints, Gate};
+use crate::{Reply, Shared, bearer, peer, valid_file};
 use axum::extract::{Path, Request, State};
 use axum::routing::get;
 use axum::{Json, Router, body::Body, http::StatusCode, response::IntoResponse};
 use checkpoint_store::CheckpointError;
 use meldframe_checkpoints::{Kind, Label, NewCheckpoint};
 use meldframe_host::Principal;
-use meldframe_http::{Reply, Shared, bearer, peer, valid_file};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::sync::Arc;
@@ -120,7 +120,7 @@ impl From<CheckpointError> for Fail {
                 f
             }
             CheckpointError::Unavailable(why) => {
-                eprintln!("meldframe-http-checkpoints: {why}");
+                eprintln!("meldframe-http: checkpoints: {why}");
                 let why = "the server cannot take this call now; try again later";
                 Fail::new(StatusCode::SERVICE_UNAVAILABLE, "unavailable", why, true)
             }
@@ -145,11 +145,9 @@ async fn list(
         Err(reply) => return reply.into_response(),
     };
     if !valid_file(&file) {
-        return Reply::failure(&meldframe_http::Failure::Refused(
-            meldframe_host::Refusal::Invalid {
-                reason: BAD_FILE.into(),
-            },
-        ))
+        return Reply::failure(&crate::Failure::Refused(meldframe_host::Refusal::Invalid {
+            reason: BAD_FILE.into(),
+        }))
         .into_response();
     }
     let (c, workspace) = (s.checkpoints.clone(), who.workspace.clone());

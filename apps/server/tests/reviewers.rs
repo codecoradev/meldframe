@@ -1,7 +1,7 @@
 //! The `MELDFRAME_REVIEWERS` parser (ADR-0021, "Who may set it: deny by default"): exact match, trimmed, empty entries
 //! ignored, a bad entry or more than 32 an error, unset means nobody.
 
-use meldframe_http_activity::{MAX_REVIEWERS, Reviewers};
+use meldframe_http::activity::{MAX_REVIEWERS, Reviewers};
 
 #[test]
 fn entries_are_trimmed_and_empty_ones_ignored() {

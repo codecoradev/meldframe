@@ -12,16 +12,18 @@
 //! The answer is `{"batch": <row>, "unreviewedCount": n}`. Setting the state a row has is a 200 that changes nothing,
 //! takes no `rev` and sends no frame; a change is queued as a `batch` frame to every stream of the file.
 
-use crate::route::Routed;
-use crate::wire::{frame, row};
-use crate::{Publish, Reviewers, now_ms};
+use super::reviewers::Reviewers;
+use super::route::Routed;
+use super::service::Publish;
+use super::sink::now_ms;
+use super::wire::{frame, row};
+use crate::mcp::Reader;
+use crate::{Reply, Shared, bearer, peer, valid_file};
 use activity_store::ActivityError;
 use axum::extract::{Path, Request, State};
 use axum::{Json, body::Body, http::StatusCode, response::IntoResponse};
 use meldframe_activity::Review;
 use meldframe_host::Principal;
-use meldframe_http::mcp::Reader;
-use meldframe_http::{Reply, Shared, bearer, peer, valid_file};
 use meldframe_module::Policy;
 use meldframe_text::canonical_u32;
 use serde_json::{Value, json};
@@ -207,7 +209,7 @@ async fn run(
         )),
         Err(ActivityError::Invalid(why)) => Err(Fail::invalid(&why)),
         Err(other) => {
-            eprintln!("meldframe-http-activity: review: {other}");
+            eprintln!("meldframe-http: activity: review: {other}");
             let why = "the server cannot take this call now; try again later";
             Err(Fail::new(
                 StatusCode::SERVICE_UNAVAILABLE,

@@ -5,14 +5,14 @@
 //! token, the per-principal bucket, the call's slot and time limit, `valid_file`, and the workspace of the principal.
 //! The live `batch` frame is a hint over this list: a client that missed one reads it here.
 
-use crate::review::{self, Setter};
-use crate::wire::row;
+use super::review::{self, Setter};
+use super::wire::row;
+use crate::{Failure, Reply, Shared, bearer, peer, valid_file};
 use activity_store::{ActivityError, BatchStore, Query};
 use axum::extract::{Path, Request, State};
 use axum::{Json, Router, body::Body, http::StatusCode, response::IntoResponse, routing::get};
 use meldframe_activity::{DEFAULT_PAGE, MAX_PAGE};
 use meldframe_host::Refusal;
-use meldframe_http::{Failure, Reply, Shared, bearer, peer, valid_file};
 use serde_json::json;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -105,7 +105,7 @@ async fn list(
             let failure = match e {
                 ActivityError::Invalid(why) => invalid(why),
                 other => {
-                    eprintln!("meldframe-http-activity: list: {other}");
+                    eprintln!("meldframe-http: activity: list: {other}");
                     Failure::Unavailable(other.to_string())
                 }
             };

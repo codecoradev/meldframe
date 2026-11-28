@@ -3,7 +3,7 @@
 
 mod activity_world;
 use activity_world::*;
-use meldframe_http_activity::Activity;
+use meldframe_http::activity::Activity;
 use serde_json::json;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;

@@ -37,7 +37,7 @@ fn main() {
     // migrations) is touched only when serving: DATABASE_URL set, else memory.
     let listen = std::env::var("MELDFRAME_LISTEN").ok();
     #[cfg(feature = "activity")]
-    meldframe_http_activity::Reviewers::from_env().unwrap_or_else(|e| fail(&e));
+    meldframe_http::activity::Reviewers::from_env().unwrap_or_else(|e| fail(&e));
     let backing = if listen.is_some() {
         Backing::from_env().unwrap_or_else(|e| fail(&e))
     } else {
@@ -115,16 +115,16 @@ fn serve(
     #[cfg(feature = "design-review")]
     let review_policy = server.registry().policy_for(design_review::TOOL);
     #[cfg(feature = "activity")]
-    let batches_policy = meldframe_http_activity::policies(server.registry())?;
+    let batches_policy = meldframe_http::activity::policies(server.registry())?;
     #[cfg(feature = "checkpoints")]
     let (reviewers, create_policy, state_policy) = (
         batches_policy.reviewers.clone(),
         server
             .registry()
-            .policy_for(meldframe_http_checkpoints::CREATE_TOOL),
+            .policy_for(meldframe_http::checkpoints::CREATE_TOOL),
         server
             .registry()
-            .policy_for(meldframe_http_checkpoints::STATE_TOOL),
+            .policy_for(meldframe_http::checkpoints::STATE_TOOL),
     );
     #[cfg(feature = "export")]
     let export_policy = server.registry().policy_for(export::TOOL);
@@ -140,13 +140,13 @@ fn serve(
     // One state for every transport: one authenticator, one set of limits, one path to the submitter.
     let state = meldframe_http::shared(auth, shared.clone(), config);
     #[cfg(feature = "capture")]
-    let cap = meldframe_http_capture::Capture::new(
+    let cap = meldframe_http::capture::Capture::new(
         state.clone(),
         shared.clone(),
         shared.clone(),
         clock.clone(),
         CAPTURE,
-        meldframe_http_capture::Options {
+        meldframe_http::capture::Options {
             policy: capture_policy,
             ..Default::default()
         },
@@ -184,14 +184,14 @@ fn serve(
     #[cfg(feature = "activity")]
     {
         let live = shared.clone();
-        let publish: meldframe_http_activity::Publish =
+        let publish: meldframe_http::activity::Publish =
             Arc::new(move |w: &_, f: &_, m| live.publish_with_headroom(w, f, m));
         // The checkpoints, the run starts of agents and the routes of a person (ADR-0023); the actors that may make one
         // are the reviewers of ADR-0021 until a principal has a kind.
         #[cfg(feature = "checkpoints")]
         {
             let may = Arc::new(move |actor: &str| reviewers.contains(actor));
-            let gate = meldframe_http_checkpoints::Gate {
+            let gate = meldframe_http::checkpoints::Gate {
                 may,
                 policy: create_policy,
                 state_policy,
@@ -199,14 +199,14 @@ fn serve(
                 past: shared.clone(),
             };
             let reader = shared.clone();
-            app = app.merge(meldframe_http_checkpoints::install(
+            app = app.merge(meldframe_http::checkpoints::install(
                 &state,
                 checkpoints,
                 reader,
                 gate,
             ));
         }
-        app = app.merge(meldframe_http_activity::install(
+        app = app.merge(meldframe_http::activity::install(
             &state,
             batches,
             shared.clone(),

@@ -1412,12 +1412,16 @@ dependencies = [
 name = "meldframe-http"
 version = "0.0.0"
 dependencies = [
+ "activity-store",
  "assets",
  "axum",
  "base64 0.22.1",
+ "capture",
+ "checkpoint-store",
  "design-review",
  "export",
  "futures-util",
+ "getrandom 0.3.4",
  "html-import",
  "hyper",
  "hyper-util",
@@ -1433,73 +1437,17 @@ dependencies = [
  "meldframe-protocol",
  "meldframe-ratelimit",
  "meldframe-render",
+ "meldframe-revert",
  "meldframe-stream",
  "meldframe-text",
  "meldframe-variant",
  "rmcp",
  "serde",
  "serde_json",
+ "serde_urlencoded",
  "tokio",
  "tower",
  "variables-import",
-]
-
-[[package]]
-name = "meldframe-http-activity"
-version = "0.0.0"
-dependencies = [
- "activity-store",
- "axum",
- "meldframe-activity",
- "meldframe-host",
- "meldframe-http",
- "meldframe-module",
- "meldframe-protocol",
- "meldframe-text",
- "rmcp",
- "serde",
- "serde_json",
- "serde_urlencoded",
- "tokio",
-]
-
-[[package]]
-name = "meldframe-http-capture"
-version = "0.0.0"
-dependencies = [
- "axum",
- "base64 0.22.1",
- "capture",
- "futures-util",
- "getrandom 0.3.4",
- "meldframe-host",
- "meldframe-http",
- "meldframe-module",
- "meldframe-protocol",
- "meldframe-stream",
- "meldframe-text",
- "rmcp",
- "serde",
- "serde_json",
- "tokio",
-]
-
-[[package]]
-name = "meldframe-http-checkpoints"
-version = "0.0.0"
-dependencies = [
- "axum",
- "checkpoint-store",
- "meldframe-checkpoints",
- "meldframe-host",
- "meldframe-http",
- "meldframe-module",
- "meldframe-protocol",
- "meldframe-revert",
- "meldframe-text",
- "serde",
- "serde_json",
- "tokio",
 ]
 
 [[package]]
@@ -1630,9 +1578,6 @@ dependencies = [
  "meldframe-history",
  "meldframe-host",
  "meldframe-http",
- "meldframe-http-activity",
- "meldframe-http-capture",
- "meldframe-http-checkpoints",
  "meldframe-module",
  "meldframe-protocol",
  "meldframe-render",
