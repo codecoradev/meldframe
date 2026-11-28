@@ -5,7 +5,7 @@
 use super::SharedServer;
 use meldframe_host::{Principal, Room, Store, StoreError, StoredOp};
 use meldframe_http::Failure;
-use meldframe_http_checkpoints::{Log, Past, STATE_TOOL};
+use meldframe_http::checkpoints::{Log, Past, STATE_TOOL};
 use meldframe_module::Policy;
 use meldframe_protocol::Doc;
 

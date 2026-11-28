@@ -1,6 +1,6 @@
 //! What the server hands the routes: who may make a row, the policies, the publisher of the frame and the bounds of the state route.
 
-use crate::state::Past;
+use super::state::Past;
 use meldframe_host::Principal;
 use meldframe_module::Policy;
 use meldframe_protocol::ServerMsg;

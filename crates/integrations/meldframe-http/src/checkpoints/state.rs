@@ -9,13 +9,13 @@
 //! **A person's read**, under the gate of the create route (a listed actor and an `Auto` policy for `checkpoint_state`):
 //! the state is the whole past of a file, deleted content included. The call is in the call log with its outcome code.
 
-use crate::routes::{BAD_FILE, Fail, Routed};
-use crate::{STATE_TOOL, StateLimits};
+use super::routes::{BAD_FILE, Fail, Routed};
+use super::{STATE_TOOL, StateLimits};
+use crate::{Failure, Reply, bearer, peer, valid_file};
 use axum::extract::{Path, Request, State};
 use axum::http::{StatusCode, header};
 use axum::{body::Body, response::IntoResponse};
 use meldframe_host::{Principal, REPLAY_PAGE, StoredOp};
-use meldframe_http::{Failure, Reply, bearer, peer, valid_file};
 use meldframe_protocol::Doc;
 use meldframe_revert::{LoggedOp, state_at_doc};
 use meldframe_text::canonical_u32;
@@ -235,7 +235,7 @@ async fn run(s: &Routed, who: &Principal, file: &str, n: &str) -> Result<Arc<str
         Err(Stopped::Read(failure)) => Err(Fail::from(Reply::failure(&failure))),
         Err(Stopped::Broken(why)) => {
             eprintln!(
-                "meldframe-http-checkpoints: the log of a file does not give a checkpoint: {why}"
+                "meldframe-http: checkpoints: the log of a file does not give a checkpoint: {why}"
             );
             // The operator's to repair and no retry can help: the detail goes to the log, the caller hears a plain code.
             let said = "the server could not work out the file at this checkpoint";
