@@ -5,14 +5,14 @@
 //! a base64 text that is over the image limit is refused before it is decoded.
 
 use super::state::{Refused, State_};
-use crate::adapter::failure;
+use crate::adapter::{change_tool_listing, failure};
 use crate::mcp::{Extra, ExtraCall};
 use assets::{AssetError, MAX_ASSET_BYTES, UPLOAD_DESCRIPTION, UPLOAD_TOOL};
 use base64::Engine;
 use base64::engine::{DecodePaddingMode, GeneralPurpose, GeneralPurposeConfig};
 use meldframe_host::{Principal, Refusal};
 use meldframe_module::Policy;
-use rmcp::model::{CallToolResult, Tool, ToolAnnotations};
+use rmcp::model::{CallToolResult, Tool};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use std::sync::Arc;
@@ -115,16 +115,7 @@ impl UploadTool {
 
 impl Extra for UploadTool {
     fn tool(&self) -> Tool {
-        let schema = match input_schema() {
-            Value::Object(m) => m,
-            _ => Map::new(),
-        };
-        Tool::new(UPLOAD_TOOL, UPLOAD_DESCRIPTION, schema).annotate(
-            ToolAnnotations::new()
-                .read_only(false)
-                .destructive(false)
-                .idempotent(true),
-        )
+        change_tool_listing(UPLOAD_TOOL, UPLOAD_DESCRIPTION, input_schema())
     }
 
     fn call(&self, who: Principal, args: Map<String, Value>) -> ExtraCall<'_> {

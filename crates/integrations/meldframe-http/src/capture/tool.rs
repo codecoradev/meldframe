@@ -2,12 +2,13 @@
 
 use super::hub::{Cancel, Hub};
 use crate::Failure;
+use crate::adapter::read_tool_listing;
 use crate::mcp::{Extra, ExtraCall};
 use base64::Engine;
 use capture::{CaptureError, DESCRIPTION};
 use meldframe_host::Principal;
 use meldframe_module::Policy;
-use rmcp::model::{CallToolResult, ContentBlock, Tool, ToolAnnotations};
+use rmcp::model::{CallToolResult, ContentBlock, Tool};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use std::sync::Arc;
@@ -149,16 +150,7 @@ impl CaptureTool {
 
 impl Extra for CaptureTool {
     fn tool(&self) -> Tool {
-        let schema = match input_schema() {
-            Value::Object(m) => m,
-            _ => Map::new(),
-        };
-        Tool::new(NAME, DESCRIPTION, schema).annotate(
-            ToolAnnotations::new()
-                .read_only(true)
-                .destructive(false)
-                .idempotent(true),
-        )
+        read_tool_listing(NAME, DESCRIPTION, input_schema())
     }
 
     fn call(&self, who: Principal, args: Map<String, Value>) -> ExtraCall<'_> {

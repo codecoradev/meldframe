@@ -2,7 +2,8 @@
 
 use super::schema::input_schema;
 use crate::Shared;
-use crate::mcp::{Extra, ExtraCall, Reader, change_tool_listing};
+use crate::adapter::change_tool_listing;
+use crate::mcp::{Extra, ExtraCall, Reader};
 use html_import::{DESCRIPTION, TOOL};
 use meldframe_host::Principal;
 use meldframe_module::Policy;

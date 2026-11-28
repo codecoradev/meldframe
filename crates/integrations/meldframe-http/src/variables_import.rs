@@ -8,8 +8,8 @@
 //! file, so the same text cuts into the same parts however many were written already.
 
 use crate::Shared;
-use crate::adapter::failure;
-use crate::mcp::{Extra, ExtraCall, MAX_BATCH, MAX_KEY, change_tool_listing, fnv1a};
+use crate::adapter::{change_tool_listing, failure};
+use crate::mcp::{Extra, ExtraCall, MAX_BATCH, MAX_KEY, fnv1a};
 use meldframe_host::{Op, Principal};
 use meldframe_module::Policy;
 use rmcp::model::{CallToolResult, Tool};

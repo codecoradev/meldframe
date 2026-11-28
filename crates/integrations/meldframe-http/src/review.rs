@@ -8,6 +8,7 @@
 //! only when the caller wrote it: the tool looks for the op `{batch}:0` of the caller's own in the file, the first
 //! op of an `apply_commands` call with that idempotency key, which is also the name `revert_batch` uses.
 
+use crate::adapter::add_tool_listing;
 use crate::mcp::{Extra, ExtraCall, Reader};
 use crate::{Failure, Shared, valid_file};
 use design_review::{
@@ -17,7 +18,7 @@ use design_review::{
 use meldframe_host::Principal;
 use meldframe_mcp_defs::MAX_KEY;
 use meldframe_module::Policy;
-use rmcp::model::{CallToolResult, Tool, ToolAnnotations};
+use rmcp::model::{CallToolResult, Tool};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use std::sync::Arc;
@@ -245,16 +246,7 @@ impl DesignReview {
 
 impl Extra for DesignReview {
     fn tool(&self) -> Tool {
-        let schema = match input_schema() {
-            Value::Object(m) => m,
-            _ => Map::new(),
-        };
-        Tool::new(TOOL, DESCRIPTION, schema).annotate(
-            ToolAnnotations::new()
-                .read_only(false)
-                .destructive(false)
-                .idempotent(false),
-        )
+        add_tool_listing(TOOL, DESCRIPTION, input_schema())
     }
 
     fn call(&self, who: Principal, args: Map<String, Value>) -> ExtraCall<'_> {

@@ -11,10 +11,8 @@
 //! The tool is an [`Extra`] of the MCP route and [`VariantModule`] registers it, so a build without the `variant`
 //! feature of the server has neither.
 
-use crate::adapter::{Body, args, error, failed, invalid};
-use crate::mcp::{
-    Extra, ExtraCall, FileView, MAX_BATCH, MAX_KEY, Reader, change_tool_listing, fnv1a, key_schema,
-};
+use crate::adapter::{Body, args, change_tool_listing, error, failed, invalid};
+use crate::mcp::{Extra, ExtraCall, FileView, MAX_BATCH, MAX_KEY, Reader, fnv1a, key_schema};
 use crate::{Failure, Shared, valid_file};
 use meldframe_check::Limits;
 use meldframe_host::{Op, Principal};
