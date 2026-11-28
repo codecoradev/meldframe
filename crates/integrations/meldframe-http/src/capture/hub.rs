@@ -1,10 +1,10 @@
 //! The state the three parts share: the relay, the callers waiting on it and the session bindings.
 
+use crate::live::LiveSource;
+use crate::mcp::Reader;
+use crate::{Clock, Shared, Slots};
 use capture::{Begin, Binding, CaptureError, Config, Done, Relay, Token};
 use meldframe_host::Principal;
-use meldframe_http::live::LiveSource;
-use meldframe_http::mcp::Reader;
-use meldframe_http::{Clock, Shared, Slots};
 use meldframe_protocol::ServerMsg;
 use meldframe_stream::StreamId;
 use std::collections::HashMap;
@@ -57,7 +57,7 @@ impl Hub {
         reader: Arc<dyn Reader>,
         clock: Clock,
         cfg: Config,
-        options: crate::Options,
+        options: super::Options,
     ) -> Hub {
         Hub {
             state: Mutex::new(State {

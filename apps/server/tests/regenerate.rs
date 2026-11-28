@@ -30,7 +30,7 @@ fn regenerate() {
     let cap = server.registry().agent_tool("capture").unwrap();
     tools.push(
         json!({"name": cap.name, "tier": cap.tier.as_str(), "description": cap.description,
-        "inputSchema": meldframe_http_capture::input_schema()}),
+        "inputSchema": meldframe_http::capture::input_schema()}),
     );
     let up = server.registry().agent_tool("upload_asset").unwrap();
     tools.push(
