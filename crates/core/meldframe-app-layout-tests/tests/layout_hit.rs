@@ -16,7 +16,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 
 mod layout_fixture;
 use layout_fixture::*;
-use meldframe_app_rules::drop::frame_under;
+use meldframe_app::rules::drop::frame_under;
 use meldframe_layout::{StubMeasurer, compute_rects};
 use meldframe_protocol::{Node, Variables};
 use meldframe_render::{HitIndex, ModeChoice, resolve_laid_out};

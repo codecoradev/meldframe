@@ -2,16 +2,16 @@
 //! reverted with the rules of `meldframe-revert`, and works out a restore from the file as the server had it at the
 //! checkpoint; both come out as commands of the person in one history group: one undo takes them back, and the log only
 //! grows; where the caller may make a checkpoint both wait for the server's row first (`checkpoints.rs`), and the record and
-//! the plans are in `meldframe_app_rules::review`.
+//! the plans are in `crate::rules::review`.
 
 use crate::app::App;
 use crate::document::refuse;
 use crate::effect::Effect;
 use crate::event::Event;
 use crate::parts::document::apply_all;
+use crate::rules::checkpoints::Waiting;
+use crate::rules::review::{Revert, full_log, plan_restore, plan_revert};
 use meldframe_app_model::CheckpointKind;
-use meldframe_app_rules::checkpoints::Waiting;
-use meldframe_app_rules::review::{Revert, full_log, plan_restore, plan_revert};
 use meldframe_protocol::{Command, Node};
 use meldframe_revert::LoggedOp;
 use meldframe_sync::SubmitError;

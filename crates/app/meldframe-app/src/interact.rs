@@ -10,12 +10,10 @@ use crate::nudge::{can_nudge, nudge};
 use crate::parts::document::{apply_all, move_by, move_to};
 use crate::parts::panel::selected_node;
 use crate::parts::properties::Drawn;
+use crate::rules::arrow::arrow_commands;
+use crate::rules::drop::{Drag, Slot, drop_commands, drop_slot};
+use crate::rules::multi::{DragMany, Preview, drop_many_commands, drop_many_preview, top_nodes};
 use meldframe_app_model::Direction;
-use meldframe_app_rules::arrow::arrow_commands;
-use meldframe_app_rules::drop::{Drag, Slot, drop_commands, drop_slot};
-use meldframe_app_rules::multi::{
-    DragMany, Preview, drop_many_commands, drop_many_preview, top_nodes,
-};
 use meldframe_app_rules::resize::resize;
 use meldframe_check::ApplyError;
 use meldframe_layout::Rect;

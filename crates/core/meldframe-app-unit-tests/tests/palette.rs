@@ -9,9 +9,9 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 
 mod common;
 use common::palette::*;
+use meldframe_app::rules::palette::{Entry, Run, Zoom, entries};
 use meldframe_app::{FramePreset, Panel, Tool};
 use meldframe_app_rules::keys::sheet::sheet;
-use meldframe_app_rules::palette::{Entry, Run, Zoom, entries};
 
 const PRESET_IDS: [&str; 7] = [
     "preset-desktop",

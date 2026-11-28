@@ -2,9 +2,9 @@
 //! box under a point, the cursor of a handle and the node kind of a tool.
 
 use crate::pointer_machine::Env;
+use crate::rules::canvas_overlay::handle_at;
 use meldframe_app_model::camera::{rect_to_screen, to_world};
 use meldframe_app_model::{CreateKind, Handle, Point, PointerCursor, Tool};
-use meldframe_app_rules::canvas_overlay::handle_at;
 
 /// A point on the screen in CSS pixels from the top left corner of the canvas.
 pub(crate) type Screen = (f64, f64);

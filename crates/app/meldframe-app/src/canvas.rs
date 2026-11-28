@@ -1,13 +1,13 @@
 //! How the canvas gets its boxes: the host's text measurer and the `layout_on_canvas` flag, as the app's methods, with
-//! the state in `meldframe_app_rules::canvas::CanvasLayout`.
+//! the state in `crate::rules::canvas::CanvasLayout`.
 
 use crate::app::App;
 use crate::effect::Effect;
-use meldframe_app_rules::canvas::MeasurerBox;
-use meldframe_app_rules::png::one_export_event;
+use crate::rules::canvas::MeasurerBox;
+use crate::rules::png::one_export_event;
 
 impl App {
-    /// Whether the canvas reads laid-out boxes (see `meldframe_app_rules::canvas`). Off until the host turns it on.
+    /// Whether the canvas reads laid-out boxes (see `crate::rules::canvas`). Off until the host turns it on.
     pub fn layout_on_canvas(&self) -> bool {
         self.canvas.enabled
     }

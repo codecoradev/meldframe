@@ -5,9 +5,9 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
+use meldframe_app::rules::canvas_overlay::*;
 use meldframe_app_model::camera::{Rect, rect_to_screen};
 use meldframe_app_model::{Camera, Handle, Point};
-use meldframe_app_rules::canvas_overlay::*;
 
 fn r(x: f64, y: f64, w: f64, h: f64) -> Rect {
     Rect { x, y, w, h }
