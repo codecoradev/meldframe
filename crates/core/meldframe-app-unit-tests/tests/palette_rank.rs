@@ -7,7 +7,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 
 mod common;
 use common::palette::*;
-use meldframe_app::rules::palette::{
+use meldframe_app::palette::{
     Entry, KeyResult, Run, filter, first_enabled, highlight_at, on_key, results_text,
 };
 
