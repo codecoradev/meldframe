@@ -15,7 +15,6 @@
 mod app;
 mod camera;
 pub mod export;
-pub mod export_dialog;
 mod keys;
 mod layers;
 pub mod layout;
