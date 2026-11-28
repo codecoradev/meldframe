@@ -11,9 +11,9 @@
 //! The tool is an [`Extra`] of the MCP route and [`VariantModule`] registers it, so a build without the `variant`
 //! feature of the server has neither.
 
+use crate::adapter::{Body, args, error, failed, invalid};
 use crate::mcp::{
     Extra, ExtraCall, FileView, MAX_BATCH, MAX_KEY, Reader, change_tool_listing, fnv1a, key_schema,
-    tool_error as error, tool_failed as failed,
 };
 use crate::{Failure, Shared, valid_file};
 use meldframe_check::Limits;
@@ -54,23 +54,6 @@ impl Module for VariantModule {
     fn register(&self, r: &mut Registrar) {
         r.agent_tool(TOOL, DESCRIPTION, RiskTier::Change);
     }
-}
-
-/// A tool's answer: the body of a success, or the body of a tool error.
-type Body = Result<Value, Value>;
-
-fn invalid(message: impl Into<String>) -> Value {
-    error("invalid", message, false)
-}
-
-fn args<T: for<'de> Deserialize<'de>>(a: Map<String, Value>) -> Result<T, Value> {
-    serde_json::from_value(Value::Object(a)).map_err(|e| {
-        error(
-            "bad_request",
-            format!("the arguments do not fit the tool's input schema: {e}"),
-            false,
-        )
-    })
 }
 
 fn check_file(file: &str) -> Result<(), Value> {

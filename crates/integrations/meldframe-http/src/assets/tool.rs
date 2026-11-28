@@ -5,6 +5,7 @@
 //! a base64 text that is over the image limit is refused before it is decoded.
 
 use super::state::{Refused, State_};
+use crate::adapter::failure;
 use crate::mcp::{Extra, ExtraCall};
 use assets::{AssetError, MAX_ASSET_BYTES, UPLOAD_DESCRIPTION, UPLOAD_TOOL};
 use base64::Engine;
@@ -47,11 +48,6 @@ impl std::fmt::Debug for UploadTool {
 #[serde(deny_unknown_fields)]
 struct Args {
     data: String,
-}
-
-fn failure(code: &str, message: &str, retryable: bool) -> CallToolResult {
-    CallToolResult::structured_error(json!({"ok": false, "error": {
-        "code": code, "message": message, "retryable": retryable}}))
 }
 
 fn asset_failure(e: &AssetError) -> CallToolResult {
