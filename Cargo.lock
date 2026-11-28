@@ -1122,6 +1122,7 @@ dependencies = [
  "meldframe-camera",
  "meldframe-check",
  "meldframe-checkpoints",
+ "meldframe-core",
  "meldframe-history",
  "meldframe-layout",
  "meldframe-order",
@@ -1135,6 +1136,7 @@ dependencies = [
  "serde",
  "serde_json",
  "variables-import",
+ "wasm-bindgen-test",
 ]
 
 [[package]]
@@ -1683,17 +1685,6 @@ dependencies = [
  "meldframe-module",
  "meldframe-protocol",
  "meldframe-variables",
- "serde_json",
- "wasm-bindgen-test",
-]
-
-[[package]]
-name = "meldframe-variables-panel-tests"
-version = "0.0.0"
-dependencies = [
- "meldframe-app",
- "meldframe-core",
- "meldframe-protocol",
  "serde_json",
  "wasm-bindgen-test",
 ]

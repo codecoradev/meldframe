@@ -8,6 +8,7 @@ use meldframe_app::{Action, App, BindField, Panel};
 use meldframe_protocol::{Doc, Node};
 use serde_json::json;
 
+#[path = "panel_common/mod.rs"]
 mod common;
 use common::*;
 
