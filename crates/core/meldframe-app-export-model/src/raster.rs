@@ -2,7 +2,7 @@
 //! decides the rectangle (from `PaintedBox::paint_bounds`), the scale, the size in pixels, the file name and the refusal;
 //! the drawing and the delivery of the bytes (a download, the clipboard, the upload of a capture) are effects the shell carries
 //! out, and what it reports comes back as a `Wire` answer that the app layer reads (`meldframe-app`, `parts::answers`). The
-//! rules are in `meldframe-app` (`rules::raster`, `rules::png`).
+//! rules are in `meldframe-app` (`export::raster`, `export::png`).
 
 use serde::{Deserialize, Serialize};
 use std::fmt;

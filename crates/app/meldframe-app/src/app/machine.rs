@@ -1,5 +1,6 @@
 //! The state machine: one action in, state changes, events and effects out, with no I/O, clock or randomness.
 
+use crate::export::png::{Rasters, one_export_event};
 use crate::layout::canvas::CanvasLayout;
 use crate::link::retry::Retries;
 use crate::link::timing::Link;
@@ -11,7 +12,6 @@ use crate::properties::values::selected_properties;
 use crate::review::checkpoints::Checkpoints;
 use crate::review::record::Review;
 use crate::rules::level::{self, Level};
-use crate::rules::png::{Rasters, one_export_event};
 use crate::state::{AppState, Connection};
 use crate::view_cache::{PanelCache, SceneCache};
 use crate::{action::Action, effect::Effect, event::Event};
