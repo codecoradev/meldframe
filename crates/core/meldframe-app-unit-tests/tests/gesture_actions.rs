@@ -1,5 +1,5 @@
 //! `Action::Gesture` (T8, decision 43): what it does while the app is halted and while a text is being edited. The geometry
-//! is tested in `meldframe-app-layout-tests`.
+//! is tested in `meldframe-app` (`tests/layout_*.rs`).
 
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.
 #[cfg(target_arch = "wasm32")]
