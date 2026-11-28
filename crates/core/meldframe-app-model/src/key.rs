@@ -1,6 +1,6 @@
 //! A key press as an input of the app layer (audit finding T7a, issue 324, decision 43 clause Q1). A front end reports the key
 //! the way the platform gives it (the character or the name of the key, the physical code and the modifiers) and says where
-//! the focus is; the app layer decides what the key means (`meldframe-app-rules`, `keys`), so a second front end does not
+//! the focus is; the app layer decides what the key means (`meldframe-app`, `rules::keys`), so a second front end does not
 //! write the keyboard again. The text of a key is never shown and never stored: it is only matched against a table.
 
 use serde::{Deserialize, Serialize};
@@ -28,7 +28,7 @@ pub enum KeyFocus {
 /// A key pressed (`Action::Key`). A key the app layer does not answer, a key of an input method that is composing, a repeat, and
 /// a key the focus owns (a field, a menu, a dialog) make no action and no event; one it answers raises `Event::KeyHandled`. The
 /// keys it answers are the tool letters, Delete, undo and redo, the arrow keys, Enter and Escape, the panel keys, `?` and Ctrl or
-/// Command+K (`meldframe-app-rules`, `keys`).
+/// Command+K (`meldframe-app`, `rules::keys`).
 ///
 /// What the host still does, because the app layer has no state for it:
 ///

@@ -1,5 +1,5 @@
 //! Interaction on a laid-out canvas: a drop and a resize worked out from the boxes the canvas draws, and the box the
-//! properties panel shows, by the rules of `meldframe-app-rules` (`drop`, `resize`); this applies what they decide as one
+//! properties panel shows, by the rules `rules::drop` and `rules::resize`; this applies what they decide as one
 //! history step, through the one replica (and so the one gate), and reads the boxes from the host's layout.
 //!
 //! With the host flag `layout_on_canvas` off, none of the layout rules applies: a drop is a move by the drag, a resize
@@ -13,8 +13,8 @@ use crate::parts::properties::Drawn;
 use crate::rules::arrow::arrow_commands;
 use crate::rules::drop::{Drag, Slot, drop_commands, drop_slot};
 use crate::rules::multi::{DragMany, Preview, drop_many_commands, drop_many_preview, top_nodes};
+use crate::rules::resize::resize;
 use meldframe_app_model::Direction;
-use meldframe_app_rules::resize::resize;
 use meldframe_check::ApplyError;
 use meldframe_layout::Rect;
 use meldframe_sync::SubmitError;
@@ -36,7 +36,7 @@ impl App {
     }
 
     /// A selection was dropped (`Action::DropNodes`): one step, or none when nothing changes. With the flag on the rules of a
-    /// block of flow children decide (`meldframe-app-rules`, `multi`); with it off the move is the one a drag always was.
+    /// block of flow children decide (`rules::multi`); with it off the move is the one a drag always was.
     pub(crate) fn drop_nodes(
         &mut self,
         ids: &[String],
@@ -92,7 +92,7 @@ impl App {
     }
 
     /// An arrow key with the selection (`Action::ArrowKey`): the selected children of an auto layout frame move one place
-    /// along its flow, as one step (`meldframe-app-rules`, `arrow`). With the flag off it does nothing.
+    /// along its flow, as one step (`rules::arrow`). With the flag off it does nothing.
     pub(crate) fn arrow_key(&mut self, key: Direction) -> Result<(), SubmitError> {
         if !self.canvas.enabled {
             return Ok(());

@@ -3,7 +3,7 @@
 //! backoff, and the retries of a subscribe the server refused (`crate::rules::subscribe`). Time arrives as a number (`now_ms`, the
 //! shell's clock); nothing here reads a clock.
 
-use meldframe_app_rules::subscribe::{Resubscribe, SubscribeRefusal};
+use super::subscribe::{Resubscribe, SubscribeRefusal};
 
 /// A live connection that has been silent this long is dropped. The server sends a heartbeat when it has
 /// said nothing for 15 seconds, so three are missed by then.

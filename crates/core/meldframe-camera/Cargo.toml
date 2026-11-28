@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-camera"
-description = "The camera of the canvas: its data, the action that moves it and the pure rules (zoom limits, the world to screen mapping, pan, zoom around a point, fit, wheel and pinch). Split out of meldframe-app-model and meldframe-app-rules for the size ceiling."
+description = "The camera of the canvas: its data, the action that moves it and the pure rules (zoom limits, the world to screen mapping, pan, zoom around a point, fit, wheel and pinch). Split out of meldframe-app-model and the rules module of meldframe-app for the size ceiling."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

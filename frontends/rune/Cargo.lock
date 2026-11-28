@@ -1638,7 +1638,6 @@ dependencies = [
  "export",
  "meldframe-activity",
  "meldframe-app-model",
- "meldframe-app-rules",
  "meldframe-camera",
  "meldframe-check",
  "meldframe-checkpoints",
@@ -1678,25 +1677,6 @@ dependencies = [
  "serde",
  "serde_json",
  "ts-rs",
-]
-
-[[package]]
-name = "meldframe-app-rules"
-version = "0.0.0"
-dependencies = [
- "meldframe-app-model",
- "meldframe-camera",
- "meldframe-check",
- "meldframe-checkpoints",
- "meldframe-layout",
- "meldframe-order",
- "meldframe-protocol",
- "meldframe-render",
- "meldframe-revert",
- "meldframe-sync",
- "meldframe-text",
- "meldframe-variables",
- "serde",
 ]
 
 [[package]]

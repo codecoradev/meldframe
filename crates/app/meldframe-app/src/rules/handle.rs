@@ -2,8 +2,8 @@
 //! Pure, like `resize`: the edge or corner the handle holds moves by the drag, the opposite one stays, and a side never gets
 //! below [`MIN_SIZE`], so a node cannot be made too small to grab again.
 
+use super::resize::origin_locked;
 use meldframe_app_model::Handle;
-use meldframe_app_rules::resize::origin_locked;
 use meldframe_check::ApplyError;
 use meldframe_layout::Rect;
 use meldframe_protocol::Node;

@@ -3,8 +3,8 @@
 //! stage, so a repeated or late answer finds nothing, and every request is answered once. What decides each step is
 //! `png`.
 
+use super::raster::{Planned, is_capture_scale, is_export_scale};
 use meldframe_app_model::{EXPORT_MAX_PIXELS, PngSink, RasterSink};
-use meldframe_app_rules::raster::{Planned, is_capture_scale, is_export_scale};
 use std::fmt;
 
 /// The longest a capture waits for the file, whatever the request says: the server gives an editor 20 seconds.

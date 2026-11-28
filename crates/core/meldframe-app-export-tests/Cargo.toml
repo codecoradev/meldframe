@@ -12,7 +12,6 @@ kind = "tool"
 [dev-dependencies]
 meldframe-app = { path = "../../app/meldframe-app" }
 meldframe-app-model = { path = "../meldframe-app-model" }
-meldframe-app-rules = { path = "../meldframe-app-rules" }
 meldframe-protocol = { path = "../meldframe-protocol" }
 meldframe-text = { path = "../meldframe-text" }
 serde_json = "1"
