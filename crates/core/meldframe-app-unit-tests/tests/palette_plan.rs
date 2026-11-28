@@ -6,7 +6,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 
 mod common;
 use common::palette::*;
-use meldframe_app::rules::palette::{Plan, entries, plan};
+use meldframe_app::palette::{Plan, entries, plan};
 use serde_json::{Value, json};
 
 /// A plan as JSON, so that the table below can say it: the action, or the host's part by name.

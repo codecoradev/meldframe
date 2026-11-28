@@ -20,11 +20,10 @@ pub mod export_dialog;
 pub mod keys;
 pub mod layout;
 pub mod link;
-mod palette;
+pub mod palette;
 pub mod pointer_machine;
 pub mod properties;
 pub mod review;
-pub mod rules;
 mod text;
 pub mod variables;
 mod view_cache;
@@ -32,6 +31,7 @@ mod view_cache;
 pub(crate) use meldframe_app_model::{action, effect, event, state};
 
 pub use app::App;
+pub use app::palette::Ran as PaletteRan;
 pub use layout::canvas::MeasurerBox;
 pub use layout::draw::DrawPreview;
 pub use layout::drop::Slot as DropSlot;
@@ -69,6 +69,5 @@ pub use meldframe_app_model::{
 pub use meldframe_layout::{StubMeasurer, TextMeasurer};
 pub use meldframe_protocol::{ImageFit, VarType};
 pub use meldframe_sync::LoadError;
-pub use palette::Ran as PaletteRan;
+pub use palette::{Entry as PaletteEntry, KeyResult as PaletteKeyResult, Run as PaletteRun};
 pub use pointer_machine::PointerPreview;
-pub use rules::palette::{Entry as PaletteEntry, KeyResult as PaletteKeyResult, Run as PaletteRun};

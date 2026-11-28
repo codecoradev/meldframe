@@ -10,7 +10,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod common;
 use common::palette::*;
 use meldframe_app::keys::sheet::sheet;
-use meldframe_app::rules::palette::{Entry, Run, Zoom, entries};
+use meldframe_app::palette::{Entry, Run, Zoom, entries};
 use meldframe_app::{FramePreset, Panel, Tool};
 
 const PRESET_IDS: [&str; 7] = [

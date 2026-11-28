@@ -19,6 +19,7 @@ mod machine;
 mod manage;
 mod manage_ui;
 mod overlay;
+pub(crate) mod palette;
 mod panel;
 mod picker;
 mod pointer;
