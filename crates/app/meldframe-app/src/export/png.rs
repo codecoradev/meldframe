@@ -12,7 +12,7 @@ use super::jobs::{Job, Jobs, Kind, MAX_CAPTURES, MAX_WAIT_MS, Stage, message};
 use super::raster::{
     Planned, Refusal, Scene, drawn_refusal, is_capture_scale, is_export_scale, plan, png_plan,
 };
-use crate::rules::code::code as safe;
+use crate::text::code::code as safe;
 use meldframe_app_model::{
     CAPTURE_MAX_BYTES, CaptureAsk, EXPORT_MAX_PIXELS, Effect, Event, ExportState, PngOp, PngPlan,
     PngSink,
