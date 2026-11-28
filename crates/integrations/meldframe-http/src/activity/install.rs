@@ -1,12 +1,12 @@
 //! The policies the server reads and the one `install` call that wires the activity panel.
 
-use crate::review::REVIEW_TOOL;
-use crate::reviewers::Reviewers;
-use crate::service::{Activity, Publish};
-use crate::tool::{TOOL, tool};
+use super::review::REVIEW_TOOL;
+use super::reviewers::Reviewers;
+use super::service::{Activity, Publish};
+use super::tool::{TOOL, tool};
+use crate::Shared;
+use crate::mcp::{Extra, Reader};
 use activity_store::BatchStore;
-use meldframe_http::Shared;
-use meldframe_http::mcp::{Extra, Reader};
 use meldframe_module::{Policy, Registry};
 use std::sync::Arc;
 

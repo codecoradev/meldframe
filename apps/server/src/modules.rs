@@ -24,7 +24,7 @@ pub(crate) fn modules() -> Vec<Box<dyn Module>> {
         #[cfg(feature = "variant")]
         Box::new(meldframe_http::variant::VariantModule),
         #[cfg(feature = "activity")]
-        Box::new(meldframe_http_activity::ActivityModule),
+        Box::new(meldframe_http::activity::ActivityModule),
         #[cfg(feature = "checkpoints")]
         Box::new(meldframe_http_checkpoints::CheckpointsModule),
     ]

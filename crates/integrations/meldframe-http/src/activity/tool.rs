@@ -5,13 +5,13 @@
 //! merged into a sentence of ours: each batch has `note: {writtenBy, text}`, the answer carries the fixed `notice`,
 //! and no error, log line or call-log entry holds a note. The workspace is the token's, never an argument.
 
-use crate::review::{REVIEW_DESCRIPTION, REVIEW_TOOL};
-use crate::wire::row;
+use super::review::{REVIEW_DESCRIPTION, REVIEW_TOOL};
+use super::wire::row;
+use crate::mcp::{Extra, ExtraCall};
+use crate::{Shared, valid_file};
 use activity_store::{ActivityError, BatchStore, Query, check_actor};
 use meldframe_activity::{Header, MAX_KEY_PREFIX, MAX_PAGE, MAX_TOOL};
 use meldframe_host::Principal;
-use meldframe_http::mcp::{Extra, ExtraCall};
-use meldframe_http::{Shared, valid_file};
 use meldframe_module::{Module, Policy, Registrar, RiskTier};
 use rmcp::model::{CallToolResult, Tool, ToolAnnotations};
 use serde::Deserialize;
@@ -227,7 +227,7 @@ impl GetBatches {
             Err(_) => return Err(unavailable()),
             Ok(Err(ActivityError::Invalid(why))) => return Err(invalid(why)),
             Ok(Err(e)) => {
-                eprintln!("meldframe-http-activity: get_batches: {}", e.code());
+                eprintln!("meldframe-http: activity: get_batches: {}", e.code());
                 return Err(unavailable());
             }
             Ok(Ok(found)) => found,

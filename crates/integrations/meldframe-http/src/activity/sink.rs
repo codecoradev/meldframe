@@ -1,11 +1,11 @@
 //! The batch sink: the header that `apply_commands` leaves after a call, and the frame that announces it.
 
-use crate::service::Publish;
-use crate::wire;
+use super::service::Publish;
+use super::wire;
+use crate::mcp::Reader;
 use activity_store::BatchStore;
 use meldframe_activity::{BatchCall, BatchSink, Marked, NewBatch};
 use meldframe_host::Principal;
-use meldframe_http::mcp::Reader;
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -46,7 +46,7 @@ impl BatchSink for Sink {
                     .map(|i| format!("{}:{i}", call.key))
                     .collect();
                 let found = self.reader.written(&principal, &call.file, &keys);
-                let found = found.map_err(|e| eprintln!("meldframe-http-activity: {e:?}"));
+                let found = found.map_err(|e| eprintln!("meldframe-http: activity: {e:?}"));
                 found.ok()?.into_iter().map(|s| (s, false)).collect()
             }
         };
@@ -69,7 +69,7 @@ impl BatchSink for Sink {
             at_ms: now_ms(),
             note: call.note.clone(),
         };
-        let kept = |e| eprintln!("meldframe-http-activity: no header kept: {e}");
+        let kept = |e| eprintln!("meldframe-http: activity: no header kept: {e}");
         let r = (self.store.record(workspace, &call.file, &batch))
             .map_err(kept)
             .ok()?;
