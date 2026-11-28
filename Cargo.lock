@@ -1190,21 +1190,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "meldframe-app-unit-tests"
-version = "0.0.0"
-dependencies = [
- "meldframe-app",
- "meldframe-app-model",
- "meldframe-check",
- "meldframe-layout",
- "meldframe-protocol",
- "meldframe-render",
- "meldframe-text",
- "serde_json",
- "wasm-bindgen-test",
-]
-
-[[package]]
 name = "meldframe-approvals"
 version = "0.0.0"
 dependencies = [
