@@ -9,8 +9,8 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod common;
 use common::keys::*;
 use common::*;
+use meldframe_app::rules::keys::{Held, TABLE};
 use meldframe_app::{Action, App, CameraOp, Modifiers, Overlay, OverlayOp, PaletteRan, Tool};
-use meldframe_app_rules::keys::{Held, TABLE};
 
 fn found(app: &App, query: &str) -> Vec<String> {
     app.palette(query, false)

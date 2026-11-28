@@ -1,7 +1,7 @@
 //! Retries of an op the server refused as retryable (a quota, a dependency still pending): the tries made and when each
 //! waiting op is due. The app keeps the op and sends it again with the same key; this holds the count and the clock.
 
-use meldframe_app_rules::link::backoff;
+use super::link::backoff;
 use std::collections::BTreeMap;
 
 /// How many times an op is sent again after a retryable refusal.

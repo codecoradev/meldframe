@@ -5,8 +5,8 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
+use meldframe_app::rules::keys::{Binding, Combo, Makes, TABLE, decide};
 use meldframe_app::{Direction, KeyFocus, KeyInput, Modifiers, Overlay, Panel, Tool, ZoomCommand};
-use meldframe_app_rules::keys::{Binding, Combo, Makes, TABLE, decide};
 
 fn bindings() -> Vec<(&'static str, Binding)> {
     TABLE

@@ -8,12 +8,12 @@
 //! history does not change. `meldframe-app` hands each step the scene, the state of the export and where the effects and the
 //! events go (`Env`); the pure rules are in `raster`, and the drawing and the save are the shell's.
 
+use super::code::code as safe;
+use super::jobs::{Job, Jobs, Kind, MAX_CAPTURES, MAX_WAIT_MS, Stage, message};
 use meldframe_app_model::{
     CAPTURE_MAX_BYTES, CaptureAsk, EXPORT_MAX_PIXELS, Effect, Event, ExportState, PngOp, PngPlan,
     PngSink,
 };
-use meldframe_app_rules::code::code as safe;
-use meldframe_app_rules::jobs::{Job, Jobs, Kind, MAX_CAPTURES, MAX_WAIT_MS, Stage, message};
 use meldframe_app_rules::raster::{
     Planned, Refusal, Scene, drawn_refusal, is_capture_scale, is_export_scale, plan, png_plan,
 };
