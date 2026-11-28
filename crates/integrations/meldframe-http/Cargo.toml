@@ -13,13 +13,13 @@ kind = "bin"
 # The MCP surface (E1.5). Off by default so the portable build does not pull a server stack.
 mcp = ["dep:rmcp", "dep:meldframe-check", "dep:meldframe-layout", "dep:meldframe-module"]
 # The export_frame tool (E4.1): the `export` module. It is an MCP tool, so it needs `mcp`.
-export = ["mcp", "dep:export", "dep:meldframe-render"]
+export = ["mcp", "dep:export", "dep:meldframe-layout", "dep:meldframe-render"]
 # The design_review tool (E5.4): the `review` module.
 review = ["mcp", "dep:design-review"]
 # The import_tokens tool (E3.4): the `variables_import` module.
 variables-import = ["mcp", "dep:variables-import"]
 # The make_variant tool (E5.4): the `variant` module.
-variant = ["mcp", "dep:meldframe-variant"]
+variant = ["mcp", "dep:meldframe-check", "dep:meldframe-variant"]
 # The asset routes and the upload_asset tool (E2.5): the `assets` module. It is an MCP tool, so it needs `mcp`.
 assets = ["mcp", "dep:assets", "dep:base64", "dep:futures-util"]
 # The import_html tool (E4.4): the `html_import` module. It is an MCP tool, so it needs `mcp`.
