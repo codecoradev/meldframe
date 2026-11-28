@@ -1160,16 +1160,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "meldframe-app-inspector-tests"
-version = "0.0.0"
-dependencies = [
- "meldframe-app",
- "meldframe-app-model",
- "meldframe-protocol",
- "serde_json",
-]
-
-[[package]]
 name = "meldframe-app-layout-tests"
 version = "0.0.0"
 dependencies = [

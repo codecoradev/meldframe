@@ -228,7 +228,7 @@ Between slice 1 and slice 3 a file can hold sides that nothing draws as sides; A
 2. The test that carries the behaviour is in `crates/core/meldframe-render/tests/resolve.rs`, beside `a_border_is_painted_with_its_width_colour_alpha_and_position`: `{"width": 0, "widthL": 6, "color": "#ff0000"}` paints a border with the four widths `(0, 0, 0, 6)`; `{"width": 2, "widthB": 5}` paints `(2, 2, 5, 2)`; `{"width": 0}` and `{"width": 0, "widthT": 0}` paint none; a text paints none.
 3. The compatibility test is in `crates/core/meldframe-protocol/tests/wire_compat.rs`: a border read from `{"width":2}` serialises without any side member, and a border with sides round trips.
 4. The export test is in `crates/core/meldframe-export-tests/tests/paint.rs`: a border with sides is reported unsupported and the `::after` is written as for its `width`.
-5. The app-layer test is in `crates/core/meldframe-app-inspector-tests/tests/decoration.rs`, beside the `Property::BorderWidth` cases: with `{width: 0, widthL: 4}` on the node, `BorderWidth(3.0)` leaves a border with `width` 3 and no side members.
+5. The app-layer test is in `crates/app/meldframe-app/tests/decoration.rs`, beside the `Property::BorderWidth` cases: with `{width: 0, widthL: 4}` on the node, `BorderWidth(3.0)` leaves a border with `width` 3 and no side members.
 6. `meldframe-render/tests/coverage.rs` and `meldframe-export-tests/tests/coverage.rs` need no new row (the table lists `Node` fields; `border` is one), and must still pass; they change only if the owner wants a nested row.
 
 Nothing in slice 1 reaches the canvas or the panel, and no tool text names the new members yet, so nobody is asked to use a field that is not drawn.
