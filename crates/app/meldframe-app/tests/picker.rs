@@ -7,6 +7,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 use meldframe_app::{Action, BindField};
 use meldframe_protocol::VarType;
 
+#[path = "panel_common/mod.rs"]
 mod common;
 use common::*;
 

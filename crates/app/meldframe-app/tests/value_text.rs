@@ -8,6 +8,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 use meldframe_app::{Action, App, TypedText, VariableValue};
 use serde_json::json;
 
+#[path = "panel_common/mod.rs"]
 mod common;
 use common::*;
 

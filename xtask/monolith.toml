@@ -204,7 +204,6 @@ reason = "audit D12: the `Extra::call` method of three tools, each a one-line de
 "meldframe-sync-props" = "moves into the crate it tests (#316)"
 "meldframe-variables-limits-tests" = "moves into the crate it tests (#316)"
 "meldframe-variables-manage-tests" = "moves into the crate it tests (#316)"
-"meldframe-variables-panel-tests" = "moves into the crate it tests (#316)"
 "meldframe-variables-props" = "moves into the crate it tests (#316)"
 "meldframe-variables-rename-tests" = "moves into the crate it tests (#316)"
 "meldframe-variables-tests" = "moves into the crate it tests (#316)"

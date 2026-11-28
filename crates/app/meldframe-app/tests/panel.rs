@@ -9,6 +9,7 @@ use meldframe_app::{Action, App, BindField, Event, Panel, Property, VariableValu
 use meldframe_protocol::VarType;
 use serde_json::json;
 
+#[path = "panel_common/mod.rs"]
 mod common;
 use common::*;
 
