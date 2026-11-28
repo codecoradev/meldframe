@@ -2,7 +2,7 @@
 #![allow(dead_code)]
 
 use crate::common::Out;
-use meldframe_app::parts::answers::action_of;
+use meldframe_app::answers::action_of;
 use meldframe_app::{Action, App};
 use meldframe_app_model::Wire;
 use serde_json::{Value, json};

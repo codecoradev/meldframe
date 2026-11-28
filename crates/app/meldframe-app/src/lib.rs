@@ -12,6 +12,7 @@
 //! An [`Action`] is an input to this layer. It is not a [`meldframe_protocol::Command`]: the command is the
 //! change to the file, and the app layer works out the commands from what the person meant.
 
+pub mod answers;
 mod app;
 pub mod document;
 pub mod export;
@@ -20,7 +21,6 @@ mod keys;
 pub mod layout;
 pub mod link;
 mod palette;
-pub mod parts;
 pub mod pointer_machine;
 pub mod properties;
 pub mod review;

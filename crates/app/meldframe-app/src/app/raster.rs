@@ -1,11 +1,11 @@
 //! The PNG export of a frame, as the app calls it (finding T13 of the thin UI audit, decision 43): the rules and their state are
 //! `crate::export::png`; this hands them the scene of the epoch, the state of the export and the effects and events.
 
+use crate::answers::ask_is_safe;
 use crate::app::App;
 use crate::effect::Effect;
 use crate::export::png::{Env, Rasters};
 use crate::export::raster::Scene;
-use crate::parts::answers::ask_is_safe;
 use crate::state::Connection;
 use meldframe_app_model::PngOp;
 use meldframe_render::HitIndex;
