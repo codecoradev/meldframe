@@ -3,9 +3,11 @@
 mod assets;
 mod canvas;
 pub(crate) mod document;
+mod frames;
 mod gesture;
 mod hit;
 mod interact;
+mod link;
 mod machine;
 mod manage;
 mod manage_ui;
@@ -13,6 +15,7 @@ mod panel;
 mod picker;
 mod pointer;
 mod props;
+mod retry;
 mod variables;
 mod variables_io;
 

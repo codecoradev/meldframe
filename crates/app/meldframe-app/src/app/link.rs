@@ -4,14 +4,14 @@
 use crate::app::App;
 use crate::effect::Effect;
 use crate::event::Event;
+use crate::link::retry::Retries;
+use crate::link::subscribe::SubscribeRefusal;
 use crate::parts::document::out_ops;
 use crate::rules::level::Level;
-use crate::rules::retry::Retries;
-use crate::rules::subscribe::SubscribeRefusal;
 use crate::state::Connection;
 use meldframe_protocol::Doc;
 
-pub use crate::rules::link::{ATTEMPT_MS, SILENT_MS};
+use crate::link::timing::{ATTEMPT_MS, SILENT_MS};
 
 impl App {
     /// Open the connection for the first time.
@@ -130,7 +130,7 @@ impl App {
     }
 
     /// The server refused the subscribe sent after a marker or a gap (audit finding T14): send it again after the wait,
-    /// wait for the marker, or give the connection up (`crate::rules::subscribe`). A refusal that answers no subscribe
+    /// wait for the marker, or give the connection up (`crate::link::subscribe`). A refusal that answers no subscribe
     /// that is out, or arrives when the connection is not live, is stale and changes nothing.
     pub(crate) fn subscribe_refused(
         &mut self,

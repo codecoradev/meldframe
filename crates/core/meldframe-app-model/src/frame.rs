@@ -78,7 +78,7 @@ pub enum Frame {
     /// the id of that subscribe; an answer to an older one is the shell's to drop). `code` is the machine code as the
     /// server wrote it (`rate_limited`, `unavailable`, `bad_request`, ...); it is `None` when the frame has none or is not
     /// a readable one, and the app then gives the connection up. `retry_after_ms` is how long the server asks the client
-    /// to wait. The app decides: send it again, wait for the marker, or go offline (`meldframe_app::rules::subscribe`).
+    /// to wait. The app decides: send it again, wait for the marker, or go offline (`meldframe_app::link::subscribe`).
     SubscribeRefused {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         #[ts(optional)]

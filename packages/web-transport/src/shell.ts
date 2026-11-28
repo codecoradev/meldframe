@@ -348,7 +348,7 @@ export class Shell {
   /**
    * An `error` frame. Only the answer to our last `subscribe` matters: the ids are the shell's, so the shell matches
    * them. The app layer reads the frame and answers with a new subscribe (after the wait), with nothing (it waits for the
-   * resync marker) or by going offline; the count, the wait and the default are its rules (`meldframe_app::rules::subscribe`).
+   * resync marker) or by going offline; the count, the wait and the default are its rules (`meldframe_app::link::subscribe`).
    */
   private refused(id: string | undefined, data: string): void {
     if (this.lastSub === null || id !== this.lastSub) return;
