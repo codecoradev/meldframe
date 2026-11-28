@@ -1148,18 +1148,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "meldframe-app-export-tests"
-version = "0.0.0"
-dependencies = [
- "meldframe-app",
- "meldframe-app-model",
- "meldframe-protocol",
- "meldframe-text",
- "serde_json",
- "wasm-bindgen-test",
-]
-
-[[package]]
 name = "meldframe-app-harness"
 version = "0.0.0"
 dependencies = [

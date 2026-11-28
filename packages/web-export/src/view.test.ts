@@ -89,7 +89,7 @@ describe('sizes and words', () => {
     ]);
   });
   it('draws the texts of the report as the app layer gave them, and cleans nothing', () => {
-    // The app layer made them safe to show (meldframe-app-export-tests); a front end that cleaned again would hide a gap there.
+    // The app layer made them safe to show (meldframe-app, tests/export_dialog.rs); a front end that cleaned again would hide a gap there.
     expect(findingRows([{ code: 'x', node: 'n', nodeName: 'a b', message: 'm' }])[0]).toMatchObject({ node: 'a b', code: 'x', message: 'm' });
     expect(findingRows([{ code: 'x', node: 'n', nodeName: '<b>Hero</b>', message: 'm' }])[0]!.node).toBe('<b>Hero</b>'); // markup is drawn as text by the view
   });

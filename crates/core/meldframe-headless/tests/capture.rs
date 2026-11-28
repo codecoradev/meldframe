@@ -1,6 +1,6 @@
 //! The capture request path through the harness (finding T13, decision 43): the app layer plans the drawing an agent asked for, the
 //! shell hands back the size of the bytes it holds as `Action::Wire`, and an image over the 4 MiB cap is refused as data
-//! (`Effect::FailCapture` and a drop of the bytes), never uploaded. The rule is the app's (`meldframe-app-export-tests`,
+//! (`Effect::FailCapture` and a drop of the bytes), never uploaded. The rule is the app's (`meldframe-app`, `tests/capture_request.rs`,
 //! `capture_request.rs`); this test is that the shell of a second front end meets it with nothing but actions and answers.
 
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.

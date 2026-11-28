@@ -260,7 +260,7 @@ fn big(n: usize) -> App {
     app_of(serde_json::from_value(list.into()).unwrap(), true)
 }
 
-/// Run by hand: `cargo test --release -p meldframe-app-export-tests --test scene_epoch -- --ignored --nocapture`. It prints
+/// Run by hand: `cargo test --release -p meldframe-app --test scene_epoch -- --ignored --nocapture`. It prints
 /// the milliseconds to resolve the scene (layout on, stub measurer) after an edit, and to read the held scene again.
 #[test]
 #[ignore = "prints timings; run by hand in a release build"]
