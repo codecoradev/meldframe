@@ -23,5 +23,3 @@ pub(crate) fn actor(raw: &str) -> Option<String> {
 pub(crate) fn op_key(raw: &str) -> String {
     identifier(raw, MAX_KEY, MAX_KEY_BYTES)
 }
-
-pub(crate) use crate::rules::code::code;
