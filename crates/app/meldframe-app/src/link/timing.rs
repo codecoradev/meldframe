@@ -1,6 +1,6 @@
 //! The timing of the live connection: what the app remembers beyond the public state (failed attempts, when the shell
 //! last heard from the server, since when the connection is live, whether a subscribe for a gap is out) and the
-//! backoff, and the retries of a subscribe the server refused (`crate::rules::subscribe`). Time arrives as a number (`now_ms`, the
+//! backoff, and the retries of a subscribe the server refused (`crate::link::subscribe`). Time arrives as a number (`now_ms`, the
 //! shell's clock); nothing here reads a clock.
 
 use super::subscribe::{Resubscribe, SubscribeRefusal};

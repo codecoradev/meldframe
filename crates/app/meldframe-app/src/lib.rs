@@ -19,18 +19,16 @@ mod checkpoints;
 mod confirm_ui;
 mod export;
 pub mod export_dialog;
-mod frames;
 mod keys;
 mod layers;
 pub mod layout;
-mod link;
+pub mod link;
 mod overlay;
 mod palette;
 pub mod parts;
 pub mod pointer_machine;
 pub mod properties;
 mod raster;
-mod retry;
 mod review;
 pub mod rules;
 mod scene;
@@ -48,7 +46,7 @@ pub use layout::draw::DrawPreview;
 pub use layout::drop::Slot as DropSlot;
 pub use layout::handle::ResizePreview;
 pub use layout::multi::Preview as DropPreview;
-pub use link::{ATTEMPT_MS, SILENT_MS};
+pub use link::timing::{ATTEMPT_MS, SILENT_MS};
 pub use meldframe_app_model::{
     ASSET_LIST_MAX, ASSET_PAGE, ASSET_PAGE_MAX, Action, AppState, AssetInfo, AssetPage,
     AssetsState, Axis, BindField, BindOption, Checkpoint, CheckpointKind, CheckpointRequest,
