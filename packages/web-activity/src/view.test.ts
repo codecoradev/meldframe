@@ -130,11 +130,11 @@ describe('messageFor', () => {
   const rust = (path: string) => readFileSync(new URL(`../../../crates/${path}`, import.meta.url), 'utf8');
   const appCodes = (): string[] => {
     const found = new Set<string>();
-    for (const src of [rust('app/meldframe-app/src/review.rs'), rust('app/meldframe-app/src/activity.rs'), rust('app/meldframe-app/src/checkpoints.rs')]) {
+    for (const src of [rust('app/meldframe-app/src/app/review.rs'), rust('app/meldframe-app/src/app/activity.rs'), rust('app/meldframe-app/src/app/checkpoints.rs')]) {
       for (const m of src.matchAll(/(?:refuse\(\s*&mut self\.events,|self\.say\()\s*"([a-z_]+)"\s*\)/g)) found.add(m[1]!);
     }
-    // The plans of a revert and of a restore live in the rules module of meldframe-app and answer with the code as `Err("code")`.
-    for (const m of rust('app/meldframe-app/src/rules/review.rs').matchAll(/Err\("([a-z_]+)"\)/g)) found.add(m[1]!);
+    // The plans of a revert and of a restore live in the `review::record` module of meldframe-app and answer with the code as `Err("code")`.
+    for (const m of rust('app/meldframe-app/src/review/record.rs').matchAll(/Err\("([a-z_]+)"\)/g)) found.add(m[1]!);
     for (const m of rust('core/meldframe-activity/src/feed.rs').matchAll(/ok_or\("([a-z_]+)"\)/g)) found.add(m[1]!);
     return [...found].sort();
   };

@@ -188,7 +188,7 @@ Status note, 25 Nov 2026: `AppState` carries text that is safe to draw, so a fro
 | Refusal code: `Frame::Rejected`, `BatchRequestFailed`, `CheckpointRequestFailed`, `AssetsRequestFailed` | where the action or frame enters (`text::code`) | strict | 64 bytes; `unknown` when nothing is left | shown |
 | Layer row name (`AppState::layers`), `Properties.name`, binding chip, export target, dialog and finding names, summary names of a batch | the builders of each (the `parts` and `export_dialog` modules of `meldframe-app`, the reducer's `clean_name`) | display (`label`) | 256 characters (a summary name 40) | shown; the stored name stays in the file. A rename field starts from the shown name, which is what the person sees |
 | Collection, mode and variable names, an alias's target name, the bind picker | `variables_view`, `picker_view` | display | 256 characters | shown; a collection or variable name of a file that loads is already an ASCII path |
-| Checkpoint label | `meldframe-app` `rules::checkpoints` | display, then the label rule | 128 characters | shown; a label with nothing left is no label and the row stays |
+| Checkpoint label | `meldframe-app` `review::checkpoints` | display, then the label rule | 128 characters | shown; a label with nothing left is no label and the row stays |
 | Actor, key prefix and tool of a batch header from a route or a frame | `RawHeader::check` | the refusing rule of `meldframe-text` (`actor`, `key`, `plain`) | 128 bytes; 100 characters and 400 bytes; 64 bytes | a header that fails is dropped, as before; the server's store, the `get_batches` tool and this check now count the same way |
 
 Added with #319 and #320 (26 Nov 2026):

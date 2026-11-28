@@ -4,7 +4,6 @@
 //! number. The state machine that owns the state, the replica and the events is the rest of `meldframe-app`, and calls these.
 //! The tests are in the app test crates (`meldframe-app-unit-tests` and the others), which call these through `meldframe_app::rules`.
 
-pub mod checkpoints;
 pub mod code;
 pub mod jobs;
 pub mod keys;
@@ -12,4 +11,3 @@ pub mod level;
 pub mod palette;
 pub mod png;
 pub mod raster;
-pub mod review;
