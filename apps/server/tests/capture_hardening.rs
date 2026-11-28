@@ -5,7 +5,7 @@
 mod common;
 use common::*;
 use meldframe_host::Principal;
-use meldframe_http_capture::Options;
+use meldframe_http::capture::Options;
 use meldframe_module::Policy;
 use serde_json::json;
 use std::sync::atomic::Ordering::SeqCst;

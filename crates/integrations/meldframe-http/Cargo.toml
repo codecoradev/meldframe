@@ -24,6 +24,8 @@ variant = ["mcp", "dep:meldframe-check", "dep:meldframe-variant"]
 assets = ["mcp", "dep:assets", "dep:base64", "dep:futures-util"]
 # The import_html tool (E4.4): the `html_import` module. It is an MCP tool, so it needs `mcp`.
 html-import = ["mcp", "dep:html-import", "dep:meldframe-core", "dep:meldframe-variant", "dep:meldframe-layout", "dep:meldframe-check"]
+# The capture tool, the hook on the live sockets and the upload route (E1.7): the `capture` module. It is an MCP tool, so it needs `mcp`.
+capture = ["mcp", "dep:capture", "dep:base64", "dep:futures-util", "dep:getrandom"]
 
 [dependencies]
 meldframe-activity = { path = "../../core/meldframe-activity" }
@@ -43,6 +45,7 @@ design-review = { path = "../../features/design-review/design-review", optional 
 variables-import = { path = "../../features/variables-import/variables-import", optional = true }
 assets = { path = "../../features/assets/assets", optional = true }
 html-import = { path = "../../features/html-import/html-import", optional = true }
+capture = { path = "../../features/capture/capture", optional = true }
 meldframe-module = { path = "../../core/meldframe-module", optional = true }
 meldframe-mcp-defs = { path = "../../core/meldframe-mcp-defs" }
 meldframe-text = { path = "../../core/meldframe-text" }
@@ -50,6 +53,7 @@ rmcp = { version = "3.10", optional = true, default-features = false, features =
 axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio", "ws"] }
 base64 = { version = "0.22", optional = true }
 futures-util = { version = "0.3", default-features = false, optional = true }
+getrandom = { version = "0.3", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }

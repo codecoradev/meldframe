@@ -1,11 +1,11 @@
 //! The MCP tool `capture`.
 
-use crate::hub::{Cancel, Hub};
+use super::hub::{Cancel, Hub};
+use crate::Failure;
+use crate::mcp::{Extra, ExtraCall};
 use base64::Engine;
 use capture::{CaptureError, DESCRIPTION};
 use meldframe_host::Principal;
-use meldframe_http::Failure;
-use meldframe_http::mcp::{Extra, ExtraCall};
 use meldframe_module::Policy;
 use rmcp::model::{CallToolResult, ContentBlock, Tool, ToolAnnotations};
 use serde::Deserialize;
@@ -93,11 +93,7 @@ impl CaptureTool {
         let args: Args = serde_json::from_value(Value::Object(a)).map_err(|e| {
             CaptureError::Invalid(format!("the arguments do not fit the schema: {e}"))
         })?;
-        if args
-            .file
-            .as_deref()
-            .is_some_and(|f| !meldframe_http::valid_file(f))
-        {
+        if args.file.as_deref().is_some_and(|f| !crate::valid_file(f)) {
             return Err(CaptureError::Invalid(
                 "a file name is 1 to 128 bytes without slashes, control or invisible formatting characters".into(),
             ));

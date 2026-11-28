@@ -109,7 +109,7 @@ ADR-0008. First vertical slice of the app layer: the editor shell.
 ### E1.7 Capture relay (S)
 Carried from the spike (S13); headless capture waits for a real need (decision 18).
 - [x] An agent can capture a node or a frame as PNG while an editor has the file open; without one it gets `no_capable_client`. (Proven end to end with a fake editor client on the real live WebSocket in `apps/server/tests` (`capture_*.rs`); the web editor answers the same requests: it draws the node offscreen and uploads the PNG, proven with an agent over MCP in `packages/web-e2e/scripts/editor-e2e.mjs` and `m1-demo.mjs`.)
-- [x] Capture uses the file bound to the session; a different file is refused with `room_mismatch`. (The session is the principal: the first call that names a file binds it; see `meldframe-http-capture`.)
+- [x] Capture uses the file bound to the session; a different file is refused with `room_mismatch`. (The session is the principal: the first call that names a file binds it; see the module `capture` of `meldframe-http`.)
 - [x] Capture is a feature module that registers its tool with a Read risk tier.
 
 **M1 exit criteria (demonstration, recorded in the pull request that closes the milestone):**

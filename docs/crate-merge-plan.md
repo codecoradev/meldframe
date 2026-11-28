@@ -69,7 +69,7 @@ The crates that were `core` and labelled so only because the matrix forbids app 
 
 ## Merge C: the HTTP adapters
 
-Target `meldframe-http` (kind stays `bin`, path stays `crates/integrations/meldframe-http`). The server is the one consumer of every adapter, so a move edits the server in the same pull request and no re-export crate is left. `meldframe-http-capture` uses `-live`, so `-live` goes first. Every tool is a module behind its own cargo feature of `meldframe-http`, forwarded by the feature of the same name of `apps/server`:
+Target `meldframe-http` (kind stays `bin`, path stays `crates/integrations/meldframe-http`). The server is the one consumer of every adapter, so a move edits the server in the same pull request and no re-export crate is left. The capture adapter uses `live`, so `live` goes first. Every tool is a module behind its own cargo feature of `meldframe-http`, forwarded by the feature of the same name of `apps/server`:
 
 | Module | Feature of `meldframe-http` | From |
 |---|---|---|

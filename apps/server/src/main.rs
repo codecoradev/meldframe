@@ -140,13 +140,13 @@ fn serve(
     // One state for every transport: one authenticator, one set of limits, one path to the submitter.
     let state = meldframe_http::shared(auth, shared.clone(), config);
     #[cfg(feature = "capture")]
-    let cap = meldframe_http_capture::Capture::new(
+    let cap = meldframe_http::capture::Capture::new(
         state.clone(),
         shared.clone(),
         shared.clone(),
         clock.clone(),
         CAPTURE,
-        meldframe_http_capture::Options {
+        meldframe_http::capture::Options {
             policy: capture_policy,
             ..Default::default()
         },
