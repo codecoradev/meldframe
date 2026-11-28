@@ -5,7 +5,7 @@ import { cancel, confirmRestore, confirmRevert, createCheckpoint, older, setRevi
 import { row } from './fixtures';
 
 // The question being asked (revert, restore), the settling of it and the checkpoint a person asked for are the app layer's:
-// crates/core/meldframe-app-review-tests/tests/confirm.rs. What stays here is which lanes are open.
+// crates/app/meldframe-app/tests/confirm.rs. What stays here is which lanes are open.
 describe('lanes open and fold', () => {
   it('opens the first lane and folds the others until the person chooses', () => {
     expect([laneOpen(start, 'a', 0), laneOpen(start, 'b', 1), laneOpen(start, 'c', 2)]).toEqual([true, false, false]);
