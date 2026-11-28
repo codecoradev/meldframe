@@ -1,11 +1,11 @@
 //! The state machine: one action in, state changes, events and effects out, with no I/O, clock or randomness.
 
+use crate::layout::canvas::CanvasLayout;
 use crate::parts::answers::action_of;
 use crate::parts::document::{history_of, out_ops};
 use crate::parts::selection::toggled;
 use crate::pointer_machine::Machine;
 use crate::properties::values::selected_properties;
-use crate::rules::canvas::CanvasLayout;
 use crate::rules::checkpoints::Checkpoints;
 use crate::rules::level::{self, Level};
 use crate::rules::link::Link;

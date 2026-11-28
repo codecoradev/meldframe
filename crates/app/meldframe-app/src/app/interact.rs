@@ -1,18 +1,18 @@
 //! Interaction on a laid-out canvas: a drop and a resize worked out from the boxes the canvas draws, and the box the
-//! properties panel shows, by the rules `rules::drop` and `rules::resize`; this applies what they decide as one
+//! properties panel shows, by the rules `layout::drop` and `layout::resize`; this applies what they decide as one
 //! history step, through the one replica (and so the one gate), and reads the boxes from the host's layout.
 //!
 //! With the host flag `layout_on_canvas` off, none of the layout rules applies: a drop is a move by the drag, a resize
 //! writes the size and the origin, and the panel shows the stored box.
 
 use crate::app::App;
-use crate::nudge::{can_nudge, nudge};
+use crate::layout::arrow::arrow_commands;
+use crate::layout::drop::{Drag, Slot, drop_commands, drop_slot};
+use crate::layout::multi::{DragMany, Preview, drop_many_commands, drop_many_preview, top_nodes};
+use crate::layout::nudge::{can_nudge, nudge};
+use crate::layout::resize::resize;
 use crate::parts::document::{apply_all, move_by, move_to};
 use crate::properties::values::Drawn;
-use crate::rules::arrow::arrow_commands;
-use crate::rules::drop::{Drag, Slot, drop_commands, drop_slot};
-use crate::rules::multi::{DragMany, Preview, drop_many_commands, drop_many_preview, top_nodes};
-use crate::rules::resize::resize;
 use crate::variables::panel::selected_node;
 use meldframe_app_model::Direction;
 use meldframe_check::ApplyError;
@@ -36,7 +36,7 @@ impl App {
     }
 
     /// A selection was dropped (`Action::DropNodes`): one step, or none when nothing changes. With the flag on the rules of a
-    /// block of flow children decide (`rules::multi`); with it off the move is the one a drag always was.
+    /// block of flow children decide (`layout::multi`); with it off the move is the one a drag always was.
     pub(crate) fn drop_nodes(
         &mut self,
         ids: &[String],
@@ -92,7 +92,7 @@ impl App {
     }
 
     /// An arrow key with the selection (`Action::ArrowKey`): the selected children of an auto layout frame move one place
-    /// along its flow, as one step (`rules::arrow`). With the flag off it does nothing.
+    /// along its flow, as one step (`layout::arrow`). With the flag off it does nothing.
     pub(crate) fn arrow_key(&mut self, key: Direction) -> Result<(), SubmitError> {
         if !self.canvas.enabled {
             return Ok(());
@@ -102,7 +102,7 @@ impl App {
         apply_all(&mut self.replica, &cmds)
     }
 
-    /// `Action::Nudge`: one press of an arrow key as one step (`crate::nudge`); none when nothing moves.
+    /// `Action::Nudge`: one press of an arrow key as one step (`crate::layout::nudge`); none when nothing moves.
     pub(crate) fn nudge(&mut self, key: Direction, coarse: bool) -> Result<(), SubmitError> {
         nudge(
             &mut self.replica,
