@@ -5,7 +5,7 @@
 //! the plan are made by the `export_dialog` and `variables_import_dialog` modules, and this decides when, and nothing is applied by a refusal.
 
 use crate::app::App;
-use crate::document::refuse;
+use crate::app::document::refuse;
 use crate::event::Event;
 use crate::export_dialog::variables_dialog;
 use crate::parts::document::code;

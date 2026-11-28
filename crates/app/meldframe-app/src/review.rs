@@ -5,7 +5,7 @@
 //! the plans are in `crate::rules::review`.
 
 use crate::app::App;
-use crate::document::refuse;
+use crate::app::document::refuse;
 use crate::effect::Effect;
 use crate::event::Event;
 use crate::parts::document::apply_all;

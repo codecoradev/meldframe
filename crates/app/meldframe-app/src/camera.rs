@@ -1,6 +1,7 @@
 //! `Action::Camera`: pan, zoom and fit as view state (E8.1.4); the rules are `meldframe_camera`.
 
-use crate::{app::App, document::refuse, event::Event};
+use crate::app::{App, document::refuse};
+use crate::event::Event;
 use meldframe_app_model::CameraOp;
 use meldframe_camera::{apply, bounds};
 

@@ -68,8 +68,8 @@ resync-outbox	crates/core/meldframe-sync/src/replica/resync.rs	self\.outbox = se
 app-key	crates/app/meldframe-app/src/frames.rs	\.on_event_keyed(seq, actor, key, command)	.on_event_keyed(seq, actor, None, command)	the app ignores the key an event frame carries and compares actor and command
 app-reload-applied	crates/app/meldframe-app/src/link.rs	self\.replica\.resync_doc(doc, seq, applied)	self.replica.resync_doc(doc, seq, \&[])	a reload replays ops the snapshot already holds
 app-reload-subscribe	crates/app/meldframe-app/src/link.rs	self\.start(now_ms, fx);	let _ = now_ms;	a reload does not go to connecting and subscribe from the snapshot
-app-reload-halted	crates/app/meldframe-app/src/app.rs	!ui \&\& !reload {	!ui {	a halted app ignores a reload like any other action
-app-room	crates/app/meldframe-app/src/document.rs	if self\.replica\.pending_len() + cmds\.len() > max {	if false {	a list action that does not fit the queue is applied in part
+app-reload-halted	crates/app/meldframe-app/src/app/machine.rs	!ui \&\& !reload {	!ui {	a halted app ignores a reload like any other action
+app-room	crates/app/meldframe-app/src/parts/document.rs	if r\.pending_len() + cmds\.len() > max {	if false {	a list action that does not fit the queue is applied in part
 own-by-key	crates/core/meldframe-sync/src/replica.rs	Some(k) => self\.pending\.iter()\.position(|p| p\.out\.key == k),	Some(_) => (self.pending.front().map(|p| \&p.json) == Some(\&cmd_json(cmd))).then_some(0),	an event of my actor is taken for the ack of my oldest pending op by actor and command, not by key
 own-keyless	crates/core/meldframe-sync/src/replica.rs	None => (self\.pending\.front()\.map(|p| \&p\.json) == Some(\&cmd_json(cmd)))\.then_some(0),	None => None,	an event without a key (an old log) is never recognised as mine
 own-out-of-order	crates/core/meldframe-sync/src/replica.rs	Some(k) => self\.pending\.iter()\.position(|p| p\.out\.key == k),	Some(k) => self.pending.front().filter(|p| p.out.key == k).map(|_| 0),	an op of mine that the server ordered ahead of an older one is not confirmed by its key
