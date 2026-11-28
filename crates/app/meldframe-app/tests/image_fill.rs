@@ -2,7 +2,7 @@
 //! `Effect::FetchAssets` and `Action::AssetsLoaded`. The app layer holds the rules; a front end only draws the list and
 //! dispatches. Choosing an image (`Action::SetImageFill`) is in `fills.rs`.
 
-#[path = "../../meldframe-app-unit-tests/tests/common/mod.rs"]
+#[path = "../../../core/meldframe-app-unit-tests/tests/common/mod.rs"]
 mod common;
 use common::*;
 use meldframe_app::{
