@@ -3,8 +3,8 @@
 
 use crate::app::App;
 use crate::effect::Effect;
+use crate::export::png::one_export_event;
 use crate::layout::canvas::MeasurerBox;
-use crate::rules::png::one_export_event;
 
 impl App {
     /// Whether the canvas reads laid-out boxes (see `crate::layout::canvas`). Off until the host turns it on.

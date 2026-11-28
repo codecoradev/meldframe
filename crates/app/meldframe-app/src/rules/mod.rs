@@ -5,9 +5,6 @@
 //! The tests are in the app test crates (`meldframe-app-unit-tests` and the others), which call these through `meldframe_app::rules`.
 
 pub mod code;
-pub mod jobs;
 pub mod keys;
 pub mod level;
 pub mod palette;
-pub mod png;
-pub mod raster;

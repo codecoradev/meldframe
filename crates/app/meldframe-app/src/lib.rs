@@ -14,7 +14,7 @@
 
 mod app;
 mod camera;
-mod export;
+pub mod export;
 pub mod export_dialog;
 mod keys;
 mod layers;
@@ -25,7 +25,6 @@ mod palette;
 pub mod parts;
 pub mod pointer_machine;
 pub mod properties;
-mod raster;
 pub mod review;
 pub mod rules;
 mod scene;

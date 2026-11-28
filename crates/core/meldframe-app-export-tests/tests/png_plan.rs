@@ -358,7 +358,7 @@ fn the_sinks_of_a_raster_are_closed_shapes() {
 
 #[test]
 fn no_scale_makes_an_image_of_zero_pixels_or_one_that_wraps() {
-    use meldframe_app::rules::raster::{Refusal, size_of};
+    use meldframe_app::export::raster::{Refusal, size_of};
     let rect = |w, h| RasterRect {
         x: 0.0,
         y: 0.0,
