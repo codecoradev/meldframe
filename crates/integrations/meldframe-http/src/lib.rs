@@ -9,6 +9,8 @@
 #[cfg(feature = "assets")]
 pub mod assets;
 mod auth;
+#[cfg(feature = "capture")]
+pub mod capture;
 mod config;
 mod conn;
 #[cfg(feature = "export")]

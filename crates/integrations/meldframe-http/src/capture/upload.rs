@@ -1,6 +1,7 @@
 //! `POST /captures/{requestId}`: the editor uploads the PNG it rendered.
 
-use crate::hub::Hub;
+use super::hub::Hub;
+use crate::{Failure, Reply, bearer, peer};
 use axum::{
     Router,
     body::Body,
@@ -11,7 +12,6 @@ use axum::{
 };
 use capture::Done;
 use futures_util::StreamExt;
-use meldframe_http::{Failure, Reply, bearer, peer};
 use serde_json::json;
 use std::sync::Arc;
 

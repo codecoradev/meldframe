@@ -1,13 +1,13 @@
 //! The relay of one server: [`Capture`] and the [`Options`] the server decides around it.
 
-use crate::hook;
-use crate::hub::Hub;
-use crate::tool;
-use crate::upload;
+use super::hook;
+use super::hub::Hub;
+use super::tool;
+use super::upload;
+use crate::live::{ClientHook, LiveSource};
+use crate::mcp::{Extra, Reader};
+use crate::{Clock, Shared};
 use axum::Router;
-use meldframe_http::live::{ClientHook, LiveSource};
-use meldframe_http::mcp::{Extra, Reader};
-use meldframe_http::{Clock, Shared};
 use std::sync::Arc;
 
 /// What the server decides around the relay.
