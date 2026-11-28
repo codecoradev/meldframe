@@ -1,5 +1,5 @@
 //! The wire shape of `Action::Gesture` (T8, decision 43): what a TypeScript caller can send and what is refused. What the
-//! action does is tested in `gesture_actions.rs` and in `meldframe-app-layout-tests`.
+//! action does is tested in `gesture_actions.rs` and in `meldframe-app` (`tests/layout_*.rs`).
 
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.
 #[cfg(target_arch = "wasm32")]
