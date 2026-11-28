@@ -6,8 +6,3 @@
 //! `rules`.
 
 pub mod answers;
-pub mod document;
-pub mod layers;
-pub mod selection;
-pub mod text_edit;
-pub mod touched;

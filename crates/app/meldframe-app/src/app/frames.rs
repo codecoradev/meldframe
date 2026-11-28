@@ -2,10 +2,10 @@
 
 use crate::action::Frame;
 use crate::app::App;
+use crate::document::level::Level;
+use crate::document::touched::{render_set, touched};
 use crate::effect::Effect;
 use crate::event::Event;
-use crate::parts::touched::{render_set, touched};
-use crate::rules::level::Level;
 use crate::state::Connection;
 use crate::text;
 use meldframe_protocol::Command;

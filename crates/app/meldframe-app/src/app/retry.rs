@@ -3,10 +3,10 @@
 //! clock in `crate::link::retry::Retries`.
 
 use crate::app::App;
+use crate::document::commands::{out_ops, removal_of};
 use crate::effect::Effect;
 use crate::event::Event;
 use crate::link::retry::Refusal;
-use crate::parts::document::{out_ops, removal_of};
 use crate::state::Connection;
 use crate::text;
 

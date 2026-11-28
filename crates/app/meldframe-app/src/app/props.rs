@@ -4,7 +4,7 @@
 use crate::action::Property;
 use crate::app::App;
 use crate::app::document::refuse;
-use crate::parts::document::{move_to, update};
+use crate::document::commands::{move_to, update};
 use crate::properties::property::property_patch;
 use crate::properties::typed::{Typed, typed};
 use meldframe_app_model::TextField;

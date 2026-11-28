@@ -6,12 +6,12 @@
 //! writes the size and the origin, and the panel shows the stored box.
 
 use crate::app::App;
+use crate::document::commands::{apply_all, move_by, move_to};
 use crate::layout::arrow::arrow_commands;
 use crate::layout::drop::{Drag, Slot, drop_commands, drop_slot};
 use crate::layout::multi::{DragMany, Preview, drop_many_commands, drop_many_preview, top_nodes};
 use crate::layout::nudge::{can_nudge, nudge};
 use crate::layout::resize::resize;
-use crate::parts::document::{apply_all, move_by, move_to};
 use crate::properties::values::Drawn;
 use crate::variables::panel::selected_node;
 use meldframe_app_model::Direction;

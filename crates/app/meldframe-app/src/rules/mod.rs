@@ -6,5 +6,4 @@
 
 pub mod code;
 pub mod keys;
-pub mod level;
 pub mod palette;

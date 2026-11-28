@@ -1,8 +1,8 @@
 //! The view state of the app: the tool, the selection and the panels, none of which is an op or an undo step.
 
 use crate::app::App;
+use crate::document::selection::known;
 use crate::event::Event;
-use crate::parts::selection::known;
 use crate::state::Panel;
 use crate::text;
 use crate::variables::panel::{is_open, set_open, toggle_listed};

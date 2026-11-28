@@ -1,17 +1,17 @@
 //! The state machine: one action in, state changes, events and effects out, with no I/O, clock or randomness.
 
+use crate::document::commands::{history_of, out_ops};
+use crate::document::level::{self, Level};
+use crate::document::selection::toggled;
 use crate::export::png::{Rasters, one_export_event};
 use crate::layout::canvas::CanvasLayout;
 use crate::link::retry::Retries;
 use crate::link::timing::Link;
 use crate::parts::answers::action_of;
-use crate::parts::document::{history_of, out_ops};
-use crate::parts::selection::toggled;
 use crate::pointer_machine::Machine;
 use crate::properties::values::selected_properties;
 use crate::review::checkpoints::Checkpoints;
 use crate::review::record::Review;
-use crate::rules::level::{self, Level};
 use crate::state::{AppState, Connection};
 use crate::view_cache::{PanelCache, SceneCache};
 use crate::{action::Action, effect::Effect, event::Event};
@@ -40,13 +40,13 @@ pub struct App {
     pub(crate) export_cache: crate::export_dialog::Cache,
     /// The ids of the variables the last applied import added: the result stays while the file still holds them all.
     pub(crate) import_ids: Vec<String>,
-    /// The host's text measurer and the `layout_on_canvas` flag (`crate::canvas`).
+    /// The host's text measurer and the `layout_on_canvas` flag (`crate::app::canvas`).
     pub(crate) canvas: CanvasLayout,
-    /// The painted boxes for the last epoch (`crate::scene`).
+    /// The painted boxes for the last epoch (`crate::app::scene`).
     pub(crate) scene_cache: SceneCache,
-    /// The pointer state machine (`crate::pointer`).
+    /// The pointer state machine (`crate::app::pointer`).
     pub(crate) pointer: Machine,
-    /// The images being made for a PNG export and for agents' captures, and the plans of the export (`crate::raster`).
+    /// The images being made for a PNG export and for agents' captures, and the plans of the export (`crate::app::raster`).
     pub(crate) raster: Rasters,
 }
 
@@ -123,7 +123,7 @@ impl App {
     /// The boxes the canvas paints, back to front: the one resolve step of the render model (E3.1) over
     /// [`App::nodes`], with the variables resolved in the modes of `AppState::modes` (E3.3). The canvas reads
     /// this and computes nothing of its own. The step is `resolve_with` (the stored boxes) unless the host turned
-    /// `layout_on_canvas` on: then it is `resolve_laid_out` with the host's text measurer (`crate::canvas`).
+    /// `layout_on_canvas` on: then it is `resolve_laid_out` with the host's text measurer (`crate::app::canvas`).
     ///
     /// The boxes are kept for the [`App::scene_epoch`] they were worked out at and worked out again only when it moves; this
     /// copies the kept ones, and [`App::with_scene`] reads them without a copy.

@@ -4,9 +4,9 @@
 //! browser in the same dispatch.
 
 use crate::app::App;
+use crate::document::text_edit::selected_text;
 use crate::effect::Effect;
 use crate::event::Event;
-use crate::parts::text_edit::selected_text;
 use crate::rules::keys::{Makes, decide};
 use meldframe_app_model::{Action, KeyInput, OverlayOp, PointerInput, TextEditOp};
 

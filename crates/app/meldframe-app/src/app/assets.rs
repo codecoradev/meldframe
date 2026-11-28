@@ -6,9 +6,9 @@
 use crate::action::Action;
 use crate::app::App;
 use crate::app::document::refuse;
+use crate::document::commands::update;
 use crate::effect::Effect;
 use crate::event::Event;
-use crate::parts::document::update;
 use crate::properties::image::{image_fill_patch, is_open_valid, open_refusal};
 use meldframe_app_model::{ASSET_PAGE, AssetsState};
 use meldframe_protocol::ImageFit;

@@ -306,7 +306,7 @@ fn a_halted_app_still_pans_and_zooms() {
 
 #[test]
 fn a_camera_action_is_a_view_action_like_the_other_state_that_never_reaches_the_file() {
-    assert!(meldframe_app::rules::level::is_view(&zoom(
+    assert!(meldframe_app::document::level::is_view(&zoom(
         ZoomCommand::Fit
     )));
 }

@@ -2,12 +2,12 @@
 //! action payload (`now_ms`, the shell's clock) and nothing here reads a clock.
 
 use crate::app::App;
+use crate::document::commands::out_ops;
+use crate::document::level::Level;
 use crate::effect::Effect;
 use crate::event::Event;
 use crate::link::retry::Retries;
 use crate::link::subscribe::SubscribeRefusal;
-use crate::parts::document::out_ops;
-use crate::rules::level::Level;
 use crate::state::Connection;
 use meldframe_protocol::Doc;
 
