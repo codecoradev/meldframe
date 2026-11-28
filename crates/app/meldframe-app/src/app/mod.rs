@@ -12,6 +12,7 @@ mod frames;
 mod gesture;
 mod hit;
 mod interact;
+mod keys;
 mod layers;
 mod link;
 mod machine;

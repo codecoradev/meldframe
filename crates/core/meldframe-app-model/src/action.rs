@@ -247,7 +247,7 @@ pub enum Action {
     Pointer {
         input: PointerInput,
     },
-    /// A key was pressed: the app layer decides what it makes (`meldframe-app`, `rules::keys`); the rest is on `KeyInput`.
+    /// A key was pressed: the app layer decides what it makes (`meldframe-app`, `keys`); the rest is on `KeyInput`.
     Key {
         input: KeyInput,
     },

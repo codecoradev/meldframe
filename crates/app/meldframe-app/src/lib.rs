@@ -17,7 +17,7 @@ mod app;
 pub mod document;
 pub mod export;
 pub mod export_dialog;
-mod keys;
+pub mod keys;
 pub mod layout;
 pub mod link;
 mod palette;
