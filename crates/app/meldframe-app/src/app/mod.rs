@@ -2,6 +2,7 @@
 
 mod activity;
 mod assets;
+mod camera;
 mod canvas;
 mod checkpoints;
 mod confirm_ui;
@@ -11,10 +12,12 @@ mod frames;
 mod gesture;
 mod hit;
 mod interact;
+mod layers;
 mod link;
 mod machine;
 mod manage;
 mod manage_ui;
+mod overlay;
 mod panel;
 mod picker;
 mod pointer;
@@ -22,7 +25,10 @@ mod props;
 mod raster;
 mod retry;
 mod review;
+mod scene;
+mod text_edit;
 mod variables;
 mod variables_io;
+mod view;
 
 pub use machine::App;

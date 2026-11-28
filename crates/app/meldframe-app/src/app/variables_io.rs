@@ -6,9 +6,9 @@
 
 use crate::app::App;
 use crate::app::document::refuse;
+use crate::document::commands::code;
 use crate::event::Event;
 use crate::export_dialog::variables_dialog;
-use crate::parts::document::code;
 use crate::variables::import_dialog::plan;
 use meldframe_app_model::{Connection, ImportStatus, VariablesImportResult};
 use meldframe_protocol::Command;

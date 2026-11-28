@@ -1,10 +1,10 @@
 //! Document actions: what the person meant becomes commands in the replica.
 
-use crate::parts::document::{
+use crate::document::commands::{
     Variant, apply_all, check_room, code, edit_text, make_variant, move_by, move_to, new_node,
     preset_node, validate,
 };
-use crate::parts::touched::render_set;
+use crate::document::touched::render_set;
 use crate::variables::manage::Target;
 use crate::{action::Action, app::App, effect::Effect, state::Tool};
 use meldframe_app_model::{ManageOp, TextEditOp, TypedText};

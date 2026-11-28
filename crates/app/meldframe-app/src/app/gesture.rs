@@ -1,6 +1,6 @@
 //! Drawing a node and sizing one by a handle, as intents in world space (T8 of the thin UI audit, decision 43, Q3): the
 //! geometry is `layout::draw` and `layout::handle`; this reads where the canvas draws things (the index of the scene,
-//! `crate::canvas`), turns a drag into the action the file already has (`CreateNode`, `Resize`), and so a gesture is one
+//! `crate::app::canvas`), turns a drag into the action the file already has (`CreateNode`, `Resize`), and so a gesture is one
 //! step of the history with the same checks, selection and tool change as a node made from a menu.
 //!
 //! Two queries sit beside the drop preview: [`App::draw_preview`] and [`App::resize_preview`]. They are made of the same
@@ -10,10 +10,10 @@
 use crate::action::Action;
 use crate::app::App;
 use crate::app::document::refuse;
+use crate::document::commands::{code, new_node};
 use crate::effect::Effect;
 use crate::layout::draw::{DrawPreview, container_for, drawn_box};
 use crate::layout::handle::{ResizePreview, resize_plan};
-use crate::parts::document::{code, new_node};
 use crate::state::Connection;
 use meldframe_app_model::{CreateKind, GestureOp, Handle, Modifiers, Point};
 use meldframe_check::ApplyError;

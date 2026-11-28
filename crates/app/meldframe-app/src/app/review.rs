@@ -6,9 +6,9 @@
 
 use crate::app::App;
 use crate::app::document::refuse;
+use crate::document::commands::apply_all;
 use crate::effect::Effect;
 use crate::event::Event;
-use crate::parts::document::apply_all;
 use crate::review::checkpoints::Waiting;
 use crate::review::record::{Revert, full_log, plan_restore, plan_revert};
 use meldframe_app_model::CheckpointKind;
@@ -125,7 +125,7 @@ impl App {
         let planned = plan_restore(&target, self.replica.nodes());
         let planned = planned.map_err(String::from).and_then(|cmds| {
             let room = self.check_room(&cmds);
-            room.map_err(|e| crate::parts::document::code(&e).to_string())
+            room.map_err(|e| crate::document::commands::code(&e).to_string())
         });
         match planned {
             Err(code) => self.events.push(Event::Refused { code }),

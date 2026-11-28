@@ -13,25 +13,20 @@
 //! change to the file, and the app layer works out the commands from what the person meant.
 
 mod app;
-mod camera;
+pub mod document;
 pub mod export;
 pub mod export_dialog;
 mod keys;
-mod layers;
 pub mod layout;
 pub mod link;
-mod overlay;
 mod palette;
 pub mod parts;
 pub mod pointer_machine;
 pub mod properties;
 pub mod review;
 pub mod rules;
-mod scene;
 mod text;
-mod text_edit;
 pub mod variables;
-mod view;
 mod view_cache;
 
 pub(crate) use meldframe_app_model::{action, effect, event, state};
