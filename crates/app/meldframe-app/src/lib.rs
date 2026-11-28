@@ -15,23 +15,18 @@
 mod activity;
 mod app;
 mod camera;
-mod canvas;
 mod checkpoints;
 mod confirm_ui;
 mod export;
 pub mod export_dialog;
 mod frames;
-mod gesture;
-mod hit;
-mod interact;
 mod keys;
 mod layers;
+pub mod layout;
 mod link;
-pub mod nudge;
 mod overlay;
 mod palette;
 pub mod parts;
-mod pointer;
 pub mod pointer_machine;
 pub mod properties;
 mod raster;
@@ -48,6 +43,11 @@ mod view_cache;
 pub(crate) use meldframe_app_model::{action, effect, event, state};
 
 pub use app::App;
+pub use layout::canvas::MeasurerBox;
+pub use layout::draw::DrawPreview;
+pub use layout::drop::Slot as DropSlot;
+pub use layout::handle::ResizePreview;
+pub use layout::multi::Preview as DropPreview;
 pub use link::{ATTEMPT_MS, SILENT_MS};
 pub use meldframe_app_model::{
     ASSET_LIST_MAX, ASSET_PAGE, ASSET_PAGE_MAX, Action, AppState, AssetInfo, AssetPage,
@@ -82,9 +82,4 @@ pub use meldframe_protocol::{ImageFit, VarType};
 pub use meldframe_sync::LoadError;
 pub use palette::Ran as PaletteRan;
 pub use pointer_machine::PointerPreview;
-pub use rules::canvas::MeasurerBox;
-pub use rules::draw::DrawPreview;
-pub use rules::drop::Slot as DropSlot;
-pub use rules::handle::ResizePreview;
-pub use rules::multi::Preview as DropPreview;
 pub use rules::palette::{Entry as PaletteEntry, KeyResult as PaletteKeyResult, Run as PaletteRun};

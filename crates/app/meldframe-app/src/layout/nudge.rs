@@ -10,7 +10,7 @@
 //!   collaborator's edit of the other one is not overwritten. A step past the limit of a coordinate (`max_coord`) is refused
 //!   with the whole press, as `MoveBy` is.
 //! - A child of an auto layout frame is in the flow, and the layout owns its place: with the host flag on it never gets a
-//!   stored `x` or `y`. A plain press moves it one place along the flow (`crate::rules::arrow`); a coarse press does nothing to it. With the
+//!   stored `x` or `y`. A plain press moves it one place along the flow (`crate::layout::arrow`); a coarse press does nothing to it. With the
 //!   flag off the canvas draws the stored boxes and every node moves, a flow child included, as a drag does.
 //! - A selected node under a selected node that moves (one outside a flow) is carried along by it: it is not moved twice, and
 //!   a selected flow child of a moving frame is not put in another place either. One under a flow child that stays is acted on
@@ -18,8 +18,8 @@
 //! - Every press is one history step (the app applies the commands as one group): there is no clock in the app layer to
 //!   gather a held key into one, so a held key is not an editor key (`keys`), and a person who wants 10 uses Shift.
 
+use crate::layout::arrow::arrow_commands;
 use crate::parts::document::{apply_all, validate};
-use crate::rules::arrow::arrow_commands;
 use meldframe_app_model::Direction;
 use meldframe_layout::is_layout_frame;
 use meldframe_protocol::{Command, Node, NodePatch};
