@@ -16,7 +16,7 @@ describe('exportFileName', () => {
   it('takes the extension of the HTML of a frame', () => {
     expect(exportFileName('Landing Desktop', 1, 'html')).toBe('Landing Desktop.html');
   });
-  it('cleans nothing: the stem is the app layer\'s (its rules are tested in meldframe-app-export-tests, file_names.rs)', () => {
+  it('cleans nothing: the stem is the app layer\'s (its rules are tested in meldframe-app, tests/file_names.rs)', () => {
     expect(exportFileName('a/b', 1)).toBe('a/b.png');
   });
 });
