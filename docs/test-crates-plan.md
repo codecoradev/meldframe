@@ -1,6 +1,6 @@
 # Plan: move the test-only crates into the crates they test (#316)
 
-Status, 28 Nov 2026. Refs #316, finding 6 of `docs/audits/2026-11-25-rust-modular-monolith.md`, ADR-0011, decision 35. Twenty-eight of the 45 crates move in the stack below; 17 stay, each with its reason in the table, and what would let them move.
+Status, 28 Nov 2026. Refs #316, finding 6 of `docs/audits/2026-11-25-rust-modular-monolith.md`, ADR-0011, decision 35. Thirty-five of the 45 crates have moved (the 28 of the stack below and the seven app test crates of the app stack, #562 to #568); 10 stay, each with its reason in the table, and what would let them move.
 
 ## Why
 
@@ -109,7 +109,7 @@ Branches 1 to 3 prove the mechanism on one crate, a crate with a fixture and a w
 | `meldframe-checkpoint-pg-tests` | 2,240 (8) | `meldframe-server` | 14 |
 | `meldframe-gate-tests` | 837 (6) | `meldframe-server` | 15 |
 
-The crates that stay keep their entries in `[allow_test_crate]` (the reason there, "moves into the crate it tests (#316)", stays true: this note says where and what is in the way); each of those entries goes in the pull request that moves its crate. After the stack, 17 entries are left.
+The crates that stay keep their entries in `[allow_test_crate]` (the reason there, "moves into the crate it tests (#316)", stays true: this note says where and what is in the way); each of those entries goes in the pull request that moves its crate. After the stack and the app stack, 10 entries are left.
 
 ## Checks per branch
 
