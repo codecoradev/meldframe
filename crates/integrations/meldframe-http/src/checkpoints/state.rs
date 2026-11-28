@@ -9,8 +9,9 @@
 //! **A person's read**, under the gate of the create route (a listed actor and an `Auto` policy for `checkpoint_state`):
 //! the state is the whole past of a file, deleted content included. The call is in the call log with its outcome code.
 
-use super::routes::{BAD_FILE, Fail, Routed};
+use super::routes::{BAD_FILE, Routed};
 use super::{STATE_TOOL, StateLimits};
+use crate::adapter::Fail;
 use crate::{Failure, Reply, bearer, peer, valid_file};
 use axum::extract::{Path, Request, State};
 use axum::http::{StatusCode, header};
