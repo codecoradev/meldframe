@@ -7,6 +7,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 
 use meldframe_app::{Action, ManageOp, NameError, NameWarning, VarType, VariableEntity};
 
+#[path = "manage_common/mod.rs"]
 mod common;
 use common::*;
 

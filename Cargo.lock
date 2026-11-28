@@ -1124,7 +1124,9 @@ dependencies = [
  "meldframe-checkpoints",
  "meldframe-core",
  "meldframe-history",
+ "meldframe-host",
  "meldframe-layout",
+ "meldframe-module",
  "meldframe-order",
  "meldframe-protocol",
  "meldframe-render",
@@ -1622,22 +1624,6 @@ version = "0.0.0"
 dependencies = [
  "meldframe-check",
  "meldframe-history",
- "meldframe-protocol",
- "meldframe-variables",
- "serde_json",
- "wasm-bindgen-test",
-]
-
-[[package]]
-name = "meldframe-variables-manage-tests"
-version = "0.0.0"
-dependencies = [
- "meldframe-app",
- "meldframe-app-model",
- "meldframe-check",
- "meldframe-core",
- "meldframe-host",
- "meldframe-module",
  "meldframe-protocol",
  "meldframe-variables",
  "serde_json",
