@@ -11,6 +11,7 @@
 
 use crate::Failure;
 use crate::Shared;
+use crate::adapter::{failure, read_tool_listing};
 use crate::mcp::{Extra, ExtraCall};
 use export::{DESCRIPTION, ExportOptions, Format, TOOL};
 use meldframe_host::Principal;
@@ -18,7 +19,7 @@ use meldframe_layout::StubMeasurer;
 use meldframe_module::Policy;
 use meldframe_protocol::{Node, Variables, valid_id};
 use meldframe_render::ModeChoice;
-use rmcp::model::{CallToolResult, Tool, ToolAnnotations};
+use rmcp::model::{CallToolResult, Tool};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use std::collections::BTreeMap;
@@ -79,11 +80,6 @@ fn frame_refusal() -> String {
 
 #[cfg(test)]
 mod tests;
-
-fn failure(code: &str, message: &str, retryable: bool) -> CallToolResult {
-    CallToolResult::structured_error(json!({"ok": false, "error": {
-        "code": code, "message": message, "retryable": retryable}}))
-}
 
 fn read_failure(f: &Failure) -> CallToolResult {
     match f {
@@ -202,16 +198,7 @@ impl ExportTool {
 
 impl Extra for ExportTool {
     fn tool(&self) -> Tool {
-        let schema = match input_schema() {
-            Value::Object(m) => m,
-            _ => Map::new(),
-        };
-        Tool::new(TOOL, DESCRIPTION, schema).annotate(
-            ToolAnnotations::new()
-                .read_only(true)
-                .destructive(false)
-                .idempotent(true),
-        )
+        read_tool_listing(TOOL, DESCRIPTION, input_schema())
     }
 
     fn call(&self, who: Principal, args: Map<String, Value>) -> ExtraCall<'_> {

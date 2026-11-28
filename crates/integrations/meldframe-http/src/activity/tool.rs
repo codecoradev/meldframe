@@ -7,13 +7,14 @@
 
 use super::review::{REVIEW_DESCRIPTION, REVIEW_TOOL};
 use super::wire::row;
+use crate::adapter::read_tool_listing;
 use crate::mcp::{Extra, ExtraCall};
 use crate::{Shared, valid_file};
 use activity_store::{ActivityError, BatchStore, Query, check_actor};
 use meldframe_activity::{Header, MAX_KEY_PREFIX, MAX_PAGE, MAX_TOOL};
 use meldframe_host::Principal;
 use meldframe_module::{Module, Policy, Registrar, RiskTier};
-use rmcp::model::{CallToolResult, Tool, ToolAnnotations};
+use rmcp::model::{CallToolResult, Tool};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use std::sync::Arc;
@@ -247,16 +248,7 @@ impl GetBatches {
 
 impl Extra for GetBatches {
     fn tool(&self) -> Tool {
-        let schema = match input_schema() {
-            Value::Object(m) => m,
-            _ => Map::new(),
-        };
-        Tool::new(TOOL, DESCRIPTION, schema).annotate(
-            ToolAnnotations::new()
-                .read_only(true)
-                .destructive(false)
-                .idempotent(true),
-        )
+        read_tool_listing(TOOL, DESCRIPTION, input_schema())
     }
 
     fn call(&self, who: Principal, args: Map<String, Value>) -> ExtraCall<'_> {

@@ -8,7 +8,8 @@
 //! file, so the same text cuts into the same parts however many were written already.
 
 use crate::Shared;
-use crate::mcp::{Extra, ExtraCall, MAX_BATCH, MAX_KEY, change_tool_listing, fnv1a};
+use crate::adapter::{change_tool_listing, failure};
+use crate::mcp::{Extra, ExtraCall, MAX_BATCH, MAX_KEY, fnv1a};
 use meldframe_host::{Op, Principal};
 use meldframe_module::Policy;
 use rmcp::model::{CallToolResult, Tool};
@@ -57,11 +58,6 @@ struct Args {
 fn fnv12(s: &str) -> String {
     let h = fnv1a(s.bytes());
     format!("{:012x}", h & 0xffff_ffff_ffff)
-}
-
-fn failure(code: &str, message: &str, retryable: bool) -> CallToolResult {
-    CallToolResult::structured_error(json!({"ok": false, "error": {
-        "code": code, "message": message, "retryable": retryable}}))
 }
 
 fn entry(e: &Entry) -> Value {

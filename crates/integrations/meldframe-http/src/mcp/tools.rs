@@ -3,6 +3,7 @@
 
 use super::{FileView, Handler, Reader};
 use crate::Guard;
+use crate::adapter::{Body, args, error, failed, invalid};
 use crate::reply::{Failure, Reply};
 use axum::http::StatusCode;
 use meldframe_activity::{BatchCall, Marked, Note};
@@ -18,32 +19,6 @@ use std::collections::HashSet;
 
 /// Most log entries read to say who last changed each node of a tree.
 const TREE_WINDOW: usize = 2_000;
-
-/// A tool's answer: the body of a success, or the body of a tool error.
-pub(super) type Body = Result<Value, Value>;
-
-pub fn error(code: &str, message: impl Into<String>, retryable: bool) -> Value {
-    json!({"ok": false, "error": {"code": code, "message": message.into(), "retryable": retryable}})
-}
-
-pub(super) fn invalid(message: impl Into<String>) -> Value {
-    error("invalid", message, false)
-}
-
-/// A refused call, as the one handler words it: the same code, message and extras as REST.
-pub fn failed(reply: &Reply) -> Value {
-    json!({"ok": false, "error": reply.body["error"]})
-}
-
-pub(super) fn args<T: for<'de> Deserialize<'de>>(a: Map<String, Value>) -> Result<T, Value> {
-    serde_json::from_value(Value::Object(a)).map_err(|e| {
-        error(
-            "bad_request",
-            format!("the arguments do not fit the tool's input schema: {e}"),
-            false,
-        )
-    })
-}
 
 pub(super) fn check_file(file: &str) -> Result<(), Value> {
     if crate::valid_file(file) {

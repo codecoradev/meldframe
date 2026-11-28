@@ -19,13 +19,9 @@ mod variables;
 
 pub use extra::{Extra, ExtraCall};
 pub use hash::fnv1a;
-pub use listing::change_tool_listing;
 pub use meldframe_mcp_defs::{MAX_BATCH, MAX_KEY, TOOLS, ToolDef, check_key, key_schema};
 pub use module::McpModule;
 pub use reader::{Conflict, FileView, Reader};
 pub use route::{McpConfig, routes};
-/// The body of a tool error and of a refused call, as the tools of this crate word them, for the tools of other crates
-/// (`make_variant`, `import_html`): one wording, one shape.
-pub use tools::{error as tool_error, failed as tool_failed};
 
 pub(crate) use handler::Handler;

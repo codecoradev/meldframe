@@ -2,15 +2,11 @@
 
 use super::schema::{Args, MAX_ID, MAX_TOOL_KEY, MAX_WIDTH};
 use super::tool::HtmlImport;
-use crate::mcp::tool_error as error;
+use crate::adapter::{error, invalid};
 use crate::valid_file;
 use meldframe_activity::Note;
 use meldframe_module::Policy;
 use serde_json::{Map, Value};
-
-fn invalid(message: impl Into<String>) -> Value {
-    error("invalid", message, false)
-}
 
 /// The checked arguments of a call.
 pub(super) struct Call {
