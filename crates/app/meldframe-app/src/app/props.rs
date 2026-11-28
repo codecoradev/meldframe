@@ -1,12 +1,12 @@
 //! The values of the properties panel: each `Property` becomes one `UpdateNode` (one undo step); the rules are the
-//! pure ones of `parts::property`, and this applies the patch they make.
+//! pure ones of `properties::property`, and this applies the patch they make.
 
 use crate::action::Property;
 use crate::app::App;
 use crate::app::document::refuse;
 use crate::parts::document::{move_to, update};
-use crate::parts::property::property_patch;
-use crate::parts::typed::{Typed, typed};
+use crate::properties::property::property_patch;
+use crate::properties::typed::{Typed, typed};
 use meldframe_app_model::TextField;
 use meldframe_render::Fields;
 use meldframe_sync::SubmitError;
@@ -25,7 +25,7 @@ impl App {
         }
     }
 
-    /// What was typed in a field of the panel of the selected node: the rules are `crate::parts::typed`, which
+    /// What was typed in a field of the panel of the selected node: the rules are `crate::properties::typed`, which
     /// says what it comes to; this carries it out the way the action of that kind is.
     pub(crate) fn set_property_text(
         &mut self,

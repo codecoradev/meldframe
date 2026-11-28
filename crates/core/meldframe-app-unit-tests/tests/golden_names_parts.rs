@@ -9,7 +9,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 
 mod common;
 use common::CASES;
-use meldframe_app::parts::properties::selected_properties;
+use meldframe_app::properties::values::selected_properties;
 use meldframe_app::variables::picker::picker_view;
 use meldframe_app::variables::variables_panel::variables_view;
 use meldframe_app_model::BindField;
