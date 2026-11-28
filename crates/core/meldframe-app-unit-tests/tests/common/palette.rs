@@ -1,8 +1,8 @@
 //! Shared helpers of the palette tests: the editor state the TypeScript tests gave the page, and the lists built from it.
 #![allow(dead_code)]
 
+use meldframe_app::rules::palette::{Entry, Run, entries, filter};
 use meldframe_app::{AppState, ExportTarget};
-use meldframe_app_rules::palette::{Entry, Run, entries, filter};
 
 /// What the page told the palette in the TypeScript tests: the panels and what the editor can do now.
 #[derive(Clone, Copy)]

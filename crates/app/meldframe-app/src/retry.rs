@@ -1,14 +1,14 @@
 //! A refusal the server calls retryable (a quota, a dependency still pending): keep the op and send it
 //! again with the same key after a backoff, a few times, then give up and roll it back, with the count and the
-//! clock in `meldframe_app_rules::retry::Retries`.
+//! clock in `crate::rules::retry::Retries`.
 
 use crate::app::App;
 use crate::effect::Effect;
 use crate::event::Event;
 use crate::parts::document::{out_ops, removal_of};
+use crate::rules::retry::Refusal;
 use crate::state::Connection;
 use crate::text;
-use meldframe_app_rules::retry::Refusal;
 
 impl App {
     /// The server refused op `key`. Returns true when the op was rolled back (the view changed).

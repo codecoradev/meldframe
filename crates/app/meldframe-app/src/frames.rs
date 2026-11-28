@@ -5,9 +5,9 @@ use crate::app::App;
 use crate::effect::Effect;
 use crate::event::Event;
 use crate::parts::touched::{render_set, touched};
+use crate::rules::level::Level;
 use crate::state::Connection;
 use crate::text;
-use meldframe_app_rules::level::Level;
 use meldframe_protocol::Command;
 use meldframe_sync::{EventOutcome, ReplicaError};
 

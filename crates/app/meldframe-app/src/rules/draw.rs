@@ -1,7 +1,7 @@
 //! The geometry of drawing a node with a tool (T8 of the thin UI audit, decision 43): the box between two world points, the
 //! frame the new node lands in, and what a click makes. Pure, like `drop`.
 
-use crate::handle::MIN_SIZE;
+use meldframe_app_rules::handle::MIN_SIZE;
 use meldframe_check::ApplyError;
 use meldframe_layout::Rect;
 use meldframe_protocol::{Node, NodeKind};

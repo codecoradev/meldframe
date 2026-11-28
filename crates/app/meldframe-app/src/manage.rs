@@ -7,8 +7,8 @@ use crate::app::App;
 use crate::document::refuse;
 use crate::event::Event;
 use crate::parts::manage::{self, Target};
+use crate::rules::modes::check_group;
 use meldframe_app_model::VariableEntity;
-use meldframe_app_rules::modes::check_group;
 use meldframe_protocol::{Command, VarType, Variables};
 use meldframe_sync::SubmitError;
 

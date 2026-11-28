@@ -3,9 +3,9 @@
 //! The words are the palette's own and fixed (U5), so no label carries text from a file (U9): a frame's name never reaches one.
 //! The keys shown are read from the key table through the sheet's writer, never written here, and a thing with no key has none.
 
-use crate::keys::sheet::combo_label;
-use crate::keys::table::TABLE;
 use meldframe_app_model::{AppState, FramePreset, Panel, Tool};
+use meldframe_app_rules::keys::sheet::combo_label;
+use meldframe_app_rules::keys::table::TABLE;
 
 /// A change to the zoom: the commands of the zoom menu, which the camera runs (`Action::Camera`).
 pub use meldframe_app_model::ZoomCommand as Zoom;

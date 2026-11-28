@@ -2,8 +2,8 @@
 
 use crate::app::App;
 use crate::effect::Effect;
+use crate::rules::palette::{Entry, Plan, entries, filter, plan};
 use meldframe_app_model::{Action, Overlay, OverlayOp};
-use meldframe_app_rules::palette::{Entry, Plan, entries, filter, plan};
 
 /// What running an entry came to.
 #[derive(Debug)]

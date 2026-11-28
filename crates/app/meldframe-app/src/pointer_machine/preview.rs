@@ -1,10 +1,10 @@
 //! What a front end draws while a gesture goes on, as data: the answer of `App::pointer_preview`.
 
+use crate::rules::draw::DrawPreview;
+use crate::rules::drop::Slot;
+use crate::rules::multi::Preview;
 use meldframe_app_model::{CreateKind, Handle, Point, PointerGesture};
-use meldframe_app_rules::draw::DrawPreview;
-use meldframe_app_rules::drop::Slot;
 use meldframe_app_rules::handle::ResizePreview;
-use meldframe_app_rules::multi::Preview;
 use meldframe_layout::Rect;
 use serde::Serialize;
 

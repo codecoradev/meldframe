@@ -86,7 +86,7 @@ pub fn check_edit_at(
 /// file in this check; the planner of the removals makes no other. The first that fails is the answer, and nothing is
 /// applied.
 ///
-/// It has to be `pub`: `meldframe-app` calls it from another crate. For a plan made from a file that loaded it holds by
+/// It is `pub` because a test crate calls it. For a plan made from a file that loaded it holds by
 /// construction, so it is a guard that keeps a plan which would fail late from applying its first half; it is tested
 /// directly (`meldframe-variables-manage-tests`, `edges.rs`).
 pub fn check_group(

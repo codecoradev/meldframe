@@ -1,12 +1,12 @@
 //! The PNG export of a frame, as the app calls it (finding T13 of the thin UI audit, decision 43): the rules and their state are
-//! `meldframe_app_rules::png`; this hands them the scene of the epoch, the state of the export and the effects and events.
+//! `crate::rules::png`; this hands them the scene of the epoch, the state of the export and the effects and events.
 
 use crate::app::App;
 use crate::effect::Effect;
 use crate::parts::answers::ask_is_safe;
+use crate::rules::png::{Env, Rasters};
 use crate::state::Connection;
 use meldframe_app_model::PngOp;
-use meldframe_app_rules::png::{Env, Rasters};
 use meldframe_app_rules::raster::Scene;
 use meldframe_render::HitIndex;
 
@@ -75,7 +75,7 @@ impl App {
         }
     }
 
-    /// What the clock, the file and a halt do to the captures that are out: they end, go on or end (`meldframe_app_rules::png`).
+    /// What the clock, the file and a halt do to the captures that are out: they end, go on or end (`crate::rules::png`).
     pub(crate) fn captures_moved(&mut self, now_ms: Option<u64>, fx: &mut Vec<Effect>) {
         if let Some(now_ms) = now_ms {
             fx.extend(self.png_run(false, |r, _, env| r.expire(now_ms, env)));

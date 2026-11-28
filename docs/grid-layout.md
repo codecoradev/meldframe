@@ -189,7 +189,7 @@ Frames with a hug text among their flow children are skipped by the size rules, 
 
 Found by `grep` on `LayoutMode`; each needs an explicit arm, and a test that fails without it:
 
-`crates/core/meldframe-layout/src/{place,size,findings,tree}.rs` (`hug_height` falls into its row branch, 2); `crates/features/export/export/src/{decl,emit}.rs` (`is_layout`, the `flex-direction` branch, `fill_basis`, `is_flow_parent`, `unequal_fills`); `crates/app/meldframe-app/src/parts/layout.rs` (`is_layout`, `layout_notes`); `crates/core/meldframe-app-rules/src/{drop,arrow}.rs` (`arrow.rs` gives a grid no move, `drop.rs` a vertical one); `crates/core/meldframe-app-model/src/{property,state}.rs`. Several of these copy the test "a frame whose layout is not `none`" (`tree.rs`, `decl.rs`, `layout.rs`): the grid slices may fold them into one function in the core, which is a small cleanup and not required.
+`crates/core/meldframe-layout/src/{place,size,findings,tree}.rs` (`hug_height` falls into its row branch, 2); `crates/features/export/export/src/{decl,emit}.rs` (`is_layout`, the `flex-direction` branch, `fill_basis`, `is_flow_parent`, `unequal_fills`); `crates/app/meldframe-app/src/parts/layout.rs` (`is_layout`, `layout_notes`); `crates/app/meldframe-app/src/rules/{drop,arrow}.rs` (`arrow.rs` gives a grid no move, `drop.rs` a vertical one); `crates/core/meldframe-app-model/src/{property,state}.rs`. Several of these copy the test "a frame whose layout is not `none`" (`tree.rs`, `decl.rs`, `layout.rs`): the grid slices may fold them into one function in the core, which is a small cleanup and not required.
 
 ## 6. The canvas
 

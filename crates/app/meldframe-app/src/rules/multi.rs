@@ -24,7 +24,7 @@
 //! shown by the line, and a flow child that stays is not drawn moving). Both read one decision (`decide`), so what is
 //! shown is what a release does. A drag of one node is exactly `drop_commands` and `drop_slot`.
 
-use crate::drop::{
+use super::drop::{
     Drag, Slot, contains, drop_commands, drop_slot, flow_siblings, frame_under_in, index_at, moved,
     out_of_flow, slot_bounds, slot_line,
 };
