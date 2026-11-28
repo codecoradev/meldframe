@@ -11,6 +11,7 @@
 
 use crate::Failure;
 use crate::Shared;
+use crate::adapter::failure;
 use crate::mcp::{Extra, ExtraCall};
 use export::{DESCRIPTION, ExportOptions, Format, TOOL};
 use meldframe_host::Principal;
@@ -79,11 +80,6 @@ fn frame_refusal() -> String {
 
 #[cfg(test)]
 mod tests;
-
-fn failure(code: &str, message: &str, retryable: bool) -> CallToolResult {
-    CallToolResult::structured_error(json!({"ok": false, "error": {
-        "code": code, "message": message, "retryable": retryable}}))
-}
 
 fn read_failure(f: &Failure) -> CallToolResult {
     match f {

@@ -1,7 +1,8 @@
 //! The `get_variables` tool: the collections of a file and a page of its variables, in bounded output.
 
 use super::Handler;
-use super::tools::{Body, args, check_file, error, invalid};
+use super::tools::check_file;
+use crate::adapter::{Body, args, error, invalid};
 use meldframe_host::Principal;
 use meldframe_mcp_defs::view::{self, VariablesError};
 use serde::Deserialize;
