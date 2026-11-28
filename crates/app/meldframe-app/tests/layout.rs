@@ -2,7 +2,6 @@
 //! one undo step. The app layer also says which settings have no effect where the node is (`notes`): the rules are those
 //! of the fidelity contract, so the panel never words a rule of its own.
 
-#[path = "../../../core/meldframe-app-unit-tests/tests/common/mod.rs"]
 mod common;
 use common::*;
 use meldframe_app::{Action, Axis, Event, LayoutNote, Property, Side};

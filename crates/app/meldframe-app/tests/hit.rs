@@ -10,7 +10,7 @@ use meldframe_app::{Action, App, TextMeasurer, Tool};
 use meldframe_protocol::Node;
 use serde_json::{Value, json};
 
-const FIXTURES: &str = include_str!("../../meldframe-render/tests/fixtures/hit.json");
+const FIXTURES: &str = include_str!("../../../core/meldframe-render/tests/fixtures/hit.json");
 
 fn nodes(list: Value) -> Vec<Node> {
     serde_json::from_value(list).unwrap()

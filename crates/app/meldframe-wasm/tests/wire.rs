@@ -1,6 +1,6 @@
 //! The raw answers and frames across the JSON boundary (audit finding T6, issue 323): the `wire` action the web client
 //! sends with the status and the text it received, through the plain-Rust `Bridge`. The rules of each answer are tested at
-//! the app seam (`meldframe-app-unit-tests`, `answers_*.rs`); this file checks that the boundary carries the shapes of the
+//! the app seam (`meldframe-app`, `tests/answers_*.rs`); this file checks that the boundary carries the shapes of the
 //! generated `Wire` type (camelCase `kind`, `nowMs`, the key of a post) and reaches the state and the events.
 
 use meldframe_wasm::Bridge;
