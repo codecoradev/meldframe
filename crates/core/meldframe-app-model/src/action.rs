@@ -100,8 +100,8 @@ pub enum Action {
         dy: f64,
     },
     /// A node was dragged and let go with the pointer at `(x, y)` on the canvas (world space) after travelling `(dx, dy)`.
-    /// One undo step. With the host flag `layout_on_canvas` on, the rules of the layout decide (`meldframe-app-rules`,
-    /// `drop`): a child of an auto layout frame is put in its flow at the pointer (a reorder), or taken to the frame
+    /// One undo step. With the host flag `layout_on_canvas` on, the rules of the layout decide (`meldframe-app`,
+    /// `rules::drop`): a child of an auto layout frame is put in its flow at the pointer (a reorder), or taken to the frame
     /// under the pointer; a node of a free frame dropped on an auto layout frame goes into its flow; anything else moves
     /// by `(dx, dy)`. With the flag off it is `Move` by `(dx, dy)`, whatever the pointer is over. A drop that changes
     /// nothing makes no step; an unknown node is refused (`not_found`), a value that is not a number (`invalid`).
@@ -115,7 +115,7 @@ pub enum Action {
     /// A selection was dragged and let go with the pointer at `(x, y)` (world space) after travelling `(dx, dy)`: the
     /// general form of `DropNode`, and what a front end sends for any drag (`ids` are the dragged nodes, the selected ones).
     /// One undo step. A node and its selected descendants are one node. With the host flag `layout_on_canvas` on: one node
-    /// is `DropNode`; several move by the rules of `meldframe-app-rules`, `multi` (the flow children of one frame as a block
+    /// is `DropNode`; several move by the rules of `meldframe-app`, `rules::multi` (the flow children of one frame as a block
     /// to the slot at the pointer, the others by the drag, the flow children of several frames stay). With the flag off it
     /// is the move by `(dx, dy)` it always was: of the selection in one step when `ids` are the selection, else node by node.
     /// An id that is not a node is skipped (someone deleted it while the drag went on) and the others are dropped; when none is a node the action is refused (`not_found`) and nothing is applied; a value that is not a number is refused (`invalid`).
@@ -247,7 +247,7 @@ pub enum Action {
     Pointer {
         input: PointerInput,
     },
-    /// A key was pressed: the app layer decides what it makes (`meldframe-app-rules`, `keys`); the rest is on `KeyInput`.
+    /// A key was pressed: the app layer decides what it makes (`meldframe-app`, `rules::keys`); the rest is on `KeyInput`.
     Key {
         input: KeyInput,
     },

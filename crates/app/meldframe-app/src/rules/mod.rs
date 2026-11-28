@@ -2,7 +2,7 @@
 //!
 //! None of it holds an `AppState`, an event list or a replica, and nothing reads a clock or does I/O: time comes in as a
 //! number. The state machine that owns the state, the replica and the events is the rest of `meldframe-app`, and calls these.
-//! Each module is one rule with its own tests (`crates/core/meldframe-app-unit-tests` and the other app test crates).
+//! The tests are in the app test crates (`meldframe-app-unit-tests` and the others), which call these through `meldframe_app::rules`.
 
 pub mod arrow;
 pub mod canvas;
