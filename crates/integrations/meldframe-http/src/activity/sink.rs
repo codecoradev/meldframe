@@ -2,12 +2,12 @@
 
 use super::service::Publish;
 use super::wire;
+use crate::adapter::now_ms;
 use crate::mcp::Reader;
 use activity_store::BatchStore;
 use meldframe_activity::{BatchCall, BatchSink, Marked, NewBatch};
 use meldframe_host::Principal;
 use std::sync::Arc;
-use std::time::{SystemTime, UNIX_EPOCH};
 
 pub(crate) struct Sink {
     pub(crate) store: Arc<dyn BatchStore>,
@@ -19,12 +19,6 @@ impl std::fmt::Debug for Sink {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Sink").finish_non_exhaustive()
     }
-}
-
-/// The server clock in milliseconds.
-pub(crate) fn now_ms() -> u64 {
-    let since = SystemTime::now().duration_since(UNIX_EPOCH);
-    since.map_or(0, |d| u64::try_from(d.as_millis()).unwrap_or(u64::MAX))
 }
 
 impl BatchSink for Sink {

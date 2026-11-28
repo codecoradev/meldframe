@@ -3,6 +3,7 @@
 use super::gate::{Clock, Publish, StateLimits};
 use super::wire;
 use crate::Shared;
+use crate::adapter::now_ms;
 use crate::mcp::Reader;
 use checkpoint_store::CheckpointStore;
 use meldframe_checkpoints::{
@@ -11,12 +12,6 @@ use meldframe_checkpoints::{
 use meldframe_host::Principal;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
-use std::time::{SystemTime, UNIX_EPOCH};
-
-fn now_ms() -> u64 {
-    let since = SystemTime::now().duration_since(UNIX_EPOCH);
-    since.map_or(0, |d| u64::try_from(d.as_millis()).unwrap_or(u64::MAX))
-}
 
 /// The run sink of the server: the detector, the store the rows go to and the reader that finds what a failed call wrote.
 pub struct Checkpoints {
