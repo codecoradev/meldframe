@@ -4,5 +4,4 @@
 //! number. The state machine that owns the state, the replica and the events is the rest of `meldframe-app`, and calls these.
 //! The tests are in the app test crates (`meldframe-app-unit-tests` and the others), which call these through `meldframe_app::rules`.
 
-pub mod keys;
 pub mod palette;

@@ -10,8 +10,8 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_app::rules::keys::sheet::{sheet, sheet_of};
-use meldframe_app::rules::keys::{Binding, Combo, Group, Makes, Row};
+use meldframe_app::keys::sheet::{sheet, sheet_of};
+use meldframe_app::keys::{Binding, Combo, Group, Makes, Row};
 
 fn written(mac: bool, auto_layout: bool) -> Vec<String> {
     sheet(mac, auto_layout)

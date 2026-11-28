@@ -1,5 +1,5 @@
 //! A key press as an action (audit finding T7a, issue 324, decision 43 clause Q1): what the key makes comes from the key table
-//! (`crate::rules::keys`), and the action it makes is dispatched like any other, so a key and the button that does the
+//! (`crate::keys`), and the action it makes is dispatched like any other, so a key and the button that does the
 //! same thing go through one path, and `Event::KeyHandled` says the key was the editor's, so a front end keeps it from the
 //! browser in the same dispatch.
 
@@ -7,7 +7,7 @@ use crate::app::App;
 use crate::document::text_edit::selected_text;
 use crate::effect::Effect;
 use crate::event::Event;
-use crate::rules::keys::{Makes, decide};
+use crate::keys::{Makes, decide};
 use meldframe_app_model::{Action, KeyInput, OverlayOp, PointerInput, TextEditOp};
 
 /// When a key that made an action was the editor's.
