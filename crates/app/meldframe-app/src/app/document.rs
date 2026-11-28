@@ -4,8 +4,8 @@ use crate::parts::document::{
     Variant, apply_all, check_room, code, edit_text, make_variant, move_by, move_to, new_node,
     preset_node, validate,
 };
-use crate::parts::manage::Target;
 use crate::parts::touched::render_set;
+use crate::variables::manage::Target;
 use crate::{action::Action, app::App, effect::Effect, state::Tool};
 use meldframe_app_model::{ManageOp, TextEditOp, TypedText};
 use meldframe_check::ApplyError;

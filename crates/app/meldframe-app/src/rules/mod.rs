@@ -16,7 +16,6 @@ pub mod jobs;
 pub mod keys;
 pub mod level;
 pub mod link;
-pub mod modes;
 pub mod multi;
 pub mod palette;
 pub mod png;

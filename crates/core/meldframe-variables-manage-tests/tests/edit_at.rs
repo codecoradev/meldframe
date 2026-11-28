@@ -4,7 +4,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_app::rules::modes::{EditRefusal, check_edit, check_edit_at};
+use meldframe_app::variables::modes::{EditRefusal, check_edit, check_edit_at};
 use meldframe_protocol::{Command, Node, Variables};
 use serde_json::json;
 
