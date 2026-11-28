@@ -8,6 +8,7 @@ use meldframe_app::{Action, Event, ManageOp, NameError, NameWarning, VariableEnt
 use meldframe_protocol::Command;
 use serde_json::json;
 
+#[path = "manage_common/mod.rs"]
 mod common;
 use common::*;
 

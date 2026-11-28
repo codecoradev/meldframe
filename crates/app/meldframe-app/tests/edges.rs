@@ -10,6 +10,7 @@ use meldframe_app::variables::modes::check_group;
 use meldframe_protocol::{Bind, Command, NodePatch};
 use serde_json::json;
 
+#[path = "manage_common/mod.rs"]
 mod common;
 use common::*;
 

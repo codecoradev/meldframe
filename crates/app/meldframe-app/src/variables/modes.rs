@@ -88,7 +88,7 @@ pub fn check_edit_at(
 ///
 /// It is `pub` because a test crate calls it. For a plan made from a file that loaded it holds by
 /// construction, so it is a guard that keeps a plan which would fail late from applying its first half; it is tested
-/// directly (`meldframe-variables-manage-tests`, `edges.rs`).
+/// directly (`tests/edges.rs`).
 pub fn check_group(
     nodes: &[Node],
     vars: &Variables,

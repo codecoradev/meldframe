@@ -4,7 +4,7 @@ import { nameError, renamedWords } from './manage';
 import { RENAME_HINT, isEditing, movedWords, renameHint, renameNote } from './rename';
 
 // What a rename is checked against, which text is no change, what a save sends and what happens to a field when another actor
-// changes or removes its target are the app layer's (crates/core/meldframe-variables-manage-tests, manage_rename.rs); these are the words.
+// changes or removes its target are the app layer's (crates/app/meldframe-app/tests, manage_rename.rs); these are the words.
 describe('the words of a rename', () => {
   it('say what was renamed to what, the names as they are drawn', () => {
     expect(renamedWords({ entity: 'variable', from: 'color/bg', to: 'color/page' })).toBe('Renamed “color/bg” to “color/page”.');

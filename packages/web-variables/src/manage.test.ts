@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { MAX_COLLECTIONS, MAX_MODES, MAX_VARIABLES, NOTE_CLASS, addNote, collectionSummary, count, nameError, nameWarning, partial, reactTo, removalKey, removalWords, renamedWords, settle, typed } from './manage';
 
 // The rules of the manage view (the checks of a name, what a removal detaches, the rename flow) are the app layer's and are
-// tested there (crates/core/meldframe-variables-manage-tests); these are the words each code and number is given.
+// tested there (crates/app/meldframe-app/tests: create.rs, remove.rs, manage_*.rs); these are the words each code and number is given.
 const limits: ManageLimits = { nameMax: 256, modeNameMax: 64, collections: 32, modes: 16, variables: 5000 };
 const row = (over: Partial<VariableRow> = {}): VariableRow => ({ id: 'v1', name: 'color/bg', type: 'color', values: [], usedBy: 2, binds: [], ...over });
 const col = (over: Partial<CollectionRow> = {}): CollectionRow => ({ id: 'c1', name: 'theme', modes: [{ id: 'm1', name: 'light' }], active: 'm1', matched: 2, variables: [row(), row({ id: 'v2', usedBy: 0 })], ...over });

@@ -10,6 +10,7 @@ use meldframe_module::RiskTier;
 use meldframe_protocol::{Bind, Command, NodePatch, Value, VarType};
 use serde_json::json;
 
+#[path = "manage_common/mod.rs"]
 mod common;
 use common::*;
 
