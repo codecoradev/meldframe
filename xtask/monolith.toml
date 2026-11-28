@@ -172,7 +172,7 @@ fns = [
     "crates/integrations/meldframe-http/src/activity/tool.rs::call",
     "crates/integrations/meldframe-http/src/review.rs::call",
 ]
-reason = "audit D12: one adapter module in the merged http crate (#315)"
+reason = "audit D12: the `Extra::call` method of two tools, which answer with the same `Fail` tuple; the trait signature forces a body in each tool, so one definition needs a macro or a blanket trait (owner decision, docs/crate-merge-plan.md)"
 
 [[allow_copy]]
 fns = [
@@ -180,7 +180,7 @@ fns = [
     "crates/integrations/meldframe-http/src/export.rs::call",
     "crates/integrations/meldframe-http/src/variables_import.rs::call",
 ]
-reason = "audit D12: one adapter module in the merged http crate (#315)"
+reason = "audit D12: the `Extra::call` method of three tools, each a one-line delegation to its `run`; the trait signature forces a body in each tool, so one definition needs a macro or a blanket trait (owner decision, docs/crate-merge-plan.md)"
 
 # MM4: files that write a character of the `hidden_text` set themselves today. Two are not checks.
 [allow_shared.hidden_text]
