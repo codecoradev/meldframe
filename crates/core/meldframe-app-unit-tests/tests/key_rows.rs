@@ -8,8 +8,8 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod common;
 use common::keys::*;
 use common::*;
+use meldframe_app::rules::keys::{Combo, Held, Makes, TABLE};
 use meldframe_app::{Action, App, Direction, Effect, Modifiers, Overlay, OverlayOp};
-use meldframe_app_rules::keys::{Combo, Held, Makes, TABLE};
 use serde_json::json;
 
 #[test]

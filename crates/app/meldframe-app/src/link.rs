@@ -11,7 +11,7 @@ use crate::state::Connection;
 use meldframe_app_rules::subscribe::SubscribeRefusal;
 use meldframe_protocol::Doc;
 
-pub use meldframe_app_rules::link::{ATTEMPT_MS, SILENT_MS};
+pub use crate::rules::link::{ATTEMPT_MS, SILENT_MS};
 
 impl App {
     /// Open the connection for the first time.

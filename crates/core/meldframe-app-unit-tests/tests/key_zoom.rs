@@ -5,8 +5,8 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
+use meldframe_app::rules::keys::{Makes, decide};
 use meldframe_app::{KeyFocus, KeyInput, Modifiers, ZoomCommand};
-use meldframe_app_rules::keys::{Makes, decide};
 
 fn input(key: &str, code: &str, m: Modifiers) -> KeyInput {
     KeyInput {

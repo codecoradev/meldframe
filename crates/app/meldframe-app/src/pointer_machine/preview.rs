@@ -2,9 +2,9 @@
 
 use crate::rules::draw::DrawPreview;
 use crate::rules::drop::Slot;
+use crate::rules::handle::ResizePreview;
 use crate::rules::multi::Preview;
 use meldframe_app_model::{CreateKind, Handle, Point, PointerGesture};
-use meldframe_app_rules::handle::ResizePreview;
 use meldframe_layout::Rect;
 use serde::Serialize;
 

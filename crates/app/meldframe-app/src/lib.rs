@@ -85,7 +85,6 @@ pub use meldframe_app_model::{KeyFocus, KeyInput, Modifiers};
 pub use meldframe_app_model::{
     PointerButton, PointerCursor, PointerGesture, PointerInput, PointerPhase, PointerState,
 };
-pub use meldframe_app_rules::handle::ResizePreview;
 pub use meldframe_layout::{StubMeasurer, TextMeasurer};
 pub use meldframe_protocol::{ImageFit, VarType};
 pub use meldframe_sync::LoadError;
@@ -94,5 +93,6 @@ pub use pointer_machine::PointerPreview;
 pub use rules::canvas::MeasurerBox;
 pub use rules::draw::DrawPreview;
 pub use rules::drop::Slot as DropSlot;
+pub use rules::handle::ResizePreview;
 pub use rules::multi::Preview as DropPreview;
 pub use rules::palette::{Entry as PaletteEntry, KeyResult as PaletteKeyResult, Run as PaletteRun};

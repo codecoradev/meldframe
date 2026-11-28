@@ -24,4 +24,4 @@ pub(crate) fn op_key(raw: &str) -> String {
     identifier(raw, MAX_KEY, MAX_KEY_BYTES)
 }
 
-pub(crate) use meldframe_app_rules::code::code;
+pub(crate) use crate::rules::code::code;

@@ -11,11 +11,6 @@
 //! as a number. The state machine that owns the state, the replica and the events stays in `meldframe-app`, and calls
 //! these.
 
-pub mod code;
-pub mod handle;
-pub mod jobs;
-pub mod keys;
-pub mod link;
 pub mod raster;
 pub mod resize;
 pub mod subscribe;
