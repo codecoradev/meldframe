@@ -6,7 +6,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_app::parts::answers::action_of;
+use meldframe_app::answers::action_of;
 use meldframe_app::{Action, App, CheckpointRequest, CheckpointsStatus, Event, Frame};
 use meldframe_app_model::Wire;
 use serde_json::{Value, json};

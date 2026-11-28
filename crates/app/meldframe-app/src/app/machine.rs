@@ -1,5 +1,6 @@
 //! The state machine: one action in, state changes, events and effects out, with no I/O, clock or randomness.
 
+use crate::answers::action_of;
 use crate::document::commands::{history_of, out_ops};
 use crate::document::level::{self, Level};
 use crate::document::selection::toggled;
@@ -7,7 +8,6 @@ use crate::export::png::{Rasters, one_export_event};
 use crate::layout::canvas::CanvasLayout;
 use crate::link::retry::Retries;
 use crate::link::timing::Link;
-use crate::parts::answers::action_of;
 use crate::pointer_machine::Machine;
 use crate::properties::values::selected_properties;
 use crate::review::checkpoints::Checkpoints;
@@ -149,7 +149,7 @@ impl App {
     /// Applies one action and returns the work the shell has to do. The same actions in the same order
     /// always give the same state, events and effects.
     pub fn dispatch(&mut self, action: Action) -> Vec<Effect> {
-        // A raw answer or frame is checked here and carried on as the action it stands for (`crate::parts::answers`).
+        // A raw answer or frame is checked here and carried on as the action it stands for (`crate::answers`).
         if let Action::Wire { wire } = action {
             return action_of(wire).map_or_else(Vec::new, |a| self.dispatch(a));
         }
