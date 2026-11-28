@@ -16,9 +16,9 @@ use super::reviewers::Reviewers;
 use super::route::Routed;
 use super::service::Publish;
 use super::wire::{frame, row};
-use crate::adapter::now_ms;
+use crate::adapter::{Fail, now_ms};
 use crate::mcp::Reader;
-use crate::{Reply, Shared, bearer, peer, valid_file};
+use crate::{Shared, bearer, peer, valid_file};
 use activity_store::ActivityError;
 use axum::extract::{Path, Request, State};
 use axum::{Json, body::Body, http::StatusCode, response::IntoResponse};
@@ -88,39 +88,6 @@ impl Setter {
         let (reader, w, file) = (self.reader.clone(), who.clone(), file.to_owned());
         let job = move || reader.record(&w, REVIEW_TOOL, &file, code.as_deref());
         let _ = shared.blocking(who, job).await;
-    }
-}
-
-/// A failed call: the status, the stable code and the JSON body.
-struct Fail {
-    status: StatusCode,
-    code: String,
-    body: Value,
-}
-
-impl Fail {
-    fn new(status: StatusCode, code: &str, message: &str, retryable: bool) -> Self {
-        let error = json!({"code": code, "message": message, "retryable": retryable});
-        Fail {
-            status,
-            code: code.to_owned(),
-            body: json!({"error": error}),
-        }
-    }
-
-    fn invalid(message: &str) -> Self {
-        Self::new(StatusCode::BAD_REQUEST, "invalid", message, false)
-    }
-}
-
-impl From<Reply> for Fail {
-    fn from(r: Reply) -> Self {
-        let code = r.body["error"]["code"].as_str().unwrap_or("internal");
-        Fail {
-            status: r.status,
-            code: code.to_owned(),
-            body: r.body,
-        }
     }
 }
 

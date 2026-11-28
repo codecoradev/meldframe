@@ -21,6 +21,7 @@
 use super::state::{StateCache, state};
 use super::wire::row;
 use super::{CREATE_TOOL, Checkpoints, Gate};
+use crate::adapter::Fail;
 use crate::{Reply, Shared, bearer, peer, valid_file};
 use axum::extract::{Path, Request, State};
 use axum::routing::get;
@@ -70,39 +71,6 @@ pub(crate) fn routes(shared: Arc<Shared>, checkpoints: Arc<Checkpoints>, gate: G
         .route("/v1/files/{file}/checkpoints", get(list).post(create))
         .route("/v1/files/{file}/checkpoints/{n}/state", get(state))
         .with_state(Arc::new(routed))
-}
-
-/// A failed call: the status, the stable code and the JSON body.
-pub(crate) struct Fail {
-    pub(crate) status: StatusCode,
-    pub(crate) code: String,
-    pub(crate) body: Value,
-}
-
-impl Fail {
-    pub(crate) fn new(status: StatusCode, code: &str, message: &str, retryable: bool) -> Self {
-        let error = json!({"code": code, "message": message, "retryable": retryable});
-        Fail {
-            status,
-            code: code.to_owned(),
-            body: json!({"error": error}),
-        }
-    }
-
-    pub(crate) fn invalid(message: &str) -> Self {
-        Self::new(StatusCode::BAD_REQUEST, "invalid", message, false)
-    }
-}
-
-impl From<Reply> for Fail {
-    fn from(r: Reply) -> Self {
-        let code = r.body["error"]["code"].as_str().unwrap_or("internal");
-        Fail {
-            status: r.status,
-            code: code.to_owned(),
-            body: r.body,
-        }
-    }
 }
 
 impl From<CheckpointError> for Fail {
