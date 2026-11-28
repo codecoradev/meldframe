@@ -19,7 +19,6 @@ mod variables;
 
 pub use extra::{Extra, ExtraCall};
 pub use hash::fnv1a;
-pub use listing::change_tool_listing;
 pub use meldframe_mcp_defs::{MAX_BATCH, MAX_KEY, TOOLS, ToolDef, check_key, key_schema};
 pub use module::McpModule;
 pub use reader::{Conflict, FileView, Reader};
