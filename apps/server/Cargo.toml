@@ -38,7 +38,7 @@ variant = ["mcp", "meldframe-http/variant"]
 
 # Batch headers and the note of apply_commands (E5.1, ADR-0021): numbered batches kept beside the log, in memory or in
 # Postgres. Without it a call with a note is refused as invalid; it is an MCP argument, so it needs `mcp`.
-activity = ["mcp", "dep:activity-store", "dep:meldframe-http-activity"]
+activity = ["mcp", "dep:activity-store", "meldframe-http/activity"]
 
 # Checkpoints kept by the server (E5.3, ADR-0023): a run start taken when an agent's write starts a run, in memory or in
 # Postgres with the files, the list and create routes and the live frame. Left out, there is no run sink, no route and
@@ -63,7 +63,6 @@ export = { path = "../../crates/features/export/export", optional = true }
 variables-import = { path = "../../crates/features/variables-import/variables-import", optional = true }
 html-import = { path = "../../crates/features/html-import/html-import", optional = true }
 activity-store = { path = "../../crates/features/activity/activity-store", optional = true }
-meldframe-http-activity = { path = "../../crates/integrations/meldframe-http-activity", optional = true }
 checkpoint-store = { path = "../../crates/features/activity/checkpoint-store", optional = true }
 meldframe-http-checkpoints = { path = "../../crates/integrations/meldframe-http-checkpoints", optional = true }
 meldframe-protocol = { path = "../../crates/core/meldframe-protocol" }

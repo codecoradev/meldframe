@@ -62,11 +62,11 @@ fn regenerate() {
     );
     let gb = server
         .registry()
-        .agent_tool(meldframe_http_activity::TOOL)
+        .agent_tool(meldframe_http::activity::TOOL)
         .unwrap();
     tools.push(
         json!({"name": gb.name, "tier": gb.tier.as_str(), "description": gb.description,
-        "inputSchema": meldframe_http_activity::input_schema()}),
+        "inputSchema": meldframe_http::activity::input_schema()}),
     );
     let doc = json!({"batchLimit": meldframe_http::mcp::MAX_BATCH, "tools": tools});
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/mcp-tools.json");

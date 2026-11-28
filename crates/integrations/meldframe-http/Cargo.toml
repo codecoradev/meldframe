@@ -26,6 +26,8 @@ assets = ["mcp", "dep:assets", "dep:base64", "dep:futures-util"]
 html-import = ["mcp", "dep:html-import", "dep:meldframe-core", "dep:meldframe-variant", "dep:meldframe-layout", "dep:meldframe-check"]
 # The capture tool, the hook on the live sockets and the upload route (E1.7): the `capture` module. It is an MCP tool, so it needs `mcp`.
 capture = ["mcp", "dep:capture", "dep:base64", "dep:futures-util", "dep:getrandom"]
+# The batch headers, the list and review routes and the get_batches tool (E5.1, ADR-0021): the `activity` module. It is an MCP tool, so it needs `mcp`.
+activity = ["mcp", "dep:activity-store", "dep:serde_urlencoded"]
 
 [dependencies]
 meldframe-activity = { path = "../../core/meldframe-activity" }
@@ -46,6 +48,7 @@ variables-import = { path = "../../features/variables-import/variables-import", 
 assets = { path = "../../features/assets/assets", optional = true }
 html-import = { path = "../../features/html-import/html-import", optional = true }
 capture = { path = "../../features/capture/capture", optional = true }
+activity-store = { path = "../../features/activity/activity-store", optional = true }
 meldframe-module = { path = "../../core/meldframe-module", optional = true }
 meldframe-mcp-defs = { path = "../../core/meldframe-mcp-defs" }
 meldframe-text = { path = "../../core/meldframe-text" }
@@ -54,6 +57,7 @@ axum = { version = "0.8", default-features = false, features = ["http1", "json",
 base64 = { version = "0.22", optional = true }
 futures-util = { version = "0.3", default-features = false, optional = true }
 getrandom = { version = "0.3", optional = true }
+serde_urlencoded = { version = "0.7", optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }

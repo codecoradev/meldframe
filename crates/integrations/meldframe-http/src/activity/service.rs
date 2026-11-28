@@ -1,13 +1,13 @@
 //! [`Activity`], the one constructor of the activity panel's server side, and the publisher of its live frame.
 
-use crate::reviewers::Reviewers;
-use crate::sink::Sink;
-use crate::{review, route};
+use super::reviewers::Reviewers;
+use super::sink::Sink;
+use super::{review, route};
+use crate::Shared;
+use crate::mcp::Reader;
 use activity_store::BatchStore;
 use meldframe_activity::BatchSink;
 use meldframe_host::Principal;
-use meldframe_http::Shared;
-use meldframe_http::mcp::Reader;
 use meldframe_module::Policy;
 use meldframe_protocol::ServerMsg;
 use std::sync::Arc;

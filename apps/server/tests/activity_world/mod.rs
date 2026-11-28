@@ -7,9 +7,9 @@ mod common;
 pub use activity_store::{BatchStore, MemoryBatches, Query};
 pub use common::*;
 use meldframe_host::{Accepted, Op, Principal};
+use meldframe_http::activity::{Activity, Publish};
 use meldframe_http::mcp::{McpConfig, Reader};
 use meldframe_http::{Config, DevTokens, Failure, Guard, Submitter};
-use meldframe_http_activity::{Activity, Publish};
 pub use meldframe_module::Policy;
 use meldframe_server::{Server, SharedServer};
 use serde_json::{Value, json};
@@ -223,7 +223,7 @@ pub async fn start_review(
     keep_notes: bool,
     deny_applied: bool,
     batches: Option<Option<Policy>>,
-    review: Option<(meldframe_http_activity::Reviewers, Option<Policy>)>,
+    review: Option<(meldframe_http::activity::Reviewers, Option<Policy>)>,
 ) -> World {
     let server = Arc::new(SharedServer::new(Server::assemble()));
     let slow = Arc::new(Slow {
@@ -261,7 +261,7 @@ pub async fn start_review(
         app = app.merge(activity.routes(state.clone()));
     }
     let extra = batches.and_then(|policy| {
-        meldframe_http_activity::tool(state.clone(), Arc::new(Tamper(store.clone())), policy)
+        meldframe_http::activity::tool(state.clone(), Arc::new(Tamper(store.clone())), policy)
     });
     let mcp = McpConfig {
         extra: extra.into_iter().collect(),

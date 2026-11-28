@@ -8,9 +8,9 @@
 mod common;
 pub use activity_store::{BatchStore, MemoryBatches, Query};
 pub use common::*;
+use meldframe_http::activity::Activity;
 use meldframe_http::mcp::McpConfig;
 use meldframe_http::{DevTokens, Shared};
-use meldframe_http_activity::Activity;
 pub use meldframe_module::Policy;
 use meldframe_server::{Server, SharedServer};
 use serde_json::{Value, json};

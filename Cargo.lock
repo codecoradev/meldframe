@@ -1412,6 +1412,7 @@ dependencies = [
 name = "meldframe-http"
 version = "0.0.0"
 dependencies = [
+ "activity-store",
  "assets",
  "axum",
  "base64 0.22.1",
@@ -1441,28 +1442,10 @@ dependencies = [
  "rmcp",
  "serde",
  "serde_json",
+ "serde_urlencoded",
  "tokio",
  "tower",
  "variables-import",
-]
-
-[[package]]
-name = "meldframe-http-activity"
-version = "0.0.0"
-dependencies = [
- "activity-store",
- "axum",
- "meldframe-activity",
- "meldframe-host",
- "meldframe-http",
- "meldframe-module",
- "meldframe-protocol",
- "meldframe-text",
- "rmcp",
- "serde",
- "serde_json",
- "serde_urlencoded",
- "tokio",
 ]
 
 [[package]]
@@ -1611,7 +1594,6 @@ dependencies = [
  "meldframe-history",
  "meldframe-host",
  "meldframe-http",
- "meldframe-http-activity",
  "meldframe-http-checkpoints",
  "meldframe-module",
  "meldframe-protocol",

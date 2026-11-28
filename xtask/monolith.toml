@@ -169,42 +169,42 @@ reason = "the same one-command builder in two app-layer crates; goes away when t
 
 [[allow_copy]]
 fns = [
-    "crates/integrations/meldframe-http-activity/src/sink.rs::now_ms",
+    "crates/integrations/meldframe-http/src/activity/sink.rs::now_ms",
     "crates/integrations/meldframe-http-checkpoints/src/lib.rs::now_ms",
 ]
 reason = "audit D12: one adapter module in the merged http crate (#315)"
 
 [[allow_copy]]
 fns = [
-    "crates/integrations/meldframe-http-activity/src/review.rs::from",
+    "crates/integrations/meldframe-http/src/activity/review.rs::from",
     "crates/integrations/meldframe-http-checkpoints/src/routes.rs::from",
 ]
 reason = "audit D12: one adapter module in the merged http crate (#315)"
 
 [[allow_copy]]
 fns = [
-    "crates/integrations/meldframe-http-activity/src/review.rs::invalid",
+    "crates/integrations/meldframe-http/src/activity/review.rs::invalid",
     "crates/integrations/meldframe-http-checkpoints/src/routes.rs::invalid",
 ]
 reason = "audit D12: one adapter module in the merged http crate (#315)"
 
 [[allow_copy]]
 fns = [
-    "crates/integrations/meldframe-http-activity/src/review.rs::new",
+    "crates/integrations/meldframe-http/src/activity/review.rs::new",
     "crates/integrations/meldframe-http-checkpoints/src/routes.rs::new",
 ]
 reason = "audit D12: one adapter module in the merged http crate (#315)"
 
 [[allow_copy]]
 fns = [
-    "crates/integrations/meldframe-http-activity/src/tool.rs::call",
+    "crates/integrations/meldframe-http/src/activity/tool.rs::call",
     "crates/integrations/meldframe-http/src/review.rs::call",
 ]
 reason = "audit D12: one adapter module in the merged http crate (#315)"
 
 [[allow_copy]]
 fns = [
-    "crates/integrations/meldframe-http-activity/src/tool.rs::tool",
+    "crates/integrations/meldframe-http/src/activity/tool.rs::tool",
     "crates/integrations/meldframe-http/src/export.rs::tool",
 ]
 reason = "audit D12: one adapter module in the merged http crate (#315)"
