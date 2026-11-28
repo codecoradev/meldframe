@@ -8,7 +8,7 @@
 use crate::app::App;
 use crate::nudge::{can_nudge, nudge};
 use crate::parts::document::{apply_all, move_by, move_to};
-use crate::parts::properties::Drawn;
+use crate::properties::values::Drawn;
 use crate::rules::arrow::arrow_commands;
 use crate::rules::drop::{Drag, Slot, drop_commands, drop_slot};
 use crate::rules::multi::{DragMany, Preview, drop_many_commands, drop_many_preview, top_nodes};

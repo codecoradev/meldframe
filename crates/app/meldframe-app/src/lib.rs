@@ -14,7 +14,6 @@
 
 mod activity;
 mod app;
-mod assets;
 mod camera;
 mod canvas;
 mod checkpoints;
@@ -34,7 +33,7 @@ mod palette;
 pub mod parts;
 mod pointer;
 pub mod pointer_machine;
-mod props;
+pub mod properties;
 mod raster;
 mod retry;
 mod review;

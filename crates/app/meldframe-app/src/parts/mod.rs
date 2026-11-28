@@ -7,12 +7,7 @@
 
 pub mod answers;
 pub mod document;
-pub mod image;
 pub mod layers;
-pub mod layout;
-pub mod properties;
-pub mod property;
 pub mod selection;
 pub mod text_edit;
 pub mod touched;
-pub mod typed;

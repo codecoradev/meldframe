@@ -2,9 +2,9 @@
 
 use crate::parts::answers::action_of;
 use crate::parts::document::{history_of, out_ops};
-use crate::parts::properties::selected_properties;
 use crate::parts::selection::toggled;
 use crate::pointer_machine::Machine;
+use crate::properties::values::selected_properties;
 use crate::rules::canvas::CanvasLayout;
 use crate::rules::checkpoints::Checkpoints;
 use crate::rules::level::{self, Level};
