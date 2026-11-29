@@ -117,6 +117,29 @@ fn a_well_known_token_after_an_equals_sign_goes_whatever_the_key_is_called() {
 }
 
 #[test]
+fn a_quoted_value_with_an_escaped_quote_goes_whole() {
+    let out = scrub(r#"{"token":"ab\"cd","next":"keep"}"#);
+    assert!(!out.contains("ab") && !out.contains("cd"), "{out:?}");
+    assert!(out.contains("keep"), "the next value stays: {out:?}");
+}
+
+#[test]
+fn a_secret_in_a_json_text_that_is_itself_a_string_goes() {
+    // Logged payloads are often JSON inside a JSON string, so the quotes around the key and the value are escaped.
+    for text in [
+        r#"{\"token\":\"abc123secretvalue\"}"#,
+        r#"payload: "{\"password\": \"hunter2hunter2\", \"user\": \"anna\"}""#,
+    ] {
+        let out = scrub(text);
+        assert!(
+            !out.contains("abc123secretvalue") && !out.contains("hunter2hunter2"),
+            "{out:?}"
+        );
+    }
+    assert!(scrub(r#"{\"user\":\"anna\"}"#).contains("anna"));
+}
+
+#[test]
 fn a_base64_text_with_padding_goes_whole() {
     let secret = "Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZg==";
     gone(&format!("blob={secret} end"), secret);
