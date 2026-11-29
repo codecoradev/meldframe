@@ -9,12 +9,14 @@
 // Without MELDFRAME_SERVER_BIN it prints SKIPPED and exits 0; MELDFRAME_REQUIRE_SERVER=1 makes that a failure. Playwright comes from
 // NODE_PATH. The server runs with an empty environment apart from its own MELDFRAME_* settings, on a free port, files in memory,
 // with two throwaway tokens (the page's actor, `agent:dev`, and another actor). The page is served by serve.mjs with the proxy on,
-// so the page's token is the proxy's: the check also asks that no token is anywhere the page can read.
+// so the page's token is the proxy's: the check also asks that no token is anywhere the page can read. A relay between the proxy and
+// the server (`relayTo`) lets the check swallow the answers of the server and then cut every connection, as a server that dies mid-request
+// does: an op is in flight, the edit behind it is queued, and both must reach the server once and in order after the reconnect.
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { createServer } from 'node:net';
+import { connect, createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -65,6 +67,28 @@ const freePort = () =>
             s.close(() => resolve(port));
         });
     });
+/**
+ * A TCP relay in front of the server. `mode`: 'pass'; 'swallow' (the server gets what the page sends, nothing comes back, and
+ * when the server closes the page's side closes: a server that applied an op and died before it answered); 'hold' (the same, but
+ * the page's side stays open and silent until `cut()`); 'drop' (a connection is closed as soon as it is made); 'refuse' (the same for
+ * a new connection, while the open ones go on: the live socket is fine and every request fails). `cut()` closes every
+ * connection that is open.
+ */
+function relayTo(target) {
+    const open = new Set();
+    const relay = { mode: 'pass', cut: () => open.forEach((c) => c.destroy()) };
+    relay.server = createServer((client) => {
+        if (relay.mode === 'drop' || relay.mode === 'refuse') return void client.destroy();
+        const server = connect(target, '127.0.0.1');
+        open.add(client).add(server);
+        const forget = () => [client, server].forEach((c) => (c.destroy(), open.delete(c)));
+        client.on('data', (d) => relay.mode !== 'drop' && server.write(d));
+        server.on('data', (d) => relay.mode === 'pass' && client.write(d));
+        client.on('error', forget).on('close', forget);
+        server.on('error', () => relay.mode !== 'hold' && forget()).on('close', () => relay.mode !== 'hold' && forget());
+    });
+    return new Promise((resolve) => relay.server.listen(0, '127.0.0.1', () => resolve(Object.assign(relay, { port: relay.server.address().port }))));
+}
 const port = await freePort();
 const assets = mkdtempSync(join(tmpdir(), 'webrune-e2e-'));
 const upstream = `http://127.0.0.1:${port}`;
@@ -90,6 +114,8 @@ const nodeOf = async (file, id) => (await rest(pageToken, 'GET', `/v1/files/${fi
 const file = `e2e_${hex().slice(0, 12)}`;
 let web;
 let browser;
+let relay;
+let observer;
 try {
     await until('the server', async () => (await fetch(`${upstream}/v1/health`).catch(() => null))?.ok);
 
@@ -98,7 +124,16 @@ try {
     const seeded = await apply(otherToken, file, scene.nodes.map((node, i) => ({ key: `seed-${i}`, command: { type: 'addNode', node } })));
     check(seeded.status === 200, 'the server took the seed ops of the other actor', JSON.stringify(seeded));
 
-    web = await serve(dir, 0, { target: upstream, token: pageToken });
+    relay = await relayTo(port);
+    const viaRelay = `http://127.0.0.1:${relay.port}`;
+    web = await serve(dir, 0, { target: viaRelay, token: pageToken });
+    // Everything the server logs, in order, as another actor sees it: what the page's ops came to, and how many times.
+    const events = [];
+    observer = new WebSocket(`${upstream.replace('http', 'ws')}/v1/live/${file}?after=0`, { headers: { authorization: `Bearer ${otherToken}` } });
+    observer.onmessage = (m) => {
+        const frame = JSON.parse(String(m.data));
+        if (frame.type === 'event') events.push(frame);
+    };
     const origin = `http://127.0.0.1:${web.address().port}`;
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
@@ -203,7 +238,62 @@ try {
     await until('the second move', async () => (await nodeOf(file, 'r2')).x === x2 + 10, 10000);
     check(true, 'an edit after the reconnect reaches the server');
 
-    // 7. The page never held a token.
+    // 7. The server dies with an op in flight, twice over. Neither edit may be lost, repeated or reordered: after the reconnect the server
+    // holds both, once each, A before B (A was applied before the answer was lost, and the app sends it again with its key, which the
+    // server applies once). With the answer lost and the connection kept open the second edit waits behind the first, and a
+    // connection cut then must not let it out; with the answer lost by a close the first request fails at once and the second edit is
+    // made while the page is offline.
+    // And a third time with the live socket healthy and every request refused for longer than the app layer keeps trying a refused op
+    // (its refusal handling gives up and rolls the edit back after three): the page's server says it could not reach the server, which
+    // is a lost connection, so the edits are kept and sent after the reconnect. Read as refusals they would be gone.
+    for (const kind of ['hold', 'close', 'refuse']) {
+        const base = (await nodeOf(file, 'r2')).x;
+        const mark = events.length;
+        if (kind === 'refuse') {
+            relay.mode = 'refuse';
+            await press('move');
+            await sleep(1000);
+            await press('move');
+            await sleep(14000);
+            check((await nodeOf(file, 'r2')).x === base, `${kind}: nothing reached the server while every request was refused`);
+            relay.mode = 'pass';
+            await until(`${kind}: Connected after the server came back`, async () => (await status()) === 'Connected', 60000);
+            await until(`${kind}: both edits reached the server`, async () => (await nodeOf(file, 'r2')).x === base + 20, 30000);
+            await sleep(1000);
+            const kept = events.slice(mark).filter((e) => e.actor === PAGE_ACTOR);
+            const text = JSON.stringify(kept.map((e) => [e.key, e.command.patch]));
+            check(kept.length === 2 && kept[0].command.patch.x === base + 10 && kept[1].command.patch.x === base + 20, `${kind}: the server logged both edits once, in order (x +10, then +20)`, text);
+            continue;
+        }
+        relay.mode = kind === 'hold' ? 'hold' : 'swallow';
+        await press('move');
+        await until(`${kind}: the first edit reached the server`, async () => (await nodeOf(file, 'r2')).x === base + 10, 10000);
+        if (kind === 'hold') {
+            await press('move'); // its answer is held: this edit waits behind it
+            await sleep(500);
+            check((await nodeOf(file, 'r2')).x === base + 10, `${kind}: the second edit waits behind the first, whose answer has not come`);
+        }
+        outage = true;
+        relay.cut();
+        relay.mode = 'drop';
+        for (const ws of sockets.splice(0)) ws.close({ code: 1006 });
+        await until(`${kind}: the status leaves Connected`, async () => (await status()) !== 'Connected', 15000);
+        if (kind === 'close') await press('move'); // made while the page is offline
+        await sleep(1500);
+        check((await nodeOf(file, 'r2')).x === base + 10, `${kind}: the second edit was not sent while the server was gone`);
+        relay.mode = 'pass';
+        outage = false;
+        await until(`${kind}: Connected after the server came back`, async () => (await status()) === 'Connected', 60000);
+        await until(`${kind}: both edits reached the server`, async () => (await nodeOf(file, 'r2')).x === base + 20, 30000);
+        await sleep(1000);
+        const mine = events.slice(mark).filter((e) => e.actor === PAGE_ACTOR);
+        const shown = JSON.stringify(mine.map((e) => [e.key, e.command.patch]));
+        check(mine.length === 2 && new Set(mine.map((e) => e.key)).size === 2, `${kind}: the server logged each edit of the page once, under its own key`, shown);
+        check(mine[0]?.command.patch?.x === base + 10 && mine[1]?.command.patch?.x === base + 20 && mine[0].seq < mine[1].seq, `${kind}: in the order they were made (x +10, then +20)`, shown);
+        check((await status()) === 'Connected', `${kind}: the page is Connected and shows no refusal`);
+    }
+
+    // 8. The page never held a token.
     const html = await page.evaluate(() => document.documentElement.outerHTML + JSON.stringify({ ...localStorage }) + document.cookie);
     const everything = [html, JSON.stringify(await tree()), ...seen].join('\n');
     check(!everything.includes(pageToken) && !everything.includes(otherToken), 'no token in the page, its storage, its tree, its console or its request headers');
@@ -212,8 +302,8 @@ try {
     if (shot) await page.screenshot({ path: shot });
     check(problems.length === 0, 'no page error and no console error but the socket the test killed', problems.join(' | '));
 
-    // 8. A page whose server holds a token the server does not know: the app shows the refusal and stays off.
-    const bad = await serve(dir, 0, { target: upstream, token: mint('wrong') });
+    // 9. A page whose server holds a token the server does not know: the app shows the refusal and stays off.
+    const bad = await serve(dir, 0, { target: viaRelay, token: mint('wrong') });
     const wrong = await context.newPage();
     await wrong.goto(`http://127.0.0.1:${bad.address().port}/?file=${file}`);
     await wrong.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60000 });
@@ -229,6 +319,9 @@ try {
 } finally {
     await browser?.close();
     web?.close();
+    observer?.close();
+    relay?.cut();
+    relay?.server.close();
     child.kill();
     rmSync(assets, { recursive: true, force: true });
 }
