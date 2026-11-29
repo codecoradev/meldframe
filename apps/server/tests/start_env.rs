@@ -40,6 +40,10 @@ fn a_bad_value_stops_the_start_and_names_the_variable() {
         ("MELDFRAME_WS_IDLE_SECS", ""),
         ("MELDFRAME_SHUTDOWN_SECS", "0"),
         ("MELDFRAME_LIVE_MAX_STREAMS", "many"),
+        ("MELDFRAME_CLIENT_KINDS", "phone"),
+        ("MELDFRAME_CLIENT_KINDS", ""),
+        // A kind for a token that is not listed.
+        ("MELDFRAME_DEV_TOKEN_KINDS", "no-such-token-000000=web"),
     ] {
         let out = start(&[(name, value)]).wait_with_output().unwrap();
         assert_eq!(out.status.code(), Some(1), "{name}={value:?}");

@@ -4,7 +4,7 @@ use axum::{
     http::{HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
 };
-use meldframe_host::{Accepted, Refusal};
+use meldframe_host::{Accepted, AcceptedKinds, ClientKind, Refusal};
 use serde_json::{Value, json};
 use std::time::Duration;
 
@@ -127,6 +127,19 @@ impl Reply {
             401,
             "unauthenticated",
             "send a valid token as `Authorization: Bearer <token>`",
+            false,
+        )
+    }
+
+    /// The credential is valid, but this server does not accept its kind of client (U12).
+    pub(crate) fn client_kind_refused(kind: ClientKind, accepted: AcceptedKinds) -> Self {
+        Self::error(
+            403,
+            "client_kind_refused",
+            &format!(
+                "this server does not accept {kind} clients; it accepts: {}",
+                accepted.names()
+            ),
             false,
         )
     }

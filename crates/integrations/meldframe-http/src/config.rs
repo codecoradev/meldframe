@@ -1,6 +1,7 @@
 //! The limits of the adapter: [`Config`], the sizes, times, counts and budgets a call is held to.
 
 use crate::Shutdown;
+use meldframe_host::AcceptedKinds;
 use meldframe_ratelimit::{Clock, Rate};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -32,6 +33,8 @@ pub struct Config {
     /// Set at shutdown: every WebSocket is then closed with code 1001. Give the same handle to
     /// [`crate::serve_with_shutdown`]; the default is a flag nobody sets.
     pub shutdown: Shutdown,
+    /// The client kinds served (U12); a call whose credential is of another kind is refused `client_kind_refused`.
+    pub client_kinds: AcceptedKinds,
 }
 
 impl std::fmt::Debug for Config {
@@ -67,6 +70,7 @@ impl Default for Config {
                 Arc::new(move || u64::try_from(start.elapsed().as_millis()).unwrap_or(u64::MAX))
             },
             shutdown: Shutdown::new(),
+            client_kinds: AcceptedKinds::all(),
         }
     }
 }

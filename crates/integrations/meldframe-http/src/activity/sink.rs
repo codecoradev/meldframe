@@ -29,10 +29,7 @@ impl BatchSink for Sink {
         call: &BatchCall,
         done: Option<&[(u64, bool)]>,
     ) -> Option<Marked> {
-        let principal = Principal {
-            workspace: workspace.to_owned(),
-            actor: actor.to_owned(),
-        };
+        let principal = Principal::new(workspace, actor);
         let seen: Vec<(u64, bool)> = match done {
             Some(d) => d.to_vec(),
             None => {
