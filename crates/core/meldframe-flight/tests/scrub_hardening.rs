@@ -179,21 +179,24 @@ fn text_that_is_not_one_json_value_is_refused_not_scrubbed() {
 }
 
 #[test]
-fn a_value_the_caller_keeps_is_kept_except_for_the_registered_literals() {
+fn a_value_the_caller_keeps_is_not_taken_for_a_token_by_its_length_alone() {
     let mut s = Scrubber::new();
     s.add_literal("hunter2pw");
-    let line = r#"{"run":"run-00000000000000000007","platform":"x86_64-unknown-linux-gnu","note":"hunter2pw x86_64-unknown-linux-gnu0","build":"hunter2pw"}"#;
-    let keep =
-        |key: &str, value: &str| matches!(key, "run" | "platform" | "build") && value.len() <= 40;
+    let line = r#"{"run":"run-00000000000000000007","platform":"x86_64-unknown-linux-gnu","other":"x86_64-unknown-linux-gnu","build":"hunter2pw","leak":"mf_dev_0123456789abcdef0123456789abcdef"}"#;
+    let keep = |key: &str, _: &str| matches!(key, "run" | "platform" | "build" | "leak");
     let out = s.scrub_json_line(line, &keep).expect("json");
     let v: Value = serde_json::from_str(&out).expect("json");
     assert_eq!(v["run"], "run-00000000000000000007");
     assert_eq!(v["platform"], "x86_64-unknown-linux-gnu");
     assert_eq!(
-        v["build"], REDACTED,
-        "a literal goes even from a kept value"
+        v["other"], REDACTED,
+        "a value that is not kept is read by every rule"
     );
-    assert!(!v["note"].as_str().expect("note").contains("hunter2pw"));
+    assert_eq!(v["build"], REDACTED, "a literal goes from a kept value");
+    assert_eq!(
+        v["leak"], REDACTED,
+        "a prefix of a credential goes from a kept value"
+    );
 }
 
 #[test]

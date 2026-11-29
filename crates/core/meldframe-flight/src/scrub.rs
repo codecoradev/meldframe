@@ -62,6 +62,16 @@ impl Scrubber {
         pass(&out, scrub_shape::ranges)
     }
 
+    /// Like [`Scrubber::scrub`] for a value of a fixed form that the program wrote (a run id, a platform): every rule but
+    /// the two that take any 24 letters and digits for a token. A prefix of a credential, a long hexadecimal run and
+    /// the rest still go.
+    pub fn scrub_known_form(&self, text: &str) -> String {
+        let out = self.literals_only(text);
+        let out = pass(&out, scrub_keys::ranges);
+        let out = pass(&out, scrub_url::ranges).replace(&format!("{REDACTED}{REDACTED}"), REDACTED);
+        pass(&out, scrub_shape::ranges_known_form)
+    }
+
     /// `text` with only the registered literals removed (for a value the caller knows is of a fixed, safe form).
     pub fn literals_only(&self, text: &str) -> String {
         let mut out = text.to_owned();

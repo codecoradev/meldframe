@@ -17,9 +17,9 @@ impl Scrubber {
     ///
     /// - A string under a key that names a secret (`token`, `client_secret`, `Cookie`) is replaced whole.
     /// - `keep(key, value)` is asked for each other string with its innermost key (the key of the array, for an element
-    ///   of one): a value it accepts is left as it is, except for the registered literals, which go from it too. It
-    ///   is for the values of a closed list of fields that the program wrote and checked (a run id, a platform), which a
-    ///   scan for token shapes would take for tokens.
+    ///   of one): a value it accepts is scrubbed with [`Scrubber::scrub_known_form`], which does not take any 24 letters
+    ///   and digits for a token. It is for the values of a closed list of fields that the program wrote and checked
+    ///   (a run id, a platform), which that rule would take for tokens; a prefix of a credential in one still goes.
     /// - A number, a boolean, a null and every key are untouched: a count under a key named `secrets` stays a count. The
     ///   keys are not read at all (a key that is itself a secret is outside what this does).
     /// - The key order is the order of `serde_json`'s map (sorted), which is the order the recorder writes.
@@ -45,7 +45,7 @@ impl Scrubber {
         match value {
             Value::String(s) => {
                 *s = if keep(key, s) {
-                    self.literals_only(s)
+                    self.scrub_known_form(s)
                 } else {
                     self.scrub(s)
                 };

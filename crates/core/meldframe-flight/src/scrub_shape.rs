@@ -36,7 +36,20 @@ fn is_separator(b: u8) -> bool {
     matches!(b, b'/' | b'.')
 }
 
+/// Every rule.
 pub(crate) fn ranges(text: &str) -> Vec<Range<usize>> {
+    read(text, true)
+}
+
+/// Every rule but the two that take a plain run of letters and digits for a token (24 or more of both kinds, and the
+/// mix of a joined span): for a value of a fixed form that the program wrote, such as a run id or a platform, which is
+/// 24 letters and digits and no token. A prefix of a credential, a long hexadecimal run, a web token and a span over
+/// the cap are still taken.
+pub(crate) fn ranges_known_form(text: &str) -> Vec<Range<usize>> {
+    read(text, false)
+}
+
+fn read(text: &str, plain: bool) -> Vec<Range<usize>> {
     let bytes = text.as_bytes();
     let mut out = Vec::new();
     let mut i = 0;
@@ -49,13 +62,13 @@ pub(crate) fn ranges(text: &str) -> Vec<Range<usize>> {
         while i < bytes.len() && is_span_byte(bytes[i]) {
             i += 1;
         }
-        span(text, start..i, &mut out);
+        span(text, start..i, plain, &mut out);
     }
     out
 }
 
 /// Reads one span: `range` is a maximal run of span bytes.
-fn span(text: &str, range: Range<usize>, out: &mut Vec<Range<usize>>) {
+fn span(text: &str, range: Range<usize>, plain: bool, out: &mut Vec<Range<usize>>) {
     let bytes = text.as_bytes();
     let pad = |end: usize| bytes[end..].iter().take_while(|b| **b == b'=').count();
     if range.len() > MAX_SPAN {
@@ -80,14 +93,14 @@ fn span(text: &str, range: Range<usize>, out: &mut Vec<Range<usize>>) {
     for piece in trimmed.split(['/', '.']) {
         if !piece.is_empty() {
             pieces += 1;
-            if shaped(piece) {
+            if shaped(piece, plain) {
                 let end = at + piece.len();
                 out.push(at..end + if end == range.end { pad(end) } else { 0 });
             }
         }
         at += piece.len() + 1;
     }
-    if pieces > 1 && joined(trimmed) {
+    if plain && pieces > 1 && joined(trimmed) {
         out.push(start..end + if tail == 0 { pad(end) } else { 0 });
     }
 }
@@ -98,7 +111,7 @@ fn has_prefix(s: &str, prefix: &str) -> bool {
         .is_some_and(|head| head.eq_ignore_ascii_case(prefix.as_bytes()))
 }
 
-fn shaped(piece: &str) -> bool {
+fn shaped(piece: &str, plain: bool) -> bool {
     if PREFIXES
         .iter()
         .any(|(p, min)| has_prefix(piece, p) && piece.len() >= *min)
@@ -107,7 +120,7 @@ fn shaped(piece: &str) -> bool {
     }
     let letters = piece.bytes().any(|b| b.is_ascii_alphabetic());
     let digits = piece.bytes().any(|b| b.is_ascii_digit());
-    (piece.len() >= MIN_SHAPE && letters && digits)
+    (plain && piece.len() >= MIN_SHAPE && letters && digits)
         || (piece.len() >= MIN_HEX && piece.bytes().all(|b| b.is_ascii_hexdigit()))
 }
 
