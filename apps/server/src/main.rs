@@ -165,6 +165,7 @@ fn serve(
         ws_idle: std::time::Duration::from_secs(settings.ws_idle_secs),
         shutdown: shutdown.clone(),
         client_kinds: settings.client_kinds,
+        min_client_versions: settings.min_client_versions,
         ..Config::default()
     };
     let clock = config.clock.clone();
