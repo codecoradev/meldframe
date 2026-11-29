@@ -36,7 +36,8 @@ pub fn open(scene: &str) -> Result<(), JsError> {
 
 /// Start the shell on a file of the server the page came from: `file` and `actor` are the page address's (`null` is the default of
 /// the desktop; a value that is not a name fails with the reason). The page holds no token: its own server adds it to every
-/// request, so a page opened from a server that does not is refused by the server and the status says so.
+/// request, so a page opened from a server that does not is refused by the server and the status says so. `actor` must be the
+/// token's (see `target`): a different one leaves every op of the page unconfirmed.
 #[wasm_bindgen]
 pub fn open_live(file: Option<String>, actor: Option<String>) -> Result<(), JsError> {
     let target = target(file.as_deref(), actor.as_deref()).map_err(|e| JsError::new(&e))?;

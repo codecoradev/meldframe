@@ -21,11 +21,24 @@ fn an_address_with_no_file_or_actor_is_the_default_of_the_desktop() {
 #[test]
 fn a_name_that_is_not_an_id_is_refused_naming_what_it_was() {
     let long = "a".repeat(MAX_NAME + 1);
-    for bad in ["a/b", "a b", "../x", "é", "a?b=c", "a\nb", long.as_str()] {
+    // A name of only dots is a valid id, but a browser reads `/v1/files/..` (and `%2e%2e`) as the parent path.
+    for bad in [
+        ".",
+        "..",
+        "...",
+        "a/b",
+        "a b",
+        "../x",
+        "é",
+        "a?b=c",
+        "a\nb",
+        long.as_str(),
+    ] {
         let e = target(Some(bad), None).expect_err(bad);
         assert!(e.contains("file"), "{e}");
         let e = target(None, Some(bad)).expect_err(bad);
         assert!(e.contains("actor"), "{e}");
     }
     assert!(target(Some(&"a".repeat(MAX_NAME)), None).is_ok());
+    assert!(target(Some("a.."), None).is_ok() && target(Some(".a"), None).is_ok());
 }
