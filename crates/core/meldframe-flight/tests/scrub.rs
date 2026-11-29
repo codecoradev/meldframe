@@ -102,6 +102,28 @@ fn a_url_in_a_quoted_text_does_not_swallow_what_follows() {
 }
 
 #[test]
+fn a_well_known_token_after_an_equals_sign_goes_whatever_the_key_is_called() {
+    // The key is not named like a secret, so only the shape pass can find the token, and it must see it at its start.
+    for secret in [
+        "ghp_abcdefghijklmnopqrstuvwx",
+        "sk-proj-abcdefghijkl",
+        concat!("xox", "b-1234-abcdef-ghijk"),
+        "mf_abcdefghijklmnopqrst",
+    ] {
+        gone(&format!("note=\"{secret}\" and more"), secret);
+        gone(&format!("failed: id={secret}"), secret);
+        gone(&format!("a=b&c={secret}&d=e"), secret);
+    }
+}
+
+#[test]
+fn a_base64_text_with_padding_goes_whole() {
+    let secret = "Zm9vYmFyYmF6cXV4MTIzNDU2Nzg5MGFiY2RlZg==";
+    gone(&format!("blob={secret} end"), secret);
+    gone(&format!("blob={secret} end"), "==");
+}
+
+#[test]
 fn well_known_credential_shapes_go() {
     for secret in [
         "ghp_abcdefghijklmnopqrstuvwx",

@@ -19,8 +19,10 @@ const PREFIXES: &[(&str, usize)] = &[
     ("eyj", 20),
 ];
 
+/// `=` is not part of a run: `name=ghp_...` is a key and a token, and the prefix rules must see the token at its start.
+/// The padding of a base64 text is added to a run that is taken (see `redact`).
 fn is_run_char(c: char) -> bool {
-    c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '+' | '=')
+    c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '+')
 }
 
 pub(crate) fn redact(text: &str) -> String {
@@ -41,7 +43,9 @@ pub(crate) fn redact(text: &str) -> String {
                         .map_or(text.len(), |n| s + n);
                 }
                 if shaped(&text[s..end]) {
-                    ranges.push(s..end);
+                    // The padding that ends a base64 text goes with it.
+                    let pad = text[end..].bytes().take_while(|b| *b == b'=').count();
+                    ranges.push(s..end + pad);
                 }
                 start = None;
             }
