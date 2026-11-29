@@ -10,8 +10,8 @@
 //!
 //! The [`Scrubber`] is a best-effort filter behind that, not a proof. It is not promised to find: a secret that has no
 //! known prefix, no long mixed run of letters and digits and no secret-named key (`token`, `password`, ...) before it,
-//! such as a short password inside a sentence; an unquoted value that contains a delimiter (`password=hun,ter2pw` loses
-//! only `hun`); a look-alike letter that is not a full-width ASCII form (Cyrillic, circled); the keys of a JSON
+//! such as a short password inside a sentence; an unquoted value that contains a delimiter (a comma inside it ends it
+//! there, and the rest stays); a look-alike letter that is not a full-width ASCII form (Cyrillic, circled); the keys of a JSON
 //! line (only its string values are read); and a secret split by anything other than the hidden characters that are
 //! removed first. It can also take a harmless long identifier with a digit for a token. A caller that knows a value is
 //! secret registers it as a literal ([`Scrubber::add_literal`]), which is exact.
