@@ -4,7 +4,7 @@ use crate::{reply::Reply, shared::Shared, wire::WireOp};
 use axum::{
     body::{Body, to_bytes},
     extract::{ConnectInfo, Path, Request, State},
-    http::{HeaderMap, header},
+    http::header,
     response::{IntoResponse, Response},
 };
 use serde::Deserialize;
@@ -15,17 +15,6 @@ use std::sync::Arc;
 #[serde(deny_unknown_fields)]
 struct Payload {
     ops: Vec<WireOp>,
-}
-
-/// The token of exactly one `Authorization: Bearer <token>` header; the scheme is case-insensitive.
-pub fn bearer(h: &HeaderMap) -> Option<&str> {
-    let mut all = h.get_all(header::AUTHORIZATION).iter();
-    let (Some(v), None) = (all.next(), all.next()) else {
-        return None;
-    };
-    let (scheme, token) = v.to_str().ok()?.split_once(' ')?;
-    let token = token.trim();
-    (scheme.eq_ignore_ascii_case("bearer") && !token.is_empty()).then_some(token)
 }
 
 pub fn peer<T>(req: &axum::http::Request<T>) -> String {
@@ -41,7 +30,7 @@ pub(crate) async fn submit(
 ) -> Response {
     let who = match s
         .client_ok(&peer(&req))
-        .and_then(|()| s.principal(bearer(req.headers())))
+        .and_then(|()| s.principal(req.headers()))
     {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),

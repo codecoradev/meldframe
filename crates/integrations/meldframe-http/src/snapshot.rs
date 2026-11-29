@@ -14,7 +14,7 @@
 //! through [`Shared`]. The principal's workspace comes from its token, so a file of another workspace is
 //! never read, and an unknown file is `not_found` (another workspace's file looks the same).
 
-use crate::{Failure, Reply, Shared, bearer, peer, valid_file};
+use crate::{Failure, Reply, Shared, peer, valid_file};
 use axum::{
     Json, Router,
     body::Body,
@@ -231,7 +231,7 @@ async fn snapshot(
     let who = match s
         .shared
         .client_ok(&peer(&req))
-        .and_then(|()| s.shared.principal(bearer(req.headers())))
+        .and_then(|()| s.shared.principal(req.headers()))
     {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),

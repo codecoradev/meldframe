@@ -18,7 +18,7 @@
 use super::LiveState;
 use super::held::Held;
 use super::hub::{Conn, LiveHub, Opened, Out};
-use crate::{Reply, Slot, bearer, peer, valid_file};
+use crate::{Reply, Slot, peer, valid_file};
 use axum::{
     body::Body,
     extract::{
@@ -57,7 +57,7 @@ pub(crate) async fn upgrade(
     let who = match s
         .shared
         .client_ok(&peer(&req))
-        .and_then(|()| s.shared.principal(bearer(req.headers())))
+        .and_then(|()| s.shared.principal(req.headers()))
     {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),

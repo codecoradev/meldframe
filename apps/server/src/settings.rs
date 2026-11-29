@@ -4,7 +4,7 @@
 //! value is an error that names the variable, never a silent default. `docs/operations.md` explains each one.
 
 use crate::{LIVE_CONFIG, MAX_LIVE_STREAMS};
-use meldframe_host::AcceptedKinds;
+use meldframe_host::{AcceptedKinds, MinVersions};
 use meldframe_stream::Config;
 
 /// One variable: its name, the value used when it is unset, and the inclusive bounds a set value must be inside.
@@ -75,6 +75,11 @@ pub const SHUTDOWN_SECS: Limit = Limit {
 /// The client kinds the server accepts (`web`, `desktop`, `agent`, comma separated). Unset accepts all of them.
 pub const CLIENT_KINDS: &str = "MELDFRAME_CLIENT_KINDS";
 
+/// The least version of a kind of client, as `kind=major.minor.patch` entries, comma separated
+/// (`desktop=0.3.0`). A kind with an entry must state its version in the `X-Meldframe-Client-Version` header. Unset
+/// sets no minimum for any kind.
+pub const MIN_CLIENT_VERSION: &str = "MELDFRAME_MIN_CLIENT_VERSION";
+
 /// The value of `limit` in `raw` (the variable's text, `None` when it is unset). Surrounding whitespace is trimmed;
 /// what is left must be a whole number made of digits inside the bounds. An empty value is an error: a template that
 /// leaves the variable empty is a mistake to show, and a default taken in silence would hide it.
@@ -116,6 +121,7 @@ pub struct Settings {
     pub ws_idle_secs: u64,
     pub shutdown_secs: u64,
     pub client_kinds: AcceptedKinds,
+    pub min_client_versions: MinVersions,
 }
 
 impl Default for Settings {
@@ -129,6 +135,7 @@ impl Default for Settings {
             ws_idle_secs: WS_IDLE_SECS.default,
             shutdown_secs: SHUTDOWN_SECS.default,
             client_kinds: AcceptedKinds::all(),
+            min_client_versions: MinVersions::default(),
         }
     }
 }
@@ -176,6 +183,12 @@ impl Settings {
                     AcceptedKinds::parse(&raw).map_err(|e| format!("{CLIENT_KINDS}: {e}"))?
                 }
             },
+            min_client_versions: match get(MIN_CLIENT_VERSION) {
+                None => MinVersions::default(),
+                Some(raw) => {
+                    MinVersions::parse(&raw).map_err(|e| format!("{MIN_CLIENT_VERSION}: {e}"))?
+                }
+            },
         })
     }
 
@@ -191,7 +204,7 @@ impl Settings {
     pub fn summary(&self) -> String {
         format!(
             "limits max_connections={} max_connections_per_client={} live_max_streams={} \
-             live_streams_per_file={} db_pool={} ws_idle_secs={} shutdown_secs={} client_kinds={}",
+             live_streams_per_file={} db_pool={} ws_idle_secs={} shutdown_secs={} client_kinds={} min_client_version={}",
             self.max_connections,
             self.max_connections_per_client,
             self.live_max_streams,
@@ -199,7 +212,11 @@ impl Settings {
             self.db_pool,
             self.ws_idle_secs,
             self.shutdown_secs,
-            self.client_kinds.names().replace(", ", ",")
+            self.client_kinds.names().replace(", ", ","),
+            match self.min_client_versions.names() {
+                n if n.is_empty() => "none".to_owned(),
+                n => n.replace(", ", ","),
+            }
         )
     }
 }

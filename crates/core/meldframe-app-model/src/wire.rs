@@ -72,6 +72,16 @@ pub enum Wire {
         status: u16,
         body: String,
     },
+    /// The answer to the load of the file or to the handshake of the live socket, when the server refused it (a status that is
+    /// not 200 for the load, not 101 for the handshake) and the shell holds the body: `Action::Frame` with
+    /// `Frame::ClientRefused` when the status is 403 and the body names `client_kind_refused` or `client_too_old`, so the app
+    /// can say why. Any other answer is nothing here: the shell's own failure (`Action::Disconnected`) applies, as before.
+    ConnectRefused {
+        #[ts(type = "number")]
+        now_ms: u64,
+        status: u16,
+        body: String,
+    },
     /// A `captureRequest` frame of the live socket, as the socket sent it: `Action::Png` with `PngOp::Capture` made of it. A
     /// text that is not one, or has an id or a token that is not safe to put in a path and a header, is nothing.
     Capture {

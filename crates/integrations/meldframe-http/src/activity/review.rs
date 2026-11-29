@@ -18,7 +18,7 @@ use super::service::Publish;
 use super::wire::{frame, row};
 use crate::adapter::{Fail, now_ms};
 use crate::mcp::Reader;
-use crate::{Shared, bearer, peer, valid_file};
+use crate::{Shared, peer, valid_file};
 use activity_store::ActivityError;
 use axum::extract::{Path, Request, State};
 use axum::{Json, body::Body, http::StatusCode, response::IntoResponse};
@@ -196,7 +196,7 @@ pub(crate) async fn put(
     let who = s
         .shared
         .client_ok(&peer(&req))
-        .and_then(|()| s.shared.principal(bearer(req.headers())));
+        .and_then(|()| s.shared.principal(req.headers()));
     let who = match who {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
