@@ -15,18 +15,15 @@ pub const MAX_LITERAL: usize = 256;
 /// How many literals a scrubber holds.
 pub const MAX_LITERALS: usize = 64;
 
-/// Removes anything shaped like a secret from a text, plus the exact values the process knows are secret.
+/// Removes what looks like a secret from a text, plus the exact values the process registered. It is a best-effort
+/// filter: the crate doc lists what it is not promised to find, and the protection that matters is that events carry
+/// typed fields and free text goes through `Value::Untrusted`.
 ///
-/// The passes, in order: the known literals (the token the shell holds, the text of a file it chose to register), a
-/// bearer token, the value of a key that names a secret (`token=`, `"password":`, an environment variable ending in
-/// `TOKEN`) and of an `Authorization` or `Cookie` header, a URL's user, query and fragment, and last a run of
-/// characters shaped like a token (24 or more of letters and digits with both kinds present, a long hex run, a
-/// well-known prefix such as `mf_`, `sk-`, `ghp_` or `eyJ`). It errs towards removing: a long identifier with a digit
-/// in it can be taken for a token.
-///
-/// Limits, so nobody relies on more than is there: a secret with no shape and no key before it (a short password in
-/// prose) is not found, and neither is a query in a text that has no `scheme://` and no key before the value. The
-/// literals cover those, for the values a shell can name.
+/// What it reads: the registered literals, a bearer token, the value of a key that names a secret (`token=`,
+/// `"password":`, an environment variable ending in `TOKEN`) and of an `Authorization` or `Cookie` header, a URL's user,
+/// query and fragment, and a run of characters shaped like a token (24 or more of letters and digits with both kinds
+/// present, a long hex run, a well-known prefix such as `mf_`, `sk-`, `ghp_` or `eyJ`). It errs towards removing: a long
+/// identifier with a digit in it can be taken for a token.
 #[derive(Debug, Clone, Default)]
 pub struct Scrubber {
     pub(crate) literals: Vec<String>,
