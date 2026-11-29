@@ -5,19 +5,20 @@
 //! All paths are relative to the page's own origin, so the page holds no address and no token (the proxy of the page's server
 //! adds the `Authorization` header). The `WebSocket` and `fetch` closures hold the shared state weakly: the socket is owned by it.
 
-use crate::link::{Cmd, Later, Link};
+use crate::link::{Cmd, Later, Link, PROXY_FAILURE_HEADER, answer_of};
 use meldframe_app_model::state::Connection;
 use meldframe_app_model::{Action, Effect};
 use meldframe_net_core::{Call, Method, NoAnswer, Output, PING_MS, TICK_MS, of_answer};
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
 use std::fmt;
 use std::rc::Rc;
 use wasm_bindgen::JsCast;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::{JsFuture, spawn_local};
 use web_sys::{
-    AbortSignal, CloseEvent, Event, Headers, MessageEvent, RequestCache, RequestInit, Response,
-    WebSocket,
+    AbortSignal, CloseEvent, Event, Headers, MessageEvent, ReadableStreamDefaultReader,
+    RequestCache, RequestInit, Response, WebSocket,
 };
 
 /// How long one request may take, from the first byte sent to the last byte read.
@@ -36,11 +37,16 @@ struct Socket {
     _close: Closure<dyn FnMut(CloseEvent)>,
 }
 
+/// A pending timer: the browser's handle and the closure that must outlive it.
+type Timer = (i32, Closure<dyn FnMut()>);
+
 struct Shared {
     link: RefCell<Link>,
     sink: Box<dyn Fn(Output)>,
     socket: RefCell<Option<Socket>>,
-    timers: RefCell<Vec<i32>>,
+    /// The timers set and not yet fired: the browser's handle and the closure that must outlive it.
+    timers: RefCell<HashMap<u64, Timer>>,
+    timer_ids: Cell<u64>,
 }
 
 /// The running network half. Dropping it stops its two intervals; a request in flight finishes on its own.
@@ -64,7 +70,8 @@ impl Net {
             link: RefCell::new(Link::new(file)),
             sink: Box::new(sink),
             socket: RefCell::new(None),
-            timers: RefCell::new(Vec::new()),
+            timers: RefCell::new(HashMap::new()),
+            timer_ids: Cell::new(0),
         });
         let mut intervals = Vec::new();
         let (tick, ping) = (shared.clone(), shared.clone());
@@ -163,11 +170,14 @@ fn run(shared: &Rc<Shared>, cmds: Vec<Cmd>) {
             Cmd::Request(call) => request(shared, call),
             Cmd::After { after_ms, what } => after(shared, after_ms, what),
             Cmd::CancelTimers => {
+                let timers: Vec<_> = shared.timers.borrow_mut().drain().map(|(_, t)| t).collect();
                 if let Some(window) = web_sys::window() {
-                    for id in shared.timers.borrow_mut().drain(..) {
-                        window.clear_timeout_with_handle(id);
+                    for (id, _) in &timers {
+                        window.clear_timeout_with_handle(*id);
                     }
                 }
+                // Free the closures once the callback that asked for this has returned.
+                spawn_local(async move { drop(timers) });
             }
             Cmd::Out(output) => (shared.sink)(output),
         }
@@ -187,18 +197,25 @@ fn request(shared: &Rc<Shared>, call: Call) {
 }
 
 fn after(shared: &Rc<Shared>, after_ms: u64, what: Later) {
+    let key = shared.timer_ids.get() + 1;
+    shared.timer_ids.set(key);
     let weak = Rc::downgrade(shared);
-    let callback = Closure::once_into_js(move || {
-        if let Some(shared) = weak.upgrade() {
-            let cmds = shared.link.borrow().fire(what, now_ms());
-            run(&shared, cmds);
-        }
+    let callback = Closure::<dyn FnMut()>::new(move || {
+        let Some(shared) = weak.upgrade() else { return };
+        // This closure is running: free it after it returns, and forget the timer now so the map holds only what is pending.
+        let spent = shared.timers.borrow_mut().remove(&key);
+        spawn_local(async move { drop(spent) });
+        let cmds = shared.link.borrow().fire(what, now_ms());
+        run(&shared, cmds);
     });
     let ms = i32::try_from(after_ms.min(i32::MAX as u64)).unwrap_or(i32::MAX);
     if let Some(Ok(id)) = web_sys::window().map(|w| {
-        w.set_timeout_with_callback_and_timeout_and_arguments_0(callback.unchecked_ref(), ms)
+        w.set_timeout_with_callback_and_timeout_and_arguments_0(
+            callback.as_ref().unchecked_ref(),
+            ms,
+        )
     }) {
-        shared.timers.borrow_mut().push(id);
+        shared.timers.borrow_mut().insert(key, (id, callback));
     }
 }
 
@@ -305,10 +322,37 @@ async fn fetch(method: Method, path: &str, body: Option<&str>) -> Result<(u16, S
     if too_big {
         return Err(NoAnswer);
     }
-    let text = JsFuture::from(response.text().map_err(|_| NoAnswer)?)
-        .await
-        .map_err(|_| NoAnswer)?
-        .as_string()
-        .ok_or(NoAnswer)?;
-    Ok((response.status(), text))
+    // The page's server says the Meldframe server did not answer (it made this response up): that is no answer.
+    let marker = response.headers().get(PROXY_FAILURE_HEADER).ok().flatten();
+    let status = response.status();
+    let text = read_bounded(&response).await?;
+    answer_of(status, marker.as_deref(), text)
+}
+
+/// The text of a body, read chunk by chunk and given up on past [`MAX_ANSWER`] bytes (a chunked answer has no length to check
+/// first). Invalid UTF-8 is replaced, as the native client does.
+async fn read_bounded(response: &Response) -> Result<String, NoAnswer> {
+    let Some(body) = response.body() else {
+        return Ok(String::new());
+    };
+    let reader: ReadableStreamDefaultReader = body.get_reader().unchecked_into();
+    let mut bytes: Vec<u8> = Vec::new();
+    loop {
+        let chunk = JsFuture::from(reader.read()).await.map_err(|_| NoAnswer)?;
+        let done = js_sys::Reflect::get(&chunk, &JsValue::from_str("done"))
+            .map_err(|_| NoAnswer)?
+            .as_bool();
+        if done == Some(true) {
+            return Ok(String::from_utf8_lossy(&bytes).into_owned());
+        }
+        let value = js_sys::Reflect::get(&chunk, &JsValue::from_str("value"))
+            .map_err(|_| NoAnswer)?
+            .dyn_into::<js_sys::Uint8Array>()
+            .map_err(|_| NoAnswer)?;
+        if bytes.len() as u64 + u64::from(value.length()) > MAX_ANSWER {
+            let _ = reader.cancel();
+            return Err(NoAnswer);
+        }
+        bytes.extend_from_slice(&value.to_vec());
+    }
 }

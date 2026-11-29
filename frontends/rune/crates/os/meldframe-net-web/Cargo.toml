@@ -22,4 +22,4 @@ serde_json = "1"
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
 js-sys = "0.3"
-web-sys = { version = "0.3", features = ["AbortSignal", "CloseEvent", "Event", "Headers", "Location", "MessageEvent", "RequestCache", "RequestInit", "Response", "WebSocket", "Window"] }
+web-sys = { version = "0.3", features = ["AbortSignal", "CloseEvent", "Event", "Headers", "Location", "MessageEvent", "ReadableStream", "ReadableStreamDefaultReader", "RequestCache", "RequestInit", "Response", "WebSocket", "Window"] }

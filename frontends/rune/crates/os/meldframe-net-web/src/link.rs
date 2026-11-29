@@ -11,10 +11,38 @@ use meldframe_app_model::state::Connection;
 use meldframe_app_model::wire::Wire;
 use meldframe_app_model::{Action, Effect, OutOp};
 use meldframe_net_core::{
-    Call, Heard, Loaded, Output, Problem, call, hear, live_path, op_body, ops_path,
+    Answer, Call, Heard, Loaded, NoAnswer, Output, Problem, call, hear, live_path, op_body,
+    ops_path,
 };
 use meldframe_protocol::ClientMsg;
 use std::collections::VecDeque;
+
+/// The header on an answer the page's own server made up because the Meldframe server did not answer (it was down, the request
+/// timed out, a reused socket was reset): the proxy's 502, 503 and 504 carry it, and the glue gives such an answer to
+/// [`answer_of`].
+pub const PROXY_FAILURE_HEADER: &str = "x-meldframe-proxy";
+const PROXY_FAILURE: &str = "unreachable";
+
+/// What a response means to the link: its status and text, or no answer when the page's server says the Meldframe server did not
+/// answer. Without this a dead server behind the proxy reads as a refusal of the op (`502`), which the app layer retries, ahead of
+/// the ops that depend on it, and after three refusals rolls the edit back; as no answer it is a lost connection, the epoch ends,
+/// the queue clears and the app sends the unconfirmed ops again, in order, with the same keys, once it is back.
+pub fn answer_of(
+    status: u16,
+    proxy_failure: Option<&str>,
+    text: String,
+) -> Result<Answer, NoAnswer> {
+    match proxy_failure {
+        Some(PROXY_FAILURE) => Err(NoAnswer),
+        _ => Ok((status, text)),
+    }
+}
+
+/// Whether a file name can be a path segment: the browser reads `..` (and `%2e%2e`) as the parent path, so a name made only of
+/// dots cannot be addressed, and the page's own check (`target`) refuses it too.
+fn addressable(file: &str) -> bool {
+    !file.is_empty() && !file.bytes().all(|b| b == b'.')
+}
 
 /// A timer the app asked for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -105,6 +133,12 @@ impl Link {
     fn load(&mut self) -> Vec<Cmd> {
         if self.loading {
             return Vec::new();
+        }
+        if !addressable(&self.file) {
+            return vec![
+                Cmd::Out(Output::Problem(Some(Problem::Server { status: 400 }))),
+                Cmd::Out(Output::Action(Action::Disconnected {})),
+            ];
         }
         self.loading = true;
         vec![Cmd::Load {

@@ -25,4 +25,4 @@ pub mod link;
 
 #[cfg(target_arch = "wasm32")]
 pub use browser::Net;
-pub use link::{Cmd, Later, Link};
+pub use link::{Cmd, Later, Link, PROXY_FAILURE_HEADER, answer_of};

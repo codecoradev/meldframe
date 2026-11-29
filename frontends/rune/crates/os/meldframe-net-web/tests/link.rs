@@ -5,7 +5,7 @@ use meldframe_app_model::state::Connection;
 use meldframe_app_model::wire::Wire;
 use meldframe_app_model::{Action, Effect, OutOp};
 use meldframe_net_core::{Loaded, Output, Problem};
-use meldframe_net_web::{Cmd, Later, Link};
+use meldframe_net_web::{Cmd, Later, Link, PROXY_FAILURE_HEADER, answer_of};
 
 fn op(key: &str) -> OutOp {
     OutOp {
@@ -251,7 +251,52 @@ fn a_request_that_gets_no_answer_loses_a_live_connection_and_drops_the_ops_behin
         }],
         Connection::Reconnecting { attempt: 1 },
     );
-    assert!(matches!(&cmds[..], [Cmd::Post { key, .. }] if key == "a"));
+    let [Cmd::Post { key, epoch, .. }] = &cmds[..] else {
+        panic!("one request, got {cmds:?}");
+    };
+    assert_eq!(key, "a");
+    // And in order: `b` goes only after `a` was answered, with the same keys (the server applies a key once).
+    let cmds = link.posted(*epoch, "a".into(), Ok((200, String::new())), 2);
+    assert!(matches!(&cmds[..], [Cmd::Post { key, .. }] if key == "b"));
+}
+
+#[test]
+fn an_answer_the_proxy_made_because_the_server_did_not_answer_is_no_answer() {
+    // The page's server answers 502 for an upstream that is down, a timeout or a reset socket, and says so in a header: for the
+    // link that is a network failure, not a refusal of the op (a refusal is retried by the app and, after three, rolls the edit back).
+    for status in [502, 503, 504] {
+        assert!(
+            answer_of(status, Some("unreachable"), "x".into()).is_err(),
+            "{status}"
+        );
+    }
+    assert!(answer_of(200, Some("unreachable"), String::new()).is_err());
+    // The same status from the server itself, or a header of another value, is an answer the app layer reads.
+    assert_eq!(answer_of(502, None, "b".into()), Ok((502, "b".into())));
+    assert_eq!(
+        answer_of(503, Some("other"), String::new()),
+        Ok((503, String::new()))
+    );
+    assert_eq!(PROXY_FAILURE_HEADER, "x-meldframe-proxy");
+}
+
+#[test]
+fn a_file_name_that_is_only_dots_is_never_requested() {
+    // The browser reads `/v1/files/..` (and `%2e%2e`) as the parent path, so such a name cannot be addressed: refused at the load.
+    for name in [".", "..", "..."] {
+        let mut link = Link::new(name);
+        let cmds = link.start();
+        assert!(
+            !cmds.iter().any(|c| matches!(c, Cmd::Load { .. })),
+            "{name}"
+        );
+        assert!(matches!(
+            cmds[0],
+            Cmd::Out(Output::Problem(Some(Problem::Server { status: 400 })))
+        ));
+        assert!(matches!(actions(&cmds)[..], [Action::Disconnected {}]));
+    }
+    assert!(matches!(&Link::new("a.b").start()[..], [Cmd::Load { .. }]));
 }
 
 #[test]
