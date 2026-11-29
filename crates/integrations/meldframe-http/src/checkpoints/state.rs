@@ -12,7 +12,7 @@
 use super::routes::{BAD_FILE, Routed};
 use super::{STATE_TOOL, StateLimits};
 use crate::adapter::Fail;
-use crate::{Failure, Reply, bearer, peer, valid_file};
+use crate::{Failure, Reply, peer, valid_file};
 use axum::extract::{Path, Request, State};
 use axum::http::{StatusCode, header};
 use axum::{body::Body, response::IntoResponse};
@@ -258,7 +258,7 @@ pub(crate) async fn state(
     let who = s
         .shared
         .client_ok(&peer(&req))
-        .and_then(|()| s.shared.principal(bearer(req.headers())));
+        .and_then(|()| s.shared.principal(req.headers()));
     let who = match who {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),

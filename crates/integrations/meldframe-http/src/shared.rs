@@ -1,12 +1,13 @@
 //! The state of one router: every transport shares it, so there is one path to the submitter and one set
 //! of limits.
 
-use crate::auth::Authenticator;
+use crate::auth::{Authenticator, bearer};
 use crate::config::Config;
 use crate::reply::{Failure, Reply};
 use crate::shutdown::Shutdown;
 use crate::slots::Slots;
 use crate::submitter::Submitter;
+use axum::http::HeaderMap;
 use meldframe_activity::BatchSink;
 use meldframe_checkpoints::RunSink;
 use meldframe_host::{AcceptedKinds, Principal};
@@ -57,23 +58,24 @@ impl Shared {
         self.clients.check(ip).map_err(Reply::rate_limited)
     }
 
-    /// The principal behind the token, without spending its budget (a connection is charged per frame). Every route
-    /// resolves its principal here, so the client kinds the server accepts are enforced once: a credential of another
-    /// kind is refused after it is known to be valid, and a token that is not valid is `unauthenticated` as before.
-    pub(crate) fn authenticate(&self, token: Option<&str>) -> Result<Principal, Reply> {
-        let who = token
+    /// The principal behind the bearer token of the request, without spending its budget (a connection is charged per
+    /// frame). Every route resolves its principal here, from the request's headers, so the client policy of the server
+    /// is enforced once. A token that is not valid is `unauthenticated`; a credential of a kind the server does not
+    /// accept is `client_kind_refused`.
+    pub(crate) fn authenticate(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
+        let who = bearer(headers)
             .and_then(|t| self.auth.authenticate(t))
             .ok_or_else(Reply::unauthenticated)?;
-        if self.kinds.accepts(who.client_kind()) {
-            Ok(who)
-        } else {
-            Err(Reply::client_kind_refused(who.client_kind(), self.kinds))
+        let kind = who.client_kind();
+        if !self.kinds.accepts(kind) {
+            return Err(Reply::client_kind_refused(kind, self.kinds));
         }
+        Ok(who)
     }
 
-    /// The principal behind the token, with one call charged to its budget.
-    pub fn principal(&self, token: Option<&str>) -> Result<Principal, Reply> {
-        let who = self.authenticate(token)?;
+    /// The principal behind the request, with one call charged to its budget.
+    pub fn principal(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
+        let who = self.authenticate(headers)?;
         self.principal_ok(&who)?;
         Ok(who)
     }

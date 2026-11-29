@@ -1,5 +1,6 @@
 //! Who is calling: the [`Authenticator`] seam, and the development-token adapter behind it.
 
+use axum::http::{HeaderMap, header};
 use meldframe_host::{ClientKind, Principal};
 use std::collections::HashMap;
 use std::fmt;
@@ -10,6 +11,17 @@ use std::net::SocketAddr;
 pub trait Authenticator: Send + Sync {
     /// The principal behind `token`, or `None` for an unknown or revoked one.
     fn authenticate(&self, token: &str) -> Option<Principal>;
+}
+
+/// The token of exactly one `Authorization: Bearer <token>` header; the scheme is case-insensitive.
+pub fn bearer(h: &HeaderMap) -> Option<&str> {
+    let mut all = h.get_all(header::AUTHORIZATION).iter();
+    let (Some(v), None) = (all.next(), all.next()) else {
+        return None;
+    };
+    let (scheme, token) = v.to_str().ok()?.split_once(' ')?;
+    let token = token.trim();
+    (scheme.eq_ignore_ascii_case("bearer") && !token.is_empty()).then_some(token)
 }
 
 /// The shortest development token accepted, in bytes: a guessable token is no token.

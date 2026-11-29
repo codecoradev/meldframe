@@ -47,7 +47,7 @@ mod wire;
 mod ws;
 
 pub use auth::{
-    Authenticator, DevTokens, DevTokensRefused, MIN_TOKEN_LEN, SpecError, check_dev_listen,
+    Authenticator, DevTokens, DevTokensRefused, MIN_TOKEN_LEN, SpecError, bearer, check_dev_listen,
     check_dev_tokens_allowed, dev_tokens_warning,
 };
 pub use config::Config;
@@ -56,7 +56,7 @@ pub use meldframe_batch::Guard;
 pub use meldframe_ratelimit::{Clock, Rate, RateLimiter};
 pub use names::{client_key, valid_file};
 pub use reply::{Capacity, Failure, Reply};
-pub use rest::{bearer, peer};
+pub use rest::peer;
 #[cfg(feature = "mcp")]
 pub use routing::router_with_mcp_config;
 pub use routing::{router, routes};
