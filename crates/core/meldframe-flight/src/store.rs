@@ -87,6 +87,12 @@ pub trait Store {
 /// The runs to delete before a new one starts, oldest first: enough that at most [`MAX_RUNS`] runs remain once the
 /// new one is there, and that the bytes left plus [`MAX_RUN_BYTES`] for the new one fit in [`MAX_TOTAL_BYTES`].
 pub fn plan_retention(runs: &[RunInfo]) -> Vec<RunId> {
+    plan_retention_except(runs, &[])
+}
+
+/// Like [`plan_retention`], for runs that could not be deleted (`stuck`): they stay in the count and in the bytes, and
+/// the plan takes the next oldest runs in their place. A caller deletes the plan's first run, and asks again.
+pub fn plan_retention_except(runs: &[RunInfo], stuck: &[RunId]) -> Vec<RunId> {
     let mut sorted: Vec<&RunInfo> = runs.iter().collect();
     sorted.sort_by(|a, b| a.id.cmp(&b.id));
     let mut total: u64 = sorted.iter().map(|r| r.bytes).sum();
@@ -97,6 +103,9 @@ pub fn plan_retention(runs: &[RunInfo]) -> Vec<RunId> {
         let over_bytes = total + MAX_RUN_BYTES as u64 > MAX_TOTAL_BYTES as u64;
         if !(over_count || over_bytes) {
             break;
+        }
+        if stuck.contains(&run.id) {
+            continue;
         }
         out.push(run.id.clone());
         total -= run.bytes;

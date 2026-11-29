@@ -5,10 +5,10 @@ use serde_json::{Value as Json, json};
 use crate::limits::{
     MAX_LINE, MAX_LOG_BYTES, MAX_LOG_LINES, MAX_META_BYTES, RING_BYTES, RING_ENTRIES,
 };
-use crate::record::{BuildInfo, Event, Kind, Sample};
+use crate::record::{BuildInfo, Event, Kind, Sample, Value};
 use crate::ring::Ring;
 use crate::scrub::Scrubber;
-use crate::store::{RunId, Store, StoreError, plan_retention};
+use crate::store::{RunId, Store, StoreError, plan_retention_except};
 
 /// The log of a run: one JSON object a line, events and samples.
 pub const LOG_FILE: &str = "events.jsonl";
@@ -29,11 +29,13 @@ pub struct Flight<S: Store> {
     log_bytes: usize,
     log_lines: usize,
     dropped: u64,
+    stuck: usize,
 }
 
 impl<S: Store> Flight<S> {
-    /// Starts `run`: deletes the oldest runs the retention rule asks for ([`plan_retention`]), creates the run and
-    /// writes its meta record. A run that cannot be deleted is left (the next start tries again).
+    /// Starts `run`: deletes the oldest runs the retention rule asks for ([`plan_retention_except`]), creates the run
+    /// and writes its meta record. A run that cannot be deleted stays, in the count and in the bytes, and the next
+    /// oldest is deleted in its place; how many stayed is [`Flight::stuck_runs`] and a notice event says so.
     pub fn start(
         mut store: S,
         run: RunId,
@@ -41,8 +43,13 @@ impl<S: Store> Flight<S> {
         scrubber: Scrubber,
         tick: u64,
     ) -> Result<Self, StoreError> {
-        for old in plan_retention(&store.runs()?) {
-            let _ = store.delete_run(&old);
+        let mut runs = store.runs()?;
+        let mut stuck: Vec<RunId> = Vec::new();
+        while let Some(old) = plan_retention_except(&runs, &stuck).into_iter().next() {
+            match store.delete_run(&old) {
+                Ok(()) => runs.retain(|r| r.id != old),
+                Err(_) => stuck.push(old),
+            }
         }
         store.create_run(&run)?;
         let meta = json!({"schema": SCHEMA, "run": run.as_str(), "build": build.json(), "startTick": tick});
@@ -55,8 +62,15 @@ impl<S: Store> Flight<S> {
             log_bytes: 0,
             log_lines: 0,
             dropped: 0,
+            stuck: stuck.len(),
         };
         flight.event(Event::new(tick, Kind::Start))?;
+        if flight.stuck > 0 {
+            let stuck = flight.stuck as u64;
+            flight.event(
+                Event::new(tick, Kind::Notice).with("retention_stuck", Value::Count(stuck)),
+            )?;
+        }
         Ok(flight)
     }
 
@@ -66,6 +80,11 @@ impl<S: Store> Flight<S> {
 
     pub fn store(&self) -> &S {
         &self.store
+    }
+
+    /// How many old runs the retention rule wanted deleted and the store could not delete.
+    pub fn stuck_runs(&self) -> usize {
+        self.stuck
     }
 
     /// Lines that were not written to the log because a cap was reached (the ring still held them).

@@ -3,7 +3,7 @@
 use meldframe_flight::limits::*;
 use meldframe_flight::{
     BuildInfo, Event, Flight, Kind, MemStore, Metric, Ring, RunId, RunInfo, Sample, Scrubber,
-    Store, Value, plan_retention, valid_file_name,
+    Store, Value, plan_retention, plan_retention_except, valid_file_name,
 };
 use serde_json::Value as Json;
 
@@ -15,7 +15,7 @@ fn start(store: MemStore, ms: u64) -> Flight<MemStore> {
     Flight::start(store, RunId::from_start(ms), build(), Scrubber::new(), 0).expect("start")
 }
 
-fn log(f: &Flight<MemStore>) -> String {
+fn log<S: Store>(f: &Flight<S>) -> String {
     String::from_utf8(f.store().read(f.run(), "events.jsonl").expect("log")).expect("utf8")
 }
 
@@ -326,4 +326,123 @@ fn a_run_name_and_a_file_name_are_checked_before_they_reach_a_disk() {
     s.create_run(&RunId::from_start(1)).expect("create");
     assert!(s.write(&RunId::from_start(1), "../evil", b"x").is_err());
     assert!(s.create_run(&RunId::from_start(1)).is_err());
+}
+
+/// A store that cannot delete some runs, as a disk that refuses does.
+#[derive(Clone)]
+struct Stubborn {
+    inner: MemStore,
+    refuses: Vec<RunId>,
+}
+
+impl Store for Stubborn {
+    fn runs(&self) -> Result<Vec<RunInfo>, meldframe_flight::StoreError> {
+        self.inner.runs()
+    }
+    fn create_run(&mut self, run: &RunId) -> Result<(), meldframe_flight::StoreError> {
+        self.inner.create_run(run)
+    }
+    fn write(
+        &mut self,
+        run: &RunId,
+        name: &str,
+        data: &[u8],
+    ) -> Result<(), meldframe_flight::StoreError> {
+        self.inner.write(run, name, data)
+    }
+    fn append(
+        &mut self,
+        run: &RunId,
+        name: &str,
+        data: &[u8],
+    ) -> Result<(), meldframe_flight::StoreError> {
+        self.inner.append(run, name, data)
+    }
+    fn read(&self, run: &RunId, name: &str) -> Result<Vec<u8>, meldframe_flight::StoreError> {
+        self.inner.read(run, name)
+    }
+    fn files(
+        &self,
+        run: &RunId,
+    ) -> Result<Vec<meldframe_flight::FileInfo>, meldframe_flight::StoreError> {
+        self.inner.files(run)
+    }
+    fn delete_run(&mut self, run: &RunId) -> Result<(), meldframe_flight::StoreError> {
+        if self.refuses.contains(run) {
+            return Err(meldframe_flight::StoreError("delete refused".into()));
+        }
+        self.inner.delete_run(run)
+    }
+}
+
+fn stubborn(runs: u64, refuses: &[u64]) -> Stubborn {
+    let mut inner = MemStore::new();
+    for n in 1..=runs {
+        inner.create_run(&RunId::from_start(n)).expect("create");
+        inner
+            .write(&RunId::from_start(n), "meta.json", b"{}")
+            .expect("write");
+    }
+    Stubborn {
+        inner,
+        refuses: refuses.iter().map(|n| RunId::from_start(*n)).collect(),
+    }
+}
+
+#[test]
+fn a_run_that_cannot_be_deleted_stays_and_the_next_oldest_is_deleted_in_its_place() {
+    let store = stubborn(12, &[1, 2]);
+    let f = Flight::start(store, RunId::from_start(100), build(), Scrubber::new(), 0)
+        .expect("start goes on");
+    let mut ids: Vec<String> = f
+        .store()
+        .runs()
+        .expect("runs")
+        .into_iter()
+        .map(|r| r.id.as_str().to_owned())
+        .collect();
+    ids.sort();
+    let want: Vec<String> = [1, 2, 6, 7, 8, 9, 10, 11, 12, 100]
+        .iter()
+        .map(|n| RunId::from_start(*n).as_str().to_owned())
+        .collect();
+    assert_eq!(
+        ids, want,
+        "the two that stayed, the nine newest less three taken, and the new run: ten"
+    );
+    assert_eq!(f.stuck_runs(), 2);
+    assert!(log(&f).contains("retention_stuck"), "a notice says so");
+}
+
+#[test]
+fn when_every_old_run_is_stuck_the_run_still_starts() {
+    let all: Vec<u64> = (1..=12).collect();
+    let f = Flight::start(
+        stubborn(12, &all),
+        RunId::from_start(100),
+        build(),
+        Scrubber::new(),
+        0,
+    )
+    .expect("start");
+    assert_eq!(
+        f.stuck_runs(),
+        12,
+        "every run it tried to delete stayed, and it tried each once"
+    );
+    assert_eq!(f.store().runs().expect("runs").len(), 13);
+}
+
+#[test]
+fn the_plan_skips_the_runs_that_are_stuck_and_still_counts_them() {
+    let runs: Vec<RunInfo> = (1..=11).map(|n| run(n, 10)).collect();
+    let stuck = [RunId::from_start(1)];
+    assert_eq!(
+        plan_retention_except(&runs, &stuck),
+        [RunId::from_start(2), RunId::from_start(3)]
+    );
+    assert_eq!(
+        plan_retention(&runs),
+        [RunId::from_start(1), RunId::from_start(2)]
+    );
 }

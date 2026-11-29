@@ -47,5 +47,5 @@ pub use ring::Ring;
 pub use scrub::{REDACTED, Scrubber, scrub};
 pub use store::{
     FileInfo, MemStore, RunId, RunInfo, Store, StoreError, check_file_name, plan_retention,
-    valid_file_name,
+    plan_retention_except, valid_file_name,
 };
