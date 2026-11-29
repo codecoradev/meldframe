@@ -636,7 +636,9 @@ Each view issue ships element tree goldens (a headless render plus a tree dump) 
 ### E8.6 Retire the old front ends (milestone E8-G; needs the owner's OK)
 
 **E8.6.1 Retirement plan (S, docs only).** Depends on: E8.1 landed.
-- [ ] It lists the legacy copy of each rule that moved in E8.1 (the TypeScript camera, pointer, keys, palette, and the creation and resize geometry) and what is removed with it, in this order: the React islands, then the Svelte default page, then the consumers of the wasm bridge. It names the packages that go (`apps/web`, `packages/web-*`, and the generated TypeScript protocol if nothing reads it), and every legacy copy has a line and a removal step.
+- [x] It lists the legacy copy of each rule that moved in E8.1 (the TypeScript camera, pointer, keys, palette, and the creation and resize geometry) and what is removed with it, in this order: the React islands, then the Svelte default page, then the consumers of the wasm bridge. It names the packages that go (`apps/web`, `packages/web-*`, and the generated TypeScript protocol if nothing reads it), and every legacy copy has a line and a removal step.
+
+Status, 29 Nov 2026 (the box is ticked): the plan is `docs/web-retirement-plan.md`. It lists the legacy TypeScript copy of each rule of E8.1 (arrow keys, key input and the shortcut sheet, the palette, the creation and resize geometry, the PNG plan and capture, the camera, the pointer machine, the scene redraw) with what is removed with it and in which of the three steps (the React islands, the Svelte default page, the consumers of the wasm bridge), names the packages that go with their file counts, and says what changes beside them and how to go back. It decides nothing: E8.6.2 needs E8.3.12, E8.4.6 and the owner. E8.1.7 and the tokens are listed as pieces that go with the page, not as rules that moved.
 
 **E8.6.2 Removal (L, split).** Only after E8.3.12 and E8.4.6 are green and the owner says go.
 - [ ] No `.svelte` or `.tsx` file is left, and the `npm` toolchain is removed or reduced to what is still needed (the oracle tool keeps Playwright).
