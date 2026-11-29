@@ -20,7 +20,7 @@ impl App {
     }
 
     /// The box around the selected nodes in world space, none for none: what the selection box and its handles are drawn from.
-    pub(crate) fn selection_rect(&self) -> Option<Rect> {
+    pub fn selection_rect(&self) -> Option<Rect> {
         self.on_index(|index| extent_of(index, &self.state.selection))
     }
 

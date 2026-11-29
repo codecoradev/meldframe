@@ -181,3 +181,29 @@ fn a_new_measurer_changes_what_a_hug_text_covers_and_builds_the_index_again() {
     assert_eq!(a.hit(50.0, 5.0).as_deref(), Some("t"));
     assert_eq!(a.hit_builds(), 2);
 }
+
+#[test]
+fn the_box_of_a_node_and_of_the_selection_are_in_world_space_and_agree_with_the_hit_rule() {
+    let mut a = app_of(
+        json!([
+            {"id": "root", "type": "frame", "x": 0, "y": 0, "w": 800, "h": 560},
+            {"id": "f1", "type": "frame", "parentId": "root", "x": 100, "y": 100, "w": 300, "h": 200},
+            {"id": "r1", "type": "rect", "parentId": "f1", "x": 10, "y": 10, "w": 50, "h": 40},
+            {"id": "r2", "type": "rect", "parentId": "root", "x": 450, "y": 120, "w": 200, "h": 80},
+        ]),
+        false,
+    );
+    // The offset of a child is inside its parent, so the world box of r1 starts at (110, 110): where `hit` finds it.
+    let r1 = a.world_rect("r1").expect("a box of the scene");
+    assert_eq!((r1.x, r1.y, r1.w, r1.h), (110.0, 110.0, 50.0, 40.0));
+    assert_eq!(a.hit(r1.x + 1.0, r1.y + 1.0).as_deref(), Some("r1"));
+    assert_eq!(a.world_rect("ghost"), None);
+
+    assert_eq!(a.selection_rect(), None, "no selection, no box");
+    a.dispatch(Action::Select {
+        ids: vec!["r1".into(), "r2".into()],
+    });
+    let sel = a.selection_rect().expect("two boxes");
+    assert_eq!((sel.x, sel.y), (110.0, 110.0));
+    assert_eq!((sel.x + sel.w, sel.y + sel.h), (650.0, 200.0));
+}
