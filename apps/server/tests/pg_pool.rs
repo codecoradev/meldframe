@@ -60,3 +60,23 @@ fn a_pool_of_one_connection_still_writes_and_restores() {
     drop((room, again, one));
     PgStore::drop_schema(&url, &schema).unwrap();
 }
+
+#[test]
+fn a_closed_store_has_ended_its_connections_and_refuses_calls() {
+    use meldframe_host::Store;
+    let Some(url) = common::database_url() else {
+        eprintln!("SKIPPED: DATABASE_URL is not set");
+        return;
+    };
+    let schema = common::unique_schema();
+    let store = PgStore::connect_in_schema(&url, &schema).unwrap();
+    let room = meldframe_server::room_key("ws_1", "file_a");
+    assert_eq!(store.latest_seq(&room).unwrap(), 0);
+    store.close();
+    assert!(store.latest_seq(&room).is_err());
+    // A second close is harmless, and so is closing the memory backing.
+    store.close();
+    meldframe_server::Backing::memory().close();
+    drop(store);
+    PgStore::drop_schema(&url, &schema).unwrap();
+}

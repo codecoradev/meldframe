@@ -39,6 +39,13 @@ impl Backing {
         }
     }
 
+    /// End the Postgres pool, if there is one (see [`PgStore::close`]); memory has nothing to end.
+    pub fn close(&self) {
+        if let Backing::Postgres(p) = self {
+            p.close();
+        }
+    }
+
     /// The critique lists of the files (E5.4): in Postgres with the files, else in memory (a restart loses them).
     pub fn reviews(&self) -> Arc<dyn design_review::ReviewStore> {
         match self {

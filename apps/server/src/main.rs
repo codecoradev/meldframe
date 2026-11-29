@@ -2,9 +2,10 @@
 use meldframe_app_export_model::raster::{CAPTURE_MAX_BYTES, EXPORT_MAX_PIXELS};
 use meldframe_http::live::LiveConfig;
 use meldframe_http::{
-    CappedListener, Config, DevTokens, check_dev_listen, check_dev_tokens_allowed,
-    dev_tokens_warning,
+    CappedListener, Config, DevTokens, Shutdown, check_dev_listen, check_dev_tokens_allowed,
+    dev_tokens_warning, serve_with_shutdown,
 };
+use meldframe_server::signals::{Signals, drive};
 use meldframe_server::{Backing, Server, Settings, SharedServer, TOUCH_WINDOW_MS};
 use std::net::SocketAddr;
 use std::sync::Arc;
@@ -41,6 +42,8 @@ fn main() {
     } else {
         Backing::memory()
     };
+    // Kept to end the Postgres pool when the server has stopped; a clone shares the pool.
+    let closer = backing.clone();
     // The critique lists live where the files do.
     #[cfg(feature = "design-review")]
     let reviews = backing.reviews();
@@ -58,8 +61,8 @@ fn main() {
     for tool in server.registry().agent_tools() {
         println!("tool {} ({})", tool.name, tool.tier.as_str());
     }
-    if let Some(listen) = listen
-        && let Err(e) = serve(
+    if let Some(listen) = listen {
+        let served = serve(
             &listen,
             server,
             &settings,
@@ -69,9 +72,20 @@ fn main() {
             batches,
             #[cfg(feature = "checkpoints")]
             checkpoints,
-        )
-    {
-        fail(&e);
+        );
+        match served {
+            Err(e) => fail(&e),
+            // Stopped by a signal. The process ends here, with the pool closed first and nothing dropped by hand: a
+            // connection that was not given up in time must not make a destructor run inside the runtime.
+            Ok(open) => {
+                closer.close();
+                match open {
+                    0 => println!("stopped: every connection ended"),
+                    n => println!("stopped: {n} connection(s) still open were left"),
+                }
+                std::process::exit(0);
+            }
+        }
     }
 }
 
@@ -87,7 +101,7 @@ fn serve(
     #[cfg(feature = "design-review")] reviews: Arc<dyn design_review::ReviewStore>,
     #[cfg(feature = "activity")] batches: Arc<dyn activity_store::BatchStore>,
     #[cfg(feature = "checkpoints")] checkpoints: Arc<dyn checkpoint_store::CheckpointStore>,
-) -> Result<(), Box<dyn std::error::Error>> {
+) -> Result<usize, Box<dyn std::error::Error>> {
     let addr: SocketAddr = listen.parse()?;
     // Gatehouse (M2) replaces this adapter; until then only development tokens exist.
     let release = !cfg!(debug_assertions);
@@ -138,8 +152,11 @@ fn serve(
     // `shared` outlives `block_on`: the last reference to a PgStore runtime must not drop inside one.
     let shared = Arc::new(SharedServer::new(server));
     let auth = Arc::new(DevTokens::parse(&spec)?);
+    // Set by the first signal: the accept loop stops and every WebSocket is told to go away (code 1001).
+    let shutdown = Shutdown::new();
     let config = Config {
         ws_idle: std::time::Duration::from_secs(settings.ws_idle_secs),
+        shutdown: shutdown.clone(),
         ..Config::default()
     };
     let clock = config.clock.clone();
@@ -286,6 +303,8 @@ fn serve(
         .enable_all()
         .build()?;
     let served = rt.block_on(async {
+        // Installed before the listener, so a signal during start is held and not lost.
+        let mut signals = Signals::install()?;
         let listener = tokio::net::TcpListener::bind(addr).await?;
         println!("listening on {addr}");
         println!("{}", settings.summary());
@@ -296,10 +315,29 @@ fn serve(
             settings.max_connections,
             settings.max_connections_per_client,
         );
-        meldframe_http::serve(listener, app, HEADER_READ_TIMEOUT, trusted).await;
-        Ok::<(), std::io::Error>(())
+        let grace = std::time::Duration::from_secs(settings.shutdown_secs);
+        tokio::spawn(drive(
+            async move || signals.next().await,
+            shutdown.clone(),
+            move || {
+                println!(
+                    "shutting down: no new connections, up to {} s for the rest",
+                    grace.as_secs()
+                );
+            },
+            || {
+                eprintln!("second signal: leaving now");
+                std::process::exit(1);
+            },
+        ));
+        let open =
+            serve_with_shutdown(listener, app, HEADER_READ_TIMEOUT, trusted, shutdown, grace).await;
+        Ok::<usize, std::io::Error>(open)
     });
-    drop(shared); // after block_on: see above
+    // Both after block_on: see above. A task that is still running holds the state, so the last reference may not drop
+    // here; the caller ends the process.
+    drop(shared);
+    rt.shutdown_timeout(std::time::Duration::from_secs(1));
     Ok(served?)
 }
 

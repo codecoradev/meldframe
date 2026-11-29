@@ -62,6 +62,14 @@ pub const WS_IDLE_SECS: Limit = Limit {
     min: 1,
     max: 3_600,
 };
+/// Seconds the server waits at shutdown (SIGTERM or SIGINT) for open connections to end before it exits. An orchestrator's
+/// stop timeout should be longer than this.
+pub const SHUTDOWN_SECS: Limit = Limit {
+    name: "MELDFRAME_SHUTDOWN_SECS",
+    default: 10,
+    min: 1,
+    max: 120,
+};
 
 /// The value of `limit` in `raw` (the variable's text, `None` when it is unset). Surrounding whitespace is trimmed;
 /// what is left must be a whole number made of digits inside the bounds. An empty value is an error: a template that
@@ -102,6 +110,7 @@ pub struct Settings {
     pub live_streams_per_file: usize,
     pub db_pool: u32,
     pub ws_idle_secs: u64,
+    pub shutdown_secs: u64,
 }
 
 impl Default for Settings {
@@ -113,6 +122,7 @@ impl Default for Settings {
             live_streams_per_file: LIVE_STREAMS_PER_FILE.default as usize,
             db_pool: DB_POOL.default as u32,
             ws_idle_secs: WS_IDLE_SECS.default,
+            shutdown_secs: SHUTDOWN_SECS.default,
         }
     }
 }
@@ -153,6 +163,7 @@ impl Settings {
             live_streams_per_file: read(&LIVE_STREAMS_PER_FILE)? as usize,
             db_pool: read(&DB_POOL)? as u32,
             ws_idle_secs: read(&WS_IDLE_SECS)?,
+            shutdown_secs: read(&SHUTDOWN_SECS)?,
         })
     }
 
@@ -168,13 +179,14 @@ impl Settings {
     pub fn summary(&self) -> String {
         format!(
             "limits max_connections={} max_connections_per_client={} live_max_streams={} \
-             live_streams_per_file={} db_pool={} ws_idle_secs={}",
+             live_streams_per_file={} db_pool={} ws_idle_secs={} shutdown_secs={}",
             self.max_connections,
             self.max_connections_per_client,
             self.live_max_streams,
             self.live_streams_per_file,
             self.db_pool,
-            self.ws_idle_secs
+            self.ws_idle_secs,
+            self.shutdown_secs
         )
     }
 }

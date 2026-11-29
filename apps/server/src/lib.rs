@@ -15,6 +15,7 @@ mod modules;
 mod owners;
 mod server;
 pub mod settings;
+pub mod signals;
 mod submit;
 mod tools;
 

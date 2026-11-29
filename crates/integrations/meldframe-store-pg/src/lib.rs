@@ -30,6 +30,7 @@ use sqlx::{PgPool, Row};
 use std::fmt::Display;
 use std::str::FromStr;
 use std::sync::Arc;
+use std::time::Duration;
 use tokio::runtime::Runtime;
 
 /// Connections of the pool when the caller does not choose a size.
@@ -123,6 +124,16 @@ impl PgStore {
     /// error before any connection is made).
     pub fn connect_sized(url: &str, pool_size: u32) -> Result<Self, StoreError> {
         Self::open(url, None, pool_size)
+    }
+
+    /// End the pool: connections that are idle are closed, a call made afterwards fails, and a call still running is
+    /// given up to 2 seconds to finish. Call it from a plain thread, not from async code (the store blocks on its own
+    /// runtime), once the server has stopped serving; closing twice is harmless.
+    pub fn close(&self) {
+        let pool = self.pool.clone();
+        let _ = self
+            .rt
+            .block_on(async { tokio::time::timeout(Duration::from_secs(2), pool.close()).await });
     }
 
     /// The most connections the pool opens.

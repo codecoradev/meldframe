@@ -7,7 +7,7 @@ Every variable below is read once, at start. A value that is not valid stops the
 At start the server prints one line with the effective values, after `listening on ...`:
 
 ```
-limits max_connections=512 max_connections_per_client=32 live_max_streams=1024 live_streams_per_file=64 db_pool=8 ws_idle_secs=120
+limits max_connections=512 max_connections_per_client=32 live_max_streams=1024 live_streams_per_file=64 db_pool=8 ws_idle_secs=120 shutdown_secs=10
 ```
 
 It holds numbers only. The parsing is `apps/server/src/settings.rs` (`parse_limit`, `Settings::from_lookup`) and its tests are `apps/server/tests/settings.rs` (the rules) and `apps/server/tests/start_env.rs` (the real binary).
@@ -22,6 +22,7 @@ It holds numbers only. The parsing is `apps/server/src/settings.rs` (`parse_limi
 | `MELDFRAME_LIVE_STREAMS_PER_FILE` | 64 | 1 to 65,536 | The streams on one file, so one popular file cannot use the whole server-wide cap. | A file is opened by more than 64 people and agents at once. |
 | `MELDFRAME_DB_POOL` | 8 | 1 to 100 | The connections the process opens to Postgres. 100 is the `max_connections` a stock Postgres starts with, so a larger pool could not be served by a default database. Ignored without `DATABASE_URL`. | Calls wait on the pool (slow store calls with a quiet database) and Postgres has connections to spare: leave room for other clients of that database and for its own reserved ones. |
 | `MELDFRAME_WS_IDLE_SECS` | 120 | 1 to 3,600 | A submit socket (`/v1/ws`) that has sent no frame for this long is closed. It does not apply to the live socket, which has its own silence rule (below). | Submit clients that stay quiet for minutes and should not reconnect. Lower it to free connections sooner. |
+| `MELDFRAME_SHUTDOWN_SECS` | 10 | 1 to 120 | The most time the server spends draining after SIGTERM or SIGINT before it exits (see "Stopping the server"). | Calls that take longer than 10 s are cut off by a stop. An orchestrator's stop timeout must be longer than this. |
 
 A variable that has an upper bound has it as a guard against a typo, not as a statement of capacity. None of the ceilings was load tested.
 
@@ -53,3 +54,23 @@ Each statement is marked **code** when it was read in the source and checked by 
 1. Read the `limits` line of the log, to be sure of the values in force.
 2. Raise the descriptor limit of the process above the new connection cap plus the pool size plus a margin (a hundred or so).
 3. Change one variable at a time and watch the memory of the process, the count of connections and the wait for the pool before changing the next.
+
+## Stopping the server
+
+The server stops cleanly on SIGTERM and SIGINT (Ctrl-C); it needs no other signal handling from an orchestrator. In order:
+
+1. **Stop accepting.** The listening socket is closed, so a new connection is refused by the operating system. Connections that are idle between requests are closed.
+2. **Tell every WebSocket to go away.** The live socket (`/v1/live/{file}`) and the submit socket (`/v1/ws`) each send a close frame with code 1001 ("going away") and the reason "the server is shutting down, reconnect", and end. A client sees the close at once, instead of finding out from 45 s of silence, and starts its normal reconnect: the editor backs off from 1 s, doubling to 30 s, and asks for what it missed with `after=N` (code: `meldframe-app`, `link/timing.rs`). Nothing the client has not been sent is lost: accepted ops are in the store before they are announced.
+3. **Let calls in flight finish.** A REST or MCP request that was being served when the signal came is answered as usual, and its connection closes after it. A call cut by the exit at the end of the time is a store transaction that commits or does not (reasoning from the code of `PgStore::append`; the process was not killed in the middle of one to see).
+4. **Wait for the connections to end,** at most `MELDFRAME_SHUTDOWN_SECS` (10 by default). The count is that of the slots of `MELDFRAME_MAX_CONNECTIONS`, so an upgraded socket counts until its connection is gone. A client that never reads the close does not hold the server: its socket is dropped after the close is sent (or after the 10 s send time of a socket that does not read), and the wait ends at the limit in any case.
+5. **End the Postgres pool and exit 0.** Idle connections are closed and a call still running is given up to 2 s. The log says `stopped: every connection ended`, or `stopped: N connection(s) still open were left` when the time ran out.
+
+A second signal while this runs ends the process at once with exit code 1. A server that was told to stop and has nothing open exits as soon as step 4 sees no connection, so a stop is usually far shorter than the limit.
+
+What an orchestrator sets: a stop timeout longer than `MELDFRAME_SHUTDOWN_SECS` plus a few seconds (Kubernetes `terminationGracePeriodSeconds`, Docker `--stop-timeout`, systemd `TimeoutStopSec`), so the process leaves by itself with code 0 and is not killed in the middle of step 4. Send SIGTERM, which is what each of them does first.
+
+What clients do: every client that had a socket reconnects, all at about the same moment, to the new process. (reasoning) The first retry is after about 1 s, so a restart is a herd of reconnects; the limits that bound it are the per-address request bucket of the next process (the handshake of a live socket is a call), the slots for calls in flight and the connection caps above. A rolling restart of several processes behind a proxy spreads the herd; one process does not. This was not measured.
+
+Not covered: a request that stays open for longer than the limit (a long answer, a client that sends its body slowly) is left when the time ends, because nothing here cancels a call. The server does not hand open sockets to a new process; a restart without a gap needs a proxy that holds new connections for the time of the swap.
+
+Tests: `apps/server/tests/shutdown_serve.rs` and `shutdown_live.rs` (the seam, `serve_with_shutdown`, with a flag set by hand), `shutdown_signals.rs` (what the first and the second signal do) and `shutdown_process.rs` (the real binary and the real SIGTERM, Unix only).
