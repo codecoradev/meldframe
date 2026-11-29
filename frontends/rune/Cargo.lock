@@ -1850,6 +1850,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-snap"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-desktop",
+ "meldframe-protocol",
+ "meldframe-ui-rune",
+ "rune",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "meldframe-sync"
 version = "0.0.0"
 dependencies = [
