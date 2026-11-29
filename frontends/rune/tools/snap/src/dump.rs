@@ -32,6 +32,9 @@ pub fn dump(name: &str, steps: usize, rt: &Runtime<State>) -> Value {
     value["app"] = json!({
         "selection": shown.selection,
         "tool": shown.tool,
+        "camera": shown.camera,
+        "viewport": shown.viewport,
+        "pointer": shown.pointer,
         "connection": shown.connection,
         "history": {
             "canUndo": shown.history.can_undo,

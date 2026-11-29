@@ -24,26 +24,31 @@
 //! | step | meaning |
 //! | --- | --- |
 //! | `{"click": [x, y]}` | press and release the pointer at a point of the window, in points |
-//! | `{"click_canvas": [x, y]}` | the same at a point of the canvas (world units at the home camera) |
+//! | `{"click_canvas": [x, y]}` | the same at a point of the canvas (points from its top left corner: world units at the home camera) |
+//! | `{"down_canvas": [x, y]}`, `{"move_canvas": [x, y]}`, `{"up_canvas": [x, y]}` | the primary button down, the pointer moving (a drag after a down, a hover otherwise) and the button up, at points of the canvas: a gesture can be left in progress for the dump |
 //! | `{"press": "move"}` | click the element with this key: `move`, `undo` (the `key` fields of the dump) |
 //! | `{"key": "ArrowRight"}` | `Action::Key` for that key with the focus on the page; `{"key": {...}}` takes a whole `KeyInput` |
 //! | `{"action": {...}}` | any `Action` of the app layer as its JSON reads, such as `{"type": "select", "ids": ["r1"]}` |
 //!
-//! A click is the window's own input: Rune sends it to the canvas, which sends `Action::Pointer`, and the pointer machine of the
-//! app layer decides what it selects. A step that cannot run (a key that no element has) ends the run with exit code 2.
+//! A click, a drag and a hover are the window's own input: Rune sends them to the canvas, which sends `Action::Pointer`, and the
+//! pointer machine of the app layer decides what they come to. A step that cannot run (a key that no element has) ends the run with exit code 2.
 //!
 //! # The dump
 //!
 //! One JSON object, keys in sorted order and numbers rounded to hundredths, so two runs of the same state give the same bytes:
 //!
 //! - `format`: `"meldframe-snap/1"`; `state`: the name; `steps`: how many steps ran; `window`: `[width, height]` in points.
-//! - `app`: `selection` (ids, in order), `tool`, `connection` (the app layer's JSON: `{"type": "live"}`, `"connecting"`, `"reconnecting"`, ...), `history` (`canUndo`, `canRedo`,
+//! - `app`: `selection` (ids, in order), `tool`, `camera` (`x`, `y`, `zoom`), `viewport` (the size the canvas reported), `pointer` (the
+//!   `hover`, the `cursor` and the `gesture` in progress, as the app layer's JSON), `connection` (the app layer's JSON: `{"type": "live"}`, `"connecting"`, `"reconnecting"`, ...), `history` (`canUndo`, `canRedo`,
 //!   `undoSteps`), `pending` (ops waiting for the server's confirmation), `outbox` (effects the app asked of a transport that
 //!   this window does not have), and `nodes` (`id`, `type`, `parentId`, `x`, `y`, `w`, `h` of every node, in the app's order).
 //! - `elements`: the window's elements in tree order, each with `path`, `key` (the name an element is found by, or null), `role`,
 //!   `label` (its accessible name), `text` (the text it shows), `rect` (`[x, y, width, height]` in points of the window), `fill`
-//!   (`#rrggbbaa`), `radius`, `opacity` (own, not multiplied down), `focusable` and `parent` (an index into `elements`, null for
-//!   the first). The canvas is one element: what it draws is the PNG's, and the boxes it draws are `app.nodes`.
+//!   (`#rrggbbaa`), `radius`, `opacity` (own, not multiplied down), `scale` (the zoom it is drawn at: the canvas element's is the camera's), `focusable` and
+//!   `parent` (an index into `elements`, null for the first). The scene is one element (key `canvas`, its `rect` is where the camera
+//!   draws it): what it paints is the PNG's, and the boxes it paints are `app.nodes`. The overlay over it is a few small
+//!   elements under `overlay`, each with its own rectangle: `selection`, `handle-<nw|n|ne|e|se|s|sw|w>`, `hover`, `marquee`,
+//!   `follow-<id>`, `insertion`, `resize` and `draw`.
 //!
 //! ```json
 //! {"format": "meldframe-snap/1", "state": "selected", "steps": 1, "window": [900.0, 640.0],
