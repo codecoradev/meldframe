@@ -27,6 +27,7 @@ pub mod live;
 #[cfg(feature = "mcp")]
 pub mod mcp;
 mod names;
+mod refuse;
 mod reply;
 mod rest;
 #[cfg(feature = "review")]
@@ -54,7 +55,7 @@ pub use conn::{CappedListener, real_client, serve, serve_with_shutdown};
 pub use meldframe_batch::Guard;
 pub use meldframe_ratelimit::{Clock, Rate, RateLimiter};
 pub use names::{client_key, valid_file};
-pub use reply::{Failure, Reply};
+pub use reply::{Capacity, Failure, Reply};
 pub use rest::{bearer, peer};
 #[cfg(feature = "mcp")]
 pub use routing::router_with_mcp_config;

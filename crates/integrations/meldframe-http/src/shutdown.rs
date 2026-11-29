@@ -16,6 +16,12 @@ const REASON: &str = "the server is shutting down, reconnect";
 /// The close code of a server that is going away (RFC 6455, 1001).
 const GOING_AWAY: u16 = 1001;
 
+/// The reason a socket is given when its client did not read what was sent to it in time.
+const SLOW_REASON: &str = "the client did not read in time, reconnect";
+
+/// The close code of a client that is dropped because it did not read (1013, "try again later").
+const TRY_AGAIN: u16 = 1013;
+
 /// A shutdown flag shared by clones. See the module documentation.
 #[derive(Clone)]
 pub struct Shutdown {
@@ -61,15 +67,20 @@ impl Shutdown {
         let _ = seen.wait_for(|set| *set).await;
     }
 
-    /// The frame that ends a socket: a plain close, or, once the flag is set, a close with code 1001 and a reason.
-    pub(crate) fn close_frame(&self) -> Message {
-        if self.is_triggered() {
-            Message::Close(Some(CloseFrame {
-                code: GOING_AWAY,
-                reason: REASON.into(),
-            }))
+    /// The frame that ends a socket: once the flag is set a close with code 1001 and a reason; else, when the
+    /// socket ends because a send to its client did not complete (`slow`), a close with code 1013 and a reason;
+    /// else a plain close.
+    pub(crate) fn close_frame(&self, slow: bool) -> Message {
+        let (code, reason) = if self.is_triggered() {
+            (GOING_AWAY, REASON)
+        } else if slow {
+            (TRY_AGAIN, SLOW_REASON)
         } else {
-            Message::Close(None)
-        }
+            return Message::Close(None);
+        };
+        Message::Close(Some(CloseFrame {
+            code,
+            reason: reason.into(),
+        }))
     }
 }

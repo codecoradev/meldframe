@@ -1,10 +1,10 @@
 //! The live streams of the server for the WebSocket route of the adapter: the [`LiveSource`] over the shared server.
 
 use super::{SharedServer, failure_of};
-use crate::{StreamId, SubmitError, SubscribeError, Subscription};
+use crate::{StreamError, StreamId, SubmitError, SubscribeError, Subscription};
 use meldframe_host::Principal;
-use meldframe_http::Failure;
 use meldframe_http::live::{LiveSource, Opened, Out};
+use meldframe_http::{Capacity, Failure};
 use meldframe_protocol::ServerMsg;
 use meldframe_rooms::RegistryError;
 
@@ -64,7 +64,8 @@ impl LiveSource for SharedServer {
 }
 
 /// A failed subscribe is not a refusal of the client's call: the stream cap, the registry and the store are
-/// the server's to answer for, so the transport says `unavailable` (retryable).
+/// the server's to answer for. A full cap says which (`stream_limit`, `file_limit`); the rest is `unavailable`
+/// (retryable).
 fn opened(sub: Result<Subscription, SubscribeError>) -> Result<Opened, Failure> {
     sub.map(|s| Opened {
         id: s.id,
@@ -74,6 +75,10 @@ fn opened(sub: Result<Subscription, SubscribeError>) -> Result<Opened, Failure> 
         // A bad name is the caller's to fix: `invalid`, never retryable.
         SubscribeError::Rooms(e @ RegistryError::InvalidName { .. }) => {
             failure_of(&SubmitError::Rooms(e))
+        }
+        SubscribeError::Stream(StreamError::Full) => Failure::Full(Capacity::Streams),
+        SubscribeError::Rooms(RegistryError::Full { .. } | RegistryError::WorkspaceFull { .. }) => {
+            Failure::Full(Capacity::Files)
         }
         e => Failure::Unavailable(format!("{e:?}")),
     })

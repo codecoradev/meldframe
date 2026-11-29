@@ -31,6 +31,7 @@ use meldframe_host::Principal;
 use meldframe_protocol::{ClientMsg, ServerMsg};
 use meldframe_stream::{Frame, StreamId};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 /// Frames taken from the stream per blocking call.
 const BATCH: usize = 64;
@@ -75,6 +76,10 @@ pub(crate) async fn upgrade(
         .blocking(&who, move || src.subscribe(&w, &name, from, at))
         .await
     {
+        // The only 503 of `blocking` is the lack of a call place; the handshake names it.
+        Err(reply) if reply.status == axum::http::StatusCode::SERVICE_UNAVAILABLE => {
+            return Reply::server_busy().into_response();
+        }
         Err(reply) => return reply.into_response(),
         Ok(Err(failure)) => return Reply::failure(&failure).into_response(),
         Ok(Ok(opened)) => opened,
@@ -148,6 +153,8 @@ struct Session {
     marker: Option<u64>,
     /// When the client was last heard from, if the `seen` call for it found no slot: done at the next look.
     owed_seen: Option<u64>,
+    /// A send to the client did not complete in time (or failed): the closing frame says so.
+    unsent: AtomicBool,
 }
 
 /// The outcome of a call on the live source.
@@ -164,7 +171,11 @@ impl Session {
     async fn send(&self, socket: &mut WebSocket, msg: &ServerMsg) -> bool {
         let sent =
             tokio::time::timeout(self.s.shared.ws_send_timeout, socket.send(text(msg))).await;
-        matches!(sent, Ok(Ok(())))
+        let done = matches!(sent, Ok(Ok(())));
+        if !done {
+            self.unsent.store(true, Ordering::Relaxed);
+        }
+        done
     }
 
     /// Run a call on the live source in a live slot; see [`Session::exec`].
@@ -444,6 +455,7 @@ async fn serve(
         id: opened.id,
         marker: None,
         owed_seen: None,
+        unsent: AtomicBool::new(false),
     };
     match &held.conn {
         Some(conn) => session.run(&mut socket, conn, opened.replay).await,
@@ -455,6 +467,7 @@ async fn serve(
                 .await;
         }
     }
-    let close = session.s.shared.shutdown.close_frame();
+    let slow = session.unsent.load(Ordering::Relaxed);
+    let close = session.s.shared.shutdown.close_frame(slow);
     let _ = tokio::time::timeout(session.s.shared.ws_send_timeout, socket.send(close)).await;
 }
