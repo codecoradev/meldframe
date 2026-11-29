@@ -42,6 +42,8 @@ fn a_bad_value_stops_the_start_and_names_the_variable() {
         ("MELDFRAME_LIVE_MAX_STREAMS", "many"),
         ("MELDFRAME_CLIENT_KINDS", "phone"),
         ("MELDFRAME_CLIENT_KINDS", ""),
+        ("MELDFRAME_MIN_CLIENT_VERSION", "0.3.0"),
+        ("MELDFRAME_MIN_CLIENT_VERSION", "desktop=0.3"),
         // A kind for a token that is not listed.
         ("MELDFRAME_DEV_TOKEN_KINDS", "no-such-token-000000=web"),
     ] {
