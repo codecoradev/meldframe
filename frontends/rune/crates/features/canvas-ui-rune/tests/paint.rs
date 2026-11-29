@@ -107,6 +107,32 @@ fn a_view_with_an_unchanged_epoch_copies_no_shape() {
 }
 
 #[test]
+fn a_view_through_another_camera_and_with_an_overlay_copies_no_shape() {
+    let mut app = many(2000);
+    let shape = SceneShape::default();
+    drop(view::<()>(&app, &shape, |_, _| {}));
+    app.dispatch(Action::Select {
+        ids: vec!["r1".into()],
+    });
+    for op in [
+        meldframe_app::CameraOp::Pan { dx: 40.0, dy: 10.0 },
+        meldframe_app::CameraOp::Zoom {
+            command: meldframe_app::ZoomCommand::In,
+        },
+    ] {
+        app.dispatch(Action::Camera { op });
+        let cost = allocated(|| drop(view::<()>(&app, &shape, |_, _| {})));
+        eprintln!("camera view cost {cost}");
+        // The scene is handed on and moved by two numbers; the overlay of a selection is nine small elements.
+        assert!(
+            cost < 40_000,
+            "a view after a camera change allocated {cost} bytes: the shape is being copied"
+        );
+    }
+    assert_eq!(shape.builds(), 1, "a camera change builds no shape");
+}
+
+#[test]
 fn an_edit_builds_the_shape_once_more_and_nothing_else_does() {
     let mut app = many(10);
     let shape = SceneShape::default();

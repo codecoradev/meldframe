@@ -233,3 +233,61 @@ fn the_png_is_written_and_stable_where_a_software_adapter_is_named() {
     );
     std::fs::remove_dir_all(&dir).ok();
 }
+
+fn rect(d: &Value, key: &str) -> Vec<f64> {
+    element(d, key)["rect"]
+        .as_array()
+        .expect("a rect")
+        .iter()
+        .map(|v| v.as_f64().expect("a number"))
+        .collect()
+}
+
+fn has(d: &Value, key: &str) -> bool {
+    d["elements"]
+        .as_array()
+        .expect("elements")
+        .iter()
+        .any(|e| e["key"] == key)
+}
+
+#[test]
+fn a_selection_has_its_box_and_its_handles_in_the_dump() {
+    let dir = scratch("overlay");
+    let d = dump("selected", &[], &dir.join("a.json"));
+    assert_eq!(selection(&d), ["r1"]);
+    // `r1` is at (110, 110) in the world, 50 by 40; the canvas is under a bar of 40 points, so its box is at (110, 150).
+    assert_eq!(rect(&d, "selection"), [110.0, 150.0, 50.0, 40.0]);
+    assert_eq!(rect(&d, "handle-nw"), [106.0, 146.0, 8.0, 8.0]);
+    assert!(
+        has(&d, "handle-se") && has(&d, "handle-e"),
+        "a box of 50 by 40 offers the edges too"
+    );
+    assert!(!has(&d, "marquee") && !has(&d, "hover"));
+    assert_eq!(element(&d, "canvas")["scale"], 1.0);
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn a_gesture_left_in_progress_shows_in_the_dump() {
+    let dir = scratch("marquee");
+    let d = dump("marquee", &[], &dir.join("a.json"));
+    assert_eq!(d["app"]["pointer"]["gesture"]["type"], "marquee");
+    // From (20, 590) to (420, 90) on the canvas.
+    assert_eq!(rect(&d, "marquee"), [20.0, 130.0, 400.0, 500.0]);
+    assert!(selection(&d).is_empty(), "the release has not happened");
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn a_zoomed_camera_scales_the_scene_and_not_the_handles() {
+    let dir = scratch("zoomed");
+    let d = dump("zoomed", &[], &dir.join("a.json"));
+    assert_eq!(d["app"]["camera"]["zoom"], 2.0);
+    assert_eq!(element(&d, "canvas")["scale"], 2.0);
+    assert_eq!(selection(&d), ["r1"], "the click went through the camera");
+    // Twice as large on the screen, and a handle is still 8 points.
+    assert_eq!(rect(&d, "selection")[2..], [100.0, 80.0]);
+    assert_eq!(rect(&d, "handle-se")[2..], [8.0, 8.0]);
+    std::fs::remove_dir_all(&dir).ok();
+}

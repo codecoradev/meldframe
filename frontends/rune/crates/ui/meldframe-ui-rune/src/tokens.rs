@@ -28,3 +28,17 @@ pub const DISABLED_OPACITY: f32 = 0.4;
 pub fn colours() -> Theme {
     theme(DARK)
 }
+
+/// The width of the line of the selection box, the hover outline and the outline of a box that follows the pointer, in points.
+pub const OVERLAY_STROKE: f32 = 1.0;
+
+/// The thickness of the insertion line of a drop in a flow, in points. A line that is longer than it is thick keeps its length
+/// from the app layer; only the thickness is a design value.
+pub const INSERTION_THICKNESS: f32 = 2.0;
+
+/// How opaque the inside of the marquee is, and of the box a draw or a resize would leave. The outline is the indicator colour
+/// whole.
+pub const OVERLAY_FILL_ALPHA: f32 = 0.12;
+
+/// How opaque the outline of the hover is: a hint under the selection box, not a second selection.
+pub const HOVER_ALPHA: f32 = 0.6;
