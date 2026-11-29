@@ -115,7 +115,7 @@ const send = (port, { method = 'GET', path = '/v1/health', headers = {}, body } 
         const req = request({ host: '127.0.0.1', port, method, path, headers: { host: `127.0.0.1:${port}`, ...headers } }, (res) => {
             const chunks = [];
             res.on('data', (c) => chunks.push(c));
-            res.on('end', () => resolve({ status: res.statusCode, body: Buffer.concat(chunks).toString() }));
+            res.on('end', () => resolve({ status: res.statusCode, body: Buffer.concat(chunks).toString(), headers: res.headers }));
         });
         req.on('error', reject);
         req.end(body);
@@ -225,5 +225,135 @@ test('an upgrade the server refuses is handed to the page as it is', async () =>
     } finally {
         web.close();
         up.server.close();
+    }
+});
+
+/** The static server on an empty folder, with a made-up upstream behind it that `handler` writes the answers of. */
+async function withProxy(handler, run, config = {}) {
+    const seen = [];
+    const up = createServer((req, res) => handler(req, res, seen));
+    await new Promise((r) => up.listen(0, '127.0.0.1', r));
+    const web = await serve(mkdtempSync(join(tmpdir(), 'webrune-static-')), 0, { target: `http://127.0.0.1:${up.address().port}`, token: TOKEN, ...config });
+    try {
+        await run(web.address().port, seen, up);
+    } finally {
+        web.close();
+        up.closeAllConnections();
+        up.close();
+    }
+}
+
+const MARKER = 'x-meldframe-proxy';
+
+test('an answer the proxy makes up because the server did not answer carries the marker, whatever went wrong', async () => {
+    // A server that is down, one that resets the socket mid-request, one that never answers: each is a 502 or 504 with the marker,
+    // so the page treats it as a lost connection and not as the server refusing an op.
+    const dead = createServer();
+    await new Promise((r) => dead.listen(0, '127.0.0.1', r));
+    const url = `http://127.0.0.1:${dead.address().port}`;
+    await new Promise((r) => dead.close(r));
+    const web = await serve(mkdtempSync(join(tmpdir(), 'webrune-static-')), 0, { target: url, token: TOKEN });
+    try {
+        const down = await send(web.address().port, { method: 'POST', path: '/v1/files/f/tools/apply_commands', headers: { 'content-type': 'application/json' }, body: '{}' });
+        assert.equal(down.status, 502);
+        assert.equal(down.headers[MARKER], 'unreachable');
+    } finally {
+        web.close();
+    }
+    await withProxy((req) => req.socket.destroy(), async (port) => {
+        const reset = await send(port, { method: 'POST', path: '/v1/files/f/tools/apply_commands', headers: { 'content-type': 'application/json' }, body: '{}' });
+        assert.equal(reset.status, 502);
+        assert.equal(reset.headers[MARKER], 'unreachable');
+    });
+    await withProxy(() => {}, async (port) => {
+        const slow = await send(port, { path: '/v1/files/f' });
+        assert.equal(slow.status, 504);
+        assert.equal(slow.headers[MARKER], 'unreachable');
+    }, { timeoutMs: 150 });
+});
+
+test('an answer of the server itself never carries the marker, even a 502 or one that claims to', async () => {
+    await withProxy((req, res) => res.writeHead(502, { [MARKER]: 'unreachable', 'content-type': 'application/json' }).end('{"code":"bad_gateway"}'), async (port) => {
+        const answer = await send(port, { path: '/v1/files/f' });
+        assert.deepEqual([answer.status, answer.body], [502, '{"code":"bad_gateway"}']);
+        assert.equal(answer.headers[MARKER], undefined);
+    });
+});
+
+test('a request is never sent on a socket the server may have closed, and a POST is never sent twice', async () => {
+    await withProxy((req, res, seen) => {
+        seen.push(req.socket);
+        req.resume();
+        req.on('end', () => res.writeHead(200, { 'content-length': 2 }).end('{}'));
+    }, async (port, seen) => {
+        for (let i = 0; i < 3; i++) await send(port, { path: '/v1/files/f' });
+        assert.equal(new Set(seen).size, 3, 'each request has a connection of its own: nothing to go stale');
+        const before = seen.length;
+        await send(port, { method: 'POST', path: '/v1/files/f/tools/apply_commands', headers: { 'content-type': 'application/json' }, body: '{}' });
+        assert.equal(seen.length, before + 1);
+    });
+    // The server resets the connection of a POST: the page is told once, the proxy does not try again.
+    await withProxy((req, res, seen) => {
+        seen.push(req.method);
+        req.socket.destroy();
+    }, async (port, seen) => {
+        const answer = await send(port, { method: 'POST', path: '/v1/files/f/tools/apply_commands', headers: { 'content-type': 'application/json' }, body: '{"a":1}' });
+        assert.equal(answer.status, 502);
+        await new Promise((r) => setTimeout(r, 200));
+        assert.deepEqual(seen, ['POST']);
+    });
+});
+
+test('what the browser says about the client address does not reach the server', async () => {
+    const forged = { 'x-forwarded-for': '1.2.3.4', 'x-forwarded-host': 'evil.example', 'x-forwarded-proto': 'https', 'x-forwarded-port': '1', 'x-real-ip': '1.2.3.4', forwarded: 'for=1.2.3.4', [MARKER]: 'unreachable' };
+    for (const name of Object.keys(forged)) assert.equal(upstreamHeaders(forged, TOKEN, 'h', false)[name], undefined, name);
+    await withProxy((req, res, seen) => {
+        seen.push(req.headers);
+        res.writeHead(200).end('{}');
+    }, async (port, seen) => {
+        await send(port, { headers: forged });
+        for (const name of Object.keys(forged)) assert.equal(seen[0][name], undefined, name);
+    });
+});
+
+test('a request the page cannot make never stops the server, and the guards come before the path', async () => {
+    const web = await serve(mkdtempSync(join(tmpdir(), 'webrune-static-')), 0, { target: 'http://127.0.0.1:9', token: TOKEN });
+    const port = web.address().port;
+    try {
+        for (const path of ['/%', '/%zz', '/%00', '/..%2f', '/%2e%2e/%2e%2e/etc/passwd', '/v1/%zz', '/a%c0%af']) {
+            const answer = await send(port, { path });
+            assert.ok([400, 403, 404, 502].includes(answer.status) && answer.status !== 200, `${path} ${answer.status}`);
+        }
+        assert.equal((await send(port, { path: '/%zz' })).status, 400);
+        assert.equal((await send(port, { path: '/%00' })).status, 400);
+        assert.equal((await send(port, { path: '/..%2f' })).status, 403);
+        // A page of another origin (a rebinding host name, a cross-site image) gets nothing, not even the static files.
+        assert.equal((await send(port, { path: '/index.html', headers: { host: 'evil.example' } })).status, 403);
+        assert.equal((await send(port, { path: '/index.html', headers: { 'sec-fetch-site': 'cross-site' } })).status, 403);
+        assert.equal((await send(port, { path: '/%zz', headers: { host: 'evil.example' } })).status, 403, 'the guard is first');
+        assert.equal((await send(port, { path: '/index.html' })).status, 404, 'and the server is still there');
+    } finally {
+        web.close();
+    }
+});
+
+test('an upgrade the server refuses with a chunked body reaches the page decoded, with no transfer encoding', async () => {
+    const up = createServer();
+    up.on('upgrade', (req, socket) => {
+        socket.end('HTTP/1.1 401 Unauthorized\r\ntransfer-encoding: chunked\r\ncontent-type: application/json\r\n\r\n8\r\n{"code":\r\n5\r\n"no"}\r\n0\r\n\r\n');
+    });
+    await new Promise((r) => up.listen(0, '127.0.0.1', r));
+    const web = await serve(mkdtempSync(join(tmpdir(), 'webrune-static-')), 0, { target: `http://127.0.0.1:${up.address().port}`, token: TOKEN });
+    try {
+        const { socket, head } = await upgrade(web.address().port);
+        assert.match(head, /^HTTP\/1.1 401/);
+        assert.doesNotMatch(head.toLowerCase(), /transfer-encoding/);
+        let rest = head.slice(head.indexOf('\r\n\r\n') + 4);
+        socket.on('data', (d) => (rest += d));
+        await new Promise((r) => socket.once('close', r));
+        assert.equal(rest, '{"code":"no"}');
+    } finally {
+        web.close();
+        up.close();
     }
 });

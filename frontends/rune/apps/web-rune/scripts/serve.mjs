@@ -14,7 +14,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { dirname, extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { attachProxy, resolveProxy } from './proxy.mjs';
+import { attachProxy, guardIncoming, resolveProxy } from './proxy.mjs';
 
 const TYPES = {
     '.html': 'text/html; charset=utf-8',
@@ -32,8 +32,18 @@ export function serve(dir, port = 0, proxy = null) {
     const root = normalize(dir);
     let layer = null;
     const server = createServer(async (req, res) => {
+        // The guards come first, before the path is read: a page of another origin (a rebinding host name, a cross-site image) gets
+        // nothing, not even the static files, and what it sends is never parsed.
+        const refusal = guardIncoming(req, server.address().port);
+        if (refusal) return void res.writeHead(refusal.status, { 'content-type': 'text/plain; charset=utf-8' }).end(`${refusal.reason}\n`);
         if (layer?.handle(req, res)) return;
-        const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+        let path;
+        try {
+            path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+        } catch {
+            return void res.writeHead(400).end(); // a percent sequence that is not UTF-8 (`/%zz`), or an address that is not one
+        }
+        if (path.includes('\0')) return void res.writeHead(400).end();
         const file = normalize(join(root, path.endsWith('/') ? `${path}index.html` : path));
         if (file !== root && !file.startsWith(root + sep)) {
             res.writeHead(403).end();
@@ -69,5 +79,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (proxy.warning) console.error(`serve.mjs: ${proxy.warning}`);
     const server = await serve(dir, Number(arg('--port', 8090)), proxy);
     console.log(`Rune web app: http://127.0.0.1:${server.address().port}/  (serving ${dir})`);
-    console.log(`/v1 goes to ${proxy.target}, ${proxy.token ? 'with a token' : 'with no token (set MELDFRAME_WEB_TOKEN or run `just dev` once)'}`);
+    console.log(`/v1 goes to ${proxy.target}; ${proxy.token ? 'the credential is added by this script' : 'no credential is known (set MELDFRAME_WEB_TOKEN or run `just dev` once)'}`);
 }

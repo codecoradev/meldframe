@@ -8,13 +8,17 @@
 //  - the target is loopback unless MELDFRAME_WEB_ALLOW_REMOTE=1, and the token never comes from the page: the browser's own
 //    Authorization header is replaced by ours or removed.
 // The token is MELDFRAME_WEB_TOKEN or the nearest `.dev-token` (up to the repository root). It is never logged.
-import { request } from 'node:http';
+import { Agent, request } from 'node:http';
 import { closeSync, openSync, readSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 export const LOOPBACK = new Set(['localhost', '127.0.0.1', '[::1]']);
 export const DEFAULT_TARGET = 'http://127.0.0.1:8080';
 export const PREFIX = '/v1';
+/** The header on an answer made up here because the server did not answer (the page treats it as a lost connection, not a refusal). */
+export const FAILURE_HEADER = 'x-meldframe-proxy';
+/** How long the server may stay silent before the proxy answers 504: a little under the 15 s the page itself waits. */
+const UPSTREAM_TIMEOUT_MS = 14_000;
 const TOKEN_FILE = '.dev-token';
 const MAX_TOKEN_FILE = 1024;
 
@@ -47,7 +51,7 @@ export function guardRequest(r, port) {
     return null;
 }
 
-/** The server the proxy forwards to, with the token: loopback only, unless `allowRemote` is "1". */
+/** Whether the proxy may forward to `target`, which receives the credential: loopback only, unless `allowRemote` is "1". */
 export function checkTarget(target, allowRemote) {
     let url;
     try {
@@ -105,6 +109,8 @@ export function resolveProxy(env, from = process.cwd()) {
     return { target, token, error: checked.error ?? checkToken(token), warning: checked.warning };
 }
 
+// What a browser can say about where a request came from: the server trusts it from a trusted proxy, so it is the proxy's to say.
+const FORGEABLE = new Set(['x-forwarded-for', 'x-forwarded-host', 'x-forwarded-proto', 'x-forwarded-port', 'x-forwarded-server', 'forwarded', 'x-real-ip', FAILURE_HEADER]);
 const HOP = new Set(['connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization', 'te', 'trailer', 'transfer-encoding']);
 
 /** The headers sent upstream: the browser's, minus its own credentials, with ours. `upgrade` keeps the two headers a WebSocket needs. */
@@ -112,7 +118,7 @@ export function upstreamHeaders(headers, token, host, upgrade) {
     const out = {};
     for (const [k, v] of Object.entries(headers)) {
         const name = k.toLowerCase();
-        if (name === 'authorization' || name === 'cookie' || name === 'host') continue;
+        if (name === 'authorization' || name === 'cookie' || name === 'host' || FORGEABLE.has(name)) continue;
         if (HOP.has(name) && !(upgrade && (name === 'connection'))) continue;
         out[name] = v;
     }
@@ -121,9 +127,12 @@ export function upstreamHeaders(headers, token, host, upgrade) {
     return out;
 }
 
-function refuse(res, { status, reason }) {
-    res.writeHead(status, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' }).end(`${reason}\n`);
+function refuse(res, { status, reason }, extra = {}) {
+    res.writeHead(status, { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store', ...extra }).end(`${reason}\n`);
 }
+
+/** The refusal of the guard for this request, or null: `port` is the one the server listens on. */
+export const guardIncoming = (req, port, upgrade = false) => guardRequest(asGuard(req, upgrade), port);
 
 const asGuard = (req, upgrade) => ({
     method: req.method,
@@ -142,7 +151,12 @@ export function attachProxy(server, config) {
     const target = new URL(config.target);
     const port = () => server.address().port;
     const sockets = new Set();
+    const timeoutMs = config.timeoutMs ?? UPSTREAM_TIMEOUT_MS;
+    // A new connection for every request: a kept-alive socket the server has closed meanwhile fails the next request with a reset,
+    // and a POST must never be sent twice. Loopback connections are cheap.
+    const agent = new Agent({ keepAlive: false });
     const options = (req, upgrade) => ({
+        agent: upgrade ? undefined : agent,
         hostname: target.hostname.replace(/^\[|\]$/g, ''),
         port: target.port || 80,
         path: req.url,
@@ -158,7 +172,9 @@ export function attachProxy(server, config) {
         sockets.add(socket);
         socket.on('close', () => sockets.delete(socket));
         socket.on('error', () => up.destroy());
+        let answered = false;
         up.on('upgrade', (res, upSocket, upHead) => {
+            answered = true;
             const lines = [`HTTP/1.1 ${res.statusCode} ${res.statusMessage}`];
             for (let i = 0; i < res.rawHeaders.length; i += 2) lines.push(`${res.rawHeaders[i]}: ${res.rawHeaders[i + 1]}`);
             socket.write(`${lines.join('\r\n')}\r\n\r\n`);
@@ -172,12 +188,19 @@ export function attachProxy(server, config) {
         });
         // The server answered the upgrade with a refusal (a 401 for a token it does not know): hand it to the page as it is.
         up.on('response', (res) => {
+            answered = true;
+            // The body arrives decoded, so its framing headers are left behind; the end of the connection ends the body.
             const lines = [`HTTP/1.1 ${res.statusCode} ${res.statusMessage}`];
-            for (let i = 0; i < res.rawHeaders.length; i += 2) lines.push(`${res.rawHeaders[i]}: ${res.rawHeaders[i + 1]}`);
+            for (let i = 0; i < res.rawHeaders.length; i += 2) {
+                if (!HOP.has(res.rawHeaders[i].toLowerCase())) lines.push(`${res.rawHeaders[i]}: ${res.rawHeaders[i + 1]}`);
+            }
+            lines.push('connection: close');
             socket.write(`${lines.join('\r\n')}\r\n\r\n`);
             res.pipe(socket);
         });
-        up.on('error', () => socket.end('HTTP/1.1 502 Bad Gateway\r\ncontent-length: 0\r\nconnection: close\r\n\r\n'));
+        up.on('error', () => {
+            if (!answered) socket.end('HTTP/1.1 502 Bad Gateway\r\ncontent-length: 0\r\nconnection: close\r\n\r\n');
+        });
         up.end();
     });
 
@@ -190,13 +213,34 @@ export function attachProxy(server, config) {
                 refuse(res, refusal);
                 return true;
             }
-            const up = request(options(req, false), (answer) => {
-                const headers = {};
-                for (const [k, v] of Object.entries(answer.headers)) if (!HOP.has(k)) headers[k] = v;
-                res.writeHead(answer.statusCode, headers);
-                answer.pipe(res);
+            let timedOut = false;
+            let up;
+            try {
+                up = request(options(req, false), (answer) => {
+                    const headers = {};
+                    for (const [k, v] of Object.entries(answer.headers)) if (!HOP.has(k) && !FORGEABLE.has(k)) headers[k] = v;
+                    res.writeHead(answer.statusCode, headers);
+                    answer.on('error', () => res.destroy());
+                    answer.pipe(res);
+                });
+            } catch {
+                refuse(res, { status: 400, reason: 'the request cannot be forwarded' });
+                return true;
+            }
+            up.setTimeout(timeoutMs, () => {
+                timedOut = true;
+                up.destroy();
             });
-            up.on('error', () => (res.headersSent ? res.destroy() : refuse(res, { status: 502, reason: 'the server did not answer' })));
+            // The server did not answer (down, reset, silent): say so, so the page knows it is a network failure and not a refusal.
+            up.on('error', () => {
+                if (res.headersSent) return void res.destroy();
+                const failure = timedOut ? { status: 504, reason: 'the server did not answer in time' } : { status: 502, reason: 'the server did not answer' };
+                refuse(res, failure, { [FAILURE_HEADER]: 'unreachable' });
+            });
+            // The page gave up: so does the request to the server.
+            res.on('close', () => {
+                if (!res.writableFinished) up.destroy();
+            });
             req.pipe(up);
             return true;
         },
