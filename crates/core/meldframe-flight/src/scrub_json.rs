@@ -1,10 +1,12 @@
-//! The scrubber for a line of JSON: the string values are scrubbed one by one and the structure and the keys are
-//! never touched, so what comes out parses. The bundle reads its files through this, and not through [`Scrubber::scrub`]
-//! on the raw line, which reads `}` and `,` and a closing quote as parts of a value.
+//! The scrubber for a line of JSON: it scrubs the string values one by one and never touches the structure or the keys.
+//!
+//! What comes out parses. The bundle reads its files through this, and not through [`Scrubber::scrub`] on the raw line, which
+//! reads `}` and `,` and a closing quote as parts of a value.
 
 use serde_json::Value;
 
-use crate::scrub::{REDACTED, Scrubber};
+use crate::marker::REDACTED;
+use crate::scrub::Scrubber;
 use crate::scrub_keys::{Secret, secret_name};
 
 /// How deep a line may nest: a deeper one is refused (it is not a line the recorder writes, and it is the cost of the

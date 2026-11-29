@@ -43,6 +43,7 @@
 pub mod bundle;
 pub mod flight;
 pub mod limits;
+mod marker;
 pub mod record;
 pub mod report;
 pub mod ring;
@@ -56,10 +57,11 @@ pub mod store;
 
 pub use bundle::{Bundle, BundleFile, MANIFEST_FILE, bundle, latest_run};
 pub use flight::{END_FILE, Flight, LOG_FILE, META_FILE, SCHEMA, report_file};
+pub use marker::REDACTED;
 pub use record::{BuildInfo, Event, Kind, Metric, Sample, Value};
 pub use report::{Location, Payload, PayloadClass, ReportKind};
 pub use ring::Ring;
-pub use scrub::{REDACTED, Scrubber, scrub};
+pub use scrub::{Scrubber, scrub};
 pub use store::{
     FileInfo, MemStore, RunId, RunInfo, Store, StoreError, check_file_name, plan_retention,
     plan_retention_except, valid_file_name,

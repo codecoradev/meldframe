@@ -1,5 +1,6 @@
-//! The support bundle: the files of one run, scrubbed again, with a manifest of what is in it. It is built only when a
-//! person asks for it, and nothing here sends it anywhere: the person sends it, or does not.
+//! The support bundle: the files of one run scrubbed again as JSON lines, with a manifest, built only when a person asks.
+//!
+//! Nothing here sends it anywhere: the person sends it, or does not.
 
 use serde_json::json;
 

@@ -1,9 +1,10 @@
-//! `take_value`: the one reader of what stands after a name that says it is a secret. Every shape of value is handled
-//! here, so the passes that find the names do not each grow a reader of their own.
+//! `take_value`: the one reader of what stands after a name that says it is a secret.
+//!
+//! Every shape of value is handled here, so the passes that find the names do not each grow a reader of their own.
 
 use std::ops::Range;
 
-use crate::scrub::REDACTED;
+use crate::marker::REDACTED;
 
 /// The longest group (`(..)`, `[..]`, `{..}`) that is taken whole, in bytes: a longer one is cut here.
 pub(crate) const MAX_GROUP: usize = 4096;

@@ -1,9 +1,10 @@
-//! The pass of the scrubber that reads names: a bearer token, a header that carries a credential, and a key whose name
-//! says its value is a secret. The value itself is read by [`take_value`], in one place.
+//! The pass of the scrubber that reads names: a bearer token, a header that carries a credential, and a key whose name says its value is a secret.
+//!
+//! The value itself is read by [`take_value`], in one place.
 
 use std::ops::Range;
 
-use crate::scrub::REDACTED;
+use crate::marker::REDACTED;
 use crate::scrub_value::{Quote, is_gap, quote_at, take_value};
 
 /// Names whose value is a secret, matched without regard to case where they end a name (`access_token`,

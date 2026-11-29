@@ -1,5 +1,6 @@
-//! The pass of the scrubber that reads URLs: the user and password of the authority, the query and the fragment (a
-//! token travels in either). The scheme, host and path stay, which is what a refusal names (rule D3).
+//! The pass of the scrubber that reads URLs: the user and password of the authority, the query and the fragment.
+//!
+//! A token travels in either. The scheme, host and path stay, which is what a refusal names (rule D3).
 
 use std::ops::Range;
 
