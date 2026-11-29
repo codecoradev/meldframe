@@ -1,7 +1,8 @@
-//! A cap on open connections: [`CappedListener`] stops accepting at the cap and resumes when one closes; [`serve`]
-//! runs the router on it with a header-read timeout.
+//! A cap on open connections: [`CappedListener`] answers a connection over the cap with a short refusal and closes it
+//! (it takes no place); [`serve`] runs the router on it with a header-read timeout.
 
 use crate::Shutdown;
+use crate::refuse::{Turned, refuse};
 use axum::serve::Listener;
 use std::collections::HashMap;
 use std::io;
@@ -12,7 +13,8 @@ use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::{OwnedSemaphorePermit, Semaphore};
 
-/// A TCP listener that serves at most `max` connections at once; the rest wait in the OS backlog.
+/// A TCP listener that serves at most `max` connections at once; one more is answered `connections_full` (503) and
+/// closed at once, before its request is read (see `refuse`).
 #[derive(Debug)]
 pub struct CappedListener {
     inner: TcpListener,
@@ -24,7 +26,8 @@ pub struct CappedListener {
 
 impl CappedListener {
     /// Serve at most `max` connections at once and at most `per_client` from one client key (see
-    /// [`crate::client_key`]); a connection over the per-client cap is closed at once.
+    /// [`crate::client_key`]); a connection over either cap is refused at once (`connections_full` 503,
+    /// `connections_per_address` 429).
     pub fn new(inner: TcpListener, max: usize, per_client: usize) -> Self {
         CappedListener {
             inner,
@@ -69,19 +72,20 @@ impl Listener for CappedListener {
 
     async fn accept(&mut self) -> (Self::Io, Self::Addr) {
         loop {
-            let slot = self
-                .slots
-                .clone()
-                .acquire_owned()
-                .await
-                .expect("the semaphore is never closed");
+            // Always take the connection off the queue, so the answer to one over a cap is not left to the OS backlog.
             let (io, addr) = Listener::accept(&mut self.inner).await;
+            let Ok(slot) = self.slots.clone().try_acquire_owned() else {
+                refuse(io, Turned::Full);
+                continue;
+            };
             let key = crate::client_key(addr.ip());
             {
                 let mut m = self.clients.lock().unwrap_or_else(|p| p.into_inner());
                 let n = m.entry(key.clone()).or_insert(0);
                 if *n >= self.per_client {
-                    continue; // drops `io` and `slot`: this client is over its share
+                    drop(m);
+                    refuse(io, Turned::PerAddress); // `slot` is released here: this client is over its share
+                    continue;
                 }
                 *n += 1;
             }

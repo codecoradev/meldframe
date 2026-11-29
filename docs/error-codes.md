@@ -143,6 +143,8 @@ send the batch again with the same keys.
 | `stream_limit` | 503 | Only on the handshake of `GET /v1/live/{file}`: the live streams of the file (64) or of the server (1,024) are all taken. Retryable, no `Retry-After`: it clears when a connection leaves. | Connect again later; close a socket you no longer use. |
 | `file_limit` | 503 | Only on the same handshake: the workspace already holds its 32 open files, or the server its 256 (see Server limits). Retryable, no `Retry-After`: a file closes after 5 minutes with no use. | Wait, or use a file that is already open. |
 | `server_busy` | 503 | Only on the same handshake: every place for calls in flight (global or per principal) was taken. `Retry-After` is 1 second. | Connect again after the time named. |
+| `connections_full` | 503 | Any request, answered by the listener before it reads one: the server already holds `MELDFRAME_MAX_CONNECTIONS` connections. The body is the usual error shape, `Retry-After` is 1 second, and the connection is closed. No HTTP request was read, so nothing was done. | Connect again after the time named, with some random spread. |
+| `connections_per_address` | 429 | The same, for an address that already holds `MELDFRAME_MAX_CONNECTIONS_PER_CLIENT` connections (behind a proxy the address is the proxy's). | Close a connection you no longer use, then connect again. |
 | `internal` | 500 | The call failed inside the server. | Send it again later; report it if it repeats. |
 
 Notes on the transport. `timeout` covers the time from the start of the blocking job, including any wait for the
