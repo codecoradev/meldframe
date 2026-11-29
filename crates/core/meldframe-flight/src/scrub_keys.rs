@@ -3,10 +3,11 @@
 
 use std::ops::Range;
 
-use crate::scrub::{REDACTED, apply};
+use crate::scrub::REDACTED;
 
 /// Names whose value is a secret, matched without regard to case where they end a name (`access_token`,
-/// `MELDFRAME_AGENT_TOKEN`) and followed at once by `=` or `:`.
+/// `MELDFRAME_AGENT_TOKEN`, `client_secret`) and followed at once by `=`, `:`, `=>` or `:=`. A name that only
+/// contains one (`author`, `passed`) is not matched.
 const SECRET_KEYS: &[&str] = &[
     "token",
     "tokens",
@@ -14,9 +15,20 @@ const SECRET_KEYS: &[&str] = &[
     "secrets",
     "password",
     "passwd",
+    "pass",
+    "passphrase",
+    "pwd",
+    "auth",
+    "session",
+    "sessionid",
+    "session_id",
     "apikey",
     "api_key",
     "api-key",
+    "private_key",
+    "privatekey",
+    "secret_key",
+    "access_key",
     "credential",
     "credentials",
 ];
@@ -29,16 +41,25 @@ const HEADER_KEYS: &[&str] = &[
     "x-auth-token",
 ];
 
-pub(crate) fn redact(text: &str) -> String {
+/// True when `key` is a name of a secret (it ends with one of the names above, without regard to case).
+pub(crate) fn names_a_secret(key: &str) -> bool {
+    let lower = key.to_ascii_lowercase();
+    SECRET_KEYS
+        .iter()
+        .chain(HEADER_KEYS)
+        .any(|name| lower.ends_with(name))
+}
+
+pub(crate) fn ranges(text: &str) -> Vec<Range<usize>> {
     let lower = text.to_ascii_lowercase();
-    let mut ranges = bearer(text, &lower);
+    let mut out = bearer(text, &lower);
     for key in HEADER_KEYS {
-        ranges.extend(after_key(text, &lower, key, true));
+        out.extend(after_key(text, &lower, key, true));
     }
     for key in SECRET_KEYS {
-        ranges.extend(after_key(text, &lower, key, false));
+        out.extend(after_key(text, &lower, key, false));
     }
-    apply(text, ranges)
+    out
 }
 
 fn is_gap(b: u8) -> bool {
@@ -54,11 +75,16 @@ fn ends_value(b: u8, header: bool) -> bool {
     }
 }
 
-/// The value after `Bearer `.
+/// The value after `Bearer `. A hit inside the value that was read before is skipped, so each byte is read once for
+/// each name.
 fn bearer(text: &str, lower: &str) -> Vec<Range<usize>> {
     let bytes = text.as_bytes();
     let mut out = Vec::new();
+    let mut read_to = 0;
     for (at, _) in lower.match_indices("bearer") {
+        if at < read_to {
+            continue;
+        }
         let mut i = at + "bearer".len();
         if !bytes.get(i).is_some_and(|b| is_gap(*b)) {
             continue;
@@ -69,6 +95,7 @@ fn bearer(text: &str, lower: &str) -> Vec<Range<usize>> {
         let end = value_end(bytes, i, false);
         if end > i && !text[i..].starts_with(REDACTED) {
             out.push(i..end);
+            read_to = end;
         }
     }
     out
@@ -82,26 +109,31 @@ fn value_end(bytes: &[u8], from: usize, header: bool) -> usize {
     i
 }
 
-/// The values after `key` and a `=` or `:` (an optional quote before the separator and spaces around it are
-/// skipped). A quoted value runs to the closing quote that no backslash escapes; a value written inside a JSON text
-/// that is itself quoted (`{\"token\":\"abc\"}`) runs to the closing `\"`; a header's runs to the end of the line; any other to a
-/// delimiter.
+/// The values after `key` and a separator (`=`, `:`, `=>`, `:=`; an optional quote before the separator and spaces
+/// around it are skipped). A value that starts with a name and a bracket (`Some("x")`, `Secret(x)`) is read inside the
+/// bracket. A quoted value runs to the closing quote that no backslash escapes; a value written inside a JSON text
+/// that is itself quoted (`{\"token\":\"abc\"}`) runs to the closing `\"`; a header's runs to the end of the line; any
+/// other to a delimiter. A hit inside a value that was read before is skipped, so a text of nothing but hits is
+/// read once.
 fn after_key(text: &str, lower: &str, key: &str, header: bool) -> Vec<Range<usize>> {
     let bytes = text.as_bytes();
     let mut out = Vec::new();
+    let mut read_to = 0;
     for (at, _) in lower.match_indices(key) {
+        if at < read_to {
+            continue;
+        }
         let mut i = at + key.len();
         i += quote_len(bytes, i);
-        while bytes.get(i).is_some_and(|b| is_gap(*b)) {
-            i += 1;
-        }
+        i = skip_gaps(bytes, i);
         if !matches!(bytes.get(i), Some(b'=' | b':')) {
             continue;
         }
         i += 1;
-        while bytes.get(i).is_some_and(|b| is_gap(*b)) {
+        if matches!(bytes.get(i), Some(b'>' | b'=')) {
             i += 1;
         }
+        i = skip_wrappers(bytes, skip_gaps(bytes, i));
         let open = quote_len(bytes, i);
         let end = if open > 0 {
             let escaped = open == 2;
@@ -113,9 +145,36 @@ fn after_key(text: &str, lower: &str, key: &str, header: bool) -> Vec<Range<usiz
         };
         if end > i && !text[i..].starts_with(REDACTED) {
             out.push(i..end);
+            read_to = end;
         }
     }
     out
+}
+
+fn skip_gaps(bytes: &[u8], mut i: usize) -> usize {
+    while bytes.get(i).is_some_and(|b| is_gap(*b)) {
+        i += 1;
+    }
+    i
+}
+
+/// Past up to three `Name(` or `&` openings, so `Some(Secret("x"))` is read at the `"`.
+fn skip_wrappers(bytes: &[u8], mut i: usize) -> usize {
+    for _ in 0..3 {
+        let name = bytes[i.min(bytes.len())..]
+            .iter()
+            .take_while(|b| b.is_ascii_alphanumeric() || **b == b'_' || **b == b':')
+            .count();
+        if name > 0 && bytes.get(i + name) == Some(&b'(') {
+            i = skip_gaps(bytes, i + name + 1);
+            while bytes.get(i) == Some(&b'&') {
+                i += 1;
+            }
+        } else {
+            break;
+        }
+    }
+    i
 }
 
 /// The length of a quote at `i`: 1 for `"` or `'`, 2 for the same quote with a backslash before it (a quote inside a

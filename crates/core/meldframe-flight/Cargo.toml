@@ -9,7 +9,7 @@ publish.workspace = true
 [package.metadata.meldframe]
 kind = "core"
 
-[dev-dependencies]
+[dependencies]
 serde_json = "1"
 
 [lints]

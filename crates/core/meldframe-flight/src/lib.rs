@@ -10,6 +10,7 @@
 //! `meldframe-flight-os` adds the directory store and the panic hook.
 
 pub mod scrub;
+mod scrub_json;
 mod scrub_keys;
 mod scrub_shape;
 mod scrub_url;

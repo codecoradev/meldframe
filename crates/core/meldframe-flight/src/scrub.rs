@@ -29,7 +29,7 @@ pub const MAX_LITERALS: usize = 64;
 /// literals cover those, for the values a shell can name.
 #[derive(Debug, Clone, Default)]
 pub struct Scrubber {
-    literals: Vec<String>,
+    pub(crate) literals: Vec<String>,
 }
 
 impl Scrubber {
@@ -55,6 +55,15 @@ impl Scrubber {
 
     /// `text` with every secret removed. Running it again changes nothing.
     pub fn scrub(&self, text: &str) -> String {
+        let out = self.literals_only(text);
+        let out = pass(&out, scrub_keys::ranges);
+        // A range that ended a URL that was already redacted would double the marker.
+        let out = pass(&out, scrub_url::ranges).replace(&format!("{REDACTED}{REDACTED}"), REDACTED);
+        pass(&out, scrub_shape::ranges)
+    }
+
+    /// `text` with only the registered literals removed (for a value the caller knows is of a fixed, safe form).
+    pub fn literals_only(&self, text: &str) -> String {
         let mut out = text.to_owned();
         // Longest first, so a literal that contains another is removed whole.
         let mut literals: Vec<&String> = self.literals.iter().collect();
@@ -62,9 +71,7 @@ impl Scrubber {
         for literal in literals {
             out = out.replace(literal.as_str(), REDACTED);
         }
-        out = scrub_keys::redact(&out);
-        out = scrub_url::redact(&out);
-        scrub_shape::redact(&out)
+        out
     }
 }
 
@@ -75,7 +82,7 @@ pub fn scrub(text: &str) -> String {
 
 /// `text` with the byte `ranges` replaced by [`REDACTED`]. Ranges may overlap or arrive in any order; each must lie on
 /// character boundaries.
-pub(crate) fn apply(text: &str, mut ranges: Vec<Range<usize>>) -> String {
+fn apply(text: &str, mut ranges: Vec<Range<usize>>) -> String {
     ranges.sort_by_key(|r| (r.start, r.end));
     let mut out = String::with_capacity(text.len());
     let mut at = 0;
@@ -90,4 +97,44 @@ pub(crate) fn apply(text: &str, mut ranges: Vec<Range<usize>>) -> String {
     }
     out.push_str(&text[at..]);
     out
+}
+
+/// Runs one pass: the byte ranges it finds in the text, read with the full-width forms of ASCII folded to ASCII
+/// (`ｔｏｋｅｎ＝x` reads as `token=x`) and mapped back to the bytes of the text as it was, replaced by [`REDACTED`].
+/// Other look-alike letters (Cyrillic, circled, combined forms) are not folded: that is a limit of the scrubber, not
+/// something a caller may rely on.
+fn pass(text: &str, ranges: fn(&str) -> Vec<Range<usize>>) -> String {
+    let Some((folded, map)) = fold(text) else {
+        return apply(text, ranges(text));
+    };
+    let mapped = ranges(&folded)
+        .into_iter()
+        .map(|r| map[r.start]..map[r.end])
+        .collect();
+    apply(text, mapped)
+}
+
+/// `text` with the full-width ASCII block (U+FF01 to U+FF5E) and the ideographic space as ASCII, and for each byte of
+/// the result the byte of `text` where its character starts (one more entry for the end); `None` when nothing is
+/// folded.
+fn fold(text: &str) -> Option<(String, Vec<usize>)> {
+    if !text
+        .chars()
+        .any(|c| matches!(c, '\u{FF01}'..='\u{FF5E}' | '\u{3000}'))
+    {
+        return None;
+    }
+    let mut folded = String::with_capacity(text.len());
+    let mut map = Vec::with_capacity(text.len() + 1);
+    for (i, c) in text.char_indices() {
+        let n = match c {
+            '\u{FF01}'..='\u{FF5E}' => char::from_u32(c as u32 - 0xFEE0).unwrap_or(c),
+            '\u{3000}' => ' ',
+            other => other,
+        };
+        map.extend(std::iter::repeat_n(i, n.len_utf8()));
+        folded.push(n);
+    }
+    map.push(text.len());
+    Some((folded, map))
 }

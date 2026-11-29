@@ -1,12 +1,19 @@
 //! The pass of the scrubber that reads shapes: a run of characters that looks like a token whatever came before it.
+//! One walk over the text: each maximal span of token characters, `/` and `.` is read once.
 
-use crate::scrub::{REDACTED, apply};
+use std::ops::Range;
 
-/// A run of at least this many letters and digits (both present) is taken for a token.
+/// A piece of at least this many letters and digits (both present) is taken for a token.
 const MIN_SHAPE: usize = 24;
-/// A run of this many hexadecimal digits is taken for a token or a hash of one.
+/// A piece of this many hexadecimal digits is taken for a token or a hash of one.
 const MIN_HEX: usize = 32;
-/// Well-known starts of a credential: the prefix and the shortest whole run.
+/// A span of pieces joined by `/` or `.` (standard base64, a dotted token) counts as a token when its letters and
+/// digits together are this many, with a capital, a small letter and a digit: a path or a version has no such mix.
+const MIN_JOINED: usize = 32;
+/// A span longer than this is taken whole, with no reading: no name, path or word has this many token characters in a
+/// row, and the walk must not cost more than the text.
+const MAX_SPAN: usize = 8 * 1024;
+/// Well-known starts of a credential: the prefix and the shortest whole piece.
 const PREFIXES: &[(&str, usize)] = &[
     ("mf_", 16),
     ("sk-", 16),
@@ -19,55 +26,99 @@ const PREFIXES: &[(&str, usize)] = &[
     ("eyj", 20),
 ];
 
-/// `=` is not part of a run: `name=ghp_...` is a key and a token, and the prefix rules must see the token at its start.
-/// The padding of a base64 text is added to a run that is taken (see `redact`).
-fn is_run_char(c: char) -> bool {
-    c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '+')
+/// `=` is not part of a span: `name=ghp_...` is a key and a token, and the prefix rules must see the token at its start.
+/// The padding of a base64 text is added to a span that is taken.
+fn is_span_byte(b: u8) -> bool {
+    b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'+' | b'/' | b'.')
 }
 
-pub(crate) fn redact(text: &str) -> String {
-    let mut ranges = Vec::new();
-    let mut start = None;
-    for (i, c) in text
-        .char_indices()
-        .chain(std::iter::once((text.len(), ' ')))
-    {
-        match (start, is_run_char(c)) {
-            (None, true) => start = Some(i),
-            (Some(s), false) => {
-                let mut end = i;
-                // A JSON web token is three runs joined by dots; the ranges that its parts make overlap and join.
-                if text[s..].starts_with("eyJ") {
-                    end = text[s..]
-                        .find(|c: char| !(is_run_char(c) || c == '.'))
-                        .map_or(text.len(), |n| s + n);
-                }
-                if shaped(&text[s..end]) {
-                    // The padding that ends a base64 text goes with it.
-                    let pad = text[end..].bytes().take_while(|b| *b == b'=').count();
-                    ranges.push(s..end + pad);
-                }
-                start = None;
-            }
-            _ => {}
+fn is_separator(b: u8) -> bool {
+    matches!(b, b'/' | b'.')
+}
+
+pub(crate) fn ranges(text: &str) -> Vec<Range<usize>> {
+    let bytes = text.as_bytes();
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < bytes.len() {
+        if !is_span_byte(bytes[i]) {
+            i += 1;
+            continue;
         }
+        let start = i;
+        while i < bytes.len() && is_span_byte(bytes[i]) {
+            i += 1;
+        }
+        span(text, start..i, &mut out);
     }
-    apply(text, ranges)
+    out
 }
 
-fn shaped(run: &str) -> bool {
-    if run == REDACTED {
-        return false;
+/// Reads one span: `range` is a maximal run of span bytes.
+fn span(text: &str, range: Range<usize>, out: &mut Vec<Range<usize>>) {
+    let bytes = text.as_bytes();
+    let pad = |end: usize| bytes[end..].iter().take_while(|b| **b == b'=').count();
+    if range.len() > MAX_SPAN {
+        out.push(range.start..range.end + pad(range.end));
+        return;
     }
-    let lower = run.to_ascii_lowercase();
+    let inner = &text[range.clone()];
+    let lead = inner.bytes().take_while(|b| is_separator(*b)).count();
+    let tail = inner.bytes().rev().take_while(|b| is_separator(*b)).count();
+    if lead + tail >= inner.len() {
+        return;
+    }
+    let (start, end) = (range.start + lead, range.end - tail);
+    let trimmed = &text[start..end];
+    // A JSON web token is three pieces joined by dots.
+    if has_prefix(trimmed, "eyj") && trimmed.len() >= 20 {
+        out.push(start..end + if tail == 0 { pad(end) } else { 0 });
+        return;
+    }
+    let mut pieces = 0;
+    let mut at = start;
+    for piece in trimmed.split(['/', '.']) {
+        if !piece.is_empty() {
+            pieces += 1;
+            if shaped(piece) {
+                let end = at + piece.len();
+                out.push(at..end + if end == range.end { pad(end) } else { 0 });
+            }
+        }
+        at += piece.len() + 1;
+    }
+    if pieces > 1 && joined(trimmed) {
+        out.push(start..end + if tail == 0 { pad(end) } else { 0 });
+    }
+}
+
+fn has_prefix(s: &str, prefix: &str) -> bool {
+    s.as_bytes()
+        .get(..prefix.len())
+        .is_some_and(|head| head.eq_ignore_ascii_case(prefix.as_bytes()))
+}
+
+fn shaped(piece: &str) -> bool {
     if PREFIXES
         .iter()
-        .any(|(p, min)| lower.starts_with(p) && run.len() >= *min)
+        .any(|(p, min)| has_prefix(piece, p) && piece.len() >= *min)
     {
         return true;
     }
-    let letters = run.chars().any(|c| c.is_ascii_alphabetic());
-    let digits = run.chars().any(|c| c.is_ascii_digit());
-    (run.len() >= MIN_SHAPE && letters && digits)
-        || (run.len() >= MIN_HEX && run.chars().all(|c| c.is_ascii_hexdigit()))
+    let letters = piece.bytes().any(|b| b.is_ascii_alphabetic());
+    let digits = piece.bytes().any(|b| b.is_ascii_digit());
+    (piece.len() >= MIN_SHAPE && letters && digits)
+        || (piece.len() >= MIN_HEX && piece.bytes().all(|b| b.is_ascii_hexdigit()))
+}
+
+/// The letters and digits of a span of several pieces, counted together.
+fn joined(span: &str) -> bool {
+    let (mut len, mut upper, mut lower, mut digit) = (0, false, false, false);
+    for b in span.bytes().filter(|b| b.is_ascii_alphanumeric()) {
+        len += 1;
+        upper |= b.is_ascii_uppercase();
+        lower |= b.is_ascii_lowercase();
+        digit |= b.is_ascii_digit();
+    }
+    len >= MIN_JOINED && upper && lower && digit
 }
