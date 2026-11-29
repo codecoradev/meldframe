@@ -6,7 +6,9 @@ use axum::{Router, body::Body, http::Request};
 use futures_util::{SinkExt, StreamExt};
 use meldframe_host::Principal;
 use meldframe_http::live::{LiveConfig, LiveSource, Opened, Out, live_router};
-use meldframe_http::{Config, DevTokens, Failure, Rate, Submitter};
+use meldframe_http::{
+    CappedListener, Config, DevTokens, Failure, Rate, Shutdown, Submitter, serve_with_shutdown,
+};
 use meldframe_module::{Module, Registrar, RiskTier};
 use meldframe_protocol::Command;
 use meldframe_server::{Server, SharedServer, StreamId};
@@ -244,6 +246,11 @@ pub struct Env {
     pub shared: Arc<SharedServer>,
     pub hooks: Arc<Hooks>,
     pub now: Arc<AtomicU64>,
+    /// The shutdown the server and its sockets share; the server is served by `serve_with_shutdown` only when the
+    /// test gave `Cfg::grace`.
+    pub shutdown: Shutdown,
+    /// What `serve_with_shutdown` returned (the connections still open), when it was used.
+    pub drained: Option<tokio::task::JoinHandle<usize>>,
 }
 
 pub fn live_cfg(window: usize, queue: usize) -> meldframe_server::Config {
@@ -267,6 +274,8 @@ pub async fn env(live: meldframe_server::Config, total: usize, real_clock: bool)
 pub struct Cfg {
     pub http: Config,
     pub live: LiveConfig,
+    /// Serve with `serve_with_shutdown` and this grace time instead of `axum::serve`.
+    pub grace: Option<Duration>,
 }
 
 /// [`env`], with the adapter's settings adjusted by `tweak`.
@@ -301,8 +310,11 @@ pub async fn env_with(
             live_poll: Duration::from_millis(20),
             ..LiveConfig::default()
         },
+        grace: None,
     };
     tweak(&mut cfg);
+    let shutdown = Shutdown::new();
+    cfg.http.shutdown = shutdown.clone();
     let tokens =
         DevTokens::parse(&format!("{ALPHA}:ws_1:agent:alpha,{BETA}:ws_2:agent:beta")).unwrap();
     let submitter: Arc<dyn Submitter> = shared.clone();
@@ -316,16 +328,30 @@ pub async fn env_with(
     tokio::spawn(timer.run());
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let addr = listener.local_addr().unwrap();
-    let serve = router
-        .clone()
-        .into_make_service_with_connect_info::<SocketAddr>();
-    tokio::spawn(async move { axum::serve(listener, serve).await.unwrap() });
+    let mut drained = None;
+    if let Some(grace) = cfg.grace {
+        drained = Some(tokio::spawn(serve_with_shutdown(
+            CappedListener::new(listener, 100, 100),
+            router.clone(),
+            Duration::from_secs(30),
+            Vec::new(),
+            shutdown.clone(),
+            grace,
+        )));
+    } else {
+        let serve = router
+            .clone()
+            .into_make_service_with_connect_info::<SocketAddr>();
+        tokio::spawn(async move { axum::serve(listener, serve).await.unwrap() });
+    }
     Env {
         addr,
         router,
         shared,
         hooks,
         now,
+        shutdown,
+        drained,
     }
 }
 

@@ -16,6 +16,7 @@
 //! it. A call with no free slot is retried at the next look; a poll that fails or times out closes the socket.
 
 use super::LiveState;
+use super::held::Held;
 use super::hub::{Conn, LiveHub, Opened, Out};
 use crate::{Reply, Slot, bearer, peer, valid_file};
 use axum::{
@@ -391,6 +392,7 @@ impl Session {
                 () = &mut wake => {}
                 () = tokio::time::sleep(self.hub.poll_every) => {}
                 () = conn.dropped.notified() => return,
+                () = self.s.shared.shutdown.triggered() => return,
                 got = socket.recv() => {
                     let Some(Ok(msg)) = got else { return };
                     if matches!(msg, Message::Close(_)) {
@@ -414,45 +416,6 @@ impl Session {
                     }
                 }
             }
-        }
-    }
-}
-
-/// What a connection holds on the hub and the server, released when it ends for any reason: a close, an
-/// error, a panic, or the task being dropped.
-struct Held {
-    s: Arc<LiveState>,
-    hub: Arc<LiveHub>,
-    who: Principal,
-    file: String,
-    id: StreamId,
-    conn: Option<Conn>,
-}
-
-impl Drop for Held {
-    fn drop(&mut self) {
-        if let Some(conn) = self.conn.take() {
-            self.hub.deregister(conn);
-        }
-        if let Some(h) = &self.hub.hook {
-            h.closed(self.id);
-        }
-        // Close the stream in the background, in a live slot. With none free (the server is stuck), the
-        // silent stream is dropped by the timer after `dead_after_ms`.
-        if let (Some(slot), Ok(rt)) = (
-            self.s.live_slots.take(&self.who),
-            tokio::runtime::Handle::try_current(),
-        ) {
-            let (src, who, file, id) = (
-                self.hub.source.clone(),
-                self.who.clone(),
-                self.file.clone(),
-                self.id,
-            );
-            drop(rt.spawn_blocking(move || {
-                let _slot = slot;
-                src.unsubscribe(&who, &file, id);
-            }));
         }
     }
 }
@@ -492,9 +455,6 @@ async fn serve(
                 .await;
         }
     }
-    let _ = tokio::time::timeout(
-        session.s.shared.ws_send_timeout,
-        socket.send(Message::Close(None)),
-    )
-    .await;
+    let close = session.s.shared.shutdown.close_frame();
+    let _ = tokio::time::timeout(session.s.shared.ws_send_timeout, socket.send(close)).await;
 }

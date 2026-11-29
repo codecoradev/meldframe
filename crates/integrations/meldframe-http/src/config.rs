@@ -1,5 +1,6 @@
 //! The limits of the adapter: [`Config`], the sizes, times, counts and budgets a call is held to.
 
+use crate::Shutdown;
 use meldframe_ratelimit::{Clock, Rate};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -28,6 +29,9 @@ pub struct Config {
     /// Budget per principal (workspace and actor), spent before the body is read.
     pub per_principal: Rate,
     pub clock: Clock,
+    /// Set at shutdown: every WebSocket is then closed with code 1001. Give the same handle to
+    /// [`crate::serve_with_shutdown`]; the default is a flag nobody sets.
+    pub shutdown: Shutdown,
 }
 
 impl std::fmt::Debug for Config {
@@ -62,6 +66,7 @@ impl Default for Config {
                 let start = Instant::now();
                 Arc::new(move || u64::try_from(start.elapsed().as_millis()).unwrap_or(u64::MAX))
             },
+            shutdown: Shutdown::new(),
         }
     }
 }
