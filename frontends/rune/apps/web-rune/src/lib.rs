@@ -4,9 +4,14 @@
 //! published for the smoke script ([`web`], wasm only).
 //!
 //! It holds no editor rule (U2) and no platform code of its own beyond that: the view, the state and the tree dump are the
-//! desktop shell's, and the toolkit does the rest. What is not here: the connection to a server (the browser's WebSocket is
-//! E8.4.2), the layout panels, and the unsupported-browser pages (E8.4.3).
+//! desktop shell's, and the toolkit does the rest.
+//!
+//! A page opens in one of two ways: on a scene file served beside it ([`scene`]), or on a file of the server it came from
+//! ([`target`], and `open_live` in [`web`]): the network half is the browser's `fetch` and `WebSocket` (`meldframe-net-web`),
+//! every path is relative to the page's origin, and the page holds no token. What is not here: the layout panels and the
+//! unsupported-browser pages (E8.4.3).
 
 pub mod scene;
+pub mod target;
 #[cfg(target_arch = "wasm32")]
 mod web;

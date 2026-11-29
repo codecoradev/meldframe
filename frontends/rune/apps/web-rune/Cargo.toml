@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-web-rune"
-description = "The Rune front end in the browser (E8.4.1, first slice): the shell of the desktop skeleton built for wasm32, reading a scene file served beside the page. No server connection yet."
+description = "The Rune front end in the browser (E8.4): the shell of the desktop skeleton built for wasm32, on a scene file served beside the page or on a file of the server the page came from (E8.4.2)."
 version.workspace = true
 edition.workspace = true
 publish.workspace = true

@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-desktop"
-description = "The native desktop app of the Rune front end: the shell that owns the window and the state, drawn by the Rune view crates, and connected to a development server by meldframe-net (E8.2.2)."
+description = "The native desktop app of the Rune front end: the shell that owns the window and the state, drawn by the Rune view crates, and connected to a development server by meldframe-net (E8.2.2), and, built for wasm32, by meldframe-net-web (E8.4.2)."
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
@@ -26,11 +26,15 @@ meldframe-app = { path = "../../../../crates/app/meldframe-app" }
 meldframe-protocol = { path = "../../../../crates/core/meldframe-protocol" }
 meldframe-ui-rune = { path = "../../crates/ui/meldframe-ui-rune" }
 canvas-ui-rune = { path = "../../crates/features/canvas-ui-rune" }
+meldframe-net-core = { path = "../../crates/core/meldframe-net-core" }
 serde_json = "1"
 
-# The network half uses blocking sockets and threads: native only (E8.4.1 builds this crate for wasm32).
+# The native network half uses blocking sockets and threads; the browser's uses `fetch` and `WebSocket` (E8.4).
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 meldframe-net = { path = "../../crates/os/meldframe-net" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+meldframe-net-web = { path = "../../crates/os/meldframe-net-web" }
 
 [dev-dependencies]
 meldframe-camera = { path = "../../../../crates/core/meldframe-camera" }

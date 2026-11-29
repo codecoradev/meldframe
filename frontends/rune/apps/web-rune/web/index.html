@@ -7,13 +7,21 @@
 <style>html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}#status{font:16px system-ui;padding:24px}</style>
 <div id="status">Loading</div>
 <script type="module">
-import init, { open } from './app.js';
+import init, { open, open_live } from './app.js';
 const status = document.querySelector('#status');
 try {
-    const scene = await fetch('scene.json');
-    if (!scene.ok) throw new Error('scene.json: ' + scene.status);
-    await init();
-    open(await scene.text());
+    // With `file` or `live` in the address the page opens a file of the server it came from (the page's server holds the
+    // token); without, the scene file served beside it.
+    const query = new URLSearchParams(location.search);
+    if (query.has('file') || query.has('live')) {
+        await init();
+        open_live(query.get('file'), query.get('actor'));
+    } else {
+        const scene = await fetch('scene.json');
+        if (!scene.ok) throw new Error('scene.json: ' + scene.status);
+        await init();
+        open(await scene.text());
+    }
     status.remove();
 } catch (error) {
     status.textContent = String(error);

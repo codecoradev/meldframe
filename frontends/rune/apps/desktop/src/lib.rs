@@ -8,29 +8,36 @@
 //! the status says what is going on. A state made with [`State::with_nodes`] has no network: the app's effects wait in
 //! [`State::outbox`], which the headless tests read.
 //!
-//! The same shell builds for the browser (`apps/web-rune`, E8.4.1): the network half (`meldframe-net`, blocking sockets and
-//! threads) is native only, so for `wasm32` the config, the socket and what they bring are left out and a state has the
-//! scene it was given and the notice that this build has no server. The view, the state and the tree dump are the same code.
+//! The same shell builds for the browser (`apps/web-rune`, E8.4): the native network half (`meldframe-net`, blocking sockets and
+//! threads) is left out, a state has the scene it was given and the notice that this build has no server, or, from
+//! [`State::connect_web`], the browser's own network half (`meldframe-net-web`: `fetch` and `WebSocket`). The view, the state and
+//! the tree dump are the same code.
 //!
 //! What is not done: no window was opened on macOS, the token is not in the system keychain, and a file that diverged from the
 //! server's events halts the app and is not loaded again.
 
 #[cfg(not(target_arch = "wasm32"))]
 pub mod headless;
-#[cfg(not(target_arch = "wasm32"))]
 mod link;
 pub mod tree;
 
 use canvas_ui_rune::SceneShape;
 use meldframe_app::{Action, App, Connection, Direction, Effect, LoadError};
 #[cfg(not(target_arch = "wasm32"))]
-use meldframe_net::{Config, ConfigError, Net, Problem};
+use meldframe_net::{Config, ConfigError, Net};
+use meldframe_net_core::Problem;
+#[cfg(target_arch = "wasm32")]
+use meldframe_net_web::Net;
 use meldframe_protocol::Node;
 use meldframe_ui_rune::{BAR_HEIGHT, button, colours, space, status_line};
 use rune::{AppSpec, Cx, El, col, row};
 
 /// The size the window opens at, in points.
 pub const WINDOW_SIZE: (f32, f32) = (900.0, 640.0);
+
+/// How many effects a state with no network half keeps: the app layer bounds what it asks for (its queue of unconfirmed ops is
+/// capped by `Replica::DEFAULT_MAX_PENDING`), and this is a second bound for a state that nothing empties.
+pub const OUTBOX_MAX: usize = 1_024;
 
 /// The actor of a state with no server: only the tests have one.
 const ACTOR: &str = "user:desktop";
@@ -42,9 +49,9 @@ pub enum Notice {
     #[cfg(not(target_arch = "wasm32"))]
     Config(ConfigError),
     /// The network half could not load the file or open the socket.
-    #[cfg(not(target_arch = "wasm32"))]
     Net(Problem),
-    /// The build has no way to reach a server: the browser build of E8.4.1 reads a file served beside the page.
+    /// The build has no way to reach a server: the browser build with no `file` in its address reads a file served beside the
+    /// page (E8.4.1).
     Standalone,
 }
 
@@ -53,13 +60,10 @@ impl Notice {
         match self {
             #[cfg(not(target_arch = "wasm32"))]
             Notice::Config(e) => e.to_string(),
-            #[cfg(not(target_arch = "wasm32"))]
             Notice::Net(Problem::Refused { status }) => {
                 format!("the server did not accept the token ({status})")
             }
-            #[cfg(not(target_arch = "wasm32"))]
             Notice::Net(Problem::Server { status: 0 }) => "the server did not answer".into(),
-            #[cfg(not(target_arch = "wasm32"))]
             Notice::Net(Problem::Server { status }) => format!("the server answered {status}"),
             Notice::Standalone => "this build has no server connection".into(),
         }
@@ -75,7 +79,6 @@ pub struct State {
     /// What to connect to, until `setup` starts the network half (it is given the waker there).
     #[cfg(not(target_arch = "wasm32"))]
     config: Option<Config>,
-    #[cfg(not(target_arch = "wasm32"))]
     net: Option<Net>,
     notice: Option<Notice>,
     shape: SceneShape,
@@ -99,7 +102,6 @@ impl State {
             outbox: Vec::new(),
             #[cfg(not(target_arch = "wasm32"))]
             config: None,
-            #[cfg(not(target_arch = "wasm32"))]
             net: None,
             notice: None,
             shape: SceneShape::default(),
@@ -147,12 +149,6 @@ impl State {
     /// Whether the canvas draws laid-out boxes (the host flag `layout_on_canvas` of the app layer).
     pub fn set_layout_on_canvas(&mut self, on: bool) {
         self.app.set_layout_on_canvas(on);
-    }
-
-    /// Keep what the app asked of a transport this state has none of.
-    #[cfg(target_arch = "wasm32")]
-    fn carry(&mut self, effects: Vec<Effect>) {
-        self.outbox.extend(effects);
     }
 
     /// The app layer, for reading.

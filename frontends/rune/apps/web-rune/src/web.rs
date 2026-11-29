@@ -1,10 +1,12 @@
-//! The browser half: `open` starts the shell on a scene and every frame the page draws publishes the element tree.
+//! The browser half: `open` starts the shell on a scene, `open_live` on a file of the server the page came from, and every frame
+//! the page draws publishes the element tree.
 //!
 //! The tree is the desktop shell's own dump ([`meldframe_desktop::tree`]) taken from the runtime that drew the frame, as JSON
 //! text in `globalThis.__meldframeTree`. It is a hook for the smoke script (and any agent that drives the page): the page has no
 //! other way to say what Rune drew into its canvas, and the accessibility mirror of the page is the toolkit's.
 
 use crate::scene::state_from_scene;
+use crate::target::target;
 use meldframe_desktop::{State, spec, tree::tree_sized};
 use rune::{App, Runtime};
 use std::cell::RefCell;
@@ -28,6 +30,22 @@ pub fn open(scene: &str) -> Result<(), JsError> {
     START.with(|s| *s.borrow_mut() = Some(state));
     App::new(spec(init))
         .on_frame_drawn(publish)
+        .try_run()
+        .map_err(|e| JsError::new(&format!("{e:?}")))
+}
+
+/// Start the shell on a file of the server the page came from: `file` and `actor` are the page address's (`null` is the default of
+/// the desktop; a value that is not a name fails with the reason). The page holds no token: its own server adds it to every
+/// request, so a page opened from a server that does not is refused by the server and the status says so.
+#[wasm_bindgen]
+pub fn open_live(file: Option<String>, actor: Option<String>) -> Result<(), JsError> {
+    let target = target(file.as_deref(), actor.as_deref()).map_err(|e| JsError::new(&e))?;
+    // No earlier page load of this actor used it: the keys and node ids of the app start with it.
+    let session = (js_sys::Math::random() * 4_294_967_296.0) as u64;
+    let app =
+        App::new(spec(|| unreachable!("`init` below makes the state"))).on_frame_drawn(publish);
+    let handle = app.handle();
+    app.init(move || State::connect_web(&target.file, &target.actor, session, handle))
         .try_run()
         .map_err(|e| JsError::new(&format!("{e:?}")))
 }

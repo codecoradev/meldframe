@@ -5,7 +5,7 @@
 //! The PNG golden needs a GPU adapter, so it has its own test in `render.rs`.
 
 use meldframe_app::{Action, App, Connection, Direction, Frame};
-use meldframe_desktop::{State, WINDOW_SIZE, headless, spec};
+use meldframe_desktop::{OUTBOX_MAX, State, WINDOW_SIZE, headless, spec};
 use meldframe_protocol::{Command, Node, NodePatch};
 use meldframe_ui_rune::BAR_HEIGHT;
 use rune::shape::Op;
@@ -348,4 +348,19 @@ fn a_tick_or_a_heartbeat_is_no_change_for_the_view_and_a_selection_is() {
         ids: vec!["r1".into()]
     }));
     assert!(s.apply(Action::Disconnected {}), "the connection changed");
+}
+
+#[test]
+fn a_state_with_no_network_half_keeps_the_newest_effects_up_to_a_bound() {
+    let mut state = fixture();
+    state.act(Action::Select {
+        ids: vec!["r1".into()],
+    });
+    for _ in 0..(OUTBOX_MAX + 200) {
+        state.act(Action::Nudge {
+            direction: Direction::Right,
+            coarse: false,
+        });
+    }
+    assert_eq!(state.outbox().len(), OUTBOX_MAX);
 }
