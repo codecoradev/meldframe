@@ -69,6 +69,8 @@ async fn send(socket: &mut WebSocket, s: &Shared, msg: Message) -> bool {
 async fn serve(mut socket: WebSocket, s: Arc<Shared>, who: Principal) {
     // Up one per limited frame or ping, down one per allowed frame; the connection closes at the maximum.
     let mut limited = 0u32;
+    // A reply did not reach the client in time: the closing frame says so.
+    let mut slow = false;
     // Pings and pongs do not move the idle deadline: only frames that carry work do.
     let mut deadline = tokio::time::Instant::now() + s.ws_idle;
     loop {
@@ -107,13 +109,14 @@ async fn serve(mut socket: WebSocket, s: Arc<Shared>, who: Principal) {
             }
         };
         if !send(&mut socket, &s, encode(id.as_deref(), &reply)).await {
-            return;
+            slow = true;
+            break;
         }
         if limited >= s.ws_max_limited {
             break;
         }
     }
-    let _ = send(&mut socket, &s, s.shutdown.close_frame()).await;
+    let _ = send(&mut socket, &s, s.shutdown.close_frame(slow)).await;
 }
 
 async fn handle(s: &Shared, who: &Principal, msg: Message) -> (Option<String>, Reply) {
