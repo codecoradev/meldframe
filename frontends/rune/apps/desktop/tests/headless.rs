@@ -5,12 +5,12 @@
 //! The PNG golden needs a GPU adapter, so it has its own test in `render.rs`.
 
 use meldframe_app::{Action, App, Connection, Direction, Frame};
-use meldframe_desktop::{State, WINDOW_SIZE, spec};
+use meldframe_desktop::{State, WINDOW_SIZE, headless, spec};
 use meldframe_protocol::{Command, Node, NodePatch};
 use meldframe_ui_rune::BAR_HEIGHT;
 use rune::shape::Op;
 use rune::{Env, Runtime};
-use serde_json::{Value, json};
+use serde_json::json;
 
 mod common;
 use common::fixture_nodes;
@@ -327,41 +327,10 @@ fn move_is_enabled_only_when_the_app_layer_would_take_it() {
     assert_eq!(node(rt.state.app(), "r1").x, before);
 }
 
-/// The element tree as a stable JSON text: what a person or a tool reads to see what the window holds. Floats are rounded to
-/// hundredths and colours are hex, so the text does not depend on how the floats print.
-fn tree(rt: &Runtime<State>) -> String {
-    let round = |v: f32| (f64::from(v) * 100.0).round() / 100.0;
-    let elements: Vec<Value> = rt
-        .elements()
-        .into_iter()
-        .map(|e| {
-            json!({
-                "path": e.path,
-                "key": e.key,
-                "role": e.role,
-                "label": e.label,
-                "text": e.text,
-                "rect": e.rect.map(round),
-                "fill": e.fill.hex(),
-                "radius": round(e.radius),
-                "opacity": round(e.opacity),
-                "focusable": e.focusable,
-                "parent": e.parent,
-            })
-        })
-        .collect();
-    let mut text = serde_json::to_string_pretty(
-        &json!({ "window": [WINDOW_SIZE.0, WINDOW_SIZE.1], "elements": elements }),
-    )
-    .expect("json");
-    text.push('\n');
-    text
-}
-
 #[test]
 fn the_element_tree_is_a_golden_and_is_stable_across_two_runs() {
-    let first = tree(&runtime(fixture));
-    let second = tree(&runtime(fixture));
+    let first = headless::tree_text(&runtime(fixture));
+    let second = headless::tree_text(&runtime(fixture));
     assert_eq!(first, second, "two runs give the same bytes");
     common::golden("tree.json", first.as_bytes());
 }

@@ -11,6 +11,8 @@
 //! What is not done: no window was opened on macOS, the token is not in the system keychain, and a file that diverged from the
 //! server's events halts the app and is not loaded again.
 
+pub mod headless;
+
 use canvas_ui_rune::SceneShape;
 use meldframe_app::{Action, App, Connection, Direction, Effect};
 use meldframe_net::{Config, ConfigError, Net, Output, Problem, Waker};
