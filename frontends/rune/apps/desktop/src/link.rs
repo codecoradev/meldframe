@@ -1,0 +1,73 @@
+//! The network half of the native shell: connecting to a development server, starting its threads and handing what they bring to
+//! the app layer. It is native only (`meldframe-net` uses blocking sockets and threads); the browser build has no counterpart
+//! until E8.4.2, which brings the browser's WebSocket.
+
+use crate::{Notice, State};
+use meldframe_app::{App, Effect};
+use meldframe_net::{Config, Net, Output, Waker};
+
+/// A number no earlier run of this client used for the same actor: the app's keys and node ids start with it.
+fn session() -> u64 {
+    use std::hash::{BuildHasher, Hasher};
+    let mut h = std::collections::hash_map::RandomState::new().build_hasher();
+    h.write_u32(std::process::id());
+    h.finish() & 0xFFFF_FFFF
+}
+
+impl State {
+    /// An empty file that the network half fills once the window has started (`setup`): it loads the file named in `config`
+    /// and the app layer takes it as a reload.
+    pub fn connect(config: Config) -> State {
+        let app = App::new(&config.actor, "desktop", session(), Vec::new(), 0)
+            .expect("an empty file loads");
+        State {
+            config: Some(config),
+            ..State::of(app)
+        }
+    }
+
+    /// The server of the environment (`MELDFRAME_SERVER`, `MELDFRAME_FILE`, `MELDFRAME_ACTOR`, and the token of
+    /// `MELDFRAME_TOKEN` or `.dev-token`), or an offline window that says why there is none.
+    pub fn from_environment() -> State {
+        match Config::from_process() {
+            Ok(config) => State::connect(config),
+            Err(e) => State {
+                notice: Some(Notice::Config(e)),
+                ..State::offline()
+            },
+        }
+    }
+
+    /// Hand the effects of the app to the network half, or keep them when there is none.
+    pub(crate) fn carry(&mut self, effects: Vec<Effect>) {
+        match &mut self.net {
+            Some(net) => net.sync(effects, &self.app.state().connection),
+            None => self.outbox.extend(effects),
+        }
+    }
+
+    /// Start the network half. Rune calls this once, with the waker the network threads use to ask for a frame.
+    pub(crate) fn start(&mut self, wake: Waker) {
+        if let Some(config) = self.config.take() {
+            self.net = Some(Net::start(config, wake));
+        }
+    }
+
+    /// Take what the network half has and give it to the app layer. True when something the view shows changed: an event of
+    /// the app, or the notice. The tick every second is not one.
+    pub(crate) fn drain(&mut self) -> bool {
+        let Some(net) = &self.net else { return false };
+        let mut changed = false;
+        for output in net.poll() {
+            match output {
+                Output::Action(action) => changed |= self.apply(action),
+                Output::Problem(problem) => {
+                    let notice = problem.map(Notice::Net);
+                    changed |= notice != self.notice;
+                    self.notice = notice;
+                }
+            }
+        }
+        changed
+    }
+}
