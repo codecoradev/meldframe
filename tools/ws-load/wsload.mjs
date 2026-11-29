@@ -13,9 +13,16 @@ const argv = process.argv.slice(2);
 const scenario = argv[0];
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : (isNaN(+argv[i + 1]) ? argv[i + 1] : +argv[i + 1]); };
 const PORT = opt('port', 18080), PID = opt('pid', 0);
-const writerToken = (w) => `meas-writer-${w}-0123456789abcdef`;
+// The tokens are derived from a secret that server.sh makes at random for each machine (WSLOAD_SECRET, or the file
+// $DIR/secret that `server.sh start` writes with mode 600), so no token is written in the source.
+const SECRET = process.env.WSLOAD_SECRET ?? (() => {
+  try { return fs.readFileSync(`${process.env.DIR || '/tmp/ws-load'}/secret`, 'utf8').trim(); }
+  catch { throw new Error('no secret: run ./server.sh start first, or set WSLOAD_SECRET'); }
+})();
+const derive = (name) => crypto.createHash('sha256').update(`${SECRET}-${name}`).digest('hex').slice(0, 32);
+const writerToken = (w) => `w${w}-${derive(`writer-${w}`)}`;
 // 4 workspaces (ws_meas0..3, 32 open files each at most) x 12 tokens (one actor each).
-const tokenFor = (ws, k) => `meas-token-${ws}-${String(k % 12).padStart(2, '0')}-0123456789abcdef`;
+const tokenFor = (ws, k) => `t${ws}x${k % 12}-${derive(`token-${ws}-${k % 12}`)}`;
 const SINGLE = opt('single', 0);
 const placeDefault = (files) => (i) => { const j = i % files; return { file: `meas_f${j}`, ws: j % 4, k: SINGLE ? 0 : Math.floor(i / files) + j }; };
 const now = () => performance.now();
@@ -184,7 +191,7 @@ async function fanout() {
   } });
   // writer identities: tokens 100.., addresses 127.0.50.x, each its own actor
   const ws = Array.from({ length: writers }, (_, w) => ({ send: makeWriter(`127.0.50.${1 + w}`, writerToken(w), file), w }));
-  // writers use tokens meas-writer-<w>-...: the server is started with those too.
+  // writers use the tokens writerToken(w): the server is started with those too.
   const first = await ws[0].send('setup', addNode('target'));
   if (first.status !== 200) { console.log(JSON.stringify({ error: 'setup failed', first })); process.exit(1); }
   await sleep(1500); sent.clear(); delays.length = 0; recv = 0; seen.clear();
@@ -223,7 +230,7 @@ async function slow() {
   const w = makeWriter('127.0.50.1', writerToken(0), file);
   await w('setup', pad ? addNode('target', { type: 'text', text: 'hi' }) : addNode('target')); await sleep(1000);
   const NOV = opt('novictim', 0);
-  const py = NOV ? spawn('sleep', ['0']) : spawn('python3', [new URL('./slowclient.py', import.meta.url).pathname, String(PORT), '127.0.60.1', tokenFor(0, 11), file, String(ping), String(resume)]);
+  const py = NOV ? spawn('sleep', ['0']) : spawn('python3', [new URL('./slowclient.py', import.meta.url).pathname, String(PORT), '127.0.60.1', file, String(ping), String(resume)], { env: { ...process.env, WSLOAD_TOKEN: tokenFor(0, 11) } });
   const lines = []; py.stdout.on('data', (d) => lines.push(...d.toString().split('\n').filter(Boolean)));
   let waited = 0; while (!NOV && !lines.length && waited++ < 100) await sleep(100);
   const hello = JSON.parse(lines[0] || '{}');

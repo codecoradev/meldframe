@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # A live subscriber that stops reading: tiny receive buffer, handshake read, then silence (optionally still pings).
-# usage: slowclient.py PORT SRC_IP TOKEN FILE PING(0|1) READ_AGAIN_AFTER_S
+# usage: WSLOAD_TOKEN=... slowclient.py PORT SRC_IP FILE PING(0|1) READ_AGAIN_AFTER_S   (the token goes through the environment, not argv)
 # prints one JSON line when done: local port first (line 1), result (line 2)
 import socket, sys, time, json, os, struct
-port, ip, tok, file, ping, resume = int(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4], int(sys.argv[5]), float(sys.argv[6])
+port, ip, file, ping, resume = int(sys.argv[1]), sys.argv[2], sys.argv[3], int(sys.argv[4]), float(sys.argv[5])
+tok = os.environ['WSLOAD_TOKEN']
 s = socket.socket()
 s.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 2048)
 s.bind((ip, 0)); s.connect(('127.0.0.1', port))
