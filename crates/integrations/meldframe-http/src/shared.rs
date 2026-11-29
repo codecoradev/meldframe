@@ -1,7 +1,7 @@
 //! The state of one router: every transport shares it, so there is one path to the submitter and one set
 //! of limits.
 
-use crate::auth::{Authenticator, bearer};
+use crate::auth::{Authenticator, bearer, client_version};
 use crate::config::Config;
 use crate::reply::{Failure, Reply};
 use crate::shutdown::Shutdown;
@@ -10,7 +10,7 @@ use crate::submitter::Submitter;
 use axum::http::HeaderMap;
 use meldframe_activity::BatchSink;
 use meldframe_checkpoints::RunSink;
-use meldframe_host::{AcceptedKinds, Principal};
+use meldframe_host::{AcceptedKinds, MinVersions, Principal};
 use meldframe_ratelimit::{Rate, RateLimiter};
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
@@ -42,6 +42,7 @@ pub struct Shared {
     pub(crate) clients: RateLimiter,
     principals: RateLimiter,
     kinds: AcceptedKinds,
+    min_versions: MinVersions,
     /// The per-principal budget as configured, for `whoami`.
     #[cfg_attr(not(feature = "mcp"), allow(dead_code))]
     pub(crate) principal_rate: Rate,
@@ -59,9 +60,10 @@ impl Shared {
     }
 
     /// The principal behind the bearer token of the request, without spending its budget (a connection is charged per
-    /// frame). Every route resolves its principal here, from the request's headers, so the client policy of the server
-    /// is enforced once. A token that is not valid is `unauthenticated`; a credential of a kind the server does not
-    /// accept is `client_kind_refused`.
+    /// frame). Every route resolves its principal here, so the client policy of the server is enforced once. A token
+    /// that is not valid is `unauthenticated`; after that, in this order, a credential of a kind the server does not
+    /// accept is `client_kind_refused`, and a kind with a minimum version whose request states no readable version,
+    /// or one below it, is `client_too_old`. The kind is the credential's; the version is the request's claim.
     pub(crate) fn authenticate(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
         let who = bearer(headers)
             .and_then(|t| self.auth.authenticate(t))
@@ -70,6 +72,9 @@ impl Shared {
         if !self.kinds.accepts(kind) {
             return Err(Reply::client_kind_refused(kind, self.kinds));
         }
+        self.min_versions
+            .check(kind, client_version(headers))
+            .map_err(|why| Reply::client_too_old(kind, why))?;
         Ok(who)
     }
 
@@ -139,6 +144,7 @@ pub fn shared(
         clients: RateLimiter::new(config.per_client, config.clock.clone()),
         principals: RateLimiter::new(config.per_principal, config.clock),
         kinds: config.client_kinds,
+        min_versions: config.min_client_versions,
         principal_rate: config.per_principal,
     })
 }
