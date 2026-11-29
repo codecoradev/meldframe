@@ -25,6 +25,21 @@ pub enum Kind {
 }
 
 impl Kind {
+    /// Every kind: the closed list that a name read back from a file is checked against.
+    pub const ALL: [Kind; 11] = [
+        Kind::Start,
+        Kind::Stop,
+        Kind::Action,
+        Kind::Effect,
+        Kind::Connection,
+        Kind::Frame,
+        Kind::Notice,
+        Kind::Error,
+        Kind::Panic,
+        Kind::Signal,
+        Kind::GpuLost,
+    ];
+
     pub fn name(self) -> &'static str {
         match self {
             Kind::Start => "start",
@@ -170,6 +185,15 @@ pub enum Metric {
 }
 
 impl Metric {
+    /// Every metric: the closed list that a name read back from a file is checked against.
+    pub const ALL: [Metric; 5] = [
+        Metric::FrameUs,
+        Metric::TickUs,
+        Metric::HitUs,
+        Metric::PendingOps,
+        Metric::Nodes,
+    ];
+
     pub fn name(self) -> &'static str {
         match self {
             Metric::FrameUs => "frame_us",
@@ -209,11 +233,7 @@ pub struct BuildInfo {
 impl BuildInfo {
     pub fn new(version: &str, build: &str, platform: &str) -> Self {
         let keep = |s: &str| {
-            let plain = !s.is_empty()
-                && s.chars().count() <= MAX_ID
-                && s.chars()
-                    .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-' | '+'));
-            if plain {
+            if is_build_id(s) {
                 s.to_owned()
             } else {
                 "[id]".to_owned()
@@ -229,4 +249,12 @@ impl BuildInfo {
     pub(crate) fn json(&self) -> Json {
         json!({"version": self.version, "build": self.build, "platform": self.platform})
     }
+}
+
+/// True for a version, build id or platform as [`BuildInfo`] keeps it: 1 to [`MAX_ID`] characters of `A-Za-z0-9._+-`.
+pub(crate) fn is_build_id(s: &str) -> bool {
+    !s.is_empty()
+        && s.chars().count() <= MAX_ID
+        && s.chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-' | '+'))
 }

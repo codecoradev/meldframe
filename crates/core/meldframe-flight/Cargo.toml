@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-flight"
-description = "The local flight recorder of rule D5 (E8.5.4), as portable rules with no I/O: a bounded ring of typed events and performance samples, report records (panic, fatal signal, lost GPU), caps and a retention rule over runs, a best-effort secret scrubber, over a storage trait that an os crate fills."
+description = "The local flight recorder of rule D5 (E8.5.4), as portable rules with no I/O: a bounded ring of typed events and performance samples, report records (panic, fatal signal, lost GPU), caps and a retention rule over runs, a best-effort secret scrubber and the support bundle, over a storage trait that an os crate fills."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

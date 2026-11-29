@@ -29,10 +29,18 @@
 //!   know); a build for developers may keep its scrubbed first line ([`Payload::with_first_line`]). The source path
 //!   is cut to the file, its `src` directory and our crate directory, so a user's home directory is not in it.
 //! - [`plan_retention`]: which runs to delete before a new one starts (number and total size, oldest first).
+//! - [`bundle`]: the files of one run scrubbed again, as JSON lines by their string values (so that every line parses and
+//!   its keys stay), with a manifest. A line that is not JSON, or is over the cap of its file, is left out.
 //!
-//! The next slices add the support bundle; the os crate
-//! `meldframe-flight-os` adds the directory store and the panic hook.
+//! # What is not here, and who does it
+//!
+//! The os crate `meldframe-flight-os` holds the directory store, the panic hook and the bundle folder. The desktop shell
+//! (`frontends/rune/apps/desktop`) starts the recorder in `main`, installs the hook, sends the app's own events (the
+//! actions it sends, the effects it carries out, `AppState::connection` changes) and samples (the tick cost), and
+//! answers a "Save support bundle" command. A lost GPU is reported by the shell when Rune or wgpu tells it (a device lost
+//! callback: it needs the real window), and a fatal signal by a platform handler. Neither exists yet.
 
+pub mod bundle;
 pub mod flight;
 pub mod limits;
 pub mod record;
@@ -46,6 +54,7 @@ mod scrub_url;
 mod scrub_value;
 pub mod store;
 
+pub use bundle::{Bundle, BundleFile, MANIFEST_FILE, bundle, latest_run};
 pub use flight::{END_FILE, Flight, LOG_FILE, META_FILE, SCHEMA, report_file};
 pub use record::{BuildInfo, Event, Kind, Metric, Sample, Value};
 pub use report::{Location, Payload, PayloadClass, ReportKind};
