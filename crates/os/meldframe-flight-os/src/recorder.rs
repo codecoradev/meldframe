@@ -35,7 +35,8 @@ pub(crate) fn scrubber_of(secrets: &[&str]) -> Result<Scrubber, StoreError> {
 pub struct Recorder {
     flight: Arc<Mutex<Flight<FsStore>>>,
     started: Instant,
-    dir: PathBuf,
+    pub(crate) scrubber: Scrubber,
+    pub(crate) dir: PathBuf,
 }
 
 impl Recorder {
@@ -68,6 +69,7 @@ impl Recorder {
                     return Ok(Self {
                         flight: Arc::new(Mutex::new(flight)),
                         started: Instant::now(),
+                        scrubber,
                         dir: dir.to_path_buf(),
                     });
                 }
