@@ -1,8 +1,9 @@
 //! The timing of the live connection: what the app remembers beyond the public state (failed attempts, when the shell
 //! last heard from the server, since when the connection is live, whether a subscribe for a gap is out) and the
-//! backoff, and the retries of a subscribe the server refused (`crate::link::subscribe`). Time arrives as a number (`now_ms`, the
+//! backoff (plain and jittered), and the retries of a subscribe the server refused (`crate::link::subscribe`). Time arrives as a number (`now_ms`, the
 //! shell's clock); nothing here reads a clock.
 
+use super::jitter;
 use super::subscribe::{Resubscribe, SubscribeRefusal};
 
 /// A live connection that has been silent this long is dropped. The server sends a heartbeat when it has
@@ -22,6 +23,8 @@ pub struct Link {
     failures: u32,
     /// When the shell last heard from the server, or started the attempt that is under way.
     heard_ms: u64,
+    /// The latest instant any action brought (an attempt, a frame, a tick): the seed of the jitter of the next wait.
+    seen_ms: u64,
     /// When the connection became live, until it drops.
     live_since: Option<u64>,
     /// A subscribe for a gap is out; no second one until a frame is applied or the connection is new.
@@ -30,16 +33,29 @@ pub struct Link {
     retry: Resubscribe,
 }
 
-/// How long to wait before attempt number `step + 1`: 1 s, doubling, up to 30 s.
+/// How long to wait before attempt number `step + 1` when no jitter is applied: 1 s, doubling, up to 30 s. This is the
+/// top of the window of `jittered_backoff`.
 pub fn backoff(step: u32) -> u64 {
     let doubled = BACKOFF_FIRST_MS.saturating_mul(1u64 << step.saturating_sub(1).min(20));
     doubled.min(BACKOFF_MAX_MS)
+}
+
+/// `backoff(step)` with "equal jitter": half of it, plus a part of the other half chosen by `seed` (`jitter::seed`) and the
+/// step. The wait is always in `[backoff / 2, backoff]`, so it never passes the 30 s cap, the first one is at least
+/// 500 ms, and the window of each step starts where the one before it ended (until the cap). A server that restarts is
+/// then not met by every client at the same instants: with the same inputs the answer is the same, so the app stays a
+/// pure function of its actions.
+pub fn jittered_backoff(step: u32, seed: u64) -> u64 {
+    let base = backoff(step);
+    let half = base / 2;
+    half + jitter::spread(seed, step, base - half)
 }
 
 impl Link {
     /// An attempt starts (the first one, or a reconnect).
     pub fn attempt(&mut self, now_ms: u64) {
         self.heard_ms = now_ms;
+        self.seen(now_ms);
         self.resub = false;
         self.retry.clear();
     }
@@ -47,17 +63,24 @@ impl Link {
     /// The transport is subscribed.
     pub fn live(&mut self, now_ms: u64) {
         self.heard_ms = now_ms;
+        self.seen(now_ms);
         self.live_since = Some(now_ms);
         self.resub = false;
         self.retry.clear();
     }
 
-    /// The connection dropped or an attempt failed: how long to wait before the next one.
-    pub fn failed(&mut self) -> u64 {
+    /// The connection dropped or an attempt failed: how long to wait before the next one, from `jittered_backoff` with
+    /// a seed of the `actor` and the latest instant the app saw (`jitter`).
+    pub fn failed(&mut self, actor: &str) -> u64 {
         self.failures = self.failures.saturating_add(1);
         self.live_since = None;
         self.retry.clear();
-        backoff(self.failures)
+        jittered_backoff(self.failures, jitter::seed(actor, self.seen_ms))
+    }
+
+    /// An action brought the instant `now_ms`; a clock that goes back is not followed.
+    pub fn seen(&mut self, now_ms: u64) {
+        self.seen_ms = self.seen_ms.max(now_ms);
     }
 
     /// The file was loaded again: the connection is no longer live.
@@ -79,6 +102,7 @@ impl Link {
     /// Something arrived while live.
     pub fn heard(&mut self, now_ms: u64) {
         self.heard_ms = now_ms;
+        self.seen(now_ms);
         self.stable(now_ms);
     }
 
@@ -98,16 +122,20 @@ impl Link {
         self.retry.start(after_seq);
     }
 
-    /// The server refused the subscribe that is out, with `code` and a wait of `retry_after_ms`: what to do. `None` when no
+    /// The server refused the subscribe that is out, with `code` and a wait of `retry_after_ms`: what to do (the wait is
+    /// jittered from the `actor` and the latest instant, `subscribe::retry_wait`). `None` when no
     /// subscribe is out (it was answered, a frame was applied, or the connection is new): such a refusal is stale.
     pub fn subscribe_refused(
         &mut self,
         code: Option<&str>,
         retry_after_ms: Option<u64>,
         now_ms: u64,
+        actor: &str,
     ) -> Option<SubscribeRefusal> {
+        self.seen(now_ms);
+        let seed = jitter::seed(actor, self.seen_ms);
         self.resub
-            .then(|| self.retry.on_refused(code, retry_after_ms, now_ms))
+            .then(|| self.retry.on_refused(code, retry_after_ms, now_ms, seed))
     }
 
     /// The number a refused subscribe asks from again, once its wait is over; the retry is the same subscribe, so the

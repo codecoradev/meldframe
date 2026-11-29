@@ -137,9 +137,9 @@ describe.skipIf(!built)('Shell: the connection', () => {
     const { env, seen } = live();
     env.socket.serve(ev(1, 'n1'));
     env.socket.drop();
-    env.advance(999);
-    expect(env.sockets).toHaveLength(1); // the backoff of the first attempt is 1 s
-    env.advance(1);
+    env.advance(499);
+    expect(env.sockets).toHaveLength(1); // the backoff of the first attempt is jittered: 500 ms to 1 s
+    env.advance(501);
     expect(env.sockets).toHaveLength(2);
     expect(env.socket.url).toBe('/v1/live/file_dev?after=1');
     env.socket.serve(hello);
@@ -321,23 +321,23 @@ describe.skipIf(!built)('Shell: error and malformed frames', () => {
     expect(subs()).toBe(1);
     for (let i = 1; i <= 3; i++) {
       socket.serve(errorFrame({ id: `s${i}`, code: 'rate_limited', retryAfterMs: 2_000 }));
-      env.advance(1_999);
+      env.advance(1_999); // never before what the server named
       expect(subs()).toBe(i);
-      env.advance(1);
+      env.advance(501); // the app adds up to a quarter (jittered), so 2.5 s is the latest
       expect(subs()).toBe(i + 1);
     }
     socket.serve(errorFrame({ id: 's4', code: 'rate_limited', retryAfterMs: 2_000 }));
     expect(seen).toContain('offline');
   });
 
-  it('waits one second to subscribe again when the server names no time', () => {
+  it('waits half a second to a second to subscribe again when the server names no time', () => {
     const { env } = live();
     const socket = env.socket;
     socket.serve({ type: 'resync', room: 'file_dev', afterSeq: 0, latestSeq: 3 });
     socket.serve(errorFrame({ id: 's1', code: 'unavailable' }));
-    env.advance(999);
+    env.advance(499);
     expect(sentTypes(socket).filter((t) => t === 'subscribe')).toHaveLength(1);
-    env.advance(1);
+    env.advance(501);
     expect(sentTypes(socket).filter((t) => t === 'subscribe')).toHaveLength(2);
   });
 

@@ -1,6 +1,6 @@
 //! A refused `subscribe` on the live socket is answered by the app layer (audit finding T14, issue 324): after a marker or a
 //! gap the app asks the shell to subscribe again, the server may refuse it, and the app decides whether to send it
-//! again (after the wait the server named, else one second, three times at most), to wait for the marker, or to give the
+//! again (after the wait the server named, plus up to a quarter more, else half a second to a second, three times at most), to wait for the marker, or to give the
 //! connection up. The shell hands over the text of the `error` frame and keeps no count and no rule.
 
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.
@@ -81,6 +81,23 @@ fn wakes(fx: &[Effect]) -> Vec<u64> {
         .collect()
 }
 
+/// The one wait the app asked for. A wait is jittered (`retry_wait`): never under what the server named, up to a quarter
+/// more, and `[500, 1000]` when none was named; so a test reads it from the effect and asks for the window.
+fn the_wait(fx: &[Effect], named: Option<u64>) -> u64 {
+    let w = wakes(fx);
+    assert_eq!(w.len(), 1, "{w:?}");
+    let (lo, hi) = match named {
+        Some(n) => (n, n + n / 4),
+        None => (500, 1_000),
+    };
+    assert!(
+        (lo..=hi).contains(&w[0]),
+        "{} is outside [{lo}, {hi}]",
+        w[0]
+    );
+    w[0]
+}
+
 fn reconnects(fx: &[Effect]) -> usize {
     fx.iter()
         .filter(|e| matches!(e, Effect::Reconnect { .. }))
@@ -95,13 +112,14 @@ fn a_subscribe_refused_as_rate_limited_is_sent_again_after_the_wait_three_times_
     let mut now = 2_000;
     for _ in 1..=3 {
         let fx = app.dispatch(refused(now, error_frame("rate_limited", Some(2_000))));
-        assert_eq!(wakes(&fx), [2_000]);
+        // the wait is the named 2 s and up to a quarter more (jittered on purpose)
+        let wait = the_wait(&fx, Some(2_000));
         assert!(subscribes(&fx).is_empty() && reconnects(&fx) == 0);
         assert!(
-            subscribes(&tick(&mut app, now + 1_999)).is_empty(),
+            subscribes(&tick(&mut app, now + wait - 1)).is_empty(),
             "not before the wait is over"
         );
-        now += 2_000;
+        now += wait;
         assert_eq!(
             subscribes(&tick(&mut app, now)),
             [0],
@@ -119,14 +137,17 @@ fn a_subscribe_refused_as_rate_limited_is_sent_again_after_the_wait_three_times_
 fn a_retry_goes_out_once() {
     let mut app = live();
     marker(&mut app, 2_000, 0);
-    app.dispatch(refused(2_000, error_frame("unavailable", Some(500))));
-    assert_eq!(subscribes(&tick(&mut app, 2_500)), [0]);
-    assert!(subscribes(&tick(&mut app, 2_501)).is_empty());
+    let wait = the_wait(
+        &app.dispatch(refused(2_000, error_frame("unavailable", Some(500)))),
+        Some(500),
+    );
+    assert_eq!(subscribes(&tick(&mut app, 2_000 + wait)), [0]);
+    assert!(subscribes(&tick(&mut app, 2_001 + wait)).is_empty());
     assert!(subscribes(&tick(&mut app, 9_000)).is_empty());
 }
 
 #[test]
-fn unavailable_without_a_wait_is_sent_again_after_one_second() {
+fn unavailable_without_a_wait_is_sent_again_after_half_a_second_to_a_second() {
     let mut app = live();
     marker(&mut app, 2_000, 0);
     for frame in [
@@ -135,7 +156,7 @@ fn unavailable_without_a_wait_is_sent_again_after_one_second() {
         json!({"type": "error", "id": "s1", "message": "m", "retryable": true, "code": "unavailable", "retryAfterMs": null}),
     ] {
         let fx = app.dispatch(refused(5_000, frame));
-        assert_eq!(wakes(&fx), [1_000]);
+        the_wait(&fx, None); // jittered on purpose: no named wait gives [500, 1000] ms
         assert_eq!(subscribes(&tick(&mut app, 6_000)), [0]);
         // a new marker starts the count again and cancels nothing that is left
         marker(&mut app, 7_000, 0);
@@ -198,16 +219,18 @@ fn a_refusal_is_read_with_the_fields_it_has_and_the_ones_the_app_does_not_know_a
     let mut app = live();
     marker(&mut app, 2_000, 0);
     let frame = json!({"type": "error", "id": "s9", "message": "m", "retryable": false, "code": "rate_limited", "retryAfterMs": 9_007_199_254_740_991u64, "extra": [1]});
-    assert_eq!(wakes(&app.dispatch(refused(2_100, frame))), [30_000]);
+    // cut at 30 s, then up to a quarter more (jittered on purpose)
+    let w = wakes(&app.dispatch(refused(2_100, frame)));
+    assert!(w.len() == 1 && (30_000..=37_500).contains(&w[0]), "{w:?}");
 }
 
 #[test]
 fn a_second_refusal_while_a_retry_waits_is_nothing() {
     let mut app = live();
     marker(&mut app, 2_000, 0);
-    assert_eq!(
-        wakes(&app.dispatch(refused(2_000, error_frame("unavailable", Some(500))))),
-        [500]
+    let wait = the_wait(
+        &app.dispatch(refused(2_000, error_frame("unavailable", Some(500)))),
+        Some(500),
     );
     // the same subscribe answered again, or the answer of a frame that crossed it: no second wait, no count, no effect
     for code in ["unavailable", "rate_limited", "forbidden"] {
@@ -215,9 +238,9 @@ fn a_second_refusal_while_a_retry_waits_is_nothing() {
         assert!(fx.is_empty(), "{code}: {fx:?}");
         assert_eq!(app.state().connection, Connection::Live, "{code}");
     }
-    assert!(subscribes(&tick(&mut app, 2_499)).is_empty());
+    assert!(subscribes(&tick(&mut app, 1_999 + wait)).is_empty());
     assert_eq!(
-        subscribes(&tick(&mut app, 2_500)),
+        subscribes(&tick(&mut app, 2_000 + wait)),
         [0],
         "exactly one subscribe goes out"
     );
@@ -225,11 +248,10 @@ fn a_second_refusal_while_a_retry_waits_is_nothing() {
     // the refusals that were ignored did not count: two retries are left, then the app goes offline
     let mut now = 10_000;
     for _ in 0..2 {
-        assert_eq!(
-            wakes(&app.dispatch(refused(now, error_frame("unavailable", Some(100))))),
-            [100]
+        now += the_wait(
+            &app.dispatch(refused(now, error_frame("unavailable", Some(100)))),
+            Some(100),
         );
-        now += 100;
         assert_eq!(subscribes(&tick(&mut app, now)), [0]);
     }
     let fx = app.dispatch(refused(now, error_frame("unavailable", Some(100))));
@@ -239,8 +261,9 @@ fn a_second_refusal_while_a_retry_waits_is_nothing() {
 
 #[test]
 fn a_wait_the_server_names_is_cut_at_thirty_seconds() {
-    // the reader takes a wait up to 2^53 - 1; the rule never waits longer than 30 s
-    for (named, waited) in [
+    // the reader takes a wait up to 2^53 - 1; the rule never waits longer than 30 s of what the server named (and up to a
+    // quarter more of that, jittered on purpose, so at most 37.5 s in all)
+    for (named, cut) in [
         (9_007_199_254_740_991u64, 30_000u64),
         (u64::from(u32::MAX), 30_000),
         (30_001, 30_000),
@@ -251,7 +274,12 @@ fn a_wait_the_server_names_is_cut_at_thirty_seconds() {
         let mut app = live();
         marker(&mut app, 2_000, 0);
         let fx = app.dispatch(refused(2_000, error_frame("rate_limited", Some(named))));
-        assert_eq!(wakes(&fx), [waited], "{named}");
+        let w = wakes(&fx);
+        assert!(
+            w.len() == 1 && (cut..=cut + cut / 4).contains(&w[0]),
+            "{named}: {w:?}"
+        );
+        let waited = w[0];
         if waited > 0 {
             assert!(
                 subscribes(&tick(&mut app, 2_000 + waited - 1)).is_empty(),
@@ -316,8 +344,10 @@ fn a_new_marker_cancels_a_retry_that_waits_and_counts_again() {
     // the count is from the new subscribe: three retries are left
     let mut now = 7_000;
     for _ in 1..=3 {
-        app.dispatch(refused(now, error_frame("unavailable", Some(10))));
-        now += 10;
+        now += the_wait(
+            &app.dispatch(refused(now, error_frame("unavailable", Some(10)))),
+            Some(10),
+        );
         assert_eq!(subscribes(&tick(&mut app, now)), [0]);
     }
     app.dispatch(refused(now, error_frame("unavailable", Some(10))));
@@ -331,8 +361,10 @@ fn the_count_starts_again_when_a_subscribe_has_worked() {
     for round in 0..2 {
         marker(&mut app, now, 0);
         for _ in 1..=3 {
-            app.dispatch(refused(now, error_frame("rate_limited", Some(10))));
-            now += 10;
+            now += the_wait(
+                &app.dispatch(refused(now, error_frame("rate_limited", Some(10)))),
+                Some(10),
+            );
             assert_eq!(subscribes(&tick(&mut app, now)), [0], "round {round}");
         }
         app.dispatch(Action::Connected { now_ms: now });

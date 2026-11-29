@@ -51,6 +51,16 @@ fn reconnect_after(effects: &[Effect]) -> Vec<u64> {
         .collect()
 }
 
+/// The waits are jittered (`meldframe_app::link::timing::jittered_backoff`): each lies in the upper half of the plain
+/// schedule, `[base / 2, base]`, so a test asks for the window of its step and not for one value.
+fn assert_in_window(wait: u64, base: u64) {
+    assert!(
+        (base / 2..=base).contains(&wait),
+        "{wait} is outside [{}, {base}]",
+        base / 2
+    );
+}
+
 fn move_to(id: &str, x: f64) -> Action {
     Action::Move {
         id: id.into(),
@@ -108,10 +118,12 @@ fn a_dropped_connection_goes_offline_and_asks_for_a_retry_with_growing_backoff()
         app.dispatch(Action::Reconnect { now_ms: 0 });
         waits.extend(reconnect_after(&app.dispatch(Action::Disconnected {})));
     }
-    assert_eq!(
-        waits,
-        [1_000, 2_000, 4_000, 8_000, 16_000, 30_000, 30_000, 30_000]
-    );
+    // The wait is spread over [base / 2, base] on purpose (a herd of clients must not reconnect together).
+    let bases = [1_000, 2_000, 4_000, 8_000, 16_000, 30_000, 30_000, 30_000];
+    assert_eq!(waits.len(), bases.len());
+    for (wait, base) in waits.into_iter().zip(bases) {
+        assert_in_window(wait, base);
+    }
     assert!(
         app.dispatch(Action::Disconnected {}).is_empty(),
         "already offline"
@@ -140,7 +152,10 @@ fn reconnect_resubscribes_from_the_confirmed_number_and_connected_resets_the_bac
         connection: Connection::Reconnecting { attempt: 1 }
     }));
     let fx = app.dispatch(Action::Disconnected {});
-    assert_eq!(reconnect_after(&fx), [1_000]);
+    // The first step again: the window of 1 s (jittered on purpose).
+    let waits = reconnect_after(&fx);
+    assert_eq!(waits.len(), 1);
+    assert_in_window(waits[0], 1_000);
 }
 
 #[test]
@@ -227,7 +242,9 @@ fn a_silent_live_connection_is_dropped_but_a_heartbeat_keeps_it() {
     assert!(app.dispatch(Action::Tick { now_ms: 80_000 }).is_empty());
     let fx = app.dispatch(Action::Tick { now_ms: 90_000 });
     assert_eq!(app.state().connection, Connection::Offline);
-    assert_eq!(reconnect_after(&fx), [1_000]);
+    let waits = reconnect_after(&fx);
+    assert_eq!(waits.len(), 1);
+    assert_in_window(waits[0], 1_000); // the first step (jittered on purpose)
 }
 
 #[test]
@@ -239,7 +256,9 @@ fn an_attempt_that_never_connects_times_out_and_backs_off_longer() {
     assert!(app.dispatch(Action::Tick { now_ms: 5_000 }).is_empty());
     let fx = app.dispatch(Action::Tick { now_ms: 12_000 });
     assert_eq!(app.state().connection, Connection::Offline);
-    assert_eq!(reconnect_after(&fx), [2_000]);
+    let waits = reconnect_after(&fx);
+    assert_eq!(waits.len(), 1);
+    assert_in_window(waits[0], 2_000); // the second step (jittered on purpose)
 }
 
 #[test]
@@ -265,11 +284,10 @@ fn a_connection_that_drops_soon_after_connecting_keeps_the_backoff() {
     app.dispatch(Action::Connected { now_ms: 1_100 });
     app.dispatch(Action::Tick { now_ms: 3_000 });
     let fx = app.dispatch(Action::Disconnected {});
-    assert_eq!(
-        reconnect_after(&fx),
-        [2_000],
-        "it was live for less than ten seconds"
-    );
+    // It was live for less than ten seconds: the second step (jittered on purpose).
+    let waits = reconnect_after(&fx);
+    assert_eq!(waits.len(), 1);
+    assert_in_window(waits[0], 2_000);
 }
 
 #[test]
@@ -279,7 +297,9 @@ fn a_first_connection_that_never_comes_up_times_out() {
     assert!(app.dispatch(Action::Tick { now_ms: 5_000 }).is_empty());
     let fx = app.dispatch(Action::Tick { now_ms: 10_200 });
     assert_eq!(app.state().connection, Connection::Offline);
-    assert_eq!(reconnect_after(&fx), [1_000]);
+    let waits = reconnect_after(&fx);
+    assert_eq!(waits.len(), 1);
+    assert_in_window(waits[0], 1_000); // the first step (jittered on purpose)
 }
 
 #[test]
