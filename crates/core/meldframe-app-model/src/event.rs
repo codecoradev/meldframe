@@ -149,6 +149,8 @@ pub enum Event {
     CheckpointsChanged {
         count: usize,
     },
+    /// The server turned this client away for good and the app halted (`Connection::Halted`): `AppState::client_refusal` says why.
+    ClientRefused {},
     /// The file and the events no longer fit. The app halts (`Connection::Halted`) and ignores frames and
     /// edits; the shell loads the file again and dispatches `Action::Reload` (or makes a new `App`).
     Diverged {},

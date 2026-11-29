@@ -1,6 +1,6 @@
 //! The dispatch of a raw answer or frame to the file that checks it, and the checks every answer shares.
 
-use super::{assets, batches, checkpoints, ops, raster, subscribe};
+use super::{assets, batches, checkpoints, ops, raster, refusal, subscribe};
 use meldframe_app_model::{Action, Frame, Wire};
 use serde_json::Value;
 
@@ -58,6 +58,14 @@ pub fn action_of(wire: Wire) -> Option<Action> {
             status,
             body,
         } => ops::refused(now_ms, key, status, &body)?,
+        Wire::ConnectRefused {
+            now_ms,
+            status,
+            body,
+        } => Action::Frame {
+            now_ms,
+            frame: refusal::client_refused(status, &body)?,
+        },
         Wire::SubscribeRefused { now_ms, text } => {
             let frame = subscribe::refused(&text)?;
             Action::Frame { now_ms, frame }
