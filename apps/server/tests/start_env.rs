@@ -38,6 +38,7 @@ fn a_bad_value_stops_the_start_and_names_the_variable() {
         ("MELDFRAME_MAX_CONNECTIONS", "0"),
         ("MELDFRAME_DB_POOL", "101"),
         ("MELDFRAME_WS_IDLE_SECS", ""),
+        ("MELDFRAME_SHUTDOWN_SECS", "0"),
         ("MELDFRAME_LIVE_MAX_STREAMS", "many"),
     ] {
         let out = start(&[(name, value)]).wait_with_output().unwrap();
@@ -74,5 +75,6 @@ fn the_effective_values_are_printed_once_at_start() {
     assert!(line.contains("live_max_streams=1024"), "{line}");
     assert!(line.contains("db_pool=12"), "{line}");
     assert!(line.contains("ws_idle_secs=120"), "{line}");
+    assert!(line.contains("shutdown_secs=10"), "{line}");
     assert!(!line.contains("token"), "{line}");
 }

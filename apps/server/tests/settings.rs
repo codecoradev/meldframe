@@ -3,18 +3,19 @@
 
 use meldframe_server::settings::{
     DB_POOL, LIVE_MAX_STREAMS, LIVE_STREAMS_PER_FILE, Limit, MAX_CONNECTIONS,
-    MAX_CONNECTIONS_PER_CLIENT, Settings, WS_IDLE_SECS, parse_limit,
+    MAX_CONNECTIONS_PER_CLIENT, SHUTDOWN_SECS, Settings, WS_IDLE_SECS, parse_limit,
 };
 use meldframe_server::{LIVE_CONFIG, MAX_LIVE_STREAMS};
 use std::collections::HashMap;
 
-const ALL: [&Limit; 6] = [
+const ALL: [&Limit; 7] = [
     &MAX_CONNECTIONS,
     &MAX_CONNECTIONS_PER_CLIENT,
     &LIVE_MAX_STREAMS,
     &LIVE_STREAMS_PER_FILE,
     &DB_POOL,
     &WS_IDLE_SECS,
+    &SHUTDOWN_SECS,
 ];
 
 fn env(pairs: &[(&str, &str)]) -> impl Fn(&str) -> Option<String> {
@@ -37,6 +38,7 @@ fn nothing_set_keeps_the_defaults_this_server_always_had() {
     assert_eq!(s.live_streams_per_file, 64);
     assert_eq!(s.db_pool, 8);
     assert_eq!(s.ws_idle_secs, 120);
+    assert_eq!(s.shutdown_secs, 10);
 }
 
 #[test]
@@ -58,6 +60,7 @@ fn a_valid_value_is_taken() {
         ("MELDFRAME_LIVE_STREAMS_PER_FILE", "200"),
         ("MELDFRAME_DB_POOL", "20"),
         ("MELDFRAME_WS_IDLE_SECS", "300"),
+        ("MELDFRAME_SHUTDOWN_SECS", "30"),
     ]))
     .unwrap();
     assert_eq!(
@@ -67,9 +70,10 @@ fn a_valid_value_is_taken() {
             s.live_max_streams,
             s.live_streams_per_file,
             s.db_pool,
-            s.ws_idle_secs
+            s.ws_idle_secs,
+            s.shutdown_secs
         ),
-        (2000, 100, 1500, 200, 20, 300)
+        (2000, 100, 1500, 200, 20, 300, 30)
     );
 }
 
@@ -202,4 +206,14 @@ fn the_summary_is_one_line_with_every_effective_value_and_no_secret() {
         );
     }
     assert!(!line.to_lowercase().contains("token") && !line.contains("postgres://"));
+}
+
+#[test]
+fn the_shutdown_time_is_1_to_120_seconds_and_10_by_default() {
+    assert_eq!(
+        (SHUTDOWN_SECS.default, SHUTDOWN_SECS.min, SHUTDOWN_SECS.max),
+        (10, 1, 120)
+    );
+    assert!(parse_limit(&SHUTDOWN_SECS, Some("121")).is_err());
+    assert!(parse_limit(&SHUTDOWN_SECS, Some("0")).is_err());
 }
