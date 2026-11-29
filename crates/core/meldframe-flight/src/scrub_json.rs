@@ -15,7 +15,8 @@ impl Scrubber {
     /// `line` as JSON with each string value scrubbed, or `None` when it is not one JSON value (or nests deeper than
     /// 16 levels), so the caller can leave it out.
     ///
-    /// - A string under a key that names a secret (`token`, `client_secret`, `Cookie`) is replaced whole.
+    /// - Everything under a key that names a secret (`token`, `client_secret`, `Cookie`) is replaced whole: a string, and each
+    ///   string of a list or an object there, whatever the nested keys are called.
     /// - `keep(key, value)` is asked for each other string with its innermost key (the key of the array, for an element
     ///   of one): a value it accepts is scrubbed with [`Scrubber::scrub_known_form`], which does not take any 24 letters
     ///   and digits for a token. It is for the values of a closed list of fields that the program wrote and checked
@@ -59,8 +60,12 @@ impl Scrubber {
             }
             Value::Object(map) => {
                 for (k, v) in map.iter_mut() {
-                    if names_a_secret(k) && v.is_string() {
-                        *v = Value::String(REDACTED.to_owned());
+                    if names_a_secret(k) {
+                        // The whole value goes, whatever it holds: a list or an object under such a name is secret
+                        // in each of its strings, and a short value has no shape that would give it away.
+                        if !redact_strings(v, depth + 1) {
+                            return false;
+                        }
                     } else if !self.walk(v, k, keep, depth + 1) {
                         return false;
                     }
@@ -70,4 +75,31 @@ impl Scrubber {
         }
         true
     }
+}
+
+/// Every string in `value`, at any depth, becomes the placeholder; numbers, booleans, nulls, structure and keys stay.
+/// False when the value nests too deep.
+fn redact_strings(value: &mut Value, depth: usize) -> bool {
+    if depth > MAX_DEPTH {
+        return false;
+    }
+    match value {
+        Value::String(s) => *s = REDACTED.to_owned(),
+        Value::Array(items) => {
+            for item in items {
+                if !redact_strings(item, depth + 1) {
+                    return false;
+                }
+            }
+        }
+        Value::Object(map) => {
+            for v in map.values_mut() {
+                if !redact_strings(v, depth + 1) {
+                    return false;
+                }
+            }
+        }
+        _ => {}
+    }
+    true
 }

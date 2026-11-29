@@ -210,3 +210,27 @@ fn the_json_scrub_is_idempotent() {
         Some(once.as_str())
     );
 }
+
+#[test]
+fn everything_under_a_secret_named_key_is_replaced_whatever_its_shape() {
+    // A short value has no shape of a token, so only the name of the key can find it; the key may hold a list or an
+    // object and not a string, and the nested names are then no matter.
+    let s = Scrubber::new();
+    let line = json!({
+        "tokens": ["short1", "x"],
+        "credentials": {"pw": "short1", "inner": {"deep": ["short2"]}},
+        "count": {"secrets": 3},
+        "plain": ["keep me"],
+    })
+    .to_string();
+    let v = json_line(&s, &line);
+    let text = v.to_string();
+    assert!(
+        !text.contains("short1") && !text.contains("short2"),
+        "{text}"
+    );
+    assert_eq!(v["tokens"], json!(["[redacted]", "[redacted]"]));
+    assert_eq!(v["credentials"]["inner"]["deep"], json!(["[redacted]"]));
+    assert_eq!(v["count"]["secrets"], json!(3), "a number stays a number");
+    assert_eq!(v["plain"], json!(["keep me"]));
+}
