@@ -1,0 +1,27 @@
+[package]
+name = "meldframe-snap"
+description = "The agent-checkable UI harness of the Rune desktop (E8.3.11): renders a named state headless, replays scripted input, and writes a PNG and the element tree dump an agent asserts on."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# A bin: it links the Rune toolkit and the desktop shell, so it is a front end for the checks of the toolkit swap, as the
+# desktop shell and the measurements are.
+[package.metadata.meldframe]
+kind = "bin"
+
+[[bin]]
+name = "meldframe-snap"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+rune = { workspace = true }
+meldframe-desktop = { path = "../../apps/desktop" }
+meldframe-app = { path = "../../../../crates/app/meldframe-app" }
+meldframe-protocol = { path = "../../../../crates/core/meldframe-protocol" }
+meldframe-ui-rune = { path = "../../crates/ui/meldframe-ui-rune" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
