@@ -1293,6 +1293,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-flight"
+version = "0.0.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
 name = "meldframe-headless"
 version = "0.0.0"
 dependencies = [
