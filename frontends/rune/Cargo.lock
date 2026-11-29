@@ -551,6 +551,7 @@ name = "canvas-ui-rune"
 version = "0.0.0"
 dependencies = [
  "meldframe-app",
+ "meldframe-camera",
  "meldframe-protocol",
  "meldframe-render",
  "meldframe-ui-rune",
@@ -1730,6 +1731,7 @@ version = "0.0.0"
 dependencies = [
  "canvas-ui-rune",
  "meldframe-app",
+ "meldframe-camera",
  "meldframe-net",
  "meldframe-protocol",
  "meldframe-ui-rune",
