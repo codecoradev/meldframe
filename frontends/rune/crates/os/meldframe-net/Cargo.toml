@@ -12,6 +12,7 @@ kind = "os"
 workspace = true
 
 [dependencies]
+meldframe-net-core = { path = "../../core/meldframe-net-core" }
 meldframe-app-model = { path = "../../../../../crates/core/meldframe-app-model" }
 meldframe-protocol = { path = "../../../../../crates/core/meldframe-protocol" }
 serde = { version = "1", features = ["derive"] }
