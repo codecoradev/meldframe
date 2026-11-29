@@ -32,10 +32,9 @@ fn an_authorization_header_goes_whatever_its_scheme() {
         "Proxy request {\"Authorization\":\"Token zzTop99\"} refused",
         "zzTop99",
     );
-    gone(
-        "Cookie: session=abcdef; theme=dark\nnext line",
-        "session=abcdef",
-    );
+    // A cookie whose name says nothing: only the rule for the header finds it.
+    gone("Cookie: theme=dark; id=xyz9", "xyz9");
+    gone("set-cookie: theme=dark; Max-Age=3", "Max-Age");
     gone("x-api-key: hunter2hunter2", "hunter2hunter2");
 }
 
@@ -211,11 +210,23 @@ fn ordinary_text_comes_through_unchanged() {
 
 #[test]
 fn scrubbing_twice_changes_nothing() {
-    let text = format!(
-        "Bearer abcdefgh12 {DEV_TOKEN} https://u:p@h/x?y=z#w token=abc12345 eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIx.sig"
-    );
-    let once = scrub(&text);
-    assert_eq!(scrub(&once), once);
+    let corpus = [
+        format!(
+            "Bearer abcdefgh12 {DEV_TOKEN} https://u:p@h/x?y=z#w token=abc12345 eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIx.sig"
+        ),
+        "Config { token: Some(\"hunter2pw\") } password=[redacted]x Cookie: [redacted] ".to_owned(),
+        "token=[redacted][redacted] [redacted][redacted][redacted] authorization:[redacted]"
+            .to_owned(),
+        "abcdEFGH1234567890abcdEFGH12.ijklMNOP".to_owned(),
+        "ghp_abcdefghijklmnop1234/QRSTuvwx5678abcd".to_owned(),
+        "https://user:1234/5678@host/x?a=b#c https://u:p@h/".to_owned(),
+        "Authorization: Bearer abc\nCookie: a=\"b\"; c=d\ntoken:\n  xyz".to_owned(),
+        "ｔｏｋｅｎ＝ｈｕｎｔｅｒ２ｐｗ Bearer\u{a0}hunter2pw".to_owned(),
+    ];
+    for text in &corpus {
+        let once = scrub(text);
+        assert_eq!(scrub(&once), once, "{text:?}");
+    }
 }
 
 #[test]

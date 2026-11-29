@@ -25,5 +25,6 @@ mod scrub_json;
 mod scrub_keys;
 mod scrub_shape;
 mod scrub_url;
+mod scrub_value;
 
 pub use scrub::{REDACTED, Scrubber, scrub};
