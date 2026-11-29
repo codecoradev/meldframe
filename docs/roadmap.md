@@ -69,7 +69,7 @@ M0 Foundation, M1 Connected skeleton (first goal), M2 Platform and agent identit
 
 ### Progress
 
-Counted from the acceptance-criteria boxes in `docs/epics.md` (a box is ticked only when its whole text is proven). State on 29 Nov 2026 (the E8 row counts pull requests 575 to 577 as merged; the other rows were last counted on 18 Nov 2026 and E4 is recounted here).
+Counted from the acceptance-criteria boxes in `docs/epics.md` (a box is ticked only when its whole text is proven). State on 29 Nov 2026 (the E8 row is counted on `develop` after pull request 581; the other rows were last counted on 18 Nov 2026 and E4 is recounted here).
 
 | Milestone | Ticked | Of | Share | What is left |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ Counted from the acceptance-criteria boxes in `docs/epics.md` (a box is ticked o
 | M6 V2 and the W1 gate | 0 | 4 | 0% | not started |
 | Total (M0 to M6; E3.6 grid layout is not counted) | 70 | 93 | 75% | |
 | E7 React web client and thin UI audit (decision 42; frozen by decision 45) | 0 | 20 | 0% | paused after slice S11 of E7.3; the boxes describe the plan of 25 Nov 2026 and none is ticked (see the status notes of E7 in `docs/epics.md`) |
-| E8 Rune front end (decision 45, ADR-0027) | 40 | 94 | 43% | E8.0 (16 of 17 boxes: E8.0.2 asks for U10 to U12 in one sentence each), E8.1 (all but E8.1.8, which waits for Gatehouse) and the written criteria of E8.2.1 are ticked; the desktop skeleton, the net client and the measurement tool run headless on Linux and no macOS window was opened, so the rest of E8.2 is open; E8.3 to E8.5 start after E8.2.4 (the Mac run and the owner's decision); the retirement plan of E8.6.1 is written (`docs/web-retirement-plan.md`) and the removal needs the owner |
+| E8 Rune front end (decision 45, ADR-0027) | 43 | 94 | 46% | E8.0 (16 of 17 boxes: E8.0.2 asks for U10 to U12 in one sentence each) and E8.1 (22 of 25: the three open boxes of E8.1.8 are the kind from a native OAuth client registration, which Gatehouse does not have, the refusal shown by the app layer, and a minimum client version) are done as far as Linux and the repository go; the written criteria of E8.2.1 and the agent-checkable harness of E8.3.11 (`meldframe-snap`) are ticked; the desktop skeleton, the net client and the measurement tool run headless on Linux and no macOS window was opened, so the rest of E8.2 is open; E8.3 to E8.5 start after E8.2.4 (the Mac run and the owner's decision); the retirement plan of E8.6.1 is written (`docs/web-retirement-plan.md`) and the removal needs the owner |
 
 M0 and M1 are complete. The M1 demonstration runs with Claude Code as the MCP client in the real browser editor (`packages/web-e2e/scripts/m1-claude-demo.mjs`); the backend, MCP surface, live events, capture relay, app layer and the web editor (layers, canvas, properties, tool bar, text editing, actor labels, touch rings, capture) are covered by tests and by the browser checks that are run by hand.
 
