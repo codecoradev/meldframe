@@ -1,0 +1,23 @@
+[package]
+name = "meldframe-flight-os"
+description = "The file system and process side of the flight recorder (E8.5.4, rule D5): a directory store for the runs of meldframe-flight, the panic hook that writes a report and then calls the previous hook, and the support bundle written to a directory when a person asks for it. Nothing is sent anywhere."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "os"
+
+[dependencies]
+meldframe-flight = { path = "../../core/meldframe-flight" }
+
+[target.'cfg(unix)'.dependencies]
+# O_NOFOLLOW for the files of a run: only a constant is read, nothing unsafe is called.
+libc = "0.2"
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

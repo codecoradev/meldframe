@@ -5,6 +5,7 @@ members = [
     "crates/core/*",
     "crates/engines/*",
     "crates/integrations/*",
+    "crates/os/*",
     "crates/features/*/*",
     "crates/app/*",
     "crates/ui/*",
