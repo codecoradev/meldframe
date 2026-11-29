@@ -7,11 +7,24 @@ port, ip, file, ping, resume = int(sys.argv[1]), sys.argv[2], sys.argv[3], int(s
 tok = os.environ['WSLOAD_TOKEN']
 s = socket.socket()
 s.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 2048)
-s.bind((ip, 0)); s.connect(('127.0.0.1', port))
+s.settimeout(10)                           # a stalled or refusing server must not hang the client
+def fail(why):
+    print(json.dumps({'localPort': s.getsockname()[1] if s.fileno() >= 0 else 0, 'status': 'none', 'error': why}), flush=True)
+    sys.exit(2)
+try:
+    s.bind((ip, 0)); s.connect(('127.0.0.1', port))
+except OSError as e:
+    fail(f'connect: {e}')
 key = __import__('base64').b64encode(os.urandom(16)).decode()
 s.sendall(f"GET /v1/live/{file}?after=0 HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\nAuthorization: Bearer {tok}\r\n\r\n".encode())
 head = b''
-while b'\r\n\r\n' not in head: head += s.recv(1024)
+try:
+    while b'\r\n\r\n' not in head:
+        d = s.recv(1024)
+        if not d: fail('the server closed the connection before a full response header (a cap, for example)')
+        head += d
+except OSError as e:                       # includes socket.timeout
+    fail(f'handshake: {e}')
 print(json.dumps({'localPort': s.getsockname()[1], 'status': head.split(b' ')[1].decode(), 'rcvbuf': s.getsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF)}), flush=True)
 def ping_frame():
     p = b'{"type":"ping"}'; m = os.urandom(4)
