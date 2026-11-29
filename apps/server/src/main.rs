@@ -151,12 +151,20 @@ fn serve(
     let html_import_policy = server.registry().policy_for(html_import::TOOL);
     // `shared` outlives `block_on`: the last reference to a PgStore runtime must not drop inside one.
     let shared = Arc::new(SharedServer::new(server));
-    let auth = Arc::new(DevTokens::parse(&spec)?);
+    let mut tokens = DevTokens::parse(&spec)?;
+    // The kind of a development token is server configuration: `token=kind` entries, never a claim of the caller.
+    if let Ok(kinds) = std::env::var("MELDFRAME_DEV_TOKEN_KINDS") {
+        tokens = tokens
+            .with_kinds(&kinds)
+            .map_err(|e| format!("MELDFRAME_DEV_TOKEN_KINDS: {e}"))?;
+    }
+    let auth = Arc::new(tokens);
     // Set by the first signal: the accept loop stops and every WebSocket is told to go away (code 1001).
     let shutdown = Shutdown::new();
     let config = Config {
         ws_idle: std::time::Duration::from_secs(settings.ws_idle_secs),
         shutdown: shutdown.clone(),
+        client_kinds: settings.client_kinds,
         ..Config::default()
     };
     let clock = config.clock.clone();

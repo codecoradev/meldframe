@@ -4,6 +4,7 @@
 //! value is an error that names the variable, never a silent default. `docs/operations.md` explains each one.
 
 use crate::{LIVE_CONFIG, MAX_LIVE_STREAMS};
+use meldframe_host::AcceptedKinds;
 use meldframe_stream::Config;
 
 /// One variable: its name, the value used when it is unset, and the inclusive bounds a set value must be inside.
@@ -71,6 +72,9 @@ pub const SHUTDOWN_SECS: Limit = Limit {
     max: 120,
 };
 
+/// The client kinds the server accepts (`web`, `desktop`, `agent`, comma separated). Unset accepts all of them.
+pub const CLIENT_KINDS: &str = "MELDFRAME_CLIENT_KINDS";
+
 /// The value of `limit` in `raw` (the variable's text, `None` when it is unset). Surrounding whitespace is trimmed;
 /// what is left must be a whole number made of digits inside the bounds. An empty value is an error: a template that
 /// leaves the variable empty is a mistake to show, and a default taken in silence would hide it.
@@ -111,6 +115,7 @@ pub struct Settings {
     pub db_pool: u32,
     pub ws_idle_secs: u64,
     pub shutdown_secs: u64,
+    pub client_kinds: AcceptedKinds,
 }
 
 impl Default for Settings {
@@ -123,6 +128,7 @@ impl Default for Settings {
             db_pool: DB_POOL.default as u32,
             ws_idle_secs: WS_IDLE_SECS.default,
             shutdown_secs: SHUTDOWN_SECS.default,
+            client_kinds: AcceptedKinds::all(),
         }
     }
 }
@@ -164,6 +170,12 @@ impl Settings {
             db_pool: read(&DB_POOL)? as u32,
             ws_idle_secs: read(&WS_IDLE_SECS)?,
             shutdown_secs: read(&SHUTDOWN_SECS)?,
+            client_kinds: match get(CLIENT_KINDS) {
+                None => AcceptedKinds::all(),
+                Some(raw) => {
+                    AcceptedKinds::parse(&raw).map_err(|e| format!("{CLIENT_KINDS}: {e}"))?
+                }
+            },
         })
     }
 
@@ -175,18 +187,19 @@ impl Settings {
         }
     }
 
-    /// One line with every effective value, for the log at start. It holds numbers only.
+    /// One line with every effective value, for the log at start. It holds numbers and kind names only.
     pub fn summary(&self) -> String {
         format!(
             "limits max_connections={} max_connections_per_client={} live_max_streams={} \
-             live_streams_per_file={} db_pool={} ws_idle_secs={} shutdown_secs={}",
+             live_streams_per_file={} db_pool={} ws_idle_secs={} shutdown_secs={} client_kinds={}",
             self.max_connections,
             self.max_connections_per_client,
             self.live_max_streams,
             self.live_streams_per_file,
             self.db_pool,
             self.ws_idle_secs,
-            self.shutdown_secs
+            self.shutdown_secs,
+            self.client_kinds.names().replace(", ", ",")
         )
     }
 }

@@ -10,8 +10,9 @@ shown to them as it lands. Work so that each step is small, safe to repeat, and 
 
 ## The loop
 
-1. **Know your limits.** Call `whoami` once per session: it says your workspace and actor, the batch limit (100
-   commands per call) and the limits of a file.
+1. **Know your limits.** Call `whoami` once per session: it says your workspace and actor, your `clientKind`, the batch limit (100
+   commands per call) and the limits of a file. A call refused with `client_kind_refused` means the server does not
+   accept your kind of client: do not retry it, tell the person.
 2. **Read before you write.** Call `get_tree` on the file. Keep its `seq`: you pass it as `ifSeq` with your next
    change. Read the full data of the nodes you will change with `get_nodes`. Read the `warnings` too: default layer
    names and layout problems (`overflow`, `fill_under_hug`, `zero_fill`, `smaller_than_padding`) are yours to fix.
