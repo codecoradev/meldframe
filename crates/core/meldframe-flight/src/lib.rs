@@ -1,6 +1,7 @@
 //! The local flight recorder of rule D5 (E8.5.4): events, performance samples and crash reports of one run, kept with
 //! caps and a retention rule, and gathered into a support bundle when a person asks. Portable (it builds for
-//! `wasm32-unknown-unknown`), with no I/O and no clock. Nothing is sent anywhere (rule D3).
+//! `wasm32-unknown-unknown`), with no I/O and no clock: the file system is the [`Store`] trait and the time is a tick the
+//! caller passes in. Nothing is sent anywhere (rule D3).
 //!
 //! # What keeps secrets and file content out, and what does not
 //!
@@ -16,15 +17,35 @@
 //! removed first. It can also take a harmless long identifier with a digit for a token. A caller that knows a value is
 //! secret registers it as a literal ([`Scrubber::add_literal`]), which is exact.
 //!
-//! This slice holds the first piece, the scrubber ([`scrub`]). The next slices add the typed events and the ring, the
-//! `Store` trait with the retention rule, the run, the reports and the support bundle; the os crate
+//! # Pieces
+//!
+//! - [`scrub`]: the [`Scrubber`].
+//! - [`record`]: [`Event`] (a closed [`Kind`], static field keys, typed [`Value`]s), [`Sample`] and [`BuildInfo`]. The
+//!   only free text is [`Value::Untrusted`], made safe with `meldframe_text::label`, scrubbed and cut to
+//!   [`limits::MAX_TEXT`] characters.
+//! - [`Flight`]: one run over a [`Store`]: a ring of the newest entries and a capped log.
+//! - [`plan_retention`]: which runs to delete before a new one starts (number and total size, oldest first).
+//!
+//! The next slices add the reports (a panic, a fatal signal, a lost GPU) and the support bundle; the os crate
 //! `meldframe-flight-os` adds the directory store and the panic hook.
 
+pub mod flight;
+pub mod limits;
+pub mod record;
+pub mod ring;
 pub mod scrub;
 mod scrub_json;
 mod scrub_keys;
 mod scrub_shape;
 mod scrub_url;
 mod scrub_value;
+pub mod store;
 
+pub use flight::{END_FILE, Flight, LOG_FILE, META_FILE, SCHEMA};
+pub use record::{BuildInfo, Event, Kind, Metric, Sample, Value};
+pub use ring::Ring;
 pub use scrub::{REDACTED, Scrubber, scrub};
+pub use store::{
+    FileInfo, MemStore, RunId, RunInfo, Store, StoreError, check_file_name, plan_retention,
+    valid_file_name,
+};
