@@ -1,7 +1,8 @@
 //! Retries of an op the server refused as retryable (a quota, a dependency still pending): the tries made and when each
 //! waiting op is due. The app keeps the op and sends it again with the same key; this holds the count and the clock.
 
-use super::timing::backoff;
+use super::jitter;
+use super::timing::jittered_backoff;
 use std::collections::BTreeMap;
 
 /// How many times an op is sent again after a retryable refusal.
@@ -34,7 +35,7 @@ impl Retries {
                 return Refusal::Later;
             }
             let attempt = tries + 1;
-            let after_ms = backoff(attempt);
+            let after_ms = jittered_backoff(attempt, jitter::seed(key, now_ms));
             self.tries.insert(key.to_string(), attempt);
             self.due
                 .push((now_ms.saturating_add(after_ms), key.to_string()));

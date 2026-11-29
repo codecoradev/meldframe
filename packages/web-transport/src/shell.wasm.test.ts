@@ -137,9 +137,9 @@ describe.skipIf(!built)('Shell: the connection', () => {
     const { env, seen } = live();
     env.socket.serve(ev(1, 'n1'));
     env.socket.drop();
-    env.advance(999);
-    expect(env.sockets).toHaveLength(1); // the backoff of the first attempt is 1 s
-    env.advance(1);
+    env.advance(499);
+    expect(env.sockets).toHaveLength(1); // the backoff of the first attempt is jittered: 500 ms to 1 s
+    env.advance(501);
     expect(env.sockets).toHaveLength(2);
     expect(env.socket.url).toBe('/v1/live/file_dev?after=1');
     env.socket.serve(hello);
