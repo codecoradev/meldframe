@@ -1891,9 +1891,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-ui"
+version = "0.0.0"
+
+[[package]]
 name = "meldframe-ui-rune"
 version = "0.0.0"
 dependencies = [
+ "meldframe-ui",
  "rune",
 ]
 
