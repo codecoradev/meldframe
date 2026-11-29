@@ -8,17 +8,26 @@
 //! the status says what is going on. A state made with [`State::with_nodes`] has no network: the app's effects wait in
 //! [`State::outbox`], which the headless tests read.
 //!
+//! The same shell builds for the browser (`apps/web-rune`, E8.4.1): the network half (`meldframe-net`, blocking sockets and
+//! threads) is native only, so for `wasm32` the config, the socket and what they bring are left out and a state has the
+//! scene it was given and the notice that this build has no server. The view, the state and the tree dump are the same code.
+//!
 //! What is not done: no window was opened on macOS, the token is not in the system keychain, and a file that diverged from the
 //! server's events halts the app and is not loaded again.
 
+#[cfg(not(target_arch = "wasm32"))]
 pub mod headless;
+#[cfg(not(target_arch = "wasm32"))]
+mod link;
+pub mod tree;
 
 use canvas_ui_rune::SceneShape;
-use meldframe_app::{Action, App, Connection, Direction, Effect};
-use meldframe_net::{Config, ConfigError, Net, Output, Problem, Waker};
+use meldframe_app::{Action, App, Connection, Direction, Effect, LoadError};
+#[cfg(not(target_arch = "wasm32"))]
+use meldframe_net::{Config, ConfigError, Net, Problem};
 use meldframe_protocol::Node;
 use meldframe_ui_rune::{BAR_HEIGHT, button, colours, space, status_line};
-use rune::{AppSpec, Cx, El, Tx, col, row};
+use rune::{AppSpec, Cx, El, col, row};
 
 /// The size the window opens at, in points.
 pub const WINDOW_SIZE: (f32, f32) = (900.0, 640.0);
@@ -30,20 +39,29 @@ const ACTOR: &str = "user:desktop";
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Notice {
     /// No usable address, token or file name in the environment.
+    #[cfg(not(target_arch = "wasm32"))]
     Config(ConfigError),
     /// The network half could not load the file or open the socket.
+    #[cfg(not(target_arch = "wasm32"))]
     Net(Problem),
+    /// The build has no way to reach a server: the browser build of E8.4.1 reads a file served beside the page.
+    Standalone,
 }
 
 impl Notice {
     pub fn words(&self) -> String {
         match self {
+            #[cfg(not(target_arch = "wasm32"))]
             Notice::Config(e) => e.to_string(),
+            #[cfg(not(target_arch = "wasm32"))]
             Notice::Net(Problem::Refused { status }) => {
                 format!("the server did not accept the token ({status})")
             }
+            #[cfg(not(target_arch = "wasm32"))]
             Notice::Net(Problem::Server { status: 0 }) => "the server did not answer".into(),
+            #[cfg(not(target_arch = "wasm32"))]
             Notice::Net(Problem::Server { status }) => format!("the server answered {status}"),
+            Notice::Standalone => "this build has no server connection".into(),
         }
     }
 }
@@ -55,18 +73,12 @@ pub struct State {
     /// The effects of the app when there is no network half.
     outbox: Vec<Effect>,
     /// What to connect to, until `setup` starts the network half (it is given the waker there).
+    #[cfg(not(target_arch = "wasm32"))]
     config: Option<Config>,
+    #[cfg(not(target_arch = "wasm32"))]
     net: Option<Net>,
     notice: Option<Notice>,
     shape: SceneShape,
-}
-
-/// A number no earlier run of this client used for the same actor: the app's keys and node ids start with it.
-fn session() -> u64 {
-    use std::hash::{BuildHasher, Hasher};
-    let mut h = std::collections::hash_map::RandomState::new().build_hasher();
-    h.write_u32(std::process::id());
-    h.finish() & 0xFFFF_FFFF
 }
 
 impl State {
@@ -85,39 +97,28 @@ impl State {
         State {
             app,
             outbox: Vec::new(),
+            #[cfg(not(target_arch = "wasm32"))]
             config: None,
+            #[cfg(not(target_arch = "wasm32"))]
             net: None,
             notice: None,
             shape: SceneShape::default(),
         }
     }
 
+    /// A file with the nodes it is given and no way to reach a server, which the status line says; the error is the app layer's
+    /// words for nodes it refuses to load. The browser build starts from this: the nodes are a scene file served beside the page.
+    pub fn standalone(nodes: Vec<Node>) -> Result<State, LoadError> {
+        let app = App::new(ACTOR, "web", 1, nodes, 0)?;
+        Ok(State {
+            notice: Some(Notice::Standalone),
+            ..State::of(app)
+        })
+    }
+
     /// An empty file and no connection, and no way to make one.
     pub fn offline() -> State {
         State::with_nodes(Vec::new(), false)
-    }
-
-    /// An empty file that the network half fills once the window has started (`setup`): it loads the file named in `config`
-    /// and the app layer takes it as a reload.
-    pub fn connect(config: Config) -> State {
-        let app = App::new(&config.actor, "desktop", session(), Vec::new(), 0)
-            .expect("an empty file loads");
-        State {
-            config: Some(config),
-            ..State::of(app)
-        }
-    }
-
-    /// The server of the environment (`MELDFRAME_SERVER`, `MELDFRAME_FILE`, `MELDFRAME_ACTOR`, and the token of
-    /// `MELDFRAME_TOKEN` or `.dev-token`), or an offline window that says why there is none.
-    pub fn from_environment() -> State {
-        match Config::from_process() {
-            Ok(config) => State::connect(config),
-            Err(e) => State {
-                notice: Some(Notice::Config(e)),
-                ..State::offline()
-            },
-        }
     }
 
     /// Send an action to the app layer and hand its effects to the network half, or keep them when there is none. True when
@@ -129,41 +130,13 @@ impl State {
     pub fn apply(&mut self, action: Action) -> bool {
         let effects = self.app.dispatch(action);
         let changed = !self.app.take_events().is_empty();
-        match &mut self.net {
-            Some(net) => net.sync(effects, &self.app.state().connection),
-            None => self.outbox.extend(effects),
-        }
+        self.carry(effects);
         changed
     }
 
     /// [`State::apply`] for a caller that does not ask whether the view changed.
     pub fn act(&mut self, action: Action) {
         self.apply(action);
-    }
-
-    /// Start the network half. Rune calls this once, with the waker the network threads use to ask for a frame.
-    fn start(&mut self, wake: Waker) {
-        if let Some(config) = self.config.take() {
-            self.net = Some(Net::start(config, wake));
-        }
-    }
-
-    /// Take what the network half has and give it to the app layer. True when something the view shows changed: an event of
-    /// the app, or the notice. The tick every second is not one.
-    fn drain(&mut self) -> bool {
-        let Some(net) = &self.net else { return false };
-        let mut changed = false;
-        for output in net.poll() {
-            match output {
-                Output::Action(action) => changed |= self.apply(action),
-                Output::Problem(problem) => {
-                    let notice = problem.map(Notice::Net);
-                    changed |= notice != self.notice;
-                    self.notice = notice;
-                }
-            }
-        }
-        changed
     }
 
     /// What is wrong with reaching the server, if anything.
@@ -174,6 +147,12 @@ impl State {
     /// Whether the canvas draws laid-out boxes (the host flag `layout_on_canvas` of the app layer).
     pub fn set_layout_on_canvas(&mut self, on: bool) {
         self.app.set_layout_on_canvas(on);
+    }
+
+    /// Keep what the app asked of a transport this state has none of.
+    #[cfg(target_arch = "wasm32")]
+    fn carry(&mut self, effects: Vec<Effect>) {
+        self.outbox.extend(effects);
     }
 
     /// The app layer, for reading.
@@ -252,9 +231,12 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
 /// The app spec of the window, made from how its state is built. Rune's `setup` starts the network half with its waker, and
 /// `poll` (run on every frame and on every wake) hands what the network brought to the app layer.
 pub fn spec(init: fn() -> State) -> AppSpec<State> {
-    AppSpec {
-        setup: Some(|state: &mut State, wake: Waker| state.start(wake)),
-        poll: Some(|state: &mut State, _: f64, _: &mut Tx| state.drain()),
-        ..AppSpec::new("Meldframe", WINDOW_SIZE, init, view)
-    }
+    let spec = AppSpec::new("Meldframe", WINDOW_SIZE, init, view);
+    #[cfg(not(target_arch = "wasm32"))]
+    let spec = AppSpec {
+        setup: Some(|state: &mut State, wake: meldframe_net::Waker| state.start(wake)),
+        poll: Some(|state: &mut State, _: f64, _: &mut rune::Tx| state.drain()),
+        ..spec
+    };
+    spec
 }
