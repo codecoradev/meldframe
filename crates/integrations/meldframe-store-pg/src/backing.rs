@@ -28,8 +28,13 @@ impl Backing {
 
     /// Postgres when `DATABASE_URL` is set and not empty (applying the migrations), memory otherwise.
     pub fn from_env() -> Result<Self, StoreError> {
+        Self::from_env_sized(crate::DEFAULT_POOL_SIZE)
+    }
+
+    /// Like [`Backing::from_env`], with a Postgres pool of at most `pool_size` connections (memory ignores it).
+    pub fn from_env_sized(pool_size: u32) -> Result<Self, StoreError> {
         match std::env::var("DATABASE_URL").ok().filter(|u| !u.is_empty()) {
-            Some(url) => Ok(Backing::Postgres(PgStore::connect(&url)?)),
+            Some(url) => Ok(Backing::Postgres(PgStore::connect_sized(&url, pool_size)?)),
             None => Ok(Backing::memory()),
         }
     }

@@ -32,11 +32,15 @@ use std::str::FromStr;
 use std::sync::Arc;
 use tokio::runtime::Runtime;
 
+/// Connections of the pool when the caller does not choose a size.
+pub const DEFAULT_POOL_SIZE: u32 = 8;
+
 static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("../../../migrations");
 
 /// A store on Postgres. Cloning is cheap and shares the connection pool: give each room its own clone.
 ///
-/// Each `connect` builds one tokio runtime and one pool (up to 8 connections), so connect once per process
+/// Each `connect` builds one tokio runtime and one pool (up to [`DEFAULT_POOL_SIZE`] connections unless the
+/// `*_sized` constructors say another number), so connect once per process
 /// and clone, not once per room. Dropping the last clone drops that runtime, and tokio panics when a
 /// runtime is dropped from inside an async task: drop the store from a plain thread or `spawn_blocking`.
 /// The migrator owns the database: it must be empty or already managed by it (see `docs/architecture.md`).
@@ -112,19 +116,34 @@ impl PgStore {
     /// Connect to `url`, apply the migrations that are missing and return the store (schema `public`, or
     /// whatever the URL's search path says).
     pub fn connect(url: &str) -> Result<Self, StoreError> {
-        Self::open(url, None)
+        Self::open(url, None, DEFAULT_POOL_SIZE)
+    }
+
+    /// Like [`PgStore::connect`], with a pool of at most `pool_size` connections (at least 1; a size of 0 is an
+    /// error before any connection is made).
+    pub fn connect_sized(url: &str, pool_size: u32) -> Result<Self, StoreError> {
+        Self::open(url, None, pool_size)
+    }
+
+    /// The most connections the pool opens.
+    pub fn pool_size(&self) -> u32 {
+        self.pool.options().get_max_connections()
     }
 
     /// Like [`PgStore::connect`], on a schema of its own, created when missing. Tests use it to get an
     /// empty database; a deployment can use it to keep Meldframe out of `public`.
     pub fn connect_in_schema(url: &str, schema: &str) -> Result<Self, StoreError> {
-        let plain = schema
-            .chars()
-            .all(|c| c.is_ascii_alphanumeric() || c == '_');
-        if schema.is_empty() || !plain {
-            return Err(unavailable(format!("bad schema name {schema:?}")));
-        }
-        Self::open(url, Some(schema.to_string()))
+        Self::connect_in_schema_sized(url, schema, DEFAULT_POOL_SIZE)
+    }
+
+    /// Like [`PgStore::connect_in_schema`], with a pool of at most `pool_size` connections.
+    pub fn connect_in_schema_sized(
+        url: &str,
+        schema: &str,
+        pool_size: u32,
+    ) -> Result<Self, StoreError> {
+        plain_name(schema)?;
+        Self::open(url, Some(schema.to_string()), pool_size)
     }
 
     /// The same store with other caps on the batch headers: tests use small ones.
@@ -187,7 +206,12 @@ impl PgStore {
         Ok(from_db_seq(row.get("ops")))
     }
 
-    fn open(url: &str, schema: Option<String>) -> Result<Self, StoreError> {
+    fn open(url: &str, schema: Option<String>, pool_size: u32) -> Result<Self, StoreError> {
+        if pool_size == 0 {
+            return Err(unavailable(
+                "the connection pool needs at least 1 connection",
+            ));
+        }
         let rt = Arc::new(Runtime::new().map_err(unavailable)?);
         let options = PgConnectOptions::from_str(url).map_err(db_err)?;
         let pool = rt.block_on(async {
@@ -203,7 +227,7 @@ impl PgStore {
             }
             let path = schema.map(|s| format!("\"{s}\""));
             let pool = PgPoolOptions::new()
-                .max_connections(8)
+                .max_connections(pool_size)
                 .after_connect(move |conn, _| {
                     let path = path.clone();
                     Box::pin(async move {
