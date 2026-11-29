@@ -14,6 +14,7 @@ mod live;
 mod modules;
 mod owners;
 mod server;
+pub mod settings;
 mod submit;
 mod tools;
 
@@ -29,10 +30,11 @@ pub use live::{
 };
 pub use meldframe_approvals::AnswerError;
 pub use meldframe_store_pg::{
-    AnyStore, Backing, PERMANENT_STORE_ERROR, PgCallLog, PgStore, RAW_WORKSPACE, Usage, room_key,
-    split_room_key,
+    AnyStore, Backing, DEFAULT_POOL_SIZE, PERMANENT_STORE_ERROR, PgCallLog, PgStore, RAW_WORKSPACE,
+    Usage, room_key, split_room_key,
 };
 pub use meldframe_stream::{Config, StreamError};
 pub use server::Server;
+pub use settings::Settings;
 
 pub(crate) use server::Rooms;

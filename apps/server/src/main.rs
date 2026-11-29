@@ -5,14 +5,10 @@ use meldframe_http::{
     CappedListener, Config, DevTokens, check_dev_listen, check_dev_tokens_allowed,
     dev_tokens_warning,
 };
-use meldframe_server::{Backing, Server, SharedServer, TOUCH_WINDOW_MS};
+use meldframe_server::{Backing, Server, Settings, SharedServer, TOUCH_WINDOW_MS};
 use std::net::SocketAddr;
 use std::sync::Arc;
 
-/// Open connections served at once; more wait in the backlog.
-const MAX_CONNECTIONS: usize = 512;
-/// Open connections one client (an IPv4 address or an IPv6 /64) may hold.
-const MAX_PER_CLIENT: usize = 32;
 /// A connection whose request headers are not complete within this time is closed (issue 170).
 const HEADER_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
 
@@ -36,10 +32,12 @@ fn main() {
     // Serve only when asked, and read secrets from the environment, never from argv. Postgres (and its
     // migrations) is touched only when serving: DATABASE_URL set, else memory.
     let listen = std::env::var("MELDFRAME_LISTEN").ok();
+    // The limits an operator may set (docs/operations.md): a bad value stops the start, serving or not.
+    let settings = Settings::from_env().unwrap_or_else(|e| fail(&e));
     #[cfg(feature = "activity")]
     meldframe_http::activity::Reviewers::from_env().unwrap_or_else(|e| fail(&e));
     let backing = if listen.is_some() {
-        Backing::from_env().unwrap_or_else(|e| fail(&e))
+        Backing::from_env_sized(settings.db_pool).unwrap_or_else(|e| fail(&e))
     } else {
         Backing::memory()
     };
@@ -50,7 +48,10 @@ fn main() {
     let batches = backing.batches();
     #[cfg(feature = "checkpoints")]
     let checkpoints = backing.checkpoints();
-    let server = Server::assemble_in(Vec::new(), backing).with_touch_hints(TOUCH_WINDOW_MS);
+    // `with_live` resets the touch hints, so it comes first.
+    let server = Server::assemble_in(Vec::new(), backing)
+        .with_live(settings.live_config(), settings.live_max_streams)
+        .with_touch_hints(TOUCH_WINDOW_MS);
     for module in server.registry().module_names() {
         println!("module {module}");
     }
@@ -61,6 +62,7 @@ fn main() {
         && let Err(e) = serve(
             &listen,
             server,
+            &settings,
             #[cfg(feature = "design-review")]
             reviews,
             #[cfg(feature = "activity")]
@@ -81,6 +83,7 @@ fn fail(e: &dyn std::fmt::Display) -> ! {
 fn serve(
     listen: &str,
     server: Server,
+    settings: &Settings,
     #[cfg(feature = "design-review")] reviews: Arc<dyn design_review::ReviewStore>,
     #[cfg(feature = "activity")] batches: Arc<dyn activity_store::BatchStore>,
     #[cfg(feature = "checkpoints")] checkpoints: Arc<dyn checkpoint_store::CheckpointStore>,
@@ -135,7 +138,10 @@ fn serve(
     // `shared` outlives `block_on`: the last reference to a PgStore runtime must not drop inside one.
     let shared = Arc::new(SharedServer::new(server));
     let auth = Arc::new(DevTokens::parse(&spec)?);
-    let config = Config::default();
+    let config = Config {
+        ws_idle: std::time::Duration::from_secs(settings.ws_idle_secs),
+        ..Config::default()
+    };
     let clock = config.clock.clone();
     // One state for every transport: one authenticator, one set of limits, one path to the submitter.
     let state = meldframe_http::shared(auth, shared.clone(), config);
@@ -282,9 +288,14 @@ fn serve(
     let served = rt.block_on(async {
         let listener = tokio::net::TcpListener::bind(addr).await?;
         println!("listening on {addr}");
+        println!("{}", settings.summary());
         // Heartbeats and the reaping of silent live clients (ADR-0009) run on this timer.
         tokio::spawn(timer.run());
-        let listener = CappedListener::new(listener, MAX_CONNECTIONS, MAX_PER_CLIENT);
+        let listener = CappedListener::new(
+            listener,
+            settings.max_connections,
+            settings.max_connections_per_client,
+        );
         meldframe_http::serve(listener, app, HEADER_READ_TIMEOUT, trusted).await;
         Ok::<(), std::io::Error>(())
     });
