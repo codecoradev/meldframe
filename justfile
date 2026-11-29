@@ -59,6 +59,16 @@ web-rune:
 web-rune-smoke:
     node frontends/rune/apps/web-rune/scripts/smoke.mjs
 
+# Check the Rune web app against the real server binary in Chromium (E8.4.2): a file loaded from the server, an edit, a killed WebSocket and the replay after the
+# reconnect, a wrong token. Needs `cargo build -p meldframe-server` (its own CARGO_TARGET_DIR; MELDFRAME_SERVER_BIN names the binary), the web build and Playwright on NODE_PATH.
+web-rune-e2e:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    node frontends/rune/apps/web-rune/scripts/live-e2e.mjs
+
+# The node tests of the guarded proxy of the Rune web app's server
+web-rune-proxy-test:
+    node --test frontends/rune/apps/web-rune/scripts/proxy.test.mjs
+
 # Build the wasm bridge for Node and drive it (the JSON boundary of the web client)
 wasm-smoke:
     bash tools/check-wasm.sh

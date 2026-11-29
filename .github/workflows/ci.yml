@@ -323,7 +323,7 @@ jobs:
       - if: steps.changed.outputs.run == 'true'
         name: Lint for the browser (wasm32, the target is in rust-toolchain.toml)
         working-directory: frontends/rune
-        run: cargo clippy --locked --target wasm32-unknown-unknown -p meldframe-web-rune -- -D warnings
+        run: cargo clippy --locked --target wasm32-unknown-unknown -p meldframe-web-rune -p meldframe-net-web -p meldframe-net-core -- -D warnings
       - if: steps.changed.outputs.run == 'true'
         name: Tests
         working-directory: frontends/rune

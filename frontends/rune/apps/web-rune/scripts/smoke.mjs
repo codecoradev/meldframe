@@ -9,8 +9,7 @@
 //  - clicks a box of the scene and asserts the tree grows the selection overlay: the pointer reached the app layer through wasm;
 //  - fails on any console error, page error or failed request (console warnings are printed, not judged);
 //  - prints the numbers: wasm size raw and gzip, time to the first frame, the graphics backend the browser gave Rune.
-// It loads a scene file served beside the page. It does not load a file from a development server: the page has no connection
-// to one yet (E8.4.2), so the second box of E8.4.1 is not what this proves.
+// It loads a scene file served beside the page, with no server. A file loaded from a server, and the socket, are `live-e2e.mjs`.
 import { createRequire } from 'node:module';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
