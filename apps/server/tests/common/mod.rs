@@ -276,6 +276,7 @@ pub struct Cfg {
     pub live: LiveConfig,
     /// Serve with `serve_with_shutdown` and this grace time instead of `axum::serve`.
     pub grace: Option<Duration>,
+    pub workspace_rooms: usize,
 }
 
 /// [`env`], with the adapter's settings adjusted by `tweak`.
@@ -285,8 +286,6 @@ pub async fn env_with(
     real_clock: bool,
     tweak: impl FnOnce(&mut Cfg),
 ) -> Env {
-    let server = Server::assemble_with(vec![Box::new(Painter)]).with_live(live, total);
-    let shared = Arc::new(SharedServer::new(server));
     let now = Arc::new(AtomicU64::new(1_000));
     let n = now.clone();
     let mut config = Config {
@@ -311,8 +310,13 @@ pub async fn env_with(
             ..LiveConfig::default()
         },
         grace: None,
+        workspace_rooms: meldframe_server::MAX_ROOMS_PER_WORKSPACE,
     };
     tweak(&mut cfg);
+    let server = Server::assemble_with(vec![Box::new(Painter)])
+        .with_live(live, total)
+        .with_workspace_rooms(cfg.workspace_rooms);
+    let shared = Arc::new(SharedServer::new(server));
     let shutdown = Shutdown::new();
     cfg.http.shutdown = shutdown.clone();
     let tokens =

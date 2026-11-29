@@ -75,6 +75,10 @@ pub(crate) async fn upgrade(
         .blocking(&who, move || src.subscribe(&w, &name, from, at))
         .await
     {
+        // The only 503 of `blocking` is the lack of a call place; the handshake names it.
+        Err(reply) if reply.status == axum::http::StatusCode::SERVICE_UNAVAILABLE => {
+            return Reply::server_busy().into_response();
+        }
         Err(reply) => return reply.into_response(),
         Ok(Err(failure)) => return Reply::failure(&failure).into_response(),
         Ok(Ok(opened)) => opened,

@@ -86,7 +86,7 @@ fn read_failure(f: &Failure) -> CallToolResult {
         Failure::Refused(r) => failure(r.code(), &r.to_string(), r.retryable()),
         Failure::Approval { code, message, .. } => failure(code, message, false),
         Failure::Batch { refusal, .. } => failure(refusal.code(), &refusal.to_string(), false),
-        Failure::Unavailable(_) => failure(
+        Failure::Unavailable(_) | Failure::Full(_) => failure(
             "unavailable",
             "the file cannot be read now; try again later",
             true,

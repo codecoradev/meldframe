@@ -24,8 +24,42 @@ pub enum Failure {
     Batch { index: usize, refusal: Refusal },
     /// Not a refusal: the store is down, the registry is full. The text is for the log, not the caller.
     Unavailable(String),
+    /// A limit of the server, not of the caller, refused a live handshake; it clears when something is released.
+    Full(Capacity),
     /// Not a refusal either, but sending the same call again cannot succeed (the data cannot be stored).
     Permanent(String),
+}
+
+/// Which limit of the server refused a live handshake. Each has a code and a message of its own, so a caller can
+/// tell them apart (`docs/error-codes.md`); all are 503 and retryable, with no time promised, because each clears
+/// only when a connection leaves or a file has been idle long enough.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Capacity {
+    /// The live streams of a file or of the whole server are all taken.
+    Streams,
+    /// The files a workspace may hold open, or the files the server may hold open, are all taken.
+    Files,
+}
+
+impl Capacity {
+    /// The stable code of the refusal.
+    pub fn code(self) -> &'static str {
+        match self {
+            Capacity::Streams => "stream_limit",
+            Capacity::Files => "file_limit",
+        }
+    }
+
+    fn message(self) -> &'static str {
+        match self {
+            Capacity::Streams => {
+                "too many live streams are open for this file or on this server; connect again when one closes"
+            }
+            Capacity::Files => {
+                "too many open files in this workspace or on this server; a file closes after 5 minutes with no use"
+            }
+        }
+    }
 }
 
 impl From<Refusal> for Failure {
@@ -113,6 +147,7 @@ impl Reply {
                 "the store cannot hold this data; change it before sending it again",
                 false,
             ),
+            Failure::Full(c) => Self::error(503, c.code(), c.message(), true),
             Failure::Unavailable(_) => Self::error(
                 503,
                 "unavailable",
@@ -120,6 +155,18 @@ impl Reply {
                 true,
             ),
         }
+    }
+
+    /// The live handshake found no free call place: one in a moment can succeed, so it says when to come back.
+    pub(crate) fn server_busy() -> Self {
+        let mut r = Self::error(
+            503,
+            "server_busy",
+            "too many calls are in flight; connect again in a moment",
+            true,
+        );
+        r.retry_after = Some(Duration::from_secs(1));
+        r
     }
 
     pub(crate) fn unauthenticated() -> Self {

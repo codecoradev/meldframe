@@ -77,7 +77,7 @@ fn read_failure(f: &Failure) -> CaptureError {
             CaptureError::Forbidden
         }
         Failure::Permanent(_) => CaptureError::Invalid("the file cannot be read".into()),
-        Failure::Unavailable(_) => CaptureError::Busy,
+        Failure::Unavailable(_) | Failure::Full(_) => CaptureError::Busy,
     }
 }
 
