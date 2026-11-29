@@ -2,7 +2,7 @@
 //! place here but [`Value::Untrusted`], which is made safe, scrubbed and capped before it is kept.
 
 use meldframe_protocol::valid_id;
-use meldframe_text::label;
+use meldframe_text::{Profile, label, sanitize};
 use serde_json::{Value as Json, json};
 
 use crate::limits::{MAX_BUILD, MAX_FIELDS, MAX_ID, MAX_TEXT};
@@ -94,13 +94,16 @@ impl Value {
 }
 
 /// `raw` made safe to show, scrubbed and cut to `max` characters.
+///
+/// The order is the point: the hidden characters go first, from the whole text and before any cut (a token that they
+/// split into short pieces is one token again), then the scrub reads the whole cleaned text, and only then is it cut.
+/// The cut text is scrubbed once more, because a cut can leave the start of something the whole text hid, and cut
+/// again, because the marker is longer than a short secret.
 pub(crate) fn safe_text(raw: &str, scrubber: &Scrubber, max: usize) -> String {
-    // The scrub runs on the text as it came, then on the cleaned text: a hidden character inside a token would hide the
-    // token from the first pass, and the cleaning joins it back together for the second.
-    let first = scrubber.scrub(raw);
-    let shown = label(&first, max * 4);
-    let second = scrubber.scrub(&shown);
-    label(&second, max)
+    let clean = sanitize(raw, Profile::Display);
+    let scrubbed = scrubber.scrub(&clean);
+    let cut = label(&scrubbed, max);
+    label(&scrubber.scrub(&cut), max)
 }
 
 fn id_or_marker(id: &str, scrubber: &Scrubber) -> String {
