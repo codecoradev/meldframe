@@ -1,0 +1,25 @@
+[package]
+name = "meldframe-net-web"
+description = "The network half of the Rune web app (E8.4.2): it loads a file over `fetch`, keeps the live `WebSocket` with the cursor of the app layer, carries out the effects of the app layer and hands the answers back as actions. The decisions are portable and tested natively; the browser glue builds for wasm32 only."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "os"
+
+[lints]
+workspace = true
+
+[dependencies]
+meldframe-net-core = { path = "../../core/meldframe-net-core" }
+meldframe-app-model = { path = "../../../../../crates/core/meldframe-app-model" }
+meldframe-protocol = { path = "../../../../../crates/core/meldframe-protocol" }
+serde_json = "1"
+
+# The browser: same-origin `fetch` and `WebSocket`, no HTTP client crate and no async runtime of its own.
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["AbortSignal", "CloseEvent", "Event", "Headers", "Location", "MessageEvent", "RequestCache", "RequestInit", "Response", "WebSocket", "Window"] }
