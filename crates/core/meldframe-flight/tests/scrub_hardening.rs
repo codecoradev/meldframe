@@ -179,6 +179,40 @@ fn text_that_is_not_one_json_value_is_refused_not_scrubbed() {
 }
 
 #[test]
+fn valid_json_nests_to_sixteen_levels_and_no_deeper() {
+    let s = Scrubber::new();
+    let ok = format!("{}1{}", "[".repeat(16), "]".repeat(16));
+    assert_eq!(
+        s.scrub_json_line(&ok, &|_, _| false).as_deref(),
+        Some(ok.as_str())
+    );
+    let deep = format!("{}1{}", "[".repeat(17), "]".repeat(17));
+    assert_eq!(
+        s.scrub_json_line(&deep, &|_, _| false),
+        None,
+        "valid JSON, one level too deep"
+    );
+    let deep_key = format!(
+        "{}{}",
+        r#"{"token":"#,
+        format!("{}1{}", "[".repeat(16), "]".repeat(16)) + "}"
+    );
+    assert_eq!(
+        s.scrub_json_line(&deep_key, &|_, _| false),
+        None,
+        "also under a secret-named key"
+    );
+}
+
+#[test]
+fn a_dotted_token_below_the_span_cap_is_taken_by_the_rule_for_the_prefix() {
+    // Three short pieces: none is a token by itself, so only the prefix rule for the whole dotted span takes it.
+    let text = concat!("a eyJhbGciOiJIUzI1NiJ9", ".e.s b");
+    assert_eq!(scrub(text), "a [redacted] b");
+    assert_eq!(scrub("eyJ.e.s"), "eyJ.e.s", "too short for the prefix rule");
+}
+
+#[test]
 fn a_value_the_caller_keeps_is_not_taken_for_a_token_by_its_length_alone() {
     let mut s = Scrubber::new();
     s.add_literal("hunter2pw");
