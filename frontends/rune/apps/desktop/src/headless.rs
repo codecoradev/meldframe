@@ -24,14 +24,23 @@ fn init() -> State {
     make.expect("a state maker was set before the window was made")()
 }
 
-/// The shell in a headless runtime at scale 1 on the state `make` builds, with the first frame already run.
+/// The shell in a headless runtime at scale 1 on the state `make` builds, with its first frames already run: the canvas reports
+/// its size to the app layer after it is laid out, so the state is settled (as a window's is after a few frames) when the last
+/// of them has nothing more to say.
 pub fn runtime(make: impl Fn() -> State + 'static) -> Runtime<State> {
     rune::text::set_system_fonts(false);
     MAKE.with(|m| *m.borrow_mut() = Some(Rc::new(make)));
     let mut rt = rune::App::new(spec(init)).headless_runtime(WINDOW_SIZE, Env::new(true, 1.0));
-    rt.frame(0.0);
+    for _ in 0..SETTLE_FRAMES {
+        if !rt.frame(0.0) && !rt.has_pending_input() {
+            break;
+        }
+    }
     rt
 }
+
+/// The most frames [`runtime`] runs to settle.
+const SETTLE_FRAMES: usize = 8;
 
 /// Render the shell on the state `make` builds to the PNG `out` at scale 1, on the adapter wgpu finds (the one
 /// `VK_ICD_FILENAMES` names, for a software run). The pixels are that adapter's.
@@ -54,7 +63,8 @@ pub fn snap(make: impl Fn() -> State + 'static, out: &Path) -> Result<(), String
 }
 
 /// The element tree as JSON: the window size and one object for each element (`path`, `key`, `role`, `label`, `text`, `rect`
-/// as x, y, width and height in points, `fill` as hex, `radius`, `opacity`, `focusable` and the index of its `parent`).
+/// as x, y, width and height in points, `fill` as hex, `radius`, `opacity`, `scale` (the zoom the element is drawn at, with its
+/// ancestors'), `focusable` and the index of its `parent`).
 /// Floats are rounded to hundredths and colours are hex, so the text does not depend on how floats print.
 pub fn tree(rt: &Runtime<State>) -> Value {
     let round = |v: f32| (f64::from(v) * 100.0).round() / 100.0;
@@ -72,6 +82,7 @@ pub fn tree(rt: &Runtime<State>) -> Value {
                 "fill": e.fill.hex(),
                 "radius": round(e.radius),
                 "opacity": round(e.opacity),
+                "scale": round(e.scale),
                 "focusable": e.focusable,
                 "parent": e.parent,
             })
