@@ -1,7 +1,7 @@
 //! The limits of the adapter: [`Config`], the sizes, times, counts and budgets a call is held to.
 
 use crate::Shutdown;
-use meldframe_host::AcceptedKinds;
+use meldframe_host::{AcceptedKinds, MinVersions};
 use meldframe_ratelimit::{Clock, Rate};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -35,6 +35,10 @@ pub struct Config {
     pub shutdown: Shutdown,
     /// The client kinds served (U12); a call whose credential is of another kind is refused `client_kind_refused`.
     pub client_kinds: AcceptedKinds,
+    /// The least version of each kind of client (E8.1.8); a kind with one must state its version in the
+    /// [`crate::CLIENT_VERSION_HEADER`] header, and a call that states none, an unreadable one or an older one is refused
+    /// `client_too_old`. The default sets none.
+    pub min_client_versions: MinVersions,
 }
 
 impl std::fmt::Debug for Config {
@@ -71,6 +75,7 @@ impl Default for Config {
             },
             shutdown: Shutdown::new(),
             client_kinds: AcceptedKinds::all(),
+            min_client_versions: MinVersions::default(),
         }
     }
 }

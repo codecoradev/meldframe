@@ -46,6 +46,19 @@ wasm-test:
 wasm-build:
     bash tools/build-wasm.sh
 
+# Build the Rune web app (E8.4.1) into frontends/rune/apps/web-rune/.web (git-ignored); needs the wasm-bindgen CLI of the Rune lock, see AGENTS.md
+web-rune-build:
+    bash frontends/rune/apps/web-rune/build.sh
+
+# Serve the Rune web app on its own port (127.0.0.1:8090, `--port` is the script's); apps/web and `just web` are not touched
+web-rune:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    node frontends/rune/apps/web-rune/scripts/serve.mjs
+
+# Open the built Rune web app in Chromium and assert its element tree (needs Playwright on NODE_PATH, see AGENTS.md)
+web-rune-smoke:
+    node frontends/rune/apps/web-rune/scripts/smoke.mjs
+
 # Build the wasm bridge for Node and drive it (the JSON boundary of the web client)
 wasm-smoke:
     bash tools/check-wasm.sh

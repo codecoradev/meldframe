@@ -7,7 +7,7 @@
 
 use super::review::{self, Setter};
 use super::wire::row;
-use crate::{Failure, Reply, Shared, bearer, peer, valid_file};
+use crate::{Failure, Reply, Shared, peer, valid_file};
 use activity_store::{ActivityError, BatchStore, Query};
 use axum::extract::{Path, Request, State};
 use axum::{Json, Router, body::Body, http::StatusCode, response::IntoResponse, routing::get};
@@ -81,7 +81,7 @@ async fn list(
     let who = match s
         .shared
         .client_ok(&peer(&req))
-        .and_then(|()| s.shared.principal(bearer(req.headers())))
+        .and_then(|()| s.shared.principal(req.headers()))
     {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),

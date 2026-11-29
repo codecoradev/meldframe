@@ -71,8 +71,8 @@ pub use raster::{
     PngPlan, PngSink, PngState, RasterRect, RasterSink, RasterSize, SCALES, Secret,
 };
 pub use state::{
-    AppState, Connection, FieldBinding, FillKind, History, Panel, Panels, Properties, Sections,
-    Tool,
+    AppState, ClientRefusal, Connection, FieldBinding, FillKind, History, Panel, Panels,
+    Properties, Sections, Tool,
 };
 pub use text_edit::{TextEdit, TextEditOp};
 pub use text_field::{ShadowPart, TextField, TypedText};

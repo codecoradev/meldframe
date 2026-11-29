@@ -16,6 +16,7 @@ mod batches;
 mod checkpoints;
 mod ops;
 mod raster;
+mod refusal;
 mod subscribe;
 mod wire;
 

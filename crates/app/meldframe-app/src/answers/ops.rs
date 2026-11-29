@@ -1,5 +1,6 @@
 //! The refusal of an op over REST (audit finding T14, issue 324).
 
+use super::refusal::client_refused;
 use meldframe_app_model::{Action, Frame};
 use serde_json::Value;
 
@@ -11,10 +12,15 @@ const UNREADABLE_CODE: &str = "unavailable";
 /// has the right type: a code that is not a string is `unavailable`, and a flag that is not a boolean means the op may be
 /// sent again. Unlike the code of an answer to a read (`error_code`), a code is taken as the server wrote it: the refusal
 /// of an op can be an `E_` code of the file's own checks, and the app makes it safe to show where it takes it in
-/// (`crate::text`, rule U9). A field no one here reads is ignored. `None` for a 200: the live event confirms the op.
+/// (`crate::text`, rule U9). A field no one here reads is ignored. `None` for a 200: the live event confirms the op. A 403 that
+/// says the client itself is refused (`refusal`) is a `ClientRefused` frame instead.
 pub(super) fn refused(now_ms: u64, key: String, status: u16, body: &str) -> Option<Action> {
     if status == 200 {
         return None;
+    }
+    // The server turned the client away, not the op: that is the state of the connection, not a refused op.
+    if let Some(frame) = client_refused(status, body) {
+        return Some(Action::Frame { now_ms, frame });
     }
     let error = serde_json::from_str::<Value>(body)
         .ok()

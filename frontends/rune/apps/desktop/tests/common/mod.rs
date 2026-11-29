@@ -3,6 +3,10 @@
 use meldframe_protocol::Node;
 use std::path::PathBuf;
 
+// Only the canvas tests drive a window through it.
+#[allow(dead_code)]
+pub mod rig;
+
 /// A page with a card and a rectangle in it, and a second rectangle beside the card with a rounded corner and a border.
 pub fn fixture_nodes() -> Vec<Node> {
     serde_json::from_str(

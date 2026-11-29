@@ -32,6 +32,7 @@ export type { CheckpointRequest } from './CheckpointRequest';
 export type { CheckpointRow } from './CheckpointRow';
 export type { CheckpointsStatus } from './CheckpointsStatus';
 export type { ClientMsg } from './ClientMsg';
+export type { ClientRefusal } from './ClientRefusal';
 export type { Collection } from './Collection';
 export type { CollectionRow } from './CollectionRow';
 export type { Command } from './Command';

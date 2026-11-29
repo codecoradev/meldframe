@@ -22,7 +22,7 @@ use super::state::{StateCache, state};
 use super::wire::row;
 use super::{CREATE_TOOL, Checkpoints, Gate};
 use crate::adapter::Fail;
-use crate::{Reply, Shared, bearer, peer, valid_file};
+use crate::{Reply, Shared, peer, valid_file};
 use axum::extract::{Path, Request, State};
 use axum::routing::get;
 use axum::{Json, Router, body::Body, http::StatusCode, response::IntoResponse};
@@ -107,7 +107,7 @@ async fn list(
     let who = s
         .shared
         .client_ok(&peer(&req))
-        .and_then(|()| s.shared.principal(bearer(req.headers())));
+        .and_then(|()| s.shared.principal(req.headers()));
     let who = match who {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
@@ -254,7 +254,7 @@ async fn create(
     let who = s
         .shared
         .client_ok(&peer(&req))
-        .and_then(|()| s.shared.principal(bearer(req.headers())));
+        .and_then(|()| s.shared.principal(req.headers()));
     let who = match who {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),

@@ -37,6 +37,11 @@ pub struct AppState {
     /// The properties panel: the one selected node, `None` for no selection or several.
     pub properties: Option<Properties>,
     pub connection: Connection,
+    /// Why the server turned this client away (`Frame::ClientRefused`): set with `Connection::Halted`, which stays until
+    /// `Action::Reload` or a new `App`. `None` for every other connection state.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub client_refusal: Option<ClientRefusal>,
     /// The last server sequence number applied to the confirmed file.
     #[ts(type = "number")]
     pub confirmed_seq: u64,
@@ -185,9 +190,24 @@ pub enum Connection {
     Reconnecting { attempt: u32 },
     /// The connection dropped; the next attempt waits for its backoff.
     Offline,
-    /// The file and the server's events no longer fit (`Event::Diverged`). Only `Action::Reload` with a
-    /// fresh snapshot (or a new `App`) goes on; selection, tool and panels still work.
+    /// The file and the server's events no longer fit (`Event::Diverged`), or the server turned this client away
+    /// (`Event::ClientRefused`, and `AppState::client_refusal` says why). Only `Action::Reload` with a fresh snapshot (or a
+    /// new `App`) goes on; selection, tool and panels still work.
     Halted,
+}
+
+/// Why the server refuses this client for good (E8.1.8): the kind of client it is, or a build that is too old. Neither
+/// is mended by trying again, so the connection halts and the front end shows this.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ClientRefusal {
+    /// The server's code: `client_kind_refused` (the server does not accept this kind of client) or `client_too_old` (this
+    /// build is older than the server's minimum, or did not say which build it is).
+    pub code: String,
+    /// The server's English message, made safe to show and capped (rule U9); empty when the server sent none, and the front
+    /// end then words the code.
+    pub message: String,
 }
 
 /// What the actor's own history can do. No wording: the front end writes the button text.

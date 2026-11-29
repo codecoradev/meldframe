@@ -5,6 +5,7 @@ import type { AssetsState } from "./AssetsState";
 import type { Camera } from "./Camera";
 import type { Checkpoint } from "./Checkpoint";
 import type { CheckpointsStatus } from "./CheckpointsStatus";
+import type { ClientRefusal } from "./ClientRefusal";
 import type { Confirm } from "./Confirm";
 import type { Connection } from "./Connection";
 import type { ExportState } from "./ExportState";
@@ -38,6 +39,11 @@ selection: Array<string>, tool: Tool, panels: Panels,
  * The properties panel: the one selected node, `None` for no selection or several.
  */
 properties: Properties | null, connection: Connection, 
+/**
+ * Why the server turned this client away (`Frame::ClientRefused`): set with `Connection::Halted`, which stays until
+ * `Action::Reload` or a new `App`. `None` for every other connection state.
+ */
+clientRefusal?: ClientRefusal, 
 /**
  * The last server sequence number applied to the confirmed file.
  */
