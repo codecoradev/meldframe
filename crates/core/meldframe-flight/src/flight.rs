@@ -1,11 +1,13 @@
-//! The recorder of one run, over a [`Store`]: events and samples into a ring and a capped log.
+//! The recorder of one run, over a [`Store`]: events and samples into a ring and a capped log, and reports on request.
 
 use serde_json::{Value as Json, json};
 
 use crate::limits::{
-    MAX_LINE, MAX_LOG_BYTES, MAX_LOG_LINES, MAX_META_BYTES, RING_BYTES, RING_ENTRIES,
+    MAX_LINE, MAX_LOG_BYTES, MAX_LOG_LINES, MAX_META_BYTES, MAX_REPORT_BYTES, MAX_REPORTS,
+    REPORT_RECENT, RING_BYTES, RING_ENTRIES,
 };
 use crate::record::{BuildInfo, Event, Kind, Sample, Value};
+use crate::report::ReportKind;
 use crate::ring::Ring;
 use crate::scrub::Scrubber;
 use crate::store::{RunId, Store, StoreError, plan_retention_except};
@@ -19,17 +21,24 @@ pub const END_FILE: &str = "end.json";
 /// The schema number of every record; a reader that does not know it leaves the file alone.
 pub const SCHEMA: u32 = 1;
 
+/// The name of the n-th report of a run (counting from 1).
+pub fn report_file(n: usize) -> String {
+    format!("report-{n:02}.json")
+}
+
 /// The flight recorder of one run. Time is a tick the caller passes to every call; nothing here reads a clock.
 #[derive(Debug)]
 pub struct Flight<S: Store> {
     store: S,
     run: RunId,
+    build: BuildInfo,
     scrubber: Scrubber,
     ring: Ring<Json>,
     log_bytes: usize,
     log_lines: usize,
     dropped: u64,
     stuck: usize,
+    reports: usize,
 }
 
 impl<S: Store> Flight<S> {
@@ -57,12 +66,14 @@ impl<S: Store> Flight<S> {
         let mut flight = Flight {
             store,
             run,
+            build,
             scrubber,
             ring: Ring::new(RING_ENTRIES, RING_BYTES),
             log_bytes: 0,
             log_lines: 0,
             dropped: 0,
             stuck: stuck.len(),
+            reports: 0,
         };
         flight.event(Event::new(tick, Kind::Start))?;
         if flight.stuck > 0 {
@@ -121,10 +132,41 @@ impl<S: Store> Flight<S> {
         Ok(())
     }
 
+    /// Writes a report and records its event. Returns the file name, or `None` when the run has written
+    /// [`MAX_REPORTS`] already.
+    pub fn report(&mut self, tick: u64, kind: &ReportKind) -> Result<Option<String>, StoreError> {
+        self.event(Event::new(tick, kind.event_kind()))?;
+        if self.reports >= MAX_REPORTS {
+            return Ok(None);
+        }
+        let detail = kind.detail(&self.scrubber);
+        let mut recent = REPORT_RECENT;
+        let text = loop {
+            let body = json!({
+                "schema": SCHEMA,
+                "kind": kind.name(),
+                "run": self.run.as_str(),
+                "tick": tick,
+                "build": self.build.json(),
+                "detail": detail,
+                "recent": self.ring.newest(recent).collect::<Vec<_>>(),
+            })
+            .to_string();
+            if body.len() <= MAX_REPORT_BYTES || recent == 0 {
+                break body;
+            }
+            recent /= 2;
+        };
+        self.reports += 1;
+        let name = report_file(self.reports);
+        self.store.write(&self.run, &name, text.as_bytes())?;
+        Ok(Some(name))
+    }
+
     /// Stops the run on purpose: a stop event and the end record.
     pub fn finish(&mut self, tick: u64) -> Result<(), StoreError> {
         self.event(Event::new(tick, Kind::Stop))?;
-        let end = json!({"schema": SCHEMA, "tick": tick, "lines": self.log_lines, "dropped": self.dropped});
+        let end = json!({"schema": SCHEMA, "tick": tick, "lines": self.log_lines, "dropped": self.dropped, "reports": self.reports});
         self.store.write(
             &self.run,
             END_FILE,

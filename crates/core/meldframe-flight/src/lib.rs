@@ -23,15 +23,20 @@
 //! - [`record`]: [`Event`] (a closed [`Kind`], static field keys, typed [`Value`]s), [`Sample`] and [`BuildInfo`]. The
 //!   only free text is [`Value::Untrusted`], made safe with `meldframe_text::label`, scrubbed and cut to
 //!   [`limits::MAX_TEXT`] characters.
-//! - [`Flight`]: one run over a [`Store`]: a ring of the newest entries and a capped log.
+//! - [`Flight`]: one run over a [`Store`]: a ring of the newest entries, a capped log, and [`ReportKind`] reports (a
+//!   panic, a fatal signal, a lost GPU) with the build, the run and the newest entries. A panic report keeps the class
+//!   and the length of the message and not the message (it can hold the content of a file, which no scrubber can
+//!   know); a build for developers may keep its scrubbed first line ([`Payload::with_first_line`]). The source path
+//!   is cut to the file, its `src` directory and our crate directory, so a user's home directory is not in it.
 //! - [`plan_retention`]: which runs to delete before a new one starts (number and total size, oldest first).
 //!
-//! The next slices add the reports (a panic, a fatal signal, a lost GPU) and the support bundle; the os crate
+//! The next slices add the support bundle; the os crate
 //! `meldframe-flight-os` adds the directory store and the panic hook.
 
 pub mod flight;
 pub mod limits;
 pub mod record;
+pub mod report;
 pub mod ring;
 pub mod scrub;
 mod scrub_json;
@@ -41,8 +46,9 @@ mod scrub_url;
 mod scrub_value;
 pub mod store;
 
-pub use flight::{END_FILE, Flight, LOG_FILE, META_FILE, SCHEMA};
+pub use flight::{END_FILE, Flight, LOG_FILE, META_FILE, SCHEMA, report_file};
 pub use record::{BuildInfo, Event, Kind, Metric, Sample, Value};
+pub use report::{Location, Payload, PayloadClass, ReportKind};
 pub use ring::Ring;
 pub use scrub::{REDACTED, Scrubber, scrub};
 pub use store::{
