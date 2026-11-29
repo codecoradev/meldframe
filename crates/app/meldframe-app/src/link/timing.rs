@@ -122,16 +122,20 @@ impl Link {
         self.retry.start(after_seq);
     }
 
-    /// The server refused the subscribe that is out, with `code` and a wait of `retry_after_ms`: what to do. `None` when no
+    /// The server refused the subscribe that is out, with `code` and a wait of `retry_after_ms`: what to do (the wait is
+    /// jittered from the `actor` and the latest instant, `subscribe::retry_wait`). `None` when no
     /// subscribe is out (it was answered, a frame was applied, or the connection is new): such a refusal is stale.
     pub fn subscribe_refused(
         &mut self,
         code: Option<&str>,
         retry_after_ms: Option<u64>,
         now_ms: u64,
+        actor: &str,
     ) -> Option<SubscribeRefusal> {
+        self.seen(now_ms);
+        let seed = jitter::seed(actor, self.seen_ms);
         self.resub
-            .then(|| self.retry.on_refused(code, retry_after_ms, now_ms))
+            .then(|| self.retry.on_refused(code, retry_after_ms, now_ms, seed))
     }
 
     /// The number a refused subscribe asks from again, once its wait is over; the retry is the same subscribe, so the

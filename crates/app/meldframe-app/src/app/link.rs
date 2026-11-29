@@ -143,7 +143,10 @@ impl App {
         if self.state.connection != Connection::Live {
             return;
         }
-        match self.link.subscribe_refused(code, retry_after_ms, now_ms) {
+        match self
+            .link
+            .subscribe_refused(code, retry_after_ms, now_ms, self.replica.actor())
+        {
             Some(SubscribeRefusal::Retry { after_ms, .. }) => {
                 fx.push(Effect::WakeAfter { after_ms })
             }

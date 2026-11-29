@@ -2,7 +2,7 @@
 //! waits of clients that lost the same server at the same moment differ, with no clock, no random source and no I/O.
 //!
 //! The seed of a reconnect is the actor (`Replica::actor`) and the last instant the app saw (`Link`: the `now_ms` of the
-//! last attempt, frame or tick); the seed of the retry of an op is its key and the instant of the refusal. The app does not
+//! last attempt, frame or tick); the seed of the retry of a refused subscribe is the same actor and instant; the seed of the retry of an op is its key and the instant of the refusal. The app does not
 //! know the file id (the shell loads the file), so it is not part of the seed. Two tabs of one actor on one file differ
 //! because they lose the connection at different instants, and the shell's tick (one a second, from its own start) puts
 //! those instants on different milliseconds. Two clients of the same actor whose last seen instant is the same millisecond
