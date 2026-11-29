@@ -7,10 +7,10 @@ Every variable below is read once, at start. A value that is not valid stops the
 At start the server prints one line with the effective values, after `listening on ...`:
 
 ```
-limits max_connections=512 max_connections_per_client=32 live_max_streams=1024 live_streams_per_file=64 db_pool=8 ws_idle_secs=120 shutdown_secs=10
+limits max_connections=512 max_connections_per_client=32 live_max_streams=1024 live_streams_per_file=64 db_pool=8 ws_idle_secs=120 shutdown_secs=10 client_kinds=web,desktop,agent
 ```
 
-It holds numbers only. The parsing is `apps/server/src/settings.rs` (`parse_limit`, `Settings::from_lookup`) and its tests are `apps/server/tests/settings.rs` (the rules) and `apps/server/tests/start_env.rs` (the real binary).
+It holds numbers and kind names only. The parsing is `apps/server/src/settings.rs` (`parse_limit`, `Settings::from_lookup`) and its tests are `apps/server/tests/settings.rs` (the rules) and `apps/server/tests/start_env.rs` (the real binary).
 
 ## Variables
 
@@ -22,9 +22,16 @@ It holds numbers only. The parsing is `apps/server/src/settings.rs` (`parse_limi
 | `MELDFRAME_LIVE_STREAMS_PER_FILE` | 64 | 1 to 65,536 | The streams on one file, so one popular file cannot use the whole server-wide cap. | A file is opened by more than 64 people and agents at once. |
 | `MELDFRAME_DB_POOL` | 8 | 1 to 100 | The connections the process opens to Postgres. 100 is the `max_connections` a stock Postgres starts with, so a larger pool could not be served by a default database. Ignored without `DATABASE_URL`. | Calls wait on the pool (slow store calls with a quiet database) and Postgres has connections to spare: leave room for other clients of that database and for its own reserved ones. |
 | `MELDFRAME_WS_IDLE_SECS` | 120 | 1 to 3,600 | A submit socket (`/v1/ws`) that has sent no frame for this long is closed. It does not apply to the live socket, which has its own silence rule (below). | Submit clients that stay quiet for minutes and should not reconnect. Lower it to free connections sooner. |
+| `MELDFRAME_CLIENT_KINDS` | unset: `web,desktop,agent` | a comma separated list of `web`, `desktop` and `agent` (not a number: no bounds above apply) | Which kinds of client the server serves (U12). A call whose credential is of another kind is refused `client_kind_refused` (403) on REST, `/mcp` and both WebSocket routes, with a message that names the kind. The kind is read from the credential, never from what the caller sends. An empty value, an empty entry or an unknown name stops the server at start. | Add `desktop` when a desktop build is released. Narrow it to switch a kind off (for example `web,agent` while no desktop build is allowed) without removing any code. |
 | `MELDFRAME_SHUTDOWN_SECS` | 10 | 1 to 120 | The most time the server spends draining after SIGTERM or SIGINT before it exits (see "Stopping the server"). | Calls that take longer than 10 s are cut off by a stop. An orchestrator's stop timeout must be longer than this. |
 
 A variable that has an upper bound has it as a guard against a typo, not as a statement of capacity. None of the ceilings was load tested.
+
+### The kind of a development token
+
+`MELDFRAME_DEV_TOKENS` entries are `token:workspace:actor` and stay as they are. A development token has no kind of its own, so it is an `agent`, the same as every principal that is not marked otherwise (it fails closed). The kind comes from a second variable, `MELDFRAME_DEV_TOKEN_KINDS`: `token=kind` entries separated by commas (`<editor-token>=web,<app-token>=desktop`), the token written as in `MELDFRAME_DEV_TOKENS`. It is read once at start, from the environment and never from argv, like the tokens. An entry for a token that is not listed, an unknown kind, a token listed twice and an entry that is not `token=kind` stop the server at start with a message that names the variable and does not repeat the token. `whoami` shows the kind as `clientKind`.
+
+Why `agent` is the default: with `MELDFRAME_CLIENT_KINDS` unset every kind is served, so a token with no kind keeps working and nothing changes. `.dev-token` is one token that `just web` (the editor) and `tools/connect-claude.sh` (an agent) both use, so no kind is right for all of its users; leaving it an `agent` means that narrowing `MELDFRAME_CLIENT_KINDS` to `web,desktop` refuses it until the operator marks it (`<.dev-token>=web`) or gives the editor a token of its own. Gatehouse replaces this with the kind of the credential itself (a native OAuth client registration, a sign-in cookie, an agent grant); the registration for a native client does not exist yet.
 
 ### Relationships the server checks
 

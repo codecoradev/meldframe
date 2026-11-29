@@ -6,8 +6,10 @@
 //! - A property over random trees (frames with and without auto layout and clip, rectangles, texts under frames): for a grid
 //!   of points and a random node that is dragged, `frame_under` (the drop) is the first frame of `HitIndex::under` (the hit)
 //!   that is neither the node nor inside it.
-//! - One known gap, pinned: a node under a rectangle, a text or an ellipse has no box in the layout (the layout core places
-//!   the children of frames only), so a drop reads none for it while the canvas draws it and a click finds it. Seeds per run: 600 by default, 20 under WASM; `MELDFRAME_SEEDS` sets more and
+//! - One difference, pinned, in a file that cannot exist: a node under a rectangle, a text or an ellipse has no box in the
+//!   layout (the layout core places the children of frames only), so a drop reads none for it while the canvas draws it and a
+//!   click finds it. `meldframe_check` refuses such a file at load and such a command (`ParentNotFrame`), so a drop and a
+//!   click agree on every file the app layer can hold; the second test below pins that refusal at load, and `meldframe-check`'s `check_command` tests pin it for a command. Seeds per run: 600 by default, 20 under WASM; `MELDFRAME_SEEDS` sets more and
 //!   `MELDFRAME_SEED=n` replays one.
 
 // Under WASM the same tests run through wasm-bindgen-test (`just wasm-test`).
@@ -58,7 +60,7 @@ fn a_drop_over_the_part_of_a_frame_that_a_clip_cuts_away_does_not_go_into_it() {
 }
 
 #[test]
-fn known_gap_a_frame_under_a_rectangle_is_hit_but_has_no_box_for_a_drop() {
+fn a_frame_under_a_rectangle_is_hit_but_has_no_box_for_a_drop_in_a_file_the_check_refuses() {
     let nodes: Vec<Node> = serde_json::from_value(json!([
         {"id": "p", "type": "frame", "pos": "a0", "w": 1000, "h": 1000, "clip": false},
         {"id": "r", "type": "rect", "parentId": "p", "pos": "a0", "w": 100, "h": 100, "clip": false},
@@ -79,6 +81,27 @@ fn known_gap_a_frame_under_a_rectangle_is_hit_but_has_no_box_for_a_drop() {
     assert!(rects.iter().all(|(id, _)| id != "f"), "{rects:?}");
     let found = frame_under(&nodes, &rects, (20.0, 20.0), &HashSet::new());
     assert_eq!(found.map(|n| n.id.as_str()), Some("p"));
+}
+
+#[test]
+fn the_file_of_that_difference_is_refused_at_load() {
+    let nodes: Vec<Node> = serde_json::from_value(json!([
+        {"id": "p", "type": "frame", "pos": "a0", "w": 1000, "h": 1000, "clip": false},
+        {"id": "r", "type": "rect", "parentId": "p", "pos": "a0", "w": 100, "h": 100, "clip": false},
+        {"id": "f", "type": "frame", "parentId": "r", "pos": "a0", "x": 10, "y": 10, "w": 50, "h": 50},
+    ]))
+    .unwrap();
+    let refused = meldframe_check::check_file(&nodes, &meldframe_check::Limits::default());
+    match refused {
+        Err(meldframe_check::LoadError::Node { node, error }) => {
+            assert_eq!(node.as_deref(), Some("f"));
+            assert_eq!(
+                error,
+                meldframe_check::ApplyError::ParentNotFrame("r".into())
+            );
+        }
+        other => panic!("a node under a rectangle must be refused at load: {other:?}"),
+    }
 }
 
 // ---- the property ------------------------------------------------------------------------------------------------

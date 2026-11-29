@@ -1,6 +1,6 @@
 //! Who is calling: the [`Authenticator`] seam, and the development-token adapter behind it.
 
-use meldframe_host::Principal;
+use meldframe_host::{ClientKind, Principal};
 use std::collections::HashMap;
 use std::fmt;
 use std::net::SocketAddr;
@@ -62,6 +62,31 @@ impl DevTokens {
             }
         }
         Ok(DevTokens(table))
+    }
+}
+
+impl DevTokens {
+    /// Give some tokens a client kind: `token=kind` entries separated by commas (`MELDFRAME_DEV_TOKEN_KINDS`). A token
+    /// with no entry stays an agent. A token that is not in the table, an unknown kind, a token listed twice and an
+    /// entry that is not `token=kind` are errors; the message never repeats the entry, because it holds a secret.
+    pub fn with_kinds(mut self, spec: &str) -> Result<Self, SpecError> {
+        let mut seen = std::collections::HashSet::new();
+        for entry in spec.split(',').map(str::trim) {
+            let Some((token, kind)) = entry.rsplit_once('=') else {
+                return Err(SpecError("a kind entry is not token=kind"));
+            };
+            let Some(kind) = ClientKind::parse(kind.trim()) else {
+                return Err(SpecError("a kind is not web, desktop or agent"));
+            };
+            if !seen.insert(token.to_owned()) {
+                return Err(SpecError("a token has two kinds"));
+            }
+            let Some(who) = self.0.get_mut(token) else {
+                return Err(SpecError("a kind entry names a token that is not listed"));
+            };
+            *who = who.clone().with_client_kind(kind);
+        }
+        Ok(self)
     }
 }
 

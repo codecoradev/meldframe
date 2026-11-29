@@ -15,12 +15,14 @@
 //! That a write without a permit, a permit built by hand, or an op paired with a permit by hand does not
 //! compile is pinned by the `trybuild` cases of `meldframe-rooms` (`tests/ui`; this crate is at its size ceiling).
 
+mod client;
 mod gate;
 mod op;
 mod refusal;
 mod room;
 mod store;
 
+pub use client::{AcceptedKinds, ClientKind};
 pub use gate::{Admission, Gate, NodeFacts, Permit, Principal, Report};
 pub use op::Op;
 pub use refusal::Refusal;

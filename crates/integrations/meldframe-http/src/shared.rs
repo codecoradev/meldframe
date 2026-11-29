@@ -9,7 +9,7 @@ use crate::slots::Slots;
 use crate::submitter::Submitter;
 use meldframe_activity::BatchSink;
 use meldframe_checkpoints::RunSink;
-use meldframe_host::Principal;
+use meldframe_host::{AcceptedKinds, Principal};
 use meldframe_ratelimit::{Rate, RateLimiter};
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
@@ -40,6 +40,7 @@ pub struct Shared {
     pub runs: OnceLock<Arc<dyn RunSink>>,
     pub(crate) clients: RateLimiter,
     principals: RateLimiter,
+    kinds: AcceptedKinds,
     /// The per-principal budget as configured, for `whoami`.
     #[cfg_attr(not(feature = "mcp"), allow(dead_code))]
     pub(crate) principal_rate: Rate,
@@ -56,11 +57,18 @@ impl Shared {
         self.clients.check(ip).map_err(Reply::rate_limited)
     }
 
-    /// The principal behind the token, without spending its budget (a connection is charged per frame).
+    /// The principal behind the token, without spending its budget (a connection is charged per frame). Every route
+    /// resolves its principal here, so the client kinds the server accepts are enforced once: a credential of another
+    /// kind is refused after it is known to be valid, and a token that is not valid is `unauthenticated` as before.
     pub(crate) fn authenticate(&self, token: Option<&str>) -> Result<Principal, Reply> {
-        token
+        let who = token
             .and_then(|t| self.auth.authenticate(t))
-            .ok_or_else(Reply::unauthenticated)
+            .ok_or_else(Reply::unauthenticated)?;
+        if self.kinds.accepts(who.client_kind()) {
+            Ok(who)
+        } else {
+            Err(Reply::client_kind_refused(who.client_kind(), self.kinds))
+        }
     }
 
     /// The principal behind the token, with one call charged to its budget.
@@ -128,6 +136,7 @@ pub fn shared(
         runs: OnceLock::new(),
         clients: RateLimiter::new(config.per_client, config.clock.clone()),
         principals: RateLimiter::new(config.per_principal, config.clock),
+        kinds: config.client_kinds,
         principal_rate: config.per_principal,
     })
 }

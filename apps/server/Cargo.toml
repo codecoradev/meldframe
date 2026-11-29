@@ -109,6 +109,10 @@ name = "server_limits"
 required-features = ["mcp"]
 
 [[test]]
+name = "client_kind"
+required-features = ["mcp"]
+
+[[test]]
 name = "routes"
 required-features = ["assets"]
 
