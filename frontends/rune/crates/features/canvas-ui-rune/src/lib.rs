@@ -1,6 +1,6 @@
 //! The canvas of the Rune front end (E8.2.2, E8.3.2): the scene of the app layer drawn as one shape that is rebuilt only when
-//! `App::scene_epoch` moves, drawn through the camera of the app layer, and the pointer, the wheel and the pinch sent to the
-//! app layer as actions. The crate keeps no state of
+//! `App::scene_epoch` moves, drawn through the camera of the app layer, with the overlay of the selection and of the gesture
+//! that goes on over it, and the pointer, the wheel and the pinch sent to the app layer as actions. The crate keeps no state of
 //! the file and decides nothing about a press, a drag or a zoom: what is under a point, what a drag does and where the camera
 //! goes is the app layer's (the pointer machine, which asks `App::hit`; `Action::Camera`; T9, E8.1.4).
 //!
@@ -17,6 +17,14 @@
 //! `App::scene_epoch` and `SceneShape::builds` stay where they are. The window's `view` reads `AppState::camera` and
 //! `AppState::viewport`; the size of the canvas goes to the app layer as `CameraOp::SetViewport` when the host is laid out.
 //!
+//! The overlay (`overlay`), in screen points over the scene and not scaled by the zoom: the box of the selection and its handles
+//! (`selection`), the outline of the hovered node (`hover`), and what the gesture that goes on shows (`gesture`: the marquee,
+//! the nodes that follow the pointer, the insertion line of a drop in a flow, the box of a resize or a draw). Every part is a
+//! small element with a key (`selection`, `handle-se`, `hover`, `marquee`, `follow-<id>`, `insertion`, `resize`, `draw`), so
+//! the tree dump of the window carries the rectangle of each. Their geometry is the app layer's (`App::selection_rect`,
+//! `App::world_rect`, `App::pointer_preview`, `meldframe_app::layout::canvas_overlay`, `meldframe_camera::rect_to_screen`); the
+//! overlay is not part of the cached shape and is made again by each view.
+//!
 //! The pointer (`pointer`) and the camera input (`camera`): a drag of the primary button is `Action::Pointer` with its phases, a
 //! move with no button is the hover, a leave abandons the gesture, a wheel or a two-finger scroll is `CameraOp::Wheel` and a pinch
 //! (or Ctrl and the wheel) is `CameraOp::ZoomAt`. Nothing else in the window answers a hit.
@@ -25,13 +33,19 @@
 //!
 //! Text, gradients, images, shadows and a `clip` (a Rune shape cannot be cut by a box: a clip would need an element for each
 //! clipping frame and no longer one shape): a box a clip would cut is painted whole. Those are the criteria C1 to C3 and the
-//! last box of E8.3.2. The selection box, the handles and what a gesture shows are not drawn yet (the next slice).
+//! last box of E8.3.2. Guides: the app layer exposes no guide (neither a snap line nor a distance), so none is drawn; that is a
+//! gap of the app layer and not of this crate. The touch rings of the Activity panel (`AppState::activity.touches`) are not
+//! drawn yet: the data is exposed, the colours of an actor's tone and the ring's geometry are not bound to the Rune tokens.
 //! Space held for a pan, and a pointer that is not the primary button, are not sent: the window has no key state for them yet.
 
 mod camera;
+mod gesture;
+mod hover;
+mod overlay;
 mod paint;
 mod pointer;
 mod scene;
+mod selection;
 
 use meldframe_app::{Action, App};
 use meldframe_ui_rune::colours;
@@ -39,11 +53,12 @@ use rune::{El, Tx, el};
 use std::rc::Rc;
 
 pub use camera::{magnify, modifiers, place, viewport, wheel};
+pub use overlay::overlay;
 pub use paint::paint;
 pub use pointer::{click, drag, hover, leave};
 pub use scene::SceneShape;
 
-/// The canvas element: the held shape on the page colour, drawn through the camera of the app. `send`
+/// The canvas element: the held shape on the page colour, drawn through the camera of the app, with the overlay over it. `send`
 /// is called with the actions of what the person did on it (the points are in points from the top left corner of the canvas):
 /// the phases of a drag, the move of the hover, a leave, the wheel, the pinch, and the size of the canvas once it has one. It
 /// takes the room the shell's column leaves.
@@ -61,14 +76,15 @@ pub fn view<S: 'static>(
         to.clone(),
         to.clone(),
     );
-    el().key("canvas-host")
+    let host = el()
+        .key("canvas-host")
         .label("Canvas")
         .fill(colours().bg)
         .grow(1.0)
         .w_full()
         .clip_soft(0.0)
-        // What the camera changes lands on the frame: a world that springs to a new zoom would be drawn where the app layer says
-        // it is not. Elements the host gains or loses (a later slice's overlay) go at once too, not through Rune's default fade.
+        // What the camera and the overlay change lands on the frame: a marquee that fades out after the release, or a world that
+        // springs to a new zoom, would be drawn where the app layer says nothing is.
         .instant_changes()
         .on_layout(move |s: &mut S, [_, _, w, h]| size_to(s, vec![viewport(w, h)]))
         .on_drag(move |s: &mut S, d: &mut rune::Drag, tx: &mut Tx| {
@@ -93,5 +109,9 @@ pub fn view<S: 'static>(
             pinch_to(s, magnify(&e).into_iter().collect());
             true
         })
-        .child(place(shape.element(app), &app.state().camera))
+        .child(place(shape.element(app), &app.state().camera));
+    match overlay(app) {
+        Some(over) => host.child(over),
+        None => host,
+    }
 }

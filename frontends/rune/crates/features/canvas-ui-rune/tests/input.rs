@@ -1,8 +1,9 @@
-//! What the canvas sends the app layer for the wheel, the pinch, the size and the modifier keys. The rules these inputs come to (a pan, a zoom around a point, the limits) are the app layer's and are
+//! What the canvas sends the app layer for the wheel, the pinch, the size and the modifier keys, and what it draws over the scene
+//! when nothing is selected. The rules these inputs come to (a pan, a zoom around a point, the limits) are the app layer's and are
 //! tested there; here is only the mapping from Rune's events to its actions.
 
-use canvas_ui_rune::{magnify, modifiers, viewport, wheel};
-use meldframe_app::{Action, CameraOp, Modifiers, Point, Wheel, WheelUnit};
+use canvas_ui_rune::{magnify, modifiers, overlay, viewport, wheel};
+use meldframe_app::{Action, App, CameraOp, Modifiers, Point, Wheel, WheelUnit};
 use rune::{MagnifyEvent, Mods, WheelEvent};
 
 fn op(a: Action) -> CameraOp {
@@ -89,4 +90,10 @@ fn the_size_of_the_canvas_is_a_set_viewport() {
         op(viewport(900.0, 600.0)),
         CameraOp::SetViewport { w: 900.0, h: 600.0 }
     );
+}
+
+#[test]
+fn nothing_selected_and_no_gesture_draws_no_overlay() {
+    let app = App::new("user:test", "test", 1, Vec::new(), 0).expect("an empty file loads");
+    assert!(overlay(&app).is_none());
 }

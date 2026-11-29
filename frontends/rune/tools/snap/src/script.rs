@@ -13,9 +13,16 @@ use serde::Deserialize;
 pub enum Step {
     /// A press and a release of the pointer at a point of the window, in points from its top left corner.
     Click([f32; 2]),
-    /// A click at a point of the canvas: in points from the canvas's top left corner, which is the world origin at the home
-    /// camera (the bar above it is not counted).
+    /// A click at a point of the canvas: in points from the canvas's top left corner (the bar above it is not counted), which
+    /// is the world origin at the home camera and the screen point the camera maps otherwise.
     ClickCanvas([f32; 2]),
+    /// The primary button goes down at a point of the canvas (points from its top left corner, the screen, not the world: the
+    /// camera maps it). With `move_canvas` and `up_canvas` it makes a drag, and a gesture in progress is in the dump.
+    DownCanvas([f32; 2]),
+    /// The pointer moves to a point of the canvas, with the button down when `down_canvas` was the last step, else a hover.
+    MoveCanvas([f32; 2]),
+    /// The primary button goes up at a point of the canvas.
+    UpCanvas([f32; 2]),
     /// A click on the middle of the element with this key (`move`, `undo`).
     Press(String),
     /// A key press sent as `Action::Key`: the name of a key (focus on the page, no modifier), or a whole `KeyInput`.
@@ -66,6 +73,18 @@ pub fn replay(rt: &mut Runtime<State>, steps: &[Step]) -> Result<(), String> {
         match step.clone() {
             Step::Click([x, y]) => click(rt, x, y),
             Step::ClickCanvas([x, y]) => click(rt, x, y + BAR_HEIGHT),
+            Step::DownCanvas([x, y]) => {
+                rt.pointer_down(x, y + BAR_HEIGHT);
+                rt.frame(0.0);
+            }
+            Step::MoveCanvas([x, y]) => {
+                rt.pointer_move(x, y + BAR_HEIGHT);
+                rt.frame(0.0);
+            }
+            Step::UpCanvas([x, y]) => {
+                rt.pointer_up(x, y + BAR_HEIGHT);
+                rt.frame(0.0);
+            }
             Step::Press(key) => {
                 let (x, y) = rt
                     .find(&key)
