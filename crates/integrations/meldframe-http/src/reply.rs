@@ -4,7 +4,7 @@ use axum::{
     http::{HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
 };
-use meldframe_host::{Accepted, AcceptedKinds, ClientKind, Refusal};
+use meldframe_host::{Accepted, AcceptedKinds, ClientKind, Refusal, VersionRefusal};
 use serde_json::{Value, json};
 use std::time::Duration;
 
@@ -189,6 +189,22 @@ impl Reply {
             ),
             false,
         )
+    }
+
+    /// The credential is valid and its kind is served, but this build of the client is too old for the server, or did
+    /// not say which build it is (E8.1.8). Not retryable: only an update changes the answer. The text a client sent is
+    /// never repeated; a version that was read as numbers is.
+    pub(crate) fn client_too_old(kind: ClientKind, why: VersionRefusal) -> Self {
+        let message = match why {
+            VersionRefusal::TooOld { claimed, min } => format!(
+                "this {kind} client is version {claimed} and this server needs {min} or newer; update the app"
+            ),
+            VersionRefusal::Missing { min } | VersionRefusal::Malformed { min } => format!(
+                "this server needs {kind} clients to be version {min} or newer and to say so in the \
+                 X-Meldframe-Client-Version header as major.minor.patch; update the app"
+            ),
+        };
+        Self::error(403, "client_too_old", &message, false)
     }
 
     pub(crate) fn rate_limited(wait: Duration) -> Self {

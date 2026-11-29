@@ -24,6 +24,22 @@ pub fn bearer(h: &HeaderMap) -> Option<&str> {
     (scheme.eq_ignore_ascii_case("bearer") && !token.is_empty()).then_some(token)
 }
 
+/// The request header in which a client states its version, as `major.minor.patch` (E8.1.8). It is only what the client
+/// says it is: the kind it is judged as comes from the credential.
+pub const CLIENT_VERSION_HEADER: &str = "x-meldframe-client-version";
+
+/// What the request states as its version: `None` when there is no such header, the text of the one header otherwise.
+/// A header that is repeated, or is not text, is stated as an empty text, which is no version: a client cannot pass by
+/// sending a good value beside a bad one.
+pub(crate) fn client_version(h: &HeaderMap) -> Option<&str> {
+    let mut all = h.get_all(CLIENT_VERSION_HEADER).iter();
+    let first = all.next()?;
+    match (all.next(), first.to_str()) {
+        (None, Ok(text)) => Some(text),
+        _ => Some(""),
+    }
+}
+
 /// The shortest development token accepted, in bytes: a guessable token is no token.
 pub const MIN_TOKEN_LEN: usize = 16;
 

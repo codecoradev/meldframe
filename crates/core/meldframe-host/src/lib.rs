@@ -16,6 +16,7 @@
 //! compile is pinned by the `trybuild` cases of `meldframe-rooms` (`tests/ui`; this crate is at its size ceiling).
 
 mod client;
+mod client_version;
 mod gate;
 mod op;
 mod refusal;
@@ -23,6 +24,7 @@ mod room;
 mod store;
 
 pub use client::{AcceptedKinds, ClientKind};
+pub use client_version::{ClientVersion, MinVersions, VersionRefusal};
 pub use gate::{Admission, Gate, NodeFacts, Permit, Principal, Report};
 pub use op::Op;
 pub use refusal::Refusal;
