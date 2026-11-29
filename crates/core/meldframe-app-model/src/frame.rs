@@ -54,6 +54,11 @@ pub enum Frame {
         #[ts(type = "number")]
         seq: u64,
     },
+    /// The server turned this client away for good (E8.1.8): `client_kind_refused` or `client_too_old`. It comes from the
+    /// answer to an op, the load of the file or the handshake of the socket (`Wire::OpRefused`, `Wire::ConnectRefused`); the
+    /// message is the server's, already made safe to show and capped. The app halts the connection and says why in
+    /// `AppState::client_refusal`.
+    ClientRefused { code: String, message: String },
     /// The server refused the op with this idempotency key. No wording: the front end writes the text.
     Rejected {
         key: String,
