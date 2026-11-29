@@ -11,6 +11,7 @@
 //! routes. Without the timer no heartbeat is sent and a vanished client keeps its stream.
 
 mod config;
+mod held;
 mod hub;
 mod routes;
 mod ws;

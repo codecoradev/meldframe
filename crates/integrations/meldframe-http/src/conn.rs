@@ -1,6 +1,7 @@
 //! A cap on open connections: [`CappedListener`] stops accepting at the cap and resumes when one closes; [`serve`]
 //! runs the router on it with a header-read timeout.
 
+use crate::Shutdown;
 use axum::serve::Listener;
 use std::collections::HashMap;
 use std::io;
@@ -16,6 +17,7 @@ use tokio::sync::{OwnedSemaphorePermit, Semaphore};
 pub struct CappedListener {
     inner: TcpListener,
     slots: Arc<Semaphore>,
+    max: usize,
     per_client: usize,
     clients: Arc<Mutex<HashMap<String, usize>>>,
 }
@@ -27,6 +29,7 @@ impl CappedListener {
         CappedListener {
             inner,
             slots: Arc::new(Semaphore::new(max.max(1))),
+            max: max.max(1),
             per_client: per_client.max(1),
             clients: Arc::default(),
         }
@@ -136,15 +139,48 @@ impl AsyncWrite for CappedIo {
 /// ([`real_client`]), so the per-address buckets count clients, not the proxy; the connection caps of
 /// [`CappedListener`] still count the proxy's connections.
 pub async fn serve(
-    mut listener: CappedListener,
+    listener: CappedListener,
     app: axum::Router,
     header_read_timeout: std::time::Duration,
     trusted_proxies: Vec<std::net::IpAddr>,
 ) {
+    // A flag that nobody sets: the loop never ends, as before.
+    serve_with_shutdown(
+        listener,
+        app,
+        header_read_timeout,
+        trusted_proxies,
+        Shutdown::new(),
+        std::time::Duration::ZERO,
+    )
+    .await;
+}
+
+/// [`serve`] that stops when `shutdown` is triggered, and answers how many connections were still open then.
+///
+/// At the trigger it stops accepting and closes the listening socket, so a new connection is refused; a connection that
+/// is idle between requests is closed, one that is serving a request finishes it (its answer says the connection
+/// closes after it), and every WebSocket sends a close frame with code 1001, provided the router was built over a
+/// [`crate::Config`] that holds a clone of the same handle. It then waits up to `grace` for the connections to end
+/// (an upgraded socket counts: it holds its slot of the [`CappedListener`] until it is dropped) and returns the number
+/// that did not, 0 when all ended in time. Nothing is dropped by force: the caller decides what to do with the rest,
+/// typically to end the process.
+pub async fn serve_with_shutdown(
+    mut listener: CappedListener,
+    app: axum::Router,
+    header_read_timeout: std::time::Duration,
+    trusted_proxies: Vec<std::net::IpAddr>,
+    shutdown: Shutdown,
+    grace: std::time::Duration,
+) -> usize {
     let trusted: Arc<[std::net::IpAddr]> = trusted_proxies.into();
+    let (slots, max) = (listener.slots.clone(), listener.max);
     loop {
-        let (io, addr) = Listener::accept(&mut listener).await;
-        let (app, trusted) = (app.clone(), trusted.clone());
+        let (io, addr) = tokio::select! {
+            accepted = Listener::accept(&mut listener) => accepted,
+            () = shutdown.triggered() => break,
+        };
+        let (app, trusted, stop) = (app.clone(), trusted.clone(), shutdown.clone());
         tokio::spawn(async move {
             // The client address goes into each request, as `axum::serve` does, without rebuilding the router.
             let svc = hyper::service::service_fn(
@@ -158,10 +194,26 @@ pub async fn serve(
             let mut http = hyper::server::conn::http1::Builder::new();
             http.timer(hyper_util::rt::TokioTimer::new())
                 .header_read_timeout(header_read_timeout);
-            let conn = http.serve_connection(hyper_util::rt::TokioIo::new(io), svc);
-            // A connection that ends with an error (a reset, the timeout) has nothing more to do.
-            let _ = conn.with_upgrades().await;
+            let conn = http
+                .serve_connection(hyper_util::rt::TokioIo::new(io), svc)
+                .with_upgrades();
+            tokio::pin!(conn);
+            // A connection that ends with an error (a reset, the timeout) has nothing more to do. On the shutdown it
+            // finishes the request it is serving, if any, and ends.
+            tokio::select! {
+                _ = conn.as_mut() => return,
+                () = stop.triggered() => conn.as_mut().graceful_shutdown(),
+            }
+            let _ = conn.await;
         });
+    }
+    // The listening socket closes here: the OS refuses the connections that come after.
+    drop(listener);
+    let all = u32::try_from(max).unwrap_or(u32::MAX);
+    let drained = tokio::time::timeout(grace, slots.acquire_many(all)).await;
+    match drained {
+        Ok(_) => 0,
+        Err(_) => max.saturating_sub(slots.available_permits()),
     }
 }
 

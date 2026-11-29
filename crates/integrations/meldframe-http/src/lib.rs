@@ -33,6 +33,7 @@ mod rest;
 pub mod review;
 mod routing;
 mod shared;
+mod shutdown;
 mod slots;
 pub mod snapshot;
 mod submit;
@@ -49,7 +50,7 @@ pub use auth::{
     check_dev_tokens_allowed, dev_tokens_warning,
 };
 pub use config::Config;
-pub use conn::{CappedListener, real_client, serve};
+pub use conn::{CappedListener, real_client, serve, serve_with_shutdown};
 pub use meldframe_batch::Guard;
 pub use meldframe_ratelimit::{Clock, Rate, RateLimiter};
 pub use names::{client_key, valid_file};
@@ -59,5 +60,6 @@ pub use rest::{bearer, peer};
 pub use routing::router_with_mcp_config;
 pub use routing::{router, routes};
 pub use shared::{Shared, WriteHook, shared};
+pub use shutdown::Shutdown;
 pub use slots::{Slot, Slots};
 pub use submitter::Submitter;

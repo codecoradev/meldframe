@@ -4,6 +4,7 @@
 use crate::auth::Authenticator;
 use crate::config::Config;
 use crate::reply::{Failure, Reply};
+use crate::shutdown::Shutdown;
 use crate::slots::Slots;
 use crate::submitter::Submitter;
 use meldframe_activity::BatchSink;
@@ -27,6 +28,8 @@ pub struct Shared {
     pub(crate) ws_idle: Duration,
     pub ws_max_limited: u32,
     pub ws_send_timeout: Duration,
+    /// Set at shutdown; the sockets of every transport watch it.
+    pub shutdown: Shutdown,
     pub timeout: Duration,
     slots: Slots,
     /// Set once by a transport that wants to know about writes.
@@ -117,6 +120,7 @@ pub fn shared(
         ws_idle: config.ws_idle,
         ws_max_limited: config.ws_max_limited,
         ws_send_timeout: config.ws_send_timeout,
+        shutdown: config.shutdown,
         timeout: config.timeout,
         slots: Slots::new(config.max_in_flight, config.max_per_principal),
         on_write: OnceLock::new(),

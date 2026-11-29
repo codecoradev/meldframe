@@ -72,7 +72,11 @@ async fn serve(mut socket: WebSocket, s: Arc<Shared>, who: Principal) {
     // Pings and pongs do not move the idle deadline: only frames that carry work do.
     let mut deadline = tokio::time::Instant::now() + s.ws_idle;
     loop {
-        let msg = match tokio::time::timeout_at(deadline, socket.recv()).await {
+        let got = tokio::select! {
+            got = tokio::time::timeout_at(deadline, socket.recv()) => got,
+            () = s.shutdown.triggered() => break,
+        };
+        let msg = match got {
             Ok(Some(Ok(msg))) => msg,
             Ok(_) => return,
             Err(_) => break,
@@ -109,7 +113,7 @@ async fn serve(mut socket: WebSocket, s: Arc<Shared>, who: Principal) {
             break;
         }
     }
-    let _ = send(&mut socket, &s, Message::Close(None)).await;
+    let _ = send(&mut socket, &s, s.shutdown.close_frame()).await;
 }
 
 async fn handle(s: &Shared, who: &Principal, msg: Message) -> (Option<String>, Reply) {
