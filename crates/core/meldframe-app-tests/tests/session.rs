@@ -243,10 +243,9 @@ fn a_dropped_connection_goes_offline_then_reconnects_and_catches_up() {
         meldframe_app::Connection::Offline
     );
     assert!(
-        w.clients[a]
-            .effects
-            .iter()
-            .any(|e| matches!(e, Effect::Reconnect { after_ms: 1_000 }))
+        w.clients[a].effects.iter().any(
+            |e| matches!(e, Effect::Reconnect { after_ms } if (500..=1_000).contains(after_ms))
+        )
     );
     // Meanwhile: an agent and Bob write, and Alice edits offline.
     w.agent(vec![Command::UpdateNode {

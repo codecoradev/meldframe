@@ -76,7 +76,7 @@ impl App {
         ) {
             return;
         }
-        let after_ms = self.link.failed();
+        let after_ms = self.link.failed(self.replica.actor());
         self.set_connection(Connection::Offline);
         fx.push(Effect::Reconnect { after_ms });
     }
@@ -99,6 +99,7 @@ impl App {
     pub(crate) fn tick(&mut self, now_ms: u64, fx: &mut Vec<Effect>) {
         self.captures_moved(Some(now_ms), fx);
         self.fetched(|f, live| f.tick(now_ms, live), fx);
+        self.link.seen(now_ms);
         let silent = self.link.silent_for(now_ms);
         let limit = match self.state.connection {
             Connection::Live => {
@@ -142,7 +143,10 @@ impl App {
         if self.state.connection != Connection::Live {
             return;
         }
-        match self.link.subscribe_refused(code, retry_after_ms, now_ms) {
+        match self
+            .link
+            .subscribe_refused(code, retry_after_ms, now_ms, self.replica.actor())
+        {
             Some(SubscribeRefusal::Retry { after_ms, .. }) => {
                 fx.push(Effect::WakeAfter { after_ms })
             }
