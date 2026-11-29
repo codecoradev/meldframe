@@ -39,15 +39,92 @@ These are still constants in the code: the request rate buckets per client addre
 
 ## How the limits fit together
 
-Each statement is marked **code** when it was read in the source and checked by a test or by reading, or **reasoning** when it follows from the code but nobody measured it. Nothing on this page comes from a load test.
+Each statement is marked **code** when it was read in the source and checked by a test or by reading, or **reasoning** when it follows from the code but nobody measured it. The numbers of the next section were measured (one run each, on one machine); the statements here were not.
 
 1. **Connections come first.** (code) `CappedListener` takes a slot from one global count before it accepts, and a slot from a per-client count after. Every WebSocket is a connection, so there can never be more live streams than connections: one socket is one stream. The default stream cap (1,024) is above the default connection cap (512), so by default the connection cap binds first and the server-wide stream cap is a second line that is not reached. The per-file cap (64) can bind earlier, on a busy file. Raising only `MELDFRAME_MAX_CONNECTIONS` therefore raises the live capacity up to 1,024 and no further; raise both to go beyond.
 2. **The per-client cap counts addresses, and a proxy is one address.** (code) Without `MELDFRAME_TRUSTED_PROXIES` every client behind a proxy shares the proxy's address, for the connection cap and for the request rate bucket of that address (a burst of 60, then 30 a second). With the proxy listed, the rate bucket counts the real client, but the connection cap still counts the proxy. (reasoning) A reconnect after a restart, from many clients behind one unlisted address, is therefore paced by that bucket and not by this server's speed.
 3. **Calls that touch the store go through slots.** (code) A REST or MCP call, and the handshake of a live socket, wait for one of 32 slots (4 for one principal) and run on tokio's blocking threads; calls made on a live socket after the handshake have 16 slots of their own, so sockets cannot take the places REST needs. A call without a slot is answered `unavailable`.
 4. **One lock sits in front of the rooms.** (code) `SharedServer` holds the whole `Server` behind one mutex, so the writes and reads that go through it run one at a time, whatever the number of slots or pool connections. (reasoning) The store calls made inside that lock therefore use one pool connection at a time. The pool can be used in parallel only by code that reaches a store without that lock. Which paths those are was not traced; the batch headers, the checkpoints, the critique lists and the asset accounting are the candidates, since they have their own stores. This is why the default pool of 8 is not obviously too small for 56 slots, and why raising it is useful only when those paths are busy. The answer is a measurement on your deployment, not a rule.
 5. **The pool and Postgres.** (code) The pool opens at most `MELDFRAME_DB_POOL` connections when it needs them. (reasoning) The sum over all server processes and other clients must stay under Postgres's `max_connections`. A pool of 1 is accepted; a store test with one connection writes and restores a file (`apps/server/tests/pg_pool.rs`), which does not prove every path works with one.
-6. **Memory.** (code) Each live stream has a queue of at most 256 frames and a hub keeps a window of 256 durable frames per file; a client that falls behind is resynced and then dropped when it stalls for 30 s. (reasoning) The memory of a stream is therefore bounded, and its size depends on the frames; it was not measured. Size `MELDFRAME_LIVE_MAX_STREAMS` from the memory you give the process and a measured resident size under your own load.
+6. **Memory.** (code) Each live stream has a queue of at most 256 frames and a hub keeps a window of 256 durable frames per file; a client that falls behind is resynced and then dropped when it stalls for 30 s. (reasoning) The memory of a stream is therefore bounded, and its size depends on the frames; the resident size per connection measured below is about 150 KB. Size `MELDFRAME_LIVE_MAX_STREAMS` from the memory you give the process and a measured resident size under your own load.
 7. **Silence.** (code) A submit socket is closed after `MELDFRAME_WS_IDLE_SECS` with no frame. A live socket is not: the client must send a JSON `ping` within 45 s or the timer drops its stream. The two limits are independent, so changing the first does not change how soon a quiet live client is dropped.
+
+## What was measured
+
+Measured on 28 Nov 2026 by `tools/ws-load` against a release build of `meldframe-server` at `86a7cbff` (thin LTO), in-memory store, plain HTTP on loopback, on a virtual machine with 4 cores (Xeon 2.30 GHz) and 16 GB of RAM, `ulimit -n` 20,000. The client and the server shared the cores, so the delays are an upper bound, and they include the client's own scheduling and no network or TLS. Every run used a fresh server process. CPU is the server process's own CPU seconds; memory is `VmRSS` from `/proc`. The commands are in `tools/ws-load/README.md`. Nothing was measured with Postgres, TLS, a proxy, a browser client or a client on another machine, and no run lasted more than a few minutes.
+
+### Idle live connections (60 s after connecting, one heartbeat every 15 s)
+
+| Connections | RSS at the end | Per connection | CPU of one core | Descriptors |
+|---|---|---|---|---|
+| 0 | 6.5 to 7.4 MB | | 0.02 % | 10 |
+| 50 | 15.4 to 16.3 MB | 178 KB | 2 to 3 % | 60 |
+| 100 | 22.6 to 23.5 MB | 161 KB | 3.4 to 5 % | 110 |
+| 250 | 44.6 to 45.0 MB | 151 KB | 7.5 to 10 % | 260 |
+| 500 | 80.1 to 80.8 MB | 147 KB | 14.5 to 16.5 % | 510 |
+
+Every connection connected and stayed up, and each received its heartbeats. A least squares line over 13 runs gives about 8.6 MB plus 144 KB per connection, and 0.026 to 0.029 % of a core per idle connection. The number of files (1 to 100) made no visible difference, and RSS was flat in steady state (whether it falls after the connections close was not measured). Descriptors are the connections plus 10. The idle CPU is the biggest CPU term at the cap: 500 idle connections cost about 15 % of a core with nobody writing. It is most likely the 250 ms look for new frames that each live connection makes through a blocking call (`live_poll`, an estimate of about 68 microseconds per look, not instrumented). The 144 KB per connection is consistent with a 128 KiB read buffer per socket (a hypothesis, not verified).
+
+### Writes and fan-out (60 s, one file, REST `apply_commands`, every run delivered exactly ops times subscribers frames: 0 lost, 0 duplicated, 0 resyncs)
+
+| Subscribers | Ops a second | Delay p50 | p99 | Server CPU of one core | RSS growth |
+|---|---|---|---|---|---|
+| 0 | 60 | | | 2.0 % | +5.0 MB |
+| 10 | 5 / 20 / 60 | 1.7 / 1.5 / 1.2 ms | 3.8 / 4.0 / 3.9 ms | 1.0 / 3.6 / 8.8 % | +1.6 / +3.0 / +6.3 MB |
+| 50 | 5 / 20 / 60 | 2.2 / 2.0 / 1.7 ms | 201 / 52 / 19 ms | 2.5 / 9.2 / 25.8 % | +3.0 / +5.3 / +9.5 MB |
+| 64 | 5 / 20 / 60 | 2.5 / 2.3 / 2.0 ms | 203 / 53 / 19 ms | 3.1 / 11.3 / 32.4 % | +2.9 / +5.4 / +10.5 MB |
+
+A write costs about 0.34 ms of CPU and a delivered frame about 0.073 ms (the slope between 10 and 64 subscribers at 60 ops a second). With 50 or 64 subscribers on one file the tail is the problem, not the median: the p99 steps are about the time between ops (200, 50 and 17 ms), and with all 64 subscribers on one identity at 5 ops a second 17.5 % of the deliveries took over 100 ms (p99 404 ms, longest 1.2 s). The likely cause, from reading `live/ws.rs` and `live/config.rs` and not confirmed by instrumentation: an op wakes every connection of the file at once, each needs one of the 16 live-call slots (8 per principal), and a connection that finds none sends its frame at the next wake-up or at the 250 ms timer. RSS growth is mostly the in-memory store keeping every op (about 1.4 KB an op with no subscriber); Postgres would differ. Writes are also limited per address (30 a second, burst 60), per principal (60 a second, burst 120) and per workspace (6,000 ops a minute), so 60 ops a second needed three writer identities.
+
+### A client that stops reading (10 other subscribers reading, 20 ops a second)
+
+| Client | Dropped | What it saw afterwards |
+|---|---|---|
+| silent, 20 KB events | 25.4 s after it stopped reading | the frames already in its buffers, then the end of the stream with no close frame (a browser reports 1006) |
+| pinging but not reading, 20 KB events | 25.4 s | the same |
+| silent, 350 B events | 45.5 s (`dead_after_ms`) | the frames, then a close frame with no status code (1005) |
+| pinging but not reading, 350 B events | not within 100 s | the buffers absorbed about 660 KB (about 5 minutes at this rate, an estimate) |
+
+The 25.4 s fits about 5 s of writes filling the buffers, then 10 s of `ws_send_timeout` for the blocked frame, then 10 s for the close-frame attempt under the same timeout (read from the code, the two steps were not instrumented). The other ten subscribers were never affected (0 resyncs), and memory stayed bounded: the stalled stream cost at most about 5.7 MB (its 256-frame queue of 20 KB events is about 5.1 MB, an estimate).
+
+### Many clients at one instant (400 clients, fresh server)
+
+| Start | Refused with 503 of 400 | Time to finish | Connect p99 |
+|---|---|---|---|
+| all at once | 0 to 76 (many identities), up to 284 (one identity) | 1.04 to 1.08 s | about 1,040 ms |
+| spread over 0 to 300 ms | 0 in 12 runs | 0.30 s | 8 to 59 ms |
+
+The kernel's accept queue of the listener held 128 connections here, so a herd of 400 lost 25 to 46 SYNs and those clients connected one second later (the TCP retransmit): that is the 1,040 ms. The 503 is `unavailable`: the handshake's blocking-call slots are 32 in all and 4 per principal, so one principal with 400 clients was refused up to 284 times. A start spread over 300 ms refused nothing and overflowed nothing, with many principals or one. Clients that were refused and retried a second later, or after a second plus a random 0 to 1 s, all got in on the second try. The reconnect of the client is spread since #570; the accept queue is the kernel's (`net.core.somaxconn` and the listen backlog), not this server's.
+
+### The limits, observed
+
+| Limit | Observed |
+|---|---|
+| 512 connections | 512 served with 522 descriptors. A client over the cap is not refused: the server stops accepting, the kernel completes the TCP handshake (while the accept queue has room) and the HTTP request gets no answer until a connection closes (3 waiting clients got `101` 2 ms after three connections closed). Beyond the accept queue new connects hang. |
+| 32 per address | The 33rd and 34th connection from one address were accepted by the kernel and closed by the server with no HTTP answer (the client sees a reset). 32 stayed open. |
+| 64 streams per file | The 65th and 66th subscriber of a file got 503 `unavailable`, retryable true, at the handshake. 64 stayed open. |
+| 32 open files per workspace | Found by accident: the first connection to the 33rd distinct file of one workspace got the same 503. A room closes after 5 minutes idle. |
+| 1,024 streams in all | Not tested: the connection cap binds first. |
+
+The minimum `ulimit -n` for the in-memory server at 512 connections was 522 (it ran at 522, 523, 524 and 600). With `ulimit -n 400` it neither crashed nor logged: 390 connections were served and the rest waited, with no spinning. A Postgres pool, log files and the asset store were not measured: give the process 1,024 or more.
+
+### A sizing rule of thumb (from the slopes above; linear, in-memory store, no TLS, one virtual core)
+
+- **Memory:** about 9 MB plus 0.15 MB per live connection (512 connections: about 85 MB), plus what the store holds (in memory about 1.4 to 3 KB an op).
+- **CPU:** about 0.03 % of a core per idle connection; about 0.34 ms per write and 0.07 ms per delivered frame. An estimate, extrapolated and not measured: the full cap as 8 files of 64 subscribers at 20 ops a second each is about 1 core.
+- **Descriptors:** the connections plus 10; set `ulimit -n` to 1,024 or more.
+- **Latency:** with 10 subscribers on a file 99 % of deliveries arrived within 4 ms; with 50 to 64 on a file the p99 was 200 ms at 5 ops a second. If tail latency under 50 ms matters, keep a file to about 10 simultaneous subscribers.
+- **After a restart:** the first reconnect is spread over at least 300 ms by the client since #570; behind a proxy raise `net.core.somaxconn` (the accept queue) if many clients arrive together.
+
+### Known limits that stay open
+
+These were found by the measurement and are recorded in decision 50; none is a defect that loses data.
+
+1. **Idle CPU per connection** (0.03 % of a core, the 250 ms look). A cost of the design; a wake on publish with a longer timer would lower it.
+2. **Tail latency with 50 or more subscribers on one file**, probably the live-call slots (16 in all, 8 per principal). A client does not lose frames: they come at the next wake-up.
+3. **One 503 for three causes** (the 65th stream of a file, the 33rd open file of a workspace, a busy handshake). A client cannot tell them apart, and a retry does not help for the first two until a connection leaves or a room has been idle for 5 minutes (`docs/error-codes.md` lists the causes).
+4. **A client over the connection cap gets no HTTP answer**, which it may read as a network failure.
+5. **A client that stops reading is closed without a close frame** (a browser reports 1006), about 25 s after its buffers fill.
 
 ## Suggested order when a limit is hit
 
