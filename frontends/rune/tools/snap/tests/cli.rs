@@ -1,0 +1,235 @@
+//! The command on its named states (E8.3.11): `meldframe-snap <state>` writes the element tree dump (and a PNG when asked), and
+//! the scripted input of a state, or of `--script`, runs before the dump. The tests run the real binary and read what it wrote.
+//!
+//! The PNG part needs a GPU adapter, and its pixels are an adapter's: it runs only where `VK_ICD_FILENAMES` names SwiftShader's
+//! Vulkan (as `apps/desktop/tests/render.rs` does) and otherwise prints SKIPPED. `MELDFRAME_REQUIRE_GPU=1` makes that a failure.
+
+use serde_json::Value;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output};
+
+fn scratch(name: &str) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!("meldframe-snap-{name}-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).expect("a scratch directory");
+    dir
+}
+
+fn run(args: &[&str]) -> Output {
+    Command::new(env!("CARGO_BIN_EXE_meldframe-snap"))
+        .args(args)
+        .output()
+        .expect("the command starts")
+}
+
+fn dump(state: &str, extra: &[&str], out: &Path) -> Value {
+    let file = out.display().to_string();
+    let mut args = vec![state, "--dump", &file];
+    args.extend_from_slice(extra);
+    let o = run(&args);
+    assert!(
+        o.status.success(),
+        "{state}: {}",
+        String::from_utf8_lossy(&o.stderr)
+    );
+    serde_json::from_slice(&std::fs::read(out).expect("the dump is written")).expect("json")
+}
+
+fn selection(d: &Value) -> Vec<&str> {
+    d["app"]["selection"]
+        .as_array()
+        .expect("a selection list")
+        .iter()
+        .map(|v| v.as_str().expect("an id"))
+        .collect()
+}
+
+fn element<'a>(d: &'a Value, key: &str) -> &'a Value {
+    d["elements"]
+        .as_array()
+        .expect("elements")
+        .iter()
+        .find(|e| e["key"] == key)
+        .unwrap_or_else(|| panic!("no element keyed {key}"))
+}
+
+#[test]
+fn a_named_state_is_dumped_with_the_element_tree_and_the_app_state() {
+    let dir = scratch("dump");
+    let d = dump("fixture", &[], &dir.join("fixture.json"));
+    assert_eq!(d["format"], "meldframe-snap/1");
+    assert_eq!(d["state"], "fixture");
+    assert!(
+        selection(&d).is_empty(),
+        "nothing is selected before a click"
+    );
+    assert_eq!(d["app"]["connection"]["type"], "live");
+    assert_eq!(element(&d, "status")["text"], "Connected");
+    assert!(
+        d["app"]["nodes"].as_array().is_some_and(|n| n.len() == 4),
+        "the four nodes of the file"
+    );
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn a_scripted_click_changes_the_selection_in_the_dump() {
+    let dir = scratch("click");
+    let before = dump("fixture", &[], &dir.join("a.json"));
+    assert!(selection(&before).is_empty());
+
+    // The state `selected` is the same file with a click on the box in its own steps.
+    let named = dump("selected", &[], &dir.join("b.json"));
+    assert_eq!(selection(&named), ["r1"]);
+
+    // And the same click from a script file on the plain state; a point over nothing then clears it.
+    let script = dir.join("script.json");
+    std::fs::write(&script, r#"[{"click_canvas": [120, 120]}]"#).expect("script");
+    let by_script = dump(
+        "fixture",
+        &["--script", script.to_str().unwrap()],
+        &dir.join("c.json"),
+    );
+    assert_eq!(selection(&by_script), ["r1"]);
+    std::fs::write(
+        &script,
+        r#"[{"click_canvas": [120, 120]}, {"click": [880, 600]}]"#,
+    )
+    .expect("script");
+    let cleared = dump(
+        "fixture",
+        &["--script", script.to_str().unwrap()],
+        &dir.join("d.json"),
+    );
+    assert!(selection(&cleared).is_empty());
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn a_button_a_key_and_a_raw_action_replay_through_the_app_layer() {
+    let dir = scratch("steps");
+    let script = dir.join("script.json");
+    // Select the box, press the Move button (a coarse nudge to the right: 10 units), then undo it with the button.
+    std::fs::write(
+        &script,
+        r#"[{"action": {"type": "select", "ids": ["r1"]}}, {"press": "move"}]"#,
+    )
+    .expect("script");
+    let moved = dump(
+        "fixture",
+        &["--script", script.to_str().unwrap()],
+        &dir.join("m.json"),
+    );
+    let x = |d: &Value| {
+        d["app"]["nodes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|n| n["id"] == "r1")
+            .unwrap()["x"]
+            .as_f64()
+            .unwrap()
+    };
+    assert_eq!(x(&moved), 20.0);
+    assert_eq!(moved["app"]["history"]["canUndo"], true);
+
+    std::fs::write(
+        &script,
+        r#"[{"action": {"type": "select", "ids": ["r1"]}}, {"press": "move"}, {"press": "undo"}]"#,
+    )
+    .expect("script");
+    let undone = dump(
+        "fixture",
+        &["--script", script.to_str().unwrap()],
+        &dir.join("u.json"),
+    );
+    assert_eq!(x(&undone), 10.0);
+
+    // A key goes through the key table of the app layer: an arrow key with the canvas focused nudges the selection by 1.
+    std::fs::write(
+        &script,
+        r#"[{"action": {"type": "select", "ids": ["r1"]}}, {"key": "ArrowRight"}]"#,
+    )
+    .expect("script");
+    let keyed = dump(
+        "fixture",
+        &["--script", script.to_str().unwrap()],
+        &dir.join("k.json"),
+    );
+    assert_eq!(x(&keyed), 11.0);
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn the_dump_is_byte_stable_across_two_runs() {
+    let dir = scratch("stable");
+    let (a, b) = (dir.join("a.json"), dir.join("b.json"));
+    dump("selected", &[], &a);
+    dump("selected", &[], &b);
+    assert_eq!(
+        std::fs::read(&a).unwrap(),
+        std::fs::read(&b).unwrap(),
+        "two runs give the same bytes"
+    );
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn an_unknown_state_a_bad_script_and_a_missing_button_are_refused_with_a_message() {
+    let o = run(&["no-such-state"]);
+    assert!(!o.status.success());
+    assert!(
+        String::from_utf8_lossy(&o.stderr).contains("fixture"),
+        "the message names the states there are"
+    );
+
+    let dir = scratch("refused");
+    let script = dir.join("script.json");
+    for bad in [r#"[{"press": "nowhere"}]"#, r#"[{"jump": 1}]"#, "not json"] {
+        std::fs::write(&script, bad).expect("script");
+        let o = run(&["fixture", "--script", script.to_str().unwrap()]);
+        assert!(!o.status.success(), "{bad} is refused");
+        assert!(!o.stderr.is_empty(), "{bad} says why");
+    }
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+#[test]
+fn the_png_is_written_and_stable_where_a_software_adapter_is_named() {
+    let software = std::env::var("VK_ICD_FILENAMES").is_ok_and(|v| v.contains("swiftshader"));
+    if !software {
+        assert!(
+            std::env::var_os("MELDFRAME_REQUIRE_GPU").is_none(),
+            "MELDFRAME_REQUIRE_GPU is set and VK_ICD_FILENAMES names no SwiftShader ICD"
+        );
+        eprintln!(
+            "SKIPPED: VK_ICD_FILENAMES does not name SwiftShader's Vulkan; the PNG is an adapter's"
+        );
+        return;
+    }
+    let dir = scratch("png");
+    let png = |name: &str, state: &str| {
+        let (png, json) = (
+            dir.join(format!("{name}.png")),
+            dir.join(format!("{name}.json")),
+        );
+        let o = run(&[
+            state,
+            "--png",
+            png.to_str().unwrap(),
+            "--dump",
+            json.to_str().unwrap(),
+        ]);
+        assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        assert!(json.exists(), "the dump is written beside the PNG");
+        std::fs::read(&png).expect("the PNG is written")
+    };
+    let (a, b) = (png("a", "selected"), png("b", "selected"));
+    assert!(a.starts_with(b"\x89PNG"));
+    assert_eq!(a, b, "two runs give the same bytes");
+    assert_ne!(
+        a,
+        png("plain", "fixture"),
+        "the replayed click is in the picture"
+    );
+    std::fs::remove_dir_all(&dir).ok();
+}

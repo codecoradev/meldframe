@@ -7,32 +7,13 @@
 //! with `MELDFRAME_UPDATE_GOLDEN=1` to write the golden. A Mac renders with Metal and its pixels differ: the PNG there is a
 //! measurement for E8.2.3 and not a golden.
 
-use meldframe_desktop::{State, WINDOW_SIZE, spec};
-use std::path::Path;
+use meldframe_desktop::{State, headless};
 
 mod common;
 use common::fixture_nodes;
 
 fn fixture() -> State {
     State::with_nodes(fixture_nodes(), true)
-}
-
-/// Render the window headless to `out` at scale 1 with the bundled font only.
-fn render(out: &Path) {
-    rune::text::set_system_fonts(false);
-    let (w, h) = WINDOW_SIZE;
-    let argv = [
-        "--snap".into(),
-        out.display().to_string(),
-        "--size".into(),
-        format!("{}x{}", w as u32, h as u32),
-        "--scale".into(),
-        "1".into(),
-    ];
-    rune::App::new(spec(fixture))
-        .args(argv)
-        .try_run()
-        .expect("the headless render runs");
 }
 
 #[test]
@@ -51,8 +32,8 @@ fn the_window_renders_to_a_png_golden_that_is_stable_across_two_runs() {
     let dir = std::env::temp_dir().join(format!("meldframe-desktop-render-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("a scratch directory");
     let (first, second) = (dir.join("first.png"), dir.join("second.png"));
-    render(&first);
-    render(&second);
+    headless::snap(fixture, &first).expect("the headless render runs");
+    headless::snap(fixture, &second).expect("the headless render runs");
     let (a, b) = (
         std::fs::read(&first).expect("first png"),
         std::fs::read(&second).expect("second png"),
