@@ -214,8 +214,8 @@ impl App {
     }
 
     /// The box of `id` on the canvas, as the scene draws it (the laid-out box with the flag on): the rectangle the hit rule
-    /// reads, from the index `App::hit` keeps.
-    fn world_rect(&self, id: &str) -> Option<Rect> {
+    /// reads, from the index `App::hit` keeps. A front end draws a hover, a touch ring and a node that follows the pointer there.
+    pub fn world_rect(&self, id: &str) -> Option<Rect> {
         self.on_index(|index| index.rect_of(id))
     }
 

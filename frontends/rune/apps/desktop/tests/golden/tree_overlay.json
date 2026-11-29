@@ -1,0 +1,388 @@
+{
+  "elements": [
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        900.0,
+        640.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#1c1d20ff",
+      "focusable": false,
+      "key": "bar",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "#0/bar",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        900.0,
+        40.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#ffffff0d",
+      "focusable": true,
+      "key": "move",
+      "label": "Move",
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "#0/bar/move",
+      "radius": 6.0,
+      "rect": [
+        12.0,
+        6.0,
+        72.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "#0/bar/move/#0",
+      "radius": 0.0,
+      "rect": [
+        32.16,
+        12.5,
+        31.69,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Move"
+    },
+    {
+      "fill": "#ffffff0d",
+      "focusable": false,
+      "key": "undo",
+      "label": "Undo",
+      "opacity": 0.4,
+      "parent": 1,
+      "path": "#0/bar/undo",
+      "radius": 6.0,
+      "rect": [
+        92.0,
+        6.0,
+        72.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.4,
+      "parent": 4,
+      "path": "#0/bar/undo/#0",
+      "radius": 0.0,
+      "rect": [
+        112.61,
+        12.5,
+        30.78,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Undo"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "status",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "#0/bar/status",
+      "radius": 0.0,
+      "rect": [
+        172.0,
+        12.5,
+        160.0,
+        15.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Connected"
+    },
+    {
+      "fill": "#121314ff",
+      "focusable": false,
+      "key": "canvas-host",
+      "label": "Canvas",
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "#0/canvas-host",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        40.0,
+        900.0,
+        600.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "canvas",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "#0/canvas-host/canvas",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        30.0,
+        1350.0,
+        900.0
+      ],
+      "role": "image",
+      "scale": 1.5,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "overlay",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "#0/canvas-host/overlay",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        40.0,
+        900.0,
+        600.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "hover",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "#0/canvas-host/overlay/hover",
+      "radius": 0.0,
+      "rect": [
+        695.0,
+        210.0,
+        300.0,
+        120.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "selection",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "#0/canvas-host/overlay/selection",
+      "radius": 0.0,
+      "rect": [
+        185.0,
+        195.0,
+        75.0,
+        60.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#fafafaff",
+      "focusable": false,
+      "key": "handle-nw",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "#0/canvas-host/overlay/handle-nw",
+      "radius": 0.0,
+      "rect": [
+        181.0,
+        191.0,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#fafafaff",
+      "focusable": false,
+      "key": "handle-n",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "#0/canvas-host/overlay/handle-n",
+      "radius": 0.0,
+      "rect": [
+        218.5,
+        191.0,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#fafafaff",
+      "focusable": false,
+      "key": "handle-ne",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "#0/canvas-host/overlay/handle-ne",
+      "radius": 0.0,
+      "rect": [
+        256.0,
+        191.0,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#fafafaff",
+      "focusable": false,
+      "key": "handle-e",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "#0/canvas-host/overlay/handle-e",
+      "radius": 0.0,
+      "rect": [
+        256.0,
+        221.0,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#fafafaff",
+      "focusable": false,
+      "key": "handle-se",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "#0/canvas-host/overlay/handle-se",
+      "radius": 0.0,
+      "rect": [
+        256.0,
+        251.0,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#fafafaff",
+      "focusable": false,
+      "key": "handle-s",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "#0/canvas-host/overlay/handle-s",
+      "radius": 0.0,
+      "rect": [
+        218.5,
+        251.0,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#fafafaff",
+      "focusable": false,
+      "key": "handle-sw",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "#0/canvas-host/overlay/handle-sw",
+      "radius": 0.0,
+      "rect": [
+        181.0,
+        251.0,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#fafafaff",
+      "focusable": false,
+      "key": "handle-w",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "#0/canvas-host/overlay/handle-w",
+      "radius": 0.0,
+      "rect": [
+        181.0,
+        221.0,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    }
+  ],
+  "window": [
+    900.0,
+    640.0
+  ]
+}
