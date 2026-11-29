@@ -76,6 +76,23 @@ fn a_refused_load_or_handshake_is_state_with_the_message_and_the_connection_stop
 }
 
 #[test]
+fn a_refusal_closes_an_open_export_dialog_as_every_other_halt_does() {
+    let mut app = started();
+    app.dispatch(Action::Select {
+        ids: ids(&["root"]),
+    });
+    app.dispatch(Action::OpenExport {});
+    assert!(app.state().export.dialog.is_some(), "the dialog is open");
+    app.take_events();
+    app.dispatch(load_refused(403, &body("client_too_old", OLD_MESSAGE)));
+    assert_eq!(app.state().connection, Connection::Halted);
+    assert!(
+        app.state().export.dialog.is_none(),
+        "a halted app has no export dialog"
+    );
+}
+
+#[test]
 fn a_refused_op_over_rest_is_the_same_state_not_a_rejected_op() {
     let mut app = app();
     app.dispatch(Action::Connected { now_ms: 0 });

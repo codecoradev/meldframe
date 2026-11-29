@@ -26,7 +26,7 @@ expect state /connection {"type":"halted"}
 expect clean
 
 # Halted: an edit writes nothing and no effect goes out.
-select f1
+select r1
 moveby 10 10
 expect state /history/undoSteps 0
 "#;
@@ -45,6 +45,15 @@ fn a_refused_handshake_is_state_with_a_safe_message_and_the_connection_stops() {
     // The edit after the refusal wrote nothing: the rectangle is where it was.
     let before = node(&run("open nodes.json", &files, true), "r1");
     assert_eq!(node(&r, "r1"), before);
+}
+
+#[test]
+fn the_same_edit_moves_the_rectangle_when_the_client_was_not_refused() {
+    // The control of the test above: it only means something if this edit does change `r1`.
+    let r = run("open nodes.json\nselect r1\nmoveby 10 10", &files, true);
+    assert_eq!(r.failure, None, "{}", r.out);
+    let before = node(&run("open nodes.json", &files, true), "r1");
+    assert_ne!(node(&r, "r1"), before);
 }
 
 #[test]

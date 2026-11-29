@@ -61,7 +61,6 @@ pub fn of(action: &Action, ui: bool) -> Level {
             frame:
                 Frame::Heartbeat {}
                 | Frame::SubscribeRefused { .. }
-                | Frame::ClientRefused { .. }
                 | Frame::Batch { .. }
                 | Frame::Touch { .. }
                 | Frame::Checkpoint { .. },
