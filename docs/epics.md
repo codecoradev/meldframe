@@ -508,8 +508,8 @@ Status, 28 Nov 2026, E8.1.9 (the box is ticked): `cargo xtask toolkit-swap` (`xt
 ### E8.2 Desktop spike on native Rune, macOS first (milestone E8-C; replaces E7.4)
 
 **E8.2.1 Written exit criteria (S, docs only; before any code).** Depends on: E8.0.1. Seam: review.
-- [ ] `docs/spikes/rune-desktop-spike.md` lists the criteria below, how each is measured, and fields for the machine, the OS, the GPU path, the Rune revision and the date. Every criterion ends green or as a documented gap with a cost estimate. A pass is input to the owner's decision and decides nothing.
-- [ ] The criteria, with values the owner may change before the spike starts:
+- [x] `docs/spikes/rune-desktop-spike.md` lists the criteria below, how each is measured, and fields for the machine, the OS, the GPU path, the Rune revision and the date. Every criterion ends green or as a documented gap with a cost estimate. A pass is input to the owner's decision and decides nothing.
+- [x] The criteria, with values the owner may change before the spike starts:
   - **C1 Fidelity of boxes.** For the layout golden fixtures and the oracle fixtures, boxes painted from the core's scene are within 0.05 px of the core's rects (they are the core's rects; the criterion proves the painter does not move them).
   - **C2 Text.** The Rune measurer agrees with the core's line breaks on every oracle fixture and with the exporter's width within 0.05 px on single-line samples, and the ink edges of painted text are within 1 px of the exporter's output (`docs/fidelity-contract.md`). If Rune rounds text to whole device pixels, the result says plainly whether the contract survives.
   - **C3 Paint.** Rounded clip, border per side, gradients and blurred shadows are within the contract's pixel limits against the oracle's paint probes.
@@ -520,7 +520,9 @@ Status, 28 Nov 2026, E8.1.9 (the box is ticked): `cargo xtask toolkit-swap` (`xt
   - **C8 Accessibility.** The AccessKit tree exposes the toolbar, the panels and the node list by name and role, and VoiceOver reads the Layers panel.
   - **C9 Upstream defect.** Whether anomalyco/rune#2549 (the first wheel after idle presents late) occurs in the native window, recorded either way.
   - **C10 Dependencies.** The exact pins, the licences of every crate reached, the patches that remain, the build time and the size of the binary.
-- [ ] A list of failing conditions says what stops the track (the tripwires above) and who decides.
+- [x] A list of failing conditions says what stops the track (the tripwires above) and who decides.
+
+Status, 29 Nov 2026 (all three boxes ticked, read against `docs/spikes/rune-desktop-spike.md`): section 1 says what a pass means (input to the owner's decision, decides nothing) and that every criterion ends green or as a documented gap with a cost estimate; section 2 is the run record with the fields for the machine, the display, the OS, the GPU path, the Rune revision and its 8 patch revisions, the toolchain and the date; sections 4 to 11 give C1 to C10 each with its value and how it is measured, each value tagged [E] (from this epic or the fidelity contract) or [P] (proposed, the owner may change it before the spike starts); section 12 lists the failing conditions T1 and onward, what detects each, and who decides. The box asks for a written note before any code, and the note was written as the first slice of E8.2.3 came; its change log (section 14) has one entry, that the scripts are subcommands of one binary and not shell files, and no threshold has changed; a run on a Mac is still what turns each criterion green or a gap (C3, C7, C8 and C9 have no number yet).
 
 **E8.2.2 The native desktop app skeleton (M).** Depends on: E8.0.4, E8.1.6. Seam: headless render and element tree tests in the Rune workspace.
 - [ ] `frontends/rune/apps/desktop` opens a macOS window, connects to a development server with the token the existing recipes use (never on the command line), loads a file and draws `App::scene()` as one cached shape, rebuilt only when `scene_epoch` changes.
