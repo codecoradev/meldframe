@@ -29,7 +29,7 @@ pub struct McpConfig {
 async fn gate(State(s): State<Arc<Shared>>, mut req: Request, next: Next) -> Response {
     let who = s
         .client_ok(&rest::peer(&req))
-        .and_then(|()| s.principal(rest::bearer(req.headers())));
+        .and_then(|()| s.principal(req.headers()));
     match who {
         Ok(who) => {
             req.extensions_mut().insert(who);
