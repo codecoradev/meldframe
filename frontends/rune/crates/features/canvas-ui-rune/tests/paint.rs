@@ -107,7 +107,7 @@ fn a_view_with_an_unchanged_epoch_copies_no_shape() {
 }
 
 #[test]
-fn a_view_through_another_camera_copies_no_shape() {
+fn a_view_through_another_camera_and_with_an_overlay_copies_no_shape() {
     let mut app = many(2000);
     let shape = SceneShape::default();
     drop(view::<()>(&app, &shape, |_, _| {}));
@@ -123,7 +123,7 @@ fn a_view_through_another_camera_copies_no_shape() {
         app.dispatch(Action::Camera { op });
         let cost = allocated(|| drop(view::<()>(&app, &shape, |_, _| {})));
         eprintln!("camera view cost {cost}");
-        // The scene is handed on and moved by two numbers.
+        // The scene is handed on and moved by two numbers; the overlay of a selection is nine small elements.
         assert!(
             cost < 40_000,
             "a view after a camera change allocated {cost} bytes: the shape is being copied"
