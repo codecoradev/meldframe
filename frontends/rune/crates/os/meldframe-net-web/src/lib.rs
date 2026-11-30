@@ -24,6 +24,7 @@
 //! fallback for locked proxies, and TLS of any kind (an `https://` origin is refused: this half
 //! speaks to a development server on one machine, as the native one does).
 
+mod clock;
 mod config;
 mod driver;
 #[cfg(target_arch = "wasm32")]

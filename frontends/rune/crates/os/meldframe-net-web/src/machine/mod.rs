@@ -298,7 +298,13 @@ impl Machine {
             let wake = self.wake.clone();
             let tell = Arc::new(move |event: Event| {
                 // The machine of this generation; a half that is gone takes nothing.
-                if with(gen_id, |m| m.events.push_back((id, event))).is_some() {
+                // The loop is woken too: the event is read at its next cycle, not at the end of
+                // the tick it sleeps.
+                let told = with(gen_id, |m| {
+                    m.events.push_back((id, event));
+                    m.sleeper.wake_now();
+                });
+                if told.is_some() {
                     wake();
                 }
             });
