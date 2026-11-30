@@ -41,6 +41,12 @@ pub struct Socket {
     out: Sender<String>,
 }
 
+impl meldframe_net_core::TextSocket for Socket {
+    fn send_text(&self, text: String) -> bool {
+        self.send(text)
+    }
+}
+
 impl Socket {
     /// Queue a text frame. `false` when the socket is gone.
     pub fn send(&self, text: String) -> bool {

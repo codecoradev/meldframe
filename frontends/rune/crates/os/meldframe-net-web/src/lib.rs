@@ -1,0 +1,50 @@
+//! The network half of a browser shell (E8.4.2). A shell owns a window and a socket; this crate is
+//! the socket, in the browser: it loads the file with `fetch`, keeps the live `WebSocket`
+//! (`web_sys`), carries out the effects of the app layer and hands back what happened as actions.
+//! The routes, the reading of a snapshot and of a live frame are [`meldframe_net_core`]'s, the ones
+//! the native client (`meldframe-net`) reads, so both halves answer the app layer with the same
+//! actions for the same answer of the server.
+//!
+//! The loop of a shell around it is the native one:
+//!
+//! 1. `WebNet::start(config, wake)`: the first task loads the file; the first outputs are
+//!    `Action::Reload` and `Action::Attribute`.
+//! 2. After each `App::dispatch`, `net.sync(effects, &app.state().connection)`.
+//! 3. When `wake` fires, `net.poll()` and dispatch each `Output::Action`; an `Output::Problem` is
+//!    for the status line.
+//!
+//! No token is attached to anything: a browser request may carry no custom header, so the half is
+//! same-origin by construction (the origin is the page's own, [`WebConfig::from_window`]) and the
+//! credential is the one the page already has (a dev proxy adds the development token; a
+//! same-origin server needs nothing). [`WebConfig::of`] takes an origin for a harness that has no
+//! page, and the crate builds for every target: outside `wasm32` it opens nothing and reads
+//! nothing, so the shell and its tests stay one code.
+//!
+//! Not in this slice: the download, paste, drop and clipboard of E8.4.2's second box, the polling
+//! fallback for locked proxies, and TLS of any kind (an `https://` origin is refused: this half
+//! speaks to a development server on one machine, as the native one does).
+
+mod config;
+mod driver;
+#[cfg(target_arch = "wasm32")]
+mod fetch;
+#[cfg(target_arch = "wasm32")]
+mod machine;
+#[cfg(target_arch = "wasm32")]
+mod socket;
+#[cfg(target_arch = "wasm32")]
+mod timer;
+
+pub use config::{ConfigError, DEFAULT_ACTOR, DEFAULT_FILE, WebConfig};
+pub use driver::WebNet;
+pub use meldframe_net_core::{Loaded, Method, NoAnswer, Output, Problem};
+
+/// The waker the shell hands to [`WebNet::start`]: the same shape as Rune's `Waker`, so the shell
+/// passes the one its `setup` got.
+#[cfg(target_arch = "wasm32")]
+pub type Waker = std::sync::Arc<dyn Fn() + Send + Sync>;
+
+/// The native shape, never started (the shell of a native window uses `meldframe-net`). Kept so
+/// the shell code that names the type is one code on both targets.
+#[cfg(not(target_arch = "wasm32"))]
+pub type Waker = std::sync::Arc<dyn Fn() + Send + Sync>;
