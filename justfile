@@ -59,6 +59,10 @@ web-rune:
 web-rune-smoke:
     node frontends/rune/apps/web-rune/scripts/smoke.mjs
 
+# Open the built Rune web app in Chromium and assert its accessibility tree by name and the keyboard path (E8.4.5; needs Playwright on NODE_PATH, see AGENTS.md)
+web-rune-a11y:
+    node frontends/rune/apps/web-rune/scripts/a11y.mjs
+
 # Build the wasm bridge for Node and drive it (the JSON boundary of the web client)
 wasm-smoke:
     bash tools/check-wasm.sh
