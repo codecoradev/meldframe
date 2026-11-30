@@ -151,6 +151,12 @@ impl<S: Store> Flight<S> {
     /// error is a report that could not be written, and it uses up no slot. The newest entries it carries have their
     /// free text replaced by its length, unless the kind is a panic whose payload keeps its first line
     /// ([`crate::report::Payload::with_first_line`]).
+    ///
+    /// This is not async-signal-safe: it formats text, builds JSON, allocates, does file I/O and needs `&mut self`.
+    /// A signal handler must not call it (see [`ReportKind::Signal`]). A panic hook may, but it runs on the thread
+    /// that panicked, which may hold any lock of the program: the hook must not wait for a lock around this `Flight`
+    /// that the panicking thread may already hold, or the program hangs where it should have left a report. Take
+    /// such a lock with `try_lock` and leave without a report when it is not free.
     pub fn report(&mut self, tick: u64, kind: &ReportKind) -> Result<Option<String>, StoreError> {
         // The log may be what is broken (a full disk, a lost permission), and the report is what must survive: the
         // event is in the ring either way, so the report has it, and a failure to log it is not the caller's to handle.

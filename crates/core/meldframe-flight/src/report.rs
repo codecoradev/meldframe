@@ -112,15 +112,24 @@ impl Payload {
 /// What a report is about.
 #[derive(Debug, Clone, PartialEq)]
 pub enum ReportKind {
-    /// A panic: what is kept of its payload ([`Payload`]), where it happened and the thread's name.
+    /// A panic: what is kept of its payload ([`Payload`]), where it happened and the thread: `main` or `other`, and
+    /// the scrubbed name only when the payload keeps its first line. A panic hook that writes the report runs on the
+    /// panicking thread and must not wait for a lock that thread may hold (see [`Flight::report`](crate::Flight::report)).
     Panic {
         payload: Payload,
         location: Option<Location>,
         thread: Option<String>,
     },
     /// A fatal signal, by number. The handler is the platform's: this crate only records what it is told.
+    ///
+    /// [`Flight::report`](crate::Flight::report) is not async-signal-safe (it formats text, builds JSON, allocates,
+    /// does file I/O and needs `&mut self`), so a signal handler must not call it. A handler may only set an atomic
+    /// flag, or `write(2)` a buffer it was given before, and the report is written by code that runs outside the
+    /// handler (a thread that watches the flag, or the next start).
     Signal { number: i32 },
-    /// A lost GPU or device, with a reason from the program's own list.
+    /// A lost GPU or device. `reason` is a label that our own code chose and wrote in the source (`device_lost`): it
+    /// is written to the report as it is, not scrubbed, so it must never be built from text that arrived (a driver
+    /// message, a file name), and nothing here checks that.
     GpuLost { reason: &'static str },
 }
 
