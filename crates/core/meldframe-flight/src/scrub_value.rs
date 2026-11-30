@@ -1,9 +1,13 @@
-//! `take_value`: the one reader of what stands after a name that says it is a secret. Every shape of value is handled
-//! here, so the passes that find the names do not each grow a reader of their own.
+//! `take_value`: the one reader of what stands after a name that says it is a secret.
+//!
+//! Every shape of value is handled here, so the passes that find the names do not each grow a reader of their own.
 
 use std::ops::Range;
 
-use crate::scrub::REDACTED;
+/// What a removed secret is replaced by. It holds no character that a JSON string or a URL treats as a delimiter, so a
+/// scrubbed line is still the line it was. It is defined here, where the passes that find a value share it, and
+/// `scrub::REDACTED` is the same constant, so that no pass has to import the module that calls them.
+pub const REDACTED: &str = "[redacted]";
 
 /// The longest group (`(..)`, `[..]`, `{..}`) that is taken whole, in bytes: a longer one is cut here.
 pub(crate) const MAX_GROUP: usize = 4096;

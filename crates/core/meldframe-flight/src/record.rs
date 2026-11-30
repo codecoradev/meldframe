@@ -1,5 +1,6 @@
-//! What the recorder keeps: typed events, performance samples and the build that wrote them. No free text has a
-//! place here but [`Value::Untrusted`], which is made safe, scrubbed and capped before it is kept.
+//! What the recorder keeps: typed events, performance samples and the build that wrote them.
+//!
+//! No free text has a place here but [`Value::Untrusted`], which is made safe, scrubbed and capped before it is kept.
 
 use meldframe_protocol::valid_id;
 use meldframe_text::{Profile, label, sanitize};

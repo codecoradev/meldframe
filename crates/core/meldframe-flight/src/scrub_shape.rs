@@ -1,4 +1,5 @@
 //! The pass of the scrubber that reads shapes: a run of characters that looks like a token whatever came before it.
+//!
 //! One walk over the text: each maximal span of token characters, `/` and `.` is read once.
 
 use std::ops::Range;

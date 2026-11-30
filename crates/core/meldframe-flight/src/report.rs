@@ -1,5 +1,6 @@
-//! Report records: what a panic, a fatal signal and a lost GPU leave behind. Each carries the build, the run and the
-//! newest entries of the ring, and no content of a file.
+//! Report records: what a panic, a fatal signal and a lost GPU leave behind.
+//!
+//! Each carries the build, the run and the newest entries of the ring, and no content of a file.
 //!
 //! # The text of a panic
 //!
