@@ -19,11 +19,20 @@ const TYPES = {
     '.ttf': 'font/ttf',
 };
 
-/** Serve `dir` on 127.0.0.1:`port` (0 picks a free one); resolves to the listening server. */
-export function serve(dir, port = 0) {
+/**
+ * The request handler of a static folder: a file of `dir` or 404, 403 for a path that leaves it, 400 for a path that is not
+ * percent-encoded text (`/%` must not stop the server).
+ */
+export function staticHandler(dir) {
     const root = normalize(dir);
-    const server = createServer(async (req, res) => {
-        const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    return async (req, res) => {
+        let path;
+        try {
+            path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+        } catch {
+            res.writeHead(400).end();
+            return;
+        }
         const file = normalize(join(root, path.endsWith('/') ? `${path}index.html` : path));
         if (file !== root && !file.startsWith(root + sep)) {
             res.writeHead(403).end();
@@ -36,7 +45,12 @@ export function serve(dir, port = 0) {
         } catch {
             res.writeHead(404).end();
         }
-    });
+    };
+}
+
+/** Serve `dir` on 127.0.0.1:`port` (0 picks a free one); resolves to the listening server. */
+export function serve(dir, port = 0) {
+    const server = createServer(staticHandler(dir));
     return new Promise((resolve, reject) => {
         server.once('error', reject);
         server.listen(port, '127.0.0.1', () => resolve(server));
