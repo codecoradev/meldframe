@@ -140,8 +140,20 @@ await scenario('Firefox user agent string with a query', { userAgent: FIREFOX_UA
     await page.locator('#anyway').click();
     await appStarts(page);
     check(page.url() === `${base}/?file=file_a&live=1&unsupported=ignore`, 'query: the build opens with the query and the override', page.url());
-    check(askedForApp(seen).length === 3, 'query: the app was asked for', askedForApp(seen).join(', '));
-});
+    // `live=1` opens the live page: it asks the page's own origin for the file, not for scene.json. This server only serves files, so
+    // the answer is a 404 (an empty file for the app) and the socket is refused: both are expected here and nothing else is.
+    check(askedForApp(seen).length === 2 && !seen.requests.includes('/scene.json'), 'query: the app was asked for the glue and the wasm, not for scene.json', askedForApp(seen).join(', '));
+    check(seen.requests.includes('/v1/files/file_a'), 'query: live=1 reached the app, which asked for the file of the page\'s origin', seen.requests.join(', '));
+}, { allow: /\/v1\/(files|live)\/file_a|Failed to load resource: the server responded with a status of 404/ });
+
+// A name with a space: the address bar keeps `%20`, the refusal page writes the query again with `URLSearchParams` (`+`), and the
+// app reads the same name either way: it asks for the file `f x`, which is `f%20x` in the path.
+await scenario('Firefox user agent string with a file name with a space', { userAgent: FIREFOX_UA, viewport: { width: 1280, height: 800 } }, '/?live=1&file=f%20x', async (page, seen) => {
+    await page.waitForURL((u) => u.pathname === '/unsupported-firefox.html', { timeout: 15000 });
+    await page.locator('#anyway').click();
+    await appStarts(page);
+    check(seen.requests.includes('/v1/files/f%20x'), 'space: the app asked for the file "f x" after the redirect and the override link', seen.requests.filter((p) => p.startsWith('/v1/')).join(', '));
+}, { allow: /\/v1\/(files|live)\/f%20x|Failed to load resource: the server responded with a status of 404/ });
 
 // The check is a courtesy: if its module cannot be fetched, the app starts and the console says so.
 await scenario('support.js cannot be fetched', { viewport: { width: 1280, height: 800 } }, '/', async (page, seen) => {
