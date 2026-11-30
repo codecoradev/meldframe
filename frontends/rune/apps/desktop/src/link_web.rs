@@ -8,10 +8,10 @@ use crate::{Notice, State};
 use meldframe_app::App;
 use meldframe_net_web::{Waker, WebConfig, WebNet};
 
-/// A number no earlier run of this client used for the same actor: the app's keys and node ids
-/// start with it. The browser has no process id; the run reads the clock (a page load is a run).
+/// The fresh random nonce `App::new` asks for: 64 bits from the browser's `crypto` (see
+/// `meldframe_net_web::session_seed`), one for each page load.
 fn session() -> u64 {
-    (meldframe_net_web::session_seed() & 0xFFFF_FFFF) | 1
+    meldframe_net_web::session_seed()
 }
 
 impl State {
