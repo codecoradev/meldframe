@@ -145,10 +145,16 @@ impl<S: Store> Flight<S> {
     }
 
     /// Writes a report and records its event. Returns the file name, or `None` when the run has written
-    /// [`MAX_REPORTS`] already. The newest entries it carries have their free text replaced by its length, unless
-    /// the kind is a panic whose payload keeps its first line ([`crate::report::Payload::with_first_line`]).
+    /// [`MAX_REPORTS`] already.
+    ///
+    /// A log that cannot be appended to does not stop the report (the event is in the ring, and so in the report). An
+    /// error is a report that could not be written, and it uses up no slot. The newest entries it carries have their
+    /// free text replaced by its length, unless the kind is a panic whose payload keeps its first line
+    /// ([`crate::report::Payload::with_first_line`]).
     pub fn report(&mut self, tick: u64, kind: &ReportKind) -> Result<Option<String>, StoreError> {
-        self.event(Event::new(tick, kind.event_kind()))?;
+        // The log may be what is broken (a full disk, a lost permission), and the report is what must survive: the
+        // event is in the ring either way, so the report has it, and a failure to log it is not the caller's to handle.
+        let _ = self.event(Event::new(tick, kind.event_kind()));
         if self.reports >= MAX_REPORTS {
             return Ok(None);
         }
@@ -178,9 +184,10 @@ impl<S: Store> Flight<S> {
             }
             recent /= 2;
         };
-        self.reports += 1;
-        let name = report_file(self.reports);
+        let name = report_file(self.reports + 1);
         self.store.write(&self.run, &name, text.as_bytes())?;
+        // Only a report that was written takes a slot, so a store that fails does not use up the run's eight.
+        self.reports += 1;
         Ok(Some(name))
     }
 
