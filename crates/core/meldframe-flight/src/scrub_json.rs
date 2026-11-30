@@ -1,6 +1,8 @@
 //! The scrubber for a line of JSON: the string values are scrubbed one by one and the structure and the keys are
-//! never touched, so what comes out parses. The bundle reads its files through this, and not through [`Scrubber::scrub`]
-//! on the raw line, which reads `}` and `,` and a closing quote as parts of a value.
+//! never touched, so what comes out parses.
+//!
+//! The bundle reads its files through this, and not through [`Scrubber::scrub`] on the raw line, which reads `}` and
+//! `,` and a closing quote as parts of a value.
 
 use serde_json::Value;
 

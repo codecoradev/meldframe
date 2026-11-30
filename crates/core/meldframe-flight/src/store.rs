@@ -1,5 +1,6 @@
-//! The file system behind a trait: runs are directories of a few named files. The os crate fills it with real files;
-//! [`MemStore`] fills it in memory for the tests of everything above.
+//! The file system behind a trait: runs are directories of a few named files.
+//!
+//! The os crate fills it with real files; [`MemStore`] fills it in memory for the tests of everything above.
 
 use std::collections::BTreeMap;
 use std::fmt;

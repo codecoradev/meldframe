@@ -5,9 +5,8 @@ use std::ops::Range;
 
 use crate::{scrub_keys, scrub_shape, scrub_url};
 
-/// What a removed secret is replaced by. It holds no character that a JSON string or a URL treats as a delimiter, so a
-/// scrubbed line is still the line it was.
-pub const REDACTED: &str = "[redacted]";
+pub use crate::scrub_value::REDACTED;
+
 /// The shortest literal [`Scrubber::add_literal`] takes: a shorter text would cut ordinary words out of every message.
 pub const MIN_LITERAL: usize = 4;
 /// The longest literal, in bytes.

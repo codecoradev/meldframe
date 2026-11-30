@@ -1,5 +1,6 @@
-//! What the recorder keeps: typed events, performance samples and the build that wrote them. No free text has a
-//! place here but [`Value::Untrusted`], which is made safe, scrubbed and capped before it is kept.
+//! What the recorder keeps: typed events, performance samples and the build that wrote them.
+//!
+//! No free text has a place here but [`Value::Untrusted`], which is made safe, scrubbed and capped before it is kept.
 
 use meldframe_protocol::valid_id;
 use meldframe_text::{Profile, label, sanitize};
@@ -53,6 +54,8 @@ pub enum Value {
     Code(&'static str),
     /// An identifier the program was given (a file id, an actor). Kept only when it is at most [`MAX_ID`] ASCII characters of
     /// `A-Za-z0-9._:-` (`meldframe_protocol::valid_id`) and is not a secret by shape; otherwise it becomes `[id]`.
+    /// Never a name: an id that passes is kept as given, in a report too, so a caller must not pass a file name, the
+    /// name of a person or the title of a document as an id (`Q3-plan.fig` has the shape of one).
     Id(String),
     /// Text that came from outside (an error message of a library, a server's answer). Made safe with
     /// [`meldframe_text::label`], scrubbed and cut to [`MAX_TEXT`] characters. A node name or the text of a node is
@@ -82,8 +85,12 @@ impl Value {
         }
     }
 
-    fn json(&self) -> Json {
+    /// The JSON of the value; with `hide_text`, free text is replaced by a marker that holds its length only.
+    fn json(&self, hide_text: bool) -> Json {
         match self {
+            Value::Untrusted(s) | Value::Text(s) if hide_text => {
+                json!({"hidden": "text", "len": s.chars().count()})
+            }
             Value::Bool(b) => json!(b),
             Value::Int(n) => json!(n),
             Value::Count(n) => json!(n),
@@ -151,9 +158,22 @@ impl Event {
     }
 
     pub(crate) fn json(&self) -> Json {
+        self.to_json(false)
+    }
+
+    /// As [`Event::json`] with each free-text field replaced by a marker that holds its length, for a report; `None`
+    /// when the event has no free text (the two would be equal).
+    pub(crate) fn json_without_text(&self) -> Option<Json> {
+        self.fields
+            .iter()
+            .any(|(_, v)| matches!(v, Value::Untrusted(_) | Value::Text(_)))
+            .then(|| self.to_json(true))
+    }
+
+    fn to_json(&self, hide_text: bool) -> Json {
         let mut fields = serde_json::Map::new();
         for (key, value) in &self.fields {
-            fields.insert((*key).to_owned(), value.json());
+            fields.insert((*key).to_owned(), value.json(hide_text));
         }
         json!({"t": "event", "tick": self.tick, "kind": self.kind.name(), "fields": fields})
     }

@@ -2,8 +2,8 @@
 
 use meldframe_flight::limits::*;
 use meldframe_flight::{
-    BuildInfo, Event, Flight, Kind, MemStore, Metric, Ring, RunId, RunInfo, Sample, Scrubber,
-    Store, Value, plan_retention, plan_retention_except, valid_file_name,
+    BuildInfo, Event, Flight, Kind, MemStore, Metric, ReportKind, Ring, RunId, RunInfo, Sample,
+    Scrubber, Store, Value, plan_retention, plan_retention_except, valid_file_name,
 };
 use serde_json::Value as Json;
 
@@ -217,6 +217,58 @@ fn the_ring_keeps_the_newest_within_its_entry_and_byte_caps() {
     assert!(!r.push(101, 10), "an entry over the cap is not kept");
     assert_eq!(r.len(), 1, "and does not empty the ring");
     assert!(!Ring::<u8>::new(0, 10).push(1, 1));
+}
+
+#[test]
+fn a_report_holds_the_newest_entries_only_and_stays_under_its_cap() {
+    let mut f = start(MemStore::new(), 1);
+    for n in 0..(RING_ENTRIES as u64 + 40) {
+        f.event(Event::new(n, Kind::Frame).with("n", Value::Count(n)))
+            .expect("event");
+    }
+    let name = f
+        .report(
+            999,
+            &ReportKind::GpuLost {
+                reason: "device_lost",
+            },
+        )
+        .expect("report")
+        .expect("written");
+    let text = f.store().read(f.run(), &name).expect("report");
+    assert!(text.len() <= MAX_REPORT_BYTES);
+    let v: Json = serde_json::from_slice(&text).expect("json");
+    let recent = v["recent"].as_array().expect("recent");
+    assert_eq!(recent.len(), REPORT_RECENT);
+    assert_eq!(
+        recent.last().expect("last")["kind"],
+        "gpu_lost",
+        "the report's own event is the newest"
+    );
+    assert_eq!(
+        recent[recent.len() - 2]["fields"]["n"],
+        RING_ENTRIES as u64 + 39
+    );
+}
+
+#[test]
+fn a_run_writes_at_most_eight_reports() {
+    let mut f = start(MemStore::new(), 1);
+    for n in 1..=MAX_REPORTS {
+        let name = f
+            .report(n as u64, &ReportKind::Signal { number: 11 })
+            .expect("report");
+        assert_eq!(
+            name.as_deref(),
+            Some(format!("report-{n:02}.json").as_str())
+        );
+    }
+    assert_eq!(
+        f.report(99, &ReportKind::Signal { number: 11 })
+            .expect("report"),
+        None
+    );
+    assert!(valid_file_name("report-08.json"));
 }
 
 fn run(ms: u64, bytes: u64) -> RunInfo {
