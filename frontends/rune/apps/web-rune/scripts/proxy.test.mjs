@@ -2,9 +2,11 @@
 // (`just web-rune-proxy-test`). No browser, no build, no Meldframe server.
 import assert from 'node:assert/strict';
 import { createServer, request } from 'node:http';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { after, before, describe, test } from 'node:test';
 import { findTokenFile, repoRoot, start } from './proxy.mjs';
@@ -29,7 +31,10 @@ const upstream = createServer((req, res) => {
     });
 });
 // A WebSocket handshake the fake server accepts, then echoes the bytes it gets.
+/** Upgraded sockets are no longer the servers' to close: the tests keep them and destroy them at the end, so a run that fails ends. */
+const upgraded = new Set();
 upstream.on('upgrade', (req, socket) => {
+    upgraded.add(socket);
     seen.push({ method: req.method, url: req.url, headers: req.headers, upgrade: true });
     socket.write('HTTP/1.1 101 Switching Protocols\r\nconnection: Upgrade\r\nupgrade: websocket\r\n\r\n');
     socket.on('data', (d) => socket.write(`echo:${d}`));
@@ -62,6 +67,7 @@ after(() => {
         server.close();
         server.closeAllConnections();
     }
+    for (const socket of upgraded) socket.destroy();
 });
 
 /** One request to the proxy with exactly the headers given (a plain client adds none of a browser's). */
@@ -179,7 +185,10 @@ describe('whose request it is', () => {
                     path: '/v1/live/f1?after=0',
                     headers: { connection: 'Upgrade', upgrade: 'websocket', 'sec-websocket-key': 'dGhlIHNhbXBsZSBub25jZQ==', 'sec-websocket-version': '13', ...headers },
                 });
-                req.on('upgrade', () => reject(new Error(`upgraded: ${JSON.stringify(headers)}`)));
+                req.on('upgrade', (res, socket) => {
+                    upgraded.add(socket);
+                    reject(new Error(`upgraded: ${JSON.stringify(headers)}`));
+                });
                 req.on('response', (res) => resolve(res.statusCode));
                 req.on('error', reject);
                 req.end();
@@ -216,6 +225,13 @@ describe('where the token is', () => {
         assert.equal(findTokenFile(scripts), join(root, '.dev-token'));
     });
 
+    test('a .dev-token that is a folder is not the token: the search goes on', () => {
+        const { root, scripts } = checkout();
+        writeFileSync(join(root, '.dev-token'), 'the-root-token-0000');
+        mkdirSync(join(root, 'frontends', '.dev-token'));
+        assert.equal(findTokenFile(scripts), join(root, '.dev-token'));
+    });
+
     test('the nearest token wins, and there is none above the repository', () => {
         const { root, scripts } = checkout();
         const near = join(root, 'frontends');
@@ -240,6 +256,7 @@ describe('the WebSocket of /v1', () => {
                 headers: { connection: 'Upgrade', upgrade: 'websocket', 'sec-websocket-key': 'dGhlIHNhbXBsZSBub25jZQ==', 'sec-websocket-version': '13' },
             });
             req.on('upgrade', (res, socket) => {
+                upgraded.add(socket);
                 assert.equal(res.statusCode, 101);
                 socket.once('data', (d) => {
                     socket.destroy();
@@ -260,7 +277,10 @@ describe('an upgrade that is not a WebSocket', () => {
     test('is refused with a status, not left waiting', async () => {
         const answer = await new Promise((resolve, reject) => {
             const req = request({ host: '127.0.0.1', port, path: '/v1/health', headers: { connection: 'Upgrade, HTTP2-Settings', upgrade: 'h2c' } });
-            req.on('upgrade', () => reject(new Error('upgraded')));
+            req.on('upgrade', (res, socket) => {
+                upgraded.add(socket);
+                reject(new Error('upgraded'));
+            });
             req.on('response', (res) => resolve(res.statusCode));
             req.on('error', reject);
             req.end();
@@ -283,5 +303,39 @@ describe('the page', () => {
         assert.equal((await call(`/..%2f${sibling}%2fx.txt`)).status, 403);
         assert.equal((await call('/%')).status, 400);
         assert.equal((await call('/')).status, 200);
+    });
+});
+
+describe('a token that cannot be sent', () => {
+    test('is refused when the proxy starts, with words that do not hold the token', async () => {
+        const dir = tmpdir();
+        const server = `http://127.0.0.1:${dead}`;
+        for (const token of ['a-token-with-a\nline-break-in-it', 'a token with spaces in it !!', 'a-token-with-\u00e9-in-it-xx', '']) {
+            await assert.rejects(start({ dir, port: 0, server, token }), (error) => /token/.test(error.message) && (token === '' || !error.message.includes(token.slice(0, 8))));
+        }
+    });
+});
+
+describe('the command', () => {
+    test('runs through a symlink too (the path it was started by is not the real one)', async () => {
+        const link = join(mkdtempSync(join(tmpdir(), 'link-test-')), 'proxy-link.mjs');
+        symlinkSync(join(dirname(fileURLToPath(import.meta.url)), 'proxy.mjs'), link);
+        const child = spawn(process.execPath, [link, '--port', '0', '--server', `http://127.0.0.1:${dead}`], {
+            env: { ...process.env, MELDFRAME_TOKEN: TOKEN },
+            stdio: ['ignore', 'pipe', 'ignore'],
+        });
+        try {
+            const line = await new Promise((resolve, reject) => {
+                const timer = setTimeout(() => reject(new Error('no word from the command in 10 s')), 10_000);
+                child.stdout.on('data', (chunk) => {
+                    clearTimeout(timer);
+                    resolve(String(chunk));
+                });
+                child.on('exit', () => reject(new Error('the command ended with nothing to say')));
+            });
+            assert.match(line, /Rune web app \(live\): http:\/\/127\.0\.0\.1:\d+\//);
+        } finally {
+            child.kill();
+        }
     });
 });

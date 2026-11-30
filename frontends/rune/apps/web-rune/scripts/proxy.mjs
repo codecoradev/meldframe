@@ -14,7 +14,7 @@
 // thin on purpose: a timeout for a silent server, a JSON content type required on writes and the refusal of forged forwarding
 // headers are in `feat/web-rune-proxy`, and porting them is a later slice.
 import { createServer, request } from 'node:http';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { staticHandler } from './serve.mjs';
@@ -129,8 +129,14 @@ function forwardUpgrade(req, socket, head, target, token) {
     up.end();
 }
 
-/** Start the proxy; resolves to the listening server. Closing it is the caller's (`close()`). */
+/** A token that can be a header value: visible ASCII, no space or line break (Node's `request` throws on anything else). */
+const TOKEN_OK = /^[\x21-\x7e]+$/;
+
+/** Start the proxy; resolves to the listening server, or rejects for a token that cannot be sent. Closing it is the caller's (`close()`). */
 export function start({ dir, port = 0, server, token }) {
+    if (!TOKEN_OK.test(token ?? '')) {
+        return Promise.reject(new Error('the token is empty or has a character that cannot be in a header (a space, a line break or a character that is not ASCII)'));
+    }
     const target = new URL(server);
     const files = staticHandler(dir);
     const app = createServer((req, res) => {
@@ -158,12 +164,20 @@ export function repoRoot(from) {
     }
 }
 
+const isFile = (path) => {
+    try {
+        return statSync(path).isFile();
+    } catch {
+        return false;
+    }
+};
+
 /** The nearest `.dev-token` at or above `from`, not above the root of the repository; undefined when there is none. */
 export function findTokenFile(from) {
     const root = repoRoot(from);
     for (let dir = resolve(from); ; dir = dirname(dir)) {
         const file = join(dir, '.dev-token');
-        if (existsSync(file)) return file;
+        if (isFile(file)) return file;
         if (dir === root || dirname(dir) === dir) return undefined;
     }
 }
@@ -196,8 +210,22 @@ async function main() {
         console.error(`proxy.mjs: ${host} is not on this machine and the proxy would send the token there (MELDFRAME_WEB_ALLOW_REMOTE=1 allows it)`);
         process.exit(1);
     }
-    const app = await start({ dir, port, server, token });
+    let app;
+    try {
+        app = await start({ dir, port, server, token });
+    } catch (error) {
+        console.error(`proxy.mjs: ${error.message}`);
+        process.exit(1);
+    }
     console.log(`Rune web app (live): http://127.0.0.1:${app.address().port}/  (static ${dir}, /v1 to ${server})`);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();
+// Run as a command (not when imported): the path may come through a symlink, so compare the real ones.
+const realpath = (path) => {
+    try {
+        return realpathSync(path);
+    } catch {
+        return path;
+    }
+};
+if (process.argv[1] && realpath(process.argv[1]) === realpath(fileURLToPath(import.meta.url))) await main();
