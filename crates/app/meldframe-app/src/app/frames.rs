@@ -26,6 +26,7 @@ impl App {
                 code,
                 retry_after_ms,
             } => self.subscribe_refused(now_ms, code.as_deref(), retry_after_ms, fx),
+            Frame::ClientRefused { code, message } => self.client_refused(code, message),
             Frame::Checkpoint { checkpoint } => self.checkpoint_frame(checkpoint, fx),
             Frame::Batch { .. } => self.activity_frame(now_ms, frame, fx),
             // The actor of a touch is a lane key, so it is made safe here; an actor with nothing left draws nothing.

@@ -4,7 +4,7 @@
 
 use crate::config::Config;
 use crate::driver::Input;
-use crate::routes::segment;
+use meldframe_net_core::live_path;
 use std::io;
 use std::net::TcpStream;
 use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
@@ -39,6 +39,12 @@ pub struct Socket {
     /// Which socket of the owner this is: what a late event of an old one is told apart by.
     pub id: u64,
     out: Sender<String>,
+}
+
+impl meldframe_net_core::TextSocket for Socket {
+    fn send_text(&self, text: String) -> bool {
+        self.send(text)
+    }
 }
 
 impl Socket {
@@ -80,9 +86,7 @@ fn connect(config: &Config, after: u64) -> Result<WebSocket<TcpStream>, Event> {
     stream
         .set_write_timeout(Some(CONNECT))
         .map_err(|_| Event::Failed)?;
-    let url = config
-        .server
-        .ws(&format!("/v1/live/{}?after={after}", segment(&config.file)));
+    let url = config.server.ws(&live_path(&config.file, after));
     let mut request = url.into_client_request().map_err(|_| Event::Failed)?;
     let bearer = HeaderValue::from_str(&config.token.bearer()).map_err(|_| Event::Failed)?;
     request.headers_mut().insert("authorization", bearer);

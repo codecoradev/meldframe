@@ -1,0 +1,65 @@
+//! One `fetch` client for every REST call of the half (E8.4.2): every status an answer, not an
+//! error, so the app layer reads a refusal the same way it does from the native client. No token
+//! is attached: the request is same-origin and the browser sends the credential the page already
+//! has (a dev proxy adds the development token to what it forwards).
+
+use crate::config::WebConfig;
+use meldframe_net_core::{Answer, Method, NoAnswer};
+#[cfg(target_arch = "wasm32")]
+use wasm_bindgen::prelude::*;
+#[cfg(target_arch = "wasm32")]
+use wasm_bindgen_futures::JsFuture;
+#[cfg(target_arch = "wasm32")]
+use web_sys::{RequestInit, Response};
+
+/// The most text of an answer the half reads: a snapshot of a large file is a few megabytes (the
+/// same bound as the native client's).
+pub const MAX_ANSWER: u32 = 32 * 1024 * 1024;
+
+/// One request. `Err` only when no answer came (the fetch itself failed, or the answer is not
+/// text within the bound). The status and the text come back as they are.
+///
+/// Native (host) builds return [`NoAnswer`] without a network: the half has nothing to say there,
+/// and a native caller that reaches it is a wiring mistake.
+pub async fn call(
+    config: &WebConfig,
+    method: Method,
+    path: &str,
+    body: Option<&str>,
+) -> Result<Answer, NoAnswer> {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = (config, method, path, body);
+        Err(NoAnswer)
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        let init = RequestInit::new();
+        init.set_method(match method {
+            Method::Get => "GET",
+            Method::Put => "PUT",
+            Method::Post => "POST",
+        });
+        if let Some(text) = body {
+            init.set_body(&JsValue::from_str(text));
+        }
+        let url = format!("{}{path}", config.server);
+        let window = web_sys::window().ok_or(NoAnswer)?;
+        let promise = window.fetch_with_str_and_init(&url, &init);
+        let response: Response = JsFuture::from(promise)
+            .await
+            .map_err(|_| NoAnswer)?
+            .unchecked_into();
+        let status: u16 = response.status();
+        let text_promise = response.text().map_err(|_| NoAnswer)?;
+        let text: String = JsFuture::from(text_promise)
+            .await
+            .ok()
+            .and_then(|v| v.as_string())
+            .ok_or(NoAnswer)?;
+        if text.len() as u64 > u64::from(MAX_ANSWER) {
+            return Err(NoAnswer);
+        }
+        Ok((status, text))
+    }
+}

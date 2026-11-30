@@ -1,15 +1,16 @@
 //! The state of one router: every transport shares it, so there is one path to the submitter and one set
 //! of limits.
 
-use crate::auth::Authenticator;
+use crate::auth::{Authenticator, bearer, client_version};
 use crate::config::Config;
 use crate::reply::{Failure, Reply};
 use crate::shutdown::Shutdown;
 use crate::slots::Slots;
 use crate::submitter::Submitter;
+use axum::http::HeaderMap;
 use meldframe_activity::BatchSink;
 use meldframe_checkpoints::RunSink;
-use meldframe_host::{AcceptedKinds, Principal};
+use meldframe_host::{AcceptedKinds, MinVersions, Principal};
 use meldframe_ratelimit::{Rate, RateLimiter};
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
@@ -41,6 +42,7 @@ pub struct Shared {
     pub(crate) clients: RateLimiter,
     principals: RateLimiter,
     kinds: AcceptedKinds,
+    min_versions: MinVersions,
     /// The per-principal budget as configured, for `whoami`.
     #[cfg_attr(not(feature = "mcp"), allow(dead_code))]
     pub(crate) principal_rate: Rate,
@@ -57,23 +59,28 @@ impl Shared {
         self.clients.check(ip).map_err(Reply::rate_limited)
     }
 
-    /// The principal behind the token, without spending its budget (a connection is charged per frame). Every route
-    /// resolves its principal here, so the client kinds the server accepts are enforced once: a credential of another
-    /// kind is refused after it is known to be valid, and a token that is not valid is `unauthenticated` as before.
-    pub(crate) fn authenticate(&self, token: Option<&str>) -> Result<Principal, Reply> {
-        let who = token
+    /// The principal behind the bearer token of the request, without spending its budget (a connection is charged per
+    /// frame). Every route resolves its principal here, so the client policy of the server is enforced once. A token
+    /// that is not valid is `unauthenticated`; after that, in this order, a credential of a kind the server does not
+    /// accept is `client_kind_refused`, and a kind with a minimum version whose request states no readable version,
+    /// or one below it, is `client_too_old`. The kind is the credential's; the version is the request's claim.
+    pub(crate) fn authenticate(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
+        let who = bearer(headers)
             .and_then(|t| self.auth.authenticate(t))
             .ok_or_else(Reply::unauthenticated)?;
-        if self.kinds.accepts(who.client_kind()) {
-            Ok(who)
-        } else {
-            Err(Reply::client_kind_refused(who.client_kind(), self.kinds))
+        let kind = who.client_kind();
+        if !self.kinds.accepts(kind) {
+            return Err(Reply::client_kind_refused(kind, self.kinds));
         }
+        self.min_versions
+            .check(kind, client_version(headers))
+            .map_err(|why| Reply::client_too_old(kind, why))?;
+        Ok(who)
     }
 
-    /// The principal behind the token, with one call charged to its budget.
-    pub fn principal(&self, token: Option<&str>) -> Result<Principal, Reply> {
-        let who = self.authenticate(token)?;
+    /// The principal behind the request, with one call charged to its budget.
+    pub fn principal(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
+        let who = self.authenticate(headers)?;
         self.principal_ok(&who)?;
         Ok(who)
     }
@@ -137,6 +144,7 @@ pub fn shared(
         clients: RateLimiter::new(config.per_client, config.clock.clone()),
         principals: RateLimiter::new(config.per_principal, config.clock),
         kinds: config.client_kinds,
+        min_versions: config.min_client_versions,
         principal_rate: config.per_principal,
     })
 }

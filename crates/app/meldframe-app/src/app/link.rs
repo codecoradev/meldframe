@@ -8,7 +8,7 @@ use crate::effect::Effect;
 use crate::event::Event;
 use crate::link::retry::Retries;
 use crate::link::subscribe::SubscribeRefusal;
-use crate::state::Connection;
+use crate::state::{ClientRefusal, Connection};
 use meldframe_protocol::Doc;
 
 use crate::link::timing::{ATTEMPT_MS, SILENT_MS};
@@ -48,6 +48,7 @@ impl App {
         self.feed.reset(self.replica.seq());
         self.checkpoints_reset();
         self.retries = Retries::default();
+        self.state.client_refusal = None;
         self.link.reloaded();
         self.start(now_ms, fx);
         self.changed(self.replica.actor().to_string(), false, Vec::new(), fx);
@@ -79,6 +80,14 @@ impl App {
         let after_ms = self.link.failed(self.replica.actor());
         self.set_connection(Connection::Offline);
         fx.push(Effect::Reconnect { after_ms });
+    }
+
+    /// The server turned this client away for good (E8.1.8): the connection halts, so nothing is tried again, and the state
+    /// says why. The message is already safe to show (`crate::answers`).
+    pub(crate) fn client_refused(&mut self, code: String, message: String) {
+        self.state.client_refusal = Some(ClientRefusal { code, message });
+        self.set_connection(Connection::Halted);
+        self.events.push(Event::ClientRefused {});
     }
 
     /// The backoff is over: try again from the last confirmed number.

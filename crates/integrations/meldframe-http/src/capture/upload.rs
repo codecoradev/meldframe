@@ -1,7 +1,7 @@
 //! `POST /captures/{requestId}`: the editor uploads the PNG it rendered.
 
 use super::hub::Hub;
-use crate::{Failure, Reply, bearer, peer};
+use crate::{Failure, Reply, peer};
 use axum::{
     Router,
     body::Body,
@@ -51,7 +51,7 @@ async fn upload(
     let s = &hub.shared;
     let who = match s
         .client_ok(&peer(&req))
-        .and_then(|()| s.principal(bearer(req.headers())))
+        .and_then(|()| s.principal(req.headers()))
     {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),

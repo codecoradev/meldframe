@@ -31,6 +31,11 @@ impl ClientKind {
         ClientKind::ALL.into_iter().find(|k| k.as_str() == name)
     }
 
+    /// The place of the kind in [`ClientKind::ALL`].
+    pub(crate) fn index(self) -> usize {
+        self as usize
+    }
+
     fn bit(self) -> u8 {
         1 << (self as u8)
     }

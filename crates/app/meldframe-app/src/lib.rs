@@ -41,13 +41,13 @@ pub use link::timing::{ATTEMPT_MS, SILENT_MS};
 pub use meldframe_app_model::{
     ASSET_LIST_MAX, ASSET_PAGE, ASSET_PAGE_MAX, Action, AppState, AssetInfo, AssetPage,
     AssetsState, Axis, BindField, BindOption, Checkpoint, CheckpointKind, CheckpointRequest,
-    CheckpointRow, CheckpointsStatus, CollectionRow, Connection, CreateKind, Direction, Effect,
-    Event, ExportDialog, ExportFinding, ExportFormat, ExportState, ExportTarget, FieldBinding,
-    FillKind, Frame, FramePreset, History, LayoutNote, MODE_NAME_MAX, ManageDrafts, ManageLimits,
-    ManageOp, ManageState, ManageTarget, ModeValue, NameCheck, NameDraft, NameError, NameWarning,
-    OutOp, Panel, Panels, Picker, PickerRow, Properties, Property, Removal, RenameField,
-    RevertSkip, RevertSkipReason, Sections, ShadowPart, Side, Sides, TextField, Tool, TypeHeading,
-    TypedText, VariableEntity, VariableRow, VariableValue, VariablesPanel,
+    CheckpointRow, CheckpointsStatus, ClientRefusal, CollectionRow, Connection, CreateKind,
+    Direction, Effect, Event, ExportDialog, ExportFinding, ExportFormat, ExportState, ExportTarget,
+    FieldBinding, FillKind, Frame, FramePreset, History, LayoutNote, MODE_NAME_MAX, ManageDrafts,
+    ManageLimits, ManageOp, ManageState, ManageTarget, ModeValue, NameCheck, NameDraft, NameError,
+    NameWarning, OutOp, Panel, Panels, Picker, PickerRow, Properties, Property, Removal,
+    RenameField, RevertSkip, RevertSkipReason, Sections, ShadowPart, Side, Sides, TextField, Tool,
+    TypeHeading, TypedText, VariableEntity, VariableRow, VariableValue, VariablesPanel,
 };
 pub use meldframe_app_model::{
     ActivityOp, BatchRef, Confirm, GestureOp, Handle, Overlay, OverlayOp, Point, RightTab,

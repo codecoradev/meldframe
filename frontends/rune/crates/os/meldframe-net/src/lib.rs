@@ -25,39 +25,25 @@
 
 mod config;
 mod driver;
-mod frames;
 mod http;
 mod load;
-mod routes;
 mod socket;
 
 pub use config::{
     Config, ConfigError, DEFAULT_ACTOR, DEFAULT_FILE, DEFAULT_SERVER, Server, TOKEN_FILE, Token,
 };
-pub use http::{Http, Method, NoAnswer};
-pub use load::{Loaded, Problem, load};
+pub use http::Http;
+pub use load::load;
+pub use meldframe_net_core::{Loaded, Method, NoAnswer, Output, Problem};
 
 use driver::{Input, Out};
+use meldframe_app_model::Effect;
 use meldframe_app_model::state::Connection;
-use meldframe_app_model::{Action, Effect};
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender, channel};
 
 /// What a thread of another kind calls when there is something to read: the same type as Rune's `Waker`.
 pub type Waker = Arc<dyn Fn() + Send + Sync>;
-
-/// What the network has for the shell.
-#[derive(Debug)]
-#[allow(
-    clippy::large_enum_variant,
-    reason = "short-lived values; boxing would leak into every consumer pattern"
-)]
-pub enum Output {
-    /// An action to dispatch to the app layer.
-    Action(Action),
-    /// What is wrong with reaching the server, or `None` once the server answered again. Words for it are the shell's.
-    Problem(Option<Problem>),
-}
 
 /// The running network half. Dropping it stops its threads (a request in flight finishes on its own).
 #[derive(Debug)]

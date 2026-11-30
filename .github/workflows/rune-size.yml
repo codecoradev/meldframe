@@ -1,0 +1,79 @@
+# The wasm size check of the Rune web app (E8.4.4, first box): builds the wasm of `frontends/rune/apps/web-rune` and fails above 5.0 MB
+# gzip (5,000,000 bytes) or on a growth of more than 5% over the baseline of the base branch, unless the pull request description
+# has a line "Size growth: <why>" (frontends/rune/apps/web-rune/scripts/size-budget.mjs, rules in size-budget-lib.mjs).
+#
+# NOT a required check, and not a job of ci.yml, for these reasons (measured on the runs of 30 Nov 2026):
+# - It has to build: the release build with Rune's size profile (thin LTO, one codegen unit) shares no artifacts with the `rune`
+#   job of ci.yml, which lints and tests in the dev profile and takes 1.5 to 2.5 minutes with a warm cache. A new job of its own keeps
+#   that job and the required `checks` as fast as they are.
+# - It runs only when a pull request changes `frontends/rune/` (29 of the 219 commits on develop at 9f0de52b dated 26 Nov or later touch it)
+#   and not for `crates/` (137 of those 219 touch it): a change to a core crate that Rune links is caught by the `rune-size` job of nightly.yml, a day later, against
+#   the committed baseline. Add a path here when a pull request moves the size through a crate outside frontends/rune.
+# - The reason line has to be read from the description, so `edited` is in the trigger list (ci.yml has no `edited`: an edit would
+#   rerun every job). An edit that did not change the body, or a push to another path, does not start it (the job's `if` and `paths`).
+#   A description edit restarts pr-checks.yml too, as AGENTS.md says: write the line when the pull request is opened.
+# Needs, on the runner: python3 (3.11 or newer; ubuntu-latest has it) and the wasm-bindgen CLI of the Rune lock (installed into
+# ~/.cargo/bin, which the rust-cache keeps, only when it is missing or of another version). This is the GitHub Actions copy; the Gitea
+# copy in .gitea/workflows/ is kept in step.
+name: rune-size
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [develop, main]
+    paths:
+      - "frontends/rune/**"
+      - ".github/workflows/rune-size.yml"
+
+permissions:
+  contents: read
+
+# A newer push or body edit cancels the build in progress. A title-only edit (or an edit that left the body alone) starts a run that the
+# job's `if` skips, and it is put in a group of its own so that it cannot cancel a running build.
+concurrency:
+  group: rune-size-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'edited' && github.event.changes.body == null) && 'noop' || 'build' }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rune-size:
+    name: rune size
+    # A title edit, or an edit that left the description alone, does not rebuild the wasm.
+    if: github.event.action != 'edited' || github.event.changes.body != null
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # The check reads size-budget.json of the base commit with git show.
+          fetch-depth: 0
+      - name: Unit tests of the check (fake sizes)
+        run: node --test frontends/rune/apps/web-rune/scripts/*.test.mjs
+      - name: System libraries (as the rune job)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxkbcommon-dev libwayland-dev
+      - name: Toolchain of the Rune workspace
+        working-directory: frontends/rune
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          workspaces: frontends/rune
+          shared-key: rune-wasm
+          # Saved by the nightly run on develop (nightly.yml, job rune-size), read here.
+          save-if: ${{ github.ref == 'refs/heads/develop' }}
+      - name: wasm-bindgen CLI of the Rune lock
+        working-directory: frontends/rune
+        run: |
+          want=$(awk '/^name = "wasm-bindgen"$/ { getline; gsub(/"/, "", $3); print $3; exit }' Cargo.lock)
+          have=$(wasm-bindgen --version 2>/dev/null | awk '{ print $2 }' || true)
+          echo "wasm-bindgen: the lock wants $want, the runner has '${have:-none}'"
+          [ "$have" = "$want" ] || cargo +stable install wasm-bindgen-cli --version "$want" --locked
+      - name: Build the web app (Rune's size profile)
+        run: bash frontends/rune/apps/web-rune/build.sh
+      - name: Size budget check
+        env:
+          # Text from the pull request reaches the shell through the environment only.
+          PR_BODY: ${{ github.event.pull_request.body }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: node frontends/rune/apps/web-rune/scripts/size-budget.mjs --base-ref "$BASE"

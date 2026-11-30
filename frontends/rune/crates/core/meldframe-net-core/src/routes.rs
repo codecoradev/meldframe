@@ -3,7 +3,8 @@
 //! answer is not read here, its status and text go back as an `Action::Wire` for the app layer to check (finding T6), and
 //! a request that got no answer at all is the failure the app reads for that request.
 
-use crate::http::Method;
+use crate::paths::snapshot_path;
+use crate::request::Method;
 use meldframe_app_model::checkpoint::CheckpointRequest;
 use meldframe_app_model::wire::Wire;
 use meldframe_app_model::{Action, Effect};
@@ -24,17 +25,15 @@ pub struct Call {
     pub failure: Action,
 }
 
-/// Percent-encode a path segment the way `encodeURIComponent` does (the unreserved characters stay).
-pub fn segment(raw: &str) -> String {
-    let mut out = String::with_capacity(raw.len());
-    for b in raw.bytes() {
-        if b.is_ascii_alphanumeric() || b"-_.!~*'()".contains(&b) {
-            out.push(char::from(b));
-        } else {
-            out.push_str(&format!("%{b:02X}"));
-        }
+impl std::fmt::Debug for Call {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Call")
+            .field("method", &self.method)
+            .field("path", &self.path)
+            .field("body", &self.body)
+            .field("failure", &self.failure)
+            .finish_non_exhaustive()
     }
-    out
 }
 
 fn wire(w: Wire) -> Action {
@@ -47,7 +46,7 @@ fn unavailable() -> String {
 
 /// The request an effect stands for, or `None` for an effect that is not a request.
 pub fn call(file: &str, effect: &Effect) -> Option<Call> {
-    let files = format!("/v1/files/{}", segment(file));
+    let files = snapshot_path(file);
     Some(match effect {
         Effect::FetchBatches {
             before_n,
@@ -177,12 +176,6 @@ mod tests {
     fn path(e: Effect) -> (Method, String, Option<String>) {
         let c = call("my file/é", &e).expect("a request");
         (c.method, c.path, c.body)
-    }
-
-    #[test]
-    fn a_file_name_is_one_encoded_segment() {
-        assert_eq!(segment("my file/é"), "my%20file%2F%C3%A9");
-        assert_eq!(segment("file_dev-1.x"), "file_dev-1.x");
     }
 
     #[test]

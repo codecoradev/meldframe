@@ -1,0 +1,18 @@
+[package]
+name = "meldframe-flight"
+description = "The local flight recorder of rule D5 (E8.5.4), as portable rules with no I/O: a best-effort secret scrubber, a bounded ring of typed events and performance samples, caps and a retention rule over runs, and, in later slices, report records and the support bundle, over a storage trait that an os crate fills."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "core"
+
+[dependencies]
+meldframe-protocol = { path = "../meldframe-protocol" }
+meldframe-text = { path = "../meldframe-text" }
+serde_json = "1"
+
+[lints]
+workspace = true
