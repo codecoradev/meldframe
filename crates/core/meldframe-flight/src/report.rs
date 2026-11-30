@@ -14,6 +14,7 @@ use serde_json::{Value as Json, json};
 
 use crate::limits::MAX_TEXT;
 use crate::record::{Kind, safe_text};
+use crate::report_path::short_path;
 use crate::scrub::Scrubber;
 
 /// The longest first line of a payload kept, in characters.
@@ -21,7 +22,8 @@ pub const MAX_FIRST_LINE: usize = 120;
 /// How much of a payload is read to find its first line, in bytes: the rest is not looked at.
 const FIRST_LINE_READ: usize = 16 * 1024;
 
-/// Where a panic happened, as the standard library gives it.
+/// Where a panic happened, as the standard library gives it. The report keeps only a short form of `file` (see
+/// `report_path`: the path inside one of our own crates, else the file name), and never a directory a person chose.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Location {
     pub file: String,
@@ -173,28 +175,4 @@ fn thread_json(name: &str, keep: bool, scrubber: &Scrubber) -> Json {
     } else {
         json!("other")
     }
-}
-
-/// The source file of a panic without the directories above it, which hold a user name in a path like
-/// `/home/alice/project/src/lib.rs`: the file name, the directory it is in when that is `src`, `tests`, `benches`,
-/// `examples` or `bin` (`src/lib.rs`), and before those the name of the crate directory when it is one of ours (it
-/// starts with `meldframe`), so `.../crates/app/meldframe-app/src/machine.rs` reads `meldframe-app/src/machine.rs`.
-/// Any other directory is dropped: it may be a user's. Both `/` and `\` separate segments.
-fn short_path(path: &str, scrubber: &Scrubber) -> String {
-    let segments: Vec<&str> = path.split(['/', '\\']).filter(|s| !s.is_empty()).collect();
-    let mut kept: Vec<&str> = segments.last().copied().into_iter().collect();
-    if segments.len() >= 2
-        && matches!(
-            segments[segments.len() - 2],
-            "src" | "tests" | "benches" | "examples" | "bin"
-        )
-    {
-        kept.insert(0, segments[segments.len() - 2]);
-        if let Some(krate) = segments.len().checked_sub(3).map(|n| segments[n])
-            && krate.to_ascii_lowercase().starts_with("meldframe")
-        {
-            kept.insert(0, krate);
-        }
-    }
-    safe_text(&kept.join("/"), scrubber, MAX_TEXT)
 }

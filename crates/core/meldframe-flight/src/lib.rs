@@ -34,7 +34,10 @@
 //!   panic, a fatal signal, a lost GPU) with the build, the run and the newest entries. A panic report keeps the class
 //!   and the length of the message and not the message (it can hold the content of a file, which no scrubber can
 //!   know); a build for developers may keep its scrubbed first line ([`Payload::with_first_line`]). The source path
-//!   is cut to the file, its `src` directory and our crate directory, so a user's home directory is not in it.
+//!   keeps the crate directory and the path inside it (`meldframe-flight/src/foo/mod.rs`) only for a crate that has the
+//!   shape of this repository's own (`crates/<kind>/meldframe-*`, and the like, in `report_path`); any other path is
+//!   cut to the file name and the `src`, `tests`, `benches`, `examples` or `bin` directory it is in, so a home
+//!   directory, which names a person, is never in it.
 //! - [`plan_retention`]: which runs to delete before a new one starts (number and total size, oldest first).
 //!
 //! The next slices add the support bundle; the os crate
@@ -44,6 +47,7 @@ pub mod flight;
 pub mod limits;
 pub mod record;
 pub mod report;
+mod report_path;
 pub mod ring;
 pub mod scrub;
 mod scrub_json;
