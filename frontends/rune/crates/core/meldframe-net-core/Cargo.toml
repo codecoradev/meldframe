@@ -1,0 +1,18 @@
+[package]
+name = "meldframe-net-core"
+description = "The part of a shell's network half that needs no platform (E8.4.2): the paths of the server's routes, the requests behind the effects of the app layer, the reading of a snapshot and of a frame of the live socket. Shared by the native client (meldframe-net) and the browser's (meldframe-net-web); it opens no socket."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "core"
+
+[lints]
+workspace = true
+
+[dependencies]
+meldframe-app-model = { path = "../../../../../crates/core/meldframe-app-model" }
+meldframe-protocol = { path = "../../../../../crates/core/meldframe-protocol" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

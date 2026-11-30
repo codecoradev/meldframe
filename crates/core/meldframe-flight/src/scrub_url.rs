@@ -25,16 +25,20 @@ pub(crate) fn ranges(text: &str) -> Vec<Range<usize>> {
         read_to = end;
         let url = &text[start..end];
         let first = url.find(['/', '?', '#']).unwrap_or(url.len());
+        // The part after the user, where the path, query and fragment are looked for.
+        let mut rest = 0;
         if let Some(user) = url[..first].rfind('@') {
             out.push(start..start + user);
+            rest = user + 1;
         } else if let Some(user) = url.rfind('@').filter(|_| has_user_part(&url[..first])) {
-            // A password with a `/` in it: the authority seems to end early, but `user:pass` before it is no host and
-            // port, and an `@` follows in the same token. The path of a profile (`host/@name`) has no `:` before it.
+            // A password with a `/`, `?` or `#` in it: the authority seems to end early, but `user:secret` before it is
+            // no host and port, and an `@` follows in the same token.
             out.push(start..start + user);
+            rest = user + 1;
         }
-        if let Some(q) = url.find(['?', '#']) {
+        if let Some(q) = url[rest..].find(['?', '#']) {
             // Keep the `?` or `#` so the text still shows that there was one.
-            let from = start + q + 1;
+            let from = start + rest + q + 1;
             if from < end {
                 out.push(from..end);
             }
@@ -43,9 +47,17 @@ pub(crate) fn ranges(text: &str) -> Vec<Range<usize>> {
     out
 }
 
-/// True for `user:secret`, false for a host and a port (`host:8080`) and for a host alone.
+/// True for `user:secret`, false for a host (`host`) and for a host and a port (`host.example:8080`). A part after the
+/// colon that is all digits is a port when the part before it looks like a host (a dot in it, or `localhost`) and a
+/// password otherwise (`user:1234`); a path with an `@` in it after a host and port (`host.example:8080/@bob`) is not a
+/// user.
 fn has_user_part(authority: &str) -> bool {
-    authority
-        .rsplit_once(':')
-        .is_some_and(|(_, after)| !after.is_empty() && !after.bytes().all(|b| b.is_ascii_digit()))
+    let Some((name, after)) = authority.rsplit_once(':') else {
+        return false;
+    };
+    if after.is_empty() {
+        return false;
+    }
+    !after.bytes().all(|b| b.is_ascii_digit())
+        || !(name.contains('.') || name.eq_ignore_ascii_case("localhost"))
 }

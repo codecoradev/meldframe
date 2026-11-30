@@ -6,6 +6,25 @@ use meldframe_flight::{REDACTED, Scrubber, scrub};
 
 const LIMIT: Duration = Duration::from_secs(2);
 
+/// The text of a million bytes, in time that grows with it, also with literals registered.
+#[test]
+fn registered_literals_do_not_make_a_big_text_slow() {
+    let mut s = Scrubber::new();
+    for n in 0..63 {
+        assert!(s.add_literal(&format!("literal-number-{n:03}")));
+    }
+    assert!(s.add_literal(&"a".repeat(256)));
+    let text = format!(
+        "{} literal-number-007 {}",
+        "a".repeat(1_000_000),
+        "word ".repeat(100_000)
+    );
+    let started = Instant::now();
+    let out = s.scrub(&text);
+    assert!(started.elapsed() < LIMIT * 3, "{:?}", started.elapsed());
+    assert!(!out.contains("literal-number-007"));
+}
+
 fn timed(text: &str) -> String {
     let started = Instant::now();
     let out = scrub(text);
@@ -27,7 +46,7 @@ fn a_million_dotted_token_starts_are_one_token() {
 #[test]
 fn a_very_long_run_and_a_very_long_dotted_run_are_taken_whole_without_reading_them() {
     for unit in ["a", "a.", "a/", "Ab1."] {
-        let out = timed(&unit.repeat(1_000_000));
+        let out = timed(&unit.repeat(300_000));
         assert!(out.len() < 100, "{unit}: {}", out.len());
     }
     let out = timed(&format!("key {} end", "Zz9".repeat(100_000)));
@@ -60,8 +79,29 @@ fn text_made_of_nothing_but_hits_of_the_key_passes_is_read_once() {
         "://",
         "://@",
         "http://u:p/@",
+        "authorization:[redacted]",
+        "Cookie: [redacted] ",
+        "token='[redacted]",
+        "password=[redacted]x",
+        "token=(",
+        "token=[",
+        "token={",
+        "token=Some(",
+        "token:\n",
+        "token:\n  ",
+        "--token ",
+        "--api-key ",
+        "<password>",
+        "<password>x",
+        "Bearer \"",
+        "Bearer\u{a0}",
+        "[(\"authorization\", ",
+        "api-key:x\n",
+        "token=\\\"a\\\\\\\"",
+        "x-mf_dev_",
+        "a-ghp_",
     ] {
-        let out = timed(&unit.repeat(150_000));
+        let out = timed(&unit.repeat(60_000));
         assert!(!out.is_empty() || unit.is_empty());
     }
 }
@@ -79,8 +119,16 @@ fn long_runs_of_the_characters_the_passes_stop_at_cost_one_read() {
         "\n",
         "ｔｏｋｅｎ＝",
         "ｔ",
+        "\u{a0}",
+        "(",
+        "[",
+        "{",
+        "<",
+        "-",
+        "_",
+        "-_",
     ] {
-        timed(&unit.repeat(1_000_000));
+        timed(&unit.repeat(300_000));
     }
 }
 

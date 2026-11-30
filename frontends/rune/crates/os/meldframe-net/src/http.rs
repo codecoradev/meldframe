@@ -3,27 +3,13 @@
 //! app layer reads a refusal, so the shell hands over the status and the text as they came.
 
 use crate::config::Config;
+use meldframe_net_core::{Answer, Method, NoAnswer};
 use std::time::Duration;
 
 /// How long one request may take, from the first byte sent to the last byte read.
 pub const TIMEOUT: Duration = Duration::from_secs(15);
 /// The most text of an answer the shell reads: a snapshot of a large file is a few megabytes.
 pub const MAX_ANSWER: u64 = 32 * 1024 * 1024;
-
-/// The verbs of the routes the shell calls.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Method {
-    Get,
-    Put,
-    Post,
-}
-
-/// A request that got no answer: the network failed, or the answer was not text within the bound.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct NoAnswer;
-
-/// The status and the text of an answer, not read.
-pub type Answer = (u16, String);
 
 #[derive(Debug, Clone)]
 pub struct Http {

@@ -93,9 +93,11 @@ fn span(text: &str, range: Range<usize>, plain: bool, out: &mut Vec<Range<usize>
     for piece in trimmed.split(['/', '.']) {
         if !piece.is_empty() {
             pieces += 1;
+            let end = at + piece.len();
             if shaped(piece, plain) {
-                let end = at + piece.len();
                 out.push(at..end + if end == range.end { pad(end) } else { 0 });
+            } else if let Some(p) = prefix_inside(piece) {
+                out.push(at + p..end + if end == range.end { pad(end) } else { 0 });
             }
         }
         at += piece.len() + 1;
@@ -103,6 +105,17 @@ fn span(text: &str, range: Range<usize>, plain: bool, out: &mut Vec<Range<usize>
     if plain && pieces > 1 && joined(trimmed) {
         out.push(start..end + if tail == 0 { pad(end) } else { 0 });
     }
+}
+
+/// Where a prefix of a credential starts inside a piece, after a `-` or a `_` (`x-mf_dev_...`, `my-ghp_...`), if one does.
+fn prefix_inside(piece: &str) -> Option<usize> {
+    let bytes = piece.as_bytes();
+    (1..bytes.len()).find(|&p| {
+        matches!(bytes[p - 1], b'-' | b'_')
+            && PREFIXES
+                .iter()
+                .any(|(prefix, min)| has_prefix(&piece[p..], prefix) && piece.len() - p >= *min)
+    })
 }
 
 fn has_prefix(s: &str, prefix: &str) -> bool {

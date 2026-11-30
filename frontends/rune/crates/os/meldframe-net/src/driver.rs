@@ -5,15 +5,14 @@
 //! (`packages/web-transport/src/shell.ts`) step for step.
 
 use crate::config::Config;
-use crate::frames::{Heard, hear};
-use crate::http::{Http, Method};
-use crate::load::{self, Problem};
-use crate::routes::{self, segment};
+use crate::http::Http;
+use crate::load;
 use crate::socket::{self, Event, Socket};
 use crate::{Output, Waker};
 use meldframe_app_model::state::Connection;
 use meldframe_app_model::wire::Wire;
 use meldframe_app_model::{Action, Effect, OutOp};
+use meldframe_net_core::{Heard, Method, PING_MS, Problem, TICK_MS, call, hear, op_body, ops_path};
 use meldframe_protocol::ClientMsg;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -21,11 +20,9 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 /// How often the app is told the time, so it can notice a silent connection or a stuck attempt.
-pub const TICK: Duration = Duration::from_secs(1);
+pub const TICK: Duration = Duration::from_millis(TICK_MS);
 /// The server drops a client it has not heard from within 45 s; a JSON ping keeps a quiet one alive.
-pub const PING: Duration = Duration::from_secs(15);
-/// The tool that applies a list of commands; the server registers it for every transport.
-const TOOL: &str = "apply_commands";
+pub const PING: Duration = Duration::from_millis(PING_MS);
 
 /// What reaches the driver.
 #[derive(Debug)]
@@ -231,7 +228,7 @@ impl Driver {
             | Effect::FinishRaster { .. }
             | Effect::FailCapture { .. } => {}
             other => {
-                if let Some(call) = routes::call(&self.config.file, &other) {
+                if let Some(call) = call(&self.config.file, &other) {
                     let (http, out) = (self.http.clone(), self.out.clone());
                     std::thread::spawn(move || {
                         let action = match http.call(call.method, &call.path, call.body.as_deref())
@@ -365,7 +362,7 @@ fn start_sender(
     out: Out,
     input: Sender<Input>,
 ) {
-    let path = format!("/v1/files/{}/tools/{TOOL}", segment(&config.file));
+    let path = ops_path(&config.file);
     let http = http.clone();
     std::thread::spawn(move || {
         for job in queued {
@@ -374,10 +371,7 @@ fn start_sender(
                 if epoch.load(Ordering::SeqCst) != job.epoch {
                     break;
                 }
-                let body = serde_json::json!({
-                    "ops": [{ "key": op.key, "command": op.command, "deps": op.deps }]
-                })
-                .to_string();
+                let body = op_body(&op);
                 match http.call(Method::Post, &path, Some(&body)) {
                     // The live event confirms an accepted op.
                     Ok((200, _)) => {}

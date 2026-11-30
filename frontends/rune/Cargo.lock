@@ -1834,11 +1834,22 @@ name = "meldframe-net"
 version = "0.0.0"
 dependencies = [
  "meldframe-app-model",
+ "meldframe-net-core",
  "meldframe-protocol",
  "serde",
  "serde_json",
  "tungstenite",
  "ureq",
+]
+
+[[package]]
+name = "meldframe-net-core"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app-model",
+ "meldframe-protocol",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

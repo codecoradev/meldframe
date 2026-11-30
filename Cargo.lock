@@ -1296,6 +1296,8 @@ dependencies = [
 name = "meldframe-flight"
 version = "0.0.0"
 dependencies = [
+ "meldframe-protocol",
+ "meldframe-text",
  "serde_json",
 ]
 
