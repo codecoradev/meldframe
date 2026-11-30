@@ -24,7 +24,9 @@ pub const MAX_FIRST_LINE: usize = 120;
 const FIRST_LINE_READ: usize = 16 * 1024;
 
 /// Where a panic happened, as the standard library gives it. The report keeps only a short form of `file` (see
-/// `report_path`: the path inside one of our own crates, else the file name), and never a directory a person chose.
+/// `report_path`: the path inside one of our own crates, else the file name). The part above the crate directory
+/// (a home directory, the directories of a build machine) is dropped, and a crate directory name is kept where the
+/// path has this repository's shape, so a crate is shown under the name its author gave it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Location {
     pub file: String,

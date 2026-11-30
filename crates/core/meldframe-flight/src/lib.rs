@@ -14,7 +14,8 @@
 //! [`Value::Untrusted`] of the newest entries to a marker that holds its length; only numbers, booleans, words of the
 //! program ([`Value::Code`]) and checked identifiers ([`Value::Id`]) are kept. A build for developers turns all three
 //! back on with one switch, a panic payload made with [`Payload::with_first_line`]; a signal or a lost GPU never keeps
-//! free text. The log of the run (`events.jsonl`) keeps the scrubbed text of an event, as before.
+//! free text. The log of the run (`events.jsonl`) keeps the scrubbed text of an event, as before. An identifier is kept
+//! as given, so it is never a name: a caller must not pass a file name, a person or a document title as a [`Value::Id`].
 //!
 //! The [`Scrubber`] is a best-effort filter behind that, not a proof. It is not promised to find: a secret that has no
 //! known prefix, no long mixed run of letters and digits and no secret-named key (`token`, `password`, ...) before it,
@@ -36,8 +37,9 @@
 //!   know); a build for developers may keep its scrubbed first line ([`Payload::with_first_line`]). The source path
 //!   keeps the crate directory and the path inside it (`meldframe-flight/src/foo/mod.rs`) only for a crate that has the
 //!   shape of this repository's own (`crates/<kind>/meldframe-*`, and the like, in `report_path`); any other path is
-//!   cut to the file name and the `src`, `tests`, `benches`, `examples` or `bin` directory it is in, so a home
-//!   directory, which names a person, is never in it.
+//!   cut to the file name and the `src`, `tests`, `benches`, `examples` or `bin` directory it is in. The part above the
+//!   crate directory (a home directory, the directories of a build machine) is dropped; a crate directory name is kept
+//!   where the path has this repository's shape, so a crate is shown under the name its author gave it.
 //! - [`plan_retention`]: which runs to delete before a new one starts (number and total size, oldest first).
 //!
 //! The next slices add the support bundle; the os crate

@@ -54,6 +54,8 @@ pub enum Value {
     Code(&'static str),
     /// An identifier the program was given (a file id, an actor). Kept only when it is at most [`MAX_ID`] ASCII characters of
     /// `A-Za-z0-9._:-` (`meldframe_protocol::valid_id`) and is not a secret by shape; otherwise it becomes `[id]`.
+    /// Never a name: an id that passes is kept as given, in a report too, so a caller must not pass a file name, the
+    /// name of a person or the title of a document as an id (`Q3-plan.fig` has the shape of one).
     Id(String),
     /// Text that came from outside (an error message of a library, a server's answer). Made safe with
     /// [`meldframe_text::label`], scrubbed and cut to [`MAX_TEXT`] characters. A node name or the text of a node is

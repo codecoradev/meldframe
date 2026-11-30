@@ -148,9 +148,10 @@ impl<S: Store> Flight<S> {
     /// [`MAX_REPORTS`] already.
     ///
     /// A log that cannot be appended to does not stop the report (the event is in the ring, and so in the report). An
-    /// error is a report that could not be written, and it uses up no slot. The newest entries it carries have their
-    /// free text replaced by its length, unless the kind is a panic whose payload keeps its first line
-    /// ([`crate::report::Payload::with_first_line`]).
+    /// error is a report that could not be written, and it uses up no slot; a caller that tries again logs the
+    /// report's own event once more, so the log and the ring hold it once for each try. The newest entries it
+    /// carries have their free text replaced by its length, unless the kind is a panic whose payload keeps its first
+    /// line ([`crate::report::Payload::with_first_line`]).
     ///
     /// This is not async-signal-safe: it formats text, builds JSON, allocates, does file I/O and needs `&mut self`.
     /// A signal handler must not call it (see [`ReportKind::Signal`]). A panic hook may, but it runs on the thread
