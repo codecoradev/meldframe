@@ -5,7 +5,8 @@
 //!
 //! It holds no editor rule (U2) and no platform code of its own beyond that: the view, the state and the tree dump are the
 //! desktop shell's, and the toolkit does the rest. What is not here: the connection to a server (the browser's WebSocket is
-//! E8.4.2), the layout panels, and the unsupported-browser pages (E8.4.3).
+//! E8.4.2) and the layout panels. The pages for a browser or a viewport the build is not for are plain files beside the page,
+//! checked before this crate's wasm is fetched (`web/support.js`, E8.4.3).
 
 pub mod scene;
 #[cfg(target_arch = "wasm32")]
