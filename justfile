@@ -63,6 +63,10 @@ web-rune-smoke:
 web-rune-support-test:
     node --test frontends/rune/apps/web-rune/scripts/support.test.mjs
 
+# Open the built Rune web app in Chromium under phone, tablet and Firefox user agent emulations and assert which page each gets and that a refused browser never asks for the wasm (needs Playwright on NODE_PATH and a build, see AGENTS.md)
+web-rune-support:
+    node frontends/rune/apps/web-rune/scripts/support.mjs
+
 # Build the wasm bridge for Node and drive it (the JSON boundary of the web client)
 wasm-smoke:
     bash tools/check-wasm.sh

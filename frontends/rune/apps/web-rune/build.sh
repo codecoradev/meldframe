@@ -53,6 +53,7 @@ rune_script="$(dirname "$rune_manifest")/../../scripts/web-build.sh"
 
 mkdir -p "$out"
 bash "$rune_script" meldframe-web-rune --out "$out" --no-html ${mode[@]+"${mode[@]}"}
-cp "$here/web/index.html" "$out/index.html"
+# The page, the support check it imports and the two refusal pages with their sheet (E8.4.3): every .html, .js and .css of web/.
+cp "$here"/web/*.html "$here"/web/*.js "$here"/web/*.css "$out/"
 cp "$scene" "$out/scene.json"
 echo "build.sh: $out ($(ls "$out" | tr '\n' ' '))"

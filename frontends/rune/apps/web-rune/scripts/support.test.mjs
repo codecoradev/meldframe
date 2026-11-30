@@ -6,6 +6,7 @@
 // repository, and a browser version that is not in the list is judged by its token, not by a table of versions.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { IGNORE_QUERY, NARROW_TOUCH_WIDTH, browserOf, check, classify, environmentOf, pageFor, wantsOverride } from '../web/support.js';
 
 const UA = {
@@ -195,4 +196,27 @@ test('environmentOf reads the window and survives a window that lacks a part', (
     // No matchMedia, no navigator fields: a plain desktop-like answer, and no throw.
     assert.deepEqual(environmentOf({ navigator: {}, innerWidth: 1000 }), { userAgent: '', maxTouchPoints: 0, viewportWidth: 1000, coarsePointer: false, canHover: true });
     assert.deepEqual(environmentOf({}), { userAgent: '', maxTouchPoints: 0, viewportWidth: 0, coarsePointer: false, canHover: true });
+});
+
+// The pages are plain files beside the check; these asserts keep their text and links in step with it without a browser
+// (scripts/support.mjs reads them in one).
+const pageText = (file) => readFileSync(new URL(`../web/${file}`, import.meta.url), 'utf8');
+
+test('each refusal page is a complete document that says it is a courtesy and links the way forward', () => {
+    for (const verdict of ['firefox', 'mobile']) {
+        const html = pageText(pageFor(verdict));
+        assert.match(html, /^<!doctype html>\n<html lang="en">/i, verdict);
+        assert.equal((html.match(/<h1>/g) ?? []).length, 1, verdict);
+        assert.equal(/<script/i.test(html), false, `${verdict}: no script`);
+        assert.equal(html.replace(/<!doctype html>/i, '').includes('!'), false, `${verdict}: no exclamation mark`);
+        assert.match(html, /courtesy, not a lock/, verdict);
+        assert.match(html, /decided by the server/, verdict);
+        assert.ok(html.includes(`<a href="./?${IGNORE_QUERY}">`), `${verdict}: the override link is the query of support.js`);
+        assert.ok(html.includes('<a href="../">'), `${verdict}: the standard web editor, by a relative link`);
+    }
+});
+
+test('the phone and tablet page states the width the check uses, and the Firefox page the stall of the spike', () => {
+    assert.ok(pageText('unsupported-mobile.html').includes(`${NARROW_TOUCH_WIDTH} px`));
+    assert.ok(pageText('unsupported-firefox.html').includes('about 430 ms'));
 });
