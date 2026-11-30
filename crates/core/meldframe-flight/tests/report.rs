@@ -244,19 +244,30 @@ fn the_build_fields_are_identifiers_and_a_hostile_one_is_marked() {
 }
 
 #[test]
-fn a_report_has_fixed_keys_and_no_free_text_but_the_first_line_when_asked() {
-    let mut f = flight(&[]);
-    f.event(Event::new(1, Kind::Error).with(
-        "why",
-        Value::untrusted("Bearer abcdefgh12345 in my node name"),
-    ))
-    .expect("event");
-    let (text, v) = report(&mut f, &ReportKind::Signal { number: 6 });
-    let mut keys: Vec<&String> = v.as_object().expect("object").keys().collect();
-    keys.sort();
-    assert_eq!(
-        keys,
-        ["build", "detail", "kind", "recent", "run", "schema", "tick"]
-    );
-    assert!(!text.contains("abcdefgh12345"));
+fn a_report_has_fixed_keys_and_no_free_text_unless_a_build_for_developers_asks() {
+    for text in [
+        "Bearer abcdefgh12345 in my node name",
+        "failed to open Q3 revenue plan.fig",
+    ] {
+        let mut f = flight(&[]);
+        f.event(Event::new(1, Kind::Error).with("why", Value::untrusted(text)))
+            .expect("event");
+        let (out, v) = report(&mut f, &ReportKind::Signal { number: 6 });
+        let mut keys: Vec<&String> = v.as_object().expect("object").keys().collect();
+        keys.sort();
+        assert_eq!(
+            keys,
+            ["build", "detail", "kind", "recent", "run", "schema", "tick"]
+        );
+        for word in [
+            "abcdefgh12345",
+            "node name",
+            "Q3",
+            "revenue",
+            ".fig",
+            "failed",
+        ] {
+            assert!(!out.contains(word), "{word} in {out}");
+        }
+    }
 }

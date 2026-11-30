@@ -82,8 +82,12 @@ impl Value {
         }
     }
 
-    fn json(&self) -> Json {
+    /// The JSON of the value; with `hide_text`, free text is replaced by a marker that holds its length only.
+    fn json(&self, hide_text: bool) -> Json {
         match self {
+            Value::Untrusted(s) | Value::Text(s) if hide_text => {
+                json!({"hidden": "text", "len": s.chars().count()})
+            }
             Value::Bool(b) => json!(b),
             Value::Int(n) => json!(n),
             Value::Count(n) => json!(n),
@@ -151,9 +155,22 @@ impl Event {
     }
 
     pub(crate) fn json(&self) -> Json {
+        self.to_json(false)
+    }
+
+    /// As [`Event::json`] with each free-text field replaced by a marker that holds its length, for a report; `None`
+    /// when the event has no free text (the two would be equal).
+    pub(crate) fn json_without_text(&self) -> Option<Json> {
+        self.fields
+            .iter()
+            .any(|(_, v)| matches!(v, Value::Untrusted(_) | Value::Text(_)))
+            .then(|| self.to_json(true))
+    }
+
+    fn to_json(&self, hide_text: bool) -> Json {
         let mut fields = serde_json::Map::new();
         for (key, value) in &self.fields {
-            fields.insert((*key).to_owned(), value.json());
+            fields.insert((*key).to_owned(), value.json(hide_text));
         }
         json!({"t": "event", "tick": self.tick, "kind": self.kind.name(), "fields": fields})
     }

@@ -69,7 +69,9 @@ impl Payload {
     }
 
     /// As [`Payload::hidden`], and the first line of `text` too, to be scrubbed and cut to [`MAX_FIRST_LINE`] characters
-    /// when the report is written. Only for a build whose users know that a message can hold content of a file.
+    /// when the report is written. This is the one switch for a build for developers: it also keeps the name of the
+    /// thread and the free text of the entries the report carries, which are hidden otherwise. Only for a build whose
+    /// people know that a message can hold content of a file.
     pub fn with_first_line(class: PayloadClass, text: &str) -> Self {
         let line = text.lines().next().unwrap_or("");
         Self {
@@ -133,6 +135,12 @@ impl ReportKind {
         }
     }
 
+    /// True when the report keeps free text: a panic whose payload keeps its first line, which a build for developers
+    /// asks for. Every other report hides the free text of the entries it carries.
+    pub(crate) fn keeps_text(&self) -> bool {
+        matches!(self, ReportKind::Panic { payload, .. } if payload.keeps_text())
+    }
+
     pub(crate) fn detail(&self, scrubber: &Scrubber) -> Json {
         match self {
             ReportKind::Panic {
@@ -146,11 +154,24 @@ impl ReportKind {
                     "line": l.line,
                     "column": l.column,
                 })),
-                "thread": thread.as_deref().map(|t| safe_text(t, scrubber, MAX_TEXT)),
+                "thread": thread.as_deref().map(|t| thread_json(t, payload.keeps_text(), scrubber)),
             }),
             ReportKind::Signal { number } => json!({"number": number}),
             ReportKind::GpuLost { reason } => json!({"reason": reason}),
         }
+    }
+}
+
+/// The thread of a panic: `"main"` for the thread named `main`, `"other"` for any other name, and the scrubbed name
+/// only when `keep` is set. A thread is named by program code, but a name can be built from what a person typed (the
+/// file an export worker is working on), so by default it is a class and not text.
+fn thread_json(name: &str, keep: bool, scrubber: &Scrubber) -> Json {
+    if keep {
+        json!(safe_text(name, scrubber, MAX_TEXT))
+    } else if name == "main" {
+        json!("main")
+    } else {
+        json!("other")
     }
 }
 

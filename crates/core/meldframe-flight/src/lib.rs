@@ -9,6 +9,13 @@
 //! words of the program, checked identifiers), and the one place free text can enter is `Value::Untrusted`, which is
 //! made safe, scrubbed and cut to a short length. A node name or the text of a design is not an input of this crate.
 //!
+//! A report goes further, because it is the file a person sends: by default it carries no free text at all. The
+//! message of a panic is reduced to its class and length, the name of a thread to `main` or `other`, and each
+//! [`Value::Untrusted`] of the newest entries to a marker that holds its length; only numbers, booleans, words of the
+//! program ([`Value::Code`]) and checked identifiers ([`Value::Id`]) are kept. A build for developers turns all three
+//! back on with one switch, a panic payload made with [`Payload::with_first_line`]; a signal or a lost GPU never keeps
+//! free text. The log of the run (`events.jsonl`) keeps the scrubbed text of an event, as before.
+//!
 //! The [`Scrubber`] is a best-effort filter behind that, not a proof. It is not promised to find: a secret that has no
 //! known prefix, no long mixed run of letters and digits and no secret-named key (`token`, `password`, ...) before it,
 //! such as a short password inside a sentence; an unquoted value that contains a delimiter (a comma inside it ends it
