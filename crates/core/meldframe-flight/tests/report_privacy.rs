@@ -172,3 +172,22 @@ fn a_build_for_developers_keeps_the_thread_name_scrubbed() {
     assert!(name.starts_with("worker"), "{name}");
     assert!(!text.contains("abcdefgh12345") && !text.contains('\u{202e}'));
 }
+
+#[test]
+fn the_first_line_kept_is_the_first_line_and_nothing_after_it() {
+    let mut f = flight();
+    let kind = panic_kind(
+        Payload::with_first_line(PayloadClass::String, "boom\nsecond secret line"),
+        None,
+    );
+    let (text, v) = report(&mut f, &kind);
+    assert_eq!(v["detail"]["payload"]["firstLine"], "boom");
+    assert_eq!(
+        v["detail"]["payload"]["len"],
+        "boom\nsecond secret line".len()
+    );
+    assert!(
+        !text.contains("second") && !text.contains("secret"),
+        "{text}"
+    );
+}

@@ -191,8 +191,8 @@ fn a_report_never_names_a_home_directory() {
     ] {
         let (text, v) = report(&mut flight(&[]), &hidden("x", path, None));
         assert_eq!(v["detail"]["location"]["file"], shown, "{path}");
-        for user in ["alice", "bob", "carol", "Users", "home"] {
-            assert!(!text.contains(user), "{user} in {text} for {path}");
+        for person in ["alice", "bob", "carol", "Users", "home"] {
+            assert!(!text.contains(person), "{person} in {text} for {path}");
         }
     }
 }
