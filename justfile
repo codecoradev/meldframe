@@ -55,6 +55,11 @@ web-rune:
     @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
     node frontends/rune/apps/web-rune/scripts/serve.mjs
 
+# Serve the Rune web app with `/v1` of the dev server on its port (127.0.0.1:8091, the token of .dev-token is added to what is forwarded; needs `just dev` on 8080). `?live=1` on the page connects
+web-rune-live:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    node frontends/rune/apps/web-rune/scripts/proxy.mjs
+
 # Open the built Rune web app in Chromium and assert its element tree (needs Playwright on NODE_PATH, see AGENTS.md)
 web-rune-smoke:
     node frontends/rune/apps/web-rune/scripts/smoke.mjs

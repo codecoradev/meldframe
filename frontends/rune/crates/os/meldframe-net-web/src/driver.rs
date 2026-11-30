@@ -45,6 +45,7 @@ impl WebNet {
         #[cfg(target_arch = "wasm32")]
         {
             let gen_id = NEXT_ID.fetch_add(1, Ordering::SeqCst);
+            web_sys::console::warn_1(&"NET: WebNet::start".into());
             crate::machine::start(gen_id, config, wake);
             WebNet { gen_id, last: None }
         }

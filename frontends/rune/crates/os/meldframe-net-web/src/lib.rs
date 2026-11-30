@@ -48,3 +48,23 @@ pub type Waker = std::sync::Arc<dyn Fn() + Send + Sync>;
 /// the shell code that names the type is one code on both targets.
 #[cfg(not(target_arch = "wasm32"))]
 pub type Waker = std::sync::Arc<dyn Fn() + Send + Sync>;
+
+/// A number no earlier run of this page used: the load time of the page in milliseconds with its
+/// sub-millisecond remainder. The app layer starts its keys and node ids from it, so two pages
+/// opened in the same second still disagree. Outside `wasm32` it is the process time.
+pub fn session_seed() -> u64 {
+    #[cfg(target_arch = "wasm32")]
+    {
+        let now = js_sys::Date::now();
+        let ms = now as u64;
+        let frac = (now * 1000.0) as u64;
+        ms ^ (frac << 13)
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos() as u64)
+            .unwrap_or(1)
+    }
+}

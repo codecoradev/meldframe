@@ -10,6 +10,7 @@ use std::sync::atomic::Ordering;
 
 /// The loop: one cycle per wake or timer, for as long as the half is not dropped or replaced.
 pub(super) async fn run(gen_id: u64) {
+    web_sys::console::warn_1(&"NET: loop up".into());
     loop {
         let prepared = with(gen_id, |m| (m.prepare(), m.stopped));
         let Some((cycle, true)) = prepared else {

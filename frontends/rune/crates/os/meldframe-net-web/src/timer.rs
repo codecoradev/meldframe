@@ -7,9 +7,36 @@ use std::rc::Rc;
 use wasm_bindgen::JsCast;
 use wasm_bindgen::prelude::Closure;
 
-/// The wall clock in milliseconds, the way the app layer's stamps read (`Date.now`).
+/// The wall clock in milliseconds, the way the app layer's stamps read (`Date.now`). The native
+/// clock (`std::time`) panics on wasm32, so the machine keeps [`Moment`]s, not `Instant`s.
 pub fn now_ms() -> u64 {
     js_sys::Date::now() as u64
+}
+
+/// A point of the machine's clock: the wall clock in milliseconds.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub struct Moment(u64);
+
+impl Moment {
+    /// Now.
+    pub fn now() -> Moment {
+        Moment(now_ms())
+    }
+
+    /// `now + ms`.
+    pub fn after(ms: u64) -> Moment {
+        Moment(now_ms().saturating_add(ms))
+    }
+
+    /// How far it is from now (`0` when it is due or past).
+    pub fn ms_until(self) -> u64 {
+        now_ms().saturating_sub(self.0)
+    }
+
+    /// Whether it is due (now or past).
+    pub fn is_due(self) -> bool {
+        now_ms() >= self.0
+    }
 }
 
 /// The loop's sleep: `setTimeout` that the next `wake_now` cuts short. Clones share one wake flag,

@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-web-rune"
-description = "The Rune front end in the browser (E8.4.1, first slice): the shell of the desktop skeleton built for wasm32, reading a scene file served beside the page. No server connection yet."
+description = "The Rune front end in the browser (E8.4.1 and E8.4.2, slice 3): the shell of the desktop skeleton built for wasm32, on a scene file served beside the page or live over the browser WebSocket through meldframe-net-web."
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
@@ -19,6 +19,7 @@ workspace = true
 [dependencies]
 rune = { workspace = true }
 meldframe-desktop = { path = "../desktop" }
+meldframe-net-web = { path = "../../crates/os/meldframe-net-web" }
 meldframe-protocol = { path = "../../../../crates/core/meldframe-protocol" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -29,3 +30,4 @@ serde_json = "1"
 rune = { workspace = true, features = ["webgl"] }
 wasm-bindgen = "0.2"
 js-sys = "0.3"
+web-sys = { version = "0.3", features = ["Window", "Location"] }
