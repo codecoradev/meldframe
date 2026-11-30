@@ -43,12 +43,13 @@ export function browserOf(userAgent) {
     // Every browser on iOS is WebKit, whatever its name (FxiOS is Firefox for iOS, CriOS Chrome for iOS): the version is iOS's.
     const ios = /\b(?:iPhone|iPad|iPod)\b[^)]*\bOS (\d+)/.exec(ua);
     if (ios) return { name: 'webkit', version: Number(ios[1]) };
-    const firefox = /\bFirefox\/(\d+)/.exec(ua);
-    if (firefox && !NOT_FIREFOX.test(ua)) return { name: 'firefox', version: Number(firefox[1]) };
     // Chrome, Edge (Edg/), Opera (OPR/), Chromium itself and headless Chrome (HeadlessChrome/, what test tools send) all carry
     // Chrome/ or Chromium/, so there is no word boundary before the name.
     const chromium = /(?:Chrome|Chromium)\/(\d+)/.exec(ua);
     if (chromium) return { name: 'chromium', version: Number(chromium[1]) };
+    // After Chromium: Gecko never sends Chrome/, so a string with both is a Chromium browser that carries a Firefox token.
+    const firefox = /\bFirefox\/(\d+)/.exec(ua);
+    if (firefox && !NOT_FIREFOX.test(ua)) return { name: 'firefox', version: Number(firefox[1]) };
     const safari = /\bVersion\/(\d+)[^]*\bSafari\//.exec(ua);
     if (safari) return { name: 'webkit', version: Number(safari[1]) };
     return { name: 'unknown', version: null };

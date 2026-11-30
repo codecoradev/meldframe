@@ -148,6 +148,12 @@ test('Firefox on a wide touch-primary viewport is still Firefox, on a narrow one
     assert.equal(classify(touch(UA.firefox141, 1024)).verdict, 'mobile');
 });
 
+test('a user agent with both a Chrome and a Firefox token is judged Chromium: Gecko never sends Chrome/', () => {
+    const both = 'Mozilla/5.0 (X11; Linux x86_64; rv:141.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36 Firefox/141.0';
+    assert.deepEqual(browserOf(both), { name: 'chromium', version: 130 });
+    assert.equal(classify(desktop(both)).verdict, 'supported');
+});
+
 test('browserOf reads the engine token and the major version', () => {
     assert.deepEqual(browserOf(UA.chromeAndroid), { name: 'chromium', version: 130 });
     assert.deepEqual(browserOf(UA.firefox141), { name: 'firefox', version: 141 });
