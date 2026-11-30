@@ -34,7 +34,32 @@ export function readReason(body) {
     return reason;
 }
 
-const percent = (n) => `${n.toFixed(2)}%`;
+// Four decimals: at the edge of the limit a failing +1 byte must not print as "5.00%".
+const percent = (n) => `${n.toFixed(4)}%`;
+
+const VALUE_FLAGS = ['--dir', '--base-ref', '--body-file', '--measured'];
+const BOOLEAN_FLAGS = ['--update'];
+
+/**
+ * Read the command line strictly, so that a typo cannot turn a check off: an unknown flag, a value flag with no value or an
+ * empty one, and a stray word all return `{ error }` (the caller exits 2). Returns `{ options }` with a Map of the value flags
+ * given and a Set of the boolean flags.
+ */
+export function parseArgs(argv) {
+    const values = new Map();
+    const flags = new Set();
+    for (let i = 0; i < argv.length; i += 1) {
+        const a = argv[i];
+        if (BOOLEAN_FLAGS.includes(a)) flags.add(a);
+        else if (VALUE_FLAGS.includes(a)) {
+            const v = argv[i + 1];
+            if (v === undefined || v === '' || VALUE_FLAGS.includes(v) || BOOLEAN_FLAGS.includes(v)) return { error: `${a} needs a value` };
+            values.set(a, v);
+            i += 1;
+        } else return { error: `unknown argument ${JSON.stringify(a)} (flags: ${[...VALUE_FLAGS, ...BOOLEAN_FLAGS].join(', ')})` };
+    }
+    return { options: { values, flags } };
+}
 
 /**
  * Judge one measurement.
@@ -73,11 +98,11 @@ export function judge({ measured, base, head, reason }) {
         // Integer arithmetic at the edge: exactly 5% passes, a byte more fails.
         if (measured * 100 > base.baselineBytes * (100 + GROWTH_LIMIT_PERCENT)) {
             needsReason = true;
-            failures.push(`the wasm grew ${percent(growthPercent)} over the baseline of the base (${base.baselineBytes} to ${measured} bytes), more than ${GROWTH_LIMIT_PERCENT}%: the pull request description needs a line "Size growth: <why>" (at least ${REASON_MIN_CHARS} characters).`);
+            failures.push(`the wasm grew ${percent(growthPercent)} over the baseline of the base (${base.baselineBytes} to ${measured} bytes), more than ${GROWTH_LIMIT_PERCENT}%: the pull request description needs a line that starts with "Size growth:" and gives the reason (at least ${REASON_MIN_CHARS} characters, on that one line: a list item, bold text or a reason wrapped onto the next line does not count).`);
         }
         if (head && head.baselineBytes > base.baselineBytes) {
             needsReason = true;
-            failures.push(`the baseline in the pull request (${head.baselineBytes}) is higher than the one of the base (${base.baselineBytes}): raising it needs a line "Size growth: <why>" in the description, so that the baseline cannot creep up.`);
+            failures.push(`the baseline in the pull request (${head.baselineBytes}) is higher than the one of the base (${base.baselineBytes}): raising it needs a line that starts with "Size growth:" and gives the reason in the description (a list item, bold text or a wrapped line does not count), so that the baseline cannot creep up.`);
         }
     } else {
         notes.push('no baseline on the base: the growth is not checked (the first pull request that adds size-budget.json)');

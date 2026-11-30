@@ -6,8 +6,8 @@
 # - It has to build: the release build with Rune's size profile (thin LTO, one codegen unit) shares no artifacts with the `rune`
 #   job of ci.yml, which lints and tests in the dev profile and takes 1.5 to 2.5 minutes with a warm cache. A new job of its own keeps
 #   that job and the required `checks` as fast as they are.
-# - It runs only when a pull request changes `frontends/rune/` (29 of 225 commits to develop since 26 Nov) and not for `crates/`
-#   (139 of 225): a change to a core crate that Rune links is caught by the `rune-size` job of nightly.yml, a day later, against
+# - It runs only when a pull request changes `frontends/rune/` (29 of the 219 commits on develop at 9f0de52b dated 26 Nov or later touch it)
+#   and not for `crates/` (137 of those 219 touch it): a change to a core crate that Rune links is caught by the `rune-size` job of nightly.yml, a day later, against
 #   the committed baseline. Add a path here when a pull request moves the size through a crate outside frontends/rune.
 # - The reason line has to be read from the description, so `edited` is in the trigger list (ci.yml has no `edited`: an edit would
 #   rerun every job). An edit that did not change the body, or a push to another path, does not start it (the job's `if` and `paths`).
@@ -28,8 +28,10 @@ on:
 permissions:
   contents: read
 
+# A newer push or body edit cancels the build in progress. A title-only edit (or an edit that left the body alone) starts a run that the
+# job's `if` skips, and it is put in a group of its own so that it cannot cancel a running build.
 concurrency:
-  group: rune-size-${{ github.event.pull_request.number || github.ref }}
+  group: rune-size-${{ github.event.pull_request.number || github.ref }}-${{ (github.event.action == 'edited' && github.event.changes.body == null) && 'noop' || 'build' }}
   cancel-in-progress: true
 
 env:

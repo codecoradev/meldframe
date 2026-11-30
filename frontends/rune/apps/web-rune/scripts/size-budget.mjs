@@ -10,24 +10,26 @@
 //     --body-file FILE   the pull request description, for the reason line; the PR_BODY environment variable is the other way
 //     --update           write the measured size into size-budget.json as the new baseline (after an accepted size), and stop
 //     --measured BYTES   use this size and do not read a build (for a dry run of the rules)
-// Exit 0 when the check passes, 1 when it fails, 2 on a usage error. Nothing here needs the network or a browser.
+// Exit 0 when the check passes, 1 when it fails, 2 on a usage error (an unknown flag, a flag with no value or an empty one: a
+// typo never turns the check off). Nothing here needs the network or a browser.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gzipBytes, judge, readReason } from './size-budget-lib.mjs';
+import { gzipBytes, judge, parseArgs, readReason } from './size-budget-lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const app = join(here, '..');
 const repo = join(app, '../../../..');
 const budgetFile = join(app, 'size-budget.json');
-const args = process.argv.slice(2);
-const flag = (name) => args.includes(name);
-const arg = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const usage = (message) => {
     console.error(`size-budget: ${message}`);
     process.exit(2);
 };
+const parsed = parseArgs(process.argv.slice(2));
+if (parsed.error) usage(parsed.error);
+const flag = (name) => parsed.options.flags.has(name);
+const arg = (name, fallback) => (parsed.options.values.has(name) ? parsed.options.values.get(name) : fallback);
 
 const parse = (text, where) => {
     let data;
