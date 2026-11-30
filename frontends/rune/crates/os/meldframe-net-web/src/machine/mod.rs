@@ -308,6 +308,14 @@ impl Machine {
                 }
             });
             self.socket = Socket::open(&self.config, after, id, tell);
+            if self.socket.is_none() {
+                // The browser refused to make the socket (its constructor threw): that is the
+                // failure the native driver tells with `Event::Failed`, a problem and a lost
+                // connection, so the app backs off and tries again. Ignored, the page stayed at
+                // "Connecting" for ever.
+                self.problem(Some(Problem::Server { status: 0 }));
+                self.socket_lost = true;
+            }
         }
         if self.socket_lost {
             self.socket_lost = false;
