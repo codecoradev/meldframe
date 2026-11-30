@@ -12,7 +12,8 @@ impl TextSocket for Socket {
         self.send(text)
     }
 }
-use crate::timer::{Moment, Sleeper, now_ms};
+use crate::clock::Moment;
+use crate::timer::{Sleeper, now_ms};
 use meldframe_app_model::state::Connection;
 use meldframe_app_model::wire::Wire;
 use meldframe_app_model::{Action, Effect, OutOp};
@@ -163,7 +164,7 @@ impl Machine {
             last_sub: None,
             sub_id: 0,
             waits: meldframe_net_core::Waits::new(),
-            next_tick: Moment::after(TICK_MS),
+            next_tick: Moment::after_ms(TICK_MS),
             next_ping: None,
             pending_open: None,
             socket_lost: false,
@@ -244,10 +245,10 @@ impl Machine {
                 // any more.
                 self.drop_socket();
                 self.waits
-                    .later(after_ms, Later::Reconnect, Moment::after);
+                    .later(after_ms, Later::Reconnect, Moment::after_ms);
             }
             Effect::WakeAfter { after_ms } => {
-                self.waits.later(after_ms, Later::Tick, Moment::after)
+                self.waits.later(after_ms, Later::Tick, Moment::after_ms)
             }
             // Nothing in this shell draws a PNG or answers a capture request (it never says it
             // can), and the views redraw from the state.
@@ -285,7 +286,7 @@ impl Machine {
         self.drop_socket();
         self.id += 1;
         self.pending_open = Some(after_seq);
-        self.next_ping = Some(Moment::after(PING_MS));
+        self.next_ping = Some(Moment::after_ms(PING_MS));
     }
 
     /// Open the socket a subscribe asked for, or perform the loss a socket reported.
@@ -418,11 +419,11 @@ impl Machine {
             });
         }
         if self.next_tick.is_due() {
-            self.next_tick = Moment::after(TICK_MS);
+            self.next_tick = Moment::after_ms(TICK_MS);
             self.action(Action::Tick { now_ms: now_ms() });
         }
         if self.next_ping.is_some_and(|t| t.is_due()) {
-            self.next_ping = Some(Moment::after(PING_MS));
+            self.next_ping = Some(Moment::after_ms(PING_MS));
             if !send_on(self.socket.as_ref(), &ClientMsg::Ping {}) {
                 self.lost();
             }

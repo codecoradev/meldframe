@@ -2,6 +2,7 @@
 //! the one [`Sleeper`] the loop sleeps on (a wake ends the sleep at once, so an op the shell sends
 //! mid-tick never waits out the tick). The native half has `recv_timeout` for the same job.
 
+use crate::clock::Moment;
 use std::cell::RefCell;
 use std::rc::Rc;
 use wasm_bindgen::JsCast;
@@ -13,29 +14,27 @@ pub fn now_ms() -> u64 {
     js_sys::Date::now() as u64
 }
 
-/// A point of the machine's clock: the wall clock in milliseconds.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-pub struct Moment(u64);
-
+/// `Moment` (see `clock.rs`) read against the browser's clock: the rest of the machine says "in
+/// 5 s", "how long to wait" and "is it due" and does not handle `now` itself.
 impl Moment {
     /// Now.
     pub fn now() -> Moment {
-        Moment(now_ms())
+        Moment::at(now_ms())
     }
 
     /// `now + ms`.
-    pub fn after(ms: u64) -> Moment {
-        Moment(now_ms().saturating_add(ms))
+    pub fn after_ms(ms: u64) -> Moment {
+        Moment::after(now_ms(), ms)
     }
 
     /// How far it is from now (`0` when it is due or past).
     pub fn ms_until(self) -> u64 {
-        crate::clock::ms_until(self.0, now_ms())
+        self.until(now_ms())
     }
 
     /// Whether it is due (now or past).
     pub fn is_due(self) -> bool {
-        now_ms() >= self.0
+        self.due_at(now_ms())
     }
 }
 
