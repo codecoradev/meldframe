@@ -85,8 +85,6 @@ pub(crate) struct Machine {
     waits: meldframe_net_core::Waits<Moment, Later>,
     next_tick: Moment,
     next_ping: Option<Moment>,
-    /// The cursor of a `Subscribe` that waits for the load to finish.
-    load_after: Option<u64>,
     /// The cursor of a socket the next settle opens (after the awaits of its cycle).
     pending_open: Option<u64>,
     /// A socket said `Closed` or `Failed`: the next settle performs the loss.
@@ -167,7 +165,6 @@ impl Machine {
             waits: meldframe_net_core::Waits::new(),
             next_tick: Moment::after(TICK_MS),
             next_ping: None,
-            load_after: None,
             pending_open: None,
             socket_lost: false,
             stopped: false,
@@ -246,7 +243,8 @@ impl Machine {
                 // The app has taken the connection down: whatever socket there was is not trusted
                 // any more.
                 self.drop_socket();
-                self.waits.later(after_ms, Later::Reconnect, Moment::after);
+                self.waits
+                    .later(after_ms, Later::Reconnect, Moment::after);
             }
             Effect::WakeAfter { after_ms } => {
                 self.waits.later(after_ms, Later::Tick, Moment::after)
@@ -265,12 +263,12 @@ impl Machine {
         }
     }
 
-    /// A `Subscribe`: load the file first on a half that has not, resubscribe on the socket that
-    /// is open, and open a new socket otherwise (the cursor of the load is the cursor of the
-    /// subscribe, and the socket opens from it).
+    /// A `Subscribe`: load the file first on a half that has not (as the native driver does: the
+    /// load opens no socket, its `Reload` makes the app subscribe again, from the cursor of the
+    /// file it then holds), resubscribe on the socket that is open, and open a new socket
+    /// otherwise.
     fn subscribe(&mut self, cycle: &mut Cycle, after_seq: u64) {
         if !self.loaded {
-            self.load_after = Some(after_seq);
             cycle.load = true;
             return;
         }
@@ -353,15 +351,10 @@ impl Machine {
     /// the server. A failure is told as a problem and as a lost connection, so the app's own
     /// backoff decides when to try again (its next `Subscribe` loads the file first).
     fn loaded_answer(&mut self, answer: Result<(u16, String), NoAnswer>) {
-        let after = self.load_after.take();
         let outcome = of_load(answer, now_ms());
-        if outcome.loaded {
-            self.loaded = true;
-            // The first load opens no socket: its `Reload` makes the app ask for one from the
-            // cursor of the file it now holds. A `Subscribe` that waited for the load gave its
-            // own cursor.
-            self.pending_open = after;
-        }
+        // A load opens no socket, whichever asked for it: its `Reload` makes the app subscribe
+        // from the cursor of the file it now holds, and that `Subscribe` opens the one socket.
+        self.loaded |= outcome.loaded;
         self.problem(outcome.problem);
         for action in outcome.actions {
             self.action(action);
