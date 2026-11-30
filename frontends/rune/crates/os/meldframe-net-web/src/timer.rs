@@ -1,8 +1,8 @@
-//! Time in the browser: the wall clock (`Date.now`) the app layer's stamps are written with, and
-//! the one [`Sleeper`] the loop sleeps on (a wake ends the sleep at once, so an op the shell sends
+//! Time in the browser: the wall clock (`Date.now`) the app layer's stamps are written with, the
+//! monotonic clock (`performance.now`) the machine's own timers run on, and the one [`Sleeper`] the loop sleeps on (a wake ends the sleep at once, so an op the shell sends
 //! mid-tick never waits out the tick). The native half has `recv_timeout` for the same job.
 
-use crate::clock::Moment;
+use crate::clock::{Moment, whole_ms};
 use std::cell::RefCell;
 use std::rc::Rc;
 use wasm_bindgen::JsCast;
@@ -11,7 +11,25 @@ use wasm_bindgen::prelude::Closure;
 /// The wall clock in milliseconds, the way the app layer's stamps read (`Date.now`). The native
 /// clock (`std::time`) panics on wasm32, so the machine keeps [`Moment`]s, not `Instant`s.
 pub fn now_ms() -> u64 {
-    js_sys::Date::now() as u64
+    whole_ms(js_sys::Date::now())
+}
+
+/// Milliseconds on a clock that never goes back: `performance.now()`, which a person or an NTP
+/// step cannot move, where the page has it, and the wall clock where it has not. The machine's
+/// timers (the tick, the ping, a backoff) are moments of this clock: on the wall clock a step back
+/// of an hour left every timer due an hour later. Only moments of this clock are compared with
+/// each other; it counts from the page's start, so it is not a time to show or to send.
+fn monotonic_ms() -> u64 {
+    let performance = js_sys::Reflect::get(&js_sys::global(), &"performance".into()).ok();
+    let now = performance.and_then(|performance| {
+        let now = js_sys::Reflect::get(&performance, &"now".into()).ok()?;
+        now.dyn_into::<js_sys::Function>()
+            .ok()?
+            .call0(&performance)
+            .ok()?
+            .as_f64()
+    });
+    now.map_or_else(now_ms, whole_ms)
 }
 
 /// `Moment` (see `clock.rs`) read against the browser's clock: the rest of the machine says "in
@@ -19,22 +37,22 @@ pub fn now_ms() -> u64 {
 impl Moment {
     /// Now.
     pub fn now() -> Moment {
-        Moment::at(now_ms())
+        Moment::at(monotonic_ms())
     }
 
     /// `now + ms`.
     pub fn after_ms(ms: u64) -> Moment {
-        Moment::after(now_ms(), ms)
+        Moment::after(monotonic_ms(), ms)
     }
 
     /// How far it is from now (`0` when it is due or past).
     pub fn ms_until(self) -> u64 {
-        self.until(now_ms())
+        self.until(monotonic_ms())
     }
 
     /// Whether it is due (now or past).
     pub fn is_due(self) -> bool {
-        self.due_at(now_ms())
+        self.due_at(monotonic_ms())
     }
 }
 
