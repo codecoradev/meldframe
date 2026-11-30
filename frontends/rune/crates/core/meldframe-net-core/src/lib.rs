@@ -12,7 +12,7 @@ mod routes;
 mod steps;
 
 pub use frames::{Heard, hear};
-pub use load::{Loaded, Problem, of_answer};
+pub use load::{LoadOutcome, Loaded, Problem, of_answer, of_load};
 pub use paths::{TOOL, live_path, op_body, ops_path, segment, snapshot_path};
 pub use request::{Answer, Method, NoAnswer};
 pub use routes::{Call, call};

@@ -12,10 +12,14 @@ use std::sync::atomic::Ordering;
 pub(super) async fn run(gen_id: u64) {
     loop {
         let prepared = with(gen_id, |m| (m.prepare(), m.stopped));
-        let Some((cycle, true)) = prepared else {
+        // `None`: the half is gone (the slot is another's or empty), the loop ends without it.
+        let Some((cycle, stopped)) = prepared else {
             break;
         };
-        perform(gen_id, cycle).await;
+        // A dropped half asks for nothing more: `settle` closes its socket and ends the loop.
+        if !stopped {
+            perform(gen_id, cycle).await;
+        }
         // `None` of `settle` (the half is dropped) and `None` of `with` (the slot is gone) both
         // end the loop.
         let Some(Some(sleep)) = with(gen_id, |m| m.settle()) else {

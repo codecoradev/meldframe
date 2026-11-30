@@ -1,6 +1,6 @@
 //! The network half of the native shell: connecting to a development server, starting its threads and handing what they bring to
-//! the app layer. It is native only (`meldframe-net` uses blocking sockets and threads); the browser build has no counterpart
-//! until E8.4.2, which brings the browser's WebSocket.
+//! the app layer. It is native only (`meldframe-net` uses blocking sockets and threads); the browser's counterpart is
+//! `link_web.rs`, over `meldframe-net-web`.
 
 use crate::{Notice, State};
 use meldframe_app::{App, Effect};
@@ -28,6 +28,7 @@ impl State {
 
     /// The server of the environment (`MELDFRAME_SERVER`, `MELDFRAME_FILE`, `MELDFRAME_ACTOR`, and the token of
     /// `MELDFRAME_TOKEN` or `.dev-token`), or an offline window that says why there is none.
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn from_environment() -> State {
         match Config::from_process() {
             Ok(config) => State::connect(config),
@@ -39,6 +40,7 @@ impl State {
     }
 
     /// Hand the effects of the app to the network half, or keep them when there is none.
+    #[cfg(not(target_arch = "wasm32"))]
     pub(crate) fn carry(&mut self, effects: Vec<Effect>) {
         match &mut self.net {
             Some(net) => net.sync(effects, &self.app.state().connection),

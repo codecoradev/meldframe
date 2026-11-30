@@ -9,8 +9,10 @@
 //! [`State::outbox`], which the headless tests read.
 //!
 //! The same shell builds for the browser (`apps/web-rune`, E8.4.1): the network half (`meldframe-net`, blocking sockets and
-//! threads) is native only, so for `wasm32` the config, the socket and what they bring are left out and a state has the
-//! scene it was given and the notice that this build has no server. The view, the state and the tree dump are the same code.
+//! threads) is native only, so for `wasm32` it is left out. A state made with [`State::standalone`] has the scene it was given
+//! and the notice that it has no server (the scene page); one made with `State::connect_web` (`link_web.rs`, E8.4.2) starts the
+//! browser half, `meldframe-net-web`, over `fetch` and the browser's WebSocket. The view, the state and the tree dump are the
+//! same code.
 //!
 //! What is not done: no window was opened on macOS, the token is not in the system keychain, and a file that diverged from the
 //! server's events halts the app and is not loaded again.
@@ -19,12 +21,16 @@
 pub mod headless;
 #[cfg(not(target_arch = "wasm32"))]
 mod link;
+#[cfg(target_arch = "wasm32")]
+mod link_web;
 pub mod tree;
 
 use canvas_ui_rune::SceneShape;
 use meldframe_app::{Action, App, Connection, Direction, Effect, LoadError};
 #[cfg(not(target_arch = "wasm32"))]
-use meldframe_net::{Config, ConfigError, Net, Problem};
+use meldframe_net::{Config, ConfigError, Net as NativeNet, Problem};
+#[cfg(target_arch = "wasm32")]
+use meldframe_net_web::{Problem, WebNet as Net};
 use meldframe_protocol::Node;
 use meldframe_ui_rune::{BAR_HEIGHT, button, colours, space, status_line};
 use rune::{AppSpec, Cx, El, col, row};
@@ -41,8 +47,7 @@ pub enum Notice {
     /// No usable address, token or file name in the environment.
     #[cfg(not(target_arch = "wasm32"))]
     Config(ConfigError),
-    /// The network half could not load the file or open the socket.
-    #[cfg(not(target_arch = "wasm32"))]
+    /// The network half could not load the file or open the socket (the words are the two halves').
     Net(Problem),
     /// The build has no way to reach a server: the browser build of E8.4.1 reads a file served beside the page.
     Standalone,
@@ -53,13 +58,10 @@ impl Notice {
         match self {
             #[cfg(not(target_arch = "wasm32"))]
             Notice::Config(e) => e.to_string(),
-            #[cfg(not(target_arch = "wasm32"))]
             Notice::Net(Problem::Refused { status }) => {
                 format!("the server did not accept the token ({status})")
             }
-            #[cfg(not(target_arch = "wasm32"))]
             Notice::Net(Problem::Server { status: 0 }) => "the server did not answer".into(),
-            #[cfg(not(target_arch = "wasm32"))]
             Notice::Net(Problem::Server { status }) => format!("the server answered {status}"),
             Notice::Standalone => "this build has no server connection".into(),
         }
@@ -75,7 +77,11 @@ pub struct State {
     /// What to connect to, until `setup` starts the network half (it is given the waker there).
     #[cfg(not(target_arch = "wasm32"))]
     config: Option<Config>,
+    #[cfg(target_arch = "wasm32")]
+    web_config: Option<meldframe_net_web::WebConfig>,
     #[cfg(not(target_arch = "wasm32"))]
+    net: Option<NativeNet>,
+    #[cfg(target_arch = "wasm32")]
     net: Option<Net>,
     notice: Option<Notice>,
     shape: SceneShape,
@@ -99,7 +105,8 @@ impl State {
             outbox: Vec::new(),
             #[cfg(not(target_arch = "wasm32"))]
             config: None,
-            #[cfg(not(target_arch = "wasm32"))]
+            #[cfg(target_arch = "wasm32")]
+            web_config: None,
             net: None,
             notice: None,
             shape: SceneShape::default(),
@@ -130,6 +137,14 @@ impl State {
     pub fn apply(&mut self, action: Action) -> bool {
         let effects = self.app.dispatch(action);
         let changed = !self.app.take_events().is_empty();
+        // The half of this target; a state with none keeps the effects in its outbox.
+        #[cfg(target_arch = "wasm32")]
+        if let Some(net) = &mut self.net {
+            net.sync(effects, &self.app.state().connection);
+        } else {
+            self.outbox.extend(effects);
+        }
+        #[cfg(not(target_arch = "wasm32"))]
         self.carry(effects);
         changed
     }
@@ -147,12 +162,6 @@ impl State {
     /// Whether the canvas draws laid-out boxes (the host flag `layout_on_canvas` of the app layer).
     pub fn set_layout_on_canvas(&mut self, on: bool) {
         self.app.set_layout_on_canvas(on);
-    }
-
-    /// Keep what the app asked of a transport this state has none of.
-    #[cfg(target_arch = "wasm32")]
-    fn carry(&mut self, effects: Vec<Effect>) {
-        self.outbox.extend(effects);
     }
 
     /// The app layer, for reading.
@@ -229,9 +238,16 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
 }
 
 /// The app spec of the window, made from how its state is built. Rune's `setup` starts the network half with its waker, and
-/// `poll` (run on every frame and on every wake) hands what the network brought to the app layer.
+/// `poll` (run on every frame and on every wake) hands what the network brought to the app layer. The hooks run on every
+/// host (the web runtime calls them like a window does), so one spec covers the desktop and the browser.
 pub fn spec(init: fn() -> State) -> AppSpec<State> {
     let spec = AppSpec::new("Meldframe", WINDOW_SIZE, init, view);
+    #[cfg(target_arch = "wasm32")]
+    let spec = AppSpec {
+        setup: Some(|state: &mut State, wake: rune::Waker| state.start_web(wake)),
+        poll: Some(|state: &mut State, _: f64, _: &mut rune::Tx| state.drain_web()),
+        ..spec
+    };
     #[cfg(not(target_arch = "wasm32"))]
     let spec = AppSpec {
         setup: Some(|state: &mut State, wake: meldframe_net::Waker| state.start(wake)),

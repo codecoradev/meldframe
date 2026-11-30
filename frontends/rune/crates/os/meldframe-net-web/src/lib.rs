@@ -24,6 +24,7 @@
 //! fallback for locked proxies, and TLS of any kind (an `https://` origin is refused: this half
 //! speaks to a development server on one machine, as the native one does).
 
+mod clock;
 mod config;
 mod driver;
 #[cfg(target_arch = "wasm32")]
@@ -48,3 +49,39 @@ pub type Waker = std::sync::Arc<dyn Fn() + Send + Sync>;
 /// the shell code that names the type is one code on both targets.
 #[cfg(not(target_arch = "wasm32"))]
 pub type Waker = std::sync::Arc<dyn Fn() + Send + Sync>;
+
+/// A number no earlier run of this page used, for the app layer's keys and node ids (`App::new` asks
+/// for a fresh random nonce for each app an actor makes, which must never repeat). In the browser
+/// it is 64 bits from `crypto.getRandomValues`; a page that has none gets the clock mixed with
+/// `Math.random`, which is weaker and says so here. Outside `wasm32` it is the process time.
+pub fn session_seed() -> u64 {
+    #[cfg(target_arch = "wasm32")]
+    {
+        random_u64().unwrap_or_else(|| {
+            let clock = js_sys::Date::now() as u64;
+            let noise = (js_sys::Math::random() * 9_007_199_254_740_992.0) as u64;
+            clock.rotate_left(21) ^ noise
+        })
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos() as u64)
+            .unwrap_or(1)
+    }
+}
+
+/// Two random words of the browser's own generator, or `None` where there is no `crypto`.
+#[cfg(target_arch = "wasm32")]
+fn random_u64() -> Option<u64> {
+    use wasm_bindgen::JsCast;
+    let crypto = js_sys::Reflect::get(&js_sys::global(), &"crypto".into()).ok()?;
+    let fill = js_sys::Reflect::get(&crypto, &"getRandomValues".into())
+        .ok()?
+        .dyn_into::<js_sys::Function>()
+        .ok()?;
+    let words = js_sys::Uint32Array::new_with_length(2);
+    fill.call1(&crypto, &words).ok()?;
+    Some((u64::from(words.get_index(0)) << 32) | u64::from(words.get_index(1)))
+}

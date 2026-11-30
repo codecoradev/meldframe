@@ -104,9 +104,56 @@ pub fn of_answer(answer: Result<Answer, NoAnswer>) -> Result<Loaded, Problem> {
     }
 }
 
+/// What a load tells the shell: whether the file is held now, the problem to show (`None` clears
+/// one), and the actions for the app layer, in order.
+#[derive(Debug)]
+pub struct LoadOutcome {
+    pub loaded: bool,
+    pub problem: Option<Problem>,
+    pub actions: Vec<Action>,
+}
+
+/// A snapshot answer as the half hands it on: the file as a reload, an empty file for a 404 (the
+/// file comes to exist with its first op), and a failure as a problem with a lost connection, so
+/// the app's own backoff decides when it loads the file again.
+pub fn of_load(answer: Result<Answer, NoAnswer>, now_ms: u64) -> LoadOutcome {
+    match of_answer(answer) {
+        Ok(file) => LoadOutcome {
+            loaded: true,
+            problem: None,
+            actions: file.actions(now_ms),
+        },
+        Err(problem) => LoadOutcome {
+            loaded: false,
+            problem: Some(problem),
+            actions: vec![Action::Disconnected {}],
+        },
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_missing_file_loads_empty_and_a_failure_is_a_problem_and_a_lost_connection() {
+        let empty = of_load(Ok((404, String::new())), 5);
+        assert!(empty.loaded && empty.problem.is_none());
+        assert!(matches!(
+            empty.actions[..],
+            [Action::Reload {
+                now_ms: 5,
+                seq: 0,
+                ..
+            }]
+        ));
+        let refused = of_load(Ok((401, String::new())), 5);
+        assert!(!refused.loaded);
+        assert_eq!(refused.problem, Some(Problem::Refused { status: 401 }));
+        assert!(matches!(refused.actions[..], [Action::Disconnected {}]));
+        let silent = of_load(Err(NoAnswer), 5);
+        assert_eq!(silent.problem, Some(Problem::Server { status: 0 }));
+    }
 
     #[test]
     fn a_snapshot_gives_its_nodes_without_the_attribution_and_the_actors_apart() {

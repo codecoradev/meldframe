@@ -12,19 +12,20 @@ impl TextSocket for Socket {
         self.send(text)
     }
 }
+use crate::clock::Moment;
 use crate::timer::{Sleeper, now_ms};
 use meldframe_app_model::state::Connection;
 use meldframe_app_model::wire::Wire;
 use meldframe_app_model::{Action, Effect, OutOp};
 use meldframe_net_core::{Call, TextSocket, call as effect_call, resubscribe, send_on};
-use meldframe_net_core::{Heard, Loaded, NoAnswer, Output, PING_MS, Problem, TICK_MS, hear};
+use meldframe_net_core::{Heard, NoAnswer, Output, PING_MS, Problem, TICK_MS, hear, of_load};
 use meldframe_protocol::ClientMsg;
 use std::cell::RefCell;
 use std::collections::VecDeque;
 use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
-use std::time::{Duration, Instant};
+
 use wasm_bindgen_futures::spawn_local;
 
 /// What the shell asks for between cycles.
@@ -75,15 +76,16 @@ pub(crate) struct Machine {
     connection: Connection,
     /// Whether the file was loaded: the app is not given a socket before it holds a snapshot.
     loaded: bool,
+    /// The first cycle loads the file, as the native driver's first act does: the app has asked
+    /// for nothing yet (it starts on an empty file) and waits for the load to hand it one.
+    load_first: bool,
     socket: Option<Socket>,
     id: u64,
     last_sub: Option<String>,
     sub_id: u64,
-    waits: meldframe_net_core::Waits<Later>,
-    next_tick: Instant,
-    next_ping: Option<Instant>,
-    /// The cursor of a `Subscribe` that waits for the load to finish.
-    load_after: Option<u64>,
+    waits: meldframe_net_core::Waits<Moment, Later>,
+    next_tick: Moment,
+    next_ping: Option<Moment>,
     /// The cursor of a socket the next settle opens (after the awaits of its cycle).
     pending_open: Option<u64>,
     /// A socket said `Closed` or `Failed`: the next settle performs the loss.
@@ -156,14 +158,14 @@ impl Machine {
             epoch: Arc::new(std::sync::atomic::AtomicU64::new(0)),
             connection: Connection::Connecting,
             loaded: false,
+            load_first: true,
             socket: None,
             id: 0,
             last_sub: None,
             sub_id: 0,
             waits: meldframe_net_core::Waits::new(),
-            next_tick: Instant::now() + Duration::from_millis(TICK_MS),
+            next_tick: Moment::after_ms(TICK_MS),
             next_ping: None,
-            load_after: None,
             pending_open: None,
             socket_lost: false,
             stopped: false,
@@ -194,7 +196,10 @@ impl Machine {
     /// rules of the connection state.
     fn prepare(&mut self) -> Cycle {
         let before = self.connection;
-        let mut cycle = Cycle::default();
+        let mut cycle = Cycle {
+            load: std::mem::take(&mut self.load_first),
+            ..Cycle::default()
+        };
         for input in std::mem::take(&mut self.input) {
             match input {
                 Input::Effect(effect) => self.effect(&mut cycle, effect),
@@ -239,9 +244,12 @@ impl Machine {
                 // The app has taken the connection down: whatever socket there was is not trusted
                 // any more.
                 self.drop_socket();
-                self.waits.later(after_ms, Later::Reconnect);
+                self.waits
+                    .later(after_ms, Later::Reconnect, Moment::after_ms);
             }
-            Effect::WakeAfter { after_ms } => self.waits.later(after_ms, Later::Tick),
+            Effect::WakeAfter { after_ms } => {
+                self.waits.later(after_ms, Later::Tick, Moment::after_ms)
+            }
             // Nothing in this shell draws a PNG or answers a capture request (it never says it
             // can), and the views redraw from the state.
             Effect::Render { .. }
@@ -256,12 +264,12 @@ impl Machine {
         }
     }
 
-    /// A `Subscribe`: load the file first on a half that has not, resubscribe on the socket that
-    /// is open, and open a new socket otherwise (the cursor of the load is the cursor of the
-    /// subscribe, and the socket opens from it).
+    /// A `Subscribe`: load the file first on a half that has not (as the native driver does: the
+    /// load opens no socket, its `Reload` makes the app subscribe again, from the cursor of the
+    /// file it then holds), resubscribe on the socket that is open, and open a new socket
+    /// otherwise.
     fn subscribe(&mut self, cycle: &mut Cycle, after_seq: u64) {
         if !self.loaded {
-            self.load_after = Some(after_seq);
             cycle.load = true;
             return;
         }
@@ -278,7 +286,7 @@ impl Machine {
         self.drop_socket();
         self.id += 1;
         self.pending_open = Some(after_seq);
-        self.next_ping = Some(Instant::now() + Duration::from_millis(PING_MS));
+        self.next_ping = Some(Moment::after_ms(PING_MS));
     }
 
     /// Open the socket a subscribe asked for, or perform the loss a socket reported.
@@ -289,11 +297,25 @@ impl Machine {
             let wake = self.wake.clone();
             let tell = Arc::new(move |event: Event| {
                 // The machine of this generation; a half that is gone takes nothing.
-                if with(gen_id, |m| m.events.push_back((id, event))).is_some() {
+                // The loop is woken too: the event is read at its next cycle, not at the end of
+                // the tick it sleeps.
+                let told = with(gen_id, |m| {
+                    m.events.push_back((id, event));
+                    m.sleeper.wake_now();
+                });
+                if told.is_some() {
                     wake();
                 }
             });
             self.socket = Socket::open(&self.config, after, id, tell);
+            if self.socket.is_none() {
+                // The browser refused to make the socket (its constructor threw): that is the
+                // failure the native driver tells with `Event::Failed`, a problem and a lost
+                // connection, so the app backs off and tries again. Ignored, the page stayed at
+                // "Connecting" for ever.
+                self.problem(Some(Problem::Server { status: 0 }));
+                self.socket_lost = true;
+            }
         }
         if self.socket_lost {
             self.socket_lost = false;
@@ -334,35 +356,17 @@ impl Machine {
         self.action(Action::Disconnected {});
     }
 
-    /// The answer of the load: the file, or what is wrong with reaching the server. A failure is
-    /// told as a problem and as a lost connection, so the app's own backoff decides when to try
-    /// again (its next `Subscribe` loads the file first).
+    /// The answer of the load: the file (an empty one for a 404), or what is wrong with reaching
+    /// the server. A failure is told as a problem and as a lost connection, so the app's own
+    /// backoff decides when to try again (its next `Subscribe` loads the file first).
     fn loaded_answer(&mut self, answer: Result<(u16, String), NoAnswer>) {
-        let after = self.load_after.take();
-        match answer {
-            Ok((200, text)) => match Loaded::read(&text) {
-                Some(file) => {
-                    self.loaded = true;
-                    self.pending_open = after.or(Some(0));
-                    self.problem(None);
-                    let now = now_ms();
-                    for action in file.actions(now) {
-                        self.action(action);
-                    }
-                }
-                None => {
-                    self.problem(Some(Problem::Server { status: 200 }));
-                    self.action(Action::Disconnected {});
-                }
-            },
-            Ok((status, _)) => {
-                self.problem(Some(Problem::of_status(status)));
-                self.action(Action::Disconnected {});
-            }
-            Err(NoAnswer) => {
-                self.problem(Some(Problem::Server { status: 0 }));
-                self.action(Action::Disconnected {});
-            }
+        let outcome = of_load(answer, now_ms());
+        // A load opens no socket, whichever asked for it: its `Reload` makes the app subscribe
+        // from the cursor of the file it now holds, and that `Subscribe` opens the one socket.
+        self.loaded |= outcome.loaded;
+        self.problem(outcome.problem);
+        for action in outcome.actions {
+            self.action(action);
         }
     }
 
@@ -415,20 +419,19 @@ impl Machine {
             self.drop_socket();
             return None;
         }
-        let now = Instant::now();
-        for what in self.waits.due(now) {
+        for what in self.waits.due(Moment::now()) {
             let now = now_ms();
             self.action(match what {
                 Later::Reconnect => Action::Reconnect { now_ms: now },
                 Later::Tick => Action::Tick { now_ms: now },
             });
         }
-        if self.next_tick <= Instant::now() {
-            self.next_tick = Instant::now() + Duration::from_millis(TICK_MS);
+        if self.next_tick.is_due() {
+            self.next_tick = Moment::after_ms(TICK_MS);
             self.action(Action::Tick { now_ms: now_ms() });
         }
-        if self.next_ping.is_some_and(|t| t <= Instant::now()) {
-            self.next_ping = Some(Instant::now() + Duration::from_millis(PING_MS));
+        if self.next_ping.is_some_and(|t| t.is_due()) {
+            self.next_ping = Some(Moment::after_ms(PING_MS));
             if !send_on(self.socket.as_ref(), &ClientMsg::Ping {}) {
                 self.lost();
             }
@@ -443,12 +446,7 @@ impl Machine {
             .chain([self.next_tick])
             .chain(self.next_ping)
             .min();
-        Some(
-            due.map_or(TICK_MS, |t| {
-                t.saturating_duration_since(Instant::now()).as_millis() as u64
-            })
-            .max(1),
-        )
+        Some(due.map_or(TICK_MS, |t| t.ms_until().max(1)))
     }
 }
 
