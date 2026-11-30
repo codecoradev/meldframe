@@ -1,10 +1,10 @@
 //! The small steps both drivers do the same way, written once: the message of a resubscribe, the
-//! write that loses the connection when it fails, and the due time of a timer. The native driver
-//! (`meldframe-net`) and the browser's (`meldframe-net-web`) call these on their own socket types
-//! ([`TextSocket`]); MM3 keeps them from being written twice.
+//! write that loses the connection when it fails, and the bookkeeping of the timers. The native
+//! driver (`meldframe-net`) and the browser's (`meldframe-net-web`) call these on their own socket
+//! types ([`TextSocket`]) and their own moments ([`Waits`]); MM3 keeps them from being written
+//! twice.
 
 use meldframe_protocol::ClientMsg;
-use std::time::{Duration, Instant};
 
 /// A socket either half owns: a text frame in, taken or not. Each `os` crate implements it for its
 /// own socket; a frame the socket cannot take yet is `false`, and the caller loses the connection.
@@ -34,39 +34,37 @@ pub fn resubscribe(next: &mut u64, room: &str, after_seq: u64) -> (String, Clien
     (id, message)
 }
 
-/// The timers a driver waits on: what is due and when. Both halves push the same way (`later`),
-/// so the bookkeeping is here and no driver writes it twice.
+/// The timers a driver waits on, over a moment of its own clock (`T`: the native driver passes
+/// `Instant`, the browser's a millisecond `Moment`). The bookkeeping (`later`, `due`, `earliest`,
+/// `clear`) is here, so no driver writes it twice.
 #[derive(Debug)]
-pub struct Waits<L> {
-    inner: Vec<(Instant, L)>,
-    _copy: std::marker::PhantomData<fn(L)>,
+pub struct Waits<T, L> {
+    inner: Vec<(T, L)>,
 }
 
-impl<L: Copy> Waits<L> {
-    pub fn new() -> Waits<L> {
-        Waits {
-            inner: Vec::new(),
-            _copy: std::marker::PhantomData,
-        }
+impl<T, L: Copy> Waits<T, L>
+where
+    T: Copy + Ord,
+{
+    pub fn new() -> Waits<T, L> {
+        Waits { inner: Vec::new() }
     }
 
-    /// Remember a timer of `after_ms` (bounded where a `Duration` does not go).
-    pub fn later(&mut self, after_ms: u64, what: L) {
-        self.inner.push((
-            Instant::now() + Duration::from_millis(after_ms.min(u64::from(u32::MAX))),
-            what,
-        ));
+    /// Remember a timer of `after_ms` (bounded where a `Duration` does not go), due at `when(ms)`.
+    pub fn later(&mut self, after_ms: u64, what: L, when: impl Fn(u64) -> T) {
+        let ms = after_ms.min(u64::from(u32::MAX));
+        self.inner.push((when(ms), what));
     }
 
-    /// Split off what is due, oldest questions first, and keep the rest.
-    pub fn due(&mut self, now: Instant) -> Vec<L> {
+    /// Split off what is due at `now`, oldest questions first, and keep the rest.
+    pub fn due(&mut self, now: T) -> Vec<L> {
         let (due, waiting): (Vec<_>, Vec<_>) = self.inner.drain(..).partition(|w| w.0 <= now);
         self.inner = waiting;
         due.into_iter().map(|(_, what)| what).collect()
     }
 
-    /// The earliest instant anything is due, for the sleep between cycles.
-    pub fn earliest(&self) -> Option<Instant> {
+    /// The earliest moment anything is due, for the sleep between cycles.
+    pub fn earliest(&self) -> Option<T> {
         self.inner.iter().map(|w| w.0).min()
     }
 
@@ -76,7 +74,10 @@ impl<L: Copy> Waits<L> {
     }
 }
 
-impl<L: Copy> Default for Waits<L> {
+impl<T, L: Copy> Default for Waits<T, L>
+where
+    T: Copy + Ord,
+{
     fn default() -> Self {
         Self::new()
     }
@@ -125,12 +126,14 @@ mod tests {
 
     #[test]
     fn the_due_time_of_a_timer_is_bounded_and_in_the_future() {
-        let mut waits = Waits::<u8>::new();
-        waits.later(u64::MAX, 1);
-        assert!(waits.earliest().is_some_and(|t| t > Instant::now()));
-        assert!(waits.earliest().is_some_and(|t| {
-            t <= Instant::now() + Duration::from_secs(u32::MAX as u64) + Duration::from_secs(2)
-        }));
-        assert_eq!(waits.due(Instant::now()).len(), 0);
+        // The clock of the test: milliseconds of a counter.
+        let mut clock = 0u64;
+        let mut waits = Waits::<u64, u8>::new();
+        waits.later(u64::MAX, 1, |ms| clock + ms.min(u64::from(u32::MAX)));
+        assert!(waits.earliest().is_some_and(|t| t > clock));
+        assert_eq!(waits.due(clock).len(), 0);
+        clock = waits.earliest().expect("a timer");
+        assert_eq!(waits.due(clock), vec![1]);
+        assert!(waits.earliest().is_none());
     }
 }

@@ -104,7 +104,7 @@ struct Driver {
     id: u64,
     last_sub: Option<String>,
     sub_id: u64,
-    waits: meldframe_net_core::Waits<Later>,
+    waits: meldframe_net_core::Waits<std::time::Instant, Later>,
     next_tick: Instant,
     next_ping: Option<Instant>,
 }
@@ -220,9 +220,15 @@ impl Driver {
             Effect::Reconnect { after_ms } => {
                 // The app has taken the connection down: whatever socket there was is not trusted any more.
                 self.drop_socket();
-                self.waits.later(after_ms, Later::Reconnect);
+                self.waits.later(after_ms, Later::Reconnect, |ms| {
+                    Instant::now() + std::time::Duration::from_millis(ms)
+                });
             }
-            Effect::WakeAfter { after_ms } => self.waits.later(after_ms, Later::Tick),
+            Effect::WakeAfter { after_ms } => {
+                self.waits.later(after_ms, Later::Tick, |ms| {
+                    Instant::now() + std::time::Duration::from_millis(ms)
+                });
+            }
             // Nothing in this shell draws a PNG or answers a capture request (it never says it can), and the views redraw
             // from the state.
             Effect::Render { .. }

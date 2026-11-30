@@ -12,7 +12,7 @@ impl TextSocket for Socket {
         self.send(text)
     }
 }
-use crate::timer::{Sleeper, now_ms};
+use crate::timer::{Moment, Sleeper, now_ms};
 use meldframe_app_model::state::Connection;
 use meldframe_app_model::wire::Wire;
 use meldframe_app_model::{Action, Effect, OutOp};
@@ -24,7 +24,7 @@ use std::collections::VecDeque;
 use std::rc::Rc;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
-use std::time::{Duration, Instant};
+
 use wasm_bindgen_futures::spawn_local;
 
 /// What the shell asks for between cycles.
@@ -79,9 +79,9 @@ pub(crate) struct Machine {
     id: u64,
     last_sub: Option<String>,
     sub_id: u64,
-    waits: meldframe_net_core::Waits<Later>,
-    next_tick: Instant,
-    next_ping: Option<Instant>,
+    waits: meldframe_net_core::Waits<Moment, Later>,
+    next_tick: Moment,
+    next_ping: Option<Moment>,
     /// The cursor of a `Subscribe` that waits for the load to finish.
     load_after: Option<u64>,
     /// The cursor of a socket the next settle opens (after the awaits of its cycle).
@@ -161,7 +161,7 @@ impl Machine {
             last_sub: None,
             sub_id: 0,
             waits: meldframe_net_core::Waits::new(),
-            next_tick: Instant::now() + Duration::from_millis(TICK_MS),
+            next_tick: Moment::after(TICK_MS),
             next_ping: None,
             load_after: None,
             pending_open: None,
@@ -239,9 +239,11 @@ impl Machine {
                 // The app has taken the connection down: whatever socket there was is not trusted
                 // any more.
                 self.drop_socket();
-                self.waits.later(after_ms, Later::Reconnect);
+                self.waits.later(after_ms, Later::Reconnect, Moment::after);
             }
-            Effect::WakeAfter { after_ms } => self.waits.later(after_ms, Later::Tick),
+            Effect::WakeAfter { after_ms } => {
+                self.waits.later(after_ms, Later::Tick, Moment::after)
+            }
             // Nothing in this shell draws a PNG or answers a capture request (it never says it
             // can), and the views redraw from the state.
             Effect::Render { .. }
@@ -278,7 +280,7 @@ impl Machine {
         self.drop_socket();
         self.id += 1;
         self.pending_open = Some(after_seq);
-        self.next_ping = Some(Instant::now() + Duration::from_millis(PING_MS));
+        self.next_ping = Some(Moment::after(PING_MS));
     }
 
     /// Open the socket a subscribe asked for, or perform the loss a socket reported.
@@ -415,20 +417,19 @@ impl Machine {
             self.drop_socket();
             return None;
         }
-        let now = Instant::now();
-        for what in self.waits.due(now) {
+        for what in self.waits.due(Moment::now()) {
             let now = now_ms();
             self.action(match what {
                 Later::Reconnect => Action::Reconnect { now_ms: now },
                 Later::Tick => Action::Tick { now_ms: now },
             });
         }
-        if self.next_tick <= Instant::now() {
-            self.next_tick = Instant::now() + Duration::from_millis(TICK_MS);
+        if self.next_tick.is_due() {
+            self.next_tick = Moment::after(TICK_MS);
             self.action(Action::Tick { now_ms: now_ms() });
         }
-        if self.next_ping.is_some_and(|t| t <= Instant::now()) {
-            self.next_ping = Some(Instant::now() + Duration::from_millis(PING_MS));
+        if self.next_ping.is_some_and(|t| t.is_due()) {
+            self.next_ping = Some(Moment::after(PING_MS));
             if !send_on(self.socket.as_ref(), &ClientMsg::Ping {}) {
                 self.lost();
             }
@@ -443,12 +444,7 @@ impl Machine {
             .chain([self.next_tick])
             .chain(self.next_ping)
             .min();
-        Some(
-            due.map_or(TICK_MS, |t| {
-                t.saturating_duration_since(Instant::now()).as_millis() as u64
-            })
-            .max(1),
-        )
+        Some(due.map_or(TICK_MS, |t| t.ms_until().max(1)))
     }
 }
 

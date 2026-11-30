@@ -1782,10 +1782,13 @@ dependencies = [
  "meldframe-app",
  "meldframe-camera",
  "meldframe-net",
+ "meldframe-net-core",
+ "meldframe-net-web",
  "meldframe-protocol",
  "meldframe-ui-rune",
  "rune",
  "serde_json",
+ "web-sys",
 ]
 
 [[package]]

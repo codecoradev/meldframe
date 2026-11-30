@@ -8,7 +8,11 @@
 //! Not verified: no macOS window was opened (this was written and tested on Linux with no display).
 
 fn main() {
+    // The window entry is native; the browser shell of the same spec is web-rune's cdylib.
+    #[cfg(not(target_arch = "wasm32"))]
     rune::run(meldframe_desktop::spec(
         meldframe_desktop::State::from_environment,
     ));
+    #[cfg(target_arch = "wasm32")]
+    unreachable!("the desktop window opens on a native host only");
 }
