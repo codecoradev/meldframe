@@ -64,6 +64,10 @@ web-rune-size *args:
     bash frontends/rune/apps/web-rune/build.sh
     node frontends/rune/apps/web-rune/scripts/size-budget.mjs {{args}}
 
+# Load times of the Rune web app next to the legacy client, cold and warm, unthrottled and on 4G (E8.4.4); needs the Rune build, apps/web/dist and the server binary, see the header of the script
+web-rune-load-times *args:
+    node frontends/rune/apps/web-rune/scripts/load-times.mjs {{args}}
+
 # Unit tests of the scripts of the Rune web app that have them (E8.4.4; node:test, fake sizes, no browser)
 web-rune-scripts-test:
     node --test frontends/rune/apps/web-rune/scripts/*.test.mjs
