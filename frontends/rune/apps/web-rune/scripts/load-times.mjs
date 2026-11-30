@@ -7,9 +7,9 @@
 // one machine (so the two clients see the same CPU, the same Chromium and the same software GL):
 //   first        Rune:   the time from navigation start to the first frame the app draws (the app sets `globalThis.__meldframeTree`
 //                        after each frame it draws: `on_frame_drawn`).
-//                legacy: the time to the first row of the Layers panel in the DOM (the document has come over the socket and been
+//                legacy: the time to the first row of the Layers panel in the DOM (the file has come over the socket and been
 //                        drawn into the page; the canvas is drawn from the same state). THE TWO ARE NOT THE SAME EVENT: a legacy
-//                        page has no frame hook, so `first` is for each client's own first sign of the document and the bar below
+//                        page has no frame hook, so `first` is for each client's own first sign of the file and the bar below
 //                        is judged on `interactive` only.
 //   interactive  DEFINITION. The time from navigation start to the moment a click on a box of the canvas is answered: Rune, the first
 //                frame whose tree has the selection overlay (`key: selection`); legacy, the first moment the Layers row of that node
@@ -17,13 +17,16 @@
 //                (legacy) on, so the figure has about 100 ms of resolution above the true earliest answer. Both pages show the same
 //                four nodes (the Rune scene `tools/snap/scenes/fixture.json`; the legacy file gets them over REST) and the box is
 //                the same 50 by 40 rectangle. The click point of the legacy page is found once, by colour, before the runs.
+//                THE TWO ARE NOT THE SAME EVENT HERE EITHER: Rune's is a frame that has been drawn with the overlay in it; legacy's is a
+//                change of the DOM, which comes before Pixi has painted the selection on the canvas. That favours the legacy client by
+//                about one frame (16 ms at 60 Hz, more on software GL); no frame hook exists on the legacy side to close the gap.
 //   transfer     bytes that had finished arriving over the network 300 ms after the page was interactive (encoded, so gzip counts as
 //                gzip; a late font may not be in the count); a warm run that comes from the cache counts 0.
 // Cold = a new browser profile on disk for each run and the cache disabled. Warm = a profile that has loaded the page once
 // (unthrottled, not measured, then two seconds of idle for the cache and code cache to be written), then the same tab opens the
 // page again with the cache on (a plain navigation, not a reload), and that is the measured visit.
 // Network: CDP `Network.emulateNetworkConditions`; 4g = 9 Mbit/s down, 1.5 up, 170 ms (budget-lib.mjs). It does not slow a WebSocket,
-// so the legacy document (over its socket) arrives faster than it would on a real 4G; the Rune page has no socket yet. No CPU throttle.
+// so the legacy file (over its socket) arrives faster than it would on a real 4G; the Rune page has no socket yet. No CPU throttle.
 // Both clients are served by the same static server (budget-lib.mjs: gzip level 9, one hour of max-age), as a production host would
 // serve them, and not by `vite preview` (no compression). The legacy page is the production bundle of `apps/web` (`vite build`, with
 // MELDFRAME_WEB_FILE=file_loadtimes), its `/v1` goes through the proxy of that server to an in-memory `meldframe-server` that this
