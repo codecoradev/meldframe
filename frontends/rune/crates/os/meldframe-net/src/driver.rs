@@ -12,7 +12,9 @@ use crate::{Output, Waker};
 use meldframe_app_model::state::Connection;
 use meldframe_app_model::wire::Wire;
 use meldframe_app_model::{Action, Effect, OutOp};
-use meldframe_net_core::{Heard, Method, PING_MS, Problem, TICK_MS, call, hear, op_body, ops_path};
+use meldframe_net_core::{
+    Heard, Method, PING_MS, Problem, TICK_MS, call, hear, op_body, ops_path, resubscribe, send_on,
+};
 use meldframe_protocol::ClientMsg;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -102,7 +104,7 @@ struct Driver {
     id: u64,
     last_sub: Option<String>,
     sub_id: u64,
-    waits: Vec<(Instant, Later)>,
+    waits: meldframe_net_core::Waits<Later>,
     next_tick: Instant,
     next_ping: Option<Instant>,
 }
@@ -132,7 +134,7 @@ pub(crate) fn run(config: Config, rx: Receiver<Input>, input: Sender<Input>, out
         id: 0,
         last_sub: None,
         sub_id: 0,
-        waits: Vec::new(),
+        waits: meldframe_net_core::Waits::new(),
         next_tick: Instant::now() + TICK,
         next_ping: None,
     };
@@ -140,8 +142,8 @@ pub(crate) fn run(config: Config, rx: Receiver<Input>, input: Sender<Input>, out
     loop {
         let due = d
             .waits
-            .iter()
-            .map(|w| w.0)
+            .earliest()
+            .into_iter()
             .chain([d.next_tick])
             .chain(d.next_ping)
             .min();
@@ -218,9 +220,9 @@ impl Driver {
             Effect::Reconnect { after_ms } => {
                 // The app has taken the connection down: whatever socket there was is not trusted any more.
                 self.drop_socket();
-                self.later(after_ms, Later::Reconnect);
+                self.waits.later(after_ms, Later::Reconnect);
             }
-            Effect::WakeAfter { after_ms } => self.later(after_ms, Later::Tick),
+            Effect::WakeAfter { after_ms } => self.waits.later(after_ms, Later::Tick),
             // Nothing in this shell draws a PNG or answers a capture request (it never says it can), and the views redraw
             // from the state.
             Effect::Render { .. }
@@ -243,18 +245,18 @@ impl Driver {
         }
     }
 
-    fn later(&mut self, after_ms: u64, what: Later) {
-        let after = Duration::from_millis(after_ms.min(u64::from(u32::MAX)));
-        self.waits.push((Instant::now() + after, what));
-    }
-
     fn subscribe(&mut self, after_seq: u64) {
         if !self.loaded {
             return self.load();
         }
         if self.socket.is_some() && self.connection == Connection::Live {
             // A resync marker or a gap: the stream waits for a subscribe on the same socket.
-            return self.resubscribe(after_seq);
+            let (id, message) = resubscribe(&mut self.sub_id, &self.config.file, after_seq);
+            self.last_sub = Some(id);
+            if !send_on(self.socket.as_ref(), &message) {
+                self.lost();
+            }
+            return;
         }
         // Connecting or reconnecting: whatever socket there was is not trusted any more.
         self.drop_socket();
@@ -266,29 +268,6 @@ impl Driver {
             self.input.clone(),
         ));
         self.next_ping = Some(Instant::now() + PING);
-    }
-
-    fn resubscribe(&mut self, after_seq: u64) {
-        self.sub_id += 1;
-        let id = format!("s{}", self.sub_id);
-        self.last_sub = Some(id.clone());
-        let message = ClientMsg::Subscribe {
-            id,
-            room: self.config.file.clone(),
-            since_seq: Some(after_seq),
-        };
-        self.send(&message);
-    }
-
-    /// Write a message on the socket; a socket that cannot take it is lost.
-    fn send(&mut self, message: &ClientMsg) {
-        let sent = match (&self.socket, serde_json::to_string(message)) {
-            (Some(socket), Ok(text)) => socket.send(text),
-            _ => false,
-        };
-        if !sent {
-            self.lost();
-        }
     }
 
     fn heard(&mut self, event: Event) {
@@ -333,9 +312,7 @@ impl Driver {
     /// Run what is due: the timers the app asked for, the tick and the ping.
     fn fire(&mut self) {
         let now = Instant::now();
-        let (due, waiting): (Vec<_>, Vec<_>) = self.waits.drain(..).partition(|w| w.0 <= now);
-        self.waits = waiting;
-        for (_, what) in due {
+        for what in self.waits.due(now) {
             let now_ms = now_ms();
             self.out.action(match what {
                 Later::Reconnect => Action::Reconnect { now_ms },
@@ -348,7 +325,9 @@ impl Driver {
         }
         if self.next_ping.is_some_and(|t| t <= now) {
             self.next_ping = Some(now + PING);
-            self.send(&ClientMsg::Ping {});
+            if !send_on(self.socket.as_ref(), &ClientMsg::Ping {}) {
+                self.lost();
+            }
         }
     }
 }

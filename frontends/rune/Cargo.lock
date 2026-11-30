@@ -1853,6 +1853,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-net-web"
+version = "0.0.0"
+dependencies = [
+ "js-sys",
+ "meldframe-app-model",
+ "meldframe-net-core",
+ "meldframe-protocol",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
+
+[[package]]
 name = "meldframe-oracle-runner"
 version = "0.0.0"
 dependencies = [

@@ -1,0 +1,33 @@
+[package]
+name = "meldframe-net-web"
+description = "The network half of a browser shell (E8.4.2): it loads a file with `fetch`, keeps the live WebSocket (`web_sys`), carries out the effects of the app layer and hands the answers back as actions, with the same routes and reading as the native client (meldframe-net-core). No window, no toolkit, no editor rule."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "os"
+
+[lints]
+workspace = true
+
+[dependencies]
+meldframe-app-model = { path = "../../../../../crates/core/meldframe-app-model" }
+meldframe-net-core = { path = "../../core/meldframe-net-core" }
+meldframe-protocol = { path = "../../../../../crates/core/meldframe-protocol" }
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "WebSocket",
+    "MessageEvent",
+    "ErrorEvent",
+    "CloseEvent",
+    "Window",
+    "Location",
+    "RequestInit",
+    "Response",
+] }
