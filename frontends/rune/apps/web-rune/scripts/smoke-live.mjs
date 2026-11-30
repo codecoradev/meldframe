@@ -32,13 +32,15 @@ const dir = arg('--dir', join(here, '..', '.web'));
 const VIEWPORT = { width: 1280, height: 800 };
 const ACTOR = 'user:dev';
 
-// What the bounds below pin, with room for a slow machine. Here the page connects in 0.4 s (3.1 s when the first load is not asked
-// for, 2.9 s when a socket frame does not wake the loop), a change shows on a second page in 0.3 to 0.6 s (up to a second when a
-// socket frame does not wake the loop: that bound alone is crossed by this fault in about one run in four, the connect bound
-// always), and an idle page, after its first seconds, sets two timers a second (240 a second when the loop's sleep is computed
-// backwards). Measured on one machine (Chromium 158 headless, software GL, loopback); a slower one may need larger bounds.
+// What the bounds below pin, with room for a slow machine, measured on one machine (Chromium 158 headless, software GL, loopback).
+// The page connects in 0.4 s: 3.1 s without the first load, 2.9 s when a socket frame does not wake the loop (the connect bound
+// is the one that catches both). Six changes show on a second page within 0.1 s of their click (read without any call into it that
+// could wake its loop), and 0.8 to 1 s when a socket frame does not wake the loop. An idle page sets two timers a second, 240 when
+// the loop's sleep is computed backwards, and 0.3 when the machine's timers run on a clock that steps back an hour.
 const CONNECT_MS = 2_000;
-const SHOWN_MS = 800;
+const SHOWN_MS = 500;
+const MOVES = 6;
+const STEPPED_TIMERS_PER_S = 1.2;
 const IDLE_TIMERS_PER_S = 10;
 
 let failed = 0;
@@ -85,10 +87,13 @@ console.log(`server ${serverUrl}, page ${pageUrl}`);
 const asServer = (path, init = {}) =>
     fetch(`${serverUrl}${path}`, { ...init, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' } });
 const file = `live_smoke_${Date.now()}`;
-const edit = (key, command) =>
-    asServer(`/v1/files/${file}/tools/example_edit`, { method: 'POST', body: JSON.stringify({ ops: [{ key, command }] }) });
-const current = () => asServer(`/v1/files/${file}`).then((r) => r.json());
-await edit('seed', { type: 'addNode', node: { id: 'box1', type: 'rect', x: 10, y: 10, w: 100, h: 60, fill: '#3366cc' } });
+const editIn = (name, key, command) =>
+    asServer(`/v1/files/${name}/tools/example_edit`, { method: 'POST', body: JSON.stringify({ ops: [{ key, command }] }) });
+const edit = (key, command) => editIn(file, key, command);
+const currentOf = (name) => asServer(`/v1/files/${name}`).then((r) => r.json());
+const current = () => currentOf(file);
+const seedBox = (name) => editIn(name, 'seed', { type: 'addNode', node: { id: 'box1', type: 'rect', x: 10, y: 10, w: 100, h: 60, fill: '#3366cc' } });
+await seedBox(file);
 
 const browsers = [];
 /**
@@ -96,7 +101,7 @@ const browsers = [];
  * own: a browser draws frames for the front page only, and a page that draws none handles no change from its socket (a second
  * page in the same browser answered a second late, or not at all).
  */
-async function open(name, { failFirstLoad = false } = {}) {
+async function open(name, { failFirstLoad = false, failWebSocket = false, actor = ACTOR } = {}) {
     const browser = await chromium.launch();
     browsers.push(browser);
     const page = await browser.newPage({ viewport: VIEWPORT });
@@ -113,6 +118,14 @@ async function open(name, { failFirstLoad = false } = {}) {
             return set(...args);
         };
     });
+    // A browser whose WebSocket constructor throws (one that does not take an http:// address, or none at all).
+    if (failWebSocket) {
+        await page.addInitScript(() => {
+            globalThis.WebSocket = function () {
+                throw new SyntaxError('refused');
+            };
+        });
+    }
     // A server that is down when the page starts: the first load of the file is cut, the next ones go through.
     if (failFirstLoad) {
         let cut = false;
@@ -120,10 +133,12 @@ async function open(name, { failFirstLoad = false } = {}) {
     }
     // Every live socket of the page goes through Playwright, so that one can be closed from outside.
     page.sockets = [];
-    await page.routeWebSocket(/\/v1\/live\//, (ws) => {
-        page.sockets.push(ws);
-        ws.connectToServer();
-    });
+    if (!failWebSocket) {
+        await page.routeWebSocket(/\/v1\/live\//, (ws) => {
+            page.sockets.push(ws);
+            ws.connectToServer();
+        });
+    }
     page.on('console', (m) => m.type() === 'error' && page.problems.push(`console error: ${m.text()}`));
     page.on('pageerror', (e) => page.problems.push(`page error: ${e.message}`));
     page.on('requestfailed', (r) => page.problems.push(`request failed: ${r.url()}`));
@@ -131,7 +146,7 @@ async function open(name, { failFirstLoad = false } = {}) {
         if (r.url().includes('/v1/')) page.calls.push(`${r.request().method()} ${new URL(r.url()).pathname} ${r.status()}`);
     });
     page.startedAt = Date.now();
-    await page.goto(`${pageUrl}/?live=1&file=${name}&actor=${ACTOR}`);
+    await page.goto(`${pageUrl}/?live=1&file=${name}&actor=${actor}`);
     await page.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
     return page;
 }
@@ -211,12 +226,30 @@ try {
     check(page.calls.some((c) => /^POST \/v1\/files\/[^/]+\/tools\/apply_commands 200$/.test(c)), 'the op went out as one POST the proxy forwarded', page.calls.join(', '));
 
     // x 115 is inside the box only after the move (10 to 110 before, 20 to 120 after): the live socket brought the change.
-    const movedAt = Date.now();
-    const seen = await selectAt(other, 115, 40, { settle: 100 });
-    const shownIn = Date.now() - movedAt;
+    const seen = await selectAt(other, 115, 40);
     check(seen !== undefined, 'the second page shows the moved box without a reload', JSON.stringify(seen?.rect));
-    // The socket frame reaches the app at once; read only at the next tick of the loop it took about a second.
-    check(seen !== undefined && shownIn <= SHOWN_MS, `it shows within ${SHOWN_MS} ms of the server's log having it`, `${shownIn} ms, by clicks 100 ms apart`);
+
+    // The delay of a change on the second page, with nothing to wake its loop but the socket: no click, no call into the app, only
+    // the selection overlay read in the page every 20 ms. Six Moves from the first page, 190 ms apart, so that whatever the phase of
+    // the loop's one-second tick, one of them lands just after a tick (and waits nearly a second where nothing wakes the loop).
+    await other.evaluate((x0) => {
+        globalThis.__shown = [];
+        setInterval(() => {
+            const selection = JSON.parse(globalThis.__meldframeTree).elements.find((e) => e.key === 'selection');
+            while (selection && selection.rect[0] >= x0 + 10 * (globalThis.__shown.length + 1)) globalThis.__shown.push(Date.now());
+        }, 20);
+    }, seen.rect[0]);
+    const clicked = [];
+    for (let k = 0; k < MOVES; k += 1) {
+        await page.mouse.click(move.rect[0] + move.rect[2] / 2, move.rect[1] + move.rect[3] / 2);
+        clicked.push(Date.now());
+        await page.waitForTimeout(190);
+    }
+    for (let end = Date.now() + 10_000; (await other.evaluate(() => globalThis.__shown.length)) < MOVES && Date.now() < end; ) await other.waitForTimeout(50);
+    const shown = await other.evaluate(() => globalThis.__shown);
+    const worst = Math.max(...shown.map((at, k) => at - clicked[k]));
+    console.log(`     (${shown.length} changes seen on the second page, the slowest ${worst} ms after its click)`);
+    check(shown.length === MOVES && worst <= SHOWN_MS, `each of ${MOVES} changes shows on the second page within ${SHOWN_MS} ms of the click`, `${shown.length} seen, the slowest ${worst} ms`);
 
     // The second page edits too: its keys start with a number of its own.
     const otherMove = await element(other, 'move');
@@ -245,6 +278,32 @@ try {
     check((await hasStatus(late, 'Connected')) === 'Connected', 'a page whose first load failed is Connected after its retry', await status(late));
     await late.waitForTimeout(1_500);
     check(late.sockets.length === 1, 'and it opened one live socket, not one for the load and one for the subscribe', `${late.sockets.length}: ${late.sockets.map((w) => w.url()).join(', ')}`);
+
+    // The clock is stepped back an hour (a person, or NTP): the machine's timers run on the monotonic clock and go on ticking.
+    const timersBefore = await other.evaluate(() => globalThis.__timers);
+    await other.evaluate(() => {
+        const real = Date.now.bind(Date);
+        Date.now = () => real() - 3_600_000;
+    });
+    await other.waitForTimeout(4_000);
+    const rate = ((await other.evaluate(() => globalThis.__timers)) - timersBefore) / 4;
+    check(rate >= STEPPED_TIMERS_PER_S, `a page whose Date.now steps back an hour still sets ${STEPPED_TIMERS_PER_S} timers a second or more`, `${rate.toFixed(1)} a second`);
+
+    // A browser that refuses to make the socket: the page says it is offline or reconnecting, and why, instead of staying at Connecting.
+    const refused = await open(`${file}_ws`, { failWebSocket: true });
+    await refused.waitForFunction(() => JSON.parse(globalThis.__meldframeTree).elements.some((e) => e.key === 'status' && /did not answer/.test(e.text)), null, { timeout: 8_000 }).catch(() => {});
+    check(/^(Offline|Reconnecting).*did not answer/.test(await status(refused)), 'a browser that refuses the socket gets Offline or Reconnecting and a reason, not Connecting for ever', await status(refused));
+
+    // A wrong `?actor=`: the page is Connected all the same, and the server attributes the edit to the token's actor.
+    await seedBox(`${file}_actor`);
+    const wrong = await open(`${file}_actor`, { actor: 'user:other' });
+    check((await hasStatus(wrong, 'Connected')) === 'Connected', 'a page opened with an actor that is not the token\'s is Connected', await status(wrong));
+    await selectAt(wrong, 60, 40);
+    const wrongMove = await element(wrong, 'move');
+    await wrong.mouse.click(wrongMove.rect[0] + wrongMove.rect[2] / 2, wrongMove.rect[1] + wrongMove.rect[3] / 2);
+    for (let end = Date.now() + 10_000; (await currentOf(`${file}_actor`)).nodes.find((n) => n.id === 'box1')?.x !== 20 && Date.now() < end; ) await wrong.waitForTimeout(100);
+    const attributed = (await currentOf(`${file}_actor`)).nodes.find((n) => n.id === 'box1');
+    check(attributed?.x === 20 && attributed?.lastActor === ACTOR, `the server attributes its edit to the token's actor ${ACTOR}, not to the page's`, `${attributed?.lastActor}`);
 
     const problems = [...page.problems, ...other.problems];
     check(problems.length === 0, 'no console error, page error or failed request on the two pages', problems.join(' | '));
