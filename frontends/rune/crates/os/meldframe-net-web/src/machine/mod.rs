@@ -17,7 +17,7 @@ use meldframe_app_model::state::Connection;
 use meldframe_app_model::wire::Wire;
 use meldframe_app_model::{Action, Effect, OutOp};
 use meldframe_net_core::{Call, TextSocket, call as effect_call, resubscribe, send_on};
-use meldframe_net_core::{Heard, Loaded, NoAnswer, Output, PING_MS, Problem, TICK_MS, hear};
+use meldframe_net_core::{Heard, NoAnswer, Output, PING_MS, Problem, TICK_MS, hear, of_load};
 use meldframe_protocol::ClientMsg;
 use std::cell::RefCell;
 use std::collections::VecDeque;
@@ -75,6 +75,9 @@ pub(crate) struct Machine {
     connection: Connection,
     /// Whether the file was loaded: the app is not given a socket before it holds a snapshot.
     loaded: bool,
+    /// The first cycle loads the file, as the native driver's first act does: the app has asked
+    /// for nothing yet (it starts on an empty file) and waits for the load to hand it one.
+    load_first: bool,
     socket: Option<Socket>,
     id: u64,
     last_sub: Option<String>,
@@ -156,6 +159,7 @@ impl Machine {
             epoch: Arc::new(std::sync::atomic::AtomicU64::new(0)),
             connection: Connection::Connecting,
             loaded: false,
+            load_first: true,
             socket: None,
             id: 0,
             last_sub: None,
@@ -194,7 +198,10 @@ impl Machine {
     /// rules of the connection state.
     fn prepare(&mut self) -> Cycle {
         let before = self.connection;
-        let mut cycle = Cycle::default();
+        let mut cycle = Cycle {
+            load: std::mem::take(&mut self.load_first),
+            ..Cycle::default()
+        };
         for input in std::mem::take(&mut self.input) {
             match input {
                 Input::Effect(effect) => self.effect(&mut cycle, effect),
@@ -336,35 +343,22 @@ impl Machine {
         self.action(Action::Disconnected {});
     }
 
-    /// The answer of the load: the file, or what is wrong with reaching the server. A failure is
-    /// told as a problem and as a lost connection, so the app's own backoff decides when to try
-    /// again (its next `Subscribe` loads the file first).
+    /// The answer of the load: the file (an empty one for a 404), or what is wrong with reaching
+    /// the server. A failure is told as a problem and as a lost connection, so the app's own
+    /// backoff decides when to try again (its next `Subscribe` loads the file first).
     fn loaded_answer(&mut self, answer: Result<(u16, String), NoAnswer>) {
         let after = self.load_after.take();
-        match answer {
-            Ok((200, text)) => match Loaded::read(&text) {
-                Some(file) => {
-                    self.loaded = true;
-                    self.pending_open = after.or(Some(0));
-                    self.problem(None);
-                    let now = now_ms();
-                    for action in file.actions(now) {
-                        self.action(action);
-                    }
-                }
-                None => {
-                    self.problem(Some(Problem::Server { status: 200 }));
-                    self.action(Action::Disconnected {});
-                }
-            },
-            Ok((status, _)) => {
-                self.problem(Some(Problem::of_status(status)));
-                self.action(Action::Disconnected {});
-            }
-            Err(NoAnswer) => {
-                self.problem(Some(Problem::Server { status: 0 }));
-                self.action(Action::Disconnected {});
-            }
+        let outcome = of_load(answer, now_ms());
+        if outcome.loaded {
+            self.loaded = true;
+            // The first load opens no socket: its `Reload` makes the app ask for one from the
+            // cursor of the file it now holds. A `Subscribe` that waited for the load gave its
+            // own cursor.
+            self.pending_open = after;
+        }
+        self.problem(outcome.problem);
+        for action in outcome.actions {
+            self.action(action);
         }
     }
 
