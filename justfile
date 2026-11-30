@@ -59,6 +59,18 @@ web-rune:
 web-rune-smoke:
     node frontends/rune/apps/web-rune/scripts/smoke.mjs
 
+# Open the built Rune web app in Chromium and assert its accessibility tree by name and the keyboard path (E8.4.5; needs Playwright on NODE_PATH, see AGENTS.md)
+web-rune-a11y:
+    node frontends/rune/apps/web-rune/scripts/a11y.mjs
+
+# Unit tests of the browser support check of the Rune web app (E8.4.3): the pure function in web/support.js, no browser, no build
+web-rune-support-test:
+    node --test frontends/rune/apps/web-rune/scripts/support.test.mjs
+
+# Open the built Rune web app in Chromium under phone, tablet and Firefox user agent emulations and assert which page each gets and that a refused browser never asks for the wasm (needs Playwright on NODE_PATH and a build, see AGENTS.md)
+web-rune-support:
+    node frontends/rune/apps/web-rune/scripts/support.mjs
+
 # Build the Rune web app and judge its wasm size (E8.4.4): gzip level 9 against 5,000,000 bytes and the baseline of size-budget.json; pass `--base-ref origin/develop` to judge growth against the base branch
 web-rune-size *args:
     bash frontends/rune/apps/web-rune/build.sh
