@@ -4,10 +4,12 @@
 //! published for the smoke script ([`web`], wasm only).
 //!
 //! It holds no editor rule (U2) and no platform code of its own beyond that: the view, the state and the tree dump are the
-//! desktop shell's, and the toolkit does the rest. What is not here: the connection to a server (the browser's WebSocket is
-//! E8.4.2) and the layout panels. The pages for a browser or a viewport the build is not for are plain files beside the page,
+//! desktop shell's, and the toolkit does the rest. E8.4.2 slice 3 adds the live page: [`live`] starts the shell on the page's
+//! own origin over `meldframe-net-web`, so the same spec drives the desktop window and the browser (`spec`). What is not
+//! here: the layout panels. The pages for a browser or a viewport the build is not for are plain files beside the page,
 //! checked before this crate's wasm is fetched (`web/support.js`, E8.4.3).
 
+mod live;
 pub mod scene;
 #[cfg(target_arch = "wasm32")]
 mod web;

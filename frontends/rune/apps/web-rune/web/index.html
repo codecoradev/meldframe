@@ -17,16 +17,24 @@ try {
     console.warn('meldframe-web-rune: the support check did not run, starting the app: ' + error);
 }
 try {
-    // A refused browser is sent to its page here, before the glue, the wasm or the scene is fetched; its query goes with it.
+    // A refused browser is sent to its page here, before the glue, the wasm or the scene is fetched; its query goes with it
+    // (so `?live=1` survives the redirect and the "open anyway" link).
     if (support?.page) {
         location.replace(support.page + location.search);
         await new Promise(() => {}); // the browser is leaving this page: nothing below runs
     }
-    const { default: init, open } = await import('./app.js');
-    const scene = await fetch('scene.json');
-    if (!scene.ok) throw new Error('scene.json: ' + scene.status);
-    await init();
-    open(await scene.text());
+    // `?live=1` opens the live file through the dev proxy; the scene file stays the default.
+    const live = new URLSearchParams(location.search).get('live') === '1';
+    const { default: init, open, open_live } = await import('./app.js');
+    if (live) {
+        await init();
+        open_live();
+    } else {
+        const scene = await fetch('scene.json');
+        if (!scene.ok) throw new Error('scene.json: ' + scene.status);
+        await init();
+        open(await scene.text());
+    }
     status.remove();
 } catch (error) {
     status.textContent = String(error);

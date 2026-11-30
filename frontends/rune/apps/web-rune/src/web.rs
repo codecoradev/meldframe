@@ -32,6 +32,11 @@ pub fn open(scene: &str) -> Result<(), JsError> {
         .map_err(|e| JsError::new(&format!("{e:?}")))
 }
 
+/// [`publish`] for the live entry (`live.rs`), which draws the same dump.
+pub(crate) fn publish_tree(rt: &Runtime<State>) {
+    publish(rt);
+}
+
 /// Put the tree of the frame just drawn where the page can read it.
 fn publish(rt: &Runtime<State>) {
     // The root element is the window: the page is as big as its viewport.

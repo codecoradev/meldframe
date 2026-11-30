@@ -6,7 +6,7 @@
 //!
 //! The origin is read from `window.location`, which a test harness cannot call: `WebConfig::of`
 //! takes the origin text, and `from_window` is the one line that reads the page. A dev proxy (`just
-//! web-rune-proxy`) maps `/v1` on the page's origin to the development server and adds the token;
+//! web-rune-live`) maps `/v1` on the page's origin to the development server and adds the token;
 //! a same-origin server needs no proxy.
 
 use meldframe_net_core::segment;
