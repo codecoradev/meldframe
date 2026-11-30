@@ -59,6 +59,15 @@ web-rune:
 web-rune-smoke:
     node frontends/rune/apps/web-rune/scripts/smoke.mjs
 
+# Build the Rune web app and judge its wasm size (E8.4.4): gzip level 9 against 5,000,000 bytes and the baseline of size-budget.json; pass `--base-ref origin/develop` to judge growth against the base branch
+web-rune-size *args:
+    bash frontends/rune/apps/web-rune/build.sh
+    node frontends/rune/apps/web-rune/scripts/size-budget.mjs {{args}}
+
+# Unit tests of the scripts of the Rune web app that have them (E8.4.4; node:test, fake sizes, no browser)
+web-rune-scripts-test:
+    node --test frontends/rune/apps/web-rune/scripts/*.test.mjs
+
 # Build the wasm bridge for Node and drive it (the JSON boundary of the web client)
 wasm-smoke:
     bash tools/check-wasm.sh
