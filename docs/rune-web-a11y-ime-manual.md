@@ -3,24 +3,25 @@
 Status, 30 Nov 2026: written, **not run by anyone**. It needs a Mac and a person: VoiceOver is spoken output that only a person
 can judge, and an input method's candidate window is drawn by the system, not by the page. The automated part is
 `frontends/rune/apps/web-rune/scripts/a11y.mjs` (`just web-rune-a11y`): it ran on Linux Chromium only and says what it covers.
-Part A (VoiceOver) can be run today on what the app has. Part B (input methods) cannot be run today: the Rune web build has no
+Nothing here, the gestures, the menu names and the settings included, was tried on a Mac: it was written on a Linux machine from
+the page the app publishes and from knowledge of macOS and Safari, and a step that does not match the Mac in front of you is a
+mistake of this file to be corrected, not a failure of the build. Part A (VoiceOver) can be run today on what the app has. Part B (input methods) cannot be run today: the Rune web build has no
 text field to give the focus to, so there is no composition to watch. Part B is the script that is ready for the day E8.3.8
 adds the field. Nothing in this file is a result: every cell of every table below is empty on purpose.
 
 Sources: E8.4.5 and E8.3.8 of `docs/epics.md`, C7 and C8 of `docs/spikes/rune-desktop-spike.md` (sections 10 and 11),
-ADR-0027, and the source of Rune at the pinned revision (`crates/rune/src/platform/web/bridge.js`, `crates/rune/src/runtime/web/a11y.rs`).
+and the source of Rune at the pinned revision (`crates/rune/src/platform/web/bridge.js`, `crates/rune/src/runtime/web/a11y.rs`).
 
 ## What the page is, for a screen reader
 
-Rune draws into a canvas, which a screen reader cannot read. Beside the canvas it keeps a hidden mirror of the interface in the
-page (`[data-rune-a11y]`): native elements (`button`, `p`) and groups, positioned over what is drawn, so that assistive
-technology, the keyboard and Find in page meet something. The spike of the Rune web target (ADR-0027) reported that Rune's
-accessibility on the web is this DOM mirror of native tags; that statement is the spike's and is **not measured again here**,
-and the spike's notes are not in this repository. What this repository measured is only what `a11y.mjs` saw on this build, in
-Chromium on Linux: a `div role="document"` holding `button` Move, `button` Undo, a `p` with the status words and a
+Rune draws into a canvas, which a screen reader cannot read. Beside the canvas it keeps a hidden accessibility mirror of the
+interface in the page (`[data-rune-a11y]`): native elements (`button`, `p`) and groups, positioned over what is drawn, so that
+assistive technology, the keyboard and Find in page meet something. Nothing in this repository documents the claim that Rune's
+accessibility on the web is a DOM mirror of native tags, beyond the two things below: what the source of Rune says of its mirror,
+and what `a11y.mjs` saw on this build, in Chromium on Linux: a `div role="document"` holding `button` Move, `button` Undo, a `p` with the status words and a
 `div role="group"` named Canvas; the canvas element itself becomes `role="application"` named Meldframe (Rune takes the name from the page title) once it has the focus,
 and Rune keeps the keyboard focus inside it, named by `aria-activedescendant` (a focus proxy, `role="button"`, the label of the
-control). The source of Rune's mirror says the same of itself: "landmarks, headings, text runs with inline links, links, images and
+control). The module note of Rune's `runtime/web/a11y.rs` describes the mirror: "landmarks, headings, text runs with inline links, links, images and
 buttons positioned over the canvas" (`runtime/web/a11y.rs`, module note).
 
 Two hidden fields are created with the page, whether or not any view has a field: a `textarea` (`aria-label="Text input"`) and an
@@ -43,18 +44,19 @@ running page today both are inert, one pixel, transparent and not in the tab ord
 ## Part A: VoiceOver on Safari (runnable today)
 
 Set-up. Turn VoiceOver on with Command+F5 (or by pressing Touch ID three times). The VoiceOver keys, written VO, are Control and
-Option together. In Safari's settings, Advanced, tick "Press Tab to highlight each item on a webpage", or Tab skips the buttons
-(Option+Tab is the system's Full Keyboard Access alternative). Open the page. Keep the VoiceOver caption panel on
+Option together. In Safari's settings, Advanced, tick "Press Tab to highlight each item on a webpage": without it Tab skips buttons and links
+in Safari, and in Safari Option+Tab does the opposite of whatever that preference is set to. Full Keyboard
+Access is a separate system setting (System Settings, Keyboard) that this script does not use; record whether either is on. Open the page. Keep the VoiceOver caption panel on
 (VoiceOver Utility, Visuals, Show caption panel) and copy the text it shows into the table: what VoiceOver says is the result.
 
 Gestures: VO+Right and VO+Left move through the page in order; VO+Space presses the item; VO+Shift+Down enters an item (a group or
-an application) and VO+Shift+Up leaves it; VO+U opens the rotor (headings, links, buttons, landmarks); VO+A reads all from the
-top; Tab and Shift+Tab move to the next and the previous control. Safari's Web Inspector (Develop menu, Show Web Inspector,
+an application) and VO+Shift+Up leaves it; VO+U opens the rotor (headings, links, buttons, landmarks); VO+A starts reading from the
+current position (not verified on a Mac); Tab and Shift+Tab move to the next and the previous control. Safari's Web Inspector (Develop menu, Show Web Inspector,
 Elements, a node, Accessibility) shows the role and the name of a node, which settles a doubt about what the page publishes.
 
 | # | Do | Must be announced (the criterion) | What VoiceOver said | Pass or fail | Notes |
 |---|---|---|---|---|---|
-| A1 | Load the page, nothing selected, then VO+A | The page is named Meldframe; Move and Undo as buttons and dimmed (unavailable); the status words "Connecting: this build has no server connection"; a group named Canvas | | | |
+| A1 | Load the page, nothing selected, then VO+A (reading from where VoiceOver is; start at the top of the page) | The page is named Meldframe; Move and Undo as buttons and dimmed (unavailable); the status words "Connecting: this build has no server connection"; a group named Canvas | | | |
 | A2 | VO+Right to Move | "Move", button, dimmed | | | |
 | A3 | Select the box with the pointer, VO+Right to Move | "Move", button, and not dimmed; Undo still dimmed | | | |
 | A4 | Tab | The focus lands on Move (the only enabled control; a dimmed button is skipped). Name and role announced; a focus ring is seen around Move | | | |
