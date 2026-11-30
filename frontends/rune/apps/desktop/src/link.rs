@@ -1,6 +1,6 @@
 //! The network half of the native shell: connecting to a development server, starting its threads and handing what they bring to
-//! the app layer. It is native only (`meldframe-net` uses blocking sockets and threads); the browser build has no counterpart
-//! until E8.4.2, which brings the browser's WebSocket.
+//! the app layer. It is native only (`meldframe-net` uses blocking sockets and threads); the browser's counterpart is
+//! `link_web.rs`, over `meldframe-net-web`.
 
 use crate::{Notice, State};
 use meldframe_app::{App, Effect};

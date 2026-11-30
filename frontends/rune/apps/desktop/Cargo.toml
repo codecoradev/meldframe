@@ -14,7 +14,6 @@ path = "src/lib.rs"
 [[bin]]
 name = "meldframe-desktop"
 path = "src/main.rs"
-required-features = []
 # The tests are the integration tests; the entry point has none of its own.
 test = false
 
@@ -37,7 +36,6 @@ meldframe-net = { path = "../../crates/os/meldframe-net" }
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 meldframe-net-core = { path = "../../crates/core/meldframe-net-core" }
 meldframe-net-web = { path = "../../crates/os/meldframe-net-web" }
-web-sys = { version = "0.3", features = ["console"] }
 
 [dev-dependencies]
 meldframe-camera = { path = "../../../../crates/core/meldframe-camera" }

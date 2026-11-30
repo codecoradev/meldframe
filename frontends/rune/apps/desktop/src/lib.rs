@@ -9,8 +9,10 @@
 //! [`State::outbox`], which the headless tests read.
 //!
 //! The same shell builds for the browser (`apps/web-rune`, E8.4.1): the network half (`meldframe-net`, blocking sockets and
-//! threads) is native only, so for `wasm32` the config, the socket and what they bring are left out and a state has the
-//! scene it was given and the notice that this build has no server. The view, the state and the tree dump are the same code.
+//! threads) is native only, so for `wasm32` it is left out. A state made with [`State::standalone`] has the scene it was given
+//! and the notice that it has no server (the scene page); one made with `State::connect_web` (`link_web.rs`, E8.4.2) starts the
+//! browser half, `meldframe-net-web`, over `fetch` and the browser's WebSocket. The view, the state and the tree dump are the
+//! same code.
 //!
 //! What is not done: no window was opened on macOS, the token is not in the system keychain, and a file that diverged from the
 //! server's events halts the app and is not loaded again.
