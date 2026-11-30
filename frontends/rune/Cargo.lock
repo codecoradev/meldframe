@@ -2008,11 +2008,13 @@ version = "0.0.0"
 dependencies = [
  "js-sys",
  "meldframe-desktop",
+ "meldframe-net-web",
  "meldframe-protocol",
  "rune",
  "serde",
  "serde_json",
  "wasm-bindgen",
+ "web-sys",
 ]
 
 [[package]]
