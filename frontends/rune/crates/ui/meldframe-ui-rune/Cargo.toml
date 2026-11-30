@@ -13,3 +13,4 @@ workspace = true
 
 [dependencies]
 rune = { workspace = true }
+meldframe-ui = { path = "../../../../../crates/ui/meldframe-ui" }

@@ -1,6 +1,7 @@
 //! The controls the Rune views share: a button and a line of status, drawn from the tokens (U4). The crate holds no state
 //! of the product and no rule (U2): a control is given its label, whether it can be used and what a press does.
 
+pub mod bound;
 mod tokens;
 
 use rune::{El, el, text};
