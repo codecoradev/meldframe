@@ -8,7 +8,11 @@
 //                is the first frame after the event whose selection rectangle differs from the one before it. The event time is the
 //                page's own `event.timeStamp` and the frame time is when the app's `on_frame_drawn` hook ran, both on performance.now().
 //                "Occurs" is C9 of docs/spikes/rune-desktop-spike.md: in at least one cycle the first latency is over 100 ms and over
-//                three times the second.
+//                three times the second, or a wheel never showed its effect within 20 s (that counts as the defect). The latency is to the
+//                app's hook, which fires before the frame is presented, while the defect is a frame that PRESENTS late: a late present that
+//                does not delay the hook cannot be seen by this measurement (see section 3.3 of docs/rune-web-budgets.md). The spike asks 10
+//                cycles for each rest time on the 5,000-node file; the default here is 3 cycles on the 4-node scene of the page (--cycles N),
+//                so a run with the defaults is weaker than the spike's and says so in the note.
 //   mode rest    [--seconds 60]   frames drawn in the given time at rest after the first paint settles (the page is touched by nothing):
 //                the no-frames-at-rest win (C6) and, with a heartbeat, what the mitigation costs.
 //   mode frames  [--sizes 5000,20000] [--ticks 300] [--cpu-throttle 4]   pan (plain wheel events back and forth, 25% of the window width
@@ -173,7 +177,7 @@ async function wheelMode(browser, url) {
     const firsts = summarize(all.map((c) => c.first)), seconds = summarize(all.map((c) => c.second));
     const r1 = (n) => (n === null ? "n/a" : n.toFixed(1));
     console.log(`first wheel: n=${firsts.n} min ${r1(firsts.min)} / median ${r1(firsts.median)} / max ${r1(firsts.max)} ms; second wheel: n=${seconds.n} median ${r1(seconds.median)} / max ${r1(seconds.max)} ms`);
-    console.log(`the defect (C9 rule: first over 100 ms and over 3x the second, in one cycle) ${out.occurs ? 'OCCURS' : 'did not occur'} in ${all.length} cycles on this browser and GL`);
+    console.log(`the defect (C9 rule: first over 100 ms and over 3x the second, or no effect seen, in one cycle) ${out.occurs ? 'OCCURS' : 'was not seen'} in ${all.length} cycles on this browser and GL (latency is to the app's hook, not to presentation)`);
     return out;
 }
 

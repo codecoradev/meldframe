@@ -30,7 +30,13 @@ test('defectOccurs: over 100 ms and over three times the second wheel, in at lea
     assert.equal(defectOccurs([{ first: 300, second: 120 }]), false, 'not three times the second');
     assert.equal(defectOccurs([{ first: 300, second: 100 }]), false, 'exactly three times is not over');
     assert.equal(defectOccurs([{ first: 20, second: 16 }, { first: 800, second: 20 }]), true, 'one cycle is enough');
-    assert.equal(defectOccurs([{ first: 5000, second: null }]), false, 'a cycle without both numbers is not counted');
+    assert.equal(defectOccurs([{ first: 5000, second: null }]), true, 'a second wheel that never showed its effect counts');
+    assert.equal(defectOccurs([{ first: null, second: 10 }]), true, 'a first wheel that never showed its effect counts as the defect');
+    assert.equal(defectOccurs([{ first: 20, second: 16 }, { first: null, second: null }]), true, 'one cycle with no effect is enough');
+    assert.equal(defectOccurs([{ first: 100, second: 10 }]), false, 'exactly 100 ms is not over 100');
+    assert.equal(defectOccurs([{ first: 101, second: 10 }]), true, '101 ms and over three times the second');
+    assert.equal(defectOccurs([{ first: 101, second: 34 }]), false, '101 ms but not over three times 34');
+    assert.equal(defectOccurs([{ first: 101, second: 33 }]), true, '101 ms is over three times 33');
     assert.equal(defectOccurs([]), false);
 });
 

@@ -38,11 +38,12 @@ export function frameStats(frameTimes, limitMs = 20) {
 
 /**
  * C9 of the spike note, applied to a browser: the first wheel after a rest "occurs" (the defect shows) if, in at least one cycle,
- * the first latency is over 100 ms and over three times that of the second wheel event 100 ms later. A cycle without both
- * numbers is not counted.
+ * the first latency is over 100 ms and over three times that of the second wheel event 100 ms later. A wheel whose effect never
+ * showed (latency null: no frame with a changed overlay within the script's 20 s) is the worst late frame there is, so a cycle
+ * with a null first or second latency counts as the defect and is never skipped.
  */
 export function defectOccurs(cycles, minMs = 100, factor = 3) {
-    return cycles.some((c) => c.first !== null && c.second !== null && c.first > minMs && c.first > factor * c.second);
+    return cycles.some((c) => c.first === null || c.second === null || (c.first > minMs && c.first > factor * c.second));
 }
 
 /** The frames drawn in a window: how many timestamps fall in [from, to). */
