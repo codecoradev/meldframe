@@ -2010,6 +2010,7 @@ dependencies = [
  "meldframe-desktop",
  "meldframe-net-web",
  "meldframe-protocol",
+ "meldframe-text",
  "rune",
  "serde",
  "serde_json",

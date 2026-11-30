@@ -32,10 +32,13 @@ fn init() -> State {
 }
 
 /// The `file` and `actor` of a query string (`?file=x&actor=y`, as `location.search` says it), or
-/// the defaults for one that is missing or empty. The server reads the actor from the credential,
-/// not from here.
+/// the defaults for one that is missing or empty. A name the app layer's text rules refuse (not
+/// `.` or `..`, no hidden character, within the cap: `meldframe_text`, the rules every other
+/// entry of a file name has) is an error with fixed words, not a request: `GET /v1/` answered 404
+/// and the page sat at "Reconnecting". The server reads the actor from the credential, not from
+/// here, so a wrong `?actor=` is accepted if it is text, and what it costs is in `AGENTS.md`.
 #[cfg(any(target_arch = "wasm32", test))]
-pub(crate) fn page_args_of(query: &str) -> (String, String) {
+pub(crate) fn page_args_of(query: &str) -> Result<(String, String), &'static str> {
     let one = |name: &str| {
         for pair in query.trim_start_matches('?').split('&') {
             let (k, v) = pair.split_once('=').unwrap_or((pair, ""));
@@ -46,18 +49,19 @@ pub(crate) fn page_args_of(query: &str) -> (String, String) {
         String::new()
     };
     let (file, actor) = (one("file"), one("actor"));
-    (
-        if file.is_empty() {
-            meldframe_net_web::DEFAULT_FILE.to_string()
-        } else {
-            file
-        },
-        if actor.is_empty() {
-            meldframe_net_web::DEFAULT_ACTOR.to_string()
-        } else {
-            actor
-        },
-    )
+    let file = if file.is_empty() {
+        meldframe_net_web::DEFAULT_FILE.to_string()
+    } else {
+        file
+    };
+    let actor = if actor.is_empty() {
+        meldframe_net_web::DEFAULT_ACTOR.to_string()
+    } else {
+        actor
+    };
+    meldframe_text::file_name(&file).map_err(|_| "?file= is not a usable file name")?;
+    meldframe_text::actor(&actor).map_err(|_| "?actor= is not a usable actor name")?;
+    Ok((file, actor))
 }
 
 /// A query value as a form writes it: `%41` is `A`, `+` is a space (the page of a refused browser
@@ -98,7 +102,7 @@ pub fn open_live() -> Result<(), JsError> {
     let query = web_sys::window()
         .and_then(|w| w.location().search().ok())
         .unwrap_or_default();
-    let (file, actor) = page_args_of(&query);
+    let (file, actor) = page_args_of(&query).map_err(JsError::new)?;
     let config = WebConfig::from_window(file, actor).map_err(|e| JsError::new(&e.to_string()))?;
     START.with(|s| *s.borrow_mut() = Some(State::connect_web(config)));
     App::new(spec(init))
@@ -121,10 +125,10 @@ mod tests {
     fn a_space_reaches_the_app_as_a_space_whichever_way_the_query_wrote_it() {
         // `%20` is what the address bar keeps, `+` is what `URLSearchParams` writes again (the page of a refused browser).
         for query in ["?live=1&file=f%20x", "?live=1&file=f+x"] {
-            assert_eq!(page_args_of(query).0, "f x", "{query}");
+            assert_eq!(page_args_of(query).unwrap().0, "f x", "{query}");
         }
         // A plus that is meant is `%2B`, and `URLSearchParams` writes it so.
-        assert_eq!(page_args_of("?file=f%2Bx").0, "f+x");
+        assert_eq!(page_args_of("?file=f%2Bx").unwrap().0, "f+x");
     }
 
     #[test]
@@ -142,11 +146,43 @@ mod tests {
             meldframe_net_web::DEFAULT_FILE.to_string(),
             meldframe_net_web::DEFAULT_ACTOR.to_string(),
         );
-        assert_eq!(page_args_of(""), defaults);
-        assert_eq!(page_args_of("?live=1&file=&actor="), defaults);
+        assert_eq!(page_args_of(""), Ok(defaults.clone()));
+        assert_eq!(page_args_of("?live=1&file=&actor="), Ok(defaults));
         assert_eq!(
             page_args_of("?actor=user:dev&file=f1"),
-            ("f1".to_string(), "user:dev".to_string())
+            Ok(("f1".to_string(), "user:dev".to_string()))
         );
+    }
+
+    #[test]
+    fn a_name_the_text_rules_refuse_is_an_error_not_a_request() {
+        // `.` and `..` made `GET /v1/files/..` which the browser turns into `GET /v1/`; the others are the rules of every file name.
+        for query in [
+            "?file=..",
+            "?file=%2E%2E",
+            "?file=.",
+            "?file=%2e",
+            "?file=a%00b",
+            "?file=%E2%80%AEx",
+            "?file=%20%20",
+        ] {
+            assert_eq!(
+                page_args_of(query),
+                Err("?file= is not a usable file name"),
+                "{query}"
+            );
+        }
+        assert_eq!(
+            page_args_of(&format!("?file={}", "a".repeat(129))),
+            Err("?file= is not a usable file name")
+        );
+        assert_eq!(
+            page_args_of("?actor=%E2%80%AEx"),
+            Err("?actor= is not a usable actor name")
+        );
+        // A name with dots in it, or of three dots, is a name.
+        for query in ["?file=a.b", "?file=...", "?file=.hidden"] {
+            assert!(page_args_of(query).is_ok(), "{query}");
+        }
     }
 }

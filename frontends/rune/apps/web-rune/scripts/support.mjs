@@ -155,6 +155,12 @@ await scenario('Firefox user agent string with a file name with a space', { user
     check(seen.requests.includes('/v1/files/f%20x'), 'space: the app asked for the file "f x" after the redirect and the override link', seen.requests.filter((p) => p.startsWith('/v1/')).join(', '));
 }, { allow: /\/v1\/(files|live)\/f%20x|Failed to load resource: the server responded with a status of 404/ });
 
+// A file name that is only dots is refused with words on the page, and the page asks the server for nothing (it asked `GET /v1/`).
+await scenario('live page, a file name of two dots', { viewport: { width: 1280, height: 800 } }, '/?live=1&file=%2E%2E', async (page, seen) => {
+    await page.waitForFunction(() => /not a usable file name/.test(document.querySelector('#status')?.textContent ?? ''), null, { timeout: 15000 });
+    check(!seen.requests.some((p) => p.startsWith('/v1/')), 'dots: the page asked the server for nothing', seen.requests.filter((p) => p.startsWith('/v1/')).join(', '));
+}, { allow: /not a usable file name/ });
+
 // The check is a courtesy: if its module cannot be fetched, the app starts and the console says so.
 await scenario('support.js cannot be fetched', { viewport: { width: 1280, height: 800 } }, '/', async (page, seen) => {
     await appStarts(page);
