@@ -126,14 +126,18 @@ mod tests {
 
     #[test]
     fn the_due_time_of_a_timer_is_bounded_and_in_the_future() {
-        // The clock of the test: milliseconds of a counter.
+        // The clock of the test: milliseconds of a counter. `when` adds nothing of its own, so the bound
+        // that is tested is the one `Waits::later` puts on the delay (a `Duration` cannot hold more).
         let mut clock = 0u64;
         let mut waits = Waits::<u64, u8>::new();
-        waits.later(u64::MAX, 1, |ms| clock + ms.min(u64::from(u32::MAX)));
-        assert!(waits.earliest().is_some_and(|t| t > clock));
+        waits.later(u64::MAX, 1, |ms| clock + ms);
+        assert_eq!(waits.earliest(), Some(u64::from(u32::MAX)));
         assert_eq!(waits.due(clock).len(), 0);
         clock = waits.earliest().expect("a timer");
         assert_eq!(waits.due(clock), vec![1]);
         assert!(waits.earliest().is_none());
+        // A delay under the bound is kept as it is.
+        waits.later(250, 2, |ms| clock + ms);
+        assert_eq!(waits.earliest(), Some(clock + 250));
     }
 }
