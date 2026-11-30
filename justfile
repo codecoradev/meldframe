@@ -59,6 +59,10 @@ web-rune:
 web-rune-smoke:
     node frontends/rune/apps/web-rune/scripts/smoke.mjs
 
+# Open the built Rune web app in Chromium and assert its accessibility tree by name and the keyboard path (E8.4.5; needs Playwright on NODE_PATH, see AGENTS.md)
+web-rune-a11y:
+    node frontends/rune/apps/web-rune/scripts/a11y.mjs
+
 # Unit tests of the browser support check of the Rune web app (E8.4.3): the pure function in web/support.js, no browser, no build
 web-rune-support-test:
     node --test frontends/rune/apps/web-rune/scripts/support.test.mjs
