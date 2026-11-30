@@ -1,7 +1,10 @@
 // The browser support check of the Rune web app (E8.4.3), driven in a real browser: serves the build, opens it in Chromium under
 // different emulations, and asserts which page each gets and that a refused browser never asks for the app.
 //
-//   bash apps/web-rune/build.sh && node apps/web-rune/scripts/support.mjs [--dir DIR]
+//   bash apps/web-rune/build.sh && node apps/web-rune/scripts/support.mjs [--dir DIR] [--standard-editor URL]
+//
+// `--standard-editor` is the MELDFRAME_STANDARD_EDITOR_URL the build in DIR was made with: the refusal pages must then link to it
+// and, without the option, must have no such link (an unset variable removes it).
 //
 // Playwright is found through NODE_PATH (a tool of the machine, not a dependency of the repository); only Chromium is launched.
 // WHAT THIS PROVES AND WHAT IT DOES NOT. Every case runs in Chromium. A Firefox user agent string set on a Chromium context
@@ -18,6 +21,7 @@ const { chromium, devices } = createRequire(import.meta.url)('playwright');
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const dir = args.includes('--dir') ? args[args.indexOf('--dir') + 1] : join(here, '..', '.web');
+const editorUrl = args.includes('--standard-editor') ? args[args.indexOf('--standard-editor') + 1] : null;
 
 const FIREFOX_UA = 'Mozilla/5.0 (X11; Linux x86_64; rv:141.0) Gecko/20100101 Firefox/141.0';
 const MAC_SAFARI_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15';
@@ -37,23 +41,29 @@ const server = await serve(dir);
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 
-/** Open `path` in a context made with `options`; `run` gets the page and what was requested, logged and gone wrong. */
-async function scenario(name, options, path, run) {
+/**
+ * Open `path` in a context made with `options`; `run` gets the page and what was requested, logged and gone wrong. `before` runs
+ * on the page before it opens (to route requests); a problem that matches `allow` is expected and is not counted.
+ */
+async function scenario(name, options, path, run, { before = null, allow = null } = {}) {
     console.log(`-- ${name}`);
     const context = await browser.newContext(options);
     const page = await context.newPage();
-    const seen = { requests: [], logs: [], problems: [] };
+    const seen = { requests: [], logs: [], warnings: [], problems: [] };
     page.on('request', (r) => seen.requests.push(new URL(r.url()).pathname));
     page.on('console', (m) => {
         if (m.type() === 'error') seen.problems.push(`console error: ${m.text()}`);
         if (m.type() === 'info') seen.logs.push(m.text());
+        if (m.type() === 'warning') seen.warnings.push(m.text());
     });
     page.on('pageerror', (e) => seen.problems.push(`page error: ${e.message}`));
     page.on('requestfailed', (r) => seen.problems.push(`request failed: ${r.url()}`));
     page.on('response', (r) => r.status() >= 400 && seen.problems.push(`HTTP ${r.status()}: ${r.url()}`));
     try {
+        if (before) await before(page);
         await page.goto(`${base}${path}`);
         await run(page, seen);
+        if (allow) seen.problems = seen.problems.filter((p) => !allow.test(p));
         check(seen.problems.length === 0, `${name}: no console error, page error or failed request`, seen.problems.join(' | '));
     } catch (e) {
         check(false, `${name}: ran to the end`, e.message.split('\n')[0]);
@@ -65,7 +75,9 @@ async function scenario(name, options, path, run) {
 const askedForApp = (seen) => seen.requests.filter((p) => /app_bg\.wasm|\/app\.js|scene\.json/.test(p));
 const appStarts = (page) => page.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60000 });
 const refused = async (name, page, seen, file, heading, reason) => {
-    await page.waitForURL(`${base}/${file}`, { timeout: 15000 });
+    await page.waitForURL((u) => u.pathname === `/${file}`, { timeout: 15000 }).catch(() => {
+        throw new Error(`expected ${file}, stayed on ${new URL(page.url()).pathname}`);
+    });
     check((await page.locator('h1').innerText()) === heading, `${name}: the page says "${heading}"`);
     check(askedForApp(seen).length === 0, `${name}: no request for app_bg.wasm, app.js or scene.json`, askedForApp(seen).join(', '));
     check(seen.requests.includes('/support.js'), `${name}: the check was fetched`);
@@ -118,6 +130,27 @@ await scenario('Firefox user agent string with the override', { userAgent: FIREF
     check(new URL(page.url()).pathname === '/', 'override: no refusal page');
 });
 
+// The query goes to the refusal page and back with the override: a file name and a live flag are not lost.
+await scenario('Firefox user agent string with a query', { userAgent: FIREFOX_UA, viewport: { width: 1280, height: 800 } }, '/?file=file_a&live=1', async (page, seen) => {
+    await page.waitForURL((u) => u.pathname === '/unsupported-firefox.html' && u.search === '?file=file_a&live=1', { timeout: 15000 }).catch(() => {
+        throw new Error(`expected the Firefox page with the query, got ${new URL(page.url()).pathname}${new URL(page.url()).search}`);
+    });
+    const href = await page.locator('#anyway').getAttribute('href');
+    check(href === './?file=file_a&live=1&unsupported=ignore', 'query: the override link keeps the query', href);
+    await page.locator('#anyway').click();
+    await appStarts(page);
+    check(page.url() === `${base}/?file=file_a&live=1&unsupported=ignore`, 'query: the build opens with the query and the override', page.url());
+    check(askedForApp(seen).length === 3, 'query: the app was asked for', askedForApp(seen).join(', '));
+});
+
+// The check is a courtesy: if its module cannot be fetched, the app starts and the console says so.
+await scenario('support.js cannot be fetched', { viewport: { width: 1280, height: 800 } }, '/', async (page, seen) => {
+    await appStarts(page);
+    check(seen.requests.includes('/app_bg.wasm'), 'no check: the wasm was fetched');
+    check(seen.warnings.some((w) => /the support check did not run, starting the app/.test(w)), 'no check: the console says it did not run', seen.warnings.join(' | '));
+    check(seen.problems.length > 0 && seen.problems.every((p) => /support\.js/.test(p) || /ERR_FAILED/.test(p)), 'no check: the only problem is the aborted request', seen.problems.join(' | '));
+}, { before: (page) => page.route('**/support.js', (route) => route.abort()), allow: /support\.js|ERR_FAILED/ });
+
 // The two pages as documents: they need no script, have a language, a title, one heading and the two links in this order.
 for (const [file, heading, mentions] of [
     ['unsupported-firefox.html', 'This build does not run in Firefox yet', /about 430 ms/],
@@ -135,15 +168,17 @@ for (const [file, heading, mentions] of [
             check(/courtesy, not a lock/.test(text) && /decided by the server/.test(text), `${name}: the text says it is a courtesy and that the server decides`);
             check(!text.includes('!'), `${name}: no exclamation mark`);
             const links = await page.locator('main a').evaluateAll((as) => as.map((a) => [a.textContent, a.getAttribute('href')]));
-            check(JSON.stringify(links) === JSON.stringify([['Open the standard web editor', '../'], ['Open this build anyway', './?unsupported=ignore']]), `${name}: the two links, in this order, relative`, JSON.stringify(links));
-            await page.keyboard.press('Tab');
-            check((await page.evaluate(() => document.activeElement?.textContent)) === 'Open the standard web editor', `${name}: the first Tab reaches the standard web editor`);
-            await page.keyboard.press('Tab');
-            check((await page.evaluate(() => document.activeElement?.textContent)) === 'Open this build anyway', `${name}: the second Tab reaches the override`);
+            const wanted = [...(editorUrl ? [['Open the standard web editor', editorUrl]] : []), ['Open this build anyway', './?unsupported=ignore']];
+            check(JSON.stringify(links) === JSON.stringify(wanted), `${name}: the links, in this order${editorUrl ? '' : ' (no standard web editor link: none was given to the build)'}`, JSON.stringify(links));
+            check(text.includes('standard web editor') === Boolean(editorUrl), `${name}: the text names the standard web editor only when it links it`);
+            for (const [label] of wanted) {
+                await page.keyboard.press('Tab');
+                check((await page.evaluate(() => document.activeElement?.textContent)) === label, `${name}: Tab reaches "${label}"`);
+            }
             check(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${name}: no sideways scroll at 320 px`);
             check(askedForApp(seen).length === 0, `${name}: nothing of the app was requested`);
             const aria = await page.locator('body').ariaSnapshot();
-            check(aria.includes(`heading "${heading}" [level=1]`) && aria.includes('link "Open the standard web editor"'), `${name}: the accessibility tree has the heading and the links`);
+            check(aria.includes(`heading "${heading}" [level=1]`) && aria.includes('link "Open this build anyway"'), `${name}: the accessibility tree has the heading and the links`);
         });
     }
 }

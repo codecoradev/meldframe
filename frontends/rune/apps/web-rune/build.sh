@@ -8,6 +8,9 @@
 #   --out DIR     the folder to write (default apps/web-rune/.web, git-ignored; it is replaced file by file, not emptied)
 #   --scene FILE  the scene file served beside the page as scene.json (default tools/snap/scenes/fixture.json)
 #   --dev         Rune's fast profile instead of the size one: about twice the size, names kept; never to be measured
+# MELDFRAME_STANDARD_EDITOR_URL (environment) is where the refusal pages of E8.4.3 send a person to the standard web editor, a
+#   relative or absolute URL (letters, digits and . _ ~ : / % + @ # = ? - only). Unset, the pages have no such link: no deployment
+#   path of the Rune build is decided, and a guessed relative link looped back to the Rune page on the development server.
 # Needs, besides the toolchain of frontends/rune (rust-toolchain.toml, with the wasm32 target) and python3 (3.11 or newer):
 # the wasm-bindgen CLI at the version of frontends/rune/Cargo.lock. It is looked for in ~/.cargo-rune/bin first, where
 #   cargo install wasm-bindgen-cli --version <that version> --locked --root ~/.cargo-rune
@@ -24,7 +27,7 @@ while (($#)); do
         --out) out=${2:?--out needs a directory}; shift 2 ;;
         --scene) scene=${2:?--scene needs a file}; shift 2 ;;
         --dev) mode=(--dev); shift ;;
-        -h | --help) sed -n '2,15p' "$0"; exit 0 ;;
+        -h | --help) sed -n '2,17p' "$0"; exit 0 ;;
         *) echo "build.sh: unknown option $1" >&2; exit 2 ;;
     esac
 done
@@ -53,7 +56,23 @@ rune_script="$(dirname "$rune_manifest")/../../scripts/web-build.sh"
 
 mkdir -p "$out"
 bash "$rune_script" meldframe-web-rune --out "$out" --no-html ${mode[@]+"${mode[@]}"}
-# The page, the support check it imports and the two refusal pages with their sheet (E8.4.3): every .html, .js and .css of web/.
+# The page, the support check it imports and the two refusal pages with their script and sheet (E8.4.3): every .html, .js and .css
+# of web/. The refusal pages mark their link to the standard web editor (`<!--standard-editor-->` ... `<!--/standard-editor-->`,
+# the URL a placeholder): it is filled from MELDFRAME_STANDARD_EDITOR_URL in the copy, and removed when that is unset.
 cp "$here"/web/*.html "$here"/web/*.js "$here"/web/*.css "$out/"
+editor_url=${MELDFRAME_STANDARD_EDITOR_URL-}
+case "$editor_url" in
+    *[!A-Za-z0-9._~:/%+@#=?-]*) echo "build.sh: MELDFRAME_STANDARD_EDITOR_URL has a character outside . _ ~ : / % + @ # = ? - and letters and digits" >&2; exit 2 ;;
+esac
+EDITOR_URL=$editor_url python3 - "$out" <<'PY'
+import os, re, sys
+url = os.environ["EDITOR_URL"]
+for name in ("unsupported-firefox.html", "unsupported-mobile.html"):
+    path = os.path.join(sys.argv[1], name)
+    text = open(path, encoding="utf-8").read()
+    block = re.compile(r"<!--standard-editor-->\n(.*?)<!--/standard-editor-->\n", re.S)
+    text = block.sub((lambda m: m.group(1).replace("@STANDARD_EDITOR_URL@", url)) if url else "", text)
+    open(path, "w", encoding="utf-8").write(text)
+PY
 cp "$scene" "$out/scene.json"
 echo "build.sh: $out ($(ls "$out" | tr '\n' ' '))"

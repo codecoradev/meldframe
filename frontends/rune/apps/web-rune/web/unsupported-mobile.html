@@ -9,11 +9,15 @@
 <body>
 <main>
 <h1>This build is not for phones and tablets yet</h1>
-<p>This build of the Meldframe web editor is switched off for phones and tablets for now. Its layout is made and checked from 1280 px wide, for a pointer and a keyboard, and in a test on a mid-range phone it drew about 10 frames per second while the shape was rebuilt on every frame.</p>
+<p>This build of the Meldframe web editor is switched off for phones and tablets for now. In a spike of the Rune web target on a mid-range phone, drawing ran at about 10 frames per second while the shape was rebuilt on every frame, and no layout for a viewport narrower than 1280 px has been drawn or checked.</p>
 <p>This page is a courtesy, not a lock. It reads only your browser's name, whether it reports a phone or tablet, and whether your window is touch-first and narrower than 1280 px. Who may open or change a file is decided by the server, and this page changes none of that.</p>
-<p>You can open this build anyway. If it runs badly, the standard web editor does not use Rune.</p>
-<p><a href="../">Open the standard web editor</a></p>
-<p><a href="./?unsupported=ignore">Open this build anyway</a></p>
+<!--standard-editor-->
+<p>The standard web editor does not use Rune.</p>
+<p><a href="@STANDARD_EDITOR_URL@">Open the standard web editor</a></p>
+<!--/standard-editor-->
+<p>You can open this build anyway.</p>
+<p><a id="anyway" href="./?unsupported=ignore">Open this build anyway</a></p>
+<script src="unsupported.js"></script>
 </main>
 </body>
 </html>

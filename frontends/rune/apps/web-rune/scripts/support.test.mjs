@@ -207,12 +207,15 @@ test('each refusal page is a complete document that says it is a courtesy and li
         const html = pageText(pageFor(verdict));
         assert.match(html, /^<!doctype html>\n<html lang="en">/i, verdict);
         assert.equal((html.match(/<h1>/g) ?? []).length, 1, verdict);
-        assert.equal(/<script/i.test(html), false, `${verdict}: no script`);
-        assert.equal(html.replace(/<!doctype html>/i, '').includes('!'), false, `${verdict}: no exclamation mark`);
+        assert.deepEqual(html.match(/<script[^>]*>/gi), ['<script src="unsupported.js">'], `${verdict}: the one shared script and no inline script`);
+        assert.equal(html.replace(/<!doctype html>/i, '').replace(/<!--[^]*?-->/g, '').includes('!'), false, `${verdict}: no exclamation mark`);
         assert.match(html, /courtesy, not a lock/, verdict);
         assert.match(html, /decided by the server/, verdict);
-        assert.ok(html.includes(`<a href="./?${IGNORE_QUERY}">`), `${verdict}: the override link is the query of support.js`);
-        assert.ok(html.includes('<a href="../">'), `${verdict}: the standard web editor, by a relative link`);
+        assert.ok(html.includes(`<a id="anyway" href="./?${IGNORE_QUERY}">`), `${verdict}: the static override link is the query of support.js`);
+        // The link to the standard web editor is a placeholder that build.sh fills from MELDFRAME_STANDARD_EDITOR_URL, or removes.
+        assert.match(html, /<!--standard-editor-->\n[^]*<a href="@STANDARD_EDITOR_URL@">Open the standard web editor<\/a>[^]*<!--\/standard-editor-->\n/, verdict);
+        assert.equal(html.includes('href="../"'), false, `${verdict}: no guessed relative link`);
+        assert.equal(/\btests?\b/.test(html.replace(/<!--[^]*?-->/g, '').replace(/spike/g, '')), false, `${verdict}: no claim of a test of this build`);
     }
 });
 
