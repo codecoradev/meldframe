@@ -2,7 +2,7 @@
 //   node --test frontends/rune/apps/web-rune/scripts/budget-lib.test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { NETWORKS, PROPOSED_BAR, ratioAgainstBar, summarize } from './budget-lib.mjs';
+import { NETWORKS, PROPOSED_BAR, percentile, ratioAgainstBar, summarize } from './budget-lib.mjs';
 
 test('summarize: n, min, median, max; the median of an even count is the mean of the middle two', () => {
     assert.deepEqual(summarize([5, 1, 3]), { n: 3, min: 1, median: 3, max: 5 });
@@ -13,6 +13,16 @@ test('summarize: n, min, median, max; the median of an even count is the mean of
 test('summarize: an empty list, and values that are not numbers, are not counted', () => {
     assert.deepEqual(summarize([]), { n: 0, min: null, median: null, max: null });
     assert.deepEqual(summarize([NaN, undefined, 2, Infinity]), { n: 1, min: 2, median: 2, max: 2 });
+});
+
+test('percentile: nearest rank, no interpolation', () => {
+    const v = Array.from({ length: 100 }, (_, i) => i + 1);
+    assert.equal(percentile(v, 95), 95);
+    assert.equal(percentile(v, 100), 100);
+    assert.equal(percentile(v, 50), 50);
+    assert.equal(percentile([10, 20, 30], 95), 30);
+    assert.equal(percentile([10, 20, 30], 1), 10);
+    assert.equal(percentile([], 95), null);
 });
 
 test('the 4G profile is 9 Mbit/s down, 1.5 up and 170 ms; unthrottled is no profile', () => {

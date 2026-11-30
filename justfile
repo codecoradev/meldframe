@@ -68,6 +68,10 @@ web-rune-size *args:
 web-rune-load-times *args:
     node frontends/rune/apps/web-rune/scripts/load-times.mjs {{args}}
 
+# The first wheel after idle, frames at rest, and pan and zoom frame times of the Rune web build (E8.4.4): `just web-rune-frames wheel|rest|frames [options]`, see the header of the script
+web-rune-frames *args:
+    node frontends/rune/apps/web-rune/scripts/wheel-and-frames.mjs {{args}}
+
 # Unit tests of the scripts of the Rune web app that have them (E8.4.4; node:test, fake sizes, no browser)
 web-rune-scripts-test:
     node --test frontends/rune/apps/web-rune/scripts/*.test.mjs
