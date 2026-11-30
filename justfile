@@ -59,6 +59,10 @@ web-rune:
 web-rune-smoke:
     node frontends/rune/apps/web-rune/scripts/smoke.mjs
 
+# Unit tests of the browser support check of the Rune web app (E8.4.3): the pure function in web/support.js, no browser, no build
+web-rune-support-test:
+    node --test frontends/rune/apps/web-rune/scripts/support.test.mjs
+
 # Build the wasm bridge for Node and drive it (the JSON boundary of the web client)
 wasm-smoke:
     bash tools/check-wasm.sh
