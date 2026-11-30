@@ -255,3 +255,38 @@ jobs:
       - name: Licences, sources and advisories (cargo deny)
         working-directory: frontends/rune
         run: cargo deny check
+
+  # The wasm size check of the Rune web app (E8.4.4, first box; the same steps as rune-size.yml, which runs on pull requests that
+  # change frontends/rune/). Every night on `develop`, whatever changed: it catches a growth that came in through a crate outside
+  # frontends/rune/ (a core crate that Rune links), which the pull request workflow does not watch. The base is the commit itself,
+  # so it judges the wasm against the baseline committed in size-budget.json: over 5.0 MB gzip, or more than 5% over the
+  # baseline, fails; the way to accept a size is a pull request that raises the baseline with a "Size growth:" line. A run on
+  # `develop` saves the compile cache (key rune-wasm) that the pull request workflow reads.
+  rune-size:
+    name: rune size
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests of the check (fake sizes)
+        run: node --test frontends/rune/apps/web-rune/scripts/*.test.mjs
+      - name: System libraries (as the rune job)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libxkbcommon-dev libwayland-dev
+      - name: Toolchain of the Rune workspace
+        working-directory: frontends/rune
+        run: rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: frontends/rune
+          shared-key: rune-wasm
+      - name: wasm-bindgen CLI of the Rune lock
+        working-directory: frontends/rune
+        run: |
+          want=$(awk '/^name = "wasm-bindgen"$/ { getline; gsub(/"/, "", $3); print $3; exit }' Cargo.lock)
+          have=$(wasm-bindgen --version 2>/dev/null | awk '{ print $2 }' || true)
+          echo "wasm-bindgen: the lock wants $want, the runner has '${have:-none}'"
+          [ "$have" = "$want" ] || cargo +stable install wasm-bindgen-cli --version "$want" --locked
+      - name: Build the web app (Rune's size profile)
+        run: bash frontends/rune/apps/web-rune/build.sh
+      - name: Size budget check
+        run: node frontends/rune/apps/web-rune/scripts/size-budget.mjs --base-ref HEAD

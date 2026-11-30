@@ -1,0 +1,9 @@
+/* The two refusal pages of the Rune web build (E8.4.3) share this sheet. It uses the browser's own colours and the user's font
+   size (system colours, rem), so the pages follow the light or dark setting of the browser and a larger text size with no value
+   of their own; the app's tokens are not loaded here, because nothing of the app is. */
+:root { color-scheme: light dark; }
+body { margin: 0; background: Canvas; color: CanvasText; font: 1rem/1.5 system-ui, sans-serif; }
+main { max-width: 40rem; margin: 0 auto; padding: 2rem 1rem; }
+h1 { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.25; }
+p { margin: 0 0 1rem; }
+a:focus-visible { outline: 2px solid; outline-offset: 2px; }

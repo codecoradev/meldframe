@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meldframe: this build does not run in Firefox yet</title>
+<link rel="stylesheet" href="unsupported.css">
+</head>
+<body>
+<main>
+<h1>This build does not run in Firefox yet</h1>
+<p>This build of the Meldframe web editor draws its canvas with Rune. In a spike of the Rune web target, the part that draws one shape stalled for about 430 ms in Firefox, so the canvas may feel slow there. This build is meant for Chromium browsers, such as Chrome and Edge, and for Safari.</p>
+<p>This page is a courtesy, not a lock. It reads only what your browser says about itself, the spike was made on one setup, and your Firefox may behave differently. Who may open or change a file is decided by the server, and this page changes none of that.</p>
+<!--standard-editor-->
+<p>The standard web editor does not use Rune.</p>
+<p><a href="@STANDARD_EDITOR_URL@">Open the standard web editor</a></p>
+<!--/standard-editor-->
+<p>You can open this build anyway.</p>
+<p><a id="anyway" href="./?unsupported=ignore">Open this build anyway</a></p>
+<script src="unsupported.js"></script>
+</main>
+</body>
+</html>
