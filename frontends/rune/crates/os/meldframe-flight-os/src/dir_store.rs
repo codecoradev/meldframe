@@ -25,7 +25,12 @@ use meldframe_flight::{
 #[derive(Debug, Clone)]
 pub struct DirStore {
     root: PathBuf,
+    keep_live: bool,
 }
+
+/// A run with no end record whose files or directory were touched within this long looks live: another process may be
+/// writing to it.
+pub const LIVE_WINDOW: std::time::Duration = std::time::Duration::from_secs(24 * 60 * 60);
 
 impl DirStore {
     /// A store under `root`, which is created (with its parents) when it does not exist.
@@ -34,7 +39,38 @@ impl DirStore {
         builder()
             .create(&root)
             .map_err(|e| fail("create the directory", &e))?;
-        Ok(Self { root })
+        Ok(Self {
+            root,
+            keep_live: false,
+        })
+    }
+
+    /// The same store, set to refuse to delete a run that looks live (no `end.json`, and touched within [`LIVE_WINDOW`]). The
+    /// retention rule of `Flight::start` then keeps it, counts it as one that could not be deleted and deletes the next
+    /// oldest in its place, so a process that starts never deletes the run of one that is going. A run that crashed has no end
+    /// record either and is kept until it is a day old.
+    pub fn keep_live_runs(mut self) -> Self {
+        self.keep_live = true;
+        self
+    }
+
+    /// True when `run` has no end record and was touched within [`LIVE_WINDOW`].
+    fn looks_live(&self, run: &RunId) -> bool {
+        let dir = self.root.join(run.as_str());
+        if dir.join("end.json").exists() {
+            return false;
+        }
+        let recent = |path: &Path| {
+            fs::symlink_metadata(path)
+                .and_then(|m| m.modified())
+                .ok()
+                .and_then(|t| t.elapsed().ok())
+                .is_none_or(|age| age < LIVE_WINDOW)
+        };
+        recent(&dir)
+            || fs::read_dir(&dir)
+                .map(|entries| entries.flatten().any(|e| recent(&e.path())))
+                .unwrap_or(false)
     }
 
     /// Where `run` is (or will be) on disk. For the signal handler, which has to open a file by path; it is not for
@@ -198,6 +234,9 @@ impl Store for DirStore {
 
     fn delete_run(&mut self, run: &RunId) -> Result<(), StoreError> {
         let dir = self.run_dir(run)?;
+        if self.keep_live && self.looks_live(run) {
+            return Err(StoreError("run looks live".into()));
+        }
         fs::remove_dir_all(dir).map_err(|e| fail("delete the run", &e))
     }
 }
