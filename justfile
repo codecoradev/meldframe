@@ -62,7 +62,7 @@ web-rune-live:
 
 # Unit tests of the dev proxy of the Rune web app (E8.4.2): a fake server behind it, no browser, no build
 web-rune-proxy-test:
-    node --test frontends/rune/apps/web-rune/scripts/proxy.test.mjs
+    node --test frontends/rune/apps/web-rune/scripts/proxy.test.mjs frontends/rune/apps/web-rune/scripts/proxy-strict.test.mjs
 
 # Open the Rune web app with `?live=1` in Chromium against a development server of this revision started in memory, and assert the load, Connected, an op of the page in the server's log and a second page that sees it (needs Playwright on NODE_PATH, a build and `cargo build -p meldframe-server`, see AGENTS.md)
 web-rune-live-smoke:

@@ -253,7 +253,7 @@ describe('the WebSocket of /v1', () => {
                 host: '127.0.0.1',
                 port,
                 path: '/v1/live/f1?after=0',
-                headers: { connection: 'Upgrade', upgrade: 'websocket', 'sec-websocket-key': 'dGhlIHNhbXBsZSBub25jZQ==', 'sec-websocket-version': '13' },
+                headers: { connection: 'Upgrade', upgrade: 'websocket', 'sec-websocket-key': 'dGhlIHNhbXBsZSBub25jZQ==', 'sec-websocket-version': '13', origin: `http://127.0.0.1:${port}` },
             });
             req.on('upgrade', (res, socket) => {
                 upgraded.add(socket);
@@ -276,7 +276,7 @@ describe('the WebSocket of /v1', () => {
 describe('an upgrade that is not a WebSocket', () => {
     test('is refused with a status, not left waiting', async () => {
         const answer = await new Promise((resolve, reject) => {
-            const req = request({ host: '127.0.0.1', port, path: '/v1/health', headers: { connection: 'Upgrade, HTTP2-Settings', upgrade: 'h2c' } });
+            const req = request({ host: '127.0.0.1', port, path: '/v1/health', headers: { connection: 'Upgrade, HTTP2-Settings', upgrade: 'h2c', origin: `http://127.0.0.1:${port}` } });
             req.on('upgrade', (res, socket) => {
                 upgraded.add(socket);
                 reject(new Error('upgraded'));
