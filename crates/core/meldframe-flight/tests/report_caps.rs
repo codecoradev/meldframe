@@ -55,7 +55,7 @@ fn a_report_that_would_pass_its_cap_carries_fewer_entries_by_halves_and_keeps_th
         assert_eq!(recent.len(), kept, "{fields} fields");
         assert_eq!(recent.last().expect("last")["kind"], "panic");
         assert_eq!(
-            recent[recent.len() - 2]["fields"]["a"]
+            recent[recent.len() - 2]["fields"]["a"]["text"]
                 .as_str()
                 .expect("text")
                 .get(..4),
