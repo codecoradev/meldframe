@@ -98,7 +98,11 @@ dependencies = [
 name = "activity-ui-rune"
 version = "0.0.0"
 dependencies = [
+ "meldframe-app",
  "meldframe-app-model",
+ "meldframe-ui-rune",
+ "rune",
+ "rune-kit",
  "serde",
  "serde_json",
 ]

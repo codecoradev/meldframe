@@ -13,8 +13,12 @@ group = "activity"
 workspace = true
 
 [dependencies]
+rune = { workspace = true }
+rune-kit = { workspace = true }
+meldframe-ui-rune = { path = "../../ui/meldframe-ui-rune" }
 meldframe-app-model = { path = "../../../../../crates/core/meldframe-app-model" }
 
 [dev-dependencies]
+meldframe-app = { path = "../../../../../crates/app/meldframe-app" }
 serde = "1"
 serde_json = "1"

@@ -1,0 +1,141 @@
+//! The rig of the Activity panel tests: the panel in a window of its own over data the tests build as the app layer would give it
+//! (`fixtures`), with the kit's page mount, no window system, and a log of what each press sent. The data are fixtures and the host is a few lines; what the app layer does with
+//! an action is its own tests'.
+use super::fixtures::Data;
+use activity_ui_rune::{Out, PanelUi, Props, panel};
+use meldframe_app_model::{ActivityState, Checkpoint, CheckpointsStatus, Confirm};
+use meldframe_ui_rune::bound::{self, Theme};
+use meldframe_ui_rune::controls::mount;
+use rune::{Cx, El, ElementInfo, Env, Runtime, col};
+
+/// The actor of the window: its lane is called You.
+pub const OWN: &str = "person:ada";
+
+pub struct Shown {
+    pub theme: Theme,
+    pub activity: ActivityState,
+    pub checkpoints: Vec<Checkpoint>,
+    pub can_create: bool,
+    pub status: CheckpointsStatus,
+    pub confirm: Option<Confirm>,
+    pub ui: PanelUi,
+    /// What the controls sent, as `Debug` text.
+    pub sent: Vec<String>,
+}
+
+pub type Rt = Runtime<Shown>;
+
+fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
+    let k = bound::shared_kit(s.theme);
+    let page = col().w_full().child(panel(
+        Props {
+            theme: s.theme,
+            activity: &s.activity,
+            checkpoints: &s.checkpoints,
+            can_create: s.can_create,
+            status: s.status,
+            own: OWN,
+            confirm: s.confirm.as_ref(),
+            ui: &s.ui,
+            utc_offset_min: 0,
+        },
+        |s: &mut Shown, out| {
+            s.sent.push(format!("{out:?}"));
+            if let Out::Lane { actor, open } = &out {
+                s.ui.set_lane(actor, *open);
+            }
+        },
+    ));
+    mount(cx, &k, page, Vec::new())
+}
+
+/// The panel at the width of the right card's Activity tab (360) over `data`, in a window tall enough for all of it.
+pub fn window(theme: Theme, data: Data) -> Rt {
+    rune::text::set_system_fonts(false);
+    let shown = Shown {
+        theme,
+        activity: data.activity,
+        checkpoints: data.checkpoints,
+        can_create: data.can_create,
+        status: data.status,
+        confirm: None,
+        ui: PanelUi::default(),
+        sent: Vec::new(),
+    };
+    let mut rt = Runtime::new(
+        shown,
+        view,
+        (360.0, 1600.0),
+        Env::new(theme == Theme::Dark, 1.0),
+    );
+    settle(&mut rt);
+    rt
+}
+
+pub fn settle(rt: &mut Rt) {
+    for _ in 0..4 {
+        rt.frame(0.0);
+    }
+    rt.settle_all();
+    rt.frame(0.0);
+}
+
+/// Change the data the way the app layer would, then draw.
+pub fn update(rt: &mut Rt, f: impl FnOnce(&mut Shown)) {
+    rt.update(|s, _| f(s));
+    settle(rt);
+}
+
+pub fn element(rt: &Rt, key: &str) -> Option<ElementInfo> {
+    rt.elements()
+        .into_iter()
+        .find(|e| e.key.as_deref() == Some(key))
+}
+
+#[track_caller]
+pub fn rect(rt: &Rt, key: &str) -> [f32; 4] {
+    element(rt, key)
+        .unwrap_or_else(|| panic!("no element keyed {key}"))
+        .rect
+}
+
+/// The text of the element keyed `key`.
+pub fn text(rt: &Rt, key: &str) -> Option<String> {
+    element(rt, key).and_then(|e| e.text)
+}
+
+pub fn press(rt: &mut Rt, key: &str) {
+    let (x, y) = rt
+        .find(key)
+        .unwrap_or_else(|| panic!("no element keyed {key}"));
+    rt.pointer_down(x, y);
+    rt.pointer_up(x, y);
+    settle(rt);
+}
+
+pub fn key(rt: &mut Rt, key: rune::Key) {
+    rt.key(rune::KeyEvent {
+        key,
+        mods: rune::Mods::default(),
+    });
+    settle(rt);
+}
+
+pub fn focused(rt: &Rt) -> Option<String> {
+    rt.elements()
+        .into_iter()
+        .find(|e| e.focused)
+        .and_then(|e| e.key)
+}
+
+/// Tab until the control keyed `to` has the focus.
+#[track_caller]
+pub fn tab_to(rt: &mut Rt, to: &str) {
+    for _ in 0..40 {
+        key(rt, rune::Key::Tab);
+        if focused(rt).as_deref() == Some(to) {
+            return;
+        }
+    }
+    panic!("Tab never reached {to}: {:?}", focused(rt));
+}
