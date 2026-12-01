@@ -124,6 +124,39 @@ fn main() {
             .expect("link");
             raise(libc::SIGSEGV);
         }
+        "signal-fsize" => {
+            // A file size limit of 10 bytes: the write of the report is cut short (SIGXFSZ ignored, so it is an error).
+            // SAFETY: `signal` and `setrlimit` take plain values; the limit applies to this process only.
+            unsafe {
+                libc::signal(libc::SIGXFSZ, libc::SIG_IGN);
+                let limit = libc::rlimit {
+                    rlim_cur: 10,
+                    rlim_max: 10,
+                };
+                libc::setrlimit(libc::RLIMIT_FSIZE, &limit);
+            }
+            raise(libc::SIGSEGV);
+        }
+        "signal-fifo" | "signal-fifo-reader" => {
+            // A named pipe where the handler writes: with no reader an `open` for writing would wait for ever; with a
+            // reader it is not a file. Either way the handler must give up, not hang.
+            let part = for_signals.run_path(&run).join("report-signal.json.part");
+            let c =
+                std::ffi::CString::new(std::os::unix::ffi::OsStrExt::as_bytes(part.as_os_str()))
+                    .expect("path");
+            // SAFETY: `c` is a NUL-terminated path.
+            assert_eq!(unsafe { libc::mkfifo(c.as_ptr(), 0o600) }, 0);
+            if mode == "signal-fifo-reader" {
+                let reader = std::os::unix::fs::OpenOptionsExt::custom_flags(
+                    std::fs::OpenOptions::new().read(true),
+                    libc::O_NONBLOCK,
+                )
+                .open(&part)
+                .expect("reader");
+                std::mem::forget(reader);
+            }
+            raise(libc::SIGSEGV);
+        }
         "unhandled-segv" => {
             // SAFETY: not sound, on purpose, as in `real-segv`.
             unsafe { std::ptr::write_volatile(std::ptr::null_mut::<u8>(), 1) };
