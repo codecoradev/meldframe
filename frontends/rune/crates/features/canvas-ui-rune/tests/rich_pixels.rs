@@ -178,6 +178,37 @@ fn known_gap_a_translucent_box_shows_its_shadow_through_where_the_web_canvas_sho
     expect(&p, "inside the box only", (305, 15), WHITE);
 }
 
+/// A known gap, in the same way: the web canvas draws the border of a box over its children (`stage.ts`), and here the border of
+/// a box that has no element of its own is part of the flat shape, drawn right after the box's fill and so before its children,
+/// which cover it. (A box with an element has its border drawn over what it clips: `rich_pixels` above.)
+#[test]
+fn known_gap_the_border_of_a_plain_box_is_under_its_children_where_the_web_canvas_draws_it_over_them()
+ {
+    if !software_adapter() {
+        return;
+    }
+    // A frame that cuts nothing (the child is inside it) with a blue border, 8 wide, inside; a green child over its corner.
+    let nodes = r##"[
+      {"id": "page", "type": "frame", "x": 0, "y": 0, "w": 400, "h": 300, "fill": "#ffffff", "clip": false},
+      {"id": "bf", "type": "frame", "parentId": "page", "x": 20, "y": 20, "w": 100, "h": 100, "fill": "#c8c8c8", "clip": true,
+       "border": {"width": 8, "color": "#0000ff", "position": "inside"}},
+      {"id": "bc", "type": "rect", "parentId": "bf", "x": 0, "y": 0, "w": 40, "h": 40, "fill": "#008000"}
+    ]"##;
+    let p = render(
+        mini(nodes, Rc::new(LoadedAssets::default())),
+        "border-order",
+    );
+    expect(&p, "the border where no child is", (24, 100), BLUE);
+    expect(&p, "the child inside the border", (45, 45), [0, 128, 0]);
+    // On the child's side of the frame: the web canvas shows the border (blue) over the child; here the child covers it.
+    expect(
+        &p,
+        "the border under the child (the web canvas: blue)",
+        (24, 40),
+        [0, 128, 0],
+    );
+}
+
 #[test]
 fn an_image_is_drawn_for_each_fit_and_the_fill_shows_where_it_does_not_reach() {
     if !software_adapter() {
