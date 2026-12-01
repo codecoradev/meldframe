@@ -38,9 +38,9 @@ fn divider(theme: Theme) -> El {
         .fill(colour(theme, Colour::Divider))
 }
 
-/// The height of the bar: a button, the padding around it and the line of its border on both sides.
+/// The height of the bar: a button and the padding around it. The border is drawn inside the bar and takes no room.
 pub(crate) fn bar_height() -> f32 {
-    meldframe_ui_rune::BUTTON_HEIGHT + 2.0 * BAR_PADDING + 2.0 * BAR_LINE
+    meldframe_ui_rune::BUTTON_HEIGHT + 2.0 * BAR_PADDING
 }
 
 /// The bar, centred over the width it is given and `BAR_BOTTOM` points above the bottom edge. The strip it stands in takes no

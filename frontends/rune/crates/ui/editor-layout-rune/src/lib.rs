@@ -40,7 +40,7 @@ use card::{card as make_card, folded, header, open_left, open_right};
 use controls::toggle;
 use measure::{LAYERS_WIDTH, reserved, right_width};
 use meldframe_app::{Action, AppState, Panel, RightTab};
-use meldframe_ui_rune::bound::{Colour, Theme, colour, label, label_strong};
+use meldframe_ui_rune::bound::{Colour, Theme, colour, label, label_strong, space};
 use rune::{El, col, el, text};
 
 /// What the host builds and the layout places: the canvas, and the body of each panel. A body is drawn inside its card's
@@ -68,14 +68,26 @@ pub struct Info<'a> {
     pub connection: &'a str,
 }
 
-/// The name of the file in a header, one line, cut with an ellipsis.
-fn file_name(theme: Theme, name: &str, strong: bool) -> El {
-    text(name.to_owned())
+/// The widest the name of the file gets in a folded card: 192 points, the `max-w-48` of the web copy, which is eight
+/// times the fifth step of the space scale.
+const FOLDED_NAME_WIDTH: f32 = 8.0 * space::S5;
+
+/// The name of the file in a header, one line, cut with an ellipsis. In an open card it takes the room the toggle leaves; a folded
+/// card is as wide as its items, and a text that grows would have no width to grow into, so there it is as wide as it is, up to
+/// `FOLDED_NAME_WIDTH`.
+fn file_name(theme: Theme, name: &str, open: bool) -> El {
+    let name = text(name.to_owned())
         .key("file-name")
-        .font(if strong { label_strong() } else { label() })
+        .font(if open { label_strong() } else { label() })
         .color(colour(theme, Colour::TextStrong))
-        .truncate()
-        .grow(1.0)
+        .truncate();
+    if open {
+        name.grow(1.0)
+    } else {
+        // The limit is on a box around the text: a card that wraps its items asks the text how wide it would like to be, and
+        // the box is what answers with the limit.
+        rune::row().max_w(FOLDED_NAME_WIDTH).child(name)
+    }
 }
 
 /// The names of the two tabs of the right card, the open one stronger. Text and no control: see the crate's note on tabs.
@@ -88,12 +100,15 @@ fn tab_names(theme: Theme, tab: RightTab) -> El {
         };
         text(words).key(key).font(style).color(colour(theme, tone))
     };
-    el().key("right-tabs").label("Panel sections").child(
-        rune::row()
-            .gap(meldframe_ui_rune::bound::space::S4)
-            .child(name("tab-design", "Design", tab == RightTab::Design))
-            .child(name("tab-activity", "Activity", tab == RightTab::Activity)),
-    )
+    el().key("right-tabs")
+        .role("group")
+        .label("Panel sections")
+        .child(
+            rune::row()
+                .gap(meldframe_ui_rune::bound::space::S4)
+                .child(name("tab-design", "Design", tab == RightTab::Design))
+                .child(name("tab-activity", "Activity", tab == RightTab::Activity)),
+        )
 }
 
 /// The body of a card: the room under the header, scrolling when the panel is taller.
