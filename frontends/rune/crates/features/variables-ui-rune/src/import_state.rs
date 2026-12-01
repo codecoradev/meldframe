@@ -130,15 +130,16 @@ impl ImportUi {
         })
     }
 
-    /// A file was read, or was not: the field takes the text of a file that was read, and a file that was not leaves the field as it
-    /// was, with the reason in the note. The actions are what the app layer is told, in order.
+    /// Make a ticket for a choice of a file: every ticket made before it goes stale.
+    #[must_use]
     pub(crate) fn begin_choose(&mut self) -> Ticket {
         self.stale_tickets();
         Ticket(self.latest)
     }
 
     /// The answer of a chooser. A stale ticket (see [`Ticket`]) changes nothing and tells the app layer nothing; a current one is used up
-    /// by its answer.
+    /// by its answer, whether it carries a text or a reason. A file that was read fills the field, and one that was not leaves the field
+    /// as it was, with the reason in the note. The actions are what the app layer is told, in order.
     pub(crate) fn file_read(&mut self, ticket: Ticket, read: FileRead) -> Vec<Action> {
         if ticket.0 != self.latest {
             return Vec::new();

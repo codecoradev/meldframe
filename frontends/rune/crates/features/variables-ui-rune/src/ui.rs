@@ -91,12 +91,19 @@ impl PanelUi {
 
     /// What the host read of the file the person chose in the Import variables dialog (`Out::ChooseImportFile`): the field takes the text
     /// of a file that was read, and the note says why one was not. The actions are for the app layer, in order.
+    ///
+    /// The ticket goes stale when the person types, presses Clear, applies an import or makes a newer ticket, and an answer of a stale
+    /// ticket changes nothing and returns no action. A close of the dialog is seen at [`Self::sync`] (the open flag going from true to
+    /// false), so a host must call `sync` after every change of the app layer: a close and a reopen batched into one `sync` would not be
+    /// seen, and a read begun before the close would still be accepted. That is unproven until a real host exists.
     pub fn file_read(&mut self, ticket: Ticket, read: FileRead) -> Vec<Action> {
         self.import.file_read(ticket, read)
     }
 
     /// Start a choice of a file: the ticket goes back with the answer to [`Self::file_read`]. The dialog's Choose a file button makes one
-    /// and hands it to the host in `Out::ChooseImportFile`; a host that starts a read some other way makes its own.
+    /// and hands it to the host in `Out::ChooseImportFile`; a host that starts a read some other way makes its own. Making a ticket
+    /// puts every earlier one away.
+    #[must_use]
     pub fn begin_choose(&mut self) -> Ticket {
         self.import.begin_choose()
     }

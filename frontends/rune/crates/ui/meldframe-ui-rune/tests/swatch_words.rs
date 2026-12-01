@@ -156,3 +156,19 @@ fn a_size_larger_than_a_machine_word_can_multiply_is_still_said() {
     assert_eq!(size_text_u64(None), "Unknown size");
     assert_eq!(size_text_u64(Some(1536)), size_text(Some(1536)));
 }
+
+#[test]
+fn a_size_exactly_half_a_tenth_rounds_up_and_the_sizes_beside_it_round_to_their_own_side() {
+    // 1,280 bytes are 1.25 KiB, and 1,310,720 bytes are 1.25 MiB: a tie between 1.2 and 1.3, which rounds up.
+    for (bytes, want) in [
+        (1279, "1.2 KiB"),
+        (1280, "1.3 KiB"),
+        (1281, "1.3 KiB"),
+        (1_310_719, "1.2 MiB"),
+        (1_310_720, "1.3 MiB"),
+        (1_310_721, "1.3 MiB"),
+    ] {
+        assert_eq!(size_text(Some(bytes)), want, "{bytes}");
+        assert_eq!(size_text_u64(Some(bytes as u64)), want, "{bytes}");
+    }
+}

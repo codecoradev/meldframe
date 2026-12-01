@@ -1,6 +1,6 @@
 //! Test support for the views: the words a window holds, and the check that none of them is a word `GLOSSARY.md` avoids. A view crate
 //! may keep its own list of the `_Avoid_` words that could come up in its text (an everyday word the glossary avoids for one thing,
-//! such as `save` for a checkpoint, is the right word elsewhere) or ask [`glossary`](super::glossary) for the terms of the glossary
+//! such as `save` for a checkpoint, is the right word elsewhere) or ask `gallery::glossary` (behind the `glossary-scan` feature) for the terms of the glossary
 //! itself, with the everyday ones left out; the matching and the reading of the tree are here once.
 
 use rune::Runtime;

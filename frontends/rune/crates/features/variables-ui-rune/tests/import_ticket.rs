@@ -179,3 +179,35 @@ fn an_answer_uses_its_ticket_up_so_a_second_answer_changes_nothing() {
     assert_eq!(answer(&mut rt, t, other), 0);
     assert_eq!(shown(&rt, "import-text"), ":root { --from-file: 1px; }");
 }
+
+#[test]
+fn a_read_that_was_refused_uses_its_ticket_up_too() {
+    for (name, refused) in [
+        ("unreadable", FileRead::Unreadable),
+        ("not text", FileRead::NotText),
+        ("too large", FileRead::TooLarge { bytes: 5_000_000 }),
+    ] {
+        let mut rt = opened();
+        click(&mut rt, "import-choose");
+        let t = ticket(&rt);
+        assert_eq!(
+            answer(&mut rt, t, refused),
+            0,
+            "{name}: nothing is told to the app layer"
+        );
+        assert!(!note_is_empty(&rt), "{name}: the reason is in the note");
+        // The same ticket answers again with a file that was read: it changes nothing.
+        assert_eq!(
+            answer(&mut rt, t, file()),
+            0,
+            "{name}: the ticket was used up"
+        );
+        assert_eq!(
+            shown(&rt, "import-text"),
+            "",
+            "{name}: the field is as it was"
+        );
+        assert!(!sent_source(&rt), "{name}");
+        assert!(io(&rt).import_source.is_none(), "{name}");
+    }
+}
