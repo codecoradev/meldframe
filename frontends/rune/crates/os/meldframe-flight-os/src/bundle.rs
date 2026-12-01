@@ -29,11 +29,18 @@ pub struct Bundle {
     pub truncated: bool,
 }
 
-/// The files of a run that a bundle reads: its record, its end, its log and its reports. Anything else in the directory
-/// is not ours and is not read.
+/// The files of a run that a bundle reads, by name: its record, its end, its log, its numbered reports (`report-` and two
+/// digits) and the report of a signal. Anything else in the directory is not ours: it is not read, and its name does not
+/// go into the bundle.
 fn is_ours(name: &str) -> bool {
-    matches!(name, "meta.json" | "end.json" | "events.jsonl")
-        || (name.starts_with("report-") && name.ends_with(".json"))
+    let numbered = name
+        .strip_prefix("report-")
+        .and_then(|n| n.strip_suffix(".json"))
+        .is_some_and(|n| n.len() == 2 && n.bytes().all(|b| b.is_ascii_digit()));
+    matches!(
+        name,
+        "meta.json" | "end.json" | "events.jsonl" | "report-signal.json"
+    ) || numbered
 }
 
 /// The fields of a log line or a report whose string values are words of the program or checked identifiers, which the

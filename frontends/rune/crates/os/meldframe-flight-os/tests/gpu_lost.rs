@@ -81,6 +81,21 @@ fn a_driver_message_is_sorted_into_a_word_of_ours_and_never_kept() {
             "surface_failed",
         ),
         (
+            "Surface is lost",
+            GpuReason::SurfaceFailed,
+            "surface_failed",
+        ),
+        (
+            "SurfaceError::Lost",
+            GpuReason::SurfaceFailed,
+            "surface_failed",
+        ),
+        (
+            "cannot open /lost+found/x",
+            GpuReason::DeviceLost,
+            "device_lost",
+        ),
+        (
             "no GPU adapter or device",
             GpuReason::InitFailed,
             "init_failed",
