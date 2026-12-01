@@ -1,0 +1,355 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      360.0,
+      1600.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          360.0,
+          1600.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              360.0,
+              161.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  12.0,
+                  0.0,
+                  336.0,
+                  33.0
+                ],
+                "key": "recent-title",
+                "name": "Recent work",
+                "role": "heading"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  41.0,
+                  336.0,
+                  42.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      12.0,
+                      41.0,
+                      336.0,
+                      17.0
+                    ],
+                    "key": "review-count",
+                    "name": "Batches to review: Unknown. The list of batches has not loaded.",
+                    "role": "label"
+                  },
+                  {
+                    "bounds": [
+                      12.0,
+                      66.0,
+                      336.0,
+                      17.0
+                    ],
+                    "key": "activity-empty",
+                    "name": "Nothing yet. When an agent or a person changes the file, the work shows here, one lane for each.",
+                    "role": "label"
+                  }
+                ],
+                "key": "recent-work",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  91.0,
+                  336.0,
+                  33.0
+                ],
+                "key": "checkpoints-title",
+                "name": "Checkpoints",
+                "role": "heading"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  132.0,
+                  336.0,
+                  17.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      12.0,
+                      132.0,
+                      336.0,
+                      17.0
+                    ],
+                    "key": "checkpoints-empty",
+                    "name": "No checkpoint yet. The server makes one when an agent's run starts, and one goes first before a revert or a restore.",
+                    "role": "label"
+                  }
+                ],
+                "key": "checkpoints",
+                "role": "group"
+              }
+            ],
+            "key": "activity",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        1600.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        1600.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "activity",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/activity",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        161.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "recent-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/recent-title",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        0.0,
+        336.0,
+        33.0
+      ],
+      "role": "heading",
+      "text": "Recent work"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "recent-work",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/recent-work",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        41.0,
+        336.0,
+        42.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "review-count",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/activity/recent-work/review-count",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        41.0,
+        336.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "Batches to review: Unknown. The list of batches has not loaded."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "activity-empty",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/activity/recent-work/activity-empty",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        66.0,
+        336.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "Nothing yet. When an agent or a person changes the file, the work shows here, one lane for each."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "checkpoints-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/checkpoints-title",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        91.0,
+        336.0,
+        33.0
+      ],
+      "role": "heading",
+      "text": "Checkpoints"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoints",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/checkpoints",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        132.0,
+        336.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "checkpoints-empty",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/activity/checkpoints/checkpoints-empty",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        132.0,
+        336.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "No checkpoint yet. The server makes one when an agent's run starts, and one goes first before a revert or a restore."
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    360.0,
+    1600.0
+  ]
+}
