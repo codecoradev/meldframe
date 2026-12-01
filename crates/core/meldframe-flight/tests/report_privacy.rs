@@ -134,7 +134,7 @@ fn a_build_for_developers_keeps_the_recent_text_scrubbed_and_cut() {
         &mut f,
         &panic_kind(Payload::with_first_line(PayloadClass::String, "boom"), None),
     );
-    let why = error_fields(&v)["why"].as_str().expect("text kept");
+    let why = error_fields(&v)["why"]["text"].as_str().expect("text kept");
     assert!(why.contains(OPEN_FAILED), "{why}");
     assert!(why.chars().count() <= 120, "{why}");
     for secret in ["abcdefgh12345", "0123456789abcdef0123456789abcdef"] {

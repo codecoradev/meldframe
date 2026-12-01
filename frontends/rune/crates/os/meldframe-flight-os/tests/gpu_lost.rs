@@ -158,7 +158,7 @@ fn the_log_keeps_only_a_scrubbed_and_cut_detail() {
         .expect("a notice with the detail");
     let v: Value = serde_json::from_str(line).expect("json");
     assert!(
-        v["fields"]["gpu_detail"]
+        v["fields"]["gpu_detail"]["text"]
             .as_str()
             .expect("text")
             .chars()
