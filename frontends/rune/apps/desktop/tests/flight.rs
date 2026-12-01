@@ -13,6 +13,8 @@ use serde_json::Value;
 const BIN: &str = env!("CARGO_BIN_EXE_meldframe-desktop");
 const TOKEN: &str = "mf_dev_0123456789abcdef0123456789abcdef";
 const FORCE_TEXT: &str = "MELDFRAME_FLIGHT_FORCE_TEXT";
+/// A token under 4 bytes, which the scrubber refuses to register.
+const SHORT: &str = "q9z";
 const DOCUMENT: &str = "Q3 revenue plan confidential.fig";
 
 struct Tmp(PathBuf);
@@ -309,7 +311,7 @@ fn a_token_too_short_for_the_scrubber_is_said_and_not_silently_left_out() {
     let tmp = Tmp::new();
     let out_file = tmp.0.join("short.json");
     let out = desktop(&tmp.flight(), Some("gpu-lost"))
-        .env("MELDFRAME_TOKEN", "abc")
+        .env("MELDFRAME_TOKEN", SHORT)
         .output()
         .expect("run");
     let said = String::from_utf8_lossy(&out.stderr);
@@ -317,17 +319,20 @@ fn a_token_too_short_for_the_scrubber_is_said_and_not_silently_left_out() {
         said.contains("token") && said.contains("not registered"),
         "{said}"
     );
+    assert!(
+        !said.contains(SHORT),
+        "the warning does not print the token: {said}"
+    );
     assert_eq!(out.status.code(), Some(0), "the app goes on: {out:?}");
     let bundle = desktop(&tmp.flight(), None)
-        .env("MELDFRAME_TOKEN", "abc")
+        .env("MELDFRAME_TOKEN", SHORT)
         .arg("--support-bundle")
         .arg(&out_file)
         .output()
         .expect("run");
-    assert!(
-        String::from_utf8_lossy(&bundle.stderr).contains("not registered"),
-        "{bundle:?}"
-    );
+    let bundle_said = String::from_utf8_lossy(&bundle.stderr);
+    assert!(bundle_said.contains("not registered"), "{bundle:?}");
+    assert!(!bundle_said.contains(SHORT), "{bundle_said}");
     let ok = desktop(&tmp.flight(), Some("gpu-lost"))
         .output()
         .expect("run");

@@ -209,7 +209,15 @@ fn a_client_process_that_is_killed_leaves_the_document_to_the_server_and_a_new_p
         return;
     };
     assert_eq!(server.apply("rec3", FILE).0, 200);
-    let mut child = Command::new(std::env::current_exe().expect("this test binary"))
+    /// The client process, killed and waited for when the test ends, whether it passed or an assertion failed first.
+    struct Client(std::process::Child);
+    impl Drop for Client {
+        fn drop(&mut self) {
+            let _ = self.0.kill();
+            let _ = self.0.wait();
+        }
+    }
+    let child = Command::new(std::env::current_exe().expect("this test binary"))
         .args([
             "--exact",
             "recovery_child_session",
@@ -222,7 +230,8 @@ fn a_client_process_that_is_killed_leaves_the_document_to_the_server_and_a_new_p
         .stdout(Stdio::piped())
         .spawn()
         .expect("the client process");
-    let mut lines = BufReader::new(child.stdout.take().expect("stdout")).lines();
+    let mut child = Client(child);
+    let mut lines = BufReader::new(child.0.stdout.take().expect("stdout")).lines();
     let start = Instant::now();
     loop {
         let line = lines
@@ -243,8 +252,8 @@ fn a_client_process_that_is_killed_leaves_the_document_to_the_server_and_a_new_p
         "the edit reached the server before the kill"
     );
     // A kill with no warning (SIGKILL on Unix): no destructor runs, nothing is flushed.
-    child.kill().expect("kill");
-    let status = child.wait().expect("wait");
+    child.0.kill().expect("kill");
+    let status = child.0.wait().expect("wait");
     assert!(
         !status.success(),
         "the client did not end by itself: {status:?}"
