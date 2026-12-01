@@ -18,6 +18,13 @@ fn wait(rt: &mut Runtime<Gallery>, seconds: f64) {
     }
 }
 
+/// Run `millis` milliseconds in frames of 5, so that a timing can be probed to a few milliseconds.
+fn wait_ms(rt: &mut Runtime<Gallery>, millis: u32) {
+    for _ in 0..millis / 5 {
+        rt.frame(0.005);
+    }
+}
+
 fn shown(rt: &Runtime<Gallery>) -> Option<String> {
     rt.help_tooltip().map(|(text, _)| text.to_owned())
 }
@@ -32,9 +39,9 @@ fn it_waits_for_the_delay_and_is_not_a_standing_element() {
     assert_eq!(shown(&rt), None, "nothing shows at rest");
     let (x, y) = at(&rt, "first");
     rt.pointer_move(x, y);
-    wait(&mut rt, 0.30);
-    assert_eq!(shown(&rt), None, "not before the delay");
-    wait(&mut rt, 0.20);
+    wait_ms(&mut rt, 390);
+    assert_eq!(shown(&rt), None, "not before 400 ms");
+    wait_ms(&mut rt, 20);
     assert!(shown(&rt).is_some(), "after 400 ms it shows");
 }
 
@@ -77,26 +84,38 @@ fn the_pointer_leaving_and_escape_hide_it() {
     assert_eq!(shown(&rt), None, "Escape hides it until the pointer leaves");
 }
 
-#[test]
-fn a_neighbour_opens_at_once_within_the_skip_window_and_after_the_delay_when_it_is_past() {
+/// The first tooltip is shown, the pointer leaves (a tooltip hides), `gap_ms` later it rests on the neighbour for 20 ms.
+fn neighbour_after(gap_ms: u32) -> Option<String> {
     let mut rt = tips();
     let (x1, y1) = at(&rt, "first");
     let (x2, y2) = at(&rt, "second");
     rt.pointer_move(x1, y1);
-    wait(&mut rt, 0.6);
-    rt.pointer_move(x2, y2);
-    wait(&mut rt, 0.1);
-    assert_eq!(
-        shown(&rt).as_deref(),
-        Some("Panels"),
-        "at once, inside the 300 ms"
-    );
-    // Out of both, and past the skip window: the next one waits the whole delay again.
+    wait_ms(&mut rt, 600);
+    assert!(shown(&rt).is_some());
     rt.pointer_leave();
-    wait(&mut rt, 0.6);
-    rt.pointer_move(x1, y1);
-    wait(&mut rt, 0.2);
-    assert_eq!(shown(&rt), None, "past the window it waits again");
+    wait_ms(&mut rt, gap_ms);
+    rt.pointer_move(x2, y2);
+    wait_ms(&mut rt, 20);
+    shown(&rt)
+}
+
+#[test]
+fn a_neighbour_opens_at_once_within_the_skip_window_and_after_the_delay_when_it_is_past() {
+    assert_eq!(
+        neighbour_after(0).as_deref(),
+        Some("Panels"),
+        "at once when the first has just hidden"
+    );
+    assert_eq!(
+        neighbour_after(280).as_deref(),
+        Some("Panels"),
+        "still at once 280 ms after the last one hid"
+    );
+    assert_eq!(
+        neighbour_after(320),
+        None,
+        "past 300 ms it waits the whole delay again"
+    );
 }
 
 #[test]

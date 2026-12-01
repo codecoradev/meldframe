@@ -67,6 +67,8 @@ fn tabs(g: &Gallery, k: &rune_kit::Kit) -> El {
                     .state(state),
                 "review" => tab.badge(Badge::Unknown).badge_label("pending"),
                 "archive" => tab.disabled(true),
+                // A count of zero draws nothing and adds nothing to the name.
+                "design" => tab.badge(Badge::Count(0)).badge_label("open"),
                 _ => tab,
             }
         })

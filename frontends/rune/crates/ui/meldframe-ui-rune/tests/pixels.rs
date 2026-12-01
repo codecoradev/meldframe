@@ -272,6 +272,13 @@ fn the_menu_surface_the_highlighted_row_and_the_popover_surface_are_the_roles_of
             srgb8(theme, Colour::Control),
             &format!("the highlighted row {}", theme.name()),
         );
+        // The highlight is a control high: its last pixel row is `control` (at 28 high it would be the surface under it).
+        let [x, y, _, _] = rect_in(Kind::Menu, Six::Hover, theme, "duplicate");
+        near(
+            menu.at(x + 4.0, y + bound::size::CONTROL_LG - 2.0),
+            srgb8(theme, Colour::Control),
+            &format!("the highlight is 32 high {}", theme.name()),
+        );
         let [x, y, _, h] = rect_in(Kind::Menu, Six::Hover, theme, "delete");
         near(
             menu.at(x + 4.0, y + h / 2.0),

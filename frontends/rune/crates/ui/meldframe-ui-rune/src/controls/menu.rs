@@ -1,17 +1,19 @@
-//! A menu behind a trigger, as the web `Menu` draws it: rows of a control's height (32) with a label and an optional shortcut, a
+//! A menu behind a trigger, as the web `Menu` draws it: rows 32 high (`control-lg`) with a label and an optional shortcut, a
 //! disabled row dimmed and out of the arrow order, a surface in `surface-raised` with radius `lg`, a hairline edge, the popover
 //! shadow and a width of at least 192, opening under its trigger. It holds no state: whether it is open is the shell's (`open`,
 //! `on_close`), a row calls `on_select`, and the menu is mounted in the layer above the page (`controls::mount`).
 //!
 //! The keyboard and the focus are Rune's modal stack: the menu takes the focus when it opens, the Up and Down arrows move over the
 //! rows (and wrap), Escape and a press outside ask for the close, and the focus goes back to the trigger when the menu goes (`tests/overlays.rs`).
-//! Where the web copy differs: the edge is `menu-border` at half strength (the kit draws it with half the alpha of one colour), and a
-//! shortcut is in the caption face and not the mono one.
+//! Where the web copy differs: the edge is `menu-border` at half strength (the kit draws it with half the alpha of one colour), a
+//! shortcut is in the caption face and not the mono one, and a row has 12 points of padding at its start and 6 at its end where the
+//! web's has 12 and 12 (the kit writes both in its own source). The surface is at least 192 wide, as the web's is; whether a longer
+//! label widens it as the web's does is not tested (`tests/overlays.rs` has no case for it).
 
 use super::{Kit, State, name, theme_of};
 use crate::bound::{Colour as C, HAIRLINE, colour, radius, size, space};
 use rune::{El, Tx};
-use rune_kit::{MenuItem, Placement};
+use rune_kit::{MenuItem, Placement, PopupRowMetrics};
 
 /// The least width of the surface: six control heights, as the web's `min-w-48`.
 const MIN_WIDTH: f32 = 6.0 * size::CONTROL_LG;
@@ -136,6 +138,11 @@ pub(super) fn surface_kit_with(k: &Kit, fill: C) -> Kit {
     kit.c.std_border = c(C::MenuBorder);
     kit.c.text_faint = c(C::TextMuted);
     kit.radius.md = radius::LG;
+    // A row is a control high (the kit's own is 28, and a menu row of the web is `control-lg`).
+    kit.metrics.popup_row = Some(PopupRowMetrics {
+        height: size::CONTROL_LG,
+        radius: radius::SM,
+    });
     kit.elevation.floating = k.elevation.md.clone();
     kit
 }
