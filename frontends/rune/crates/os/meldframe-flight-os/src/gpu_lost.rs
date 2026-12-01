@@ -66,10 +66,11 @@ impl GpuReason {
             GpuReason::OutOfMemory
         } else if has(&["removed"]) {
             GpuReason::DeviceRemoved
+        } else if has(&["surface"]) {
+            // Before `lost`: "surface is lost" is the surface, and the most specific word comes first.
+            GpuReason::SurfaceFailed
         } else if has(&["lost", "destroyed"]) {
             GpuReason::DeviceLost
-        } else if has(&["surface"]) {
-            GpuReason::SurfaceFailed
         } else if has(&["validation", "internal", "uncaptured"]) {
             GpuReason::Uncaptured
         } else if has(&["adapter", "no gpu", "device"]) {

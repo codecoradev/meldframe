@@ -218,7 +218,7 @@ fn only_the_files_of_the_recorder_are_read_and_a_line_that_is_not_json_is_left_o
     let dir = tmp.0.join("flight").join(run.as_str());
     fs::write(dir.join("notes.txt"), format!("my notes: {TOKEN}")).expect("stray file");
     fs::write(
-        dir.join("report-bad.json"),
+        dir.join("report-03.json"),
         "not json at all Authorization: Bearer abcdefgh12345",
     )
     .expect("bad report");
@@ -236,7 +236,7 @@ fn only_the_files_of_the_recorder_are_read_and_a_line_that_is_not_json_is_left_o
         .map(|f| f["name"].as_str().expect("name"))
         .collect();
     assert!(!names.contains(&"notes.txt"), "{names:?}");
-    assert_eq!(file(&v["runs"][0], "report-bad.json")["skipped"], "unsafe");
+    assert_eq!(file(&v["runs"][0], "report-03.json")["skipped"], "unsafe");
     for secret in SECRETS {
         assert!(!b.text.contains(secret), "{secret} in {}", b.text);
     }
@@ -407,5 +407,78 @@ fn an_empty_store_gives_an_empty_bundle() {
     assert_eq!(
         (b.runs, b.files, v["runs"].as_array().map(Vec::len)),
         (0, 0, Some(0))
+    );
+}
+
+#[test]
+fn only_the_fixed_names_of_the_recorder_are_read_and_put_in_the_bundle_by_name() {
+    let tmp = Tmp::new();
+    let mut f = hostile_run(&tmp, 1);
+    let run = f.run().clone();
+    f.finish(9).expect("finish");
+    drop(f);
+    let dir = tmp.0.join("flight").join(run.as_str());
+    for name in [
+        "report-bad.json",
+        "report-1.json",
+        "report-001.json",
+        "report-.json",
+        "report-0a.json",
+        "report-signal2.json",
+        "meta2.json",
+        "reports.json",
+        "q3-plan-confidential.json",
+    ] {
+        fs::write(dir.join(name), "{}").expect("stray file");
+    }
+    fs::write(dir.join("report-signal.json"), "{\"kind\":\"signal\"}").expect("signal report");
+    let (text, v) = bundle_json(&tmp);
+    let names: Vec<&str> = v["runs"][0]["files"]
+        .as_array()
+        .expect("files")
+        .iter()
+        .map(|f| f["name"].as_str().expect("name"))
+        .collect();
+    let mut sorted = names.clone();
+    sorted.sort();
+    assert_eq!(
+        sorted,
+        [
+            "end.json",
+            "events.jsonl",
+            "meta.json",
+            "report-01.json",
+            "report-02.json",
+            "report-signal.json"
+        ],
+        "{names:?}"
+    );
+    assert!(
+        !text.contains("confidential") && !text.contains("q3-plan"),
+        "{text}"
+    );
+}
+
+#[test]
+fn a_report_file_is_scrubbed_in_its_closed_fields_too() {
+    let tmp = Tmp::new();
+    let mut f = start(&tmp, 1);
+    let run = f.run().clone();
+    f.finish(9).expect("finish");
+    drop(f);
+    // A report written by an earlier build, or by hand, with a secret in a place a report keeps as given.
+    let dir = tmp.0.join("flight").join(run.as_str());
+    fs::write(
+        dir.join("report-02.json"),
+        "{\"schema\":1,\"kind\":\"gpu_lost\",\"detail\":{\"reason\":\"leaked hunter2hunter2 Authorization: Bearer abcdefgh12345\"}}",
+    )
+    .expect("report");
+    let (text, v) = bundle_json(&tmp);
+    for secret in ["hunter2hunter2", "abcdefgh12345"] {
+        assert!(!text.contains(secret), "{secret} in {text}");
+    }
+    assert_eq!(
+        file(&v["runs"][0], "report-02.json")["json"]["kind"],
+        "gpu_lost"
     );
 }
