@@ -1,14 +1,14 @@
 //! The controls on a page of their own: one control of one kind in one state and one theme, for a headless run. The tests of
-//! the crate keep an element tree golden of every state of every control, and `snap` renders a scene to a PNG, so that the
-//! picture and the document the golden holds are of the same page.
+//! the crate keep an element tree golden of every state of every control, and `meldframe-snap --kit <scene>` renders the same
+//! scene to a tree dump and a PNG (E8.3.11), so that an agent reads the same document the golden holds.
 //!
 //! A scene names a control, a theme and a state of the six of `/?states`: default, hover, pressed, focus, disabled and selected.
 //! Hover, pressed and focus are the forced states of the kit (`State`), so a scene needs no pointer; a state a control has no
-//! meaning for (a text button is never selected) is not a scene.
+//! meaning for (a field is never selected) is not a scene.
 
 use crate::bound::{self, Colour, Theme, colour, size, space};
-use crate::controls::{Button, IconButton, State, Switch, Variant};
-use rune::{AppSpec, Cx, El, Env, Runtime, col, el};
+use crate::controls::{Button, Field, IconButton, State, Switch, Variant};
+use rune::{AppSpec, Cx, El, Env, Runtime, TextEdit, col, el};
 use serde_json::{Value, json};
 use std::cell::Cell;
 use std::path::Path;
@@ -25,20 +25,24 @@ pub enum Kind {
     Ghost,
     Toggle,
     Icon,
+    Field,
+    FieldError,
     Switch,
-    /// Four controls in a column, enabled and disabled, in the order Tab visits them (keyboard tests).
+    /// Four controls in a row, enabled and disabled, in the order Tab visits them (keyboard tests).
     Strip,
 }
 
 impl Kind {
     /// Every control of the goldens, in a stable order.
-    pub const ALL: [Kind; 7] = [
+    pub const ALL: [Kind; 9] = [
         Kind::Primary,
         Kind::Secondary,
         Kind::Destructive,
         Kind::Ghost,
         Kind::Toggle,
         Kind::Icon,
+        Kind::Field,
+        Kind::FieldError,
         Kind::Switch,
     ];
 
@@ -50,12 +54,14 @@ impl Kind {
             Kind::Ghost => "button-ghost",
             Kind::Toggle => "button-toggle",
             Kind::Icon => "icon-button",
+            Kind::Field => "field",
+            Kind::FieldError => "field-error",
             Kind::Switch => "switch",
             Kind::Strip => "strip",
         }
     }
 
-    /// The states the control has: a text button is never selected.
+    /// The states the control has: a text button is never selected, and a field is neither pressed nor selected.
     pub fn states(self) -> &'static [Six] {
         use Six::*;
         match self {
@@ -65,7 +71,7 @@ impl Kind {
             Kind::Toggle | Kind::Icon | Kind::Switch => {
                 &[Default, Hover, Pressed, Focus, Disabled, Selected]
             }
-            Kind::Strip => &[Default, Hover, Focus, Disabled],
+            Kind::Field | Kind::FieldError | Kind::Strip => &[Default, Hover, Focus, Disabled],
         }
     }
 }
@@ -94,15 +100,17 @@ impl Six {
     }
 }
 
-/// The state of a page of the gallery: the scene, the value of the switch, and what the controls did.
+/// The state of a page of the gallery: the scene, the shell-side value a field shows, and what the controls did.
 #[derive(Debug)]
 pub struct Gallery {
     pub kind: Kind,
     pub theme: Theme,
     pub six: Six,
+    /// The edit a field shows: it lives here, in the shell's state, and Rune writes the keystrokes into it.
+    pub edit: TextEdit,
     /// Whether the switch is on (the app layer's answer, here the page's own).
     pub on: bool,
-    /// What the controls reported, in order: `press:<key>` and `toggle`.
+    /// What the controls reported, in order: `press:<key>`, `toggle`, `commit:<text>`, `cancel`.
     pub log: Vec<String>,
 }
 
@@ -112,6 +120,7 @@ impl Gallery {
             kind,
             theme,
             six,
+            edit: TextEdit::new("240"),
             on: six == Six::Selected,
             log: Vec::new(),
         }
@@ -130,6 +139,23 @@ impl Gallery {
 
 fn press(key: &'static str) -> impl Fn(&mut Gallery) + 'static {
     move |g: &mut Gallery| g.log.push(format!("press:{key}"))
+}
+
+fn field(
+    g: &Gallery,
+    key: &'static str,
+    label: &'static str,
+    error: Option<&'static str>,
+) -> Field {
+    let f = Field::new(key, label, &g.edit)
+        .state(g.forced())
+        .on_edit(|g: &mut Gallery| &mut g.edit)
+        .on_commit(|g: &mut Gallery, _| g.log.push(format!("commit:{}", g.edit.text)))
+        .on_cancel(|g: &mut Gallery, _| g.log.push("cancel".into()));
+    match error {
+        Some(e) => f.error(e),
+        None => f,
+    }
 }
 
 fn switch(key: &'static str, on: bool, state: State) -> Switch {
@@ -176,6 +202,10 @@ pub fn view(g: &Gallery, _: &mut Cx<Gallery>) -> El {
             .state(state)
             .on_press(press("subject"))
             .build(&k),
+        Kind::Field => field(g, "subject", "Width", None).build(&k),
+        Kind::FieldError => {
+            field(g, "subject", "Width", Some("Enter a number from 1 to 4096")).build(&k)
+        }
         Kind::Switch => switch("subject", g.on, state).build(&k),
         Kind::Strip => el_strip(g, &k),
     };
@@ -189,7 +219,7 @@ pub fn view(g: &Gallery, _: &mut Cx<Gallery>) -> El {
         .child(el().w(size::SIDEBAR).child(body))
 }
 
-/// A button, a disabled button, a switch and a last button: the order Tab visits is the order of the tree, and the disabled one is not
+/// A button, a disabled button, a switch and a field: the order Tab visits is the order of the tree, and the disabled one is not
 /// visited.
 fn el_strip(g: &Gallery, k: &rune_kit::Kit) -> El {
     col()
@@ -207,6 +237,7 @@ fn el_strip(g: &Gallery, k: &rune_kit::Kit) -> El {
                 .build(k),
         )
         .child(switch("switch", g.on, State::Rest).build(k))
+        .child(field(g, "field", "Width", None).build(k))
         .child(
             Button::new("last", "Revoke")
                 .variant(Variant::Destructive)
@@ -253,6 +284,48 @@ pub fn dump(rt: &Runtime<Gallery>) -> Value {
         "elements": elements,
         "a11y": rt.accessibility_json(),
     })
+}
+
+/// A scene by name, `<control>:<state>:<theme>` (`button-primary:hover:dark`), as `meldframe-snap --kit` takes it. A state the
+/// control has no meaning for is refused, with the ones it has.
+pub fn parse(id: &str) -> Result<Gallery, String> {
+    let mut parts = id.split(':');
+    let (Some(kind), Some(six), Some(theme), None) =
+        (parts.next(), parts.next(), parts.next(), parts.next())
+    else {
+        return Err(format!("{id:?} is not <control>:<state>:<theme>"));
+    };
+    let kind = Kind::ALL
+        .into_iter()
+        .chain([Kind::Strip])
+        .find(|k| k.name() == kind)
+        .ok_or_else(|| {
+            format!(
+                "no control {kind:?}; the controls are {}",
+                names(Kind::ALL.map(Kind::name))
+            )
+        })?;
+    let six = kind
+        .states()
+        .iter()
+        .copied()
+        .find(|s| s.name() == six)
+        .ok_or_else(|| {
+            format!(
+                "{} has no state {six:?}; its states are {}",
+                kind.name(),
+                names(kind.states().iter().map(|s| s.name()))
+            )
+        })?;
+    let theme = Theme::ALL
+        .into_iter()
+        .find(|t| t.name() == theme)
+        .ok_or_else(|| format!("no theme {theme:?}; the themes are dark and light"))?;
+    Ok(Gallery::new(kind, six, theme))
+}
+
+fn names(all: impl IntoIterator<Item = &'static str>) -> String {
+    all.into_iter().collect::<Vec<_>>().join(", ")
 }
 
 thread_local! {
