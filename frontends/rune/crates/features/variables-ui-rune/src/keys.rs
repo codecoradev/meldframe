@@ -26,3 +26,8 @@ pub fn value(variable: &str, mode: &str) -> String {
 pub fn heading(collection: &str, kind: &str) -> String {
     format!("type@{collection}@{kind}")
 }
+
+/// The key of a part of a mode: `manage-mode@c1@dark`.
+pub fn mode(kind: &str, collection: &str, mode: &str) -> String {
+    format!("{kind}@{collection}@{mode}")
+}

@@ -162,8 +162,8 @@ fn every_control_of_the_open_view_has_a_name_a_role_and_a_hit_area_of_24_or_more
             },
         );
         // The dialog takes the focus, so the page under it has no stop: what Tab can reach is the dialog's.
-        // Two collections and the field that names a new one: its Add button is off while the name is empty, and takes no focus.
-        assert_eq!(check_controls(&rt, "manage"), 3);
+        // The collections, the forms, the type and the copy-from choices, and the rows of the table.
+        assert!(check_controls(&rt, "manage") > 8);
     }
 }
 

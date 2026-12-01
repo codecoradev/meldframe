@@ -26,15 +26,15 @@
               {
                 "bounds": [
                   120.0,
-                  369.0,
+                  256.5,
                   720.0,
-                  362.0
+                  587.0
                 ],
                 "children": [
                   {
                     "bounds": [
                       120.0,
-                      369.0,
+                      256.5,
                       720.0,
                       79.0
                     ],
@@ -42,7 +42,7 @@
                       {
                         "bounds": [
                           136.0,
-                          385.0,
+                          272.5,
                           670.0,
                           23.0
                         ],
@@ -52,7 +52,7 @@
                       {
                         "bounds": [
                           136.0,
-                          412.0,
+                          299.5,
                           670.0,
                           20.0
                         ],
@@ -66,7 +66,7 @@
                         ],
                         "bounds": [
                           806.0,
-                          383.0,
+                          270.5,
                           20.0,
                           20.0
                         ],
@@ -84,23 +84,23 @@
                   {
                     "bounds": [
                       120.0,
-                      448.0,
+                      335.5,
                       720.0,
-                      283.0
+                      508.0
                     ],
                     "children": [
                       {
                         "bounds": [
                           120.0,
-                          448.0,
+                          335.5,
                           720.0,
-                          283.0
+                          508.0
                         ],
                         "children": [
                           {
                             "bounds": [
                               120.0,
-                              448.0,
+                              335.5,
                               280.0,
                               283.0
                             ],
@@ -108,7 +108,7 @@
                               {
                                 "bounds": [
                                   136.0,
-                                  464.0,
+                                  351.5,
                                   248.0,
                                   19.0
                                 ],
@@ -119,7 +119,7 @@
                               {
                                 "bounds": [
                                   136.0,
-                                  495.0,
+                                  382.5,
                                   248.0,
                                   92.0
                                 ],
@@ -131,7 +131,7 @@
                                     ],
                                     "bounds": [
                                       136.0,
-                                      495.0,
+                                      382.5,
                                       248.0,
                                       28.0
                                     ],
@@ -145,7 +145,7 @@
                                   {
                                     "bounds": [
                                       136.0,
-                                      523.0,
+                                      410.5,
                                       248.0,
                                       16.0
                                     ],
@@ -160,7 +160,7 @@
                                     ],
                                     "bounds": [
                                       136.0,
-                                      543.0,
+                                      430.5,
                                       248.0,
                                       28.0
                                     ],
@@ -174,7 +174,7 @@
                                   {
                                     "bounds": [
                                       136.0,
-                                      571.0,
+                                      458.5,
                                       248.0,
                                       16.0
                                     ],
@@ -190,7 +190,7 @@
                               {
                                 "bounds": [
                                   136.0,
-                                  599.0,
+                                  486.5,
                                   248.0,
                                   116.0
                                 ],
@@ -198,7 +198,7 @@
                                   {
                                     "bounds": [
                                       136.0,
-                                      599.0,
+                                      486.5,
                                       248.0,
                                       28.0
                                     ],
@@ -206,7 +206,7 @@
                                       {
                                         "bounds": [
                                           136.0,
-                                          599.0,
+                                          486.5,
                                           248.0,
                                           28.0
                                         ],
@@ -214,7 +214,7 @@
                                           {
                                             "bounds": [
                                               136.0,
-                                              599.0,
+                                              486.5,
                                               236.0,
                                               28.0
                                             ],
@@ -229,7 +229,7 @@
                                                 ],
                                                 "bounds": [
                                                   148.0,
-                                                  604.5,
+                                                  492.0,
                                                   224.0,
                                                   17.0
                                                 ],
@@ -254,7 +254,7 @@
                                   {
                                     "bounds": [
                                       136.0,
-                                      635.0,
+                                      522.5,
                                       107.3,
                                       28.0
                                     ],
@@ -268,7 +268,7 @@
                                   {
                                     "bounds": [
                                       136.0,
-                                      667.0,
+                                      554.5,
                                       248.0,
                                       48.0
                                     ],
@@ -292,9 +292,820 @@
                             ],
                             "bounds": [
                               400.0,
-                              448.0,
+                              335.5,
                               440.0,
-                              283.0
+                              508.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  400.0,
+                                  335.5,
+                                  440.0,
+                                  508.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      416.0,
+                                      351.5,
+                                      408.0,
+                                      23.0
+                                    ],
+                                    "key": "manage-title",
+                                    "name": "appearance",
+                                    "role": "heading"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      416.0,
+                                      378.5,
+                                      408.0,
+                                      17.0
+                                    ],
+                                    "key": "manage-summary",
+                                    "name": "5 variables · 1 use · 2 modes",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      416.0,
+                                      411.5,
+                                      408.0,
+                                      132.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          416.0,
+                                          411.5,
+                                          408.0,
+                                          19.0
+                                        ],
+                                        "key": "modes-title",
+                                        "name": "Modes",
+                                        "role": "heading"
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          416.0,
+                                          438.5,
+                                          99.5,
+                                          25.0
+                                        ],
+                                        "children": [
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              428.0,
+                                              442.5,
+                                              28.1,
+                                              17.0
+                                            ],
+                                            "key": "name",
+                                            "name": "Light",
+                                            "role": "label"
+                                          },
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              464.1,
+                                              442.5,
+                                              39.5,
+                                              17.0
+                                            ],
+                                            "key": "default",
+                                            "name": "default",
+                                            "role": "label"
+                                          }
+                                        ],
+                                        "key": "manage-mode@c1@light",
+                                        "name": "Light",
+                                        "role": "group"
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          523.5,
+                                          438.5,
+                                          50.7,
+                                          25.0
+                                        ],
+                                        "children": [
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              535.5,
+                                              442.5,
+                                              26.7,
+                                              17.0
+                                            ],
+                                            "key": "name",
+                                            "name": "Dark",
+                                            "role": "label"
+                                          }
+                                        ],
+                                        "key": "manage-mode@c1@dark",
+                                        "name": "Dark",
+                                        "role": "group"
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          416.0,
+                                          471.5,
+                                          408.0,
+                                          72.0
+                                        ],
+                                        "children": [
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              416.0,
+                                              471.5,
+                                              408.0,
+                                              28.0
+                                            ],
+                                            "children": [
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  416.0,
+                                                  471.5,
+                                                  408.0,
+                                                  28.0
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "actions": [
+                                                      "scroll-into-view"
+                                                    ],
+                                                    "bounds": [
+                                                      416.0,
+                                                      471.5,
+                                                      396.0,
+                                                      28.0
+                                                    ],
+                                                    "children": [
+                                                      {
+                                                        "actions": [
+                                                          "click",
+                                                          "focus",
+                                                          "set-value",
+                                                          "replace-selected-text",
+                                                          "set-text-selection",
+                                                          "scroll-into-view"
+                                                        ],
+                                                        "bounds": [
+                                                          428.0,
+                                                          477.0,
+                                                          384.0,
+                                                          17.0
+                                                        ],
+                                                        "key": "input",
+                                                        "name": "New mode name",
+                                                        "placeholder": "dark",
+                                                        "role": "text-input",
+                                                        "value": ""
+                                                      }
+                                                    ],
+                                                    "key": "value",
+                                                    "role": "group"
+                                                  }
+                                                ],
+                                                "key": "box",
+                                                "role": "group"
+                                              }
+                                            ],
+                                            "key": "manage-new-mode",
+                                            "role": "group"
+                                          },
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              416.0,
+                                              507.5,
+                                              248.0,
+                                              36.0
+                                            ],
+                                            "children": [
+                                              {
+                                                "actions": [
+                                                  "click",
+                                                  "focus",
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  420.0,
+                                                  511.5,
+                                                  118.0,
+                                                  28.0
+                                                ],
+                                                "key": "copy-from-light",
+                                                "name": "Light",
+                                                "position": 1,
+                                                "role": "radio-button",
+                                                "states": [
+                                                  "checked"
+                                                ]
+                                              },
+                                              {
+                                                "actions": [
+                                                  "click",
+                                                  "focus",
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  542.0,
+                                                  511.5,
+                                                  118.0,
+                                                  28.0
+                                                ],
+                                                "key": "copy-from-dark",
+                                                "name": "Dark",
+                                                "position": 2,
+                                                "role": "radio-button",
+                                                "states": [
+                                                  "unchecked"
+                                                ]
+                                              }
+                                            ],
+                                            "key": "manage-copy-from@c1",
+                                            "name": "Copy the values of the new mode from",
+                                            "orientation": "horizontal",
+                                            "role": "radio-group",
+                                            "setSize": 2
+                                          },
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              672.0,
+                                              511.5,
+                                              83.3,
+                                              28.0
+                                            ],
+                                            "key": "manage-add-mode",
+                                            "name": "Add mode",
+                                            "role": "button",
+                                            "states": [
+                                              "disabled"
+                                            ]
+                                          }
+                                        ],
+                                        "key": "manage-form-mode",
+                                        "role": "group"
+                                      }
+                                    ],
+                                    "key": "manage-modes@c1",
+                                    "name": "Modes of appearance",
+                                    "role": "group"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      416.0,
+                                      559.5,
+                                      408.0,
+                                      268.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          416.0,
+                                          559.5,
+                                          408.0,
+                                          19.0
+                                        ],
+                                        "key": "variables-title",
+                                        "name": "Variables",
+                                        "role": "heading"
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          416.0,
+                                          586.5,
+                                          408.0,
+                                          108.0
+                                        ],
+                                        "children": [
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              416.0,
+                                              590.5,
+                                              256.0,
+                                              28.0
+                                            ],
+                                            "children": [
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  416.0,
+                                                  590.5,
+                                                  256.0,
+                                                  28.0
+                                                ],
+                                                "children": [
+                                                  {
+                                                    "actions": [
+                                                      "scroll-into-view"
+                                                    ],
+                                                    "bounds": [
+                                                      416.0,
+                                                      590.5,
+                                                      244.0,
+                                                      28.0
+                                                    ],
+                                                    "children": [
+                                                      {
+                                                        "actions": [
+                                                          "click",
+                                                          "focus",
+                                                          "set-value",
+                                                          "replace-selected-text",
+                                                          "set-text-selection",
+                                                          "scroll-into-view"
+                                                        ],
+                                                        "bounds": [
+                                                          428.0,
+                                                          596.0,
+                                                          232.0,
+                                                          17.0
+                                                        ],
+                                                        "key": "input",
+                                                        "name": "New variable name",
+                                                        "placeholder": "color/brand-500",
+                                                        "role": "text-input",
+                                                        "value": ""
+                                                      }
+                                                    ],
+                                                    "key": "value",
+                                                    "role": "group"
+                                                  }
+                                                ],
+                                                "key": "box",
+                                                "role": "group"
+                                              }
+                                            ],
+                                            "key": "manage-new-variable",
+                                            "role": "group"
+                                          },
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              680.0,
+                                              586.5,
+                                              144.0,
+                                              36.0
+                                            ],
+                                            "children": [
+                                              {
+                                                "actions": [
+                                                  "click",
+                                                  "focus",
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  684.0,
+                                                  590.5,
+                                                  68.0,
+                                                  28.0
+                                                ],
+                                                "key": "new-type-color",
+                                                "name": "Color",
+                                                "position": 1,
+                                                "role": "radio-button",
+                                                "states": [
+                                                  "checked"
+                                                ]
+                                              },
+                                              {
+                                                "actions": [
+                                                  "click",
+                                                  "focus",
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  752.0,
+                                                  590.5,
+                                                  68.0,
+                                                  28.0
+                                                ],
+                                                "key": "new-type-number",
+                                                "name": "Number",
+                                                "position": 2,
+                                                "role": "radio-button",
+                                                "states": [
+                                                  "unchecked"
+                                                ]
+                                              }
+                                            ],
+                                            "key": "manage-new-type",
+                                            "name": "Type of the new variable",
+                                            "orientation": "horizontal",
+                                            "role": "radio-group",
+                                            "setSize": 2
+                                          },
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              416.0,
+                                              630.5,
+                                              97.0,
+                                              28.0
+                                            ],
+                                            "key": "manage-add-variable",
+                                            "name": "Add variable",
+                                            "role": "button",
+                                            "states": [
+                                              "disabled"
+                                            ]
+                                          },
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              416.0,
+                                              662.5,
+                                              408.0,
+                                              32.0
+                                            ],
+                                            "key": "manage-note-variable",
+                                            "name": "Use lowercase letters, digits and single hyphens, with / between the parts, such as color/brand-500.",
+                                            "role": "label"
+                                          }
+                                        ],
+                                        "key": "manage-form-variable",
+                                        "role": "group"
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          416.0,
+                                          702.5,
+                                          408.0,
+                                          125.0
+                                        ],
+                                        "children": [
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              416.0,
+                                              702.5,
+                                              408.0,
+                                              25.0
+                                            ],
+                                            "children": [
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  416.0,
+                                                  706.5,
+                                                  356.5,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-name@bg",
+                                                "name": "bg",
+                                                "role": "label"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  780.5,
+                                                  706.5,
+                                                  30.6,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-type@bg",
+                                                "name": "Color",
+                                                "role": "label"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  819.1,
+                                                  706.5,
+                                                  4.9,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-uses@bg",
+                                                "name": "1",
+                                                "role": "label"
+                                              }
+                                            ],
+                                            "key": "manage-var@bg",
+                                            "name": "bg Color 1",
+                                            "role": "row"
+                                          },
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              416.0,
+                                              727.5,
+                                              408.0,
+                                              25.0
+                                            ],
+                                            "children": [
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  416.0,
+                                                  731.5,
+                                                  353.8,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-name@ink",
+                                                "name": "ink",
+                                                "role": "label"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  777.8,
+                                                  731.5,
+                                                  30.6,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-type@ink",
+                                                "name": "Color",
+                                                "role": "label"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  816.4,
+                                                  731.5,
+                                                  7.6,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-uses@ink",
+                                                "name": "0",
+                                                "role": "label"
+                                              }
+                                            ],
+                                            "key": "manage-var@ink",
+                                            "name": "ink Color 0",
+                                            "role": "row"
+                                          },
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              416.0,
+                                              752.5,
+                                              408.0,
+                                              25.0
+                                            ],
+                                            "children": [
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  416.0,
+                                                  756.5,
+                                                  353.8,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-name@accent",
+                                                "name": "accent",
+                                                "role": "label"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  777.8,
+                                                  756.5,
+                                                  30.6,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-type@accent",
+                                                "name": "Color",
+                                                "role": "label"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  816.4,
+                                                  756.5,
+                                                  7.6,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-uses@accent",
+                                                "name": "0",
+                                                "role": "label"
+                                              }
+                                            ],
+                                            "key": "manage-var@accent",
+                                            "name": "accent Color 0",
+                                            "role": "row"
+                                          },
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              416.0,
+                                              777.5,
+                                              408.0,
+                                              25.0
+                                            ],
+                                            "children": [
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  416.0,
+                                                  781.5,
+                                                  338.9,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-name@round",
+                                                "name": "round",
+                                                "role": "label"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  762.9,
+                                                  781.5,
+                                                  45.5,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-type@round",
+                                                "name": "Number",
+                                                "role": "label"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  816.4,
+                                                  781.5,
+                                                  7.6,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-uses@round",
+                                                "name": "0",
+                                                "role": "label"
+                                              }
+                                            ],
+                                            "key": "manage-var@round",
+                                            "name": "round Number 0",
+                                            "role": "row"
+                                          },
+                                          {
+                                            "actions": [
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              416.0,
+                                              802.5,
+                                              408.0,
+                                              25.0
+                                            ],
+                                            "children": [
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  416.0,
+                                                  806.5,
+                                                  338.9,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-name@fade",
+                                                "name": "fade",
+                                                "role": "label"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  762.9,
+                                                  806.5,
+                                                  45.5,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-type@fade",
+                                                "name": "Number",
+                                                "role": "label"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  816.4,
+                                                  806.5,
+                                                  7.6,
+                                                  17.0
+                                                ],
+                                                "key": "manage-var-uses@fade",
+                                                "name": "0",
+                                                "role": "label"
+                                              }
+                                            ],
+                                            "key": "manage-var@fade",
+                                            "name": "fade Number 0",
+                                            "role": "row"
+                                          }
+                                        ],
+                                        "key": "manage-vars",
+                                        "name": "Variables of appearance",
+                                        "role": "table"
+                                      }
+                                    ],
+                                    "key": "manage-variables@c1",
+                                    "name": "Variables of appearance",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "manage-detail@c1",
+                                "role": "group"
+                              }
                             ],
                             "key": "manage-detail-pane",
                             "role": "scroll-view",
@@ -2541,9 +3352,9 @@
       "radius": 12.0,
       "rect": [
         120.0,
-        369.0,
+        256.5,
         720.0,
-        362.0
+        587.0
       ],
       "role": "dialog",
       "text": null
@@ -2563,7 +3374,7 @@
       "radius": 0.0,
       "rect": [
         120.0,
-        369.0,
+        256.5,
         720.0,
         79.0
       ],
@@ -2585,7 +3396,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        385.0,
+        272.5,
         670.0,
         47.0
       ],
@@ -2607,7 +3418,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        385.0,
+        272.5,
         670.0,
         23.0
       ],
@@ -2629,7 +3440,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        412.0,
+        299.5,
         670.0,
         20.0
       ],
@@ -2651,7 +3462,7 @@
       "radius": 8.0,
       "rect": [
         806.0,
-        383.0,
+        270.5,
         20.0,
         20.0
       ],
@@ -2673,7 +3484,7 @@
       "radius": 0.0,
       "rect": [
         808.0,
-        385.0,
+        272.5,
         16.0,
         16.0
       ],
@@ -2695,9 +3506,9 @@
       "radius": 0.0,
       "rect": [
         120.0,
-        448.0,
+        335.5,
         720.0,
-        283.0
+        508.0
       ],
       "role": "group",
       "text": null
@@ -2717,9 +3528,9 @@
       "radius": 0.0,
       "rect": [
         120.0,
-        448.0,
+        335.5,
         720.0,
-        283.0
+        508.0
       ],
       "role": "group",
       "text": null
@@ -2739,9 +3550,9 @@
       "radius": 0.0,
       "rect": [
         120.0,
-        448.0,
+        335.5,
         720.0,
-        283.0
+        508.0
       ],
       "role": "group",
       "text": null
@@ -2761,9 +3572,9 @@
       "radius": 0.0,
       "rect": [
         120.0,
-        448.0,
+        335.5,
         280.0,
-        283.0
+        508.0
       ],
       "role": "group",
       "text": null
@@ -2783,7 +3594,7 @@
       "radius": 0.0,
       "rect": [
         120.0,
-        448.0,
+        335.5,
         280.0,
         283.0
       ],
@@ -2805,7 +3616,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        464.0,
+        351.5,
         248.0,
         19.0
       ],
@@ -2827,7 +3638,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        495.0,
+        382.5,
         248.0,
         92.0
       ],
@@ -2849,7 +3660,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        495.0,
+        382.5,
         248.0,
         44.0
       ],
@@ -2871,7 +3682,7 @@
       "radius": 8.0,
       "rect": [
         136.0,
-        495.0,
+        382.5,
         248.0,
         28.0
       ],
@@ -2893,7 +3704,7 @@
       "radius": 0.0,
       "rect": [
         225.53,
-        500.5,
+        388.0,
         68.95,
         17.0
       ],
@@ -2915,7 +3726,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        523.0,
+        410.5,
         248.0,
         16.0
       ],
@@ -2937,7 +3748,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        543.0,
+        430.5,
         248.0,
         44.0
       ],
@@ -2959,7 +3770,7 @@
       "radius": 8.0,
       "rect": [
         136.0,
-        543.0,
+        430.5,
         248.0,
         28.0
       ],
@@ -2981,7 +3792,7 @@
       "radius": 0.0,
       "rect": [
         237.3,
-        548.5,
+        436.0,
         45.42,
         17.0
       ],
@@ -3003,7 +3814,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        571.0,
+        458.5,
         248.0,
         16.0
       ],
@@ -3025,7 +3836,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        599.0,
+        486.5,
         248.0,
         116.0
       ],
@@ -3047,7 +3858,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        599.0,
+        486.5,
         248.0,
         64.0
       ],
@@ -3069,7 +3880,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        599.0,
+        486.5,
         248.0,
         28.0
       ],
@@ -3091,7 +3902,7 @@
       "radius": 8.0,
       "rect": [
         136.0,
-        599.0,
+        486.5,
         248.0,
         28.0
       ],
@@ -3113,7 +3924,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        599.0,
+        486.5,
         236.0,
         28.0
       ],
@@ -3135,7 +3946,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        613.0,
+        500.5,
         6.0,
         0.0
       ],
@@ -3157,7 +3968,7 @@
       "radius": 0.0,
       "rect": [
         148.0,
-        604.5,
+        492.0,
         224.0,
         17.0
       ],
@@ -3179,7 +3990,7 @@
       "radius": 8.0,
       "rect": [
         136.0,
-        635.0,
+        522.5,
         107.25,
         28.0
       ],
@@ -3201,7 +4012,7 @@
       "radius": 0.0,
       "rect": [
         148.0,
-        640.5,
+        528.0,
         83.25,
         17.0
       ],
@@ -3223,7 +4034,7 @@
       "radius": 0.0,
       "rect": [
         136.0,
-        667.0,
+        554.5,
         248.0,
         48.0
       ],
@@ -3245,12 +4056,1464 @@
       "radius": 0.0,
       "rect": [
         400.0,
-        448.0,
+        335.5,
         440.0,
-        283.0
+        508.0
       ],
       "role": "group",
       "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-detail@c1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 131,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1",
+      "radius": 0.0,
+      "rect": [
+        400.0,
+        335.5,
+        440.0,
+        508.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 132,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/#0",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        351.5,
+        408.0,
+        44.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "manage-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 133,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/#0/manage-title",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        351.5,
+        408.0,
+        23.0
+      ],
+      "role": "heading",
+      "text": "appearance"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "manage-summary",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 133,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/#0/manage-summary",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        378.5,
+        408.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "5 variables · 1 use · 2 modes"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-modes@c1",
+      "label": "Modes of appearance",
+      "opacity": 1.0,
+      "parent": 132,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        411.5,
+        408.0,
+        132.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "modes-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 136,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/modes-title",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        411.5,
+        408.0,
+        19.0
+      ],
+      "role": "heading",
+      "text": "Modes"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 136,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        438.5,
+        408.0,
+        25.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-mode@c1@light",
+      "label": "Light",
+      "opacity": 1.0,
+      "parent": 138,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@light",
+      "radius": 8.0,
+      "rect": [
+        416.0,
+        438.5,
+        99.53,
+        25.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "name",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 139,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@light/name",
+      "radius": 0.0,
+      "rect": [
+        428.0,
+        442.5,
+        28.08,
+        17.0
+      ],
+      "role": "text",
+      "text": "Light"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "default",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 139,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@light/default",
+      "radius": 0.0,
+      "rect": [
+        464.08,
+        442.5,
+        39.45,
+        17.0
+      ],
+      "role": "text",
+      "text": "default"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-mode@c1@dark",
+      "label": "Dark",
+      "opacity": 1.0,
+      "parent": 138,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@dark",
+      "radius": 8.0,
+      "rect": [
+        523.53,
+        438.5,
+        50.7,
+        25.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "name",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 142,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@dark/name",
+      "radius": 0.0,
+      "rect": [
+        535.53,
+        442.5,
+        26.7,
+        17.0
+      ],
+      "role": "text",
+      "text": "Dark"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-form-mode",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 136,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        471.5,
+        408.0,
+        72.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 144,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        471.5,
+        408.0,
+        72.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-new-mode",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 145,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-new-mode",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        471.5,
+        408.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 146,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-new-mode/box",
+      "radius": 8.0,
+      "rect": [
+        416.0,
+        471.5,
+        408.0,
+        28.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "value",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 147,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-new-mode/box/value",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        471.5,
+        396.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 148,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-new-mode/box/value/#0",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        485.5,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "input",
+      "label": "New mode name",
+      "opacity": 1.0,
+      "parent": 148,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-new-mode/box/value/input",
+      "radius": 0.0,
+      "rect": [
+        428.0,
+        477.0,
+        384.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": ""
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 145,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        507.5,
+        248.0,
+        36.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-copy-from@c1",
+      "label": "Copy the values of the new mode from",
+      "opacity": 1.0,
+      "parent": 151,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1/manage-copy-from@c1",
+      "radius": 8.0,
+      "rect": [
+        416.0,
+        507.5,
+        248.0,
+        36.0
+      ],
+      "role": "radiogroup",
+      "text": null
+    },
+    {
+      "border": "#4a4a52ff",
+      "description": null,
+      "fill": "#3a3a40ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "copy-from-light",
+      "label": "Light",
+      "opacity": 1.0,
+      "parent": 152,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1/manage-copy-from@c1/copy-from-light",
+      "radius": 6.0,
+      "rect": [
+        420.0,
+        511.5,
+        118.0,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 153,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1/manage-copy-from@c1/copy-from-light/label",
+      "radius": 0.0,
+      "rect": [
+        464.5,
+        517.0,
+        29.02,
+        17.0
+      ],
+      "role": "text",
+      "text": "Light"
+    },
+    {
+      "border": "#00000000",
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "copy-from-dark",
+      "label": "Dark",
+      "opacity": 1.0,
+      "parent": 152,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1/manage-copy-from@c1/copy-from-dark",
+      "radius": 6.0,
+      "rect": [
+        542.0,
+        511.5,
+        118.0,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 155,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1/manage-copy-from@c1/copy-from-dark/label",
+      "radius": 0.0,
+      "rect": [
+        587.5,
+        517.0,
+        27.02,
+        17.0
+      ],
+      "role": "text",
+      "text": "Dark"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-add-mode",
+      "label": "Add mode",
+      "opacity": 1.0,
+      "parent": 145,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-add-mode",
+      "radius": 8.0,
+      "rect": [
+        672.0,
+        511.5,
+        83.25,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 157,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-add-mode/label",
+      "radius": 0.0,
+      "rect": [
+        684.0,
+        517.0,
+        59.25,
+        17.0
+      ],
+      "role": "text",
+      "text": "Add mode"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-variables@c1",
+      "label": "Variables of appearance",
+      "opacity": 1.0,
+      "parent": 132,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        559.5,
+        408.0,
+        268.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "variables-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 159,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/variables-title",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        559.5,
+        408.0,
+        19.0
+      ],
+      "role": "heading",
+      "text": "Variables"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-form-variable",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 159,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        586.5,
+        408.0,
+        108.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 161,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        586.5,
+        408.0,
+        72.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-new-variable",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 162,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-new-variable",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        590.5,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 163,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-new-variable/box",
+      "radius": 8.0,
+      "rect": [
+        416.0,
+        590.5,
+        256.0,
+        28.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "value",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 164,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-new-variable/box/value",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        590.5,
+        244.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 165,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-new-variable/box/value/#0",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        604.5,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "input",
+      "label": "New variable name",
+      "opacity": 1.0,
+      "parent": 165,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-new-variable/box/value/input",
+      "radius": 0.0,
+      "rect": [
+        428.0,
+        596.0,
+        232.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": ""
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 162,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        680.0,
+        586.5,
+        144.0,
+        36.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-new-type",
+      "label": "Type of the new variable",
+      "opacity": 1.0,
+      "parent": 168,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1/manage-new-type",
+      "radius": 8.0,
+      "rect": [
+        680.0,
+        586.5,
+        144.0,
+        36.0
+      ],
+      "role": "radiogroup",
+      "text": null
+    },
+    {
+      "border": "#4a4a52ff",
+      "description": null,
+      "fill": "#3a3a40ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "new-type-color",
+      "label": "Color",
+      "opacity": 1.0,
+      "parent": 169,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1/manage-new-type/new-type-color",
+      "radius": 6.0,
+      "rect": [
+        684.0,
+        590.5,
+        68.0,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 170,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1/manage-new-type/new-type-color/label",
+      "radius": 0.0,
+      "rect": [
+        702.33,
+        596.0,
+        31.36,
+        17.0
+      ],
+      "role": "text",
+      "text": "Color"
+    },
+    {
+      "border": "#00000000",
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "new-type-number",
+      "label": "Number",
+      "opacity": 1.0,
+      "parent": 169,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1/manage-new-type/new-type-number",
+      "radius": 6.0,
+      "rect": [
+        752.0,
+        590.5,
+        68.0,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 172,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1/manage-new-type/new-type-number/label",
+      "radius": 0.0,
+      "rect": [
+        762.97,
+        596.0,
+        46.06,
+        17.0
+      ],
+      "role": "text",
+      "text": "Number"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-add-variable",
+      "label": "Add variable",
+      "opacity": 1.0,
+      "parent": 162,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-add-variable",
+      "radius": 8.0,
+      "rect": [
+        416.0,
+        630.5,
+        96.98,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 174,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-add-variable/label",
+      "radius": 0.0,
+      "rect": [
+        428.0,
+        636.0,
+        72.98,
+        17.0
+      ],
+      "role": "text",
+      "text": "Add variable"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "manage-note-variable",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 161,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/manage-note-variable",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        662.5,
+        408.0,
+        32.0
+      ],
+      "role": "text",
+      "text": "Use lowercase letters, digits and single hyphens, with / between the parts, such as color/brand-500."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-vars",
+      "label": "Variables of appearance",
+      "opacity": 1.0,
+      "parent": 159,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        702.5,
+        408.0,
+        125.0
+      ],
+      "role": "table",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-var@bg",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 177,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        702.5,
+        408.0,
+        25.0
+      ],
+      "role": "row",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "manage-var-name@bg",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 178,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg/manage-var-name@bg",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        706.5,
+        356.52,
+        17.0
+      ],
+      "role": "text",
+      "text": "bg"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "manage-var-type@bg",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 178,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg/manage-var-type@bg",
+      "radius": 0.0,
+      "rect": [
+        780.52,
+        706.5,
+        30.59,
+        17.0
+      ],
+      "role": "text",
+      "text": "Color"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "manage-var-uses@bg",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 178,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg/manage-var-uses@bg",
+      "radius": 0.0,
+      "rect": [
+        819.11,
+        706.5,
+        4.89,
+        17.0
+      ],
+      "role": "text",
+      "text": "1"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-var@ink",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 177,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        727.5,
+        408.0,
+        25.0
+      ],
+      "role": "row",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "manage-var-name@ink",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 182,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink/manage-var-name@ink",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        731.5,
+        353.83,
+        17.0
+      ],
+      "role": "text",
+      "text": "ink"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "manage-var-type@ink",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 182,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink/manage-var-type@ink",
+      "radius": 0.0,
+      "rect": [
+        777.83,
+        731.5,
+        30.59,
+        17.0
+      ],
+      "role": "text",
+      "text": "Color"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "manage-var-uses@ink",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 182,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink/manage-var-uses@ink",
+      "radius": 0.0,
+      "rect": [
+        816.42,
+        731.5,
+        7.58,
+        17.0
+      ],
+      "role": "text",
+      "text": "0"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-var@accent",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 177,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        752.5,
+        408.0,
+        25.0
+      ],
+      "role": "row",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "manage-var-name@accent",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 186,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent/manage-var-name@accent",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        756.5,
+        353.83,
+        17.0
+      ],
+      "role": "text",
+      "text": "accent"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "manage-var-type@accent",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 186,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent/manage-var-type@accent",
+      "radius": 0.0,
+      "rect": [
+        777.83,
+        756.5,
+        30.59,
+        17.0
+      ],
+      "role": "text",
+      "text": "Color"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "manage-var-uses@accent",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 186,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent/manage-var-uses@accent",
+      "radius": 0.0,
+      "rect": [
+        816.42,
+        756.5,
+        7.58,
+        17.0
+      ],
+      "role": "text",
+      "text": "0"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-var@round",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 177,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        777.5,
+        408.0,
+        25.0
+      ],
+      "role": "row",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "manage-var-name@round",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 190,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round/manage-var-name@round",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        781.5,
+        338.91,
+        17.0
+      ],
+      "role": "text",
+      "text": "round"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "manage-var-type@round",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 190,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round/manage-var-type@round",
+      "radius": 0.0,
+      "rect": [
+        762.91,
+        781.5,
+        45.52,
+        17.0
+      ],
+      "role": "text",
+      "text": "Number"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "manage-var-uses@round",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 190,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round/manage-var-uses@round",
+      "radius": 0.0,
+      "rect": [
+        816.42,
+        781.5,
+        7.58,
+        17.0
+      ],
+      "role": "text",
+      "text": "0"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "manage-var@fade",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 177,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        802.5,
+        408.0,
+        25.0
+      ],
+      "role": "row",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "manage-var-name@fade",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 194,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade/manage-var-name@fade",
+      "radius": 0.0,
+      "rect": [
+        416.0,
+        806.5,
+        338.91,
+        17.0
+      ],
+      "role": "text",
+      "text": "fade"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "manage-var-type@fade",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 194,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade/manage-var-type@fade",
+      "radius": 0.0,
+      "rect": [
+        762.91,
+        806.5,
+        45.52,
+        17.0
+      ],
+      "role": "text",
+      "text": "Number"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "manage-var-uses@fade",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 194,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade/manage-var-uses@fade",
+      "radius": 0.0,
+      "rect": [
+        816.42,
+        806.5,
+        7.58,
+        17.0
+      ],
+      "role": "text",
+      "text": "0"
     }
   ],
   "format": "meldframe-kit/1",

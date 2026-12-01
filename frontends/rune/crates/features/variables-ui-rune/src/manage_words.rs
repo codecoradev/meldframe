@@ -1,9 +1,13 @@
-//! The words of the manage view's forms: what a name that cannot be sent says, the warning for one that exists, and the line under a form.
+//! The words of the manage view's forms: what a name that cannot be sent says, the warning for one that exists, the line under a form, and the
+//! summary of a collection.
 //!
 //! Whether a name can be sent, what it is compared with and the limits are the app layer's (`ManageState::drafts`, `limits`): they arrive as
 //! codes and numbers, and this words them.
 
-use meldframe_app_model::{ManageLimits, NameDraft, NameError, NameWarning, VariableEntity};
+use meldframe_app_model::{
+    CollectionRow, ManageLimits, NameDraft, NameError, NameWarning, VariableEntity, VariablesPanel,
+};
+use meldframe_ui_rune::words::plural;
 
 /// The rule of the name of a variable or a collection, as the field and the refusal both say it.
 pub const NAME_RULE_WORDS: &str = "Use lowercase letters, digits and single hyphens, with / between the parts, such as color/brand-500.";
@@ -89,4 +93,18 @@ pub fn add_note(kind: VariableEntity, draft: &NameDraft, limits: &ManageLimits) 
         tone: Tone::Hint,
         text: NAME_RULE_WORDS.to_owned(),
     })
+}
+
+/// What the header of a collection says: its variables, the uses of the ones listed (a lower bound when a search or the cap leaves some
+/// out), and its modes.
+pub fn summary(c: &CollectionRow, p: &VariablesPanel) -> String {
+    let uses: usize = c.variables.iter().map(|v| v.used_by).sum();
+    let complete = p.query.trim().is_empty() && c.variables.len() == c.matched;
+    format!(
+        "{} \u{b7} {}{} \u{b7} {}",
+        plural(c.matched, "variable", "variables"),
+        if complete { "" } else { "at least " },
+        plural(uses, "use", "uses"),
+        plural(c.modes.len(), "mode", "modes"),
+    )
 }

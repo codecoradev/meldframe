@@ -6,6 +6,7 @@
 //! a value that changed elsewhere (another actor, an undo, a refused text) shows in the field.
 
 use meldframe_app_model::{Action, AppState};
+use meldframe_protocol::VarType;
 use rune::TextEdit;
 use std::collections::BTreeMap;
 use std::fmt;
@@ -64,6 +65,10 @@ struct Draft {
 #[derive(Debug, Default)]
 pub struct PanelUi {
     drafts: BTreeMap<String, Draft>,
+    /// The type the next variable of the manage view is made with.
+    kind: Option<VarType>,
+    /// For each collection, the mode the next mode of it copies the values of (none: the default one).
+    copy_from: BTreeMap<String, String>,
 }
 
 /// The draft key of the search field.
@@ -97,6 +102,25 @@ impl PanelUi {
                 Some(_) => {}
             }
         }
+    }
+
+    /// The type the next variable is made with: colour until another is chosen.
+    pub(crate) fn new_kind(&self) -> VarType {
+        self.kind.unwrap_or(VarType::Color)
+    }
+
+    pub(crate) fn set_new_kind(&mut self, kind: VarType) {
+        self.kind = Some(kind);
+    }
+
+    /// The mode the next mode of `collection` copies the values of, if one was chosen.
+    pub(crate) fn copy_from(&self, collection: &str) -> Option<String> {
+        self.copy_from.get(collection).cloned()
+    }
+
+    pub(crate) fn set_copy_from(&mut self, collection: &str, mode: &str) {
+        self.copy_from
+            .insert(collection.to_owned(), mode.to_owned());
     }
 
     /// The edit of a field, for the view to show.

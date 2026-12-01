@@ -1,20 +1,28 @@
-//! The manage view: a dialog with the collections of the file on the left and the form that adds a collection. The collection chosen is
-//! shown on the right by `manage_detail` (the part after this one); the pane is the place for it.
+//! The manage view: a dialog with the collections of the file on the left, the one chosen on the right, and the form that adds a collection.
 //!
 //! Whether it is open, the collection shown and the drafts of the forms are the app layer's (`AppState::manage`, `Action::Manage`); this draws
 //! them and sends the actions. It draws the rows of the Variables panel (`AppState::variables`), so the app layer clears the search when
 //! the view opens, and a search that is on says so above the list.
 
 use crate::keys;
+use crate::manage_detail::detail;
 use crate::manage_form::{Form, name_form};
 use crate::panel::View;
 use crate::ui::{Host, Out, PanelUi};
-use meldframe_app_model::{Action, ManageOp, VariableEntity};
+use meldframe_app_model::{Action, CollectionRow, ManageOp, VariableEntity};
 use meldframe_ui_rune::bound::{self, Colour as C, Theme, colour, size, space};
 use meldframe_ui_rune::controls::{Button, Dialog, Kit, Size, Variant};
 use meldframe_ui_rune::words::{name_of, plural};
 use rune::{El, ScrollSpec, col, row, text};
 use std::rc::Rc;
+
+/// The collection the view shows: the one the app layer says (`ManageState::shown`).
+fn shown<'a>(v: &'a View<'a>) -> Option<&'a CollectionRow> {
+    v.panel
+        .collections
+        .iter()
+        .find(|c| Some(&c.id) == v.manage.shown.as_ref())
+}
 
 /// The column of collections: one button each (the chosen one is on) with its counts, and the form that adds one.
 fn collections<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi, v: &View) -> El {
@@ -180,7 +188,8 @@ pub fn manage_dialog<S: 'static>(
                 .grow(1.0)
                 .min_w(0.0)
                 .max_h(size::CHAT + size::LAYERS)
-                .scroll(ScrollSpec::default()),
+                .scroll(ScrollSpec::default())
+                .children(shown(&v).map(|c| detail(kit, host, ui, c, v.panel, v.manage))),
         );
     Dialog::new("manage-dialog", "Manage variables")
         .description("Add and remove collections, modes and variables. A removal asks first, and one undo takes it back.")
