@@ -88,7 +88,7 @@ pub fn window(theme: Theme, data: Data) -> Rt {
     rt
 }
 
-pub fn settle(rt: &mut Rt) {
+pub fn settle<S>(rt: &mut Runtime<S>) {
     for _ in 0..4 {
         rt.frame(0.0);
     }
@@ -97,7 +97,7 @@ pub fn settle(rt: &mut Rt) {
 }
 
 /// Let the entrance of an open dialog and the exit of a closed one finish, as a window's frames do.
-pub fn rest(rt: &mut Rt) {
+pub fn rest<S>(rt: &mut Runtime<S>) {
     for _ in 0..40 {
         rt.frame(1.0 / 60.0);
     }
@@ -109,25 +109,25 @@ pub fn update(rt: &mut Rt, f: impl FnOnce(&mut Shown)) {
     settle(rt);
 }
 
-pub fn element(rt: &Rt, key: &str) -> Option<ElementInfo> {
+pub fn element<S>(rt: &Runtime<S>, key: &str) -> Option<ElementInfo> {
     rt.elements()
         .into_iter()
         .find(|e| e.key.as_deref() == Some(key))
 }
 
 #[track_caller]
-pub fn rect(rt: &Rt, key: &str) -> [f32; 4] {
+pub fn rect<S>(rt: &Runtime<S>, key: &str) -> [f32; 4] {
     element(rt, key)
         .unwrap_or_else(|| panic!("no element keyed {key}"))
         .rect
 }
 
 /// The text of the element keyed `key`.
-pub fn text(rt: &Rt, key: &str) -> Option<String> {
+pub fn text<S>(rt: &Runtime<S>, key: &str) -> Option<String> {
     element(rt, key).and_then(|e| e.text)
 }
 
-pub fn press(rt: &mut Rt, key: &str) {
+pub fn press<S>(rt: &mut Runtime<S>, key: &str) {
     let (x, y) = rt
         .find(key)
         .unwrap_or_else(|| panic!("no element keyed {key}"));
@@ -136,7 +136,7 @@ pub fn press(rt: &mut Rt, key: &str) {
     settle(rt);
 }
 
-pub fn key(rt: &mut Rt, key: rune::Key) {
+pub fn key<S>(rt: &mut Runtime<S>, key: rune::Key) {
     rt.key(rune::KeyEvent {
         key,
         mods: rune::Mods::default(),
@@ -144,7 +144,7 @@ pub fn key(rt: &mut Rt, key: rune::Key) {
     settle(rt);
 }
 
-pub fn focused(rt: &Rt) -> Option<String> {
+pub fn focused<S>(rt: &Runtime<S>) -> Option<String> {
     rt.elements()
         .into_iter()
         .find(|e| e.focused)
@@ -153,7 +153,7 @@ pub fn focused(rt: &Rt) -> Option<String> {
 
 /// Tab until the control keyed `to` has the focus.
 #[track_caller]
-pub fn tab_to(rt: &mut Rt, to: &str) {
+pub fn tab_to<S>(rt: &mut Runtime<S>, to: &str) {
     for _ in 0..40 {
         key(rt, rune::Key::Tab);
         if focused(rt).as_deref() == Some(to) {
@@ -162,11 +162,10 @@ pub fn tab_to(rt: &mut Rt, to: &str) {
     }
     panic!("Tab never reached {to}: {:?}", focused(rt));
 }
-
 /// The golden `name` of this crate's `tests/golden`: the tree of the window as `meldframe-kit/1` JSON, byte for byte.
 /// `MELDFRAME_UPDATE_GOLDEN=1` writes the file instead.
 #[track_caller]
-pub fn golden(name: &str, rt: &Rt) {
+pub fn golden<S>(name: &str, rt: &Runtime<S>) {
     let mut text =
         serde_json::to_string_pretty(&meldframe_ui_rune::gallery::dump(rt)).expect("json");
     text.push('\n');
@@ -190,7 +189,7 @@ pub fn golden(name: &str, rt: &Rt) {
 }
 
 /// Every text, label and description of the window and of its accessibility tree, to ask whether a character is anywhere in them.
-pub fn all_text(rt: &Rt) -> Vec<String> {
+pub fn all_text<S>(rt: &Runtime<S>) -> Vec<String> {
     let mut out = Vec::new();
     for e in rt.elements() {
         out.extend([e.text, e.label, e.description].into_iter().flatten());
