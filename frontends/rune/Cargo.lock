@@ -567,7 +567,9 @@ dependencies = [
  "meldframe-camera",
  "meldframe-protocol",
  "meldframe-render",
+ "meldframe-text",
  "meldframe-ui-rune",
+ "png 0.18.1",
  "rune",
  "serde_json",
 ]
