@@ -41,6 +41,7 @@ fn every_control_has_a_name_a_role_and_a_hit_area_of_24_points_or_more() {
                 "lane-head-1",
                 "lane-head-2",
                 "older",
+                "checkpoint-create",
                 "restore-0",
                 "restore-1",
                 "restore-2",

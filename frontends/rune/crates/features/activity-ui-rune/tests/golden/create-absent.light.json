@@ -1,0 +1,537 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      360.0,
+      1600.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          360.0,
+          1600.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              360.0,
+              229.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  12.0,
+                  0.0,
+                  336.0,
+                  0.0
+                ],
+                "key": "activity-message",
+                "role": "status",
+                "states": [
+                  "live-polite"
+                ]
+              },
+              {
+                "bounds": [
+                  12.0,
+                  8.0,
+                  336.0,
+                  33.0
+                ],
+                "key": "recent-title",
+                "name": "Recent work",
+                "role": "heading"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  49.0,
+                  336.0,
+                  42.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      12.0,
+                      49.0,
+                      336.0,
+                      17.0
+                    ],
+                    "key": "review-count",
+                    "name": "Batches to review: Unknown. The list of batches has not loaded.",
+                    "role": "label"
+                  },
+                  {
+                    "bounds": [
+                      12.0,
+                      74.0,
+                      336.0,
+                      17.0
+                    ],
+                    "key": "activity-empty",
+                    "name": "Nothing yet. When an agent or a person changes the file, the work shows here, one lane for each.",
+                    "role": "label"
+                  }
+                ],
+                "key": "recent-work",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  99.0,
+                  336.0,
+                  33.0
+                ],
+                "key": "checkpoints-title",
+                "name": "Checkpoints",
+                "role": "heading"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  140.0,
+                  336.0,
+                  52.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      12.0,
+                      140.0,
+                      129.3,
+                      28.0
+                    ],
+                    "key": "checkpoint-create",
+                    "name": "Create checkpoint",
+                    "role": "button",
+                    "states": [
+                      "disabled"
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      12.0,
+                      176.0,
+                      336.0,
+                      16.0
+                    ],
+                    "key": "checkpoint-create-why",
+                    "name": "This server does not keep checkpoints.",
+                    "role": "label"
+                  }
+                ],
+                "key": "checkpoint-new",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  200.0,
+                  336.0,
+                  17.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      12.0,
+                      200.0,
+                      336.0,
+                      17.0
+                    ],
+                    "key": "checkpoints-empty",
+                    "name": "No checkpoint yet. The server makes one when an agent's run starts, and one goes first before a revert or a restore.",
+                    "role": "label"
+                  }
+                ],
+                "key": "checkpoints",
+                "role": "group"
+              }
+            ],
+            "key": "activity",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        1600.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        1600.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "activity",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/activity",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        229.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "activity-message",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/activity-message",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        0.0,
+        336.0,
+        0.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "recent-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/recent-title",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        8.0,
+        336.0,
+        33.0
+      ],
+      "role": "heading",
+      "text": "Recent work"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "recent-work",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/recent-work",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        49.0,
+        336.0,
+        42.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "review-count",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/#0/activity/recent-work/review-count",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        49.0,
+        336.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "Batches to review: Unknown. The list of batches has not loaded."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "activity-empty",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/#0/activity/recent-work/activity-empty",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        74.0,
+        336.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "Nothing yet. When an agent or a person changes the file, the work shows here, one lane for each."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "checkpoints-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/checkpoints-title",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        99.0,
+        336.0,
+        33.0
+      ],
+      "role": "heading",
+      "text": "Checkpoints"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoint-new",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/checkpoint-new",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        140.0,
+        336.0,
+        52.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/#0/activity/checkpoint-new/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        140.0,
+        336.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoint-create",
+      "label": "Create checkpoint",
+      "opacity": 1.0,
+      "parent": 10,
+      "path": "kit-root/#0/activity/checkpoint-new/#0/checkpoint-create",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        140.0,
+        129.23,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/#0/activity/checkpoint-new/#0/checkpoint-create/label",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        145.5,
+        105.23,
+        17.0
+      ],
+      "role": "text",
+      "text": "Create checkpoint"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "checkpoint-create-why",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/#0/activity/checkpoint-new/checkpoint-create-why",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        176.0,
+        336.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "This server does not keep checkpoints."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoints",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/checkpoints",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        200.0,
+        336.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "checkpoints-empty",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "kit-root/#0/activity/checkpoints/checkpoints-empty",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        200.0,
+        336.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "No checkpoint yet. The server makes one when an agent's run starts, and one goes first before a revert or a restore."
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    360.0,
+    1600.0
+  ]
+}

@@ -6,6 +6,7 @@
 mod common;
 
 use common::*;
+use meldframe_app_model::{CheckpointsStatus, Event};
 use meldframe_ui_rune::bound::Theme;
 use serde_json::json;
 
@@ -49,6 +50,24 @@ fn states(theme: Theme) -> Vec<(String, Rt)> {
     });
     add("headerless", headerless);
     add("empty-unknown", window(theme, fixtures::empty_unknown()));
+    let mut warning = window(theme, fixtures::busy());
+    update(&mut warning, |s| {
+        s.ui.saw(&[Event::Refused {
+            code: "unknown_batch".into(),
+        }]);
+    });
+    add("message-warning", warning);
+    let mut info = window(theme, fixtures::busy());
+    update(&mut info, |s| {
+        s.ui.saw(&[Event::Reverted {
+            requested: 4,
+            skipped: vec![],
+        }]);
+    });
+    add("message-info", info);
+    let mut no_create = window(theme, fixtures::empty_unknown());
+    update(&mut no_create, |s| s.status = CheckpointsStatus::Absent);
+    add("create-absent", no_create);
     out
 }
 

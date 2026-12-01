@@ -20,13 +20,26 @@
               0.0,
               0.0,
               360.0,
-              1184.0
+              1228.0
             ],
             "children": [
               {
                 "bounds": [
                   12.0,
                   0.0,
+                  336.0,
+                  0.0
+                ],
+                "key": "activity-message",
+                "role": "status",
+                "states": [
+                  "live-polite"
+                ]
+              },
+              {
+                "bounds": [
+                  12.0,
+                  8.0,
                   336.0,
                   33.0
                 ],
@@ -37,7 +50,7 @@
               {
                 "bounds": [
                   12.0,
-                  41.0,
+                  49.0,
                   336.0,
                   835.0
                 ],
@@ -45,7 +58,7 @@
                   {
                     "bounds": [
                       12.0,
-                      41.0,
+                      49.0,
                       336.0,
                       17.0
                     ],
@@ -56,7 +69,7 @@
                   {
                     "bounds": [
                       12.0,
-                      66.0,
+                      74.0,
                       336.0,
                       668.0
                     ],
@@ -69,7 +82,7 @@
                         ],
                         "bounds": [
                           12.0,
-                          66.0,
+                          74.0,
                           336.0,
                           45.0
                         ],
@@ -83,7 +96,7 @@
                       {
                         "bounds": [
                           12.0,
-                          119.0,
+                          127.0,
                           336.0,
                           615.0
                         ],
@@ -91,7 +104,7 @@
                           {
                             "bounds": [
                               12.0,
-                              119.0,
+                              127.0,
                               336.0,
                               241.0
                             ],
@@ -99,7 +112,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  127.0,
+                                  135.0,
                                   43.9,
                                   17.0
                                 ],
@@ -110,7 +123,7 @@
                               {
                                 "bounds": [
                                   289.5,
-                                  127.0,
+                                  135.0,
                                   46.5,
                                   17.0
                                 ],
@@ -121,7 +134,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  152.0,
+                                  160.0,
                                   312.0,
                                   17.0
                                 ],
@@ -132,7 +145,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  177.0,
+                                  185.0,
                                   88.4,
                                   16.0
                                 ],
@@ -140,7 +153,7 @@
                                   {
                                     "bounds": [
                                       32.0,
-                                      177.0,
+                                      185.0,
                                       72.4,
                                       16.0
                                     ],
@@ -154,7 +167,7 @@
                               {
                                 "bounds": [
                                   120.4,
-                                  177.0,
+                                  185.0,
                                   212.5,
                                   16.0
                                 ],
@@ -165,7 +178,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  201.0,
+                                  209.0,
                                   312.0,
                                   17.0
                                 ],
@@ -176,7 +189,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  226.0,
+                                  234.0,
                                   312.0,
                                   54.0
                                 ],
@@ -184,7 +197,7 @@
                                   {
                                     "bounds": [
                                       24.0,
-                                      226.0,
+                                      234.0,
                                       312.0,
                                       16.0
                                     ],
@@ -195,7 +208,7 @@
                                   {
                                     "bounds": [
                                       24.0,
-                                      246.0,
+                                      254.0,
                                       312.0,
                                       34.0
                                     ],
@@ -215,7 +228,7 @@
                                 ],
                                 "bounds": [
                                   24.0,
-                                  288.0,
+                                  296.0,
                                   56.0,
                                   28.0
                                 ],
@@ -230,7 +243,7 @@
                                 ],
                                 "bounds": [
                                   88.0,
-                                  288.0,
+                                  296.0,
                                   61.1,
                                   28.0
                                 ],
@@ -241,7 +254,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  324.0,
+                                  332.0,
                                   312.0,
                                   28.0
                                 ],
@@ -253,7 +266,7 @@
                                     ],
                                     "bounds": [
                                       24.0,
-                                      324.0,
+                                      332.0,
                                       64.8,
                                       28.0
                                     ],
@@ -268,7 +281,7 @@
                                     ],
                                     "bounds": [
                                       96.8,
-                                      324.0,
+                                      332.0,
                                       54.5,
                                       28.0
                                     ],
@@ -289,7 +302,7 @@
                           {
                             "bounds": [
                               12.0,
-                              368.0,
+                              376.0,
                               336.0,
                               204.0
                             ],
@@ -297,7 +310,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  376.0,
+                                  384.0,
                                   43.8,
                                   17.0
                                 ],
@@ -308,7 +321,7 @@
                               {
                                 "bounds": [
                                   289.5,
-                                  376.0,
+                                  384.0,
                                   46.5,
                                   17.0
                                 ],
@@ -319,7 +332,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  401.0,
+                                  409.0,
                                   312.0,
                                   17.0
                                 ],
@@ -330,7 +343,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  426.0,
+                                  434.0,
                                   312.0,
                                   17.0
                                 ],
@@ -341,7 +354,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  451.0,
+                                  459.0,
                                   86.3,
                                   16.0
                                 ],
@@ -349,7 +362,7 @@
                                   {
                                     "bounds": [
                                       32.0,
-                                      451.0,
+                                      459.0,
                                       70.3,
                                       16.0
                                     ],
@@ -363,7 +376,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  475.0,
+                                  483.0,
                                   312.0,
                                   17.0
                                 ],
@@ -378,7 +391,7 @@
                                 ],
                                 "bounds": [
                                   24.0,
-                                  500.0,
+                                  508.0,
                                   56.0,
                                   28.0
                                 ],
@@ -393,7 +406,7 @@
                                 ],
                                 "bounds": [
                                   88.0,
-                                  500.0,
+                                  508.0,
                                   61.1,
                                   28.0
                                 ],
@@ -404,7 +417,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  536.0,
+                                  544.0,
                                   312.0,
                                   28.0
                                 ],
@@ -416,7 +429,7 @@
                                     ],
                                     "bounds": [
                                       24.0,
-                                      536.0,
+                                      544.0,
                                       64.8,
                                       28.0
                                     ],
@@ -431,7 +444,7 @@
                                     ],
                                     "bounds": [
                                       96.8,
-                                      536.0,
+                                      544.0,
                                       102.2,
                                       28.0
                                     ],
@@ -452,7 +465,7 @@
                           {
                             "bounds": [
                               12.0,
-                              580.0,
+                              588.0,
                               336.0,
                               154.0
                             ],
@@ -460,7 +473,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  588.0,
+                                  596.0,
                                   41.4,
                                   17.0
                                 ],
@@ -471,7 +484,7 @@
                               {
                                 "bounds": [
                                   289.5,
-                                  588.0,
+                                  596.0,
                                   46.5,
                                   17.0
                                 ],
@@ -482,7 +495,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  613.0,
+                                  621.0,
                                   312.0,
                                   17.0
                                 ],
@@ -493,7 +506,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  638.0,
+                                  646.0,
                                   67.2,
                                   16.0
                                 ],
@@ -501,7 +514,7 @@
                                   {
                                     "bounds": [
                                       32.0,
-                                      638.0,
+                                      646.0,
                                       51.2,
                                       16.0
                                     ],
@@ -515,7 +528,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  662.0,
+                                  670.0,
                                   56.0,
                                   28.0
                                 ],
@@ -529,7 +542,7 @@
                               {
                                 "bounds": [
                                   88.0,
-                                  668.0,
+                                  676.0,
                                   185.3,
                                   16.0
                                 ],
@@ -540,7 +553,7 @@
                               {
                                 "bounds": [
                                   24.0,
-                                  698.0,
+                                  706.0,
                                   312.0,
                                   28.0
                                 ],
@@ -552,7 +565,7 @@
                                     ],
                                     "bounds": [
                                       24.0,
-                                      698.0,
+                                      706.0,
                                       102.2,
                                       28.0
                                     ],
@@ -567,7 +580,7 @@
                                     ],
                                     "bounds": [
                                       134.2,
-                                      698.0,
+                                      706.0,
                                       54.5,
                                       28.0
                                     ],
@@ -597,7 +610,7 @@
                   {
                     "bounds": [
                       12.0,
-                      742.0,
+                      750.0,
                       336.0,
                       45.0
                     ],
@@ -610,7 +623,7 @@
                         ],
                         "bounds": [
                           12.0,
-                          742.0,
+                          750.0,
                           336.0,
                           45.0
                         ],
@@ -629,7 +642,7 @@
                   {
                     "bounds": [
                       12.0,
-                      795.0,
+                      803.0,
                       336.0,
                       45.0
                     ],
@@ -642,7 +655,7 @@
                         ],
                         "bounds": [
                           12.0,
-                          795.0,
+                          803.0,
                           336.0,
                           45.0
                         ],
@@ -665,7 +678,7 @@
                     ],
                     "bounds": [
                       12.0,
-                      848.0,
+                      856.0,
                       137.7,
                       28.0
                     ],
@@ -680,7 +693,7 @@
               {
                 "bounds": [
                   12.0,
-                  884.0,
+                  892.0,
                   336.0,
                   33.0
                 ],
@@ -691,7 +704,34 @@
               {
                 "bounds": [
                   12.0,
-                  925.0,
+                  933.0,
+                  336.0,
+                  28.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      12.0,
+                      933.0,
+                      129.3,
+                      28.0
+                    ],
+                    "key": "checkpoint-create",
+                    "name": "Create checkpoint",
+                    "role": "button"
+                  }
+                ],
+                "key": "checkpoint-new",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  969.0,
                   336.0,
                   247.0
                 ],
@@ -699,7 +739,7 @@
                   {
                     "bounds": [
                       12.0,
-                      925.0,
+                      969.0,
                       336.0,
                       93.0
                     ],
@@ -707,7 +747,7 @@
                       {
                         "bounds": [
                           24.0,
-                          933.0,
+                          977.0,
                           220.8,
                           17.0
                         ],
@@ -718,7 +758,7 @@
                       {
                         "bounds": [
                           252.8,
-                          933.0,
+                          977.0,
                           83.2,
                           17.0
                         ],
@@ -729,7 +769,7 @@
                       {
                         "bounds": [
                           24.0,
-                          958.0,
+                          1002.0,
                           312.0,
                           16.0
                         ],
@@ -744,7 +784,7 @@
                         ],
                         "bounds": [
                           24.0,
-                          982.0,
+                          1026.0,
                           67.8,
                           28.0
                         ],
@@ -760,7 +800,7 @@
                   {
                     "bounds": [
                       12.0,
-                      1026.0,
+                      1070.0,
                       336.0,
                       69.0
                     ],
@@ -768,7 +808,7 @@
                       {
                         "bounds": [
                           24.0,
-                          1034.0,
+                          1078.0,
                           218.2,
                           17.0
                         ],
@@ -779,7 +819,7 @@
                       {
                         "bounds": [
                           250.2,
-                          1034.0,
+                          1078.0,
                           85.8,
                           17.0
                         ],
@@ -794,7 +834,7 @@
                         ],
                         "bounds": [
                           24.0,
-                          1059.0,
+                          1103.0,
                           67.8,
                           28.0
                         ],
@@ -810,7 +850,7 @@
                   {
                     "bounds": [
                       12.0,
-                      1103.0,
+                      1147.0,
                       336.0,
                       69.0
                     ],
@@ -818,7 +858,7 @@
                       {
                         "bounds": [
                           24.0,
-                          1111.0,
+                          1155.0,
                           220.9,
                           17.0
                         ],
@@ -829,7 +869,7 @@
                       {
                         "bounds": [
                           252.9,
-                          1111.0,
+                          1155.0,
                           83.1,
                           17.0
                         ],
@@ -844,7 +884,7 @@
                         ],
                         "bounds": [
                           24.0,
-                          1136.0,
+                          1180.0,
                           67.8,
                           28.0
                         ],
@@ -946,9 +986,31 @@
         0.0,
         0.0,
         360.0,
-        1184.0
+        1228.0
       ],
       "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "activity-message",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/activity-message",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        0.0,
+        336.0,
+        0.0
+      ],
+      "role": "status",
       "text": null
     },
     {
@@ -966,7 +1028,7 @@
       "radius": 0.0,
       "rect": [
         12.0,
-        0.0,
+        8.0,
         336.0,
         33.0
       ],
@@ -988,7 +1050,7 @@
       "radius": 0.0,
       "rect": [
         12.0,
-        41.0,
+        49.0,
         336.0,
         835.0
       ],
@@ -1005,12 +1067,12 @@
       "key": "review-count",
       "label": null,
       "opacity": 1.0,
-      "parent": 4,
+      "parent": 5,
       "path": "kit-root/#0/activity/recent-work/review-count",
       "radius": 0.0,
       "rect": [
         12.0,
-        41.0,
+        49.0,
         336.0,
         17.0
       ],
@@ -1027,12 +1089,12 @@
       "key": "lane-0",
       "label": "claude lane",
       "opacity": 1.0,
-      "parent": 4,
+      "parent": 5,
       "path": "kit-root/#0/activity/recent-work/lane-0",
       "radius": 0.0,
       "rect": [
         12.0,
-        66.0,
+        74.0,
         336.0,
         668.0
       ],
@@ -1049,12 +1111,12 @@
       "key": "lane-head-0",
       "label": "Fold claude, Agent, working, 12 changes, 3 batches",
       "opacity": 1.0,
-      "parent": 6,
+      "parent": 7,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0",
       "radius": 8.0,
       "rect": [
         12.0,
-        66.0,
+        74.0,
         336.0,
         45.0
       ],
@@ -1071,12 +1133,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 7,
+      "parent": 8,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0",
       "radius": 0.0,
       "rect": [
         12.0,
-        70.0,
+        78.0,
         336.0,
         37.0
       ],
@@ -1093,12 +1155,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 8,
+      "parent": 9,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0",
       "radius": 0.0,
       "rect": [
         12.0,
-        70.0,
+        78.0,
         336.0,
         17.0
       ],
@@ -1115,12 +1177,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 9,
+      "parent": 10,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0/#0",
       "radius": 0.0,
       "rect": [
         12.0,
-        70.5,
+        78.5,
         24.0,
         16.0
       ],
@@ -1137,12 +1199,12 @@
       "key": "lane-dot-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 9,
+      "parent": 10,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0/lane-dot-0",
       "radius": 999.0,
       "rect": [
         44.0,
-        74.5,
+        82.5,
         8.0,
         8.0
       ],
@@ -1159,12 +1221,12 @@
       "key": "lane-name-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 9,
+      "parent": 10,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0/lane-name-0",
       "radius": 0.0,
       "rect": [
         60.0,
-        70.0,
+        78.0,
         288.0,
         17.0
       ],
@@ -1181,12 +1243,12 @@
       "key": "lane-summary-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 8,
+      "parent": 9,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/lane-summary-0",
       "radius": 0.0,
       "rect": [
         12.0,
-        91.0,
+        99.0,
         336.0,
         16.0
       ],
@@ -1203,12 +1265,12 @@
       "key": "lane-body-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 6,
+      "parent": 7,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0",
       "radius": 0.0,
       "rect": [
         12.0,
-        119.0,
+        127.0,
         336.0,
         615.0
       ],
@@ -1225,12 +1287,12 @@
       "key": "batch-0-0",
       "label": "Batch 3",
       "opacity": 1.0,
-      "parent": 14,
+      "parent": 15,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0",
       "radius": 8.0,
       "rect": [
         12.0,
-        119.0,
+        127.0,
         336.0,
         241.0
       ],
@@ -1247,12 +1309,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 15,
+      "parent": 16,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#0",
       "radius": 0.0,
       "rect": [
         24.0,
-        127.0,
+        135.0,
         312.0,
         17.0
       ],
@@ -1269,12 +1331,12 @@
       "key": "heading-0-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 16,
+      "parent": 17,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#0/heading-0-0",
       "radius": 0.0,
       "rect": [
         24.0,
-        127.0,
+        135.0,
         43.92,
         17.0
       ],
@@ -1291,12 +1353,12 @@
       "key": "clock-0-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 16,
+      "parent": 17,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#0/clock-0-0",
       "radius": 0.0,
       "rect": [
         289.52,
-        127.0,
+        135.0,
         46.48,
         17.0
       ],
@@ -1313,12 +1375,12 @@
       "key": "status-0-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 15,
+      "parent": 16,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/status-0-0",
       "radius": 0.0,
       "rect": [
         24.0,
-        152.0,
+        160.0,
         312.0,
         17.0
       ],
@@ -1335,12 +1397,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 15,
+      "parent": 16,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#2",
       "radius": 0.0,
       "rect": [
         24.0,
-        177.0,
+        185.0,
         312.0,
         16.0
       ],
@@ -1357,12 +1419,12 @@
       "key": "review-0-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 20,
+      "parent": 21,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#2/review-0-0",
       "radius": 999.0,
       "rect": [
         24.0,
-        177.0,
+        185.0,
         88.38,
         16.0
       ],
@@ -1379,12 +1441,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 21,
+      "parent": 22,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#2/review-0-0/#0",
       "radius": 0.0,
       "rect": [
         32.0,
-        177.0,
+        185.0,
         72.38,
         16.0
       ],
@@ -1401,12 +1463,12 @@
       "key": "review-by-0-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 20,
+      "parent": 21,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#2/review-by-0-0",
       "radius": 0.0,
       "rect": [
         120.38,
-        177.0,
+        185.0,
         212.53,
         16.0
       ],
@@ -1423,12 +1485,12 @@
       "key": "summary-0-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 15,
+      "parent": 16,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/summary-0-0",
       "radius": 0.0,
       "rect": [
         24.0,
-        201.0,
+        209.0,
         312.0,
         17.0
       ],
@@ -1445,12 +1507,12 @@
       "key": "note-0-0",
       "label": "Agent note from agent:claude",
       "opacity": 1.0,
-      "parent": 15,
+      "parent": 16,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/note-0-0",
       "radius": 0.0,
       "rect": [
         24.0,
-        226.0,
+        234.0,
         312.0,
         54.0
       ],
@@ -1467,12 +1529,12 @@
       "key": "note-from-0-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 25,
+      "parent": 26,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/note-0-0/note-from-0-0",
       "radius": 0.0,
       "rect": [
         24.0,
-        226.0,
+        234.0,
         312.0,
         16.0
       ],
@@ -1489,12 +1551,12 @@
       "key": "note-text-0-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 25,
+      "parent": 26,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/note-0-0/note-text-0-0",
       "radius": 0.0,
       "rect": [
         24.0,
-        246.0,
+        254.0,
         312.0,
         34.0
       ],
@@ -1511,12 +1573,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 15,
+      "parent": 16,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#5",
       "radius": 0.0,
       "rect": [
         24.0,
-        288.0,
+        296.0,
         312.0,
         28.0
       ],
@@ -1533,12 +1595,12 @@
       "key": "show-0-0",
       "label": "Show",
       "opacity": 1.0,
-      "parent": 28,
+      "parent": 29,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#5/show-0-0",
       "radius": 8.0,
       "rect": [
         24.0,
-        288.0,
+        296.0,
         55.97,
         28.0
       ],
@@ -1555,12 +1617,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 29,
+      "parent": 30,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#5/show-0-0/label",
       "radius": 0.0,
       "rect": [
         36.0,
-        293.5,
+        301.5,
         31.97,
         17.0
       ],
@@ -1577,12 +1639,12 @@
       "key": "revert-0-0",
       "label": "Revert",
       "opacity": 1.0,
-      "parent": 28,
+      "parent": 29,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#5/revert-0-0",
       "radius": 8.0,
       "rect": [
         87.97,
-        288.0,
+        296.0,
         61.08,
         28.0
       ],
@@ -1599,12 +1661,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 31,
+      "parent": 32,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#5/revert-0-0/label",
       "radius": 0.0,
       "rect": [
         99.97,
-        293.5,
+        301.5,
         37.08,
         17.0
       ],
@@ -1621,12 +1683,12 @@
       "key": "review-set-0-0",
       "label": "Review Batch 3",
       "opacity": 1.0,
-      "parent": 15,
+      "parent": 16,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0",
       "radius": 0.0,
       "rect": [
         24.0,
-        324.0,
+        332.0,
         312.0,
         28.0
       ],
@@ -1643,12 +1705,12 @@
       "key": "review-accepted-0-0",
       "label": "Accept: Batch 3",
       "opacity": 1.0,
-      "parent": 33,
+      "parent": 34,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-accepted-0-0",
       "radius": 8.0,
       "rect": [
         24.0,
-        324.0,
+        332.0,
         64.83,
         28.0
       ],
@@ -1665,12 +1727,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 34,
+      "parent": 35,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-accepted-0-0/label",
       "radius": 0.0,
       "rect": [
         36.0,
-        329.5,
+        337.5,
         40.83,
         17.0
       ],
@@ -1687,12 +1749,12 @@
       "key": "review-unreviewed-0-0",
       "label": "Clear: Batch 3",
       "opacity": 1.0,
-      "parent": 33,
+      "parent": 34,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-unreviewed-0-0",
       "radius": 8.0,
       "rect": [
         96.83,
-        324.0,
+        332.0,
         54.45,
         28.0
       ],
@@ -1709,12 +1771,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 36,
+      "parent": 37,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-unreviewed-0-0/label",
       "radius": 0.0,
       "rect": [
         108.83,
-        329.5,
+        337.5,
         30.45,
         17.0
       ],
@@ -1731,12 +1793,12 @@
       "key": "batch-0-1",
       "label": "Batch 2",
       "opacity": 1.0,
-      "parent": 14,
+      "parent": 15,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1",
       "radius": 8.0,
       "rect": [
         12.0,
-        368.0,
+        376.0,
         336.0,
         204.0
       ],
@@ -1753,12 +1815,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 38,
+      "parent": 39,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#0",
       "radius": 0.0,
       "rect": [
         24.0,
-        376.0,
+        384.0,
         312.0,
         17.0
       ],
@@ -1775,12 +1837,12 @@
       "key": "heading-0-1",
       "label": null,
       "opacity": 1.0,
-      "parent": 39,
+      "parent": 40,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#0/heading-0-1",
       "radius": 0.0,
       "rect": [
         24.0,
-        376.0,
+        384.0,
         43.77,
         17.0
       ],
@@ -1797,12 +1859,12 @@
       "key": "clock-0-1",
       "label": null,
       "opacity": 1.0,
-      "parent": 39,
+      "parent": 40,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#0/clock-0-1",
       "radius": 0.0,
       "rect": [
         289.52,
-        376.0,
+        384.0,
         46.48,
         17.0
       ],
@@ -1819,12 +1881,12 @@
       "key": "status-0-1",
       "label": null,
       "opacity": 1.0,
-      "parent": 38,
+      "parent": 39,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/status-0-1",
       "radius": 0.0,
       "rect": [
         24.0,
-        401.0,
+        409.0,
         312.0,
         17.0
       ],
@@ -1841,12 +1903,12 @@
       "key": "not-in-effect-0-1",
       "label": null,
       "opacity": 1.0,
-      "parent": 38,
+      "parent": 39,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/not-in-effect-0-1",
       "radius": 0.0,
       "rect": [
         24.0,
-        426.0,
+        434.0,
         312.0,
         17.0
       ],
@@ -1863,12 +1925,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 38,
+      "parent": 39,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#3",
       "radius": 0.0,
       "rect": [
         24.0,
-        451.0,
+        459.0,
         312.0,
         16.0
       ],
@@ -1885,12 +1947,12 @@
       "key": "review-0-1",
       "label": null,
       "opacity": 1.0,
-      "parent": 44,
+      "parent": 45,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#3/review-0-1",
       "radius": 999.0,
       "rect": [
         24.0,
-        451.0,
+        459.0,
         86.25,
         16.0
       ],
@@ -1907,12 +1969,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 45,
+      "parent": 46,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#3/review-0-1/#0",
       "radius": 0.0,
       "rect": [
         32.0,
-        451.0,
+        459.0,
         70.25,
         16.0
       ],
@@ -1929,12 +1991,12 @@
       "key": "summary-0-1",
       "label": null,
       "opacity": 1.0,
-      "parent": 38,
+      "parent": 39,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/summary-0-1",
       "radius": 0.0,
       "rect": [
         24.0,
-        475.0,
+        483.0,
         312.0,
         17.0
       ],
@@ -1951,12 +2013,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 38,
+      "parent": 39,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#5",
       "radius": 0.0,
       "rect": [
         24.0,
-        500.0,
+        508.0,
         312.0,
         28.0
       ],
@@ -1973,12 +2035,12 @@
       "key": "show-0-1",
       "label": "Show",
       "opacity": 1.0,
-      "parent": 48,
+      "parent": 49,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#5/show-0-1",
       "radius": 8.0,
       "rect": [
         24.0,
-        500.0,
+        508.0,
         55.97,
         28.0
       ],
@@ -1995,12 +2057,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 49,
+      "parent": 50,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#5/show-0-1/label",
       "radius": 0.0,
       "rect": [
         36.0,
-        505.5,
+        513.5,
         31.97,
         17.0
       ],
@@ -2017,12 +2079,12 @@
       "key": "revert-0-1",
       "label": "Revert",
       "opacity": 1.0,
-      "parent": 48,
+      "parent": 49,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#5/revert-0-1",
       "radius": 8.0,
       "rect": [
         87.97,
-        500.0,
+        508.0,
         61.08,
         28.0
       ],
@@ -2039,12 +2101,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 51,
+      "parent": 52,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#5/revert-0-1/label",
       "radius": 0.0,
       "rect": [
         99.97,
-        505.5,
+        513.5,
         37.08,
         17.0
       ],
@@ -2061,12 +2123,12 @@
       "key": "review-set-0-1",
       "label": "Review Batch 2",
       "opacity": 1.0,
-      "parent": 38,
+      "parent": 39,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/review-set-0-1",
       "radius": 0.0,
       "rect": [
         24.0,
-        536.0,
+        544.0,
         312.0,
         28.0
       ],
@@ -2083,12 +2145,12 @@
       "key": "review-accepted-0-1",
       "label": "Accept: Batch 2",
       "opacity": 1.0,
-      "parent": 53,
+      "parent": 54,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/review-set-0-1/review-accepted-0-1",
       "radius": 8.0,
       "rect": [
         24.0,
-        536.0,
+        544.0,
         64.83,
         28.0
       ],
@@ -2105,12 +2167,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 54,
+      "parent": 55,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/review-set-0-1/review-accepted-0-1/label",
       "radius": 0.0,
       "rect": [
         36.0,
-        541.5,
+        549.5,
         40.83,
         17.0
       ],
@@ -2127,12 +2189,12 @@
       "key": "review-needsreview-0-1",
       "label": "Needs review: Batch 2",
       "opacity": 1.0,
-      "parent": 53,
+      "parent": 54,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/review-set-0-1/review-needsreview-0-1",
       "radius": 8.0,
       "rect": [
         96.83,
-        536.0,
+        544.0,
         102.22,
         28.0
       ],
@@ -2149,12 +2211,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 56,
+      "parent": 57,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/review-set-0-1/review-needsreview-0-1/label",
       "radius": 0.0,
       "rect": [
         108.83,
-        541.5,
+        549.5,
         78.22,
         17.0
       ],
@@ -2171,12 +2233,12 @@
       "key": "batch-0-2",
       "label": "Batch 1",
       "opacity": 1.0,
-      "parent": 14,
+      "parent": 15,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2",
       "radius": 8.0,
       "rect": [
         12.0,
-        580.0,
+        588.0,
         336.0,
         154.0
       ],
@@ -2193,12 +2255,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 58,
+      "parent": 59,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#0",
       "radius": 0.0,
       "rect": [
         24.0,
-        588.0,
+        596.0,
         312.0,
         17.0
       ],
@@ -2215,12 +2277,12 @@
       "key": "heading-0-2",
       "label": null,
       "opacity": 1.0,
-      "parent": 59,
+      "parent": 60,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#0/heading-0-2",
       "radius": 0.0,
       "rect": [
         24.0,
-        588.0,
+        596.0,
         41.36,
         17.0
       ],
@@ -2237,12 +2299,12 @@
       "key": "clock-0-2",
       "label": null,
       "opacity": 1.0,
-      "parent": 59,
+      "parent": 60,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#0/clock-0-2",
       "radius": 0.0,
       "rect": [
         289.52,
-        588.0,
+        596.0,
         46.48,
         17.0
       ],
@@ -2259,12 +2321,12 @@
       "key": "status-0-2",
       "label": null,
       "opacity": 1.0,
-      "parent": 58,
+      "parent": 59,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/status-0-2",
       "radius": 0.0,
       "rect": [
         24.0,
-        613.0,
+        621.0,
         312.0,
         17.0
       ],
@@ -2281,12 +2343,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 58,
+      "parent": 59,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#2",
       "radius": 0.0,
       "rect": [
         24.0,
-        638.0,
+        646.0,
         312.0,
         16.0
       ],
@@ -2303,12 +2365,12 @@
       "key": "review-0-2",
       "label": null,
       "opacity": 1.0,
-      "parent": 63,
+      "parent": 64,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#2/review-0-2",
       "radius": 999.0,
       "rect": [
         24.0,
-        638.0,
+        646.0,
         67.17,
         16.0
       ],
@@ -2325,12 +2387,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 64,
+      "parent": 65,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#2/review-0-2/#0",
       "radius": 0.0,
       "rect": [
         32.0,
-        638.0,
+        646.0,
         51.17,
         16.0
       ],
@@ -2347,12 +2409,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 58,
+      "parent": 59,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#3",
       "radius": 0.0,
       "rect": [
         24.0,
-        662.0,
+        670.0,
         312.0,
         28.0
       ],
@@ -2369,12 +2431,12 @@
       "key": "show-0-2",
       "label": "Show",
       "opacity": 1.0,
-      "parent": 66,
+      "parent": 67,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#3/show-0-2",
       "radius": 8.0,
       "rect": [
         24.0,
-        662.0,
+        670.0,
         55.97,
         28.0
       ],
@@ -2391,12 +2453,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 67,
+      "parent": 68,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#3/show-0-2/label",
       "radius": 0.0,
       "rect": [
         36.0,
-        667.5,
+        675.5,
         31.97,
         17.0
       ],
@@ -2413,12 +2475,12 @@
       "key": "not-revertable-0-2",
       "label": null,
       "opacity": 1.0,
-      "parent": 66,
+      "parent": 67,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#3/not-revertable-0-2",
       "radius": 0.0,
       "rect": [
         87.97,
-        668.0,
+        676.0,
         185.33,
         16.0
       ],
@@ -2435,12 +2497,12 @@
       "key": "review-set-0-2",
       "label": "Review Batch 1",
       "opacity": 1.0,
-      "parent": 58,
+      "parent": 59,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/review-set-0-2",
       "radius": 0.0,
       "rect": [
         24.0,
-        698.0,
+        706.0,
         312.0,
         28.0
       ],
@@ -2457,12 +2519,12 @@
       "key": "review-needsreview-0-2",
       "label": "Needs review: Batch 1",
       "opacity": 1.0,
-      "parent": 70,
+      "parent": 71,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/review-set-0-2/review-needsreview-0-2",
       "radius": 8.0,
       "rect": [
         24.0,
-        698.0,
+        706.0,
         102.22,
         28.0
       ],
@@ -2479,12 +2541,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 71,
+      "parent": 72,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/review-set-0-2/review-needsreview-0-2/label",
       "radius": 0.0,
       "rect": [
         36.0,
-        703.5,
+        711.5,
         78.22,
         17.0
       ],
@@ -2501,12 +2563,12 @@
       "key": "review-unreviewed-0-2",
       "label": "Clear: Batch 1",
       "opacity": 1.0,
-      "parent": 70,
+      "parent": 71,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/review-set-0-2/review-unreviewed-0-2",
       "radius": 8.0,
       "rect": [
         134.22,
-        698.0,
+        706.0,
         54.45,
         28.0
       ],
@@ -2523,12 +2585,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 73,
+      "parent": 74,
       "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/review-set-0-2/review-unreviewed-0-2/label",
       "radius": 0.0,
       "rect": [
         146.22,
-        703.5,
+        711.5,
         30.45,
         17.0
       ],
@@ -2545,12 +2607,12 @@
       "key": "lane-1",
       "label": "cursor lane",
       "opacity": 1.0,
-      "parent": 4,
+      "parent": 5,
       "path": "kit-root/#0/activity/recent-work/lane-1",
       "radius": 0.0,
       "rect": [
         12.0,
-        742.0,
+        750.0,
         336.0,
         45.0
       ],
@@ -2567,12 +2629,12 @@
       "key": "lane-head-1",
       "label": "Open cursor, Agent, idle, 3 changes, 1 batch",
       "opacity": 1.0,
-      "parent": 75,
+      "parent": 76,
       "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1",
       "radius": 8.0,
       "rect": [
         12.0,
-        742.0,
+        750.0,
         336.0,
         45.0
       ],
@@ -2589,12 +2651,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 76,
+      "parent": 77,
       "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0",
       "radius": 0.0,
       "rect": [
         12.0,
-        746.0,
+        754.0,
         336.0,
         37.0
       ],
@@ -2611,12 +2673,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 77,
+      "parent": 78,
       "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0",
       "radius": 0.0,
       "rect": [
         12.0,
-        746.0,
+        754.0,
         336.0,
         17.0
       ],
@@ -2633,12 +2695,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 78,
+      "parent": 79,
       "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0/#0",
       "radius": 0.0,
       "rect": [
         12.0,
-        746.5,
+        754.5,
         24.0,
         16.0
       ],
@@ -2655,12 +2717,12 @@
       "key": "lane-dot-1",
       "label": null,
       "opacity": 1.0,
-      "parent": 78,
+      "parent": 79,
       "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0/lane-dot-1",
       "radius": 999.0,
       "rect": [
         44.0,
-        750.5,
+        758.5,
         8.0,
         8.0
       ],
@@ -2677,12 +2739,12 @@
       "key": "lane-name-1",
       "label": null,
       "opacity": 1.0,
-      "parent": 78,
+      "parent": 79,
       "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0/lane-name-1",
       "radius": 0.0,
       "rect": [
         60.0,
-        746.0,
+        754.0,
         288.0,
         17.0
       ],
@@ -2699,12 +2761,12 @@
       "key": "lane-summary-1",
       "label": null,
       "opacity": 1.0,
-      "parent": 77,
+      "parent": 78,
       "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/lane-summary-1",
       "radius": 0.0,
       "rect": [
         12.0,
-        767.0,
+        775.0,
         336.0,
         16.0
       ],
@@ -2721,12 +2783,12 @@
       "key": "lane-2",
       "label": "You lane",
       "opacity": 1.0,
-      "parent": 4,
+      "parent": 5,
       "path": "kit-root/#0/activity/recent-work/lane-2",
       "radius": 0.0,
       "rect": [
         12.0,
-        795.0,
+        803.0,
         336.0,
         45.0
       ],
@@ -2743,12 +2805,12 @@
       "key": "lane-head-2",
       "label": "Open You, Person, quiet, 1 change, 1 batch",
       "opacity": 1.0,
-      "parent": 83,
+      "parent": 84,
       "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2",
       "radius": 8.0,
       "rect": [
         12.0,
-        795.0,
+        803.0,
         336.0,
         45.0
       ],
@@ -2765,12 +2827,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 84,
+      "parent": 85,
       "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0",
       "radius": 0.0,
       "rect": [
         12.0,
-        799.0,
+        807.0,
         336.0,
         37.0
       ],
@@ -2787,12 +2849,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 85,
+      "parent": 86,
       "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0/#0",
       "radius": 0.0,
       "rect": [
         12.0,
-        799.0,
+        807.0,
         336.0,
         17.0
       ],
@@ -2809,12 +2871,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 86,
+      "parent": 87,
       "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0/#0/#0",
       "radius": 0.0,
       "rect": [
         12.0,
-        799.5,
+        807.5,
         24.0,
         16.0
       ],
@@ -2831,12 +2893,12 @@
       "key": "lane-dot-2",
       "label": null,
       "opacity": 1.0,
-      "parent": 86,
+      "parent": 87,
       "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0/#0/lane-dot-2",
       "radius": 999.0,
       "rect": [
         44.0,
-        803.5,
+        811.5,
         8.0,
         8.0
       ],
@@ -2853,12 +2915,12 @@
       "key": "lane-name-2",
       "label": null,
       "opacity": 1.0,
-      "parent": 86,
+      "parent": 87,
       "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0/#0/lane-name-2",
       "radius": 0.0,
       "rect": [
         60.0,
-        799.0,
+        807.0,
         288.0,
         17.0
       ],
@@ -2875,12 +2937,12 @@
       "key": "lane-summary-2",
       "label": null,
       "opacity": 1.0,
-      "parent": 85,
+      "parent": 86,
       "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0/lane-summary-2",
       "radius": 0.0,
       "rect": [
         12.0,
-        820.0,
+        828.0,
         336.0,
         16.0
       ],
@@ -2897,12 +2959,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 4,
+      "parent": 5,
       "path": "kit-root/#0/activity/recent-work/#4",
       "radius": 0.0,
       "rect": [
         12.0,
-        848.0,
+        856.0,
         336.0,
         28.0
       ],
@@ -2919,12 +2981,12 @@
       "key": "older",
       "label": "Show older batches",
       "opacity": 1.0,
-      "parent": 91,
+      "parent": 92,
       "path": "kit-root/#0/activity/recent-work/#4/older",
       "radius": 8.0,
       "rect": [
         12.0,
-        848.0,
+        856.0,
         137.72,
         28.0
       ],
@@ -2941,12 +3003,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 92,
+      "parent": 93,
       "path": "kit-root/#0/activity/recent-work/#4/older/label",
       "radius": 0.0,
       "rect": [
         24.0,
-        853.5,
+        861.5,
         113.72,
         17.0
       ],
@@ -2968,12 +3030,100 @@
       "radius": 0.0,
       "rect": [
         12.0,
-        884.0,
+        892.0,
         336.0,
         33.0
       ],
       "role": "heading",
       "text": "Checkpoints"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoint-new",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/checkpoint-new",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        933.0,
+        336.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 96,
+      "path": "kit-root/#0/activity/checkpoint-new/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        933.0,
+        336.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoint-create",
+      "label": "Create checkpoint",
+      "opacity": 1.0,
+      "parent": 97,
+      "path": "kit-root/#0/activity/checkpoint-new/#0/checkpoint-create",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        933.0,
+        129.23,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 98,
+      "path": "kit-root/#0/activity/checkpoint-new/#0/checkpoint-create/label",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        938.5,
+        105.23,
+        17.0
+      ],
+      "role": "text",
+      "text": "Create checkpoint"
     },
     {
       "border": null,
@@ -2990,7 +3140,7 @@
       "radius": 0.0,
       "rect": [
         12.0,
-        925.0,
+        969.0,
         336.0,
         247.0
       ],
@@ -3007,12 +3157,12 @@
       "key": "checkpoint-0",
       "label": "Before the review",
       "opacity": 1.0,
-      "parent": 95,
+      "parent": 100,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-0",
       "radius": 8.0,
       "rect": [
         12.0,
-        925.0,
+        969.0,
         336.0,
         93.0
       ],
@@ -3029,12 +3179,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 96,
+      "parent": 101,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#0",
       "radius": 0.0,
       "rect": [
         24.0,
-        933.0,
+        977.0,
         312.0,
         17.0
       ],
@@ -3051,12 +3201,12 @@
       "key": "checkpoint-name-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 97,
+      "parent": 102,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#0/checkpoint-name-0",
       "radius": 0.0,
       "rect": [
         24.0,
-        933.0,
+        977.0,
         220.8,
         17.0
       ],
@@ -3073,12 +3223,12 @@
       "key": "checkpoint-seq-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 97,
+      "parent": 102,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#0/checkpoint-seq-0",
       "radius": 0.0,
       "rect": [
         252.8,
-        933.0,
+        977.0,
         83.2,
         17.0
       ],
@@ -3095,12 +3245,12 @@
       "key": "checkpoint-by-0",
       "label": null,
       "opacity": 1.0,
-      "parent": 96,
+      "parent": 101,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-0/checkpoint-by-0",
       "radius": 0.0,
       "rect": [
         24.0,
-        958.0,
+        1002.0,
         312.0,
         16.0
       ],
@@ -3117,12 +3267,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 96,
+      "parent": 101,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#2",
       "radius": 0.0,
       "rect": [
         24.0,
-        982.0,
+        1026.0,
         312.0,
         28.0
       ],
@@ -3139,12 +3289,12 @@
       "key": "restore-0",
       "label": "Restore",
       "opacity": 1.0,
-      "parent": 101,
+      "parent": 106,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#2/restore-0",
       "radius": 8.0,
       "rect": [
         24.0,
-        982.0,
+        1026.0,
         67.81,
         28.0
       ],
@@ -3161,12 +3311,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 102,
+      "parent": 107,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#2/restore-0/label",
       "radius": 0.0,
       "rect": [
         36.0,
-        987.5,
+        1031.5,
         43.81,
         17.0
       ],
@@ -3183,12 +3333,12 @@
       "key": "checkpoint-1",
       "label": "Before reverting claude's batch",
       "opacity": 1.0,
-      "parent": 95,
+      "parent": 100,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-1",
       "radius": 8.0,
       "rect": [
         12.0,
-        1026.0,
+        1070.0,
         336.0,
         69.0
       ],
@@ -3205,12 +3355,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 104,
+      "parent": 109,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#0",
       "radius": 0.0,
       "rect": [
         24.0,
-        1034.0,
+        1078.0,
         312.0,
         17.0
       ],
@@ -3227,12 +3377,12 @@
       "key": "checkpoint-name-1",
       "label": null,
       "opacity": 1.0,
-      "parent": 105,
+      "parent": 110,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#0/checkpoint-name-1",
       "radius": 0.0,
       "rect": [
         24.0,
-        1034.0,
+        1078.0,
         218.17,
         17.0
       ],
@@ -3249,12 +3399,12 @@
       "key": "checkpoint-seq-1",
       "label": null,
       "opacity": 1.0,
-      "parent": 105,
+      "parent": 110,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#0/checkpoint-seq-1",
       "radius": 0.0,
       "rect": [
         250.17,
-        1034.0,
+        1078.0,
         85.83,
         17.0
       ],
@@ -3271,12 +3421,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 104,
+      "parent": 109,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#1",
       "radius": 0.0,
       "rect": [
         24.0,
-        1059.0,
+        1103.0,
         312.0,
         28.0
       ],
@@ -3293,12 +3443,12 @@
       "key": "restore-1",
       "label": "Restore",
       "opacity": 1.0,
-      "parent": 108,
+      "parent": 113,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#1/restore-1",
       "radius": 8.0,
       "rect": [
         24.0,
-        1059.0,
+        1103.0,
         67.81,
         28.0
       ],
@@ -3315,12 +3465,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 109,
+      "parent": 114,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#1/restore-1/label",
       "radius": 0.0,
       "rect": [
         36.0,
-        1064.5,
+        1108.5,
         43.81,
         17.0
       ],
@@ -3337,12 +3487,12 @@
       "key": "checkpoint-2",
       "label": "Before claude's run",
       "opacity": 1.0,
-      "parent": 95,
+      "parent": 100,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-2",
       "radius": 8.0,
       "rect": [
         12.0,
-        1103.0,
+        1147.0,
         336.0,
         69.0
       ],
@@ -3359,12 +3509,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 111,
+      "parent": 116,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#0",
       "radius": 0.0,
       "rect": [
         24.0,
-        1111.0,
+        1155.0,
         312.0,
         17.0
       ],
@@ -3381,12 +3531,12 @@
       "key": "checkpoint-name-2",
       "label": null,
       "opacity": 1.0,
-      "parent": 112,
+      "parent": 117,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#0/checkpoint-name-2",
       "radius": 0.0,
       "rect": [
         24.0,
-        1111.0,
+        1155.0,
         220.92,
         17.0
       ],
@@ -3403,12 +3553,12 @@
       "key": "checkpoint-seq-2",
       "label": null,
       "opacity": 1.0,
-      "parent": 112,
+      "parent": 117,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#0/checkpoint-seq-2",
       "radius": 0.0,
       "rect": [
         252.92,
-        1111.0,
+        1155.0,
         83.08,
         17.0
       ],
@@ -3425,12 +3575,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 111,
+      "parent": 116,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#1",
       "radius": 0.0,
       "rect": [
         24.0,
-        1136.0,
+        1180.0,
         312.0,
         28.0
       ],
@@ -3447,12 +3597,12 @@
       "key": "restore-2",
       "label": "Restore",
       "opacity": 1.0,
-      "parent": 115,
+      "parent": 120,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#1/restore-2",
       "radius": 8.0,
       "rect": [
         24.0,
-        1136.0,
+        1180.0,
         67.81,
         28.0
       ],
@@ -3469,12 +3619,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 116,
+      "parent": 121,
       "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#1/restore-2/label",
       "radius": 0.0,
       "rect": [
         36.0,
-        1141.5,
+        1185.5,
         43.81,
         17.0
       ],
