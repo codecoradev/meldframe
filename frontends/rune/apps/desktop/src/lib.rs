@@ -89,6 +89,8 @@ pub struct State {
     /// The name of the file the state was asked to open (the host's own setting, not text from the server), for the editor's
     /// header; none for a state that was handed its nodes.
     file: Option<String>,
+    /// The actor this state edits as: its own changes carry no label in the Layers panel.
+    actor: String,
 }
 
 impl State {
@@ -115,6 +117,7 @@ impl State {
             notice: None,
             shape: SceneShape::default(),
             file: None,
+            actor: ACTOR.to_owned(),
         }
     }
 
@@ -182,6 +185,11 @@ impl State {
     /// The cached shape of the canvas, for its counters.
     pub fn shape(&self) -> &SceneShape {
         &self.shape
+    }
+
+    /// The actor this state edits as.
+    pub fn actor(&self) -> &str {
+        &self.actor
     }
 
     /// The name of the file this state opens, when it was made to open one.
