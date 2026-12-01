@@ -3,7 +3,7 @@
 
 use crate::report::report;
 use crate::section::caption;
-use crate::ui::{Shown, View};
+use crate::state::{Shown, View};
 use crate::words::{error_text, file_of, preview_of, review_text, size_text};
 use crate::{Out, Send, keys};
 use meldframe_app_model::{ExportDialog, ExportFormat};

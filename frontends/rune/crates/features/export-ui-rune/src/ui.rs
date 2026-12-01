@@ -1,46 +1,15 @@
-//! What the dialog remembers, as plain data the host holds (the tab, the file shown and the line the last copy or save said), and what
-//! the host does with each request the dialog makes: [`ExportUi::handle`].
+//! The view state the host holds for the dialog, and what the host does with each request the dialog makes: [`ExportUi::handle`].
 //!
 //! The dialog's own contents are the app layer's (`ExportState::dialog`: the HTML, the stylesheet, the report, the limit and the
 //! names of the files, built while it is open and again when the file changes), and the PNG's plan is the app layer's too; this holds
 //! what is only the view's, which starts again for every dialog, as the web copy's `ui.ts` does: a dialog that opened, closed or
 //! moved to another frame starts on the HTML tab, shows the HTML file and says nothing.
 
-use crate::Out;
+use crate::out::Out;
+use crate::state::{Said, Shown, View};
 use crate::words::{self, file_of};
 use meldframe_app_model::{Action, ActivityOp, ExportDialog, Panel, RightTab};
 use meldframe_io_core::{Clipboard, FileSave, SaveRequest, Saved};
-
-/// The tab of the dialog.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub enum Tab {
-    #[default]
-    Html,
-    Png,
-}
-
-/// The file the HTML tab shows, copies and saves: the document, or the stylesheet that goes with the Tailwind form.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub enum Shown {
-    #[default]
-    Html,
-    Css,
-}
-
-/// The line the last copy or save said: whether it worked, and in words.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Said {
-    pub ok: bool,
-    pub text: String,
-}
-
-/// The view state of the dialog: what it shows apart from the app layer's contents.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct View {
-    pub tab: Tab,
-    pub shown: Shown,
-    pub said: Option<Said>,
-}
 
 /// The platform services a request goes to (rule L6): the file dialog and the clipboard.
 #[derive(Clone, Copy)]

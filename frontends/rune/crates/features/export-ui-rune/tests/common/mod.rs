@@ -7,4 +7,5 @@ pub mod dialogs;
 pub mod live;
 pub mod rig;
 pub mod states;
+pub mod states_dialog;
 pub use rig::*;
