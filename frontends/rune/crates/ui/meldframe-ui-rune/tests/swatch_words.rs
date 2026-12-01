@@ -1,8 +1,8 @@
-//! The two small pieces the views share (E8.3.5): the swatch of a colour and the words for a name that is nothing and for a count.
+//! The small pieces the views share (E8.3.5): the swatch of a colour and the words for a name that is nothing, for a count and for a size.
 
 use meldframe_ui_rune::bound::{self, Theme};
 use meldframe_ui_rune::controls::swatch;
-use meldframe_ui_rune::words::{NO_NAME, name_of, plural};
+use meldframe_ui_rune::words::{NO_NAME, name_of, plural, size_text};
 use rune::{Color, Cx, El, Env, Runtime, col};
 
 /// A colour of a file written with the given hex digits (the source holds no colour literal, U4).
@@ -117,4 +117,21 @@ fn a_count_has_its_noun_in_the_singular_for_one_and_commas_between_thousands() {
         assert_eq!(plural(n, "use", "uses"), want);
     }
     assert_eq!(plural(1, "alias", "aliases"), "1 alias");
+}
+
+#[test]
+fn a_size_is_in_bytes_then_tenths_of_a_kib_or_mib_and_a_size_that_is_not_known_is_said() {
+    for (bytes, want) in [
+        (None, "Unknown size"),
+        (Some(0), "0 bytes"),
+        (Some(1), "1 byte"),
+        (Some(1023), "1023 bytes"),
+        (Some(1024), "1.0 KiB"),
+        (Some(1536), "1.5 KiB"),
+        // 10,235 KiB rounds to the next tenth, and 1,024.0 KiB reads as 1.0 MiB.
+        (Some(1024 * 1024 - 1), "1.0 MiB"),
+        (Some(3 * 1024 * 1024 + 512 * 1024), "3.5 MiB"),
+    ] {
+        assert_eq!(size_text(bytes), want, "{bytes:?}");
+    }
 }

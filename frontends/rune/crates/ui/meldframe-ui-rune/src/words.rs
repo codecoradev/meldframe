@@ -1,4 +1,4 @@
-//! The few words and number formats that every view shares: the word for a name that is nothing, and a count with its noun.
+//! The few words and number formats that every view shares: the word for a name that is nothing, a count with its noun, and a size.
 
 /// What a name that is nothing is called on a screen, once the app layer has made it safe to show (rule U9): all of it was hidden
 /// characters, or the core took an empty name (a mode may have one).
@@ -20,4 +20,23 @@ pub fn plural(n: usize, one: &str, many: &str) -> String {
         grouped.push(c);
     }
     format!("{grouped} {}", if n == 1 { one } else { many })
+}
+
+/// A size in words, to a tenth of a KiB or MiB (a size that rounds to 1,024.0 KiB reads 1.0 MiB). `None`, which the app layer says when
+/// there is no file, is said and never drawn as 0 bytes.
+pub fn size_text(bytes: Option<usize>) -> String {
+    let Some(b) = bytes else {
+        return "Unknown size".to_owned();
+    };
+    let tenths = |unit: usize| (b * 10 + unit / 2) / unit;
+    let (kib, mib) = (tenths(1024), tenths(1024 * 1024));
+    if b >= 1024 * 1024 || kib >= 10_240 {
+        format!("{}.{} MiB", mib / 10, mib % 10)
+    } else if b >= 1024 {
+        format!("{}.{} KiB", kib / 10, kib % 10)
+    } else if b == 1 {
+        "1 byte".to_owned()
+    } else {
+        format!("{b} bytes")
+    }
 }
