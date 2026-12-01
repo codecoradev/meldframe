@@ -1,6 +1,6 @@
 //! What the palette tests share: a page with an opener button, the palette and the shortcut sheet on the app layer's data, run in a
 //! headless window (`AppSpec` with an `on_key`, so what no control took is logged as the window's), and the helpers that press keys
-//! and read the tree.
+//! and read the tree. `press`, `press_mods`, `focused` and `texts` take the runtime of any page, so the sheet's own tests use them too.
 
 use command_ui_rune::{Handlers, Palette, Sheet};
 use meldframe_app::keys::sheet::sheet;
@@ -121,13 +121,13 @@ pub fn page(theme: Theme, mac: bool, open: bool) -> Runtime<Page> {
     page_with(theme, mac, open, None)
 }
 
-pub fn press_mods(rt: &mut Runtime<Page>, key: Key, mods: Mods) {
+pub fn press_mods<S: 'static>(rt: &mut Runtime<S>, key: Key, mods: Mods) {
     rt.key(KeyEvent { key, mods });
     rt.frame(0.0);
     rt.frame(0.0);
 }
 
-pub fn press(rt: &mut Runtime<Page>, key: Key) {
+pub fn press<S: 'static>(rt: &mut Runtime<S>, key: Key) {
     press_mods(rt, key, Mods::default());
 }
 
@@ -137,7 +137,7 @@ pub fn type_text(rt: &mut Runtime<Page>, text: &str) {
     }
 }
 
-pub fn focused(rt: &Runtime<Page>) -> Option<String> {
+pub fn focused<S: 'static>(rt: &Runtime<S>) -> Option<String> {
     rt.elements()
         .into_iter()
         .find(|e| e.focused)
@@ -203,7 +203,7 @@ pub fn opened(mac: bool) -> Runtime<Page> {
     rt
 }
 
-pub fn texts(rt: &Runtime<Page>) -> Vec<String> {
+pub fn texts<S: 'static>(rt: &Runtime<S>) -> Vec<String> {
     rt.elements().into_iter().filter_map(|e| e.text).collect()
 }
 

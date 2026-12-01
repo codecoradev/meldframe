@@ -6,6 +6,10 @@
 //! copy is not modal and leaves the page alive; this one is a card of Rune's modal stack (so that the focus goes in and back by the
 //! rules of `tests/focus.rs` of `meldframe-ui-rune`), which makes the page under it inert while it is open, and `?` closes it as
 //! Escape does.
+//!
+//! The `?` literal in the card's `on_key` is a deliberate exception to the crate's "no key table" rule (U2), not a key table: while
+//! the sheet has the focus its card is a region that owns the plain keys, so the window and the app layer never hear `?` (the app
+//! layer's rule opens the sheet from the page and cannot close it from inside), and the card is the one place that can answer it.
 
 use crate::chip::chip;
 use meldframe_app::keys::sheet::SheetGroup;

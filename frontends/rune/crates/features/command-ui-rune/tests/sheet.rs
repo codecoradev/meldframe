@@ -2,13 +2,17 @@
 //! platform; the focus goes into it when it opens and back to where it was when it closes; Escape and `?` close it; and a long name
 //! does not run over the card. The tree is a golden for each theme and platform; how the card is drawn is read in `tests/pixels.rs`.
 
+#[allow(dead_code)]
+mod common;
+
 use command_ui_rune::Sheet;
+use common::{focused, golden, press, texts};
 use meldframe_app::keys::sheet::{SheetGroup, SheetRow, sheet};
 use meldframe_ui_rune::bound::{self, Theme};
 use meldframe_ui_rune::controls::{Button, mount};
 use meldframe_ui_rune::gallery::dump_of;
-use rune::{Cx, El, Env, Key, KeyEvent, Mods, Runtime, row};
-use serde_json::{Value, json};
+use rune::{Cx, El, Env, Key, Runtime, row};
+use serde_json::json;
 
 /// The page: an opener button and the sheet, when it is open.
 struct Page {
@@ -55,26 +59,6 @@ fn page(theme: Theme, groups: Vec<SheetGroup>, open: bool) -> Runtime<Page> {
 
 fn app_sheet(mac: bool) -> Vec<SheetGroup> {
     sheet(mac, true)
-}
-
-fn press(rt: &mut Runtime<Page>, key: Key) {
-    rt.key(KeyEvent {
-        key,
-        mods: Mods::default(),
-    });
-    rt.frame(0.0);
-    rt.frame(0.0);
-}
-
-fn focused(rt: &Runtime<Page>) -> Option<String> {
-    rt.elements()
-        .into_iter()
-        .find(|e| e.focused)
-        .and_then(|e| e.key)
-}
-
-fn texts(rt: &Runtime<Page>) -> Vec<String> {
-    rt.elements().into_iter().filter_map(|e| e.text).collect()
 }
 
 #[test]
@@ -190,28 +174,6 @@ fn a_long_name_is_cut_inside_the_card_and_its_keys_stay_in_view() {
     }
     let shown = texts(&rt);
     assert!(shown.contains(&"Ctrl+Shift+Alt+Z".to_owned()), "{shown:?}");
-}
-
-fn golden(name: &str, value: &Value) {
-    let mut text = serde_json::to_string_pretty(value).expect("json");
-    text.push('\n');
-    let file = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("tests/golden")
-        .join(name);
-    if std::env::var_os("MELDFRAME_UPDATE_GOLDEN").is_some() {
-        std::fs::write(&file, &text).expect("the golden is written");
-        return;
-    }
-    let want = std::fs::read_to_string(&file).unwrap_or_else(|e| {
-        panic!(
-            "{}: {e}; MELDFRAME_UPDATE_GOLDEN=1 writes it",
-            file.display()
-        )
-    });
-    assert!(
-        want == text,
-        "{name} differs from its golden; MELDFRAME_UPDATE_GOLDEN=1 writes it"
-    );
 }
 
 #[test]
