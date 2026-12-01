@@ -20,7 +20,8 @@ pub const MAX_ANSWER: u32 = 32 * 1024 * 1024;
 /// How long one request may take, from the first byte sent to the last byte read. The loop of the half waits for each request in
 /// turn, and nothing else of it runs meanwhile (the app's timer for a stuck attempt included), so a server that accepts the
 /// connection and never answers would leave the page at Connecting for ever: the request gives itself up (no answer), and the app
-/// backs off and tries again. A load of the largest answer the half reads takes well under this on a loopback or a good link.
+/// backs off and tries again. A load of the largest answer the half reads takes well under this on a loopback or a good link; an
+/// upload has more, by its size (`upload_timeout_ms`).
 #[cfg(target_arch = "wasm32")]
 const TIMEOUT_MS: u32 = 20_000;
 
@@ -43,7 +44,15 @@ pub async fn call(
     #[cfg(target_arch = "wasm32")]
     {
         let kind = crate::proxy::content_type(method);
-        send(config, method, path, kind, body.map(JsValue::from_str)).await
+        send(
+            config,
+            method,
+            path,
+            kind,
+            body.map(JsValue::from_str),
+            TIMEOUT_MS,
+        )
+        .await
     }
 }
 
@@ -59,12 +68,14 @@ pub async fn upload(config: &WebConfig, bytes: &[u8]) -> Result<Answer, NoAnswer
     {
         let body: JsValue = js_sys::Uint8Array::from(bytes).into();
         let kind = Some(meldframe_net_core::UPLOAD_CONTENT_TYPE);
+        let timeout = crate::proxy::upload_timeout_ms(bytes.len());
         send(
             config,
             Method::Post,
             meldframe_net_core::upload_path(),
             kind,
             Some(body),
+            timeout,
         )
         .await
     }
@@ -77,6 +88,7 @@ async fn send(
     path: &str,
     content_type: Option<&str>,
     body: Option<JsValue>,
+    timeout_ms: u32,
 ) -> Result<Answer, NoAnswer> {
     let init = RequestInit::new();
     init.set_method(match method {
@@ -84,7 +96,7 @@ async fn send(
         Method::Put => "PUT",
         Method::Post => "POST",
     });
-    init.set_signal(Some(&web_sys::AbortSignal::timeout_with_u32(TIMEOUT_MS)));
+    init.set_signal(Some(&web_sys::AbortSignal::timeout_with_u32(timeout_ms)));
     if let Some(body) = body {
         init.set_body(&body);
     }

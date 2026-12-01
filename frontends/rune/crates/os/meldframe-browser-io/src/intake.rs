@@ -12,6 +12,9 @@ use meldframe_text::identifier;
 /// The most bytes of one upload: the server's limit, from the one place it is written.
 pub const MAX_UPLOAD_BYTES: usize = MAX_ASSET_BYTES;
 
+/// The code of a 200 whose body is not the answer of an upload; it has words of its own, and the server never says it.
+const UNREADABLE_ANSWER: &str = "unreadable_answer";
+
 /// Why a file was not taken.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Refusal {
@@ -53,6 +56,7 @@ impl Refusal {
                 "quota_storage" => "The workspace has no room for this image.".into(),
                 "invalid" => "The server could not read the image.".into(),
                 "unavailable" => "The server could not store the image. Try again later.".into(),
+                UNREADABLE_ANSWER => "The server's answer to the upload could not be read.".into(),
                 other => format!(
                     "The server refused the image ({}).",
                     identifier(other, 40, 160)
@@ -98,14 +102,16 @@ pub fn check_read(len: usize) -> Result<(), Refusal> {
 }
 
 /// The id of the asset an upload made, from the server's answer, or why not. A 200 with an id that is not the shape of an asset id
-/// is not trusted: the id goes into a command and a path.
+/// is not trusted: the id goes into a command and a path. An asset that was uploaded stays in the workspace if the fill that
+/// follows is refused (the node was deleted meanwhile, the file went read-only): nothing deletes an asset, and the same bytes
+/// give the same id, so a second try does not make a second copy.
 pub fn of_answer(status: u16, body: &str) -> Result<String, Refusal> {
     let value: serde_json::Value = serde_json::from_str(body).unwrap_or(serde_json::Value::Null);
     if status == 200 {
         return match value.get("id").and_then(|v| v.as_str()) {
             Some(id) if is_asset_id(id) => Ok(id.to_owned()),
             _ => Err(Refusal::Server {
-                code: "unreadable_answer".into(),
+                code: UNREADABLE_ANSWER.into(),
             }),
         };
     }
@@ -186,7 +192,7 @@ mod tests {
             assert_eq!(
                 of_answer(200, body),
                 Err(Refusal::Server {
-                    code: "unreadable_answer".into()
+                    code: UNREADABLE_ANSWER.into()
                 }),
                 "{body}"
             );
@@ -222,6 +228,25 @@ mod tests {
             }
             .words()
             .contains("no room")
+        );
+    }
+
+    #[test]
+    fn a_200_that_is_not_an_uploads_answer_is_told_in_words_and_not_by_the_name_of_its_code() {
+        let words = Refusal::Server {
+            code: UNREADABLE_ANSWER.into(),
+        }
+        .words();
+        assert_eq!(
+            words,
+            "The server's answer to the upload could not be read."
+        );
+        assert!(!words.contains("unreadable_answer") && !words.contains("refused"));
+        assert_eq!(
+            of_answer(200, "<html>"),
+            Err(Refusal::Server {
+                code: UNREADABLE_ANSWER.into()
+            })
         );
     }
 
