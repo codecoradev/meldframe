@@ -52,7 +52,7 @@ impl DirStore {
     }
 }
 
-fn fail(op: &str, e: &io::Error) -> StoreError {
+pub(crate) fn fail(op: &str, e: &io::Error) -> StoreError {
     StoreError(format!("{op} failed: {}", e.kind()))
 }
 
@@ -64,7 +64,7 @@ fn builder() -> DirBuilder {
     b
 }
 
-fn options() -> OpenOptions {
+pub(crate) fn options() -> OpenOptions {
     let mut o = OpenOptions::new();
     #[cfg(unix)]
     std::os::unix::fs::OpenOptionsExt::mode(&mut o, 0o600);
