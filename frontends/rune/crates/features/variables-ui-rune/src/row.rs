@@ -75,6 +75,7 @@ pub(crate) fn variable_row<S: 'static>(
                     change: None,
                     commit: Some(commit),
                     placeholder: "",
+                    error: None,
                 },
             )
             .grow(1.0)

@@ -9,7 +9,7 @@ use meldframe_ui_rune::bound::{Colour, Theme, colour, shared_kit, size, space};
 use meldframe_ui_rune::controls;
 use rune::{Cx, El, ElementInfo, Env, Key, KeyEvent, Mods, Runtime, col};
 use serde_json::{Value, json};
-use variables_ui_rune::{Host, Out, PanelUi, View, variables_panel};
+use variables_ui_rune::{Host, Out, PanelUi, View, manage_dialog, variables_panel};
 
 pub mod states;
 
@@ -48,23 +48,21 @@ fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
         },
     );
     // The card the panel is in: the colour its fields are drawn against, and its padding.
+    let mut layer = Vec::new();
+    let view = View {
+        panel: s
+            .panel_override
+            .as_ref()
+            .unwrap_or(&s.app.state().variables),
+        ..View::of(s.app.state())
+    };
+    manage_dialog(&kit, &host, &s.ui, view, &mut layer);
     let page = col()
         .w_full()
         .fill(colour(s.theme, Colour::Surface))
         .padding(space::S4)
-        .child(variables_panel(
-            &kit,
-            &host,
-            &s.ui,
-            View {
-                panel: s
-                    .panel_override
-                    .as_ref()
-                    .unwrap_or(&s.app.state().variables),
-                ..View::of(s.app.state())
-            },
-        ));
-    controls::mount(cx, &kit, page, Vec::new())
+        .child(variables_panel(&kit, &host, &s.ui, view));
+    controls::mount(cx, &kit, page, layer)
 }
 
 pub fn nodes(json: &str) -> Vec<Node> {
@@ -296,4 +294,76 @@ pub fn has_state(rt: &Rt, key: &str, state: &str) -> bool {
     a11y(rt, key)["states"]
         .as_array()
         .is_some_and(|s| s.iter().any(|v| v == state))
+}
+
+/// The window wide and tall enough for a dialog of the manage view: the panel is 288 wide, and a dialog is centred in the window.
+pub fn widen(rt: &mut Rt) {
+    rt.set_viewport((960.0, 1100.0), 1.0);
+    settle(rt);
+}
+
+/// Click the element keyed `key` inside the one keyed `scope` (two controls may have the same key: an option of two switches).
+#[track_caller]
+pub fn click_under(rt: &mut Rt, scope: &str, key: &str) {
+    let root = must(rt, scope).path;
+    let e = rt
+        .elements()
+        .into_iter()
+        .find(|e| e.key.as_deref() == Some(key) && e.path.starts_with(&format!("{root}/")))
+        .unwrap_or_else(|| panic!("no element keyed {key} in {scope}"));
+    let (x, y) = (e.rect[0] + e.rect[2] / 2.0, e.rect[1] + e.rect[3] / 2.0);
+    rt.pointer_down(x, y);
+    rt.pointer_up(x, y);
+    settle(rt);
+}
+
+/// Select all of the editor of `field` and delete it.
+pub fn clear(rt: &mut Rt, field: &str) {
+    tab_to_field(rt, field);
+    rt.key(KeyEvent {
+        key: Key::Command('a'),
+        mods: Mods {
+            cmd: true,
+            ..Mods::default()
+        },
+    });
+    settle(rt);
+    press_key(rt, Key::Backspace);
+}
+
+/// Every control that takes the focus has a name, a role and a hit area of 24 by 24 points or more (the box of a field, not its editor);
+/// how many controls were read. One control is left out, on purpose and said in `tests/manage.rs`: the close button of a kit dialog, which
+/// Rune's `Dialog` makes 20 by 20 in its own source.
+#[track_caller]
+pub fn check_controls(rt: &Rt, name: &str) -> usize {
+    let all = rt.elements();
+    let mut checked = 0;
+    for e in all
+        .iter()
+        .filter(|e| e.focusable && !e.path.ends_with("-dialog/header/close"))
+    {
+        let what = format!("{name}: {:?} {}", e.key, e.path);
+        assert!(!e.role.is_empty(), "{what}: a role");
+        assert!(
+            e.label.as_deref().is_some_and(|l| !l.trim().is_empty()),
+            "{what}: a name"
+        );
+        let hit = if e.role == "textbox" {
+            all.iter()
+                .filter(|b| {
+                    b.key.as_deref() == Some("box") && e.path.starts_with(&format!("{}/", b.path))
+                })
+                .max_by_key(|b| b.path.len())
+                .unwrap_or(e)
+        } else {
+            e
+        };
+        assert!(
+            hit.rect[2] >= size::CONTROL_SM && hit.rect[3] >= size::CONTROL_SM,
+            "{what}: {:?}",
+            hit.rect
+        );
+        checked += 1;
+    }
+    checked
 }

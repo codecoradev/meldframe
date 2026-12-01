@@ -1,4 +1,4 @@
-//! The Variables panel of the Rune front end (E8.3.5): the search, the buttons that open the manage view, Import variables and Export
+//! The Variables panel of the Rune front end (E8.3.5), and its manage view: the search, the buttons that open the manage view, Import variables and Export
 //! variables, and the variables of each collection listed by type with a swatch, the name, and the value of the mode on view as a field.
 //! It is the Rune copy of `packages/web-panels/src/VariablesPanel.svelte` and draws what `AppState::variables` says.
 //!
@@ -20,6 +20,12 @@
 //!   The three dialogs are the app layer's state (`manage.open`, `variables_io`); the editor draws them in the layer above the page, so
 //!   that they stay when this panel goes.
 //!
+//! The manage view ([`manage_dialog`]) is a dialog that the app layer opens (`ManageState::open`): the collections on the left with their counts
+//! and a form that adds one; the one chosen (`ManageState::shown`) is drawn on the right by the next part of this stack (its modes and its
+//! variables). A form sends its text as it is typed (`ManageOp::SetDraft`) and draws the check the app layer makes of it: a refusal in the
+//! field once something was typed, a warning or the rule of the name under it, and Add off while the name cannot be sent. Return in the
+//! field adds (`CreateCollection`) and leaving it adds nothing. A search that is on says that the counts are partial, and a button clears it.
+//!
 //! The text of each field lives in [`PanelUi`], the part of the view state the host keeps (the shell's `TextEdit` of the kit's `Field`): the
 //! host calls [`PanelUi::sync`] with the app state after every change of the app layer, so a value that changed elsewhere (another actor,
 //! an undo, a refused text) shows in its field, and gives the panel a [`Host`] that says where the [`PanelUi`] lives in its state and how
@@ -32,6 +38,9 @@
 //!
 //! # Where it differs from the web copy
 //!
+//! - The manage view is the kit's dialog, made as wide as twice the table's `activity` width (the kit's own is 480: `Dialog::width`, kit 2).
+//! - The close button of the kit's dialog is 20 by 20 points, which Rune's `Dialog` writes in its own source: under the 24 a hit area
+//!   has; Escape and a press on the scrim close the dialog too. `tests/manage.rs` pins it as a known gap.
 //! - The search field has no `Search` prefix inside the box: its label is the placeholder and its accessible name.
 //! - A value that is an alias is shown as an arrow and the name of its target in the same field; the web draws the field with
 //!   a bound look, which the kit's `Field` has no state for.
@@ -44,6 +53,9 @@ mod binds;
 mod field;
 mod list;
 mod look;
+mod manage;
+mod manage_form;
+mod manage_words;
 mod modes;
 mod panel;
 mod row;
@@ -53,6 +65,8 @@ mod words;
 #[doc(hidden)]
 pub mod keys;
 
+pub use manage::manage_dialog;
+pub use manage_words::*;
 pub use panel::{View, variables_panel};
 pub use ui::{Host, Out, PanelUi};
 pub use words::*;

@@ -2,7 +2,7 @@
 //! added for a golden is scanned too.
 
 use super::*;
-use meldframe_app::{Action, BindField};
+use meldframe_app::{Action, BindField, ManageOp};
 use meldframe_ui_rune::bound::Theme;
 
 /// The name of a theme in a golden's file name.
@@ -27,7 +27,7 @@ pub fn cut(n: usize, theme: Theme) -> Rt {
 }
 
 /// Every state that has a golden, in both themes: the list, a node selected (the bind buttons), a field bound, the other mode, a search with
-/// no match, a file with no variables, and one collection of one mode.
+/// no match, a file with no variables, and one collection of one mode, and the manage view open.
 pub fn states(theme: Theme) -> Vec<(String, Rt)> {
     let mut out = Vec::new();
     let mut add = |name: &str, rt: Rt| out.push((format!("{name}.{}", word(theme)), rt));
@@ -73,5 +73,15 @@ pub fn states(theme: Theme) -> Vec<(String, Rt)> {
             theme,
         ),
     );
+    // The manage view open over the panel, in a window wide enough for it.
+    let mut manage = window(theme);
+    widen(&mut manage);
+    act(
+        &mut manage,
+        Action::Manage {
+            op: ManageOp::Open {},
+        },
+    );
+    add("manage", manage);
     out
 }

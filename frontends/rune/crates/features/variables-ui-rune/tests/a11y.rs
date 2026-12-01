@@ -13,33 +13,7 @@ fn every_control_that_takes_the_focus_has_a_name_a_role_and_a_hit_area_of_24_or_
     let mut checked = 0;
     for theme in Theme::ALL {
         for (name, rt) in states(theme) {
-            let all = rt.elements();
-            for e in all.iter().filter(|e| e.focusable) {
-                let what = format!("{name}: {:?} {}", e.key, e.path);
-                assert!(!e.role.is_empty(), "{what}: a role");
-                assert!(
-                    e.label.as_deref().is_some_and(|l| !l.trim().is_empty()),
-                    "{what}: a name"
-                );
-                // The hit area of a field is its box, not the editor inside it.
-                let hit = if e.role == "textbox" {
-                    all.iter()
-                        .filter(|b| {
-                            b.key.as_deref() == Some("box")
-                                && e.path.starts_with(&format!("{}/", b.path))
-                        })
-                        .max_by_key(|b| b.path.len())
-                        .unwrap_or(e)
-                } else {
-                    e
-                };
-                assert!(
-                    hit.rect[2] >= size::CONTROL_SM && hit.rect[3] >= size::CONTROL_SM,
-                    "{what}: {:?}",
-                    hit.rect
-                );
-                checked += 1;
-            }
+            checked += check_controls(&rt, &name);
         }
     }
     assert!(checked > 100, "the scan found the controls: {checked}");

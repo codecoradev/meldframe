@@ -46,5 +46,5 @@ fn every_state_in_both_themes_is_a_golden_that_is_stable_across_two_runs() {
             seen += 1;
         }
     }
-    assert_eq!(seen, 14, "seven states in two themes");
+    assert_eq!(seen, 16, "eight states in two themes");
 }

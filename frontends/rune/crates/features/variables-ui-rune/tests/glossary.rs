@@ -48,6 +48,26 @@ fn no_word_of_a_table_of_words_is_a_term_the_glossary_avoids() {
     empty.total = 3;
     empty.matched = 0;
     all.extend(empty_line(&empty).map(str::to_owned));
-    assert!(all.len() >= 8, "{all:?}");
+    // The words of the manage view's forms: every refusal of a name for each kind, the warning and the rule.
+    use meldframe_app::{ManageLimits, NameError, NameWarning, VariableEntity};
+    let limits = ManageLimits::default();
+    for kind in [
+        VariableEntity::Collection,
+        VariableEntity::Mode,
+        VariableEntity::Variable,
+    ] {
+        for e in [
+            NameError::Empty,
+            NameError::Hidden,
+            NameError::TooLong,
+            NameError::NotPath,
+            NameError::Duplicate,
+        ] {
+            all.push(variables_ui_rune::name_error(kind, e, &limits));
+        }
+        all.push(variables_ui_rune::name_warning(kind, NameWarning::Same));
+    }
+    all.push(variables_ui_rune::NAME_RULE_WORDS.to_owned());
+    assert!(all.len() >= 25, "{all:?}");
     assert_none_avoided(all.iter().map(String::as_str), &[]);
 }

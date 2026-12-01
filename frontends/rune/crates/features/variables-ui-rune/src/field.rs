@@ -15,6 +15,8 @@ pub(crate) struct Wire {
     pub commit: Option<Rc<dyn Fn(String) -> Action>>,
     /// Shown while the field is empty.
     pub placeholder: &'static str,
+    /// The words of a refusal of the text: the field is drawn in the danger colours and says them under it.
+    pub error: Option<String>,
 }
 
 /// A text field named `label` with no label on the screen, in a dense row. `draft` is its key in the view state, `key` its key in the
@@ -42,6 +44,7 @@ pub(crate) fn text_field<S: 'static>(
         .size(FieldSize::Dense)
         .label_hidden()
         .placeholder(wire.placeholder)
+        .error(wire.error.unwrap_or_default())
         // Escape puts the text of the app layer back (the field does it before it reports); there is nothing more to do.
         .on_edit({
             let (access, draft) = (access.clone(), draft.clone());

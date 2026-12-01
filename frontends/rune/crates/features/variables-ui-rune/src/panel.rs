@@ -3,9 +3,10 @@
 use crate::field::{Wire, text_field};
 use crate::keys;
 use crate::look::note_font;
+use crate::manage_form::draft_key;
 use crate::ui::{Host, Out, PanelUi, SEARCH};
 use crate::words::{count_line, display, empty_line, shown_value};
-use meldframe_app_model::{Action, AppState, ManageOp, VariablesPanel};
+use meldframe_app_model::{Action, AppState, ManageOp, ManageState, VariablesPanel};
 use meldframe_ui_rune::bound::{self, Colour as C, Theme, colour, space};
 use meldframe_ui_rune::controls::{Button, Kit, Size};
 use rune::{El, col, el, row, text};
@@ -16,6 +17,8 @@ use std::rc::Rc;
 pub struct View<'a> {
     /// The panel the app layer built: empty while the panel is closed.
     pub panel: &'a VariablesPanel,
+    /// The manage view: whether it is open, the collection it shows and its forms.
+    pub manage: &'a ManageState,
     /// The one selected node, which the bind buttons act on; none for no selection or several.
     pub target: Option<&'a str>,
 }
@@ -24,6 +27,7 @@ impl<'a> View<'a> {
     pub fn of(state: &'a AppState) -> View<'a> {
         View {
             panel: &state.variables,
+            manage: &state.manage,
             target: match state.selection.as_slice() {
                 [id] => Some(id),
                 _ => None,
@@ -34,7 +38,13 @@ impl<'a> View<'a> {
 
 /// The fields of the panel as the app layer shows them: the search, and the value of each listed variable in the mode its collection is on.
 pub(crate) fn fields(state: &AppState) -> Vec<(String, String)> {
-    let mut out = vec![(SEARCH.to_owned(), state.variables.query.clone())];
+    let drafts = &state.manage.drafts;
+    let mut out = vec![
+        (SEARCH.to_owned(), state.variables.query.clone()),
+        (draft_key("collection"), drafts.collection.text.clone()),
+        (draft_key("mode"), drafts.mode.text.clone()),
+        (draft_key("variable"), drafts.variable.text.clone()),
+    ];
     for c in &state.variables.collections {
         for v in &c.variables {
             if let Some(val) = shown_value(c, &v.values) {
@@ -74,6 +84,7 @@ fn search<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi, p: &VariablesPane
             change: Some(change),
             commit: None,
             placeholder: "Search variables",
+            error: None,
         },
     )
 }
