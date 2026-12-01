@@ -75,25 +75,27 @@ fn element<'a>(dump: &'a Value, key: &str) -> &'a Value {
         .unwrap_or_else(|| panic!("no element {key}"))
 }
 
-/// The element a control is pressed on, which is its hit area: the control itself, or for a field the box that routes a press to the
-/// editor inside it.
+/// The element a control is pressed on, which is its hit area: the control itself, the box that routes a press to the editor in a
+/// field, the second tab of a tab list (the one a scene puts in a state), the first button of a pair that has a tooltip.
 fn pressable(kind: Kind, dump: &Value) -> &Value {
-    let key = if matches!(kind, Kind::Field | Kind::FieldError) {
-        "box"
-    } else {
-        "subject"
+    let key = match kind {
+        Kind::Field | Kind::FieldError => "box",
+        Kind::Tabs => "tab-activity",
+        Kind::Tooltip => "first",
+        Kind::Menu => "duplicate",
+        Kind::Popover => "copy",
+        Kind::Dialog => "delete",
+        _ => "subject",
     };
     element(dump, key)
 }
 
-/// The element that carries the name of a control: the control itself, or for a field its editor.
+/// The element that carries the name of a control (and takes its focus): the control itself, or for a field its editor.
 fn named(kind: Kind, dump: &Value) -> &Value {
-    let key = if matches!(kind, Kind::Field | Kind::FieldError) {
-        "input"
-    } else {
-        "subject"
-    };
-    element(dump, key)
+    match kind {
+        Kind::Field | Kind::FieldError => element(dump, "input"),
+        _ => pressable(kind, dump),
+    }
 }
 
 #[test]

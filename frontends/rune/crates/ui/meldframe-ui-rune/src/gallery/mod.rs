@@ -1,0 +1,17 @@
+//! One control of the kit on a page of its own, in one state and one theme, for a headless run.
+//!
+//! The tests of the crate keep an element tree golden of every state of every control, and `meldframe-snap --kit <scene>` renders the
+//! same scene to a tree dump and a PNG (E8.3.11), so that an agent reads the same dump the golden holds. A scene names a control, a
+//! theme and a state of the six of `/?states`: default, hover, pressed, focus, disabled and selected. Hover, pressed and focus are
+//! the forced states of the kit (`State`), so a scene needs no pointer; a state a control has no meaning for (a field is never
+//! selected) is not a scene.
+
+mod kind;
+mod run;
+mod scenes;
+mod state;
+
+pub use kind::{Kind, Six, TALL, WINDOW};
+pub use run::{dump, parse, runtime, snap};
+pub use scenes::view;
+pub use state::Gallery;
