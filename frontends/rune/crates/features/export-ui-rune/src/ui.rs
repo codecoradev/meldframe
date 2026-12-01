@@ -68,7 +68,7 @@ impl ExportUi {
 
     /// The file a Copy or a Save is about: the one the view shows, of the dialog the app layer holds now. None when there is no dialog,
     /// when the dialog has an error (the app layer could not build the file: too large, or the frame is gone) or when the file text is
-    /// empty. The disabled buttons are not the only guard: an agent's change can make the file too large between the last draw and the
+    /// empty. The disabled buttons are not the only check: an agent's change can make the file too large between the last draw and the
     /// press, and a request then would put "" on the clipboard and save a file of 0 bytes under a name, saying it was saved.
     fn file<'d>(&self, dialog: Option<&'d ExportDialog>) -> Option<File<'d>> {
         let d = dialog.filter(|d| d.error.is_none())?;
