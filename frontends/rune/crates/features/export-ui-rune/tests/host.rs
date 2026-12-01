@@ -5,9 +5,9 @@
 mod common;
 
 use common::live::*;
-use export_ui_rune::{Out, Shown, Tab};
+use export_ui_rune::{ExportUi, Io, Out, Shown, Tab};
 use meldframe_app::{Action, ExportFormat, RightTab};
-use meldframe_io_core::{IoError, Saved};
+use meldframe_io_core::{IoError, NullClipboard, NullFileSave, Saved};
 use meldframe_ui_rune::bound::Theme;
 
 fn file() -> Vec<meldframe_protocol::Node> {
@@ -219,10 +219,8 @@ fn review_closes_the_dialog_and_shows_the_activity_tab_of_the_right_card() {
 }
 
 /// A dialog the app layer could not build: the 15 texts of 20,000 characters are past the 256 KiB the export may make, and `error` says
-/// so. The words say how large it would be and what the limit is.
-#[test]
-fn a_frame_too_large_for_html_says_how_large_and_what_the_limit_is_and_any_other_error_says_its_code()
- {
+/// so (the file text is empty).
+fn too_large() -> LiveRt {
     let mut nodes = vec![frame("f1", "Huge", 600.0, 400.0)];
     for i in 0..15 {
         let mut t = text_node(&format!("t{i}"), "f1", "Long text");
@@ -232,6 +230,74 @@ fn a_frame_too_large_for_html_says_how_large_and_what_the_limit_is_and_any_other
     let mut rt = live(Theme::Dark, nodes);
     select(&mut rt, &["f1"]);
     tell(&mut rt, Action::OpenExport {});
+    rt
+}
+
+/// A copy or a save of a dialog that has no file asks nothing of the platform and says nothing: the disabled buttons are not the only
+/// guard, because an agent's change can make the file too large between the last draw and the press (the request is made with the
+/// dialog the app layer holds now).
+#[test]
+fn a_copy_or_a_save_of_a_dialog_with_an_error_asks_nothing_of_the_platform_and_says_nothing() {
+    let mut rt = too_large();
+    let d = dialog(&rt);
+    assert!(
+        d.error.is_some() && d.html.is_empty(),
+        "the fixture has no file"
+    );
+    send(&mut rt, Out::Copy);
+    send(&mut rt, Out::Save);
+    assert!(copied(&rt).is_empty(), "nothing reached the clipboard");
+    assert!(saved(&rt).is_empty(), "nothing reached the file dialog");
+    assert_eq!(said(&rt), None);
+    // The same holds for the stylesheet shown, and the guard does not stop a dialog that has a file.
+    send(&mut rt, Out::Shown(Shown::Css));
+    send(&mut rt, Out::Copy);
+    send(&mut rt, Out::Save);
+    assert!(copied(&rt).is_empty() && saved(&rt).is_empty());
+    assert_eq!(said(&rt), None);
+}
+
+/// A dialog that holds an error but whose file text is not empty (what the app layer could build is its own business): the error
+/// alone stops the request.
+#[test]
+fn an_error_stops_a_request_even_when_a_file_text_is_there_and_an_empty_file_stops_it_without_one()
+{
+    let rt = opened();
+    let mut d = dialog(&rt);
+    d.error = Some("E_EXPORT_TOO_LARGE".into());
+    let io = Io {
+        files: &NullFileSave,
+        clipboard: &NullClipboard,
+    };
+    let mut ui = ExportUi::default();
+    assert!(ui.handle(Out::Copy, Some(&d), io).is_empty());
+    assert_eq!(
+        ui.view_for("f1").said,
+        None,
+        "the null clipboard was not asked: it would have said"
+    );
+    assert!(ui.handle(Out::Save, Some(&d), io).is_empty());
+    assert_eq!(ui.view_for("f1").said, None);
+    // No error, and no file text: nothing to copy or save either.
+    d.error = None;
+    d.html.clear();
+    ui.handle(Out::Copy, Some(&d), io);
+    ui.handle(Out::Save, Some(&d), io);
+    assert_eq!(ui.view_for("f1").said, None);
+    // A dialog with a file is asked of the platform (the null adapters say they cannot).
+    let d = dialog(&rt);
+    ui.handle(Out::Copy, Some(&d), io);
+    assert_eq!(
+        ui.view_for("f1").said.map(|s| s.text).as_deref(),
+        Some("There is no clipboard to copy to.")
+    );
+}
+
+/// The words say how large it would be and what the limit is.
+#[test]
+fn a_frame_too_large_for_html_says_how_large_and_what_the_limit_is_and_any_other_error_says_its_code()
+ {
+    let rt = too_large();
     let mut d = dialog(&rt);
     assert_eq!(
         d.error.as_deref(),
