@@ -1814,6 +1814,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-io-core"
+version = "0.0.0"
+
+[[package]]
 name = "meldframe-layout"
 version = "0.0.0"
 dependencies = [
