@@ -20,5 +20,7 @@ meldframe-app-model = { path = "../../../../../crates/core/meldframe-app-model" 
 meldframe-protocol = { path = "../../../../../crates/core/meldframe-protocol" }
 
 [dev-dependencies]
+# The scan of the glossary's avoided words reads `GLOSSARY.md`, and is not part of what the kit ships.
+meldframe-ui-rune = { path = "../../ui/meldframe-ui-rune", features = ["glossary-scan"] }
 meldframe-text = { path = "../../../../../crates/core/meldframe-text" }
 serde_json = "1"

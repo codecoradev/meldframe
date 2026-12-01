@@ -6,6 +6,9 @@
 //! the forced states of the kit (`State`), so a scene needs no pointer; a state a control has no meaning for (a field is never
 //! selected) is not a scene.
 
+// The scan embeds `GLOSSARY.md` from the root of the repository, outside the crate, so it is a test tool and not part of what ships: a
+// test of this crate, or the `glossary-scan` feature that a view crate's tests ask for in their dev-dependencies.
+#[cfg(any(test, feature = "glossary-scan"))]
 pub mod glossary;
 mod kind;
 mod run;

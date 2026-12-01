@@ -2006,6 +2006,7 @@ name = "meldframe-ui-rune"
 version = "0.0.0"
 dependencies = [
  "meldframe-ui",
+ "meldframe-ui-rune",
  "png 0.17.16",
  "rune",
  "rune-kit",
