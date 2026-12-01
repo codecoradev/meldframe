@@ -3,6 +3,7 @@
 #![allow(dead_code)]
 
 pub mod fixtures;
+pub mod live;
 pub mod rig;
 #[allow(unused_imports)]
 pub use rig::*;
