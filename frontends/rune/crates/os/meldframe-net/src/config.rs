@@ -77,6 +77,12 @@ impl Token {
         Ok(Token(t.to_string()))
     }
 
+    /// Hands the token to `f`, once, for a scrubber that registers it as a literal so that no log line carries it. The
+    /// closure sees the text and nothing else of this type does: it is not returned, formatted or stored here.
+    pub fn expose(&self, f: &mut dyn FnMut(&str)) {
+        f(&self.0);
+    }
+
     /// The value of the `Authorization` header.
     pub(crate) fn bearer(&self) -> String {
         format!("Bearer {}", self.0)
