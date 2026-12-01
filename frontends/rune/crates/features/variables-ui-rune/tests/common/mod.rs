@@ -1,0 +1,289 @@
+//! The rig of the Variables panel tests: the panel in a window of its own over the real app layer, with no window system. Every request the
+//! panel makes is kept in `sent` and then given to the app layer, as a shell does, and the panel's state is brought in step with the answer.
+// Each test file uses some of these.
+#![allow(dead_code)]
+
+use meldframe_app::{Action, App, Event, VariablesPanel};
+use meldframe_protocol::{Command, Node};
+use meldframe_ui_rune::bound::{Colour, Theme, colour, shared_kit, size, space};
+use meldframe_ui_rune::controls;
+use rune::{Cx, El, ElementInfo, Env, Key, KeyEvent, Mods, Runtime, col};
+use serde_json::{Value, json};
+use variables_ui_rune::{Host, Out, PanelUi, View, variables_panel};
+
+pub const OWN: &str = "person:ada";
+
+pub struct Shown {
+    pub app: App,
+    pub ui: PanelUi,
+    pub theme: Theme,
+    /// What the panel draws instead of the app layer's own answer (a state the app layer cannot make here).
+    pub panel_override: Option<VariablesPanel>,
+    /// What the panel asked for, in order.
+    pub sent: Vec<Action>,
+    /// The events of every dispatch, in order.
+    pub events: Vec<Event>,
+}
+
+pub type Rt = Runtime<Shown>;
+
+impl Shown {
+    /// What a shell does with a request: keep it, give it to the app layer, and bring the panel's state in step with the answer.
+    pub fn dispatch(&mut self, a: Action) {
+        self.sent.push(a.clone());
+        self.app.dispatch(a);
+        self.events.extend(self.app.take_events());
+        self.ui.sync(self.app.state());
+    }
+}
+
+fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
+    let kit = shared_kit(s.theme);
+    let host = Host::new(
+        |s: &mut Shown| &mut s.ui,
+        |s: &mut Shown, out| match out {
+            Out::Action(a) => s.dispatch(a),
+        },
+    );
+    // The card the panel is in: the colour its fields are drawn against, and its padding.
+    let page = col()
+        .w_full()
+        .fill(colour(s.theme, Colour::Surface))
+        .padding(space::S4)
+        .child(variables_panel(
+            &kit,
+            &host,
+            &s.ui,
+            View {
+                panel: s
+                    .panel_override
+                    .as_ref()
+                    .unwrap_or(&s.app.state().variables),
+            },
+        ));
+    controls::mount(cx, &kit, page, Vec::new())
+}
+
+pub fn nodes(json: &str) -> Vec<Node> {
+    serde_json::from_str(json).expect("the nodes parse")
+}
+
+/// A page with a rectangle, an ellipse and a text on it.
+pub const FILE: &str = r##"[
+  {"id": "root", "type": "frame", "name": "Page", "x": 0, "y": 0, "w": 800, "h": 560},
+  {"id": "r1", "type": "rect", "name": "Box", "parentId": "root", "x": 10, "y": 20, "w": 100, "h": 50},
+  {"id": "e1", "type": "ellipse", "name": "Dot", "parentId": "root", "x": 10, "y": 90, "w": 40, "h": 40},
+  {"id": "t1", "type": "text", "name": "Title", "parentId": "root", "x": 400, "y": 10, "w": 100, "h": 30, "text": "Hi"}
+]"##;
+
+/// A colour of the tokens as the six hex digits a variable holds.
+pub fn hex(theme: Theme, role: Colour) -> String {
+    colour(theme, role).hex()[..7].to_owned()
+}
+
+fn command(v: Value) -> Command {
+    serde_json::from_value(v).expect("a command")
+}
+
+/// The commands that make a collection `appearance` of two modes, `light` and `dark`, with the colours `bg`, `ink` (an alias of `bg` in
+/// the dark mode) and `accent`, and the numbers `round` and `fade`; and a collection `spacing` of one mode with the number `gap`.
+pub fn variables() -> Vec<Command> {
+    let var = |id: &str, collection: &str, kind: &str, values: Value| {
+        command(
+            json!({"type": "addVariable", "variable": {"id": id, "collection": collection, "name": id, "type": kind, "values": values}}),
+        )
+    };
+    vec![
+        command(
+            json!({"type": "addCollection", "collection": {"id": "c1", "name": "appearance",
+            "modes": [{"id": "light", "name": "Light"}, {"id": "dark", "name": "Dark"}]}}),
+        ),
+        var(
+            "bg",
+            "c1",
+            "color",
+            json!({"light": hex(Theme::Light, Colour::Surface), "dark": hex(Theme::Dark, Colour::Surface)}),
+        ),
+        var(
+            "ink",
+            "c1",
+            "color",
+            json!({"light": hex(Theme::Light, Colour::Text), "dark": {"var": "bg"}}),
+        ),
+        var(
+            "accent",
+            "c1",
+            "color",
+            json!({"light": hex(Theme::Light, Colour::Accent), "dark": hex(Theme::Dark, Colour::Accent)}),
+        ),
+        var("round", "c1", "number", json!({"light": 4, "dark": 12})),
+        var("fade", "c1", "number", json!({"light": 1, "dark": 0.5})),
+        command(
+            json!({"type": "addCollection", "collection": {"id": "c2", "name": "spacing",
+            "modes": [{"id": "m1", "name": "default"}]}}),
+        ),
+        var("gap", "c2", "number", json!({"m1": 8})),
+    ]
+}
+
+pub fn settle(rt: &mut Rt) {
+    for _ in 0..4 {
+        rt.frame(0.0);
+    }
+    rt.settle_all();
+    rt.frame(0.0);
+}
+
+/// The panel in the inspector's width over `file`, with `commands` applied and `select` selected.
+pub fn window_with(file: Vec<Node>, commands: Vec<Command>, select: &[&str], theme: Theme) -> Rt {
+    rune::text::set_system_fonts(false);
+    let mut app = App::new(OWN, "test", 1, file, 0).expect("the file loads");
+    app.dispatch(Action::Connected { now_ms: 0 });
+    if !commands.is_empty() {
+        app.dispatch(Action::EditVariables { commands });
+    }
+    app.dispatch(Action::Select {
+        ids: select.iter().map(|s| (*s).to_owned()).collect(),
+    });
+    let mut ui = PanelUi::new();
+    ui.sync(app.state());
+    let shown = Shown {
+        app,
+        ui,
+        theme,
+        panel_override: None,
+        sent: Vec::new(),
+        events: Vec::new(),
+    };
+    let mut rt = Runtime::new(
+        shown,
+        view,
+        (size::INSPECTOR, 1400.0),
+        Env::new(theme == Theme::Dark, 1.0),
+    );
+    settle(&mut rt);
+    rt
+}
+
+/// The panel over the file of `FILE` and the variables of `variables()`, with nothing selected.
+pub fn window(theme: Theme) -> Rt {
+    window_with(nodes(FILE), variables(), &[], theme)
+}
+
+/// Give the app layer an action as another actor or the host would, then draw.
+pub fn act(rt: &mut Rt, action: Action) {
+    rt.update(|s, _| s.dispatch(action));
+    settle(rt);
+}
+
+pub fn element(rt: &Rt, key: &str) -> Option<ElementInfo> {
+    rt.elements()
+        .into_iter()
+        .find(|e| e.key.as_deref() == Some(key))
+}
+
+#[track_caller]
+pub fn must(rt: &Rt, key: &str) -> ElementInfo {
+    element(rt, key).unwrap_or_else(|| panic!("no element keyed {key}"))
+}
+
+/// The text of the element keyed `key`.
+pub fn text(rt: &Rt, key: &str) -> Option<String> {
+    element(rt, key).and_then(|e| e.text)
+}
+
+/// The input of the field keyed `field`, which is `input` under its root.
+#[track_caller]
+pub fn input(rt: &Rt, field: &str) -> ElementInfo {
+    let root = must(rt, field);
+    rt.elements()
+        .into_iter()
+        .find(|e| {
+            e.key.as_deref() == Some("input") && e.path.starts_with(&format!("{}/", root.path))
+        })
+        .unwrap_or_else(|| panic!("no input in {field}"))
+}
+
+/// The text shown in the field keyed `field`.
+pub fn shown(rt: &Rt, field: &str) -> String {
+    input(rt, field).text.unwrap_or_default()
+}
+
+pub fn focused(rt: &Rt) -> Option<ElementInfo> {
+    rt.elements().into_iter().find(|e| e.focused)
+}
+
+pub fn press_key(rt: &mut Rt, key: Key) {
+    rt.key(KeyEvent {
+        key,
+        mods: Mods::default(),
+    });
+    settle(rt);
+}
+
+pub fn type_text(rt: &mut Rt, text: &str) {
+    press_key(rt, Key::Text(text.into()));
+}
+
+/// Click the element keyed `key`.
+pub fn click(rt: &mut Rt, key: &str) {
+    let (x, y) = rt
+        .find(key)
+        .unwrap_or_else(|| panic!("no element keyed {key}"));
+    rt.pointer_down(x, y);
+    rt.pointer_up(x, y);
+    settle(rt);
+}
+
+/// Tab until the editor of the field keyed `field` has the focus (the list scrolls, so a row below its fold cannot be pressed with the
+/// pointer, and the keyboard is how a person gets there).
+#[track_caller]
+pub fn tab_to_field(rt: &mut Rt, field: &str) {
+    let root = must(rt, field).path;
+    for _ in 0..60 {
+        if focused(rt).is_some_and(|e| e.path.starts_with(&format!("{root}/"))) {
+            return;
+        }
+        press_key(rt, Key::Tab);
+    }
+    panic!(
+        "Tab never reached {field}: {:?}",
+        focused(rt).map(|e| e.path)
+    );
+}
+
+/// Focus the editor of `field` with the keyboard, select all and type `text` over it.
+pub fn enter(rt: &mut Rt, field: &str, text: &str) {
+    tab_to_field(rt, field);
+    rt.key(KeyEvent {
+        key: Key::Command('a'),
+        mods: Mods {
+            cmd: true,
+            ..Mods::default()
+        },
+    });
+    settle(rt);
+    type_text(rt, text);
+}
+
+/// What the panel asked for, as the JSON of the actions.
+pub fn sent_json(rt: &Rt) -> Vec<Value> {
+    rt.state
+        .sent
+        .iter()
+        .map(|a| serde_json::to_value(a).expect("an action is data"))
+        .collect()
+}
+
+/// The node of the accessibility tree keyed `key`.
+#[track_caller]
+pub fn a11y(rt: &Rt, key: &str) -> Value {
+    fn find(n: &Value, key: &str) -> Option<Value> {
+        if n["key"] == key {
+            return Some(n.clone());
+        }
+        n["children"].as_array()?.iter().find_map(|c| find(c, key))
+    }
+    find(&rt.accessibility_json(), key)
+        .unwrap_or_else(|| panic!("no accessibility node keyed {key}"))
+}

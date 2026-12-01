@@ -1,0 +1,120 @@
+//! What the panel remembers and how it reaches its host: the text each field shows while it is edited, the way the panel finds that
+//! state in the host's, and what a control asks the host for.
+//!
+//! The panel itself holds nothing of the product. The text of a field lives in [`PanelUi`], the part of the view state the host keeps (the
+//! shell's `TextEdit` of the kit's `Field`); the host calls [`PanelUi::sync`] with the app state after every change of the app layer, so
+//! a value that changed elsewhere (another actor, an undo, a refused text) shows in the field.
+
+use meldframe_app_model::{Action, AppState};
+use rune::TextEdit;
+use std::collections::BTreeMap;
+use std::fmt;
+use std::rc::Rc;
+
+/// What a control of the panel asks the host for.
+#[derive(Debug, Clone)]
+#[allow(
+    clippy::large_enum_variant,
+    reason = "short-lived values, as `Action` itself; boxing would leak into every handler"
+)]
+pub enum Out {
+    /// An action for the app layer.
+    Action(Action),
+}
+
+/// Where the panel's [`PanelUi`] lives in the host's state `S`.
+pub(crate) type Access<S> = Rc<dyn for<'a> Fn(&'a mut S) -> &'a mut PanelUi>;
+/// How a request reaches the host.
+pub(crate) type Send<S> = Rc<dyn Fn(&mut S, Out)>;
+
+/// What the panel needs of the host: where its [`PanelUi`] is and how a request is sent. The host dispatches an action and then calls
+/// [`PanelUi::sync`] (an action that the app layer refuses changes nothing, and the sync is what puts the field back).
+pub struct Host<S> {
+    pub(crate) ui: Access<S>,
+    pub(crate) send: Send<S>,
+}
+
+impl<S: 'static> Host<S> {
+    pub fn new(
+        ui: impl for<'a> Fn(&'a mut S) -> &'a mut PanelUi + 'static,
+        send: impl Fn(&mut S, Out) + 'static,
+    ) -> Host<S> {
+        Host {
+            ui: Rc::new(ui),
+            send: Rc::new(send),
+        }
+    }
+}
+
+impl<S> fmt::Debug for Host<S> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Host").finish_non_exhaustive()
+    }
+}
+
+/// The text of one field: what the person is editing, and the text the app layer showed last (so that a change of the app layer's text
+/// is told from a keystroke).
+#[derive(Debug)]
+struct Draft {
+    edit: TextEdit,
+    shown: String,
+}
+
+/// The panel's part of the view state: one text edit for each field, kept in step with the app state.
+#[derive(Debug, Default)]
+pub struct PanelUi {
+    drafts: BTreeMap<String, Draft>,
+}
+
+/// The draft key of the search field.
+pub(crate) const SEARCH: &str = "search";
+
+impl PanelUi {
+    pub fn new() -> PanelUi {
+        PanelUi::default()
+    }
+
+    /// Bring the fields in step with the app layer: a field takes the app layer's text when it changed. The field is the search.
+    pub fn sync(&mut self, state: &AppState) {
+        self.apply(crate::panel::fields(state));
+    }
+
+    /// Take `fields` (the key and the text the app layer shows for each) as the fields of the panel.
+    pub(crate) fn apply(&mut self, fields: Vec<(String, String)>) {
+        for (key, value) in fields {
+            match self.drafts.get_mut(&key) {
+                None => {
+                    let edit = TextEdit::new(value.as_str());
+                    self.drafts.insert(key, Draft { edit, shown: value });
+                }
+                Some(d) if d.shown != value => {
+                    d.edit.replace_text(value.clone());
+                    d.shown = value;
+                }
+                Some(_) => {}
+            }
+        }
+    }
+
+    /// The edit of a field, for the view to show.
+    pub(crate) fn edit(&self, key: &str) -> Option<&TextEdit> {
+        self.drafts.get(key).map(|d| &d.edit)
+    }
+
+    /// The edit of a field, for Rune to write the keystrokes into.
+    pub(crate) fn edit_mut(&mut self, key: &str) -> &mut TextEdit {
+        &mut self
+            .drafts
+            .entry(key.to_owned())
+            .or_insert_with(|| Draft {
+                edit: TextEdit::new(""),
+                shown: String::new(),
+            })
+            .edit
+    }
+
+    /// The text of a field as typed now.
+    pub(crate) fn typed(&self, key: &str) -> String {
+        self.edit(key).map(|e| e.text.clone()).unwrap_or_default()
+    }
+}
