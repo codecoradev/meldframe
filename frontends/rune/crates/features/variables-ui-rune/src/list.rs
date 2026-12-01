@@ -3,9 +3,9 @@
 
 use crate::keys;
 use crate::look::note_font;
-use crate::panel::View;
 use crate::row::variable_row;
 use crate::ui::{Host, PanelUi};
+use crate::view::View;
 use crate::words::{more_line, truncated_line, type_label};
 use meldframe_protocol::VarType;
 use meldframe_ui_rune::bound::{self, Colour as C, size, space};

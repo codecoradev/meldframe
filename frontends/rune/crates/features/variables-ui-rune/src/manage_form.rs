@@ -5,6 +5,7 @@
 //! something was typed, a warning or the rule of the name under it, and Add off while the name cannot be sent. Return in the field adds (read before the field sees it, as the web's form does, because the field would take it as "done"; Return on the Add button presses it); leaving the field adds nothing.
 
 use crate::field::{Wire, text_field};
+use crate::keys;
 use crate::manage_words::{Tone, add_note};
 use crate::ui::{Host, Out, PanelUi};
 use meldframe_app_model::{Action, ManageLimits, ManageOp, NameDraft, VariableEntity};
@@ -23,11 +24,6 @@ pub(crate) struct Form<'a> {
     pub placeholder: &'static str,
     pub draft: &'a NameDraft,
     pub limits: &'a ManageLimits,
-}
-
-/// The draft key of a form's field in the view state.
-pub(crate) fn draft_key(id: &str) -> String {
-    format!("form-{id}")
 }
 
 /// The form: `extra`, with its width, stands between the field and the button (the type of a new variable, where the values of a new mode
@@ -60,7 +56,7 @@ pub(crate) fn name_form<S: 'static>(
         kit,
         host,
         ui,
-        (&draft_key(f.id), format!("manage-new-{}", f.id)),
+        (&keys::draft_key(f.id), format!("manage-new-{}", f.id)),
         f.label,
         f.draft.text.clone(),
         Wire {

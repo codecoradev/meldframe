@@ -54,6 +54,7 @@
 
 mod binds;
 mod field;
+mod fields;
 mod list;
 mod look;
 mod manage;
@@ -64,6 +65,7 @@ mod modes;
 mod panel;
 mod row;
 mod ui;
+mod view;
 mod words;
 
 #[doc(hidden)]
@@ -71,6 +73,7 @@ pub mod keys;
 
 pub use manage::manage_dialog;
 pub use manage_words::*;
-pub use panel::{View, variables_panel};
+pub use panel::variables_panel;
 pub use ui::{Host, Out, PanelUi};
+pub use view::View;
 pub use words::*;

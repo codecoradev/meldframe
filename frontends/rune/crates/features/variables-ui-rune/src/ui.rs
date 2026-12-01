@@ -71,9 +71,6 @@ pub struct PanelUi {
     copy_from: BTreeMap<String, String>,
 }
 
-/// The draft key of the search field.
-pub(crate) const SEARCH: &str = "search";
-
 impl PanelUi {
     pub fn new() -> PanelUi {
         PanelUi::default()
@@ -82,7 +79,7 @@ impl PanelUi {
     /// Bring the fields in step with the app layer: a field takes the app layer's text when it changed, and a field that left the panel
     /// is dropped. The fields are the search and the value of each listed variable in the mode its collection is on.
     pub fn sync(&mut self, state: &AppState) {
-        self.apply(crate::panel::fields(state));
+        self.apply(crate::fields::fields(state));
     }
 
     /// Take `fields` (the key and the text the app layer shows for each) as the fields of the panel.

@@ -6,6 +6,14 @@
 //! no two parts share a key. The functions are `pub` (and hidden from the docs) as test support, so that the tests ask the tree for a
 //! key by the same rule the panel uses; a host does not need them.
 
+/// The key of the search field in the view state and the tree.
+pub const SEARCH: &str = "search";
+
+/// The key of the field of a form in the view state: `form-collection`, `form-mode`, `form-variable`.
+pub fn draft_key(id: &str) -> String {
+    format!("form-{id}")
+}
+
 /// The key of a part of a collection: `modes@c1`.
 pub fn collection(kind: &str, id: &str) -> String {
     format!("{kind}@{id}")

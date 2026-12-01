@@ -7,8 +7,8 @@
 use crate::keys;
 use crate::manage_detail::detail;
 use crate::manage_form::{Form, name_form};
-use crate::panel::View;
 use crate::ui::{Host, Out, PanelUi};
+use crate::view::View;
 use meldframe_app_model::{Action, CollectionRow, ManageOp, VariableEntity};
 use meldframe_ui_rune::bound::{self, Colour as C, Theme, colour, size, space};
 use meldframe_ui_rune::controls::{Button, Dialog, Kit, Size, Variant};
