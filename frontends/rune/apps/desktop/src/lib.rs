@@ -17,6 +17,7 @@
 //! What is not done: no window was opened on macOS, the token is not in the system keychain, and a file that diverged from the
 //! server's events halts the app and is not loaded again.
 
+pub mod editor;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod headless;
 #[cfg(not(target_arch = "wasm32"))]
@@ -85,6 +86,9 @@ pub struct State {
     net: Option<Net>,
     notice: Option<Notice>,
     shape: SceneShape,
+    /// The name of the file the state was asked to open (the host's own setting, not text from the server), for the editor's
+    /// header; none for a state that was handed its nodes.
+    file: Option<String>,
 }
 
 impl State {
@@ -110,6 +114,7 @@ impl State {
             net: None,
             notice: None,
             shape: SceneShape::default(),
+            file: None,
         }
     }
 
@@ -178,6 +183,11 @@ impl State {
     pub fn shape(&self) -> &SceneShape {
         &self.shape
     }
+
+    /// The name of the file this state opens, when it was made to open one.
+    pub fn file(&self) -> Option<&str> {
+        self.file.as_deref()
+    }
 }
 
 /// The words of a connection state, for the status line.
@@ -241,7 +251,15 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
 /// `poll` (run on every frame and on every wake) hands what the network brought to the app layer. The hooks run on every
 /// host (the web runtime calls them like a window does), so one spec covers the desktop and the browser.
 pub fn spec(init: fn() -> State) -> AppSpec<State> {
-    let spec = AppSpec::new("Meldframe", WINDOW_SIZE, init, view);
+    spec_with(init, view)
+}
+
+/// [`spec`] for another root view: the hooks are the same, so the root is the one thing that differs (`editor::Root`).
+pub(crate) fn spec_with(
+    init: fn() -> State,
+    root: fn(&State, &mut Cx<State>) -> El,
+) -> AppSpec<State> {
+    let spec = AppSpec::new("Meldframe", WINDOW_SIZE, init, root);
     #[cfg(target_arch = "wasm32")]
     let spec = AppSpec {
         setup: Some(|state: &mut State, wake: rune::Waker| state.start_web(wake)),

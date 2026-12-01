@@ -14,8 +14,11 @@
 //! # A state
 //!
 //! A state is the file `<name>.json` of the scenes directory (`tools/snap/scenes`, or `--scenes`): `{"nodes": [...], "steps":
-//! [...]}`, the nodes as the protocol reads them and the steps optional. The window opens on those nodes as a connected file;
-//! the steps run, then `--script`'s steps (a JSON list in a file), then the dump is taken.
+//! [...], "root": "bar", "window": [900, 640]}`, the nodes as the protocol reads them and the rest optional. The window opens on
+//! those nodes as a connected file; the steps run, then `--script`'s steps (a JSON list in a file), then the dump is taken.
+//! `root` is the root view: `"bar"` (the default: the bar of Move and Undo over the canvas, which the desktop binary and the browser
+//! build draw) or `"editor"` (the editor layout of E8.3.3: the cards, the tool bar and the status over the canvas). `window` is the
+//! size in points the window opens at; the editor states are at 1440 by 900 and 1280 by 800.
 //!
 //! # A script
 //!
@@ -24,9 +27,9 @@
 //! | step | meaning |
 //! | --- | --- |
 //! | `{"click": [x, y]}` | press and release the pointer at a point of the window, in points |
-//! | `{"click_canvas": [x, y]}` | the same at a point of the canvas (points from its top left corner: world units at the home camera) |
+//! | `{"click_canvas": [x, y]}` | the same at a point of the canvas (points from the top left corner of the element keyed `canvas-host`: world units at the home camera) |
 //! | `{"down_canvas": [x, y]}`, `{"move_canvas": [x, y]}`, `{"up_canvas": [x, y]}` | the primary button down, the pointer moving (a drag after a down, a hover otherwise) and the button up, at points of the canvas: a gesture can be left in progress for the dump |
-//! | `{"press": "move"}` | click the element with this key: `move`, `undo` (the `key` fields of the dump) |
+//! | `{"press": "move"}` | click the element with this key: `move`, `undo` on the bar root; on the editor root `tool-select`, `tool-frame`, `tool-rectangle`, `tool-ellipse`, `tool-text`, `undo`, `redo`, `layers-toggle`, `right-toggle` (the `key` fields of the dump) |
 //! | `{"key": "ArrowRight"}` | `Action::Key` for that key with the focus on the page; `{"key": {...}}` takes a whole `KeyInput` |
 //! | `{"action": {...}}` | any `Action` of the app layer as its JSON reads, such as `{"type": "select", "ids": ["r1"]}` |
 //!
@@ -38,7 +41,7 @@
 //! One JSON object, keys in sorted order and numbers rounded to hundredths, so two runs of the same state give the same bytes:
 //!
 //! - `format`: `"meldframe-snap/1"`; `state`: the name; `steps`: how many steps ran; `window`: `[width, height]` in points.
-//! - `app`: `selection` (ids, in order), `tool`, `camera` (`x`, `y`, `zoom`), `viewport` (the size the canvas reported), `pointer` (the
+//! - `app`: `selection` (ids, in order), `tool`, `panels` (`layers`, `properties`, `variables`, `collapsed`), `rightTab`, `camera` (`x`, `y`, `zoom`), `viewport` (the size the canvas reported), `pointer` (the
 //!   `hover`, the `cursor` and the `gesture` in progress, as the app layer's JSON), `connection` (the app layer's JSON: `{"type": "live"}`, `"connecting"`, `"reconnecting"`, ...), `history` (`canUndo`, `canRedo`,
 //!   `undoSteps`), `pending` (ops waiting for the server's confirmation), `outbox` (effects the app asked of a transport that
 //!   this window does not have), and `nodes` (`id`, `type`, `parentId`, `x`, `y`, `w`, `h` of every node, in the app's order).
@@ -101,7 +104,9 @@ fn parse(argv: impl Iterator<Item = String>) -> Result<Args, String> {
 /// The window on the state's file with its own steps and then `extra` replayed.
 fn replayed(scene: &scene::Scene, extra: &[script::Step]) -> Result<rune::Runtime<State>, String> {
     let nodes = scene.nodes.clone();
-    let mut rt = headless::runtime(move || State::with_nodes(nodes.clone(), true));
+    let mut rt = headless::runtime_of(scene.root.into(), scene.size(), move || {
+        State::with_nodes(nodes.clone(), true)
+    });
     script::replay(&mut rt, &scene.steps)?;
     script::replay(&mut rt, extra)?;
     Ok(rt)
@@ -128,7 +133,12 @@ fn run(args: Args) -> Result<ExitCode, String> {
         None => Vec::new(),
     };
     let rt = replayed(&scene, &extra)?;
-    let text = dump::text(&dump::dump(name, scene.steps.len() + extra.len(), &rt));
+    let text = dump::text(&dump::dump(
+        name,
+        scene.steps.len() + extra.len(),
+        scene.size(),
+        &rt,
+    ));
     match args.dump.as_deref() {
         Some("-") => print!("{text}"),
         Some(path) => std::fs::write(path, &text).map_err(|e| format!("{path}: {e}"))?,
@@ -140,11 +150,12 @@ fn run(args: Args) -> Result<ExitCode, String> {
     };
     // The picture is of the same state: the window that renders it is made on the state the replay ended in.
     drop(rt);
+    let (root, window) = (scene.root.into(), scene.size());
     let made = move || {
         let mut rt = replayed(&scene, &extra).expect("the steps ran once already");
         std::mem::replace(&mut rt.state, State::offline())
     };
-    match headless::snap(made, png) {
+    match headless::snap_of(root, window, made, png) {
         Ok(()) => Ok(ExitCode::SUCCESS),
         Err(e) => {
             eprintln!("the PNG was not rendered: {e}");
