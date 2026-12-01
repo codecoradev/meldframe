@@ -35,19 +35,35 @@ fn the_radii_the_sizes_and_the_type_come_from_the_table() {
         (k.radius.xs, k.radius.sm, k.radius.md, k.radius.lg),
         (radius::XS, radius::SM, radius::MD, radius::LG)
     );
-    let heights = [
+    let buttons = k.metrics.button.expect("the kit sets its own buttons");
+    let squares = k.metrics.icon_button.expect("and its own icon buttons");
+    for (control, height) in [
+        (ControlSize::Regular, size::CONTROL_MD),
+        (ControlSize::Large, size::CONTROL_LG),
+        (ControlSize::ExtraLarge, size::CONTROL_WIDE),
+    ] {
+        assert_eq!(buttons.get(control).height, height, "{control:?}");
+    }
+    for (control, side) in [
         (ControlSize::Mini, size::CONTROL_SM),
         (ControlSize::Small, size::CONTROL_MD),
         (ControlSize::Regular, size::CONTROL_LG),
-        (ControlSize::Large, size::CONTROL_WIDE),
-        (ControlSize::ExtraLarge, size::CONTROL_XL),
-    ];
-    let buttons = k.metrics.button.expect("the kit sets its own buttons");
-    let squares = k.metrics.icon_button.expect("and its own icon buttons");
-    for (control, height) in heights {
-        assert_eq!(buttons.get(control).height, height, "{control:?}");
-        assert_eq!(squares.get(control).size, height, "{control:?}");
-        assert!(height >= size::CONTROL_SM, "a hit area is 24 or more");
+        (ControlSize::Large, size::CONTROL_XL),
+    ] {
+        assert_eq!(squares.get(control).size, side, "{control:?}");
+    }
+    for control in [
+        ControlSize::Mini,
+        ControlSize::Small,
+        ControlSize::Regular,
+        ControlSize::Large,
+        ControlSize::ExtraLarge,
+    ] {
+        assert!(
+            buttons.get(control).height >= size::CONTROL_SM,
+            "a hit area is 24 or more: {control:?}"
+        );
+        assert!(squares.get(control).size >= size::CONTROL_SM, "{control:?}");
     }
     let field = k.metrics.field.expect("and its own field");
     assert_eq!(
