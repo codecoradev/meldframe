@@ -3,8 +3,8 @@
 //! `Undo` or `Redo`.
 //!
 //! Waits for the kit: the design draws 36 point icon buttons with a tooltip that shows the shortcut, and a New frame menu with
-//! the presets between the tools and undo. Neither the icon button nor the menu is in `meldframe-ui-rune` yet, so the tools are
-//! its text buttons as they are, and New frame is missing.
+//! the presets between the tools and undo. The kit has an icon button but no icons to draw the tools with, and no tooltip and no
+//! menu, so the tools are its text buttons (the selected one in the chip colours, `aria-pressed`), and New frame is missing.
 
 use crate::controls::{Send, pressing, toggle};
 use crate::measure::{BAR_BOTTOM, BAR_PADDING, BAR_SPACING};
@@ -21,10 +21,10 @@ const TOOLS: [(Tool, &str, &str); 5] = [
     (Tool::Text, "tool-text", "Text"),
 ];
 
-/// The width of a button of the bar: two steps of the largest space token, as wide as the longest of the tool names takes. The
-/// button of `meldframe-ui-rune` is 72 wide, which makes a bar that would touch the right card at 1280 wide with the Activity
-/// tab open (the bar has to stay within 504 points there); the 36 point icon button of the design makes it 36. Until that
-/// control is in the kit the width is set here.
+/// The width of a button of the bar: two steps of the largest space token, as wide as the longest of the tool names takes, the
+/// same for each so the bar does not change width with the words. A bar of the kit's text buttons at their own widths and the
+/// spacing would be a different width for each name; this one is 495 points, inside the 504 the bar may take at 1280 wide with
+/// the Activity tab open; the 36 point icon button of the design would make it narrower.
 const BUTTON_WIDTH: f32 = 2.0 * space::S6;
 
 /// The width of the line between two groups of the bar, and of the border of the bar, in points.
