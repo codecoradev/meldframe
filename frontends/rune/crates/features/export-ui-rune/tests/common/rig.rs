@@ -117,3 +117,12 @@ pub fn all_text<S>(rt: &Runtime<S>) -> Vec<String> {
     out.push(rt.accessibility_json().to_string());
     out
 }
+
+/// The accessibility states of a node, each as a word (`"selected"` is not `"unselected"`).
+pub fn states(node: &serde_json::Value) -> Vec<String> {
+    node["states"].as_array().map_or(Vec::new(), |a| {
+        a.iter()
+            .filter_map(|s| s.as_str().map(String::from))
+            .collect()
+    })
+}

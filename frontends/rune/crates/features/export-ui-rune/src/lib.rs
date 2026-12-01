@@ -1,6 +1,8 @@
-//! The Export section of the Rune front end (E8.3.7): for the one selected frame, the scale of a PNG, Export as PNG, and the button
-//! that opens the dialog of the HTML. It is the Rune copy of `ExportSection` in `packages/web-export` and draws what `AppState` says
-//! (`export.target`, `export.png`, `limits`) and sends [`Out`]: the actions of the app layer (`SetScale`, `Export`, `OpenExport`).
+//! The Export section and dialog of the Rune front end (E8.3.7): for the one selected frame, the scale of a PNG, Export as PNG and the
+//! button that opens the dialog; and the view state of the dialog, with what the host does with each request ([`ExportUi::handle`]).
+//! It is the Rune copy of `packages/web-export` and draws what `AppState` says (`export`, `limits`) and sends [`Out`]: an action for
+//! the app layer, a change of the dialog's own view state ([`ExportUi`], held by the host), or a copy or a save that the host's
+//! platform services carry out (`meldframe-io-core`, rule L6). The dialog itself is drawn by the next slice.
 //!
 //! The crate holds no state of the product and no rule (U2). Which node can be exported, the scale, the plan (the file name, the size
 //! in pixels, the refusal for size and the largest scale that fits), the limit and the scales offered are the app layer's; the name of
@@ -9,13 +11,15 @@
 
 mod keys;
 mod section;
+mod ui;
 /// The words of the section: a scale, and the plan of a PNG in words.
 pub mod words;
 
 pub use section::{Props, section};
+pub use ui::{ExportUi, Io, Said, Shown, Tab, View};
 pub use words::{png_text, scale_id, scale_label};
 
-use meldframe_app_model::Action;
+use meldframe_app_model::{Action, ExportFormat};
 use std::rc::Rc;
 
 /// How the section hands a request to the host.
@@ -30,4 +34,16 @@ pub type Send<S> = Rc<dyn Fn(&mut S, Out)>;
 pub enum Out {
     /// An action for the app layer.
     Action(Action),
+    /// The tab of the dialog (view state).
+    Tab(Tab),
+    /// The file the HTML tab shows (view state).
+    Shown(Shown),
+    /// The style of the HTML: an action for the app layer, and the view starts again on the HTML file.
+    Format(ExportFormat),
+    /// Copy the file shown to the clipboard.
+    Copy,
+    /// Save the file shown through the file dialog.
+    Save,
+    /// Close the dialog and show the Activity tab of the right card.
+    Review,
 }
