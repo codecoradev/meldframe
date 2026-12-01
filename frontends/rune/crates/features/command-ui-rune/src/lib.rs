@@ -4,6 +4,10 @@
 //! from the key table, and the palette is the entries that `App::palette` gives for a query. A view here draws what it is given and
 //! reports what the person did through the handlers the shell passes.
 
+mod chip;
+mod palette;
+mod rows;
 mod sheet;
 
+pub use palette::{Handlers, Palette};
 pub use sheet::Sheet;
