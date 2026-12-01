@@ -1,7 +1,8 @@
 //! One `fetch` client for every REST call of the half (E8.4.2): every status an answer, not an
 //! error, so the app layer reads a refusal the same way it does from the native client. No token
 //! is attached: the request is same-origin and the browser sends the credential the page already
-//! has (a dev proxy adds the development token to what it forwards).
+//! has (a dev proxy adds the development token to what it forwards). A write says its body is
+//! JSON, which the proxy asks of every write.
 
 use crate::config::WebConfig;
 use meldframe_net_core::{Answer, Method, NoAnswer};
@@ -42,6 +43,12 @@ pub async fn call(
         });
         if let Some(text) = body {
             init.set_body(&JsValue::from_str(text));
+        }
+        if let Some(kind) = crate::proxy::content_type(method) {
+            let headers = js_sys::Object::new();
+            js_sys::Reflect::set(&headers, &"content-type".into(), &kind.into())
+                .map_err(|_| NoAnswer)?;
+            init.set_headers(&headers);
         }
         let url = format!("{}{path}", config.server);
         let window = web_sys::window().ok_or(NoAnswer)?;
