@@ -4,6 +4,7 @@
 mod common;
 
 use activity_ui_rune::{About, Message, PanelUi, Tone, message_for, refusal_words};
+use common::avoided::{self, holds};
 use common::*;
 use meldframe_app_model::{Action, ActivityOp, CheckpointsStatus, Event, RevertSkip};
 use meldframe_ui_rune::bound::{Colour, Theme, colour};
@@ -46,33 +47,6 @@ fn app_codes() -> Vec<String> {
     scan(read("app/meldframe-app/src/review/record.rs"), &["Err(\""]);
     scan(read("core/meldframe-activity/src/feed.rs"), &["ok_or(\""]);
     found.into_iter().collect()
-}
-
-/// The words of `GLOSSARY.md`'s `_Avoid_` lines that could come up in this panel's text: Workspace (team, organization, account), File
-/// (document), Actor (user, author), Lane and Run (session), Review (approval), Revert (rollback), Checkpoint (snapshot), Op (operation)
-/// and Mutation. Not here: `undo`, which the panel says of one's own batch (`One undo takes them back.`, as the glossary allows), and
-/// `request`, which the words for `key_reused` use for the server's request and not for an Op.
-const AVOIDED: [&str; 12] = [
-    "account",
-    "team",
-    "organization",
-    "document",
-    "user",
-    "author",
-    "session",
-    "approval",
-    "rollback",
-    "snapshot",
-    "operation",
-    "mutation",
-];
-
-/// Whether `words` holds `avoided`, or its plural, as a whole word (`steam` does not hold `team`).
-fn holds(words: &str, avoided: &str) -> bool {
-    words
-        .to_lowercase()
-        .split(|c: char| !c.is_alphabetic())
-        .any(|w| w == avoided || w.strip_suffix('s') == Some(avoided))
 }
 
 #[test]
@@ -123,11 +97,7 @@ fn no_word_of_a_refusal_or_of_why_create_is_off_is_one_that_the_glossary_avoids(
         all.extend(create_why_not(false, status));
     }
     assert!(all.len() > 30, "the scan found the words: {}", all.len());
-    for words in all {
-        for avoided in AVOIDED {
-            assert!(!holds(words, avoided), "{avoided} in {words:?}");
-        }
-    }
+    avoided::assert_none_avoided(all);
 }
 
 #[test]

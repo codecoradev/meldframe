@@ -46,8 +46,17 @@ impl PanelUi {
     }
 
     /// What the last request was about after `a` was sent: a checkpoint's request (Create, a confirmed revert or restore) or
-    /// anything else. A review goes back to the words of a review; other actions leave it as it was.
+    /// anything else. A review goes back to the words of a review; other actions leave it as it was. Asking to revert a batch also
+    /// opens the lane of its actor for good (as if the person had opened it), so that a lane that is open only by default, because
+    /// it was first, does not fold when another lane comes above it and take the Revert that the focus returns to out of the tree. No
+    /// other action pins a lane, and a Restore has no lane.
     pub fn sent(&mut self, a: &Action) {
+        if let Action::Activity {
+            op: ActivityOp::AskRevert { batch },
+        } = a
+        {
+            self.set_lane(&batch.actor, true);
+        }
         self.about = match a {
             Action::CreateCheckpoint { .. }
             | Action::Activity {

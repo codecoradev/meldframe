@@ -44,6 +44,10 @@ fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
         },
         |s: &mut Shown, out| {
             s.sent.push(format!("{out:?}"));
+            // The host tells the view state what was sent, as `Live` does.
+            if let Out::Action(a) = &out {
+                s.ui.sent(a);
+            }
             match &out {
                 Out::Lane { actor, open } => s.ui.set_lane(actor, *open),
                 // What `meldframe-app` does with the questions (its `confirm.rs` tests hold the rules): ask opens, an answer closes.

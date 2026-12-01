@@ -2,9 +2,11 @@
 // Each test file uses some of these.
 #![allow(dead_code)]
 
+pub mod avoided;
 pub mod fixtures;
 pub mod live;
 pub mod rig;
+pub mod states;
 #[allow(unused_imports)]
 pub use rig::*;
 

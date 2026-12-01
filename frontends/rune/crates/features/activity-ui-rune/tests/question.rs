@@ -283,6 +283,40 @@ fn a_lane_that_swaps_places_while_the_question_is_open_gives_the_focus_back_to_t
 }
 
 #[test]
+fn a_lane_swap_keeps_the_focus_return_when_the_person_never_opened_or_folded_a_lane() {
+    // The common case: no `set_lane`. Claude's lane is first, so open by default; the person asks to revert batch 3; another agent's lane
+    // comes above it, which would fold it by place and take the Revert out of the tree.
+    let mut rt = busy();
+    ask_revert(&mut rt);
+    update(&mut rt, |s| s.activity.lanes.swap(0, 1));
+    assert!(all_text(&rt).iter().any(|t| t == "Revert Batch 3?"));
+    key(&mut rt, Key::Escape);
+    rest(&mut rt);
+    assert!(rt.state.confirm.is_none(), "Escape cancelled the question");
+    let claude = path_in_card(&rt, "Batch 3", "revert").expect("claude's lane stayed open");
+    assert_eq!(focus_path(&rt), Some(claude), "back on claude's Revert");
+    assert_eq!(
+        focused(&rt).as_deref(),
+        Some(bk("revert", CLAUDE, "b3").as_str())
+    );
+}
+
+#[test]
+fn a_lane_the_person_never_opened_still_folds_when_it_stops_being_first_and_no_question_is_open() {
+    // The known limit, pinned as it is: the default of an untouched lane is by place; only an open question pins its lane.
+    let mut rt = busy();
+    assert!(
+        path_in_card(&rt, "Batch 3", "revert").is_some(),
+        "first, so open"
+    );
+    update(&mut rt, |s| s.activity.lanes.swap(0, 1));
+    assert!(
+        path_in_card(&rt, "Batch 3", "revert").is_none(),
+        "second and never opened: folded"
+    );
+}
+
+#[test]
 fn a_new_checkpoint_while_the_question_is_open_gives_the_focus_back_to_the_same_restore() {
     let mut rt = busy();
     let restore = in_card(&rt, "Before reverting claude's batch", "restore").expect("its Restore");

@@ -6,6 +6,7 @@
 
 mod common;
 
+use common::avoided::assert_none_avoided;
 use common::live::*;
 use common::*;
 use meldframe_app_model::{CheckpointKind, CheckpointRow, Confirm};
@@ -311,4 +312,22 @@ fn the_hostile_state_is_a_golden_in_both_themes_with_both_lanes_open() {
         };
         golden(&format!("hostile.{word}"), &rt);
     }
+}
+
+#[test]
+fn the_words_of_the_hostile_names_scenario_are_none_the_glossary_avoids() {
+    let mut rt = hostile();
+    for i in 0..2 {
+        let actor = rt.state.app.state().activity.lanes[i].actor.clone();
+        update_live(&mut rt, |s| s.ui.set_lane(&actor, true));
+    }
+    // The text, label and description of the tree, made of the panel's words and of the names the scenario gives (hostile names cut
+    // clean, "Hostile names.", "never shown"): none of them is an avoided word.
+    let words = common::avoided::visible_words(&rt);
+    assert!(
+        words.len() > 30,
+        "the scan found the words: {}",
+        words.len()
+    );
+    assert_none_avoided(words.iter().map(String::as_str));
 }
