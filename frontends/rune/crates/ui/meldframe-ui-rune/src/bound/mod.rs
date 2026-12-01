@@ -7,7 +7,7 @@ mod kit;
 mod scale;
 
 pub use colour::{TokenError, colour, effect, parse, resolve, shadow, try_colour, try_effect};
-pub use kit::{HAIRLINE, kit};
+pub use kit::{HAIRLINE, kit, shared_kit};
 pub use meldframe_ui::tokens::{
     Colour, Effect, Theme, duration, font_size, font_weight, opacity, radius, size, space, stroke,
 };

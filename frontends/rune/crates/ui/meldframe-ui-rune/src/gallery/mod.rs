@@ -6,12 +6,16 @@
 //! Hover, pressed and focus are the forced states of the kit (`State`), so a scene needs no pointer; a state a control has no
 //! meaning for (a field is never selected) is not a scene.
 
-use crate::bound::{self, Colour, Theme, colour, size, space};
-use crate::controls::{Button, Field, IconButton, State, Switch, Variant};
-use rune::{AppSpec, Cx, El, Env, Runtime, TextEdit, col, el};
+use crate::bound::Theme;
+use crate::controls::State;
+use rune::{AppSpec, Env, Runtime, TextEdit};
 use serde_json::{Value, json};
 use std::cell::Cell;
 use std::path::Path;
+
+mod scenes;
+
+use scenes::view;
 
 /// The size of the page of a scene, in points.
 pub const WINDOW: (f32, f32) = (360.0, 150.0);
@@ -28,13 +32,15 @@ pub enum Kind {
     Field,
     FieldError,
     Switch,
+    Tabs,
+    Tooltip,
     /// Four controls in a row, enabled and disabled, in the order Tab visits them (keyboard tests).
     Strip,
 }
 
 impl Kind {
     /// Every control of the goldens, in a stable order.
-    pub const ALL: [Kind; 9] = [
+    pub const ALL: [Kind; 11] = [
         Kind::Primary,
         Kind::Secondary,
         Kind::Destructive,
@@ -44,6 +50,8 @@ impl Kind {
         Kind::Field,
         Kind::FieldError,
         Kind::Switch,
+        Kind::Tabs,
+        Kind::Tooltip,
     ];
 
     pub const fn name(self) -> &'static str {
@@ -57,6 +65,8 @@ impl Kind {
             Kind::Field => "field",
             Kind::FieldError => "field-error",
             Kind::Switch => "switch",
+            Kind::Tabs => "tabs",
+            Kind::Tooltip => "tooltip",
             Kind::Strip => "strip",
         }
     }
@@ -71,6 +81,8 @@ impl Kind {
             Kind::Toggle | Kind::Icon | Kind::Switch => {
                 &[Default, Hover, Pressed, Focus, Disabled, Selected]
             }
+            Kind::Tabs => &[Default, Hover, Pressed, Focus, Disabled, Selected],
+            Kind::Tooltip => &[Default, Hover, Focus, Disabled],
             Kind::Field | Kind::FieldError | Kind::Strip => &[Default, Hover, Focus, Disabled],
         }
     }
@@ -118,7 +130,9 @@ pub struct Gallery {
     pub refuse: bool,
     /// Whether the switch is on (the app layer's answer, here the page's own).
     pub on: bool,
-    /// What the controls reported, in order: `press:<key>`, `toggle`, `commit:<text>` and `cancel`.
+    /// The id of the selected tab (the app layer's answer, here the page's own).
+    pub tab: String,
+    /// What the controls reported, in order: `press:<key>`, `toggle`, `select:<id>`, `commit:<text>` and `cancel`.
     pub log: Vec<String>,
 }
 
@@ -132,11 +146,12 @@ impl Gallery {
             value: FIELD_TEXT.to_owned(),
             refuse: false,
             on: six == Six::Selected,
+            tab: "design".to_owned(),
             log: Vec::new(),
         }
     }
 
-    fn forced(&self) -> State {
+    pub(super) fn forced(&self) -> State {
         match self.six {
             Six::Hover => State::Hover,
             Six::Pressed => State::Pressed,
@@ -145,120 +160,6 @@ impl Gallery {
             Six::Default | Six::Selected => State::Rest,
         }
     }
-}
-
-fn press(key: &'static str) -> impl Fn(&mut Gallery) + 'static {
-    move |g: &mut Gallery| g.log.push(format!("press:{key}"))
-}
-
-fn field(
-    g: &Gallery,
-    key: &'static str,
-    label: &'static str,
-    error: Option<&'static str>,
-) -> Field {
-    let f = Field::new(key, label, g.value.clone(), &g.edit)
-        .state(g.forced())
-        .on_edit(|g: &mut Gallery| &mut g.edit)
-        .on_commit(|g: &mut Gallery, _| {
-            g.log.push(format!("commit:{}", g.edit.text));
-            if !g.refuse {
-                g.value = g.edit.text.clone();
-            }
-        })
-        .on_cancel(|g: &mut Gallery, _| g.log.push("cancel".into()));
-    match error {
-        Some(e) => f.error(e),
-        None => f,
-    }
-}
-
-fn switch(key: &'static str, on: bool, state: State) -> Switch {
-    Switch::new(key, "Clip content", on)
-        .state(state)
-        .on_toggle(|g: &mut Gallery| {
-            g.on = !g.on;
-            g.log.push("toggle".into());
-        })
-}
-
-/// The view of a page: the control of the scene on the canvas colour, a step of space in.
-pub fn view(g: &Gallery, _: &mut Cx<Gallery>) -> El {
-    let k = bound::kit(g.theme);
-    let state = g.forced();
-    let selected = g.six == Six::Selected;
-    let body = match g.kind {
-        Kind::Primary => Button::new("subject", "Save")
-            .variant(Variant::Primary)
-            .state(state)
-            .on_press(press("subject"))
-            .build(&k),
-        Kind::Secondary => Button::new("subject", "Cancel")
-            .state(state)
-            .on_press(press("subject"))
-            .build(&k),
-        Kind::Destructive => Button::new("subject", "Revoke")
-            .variant(Variant::Destructive)
-            .state(state)
-            .on_press(press("subject"))
-            .build(&k),
-        Kind::Ghost => Button::new("subject", "Reset")
-            .variant(Variant::Ghost)
-            .state(state)
-            .on_press(press("subject"))
-            .build(&k),
-        Kind::Toggle => Button::new("subject", "Snap to grid")
-            .toggle(selected)
-            .state(state)
-            .on_press(press("subject"))
-            .build(&k),
-        Kind::Icon => IconButton::new("subject", "Search layers", k.glyph.search)
-            .pressed(selected)
-            .state(state)
-            .on_press(press("subject"))
-            .build(&k),
-        Kind::Field => field(g, "subject", "Width", None).build(&k),
-        Kind::FieldError => {
-            field(g, "subject", "Width", Some("Enter a number from 1 to 4096")).build(&k)
-        }
-        Kind::Switch => switch("subject", g.on, state).build(&k),
-        Kind::Strip => el_strip(g, &k),
-    };
-    col()
-        .key("page")
-        .w_full()
-        .h_full()
-        .fill(colour(g.theme, Colour::Canvas))
-        .padding(space::S4)
-        .items_start()
-        .child(el().w(size::SIDEBAR).child(body))
-}
-
-/// A button, a disabled button, a switch and a field: the order Tab visits is the order of the tree, and the disabled one is not
-/// visited.
-fn el_strip(g: &Gallery, k: &rune_kit::Kit) -> El {
-    col()
-        .gap(space::S2)
-        .child(
-            Button::new("first", "Save")
-                .variant(Variant::Primary)
-                .on_press(press("first"))
-                .build(k),
-        )
-        .child(
-            Button::new("off", "Cancel")
-                .disabled(true)
-                .on_press(press("off"))
-                .build(k),
-        )
-        .child(switch("switch", g.on, State::Rest).build(k))
-        .child(field(g, "field", "Width", None).build(k))
-        .child(
-            Button::new("last", "Revoke")
-                .variant(Variant::Destructive)
-                .on_press(press("last"))
-                .build(k),
-        )
 }
 
 /// The page headless at scale 1 with its first frames run.
