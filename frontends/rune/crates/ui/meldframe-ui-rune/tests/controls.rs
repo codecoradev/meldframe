@@ -75,9 +75,25 @@ fn element<'a>(dump: &'a Value, key: &str) -> &'a Value {
         .unwrap_or_else(|| panic!("no element {key}"))
 }
 
-/// The control: its hit area and the element that carries its name.
-fn pressable(dump: &Value) -> &Value {
-    element(dump, "subject")
+/// The element a control is pressed on, which is its hit area: the control itself, or for a field the box that routes a press to the
+/// editor inside it.
+fn pressable(kind: Kind, dump: &Value) -> &Value {
+    let key = if matches!(kind, Kind::Field | Kind::FieldError) {
+        "box"
+    } else {
+        "subject"
+    };
+    element(dump, key)
+}
+
+/// The element that carries the name of a control: the control itself, or for a field its editor.
+fn named(kind: Kind, dump: &Value) -> &Value {
+    let key = if matches!(kind, Kind::Field | Kind::FieldError) {
+        "input"
+    } else {
+        "subject"
+    };
+    element(dump, key)
 }
 
 #[test]
@@ -86,8 +102,7 @@ fn every_control_in_every_state_has_a_name_a_role_and_a_hit_area_of_24_or_more()
         for theme in Theme::ALL {
             for six in kind.states() {
                 let d = dump(&render(kind, *six, theme));
-                let hit = pressable(&d);
-                let name = hit;
+                let (hit, name) = (pressable(kind, &d), named(kind, &d));
                 let what = format!("{} {} {}", kind.name(), theme.name(), six.name());
                 assert!(
                     name["role"].as_str().is_some_and(|r| !r.is_empty()),
@@ -127,6 +142,7 @@ fn the_accessibility_tree_names_each_control_by_role_and_says_when_it_is_disable
         (Kind::Toggle, "button", "Snap to grid"),
         (Kind::Icon, "button", "Search layers"),
         (Kind::Switch, "switch", "Clip content"),
+        (Kind::Field, "text-input", "Width"),
     ] {
         let enabled = render(kind, Six::Default, Theme::Dark)
             .accessibility_json()
@@ -187,7 +203,7 @@ fn the_fills_of_a_button_are_the_roles_of_the_state_matrix_in_both_themes() {
                 let d = dump(&render(kind, six, theme));
                 let want = format!("{}ff", role.value(theme));
                 assert_eq!(
-                    pressable(&d)["fill"],
+                    pressable(kind, &d)["fill"],
                     want.as_str(),
                     "{} {} {}",
                     kind.name(),

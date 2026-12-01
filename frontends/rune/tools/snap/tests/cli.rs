@@ -291,3 +291,54 @@ fn a_zoomed_camera_scales_the_scene_and_not_the_handles() {
     assert_eq!(rect(&d, "handle-se")[2..], [8.0, 8.0]);
     std::fs::remove_dir_all(&dir).ok();
 }
+
+/// `--kit` renders one control of the Rune UI kit on a page of its own (E8.3.1): the same dump as the goldens of `meldframe-ui-rune`.
+#[test]
+fn a_control_of_the_kit_is_dumped_twice_with_the_same_bytes_and_a_wrong_scene_is_refused() {
+    let dir = scratch("kit");
+    let (a, b) = (dir.join("a.json"), dir.join("b.json"));
+    let args = |out: &Path| {
+        run(&[
+            "--kit",
+            "button-primary:hover:dark",
+            "--dump",
+            &out.display().to_string(),
+        ])
+    };
+    assert!(args(&a).status.success() && args(&b).status.success());
+    let (first, second) = (
+        std::fs::read(&a).expect("a dump"),
+        std::fs::read(&b).expect("a dump"),
+    );
+    assert!(first == second, "two runs give the same bytes");
+    let d: Value = serde_json::from_slice(&first).expect("json");
+    assert_eq!(d["format"], "meldframe-kit/1");
+    let button = element(&d, "subject");
+    assert_eq!(
+        (button["role"].as_str(), button["label"].as_str()),
+        (Some("button"), Some("Save"))
+    );
+    assert_eq!(button["fill"], "#1d4ed8ff", "hover is accent-hover");
+    // A state the control has no meaning for, an unknown control and a state with a script are refused (exit 2) with the words.
+    for (args, said) in [
+        (vec!["--kit", "field:selected:dark"], "has no state"),
+        (vec!["--kit", "dial:default:dark"], "no control"),
+        (vec!["--kit", "switch:on:dark"], "has no state"),
+        (
+            vec!["--kit", "switch:default"],
+            "is not <control>:<state>:<theme>",
+        ),
+        (
+            vec!["--kit", "switch:default:dark", "fixture"],
+            "takes no state",
+        ),
+    ] {
+        let o = run(&args);
+        assert_eq!(o.status.code(), Some(2), "{args:?}");
+        assert!(
+            String::from_utf8_lossy(&o.stderr).contains(said),
+            "{args:?}: {}",
+            String::from_utf8_lossy(&o.stderr)
+        );
+    }
+}

@@ -5,13 +5,21 @@
 //! ```text
 //! meldframe-snap <state> [--script FILE] [--dump FILE|-] [--png FILE] [--scenes DIR]
 //! meldframe-snap --list [--scenes DIR]
+//! meldframe-snap --kit <control>:<state>:<theme> [--dump FILE|-] [--png FILE]
 //! ```
 //!
 //! Run it from `frontends/rune/` with `cargo run --locked -p meldframe-snap -- selected --dump out.json`. With neither `--dump` nor
 //! `--png` the dump goes to standard output. Exit codes: 0 done; 1 the PNG could not be rendered (the dump was written first);
 //! 2 a state, a script or an argument that is not right (the message says which).
 //!
+//! `--kit` renders one control of the Rune UI kit (E8.3.1) in one state and theme on a page of its own, such as
+//! `button-primary:hover:dark`, `field-error:focus:light` or `switch:selected:dark`, with the same two outputs: the dump is the
+//! document of the goldens of `meldframe-ui-rune` (`meldframe-kit/1`: the elements with their fill, border and ink, and the
+//! accessibility tree), the PNG is Rune's headless render of the page. A state a control has no meaning for is refused (exit 2) with
+//! the ones it has.
+//!
 //! # A state
+//!
 //!
 //! A state is the file `<name>.json` of the scenes directory (`tools/snap/scenes`, or `--scenes`): `{"nodes": [...], "steps":
 //! [...]}`, the nodes as the protocol reads them and the steps optional. The window opens on those nodes as a connected file;
@@ -66,6 +74,7 @@ mod scene;
 mod script;
 
 use meldframe_desktop::{State, headless};
+use meldframe_ui_rune::gallery;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -76,6 +85,7 @@ struct Args {
     script: Option<PathBuf>,
     dump: Option<String>,
     png: Option<PathBuf>,
+    kit: Option<String>,
     list: bool,
 }
 
@@ -89,6 +99,7 @@ fn parse(argv: impl Iterator<Item = String>) -> Result<Args, String> {
             "--script" => args.script = Some(value("--script")?.into()),
             "--dump" => args.dump = Some(value("--dump")?),
             "--png" => args.png = Some(value("--png")?.into()),
+            "--kit" => args.kit = Some(value("--kit")?),
             "--list" => args.list = true,
             flag if flag.starts_with("--") => return Err(format!("unknown option {flag}")),
             name if args.state.is_none() => args.state = Some(name.to_owned()),
@@ -107,7 +118,35 @@ fn replayed(scene: &scene::Scene, extra: &[script::Step]) -> Result<rune::Runtim
     Ok(rt)
 }
 
+/// One control of the kit: the dump and, with `--png`, the render.
+fn run_kit(id: &str, args: &Args) -> Result<ExitCode, String> {
+    let page = gallery::parse(id)?;
+    let text = dump::text(&gallery::dump(&gallery::runtime(gallery::parse(id)?)));
+    match args.dump.as_deref() {
+        Some("-") => print!("{text}"),
+        Some(path) => std::fs::write(path, &text).map_err(|e| format!("{path}: {e}"))?,
+        None if args.png.is_none() => print!("{text}"),
+        None => {}
+    }
+    let Some(png) = &args.png else {
+        return Ok(ExitCode::SUCCESS);
+    };
+    match gallery::snap(&page, png) {
+        Ok(()) => Ok(ExitCode::SUCCESS),
+        Err(e) => {
+            eprintln!("the PNG was not rendered: {e}");
+            Ok(ExitCode::from(1))
+        }
+    }
+}
+
 fn run(args: Args) -> Result<ExitCode, String> {
+    if let Some(id) = &args.kit {
+        if args.state.is_some() || args.script.is_some() {
+            return Err("--kit takes no state and no script".into());
+        }
+        return run_kit(id, &args);
+    }
     let dir = args
         .scenes
         .clone()
