@@ -1,0 +1,2819 @@
+{
+  "scene": "rect",
+  "themes": {
+    "dark": {
+      "a11y": {
+        "bounds": [
+          0.0,
+          0.0,
+          288.0,
+          1400.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              288.0,
+              310.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  0.0,
+                  0.0,
+                  288.0,
+                  72.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      16.0,
+                      16.0,
+                      256.0,
+                      56.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          16.0,
+                          40.0,
+                          256.0,
+                          32.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              16.0,
+                              40.0,
+                              244.0,
+                              32.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "click",
+                                  "focus",
+                                  "set-value",
+                                  "replace-selected-text",
+                                  "set-text-selection"
+                                ],
+                                "bounds": [
+                                  28.0,
+                                  47.5,
+                                  232.0,
+                                  17.0
+                                ],
+                                "key": "input",
+                                "name": "Name",
+                                "role": "text-input",
+                                "selection": [
+                                  1,
+                                  3,
+                                  1,
+                                  3
+                                ],
+                                "value": "Box"
+                              }
+                            ],
+                            "key": "value",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "box",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "prop-name",
+                    "name": "Name",
+                    "role": "group"
+                  }
+                ],
+                "key": "header",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  0.0,
+                  72.0,
+                  288.0,
+                  119.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      16.0,
+                      88.0,
+                      256.0,
+                      19.0
+                    ],
+                    "key": "title",
+                    "name": "Position",
+                    "role": "heading"
+                  },
+                  {
+                    "bounds": [
+                      16.0,
+                      119.0,
+                      256.0,
+                      56.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          16.0,
+                          119.0,
+                          124.0,
+                          56.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              16.0,
+                              143.0,
+                              124.0,
+                              32.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  16.0,
+                                  143.0,
+                                  112.0,
+                                  32.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "set-value",
+                                      "replace-selected-text",
+                                      "set-text-selection"
+                                    ],
+                                    "bounds": [
+                                      28.0,
+                                      150.5,
+                                      100.0,
+                                      17.0
+                                    ],
+                                    "key": "input",
+                                    "name": "X",
+                                    "role": "text-input",
+                                    "selection": [
+                                      1,
+                                      4,
+                                      1,
+                                      4
+                                    ],
+                                    "value": "10.5"
+                                  }
+                                ],
+                                "key": "value",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "box",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "prop-x",
+                        "name": "X",
+                        "role": "group"
+                      },
+                      {
+                        "bounds": [
+                          148.0,
+                          119.0,
+                          124.0,
+                          56.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              148.0,
+                              143.0,
+                              124.0,
+                              32.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  148.0,
+                                  143.0,
+                                  112.0,
+                                  32.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "set-value",
+                                      "replace-selected-text",
+                                      "set-text-selection"
+                                    ],
+                                    "bounds": [
+                                      160.0,
+                                      150.5,
+                                      100.0,
+                                      17.0
+                                    ],
+                                    "key": "input",
+                                    "name": "Y",
+                                    "role": "text-input",
+                                    "selection": [
+                                      1,
+                                      2,
+                                      1,
+                                      2
+                                    ],
+                                    "value": "20"
+                                  }
+                                ],
+                                "key": "value",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "box",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "prop-y",
+                        "name": "Y",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "position-fields",
+                    "role": "group"
+                  }
+                ],
+                "key": "section-position",
+                "name": "Position",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  0.0,
+                  191.0,
+                  288.0,
+                  119.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      16.0,
+                      207.0,
+                      256.0,
+                      19.0
+                    ],
+                    "key": "title",
+                    "name": "Size",
+                    "role": "heading"
+                  },
+                  {
+                    "bounds": [
+                      16.0,
+                      238.0,
+                      256.0,
+                      56.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          16.0,
+                          238.0,
+                          124.0,
+                          56.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              16.0,
+                              262.0,
+                              124.0,
+                              32.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  16.0,
+                                  262.0,
+                                  112.0,
+                                  32.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "set-value",
+                                      "replace-selected-text",
+                                      "set-text-selection"
+                                    ],
+                                    "bounds": [
+                                      28.0,
+                                      269.5,
+                                      100.0,
+                                      17.0
+                                    ],
+                                    "key": "input",
+                                    "name": "Width",
+                                    "role": "text-input",
+                                    "selection": [
+                                      1,
+                                      3,
+                                      1,
+                                      3
+                                    ],
+                                    "value": "100"
+                                  }
+                                ],
+                                "key": "value",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "box",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "prop-w",
+                        "name": "Width",
+                        "role": "group"
+                      },
+                      {
+                        "bounds": [
+                          148.0,
+                          238.0,
+                          124.0,
+                          56.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              148.0,
+                              262.0,
+                              124.0,
+                              32.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  148.0,
+                                  262.0,
+                                  112.0,
+                                  32.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "set-value",
+                                      "replace-selected-text",
+                                      "set-text-selection"
+                                    ],
+                                    "bounds": [
+                                      160.0,
+                                      269.5,
+                                      100.0,
+                                      17.0
+                                    ],
+                                    "key": "input",
+                                    "name": "Height",
+                                    "role": "text-input",
+                                    "selection": [
+                                      1,
+                                      5,
+                                      1,
+                                      5
+                                    ],
+                                    "value": "50.26"
+                                  }
+                                ],
+                                "key": "value",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "box",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "prop-h",
+                        "name": "Height",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "size-fields",
+                    "role": "group"
+                  }
+                ],
+                "key": "section-size",
+                "name": "Size",
+                "role": "group"
+              }
+            ],
+            "key": "properties",
+            "name": "Properties",
+            "role": "group"
+          },
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "role": "status",
+            "states": [
+              "live-polite"
+            ]
+          }
+        ],
+        "role": "window"
+      },
+      "elements": [
+        {
+          "border": null,
+          "description": null,
+          "fill": "#1e1e21ff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": null,
+          "path": "#0",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            1400.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": "#2a2a2eff",
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "properties",
+          "label": "Properties",
+          "opacity": 1.0,
+          "parent": 0,
+          "path": "#0/properties",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            310.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "header",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 1,
+          "path": "#0/properties/header",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            72.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "prop-name",
+          "label": "Name",
+          "opacity": 1.0,
+          "parent": 2,
+          "path": "#0/properties/header/prop-name",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            16.0,
+            256.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "label",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 3,
+          "path": "#0/properties/header/prop-name/label",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            16.0,
+            256.0,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": "text",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 4,
+          "path": "#0/properties/header/prop-name/label/text",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            16.0,
+            33.61,
+            16.0
+          ],
+          "role": "text",
+          "text": "Name"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#26262aff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 3,
+          "path": "#0/properties/header/prop-name/box",
+          "radius": 8.0,
+          "rect": [
+            16.0,
+            40.0,
+            256.0,
+            32.0
+          ],
+          "role": "textbox",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "value",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 6,
+          "path": "#0/properties/header/prop-name/box/value",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            40.0,
+            244.0,
+            32.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 7,
+          "path": "#0/properties/header/prop-name/box/value/#0",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            56.0,
+            6.0,
+            0.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": true,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": "input",
+          "label": "Name",
+          "opacity": 1.0,
+          "parent": 7,
+          "path": "#0/properties/header/prop-name/box/value/input",
+          "radius": 0.0,
+          "rect": [
+            28.0,
+            47.5,
+            232.0,
+            17.0
+          ],
+          "role": "textbox",
+          "text": "Box"
+        },
+        {
+          "border": "#2a2a2eff",
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "section-position",
+          "label": "Position",
+          "opacity": 1.0,
+          "parent": 1,
+          "path": "#0/properties/section-position",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            72.0,
+            288.0,
+            119.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#f4f4f5ff",
+          "key": "title",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 10,
+          "path": "#0/properties/section-position/title",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            88.0,
+            256.0,
+            19.0
+          ],
+          "role": "heading",
+          "text": "Position"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "position-fields",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 10,
+          "path": "#0/properties/section-position/position-fields",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            119.0,
+            256.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "prop-x",
+          "label": "X",
+          "opacity": 1.0,
+          "parent": 12,
+          "path": "#0/properties/section-position/position-fields/prop-x",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            119.0,
+            124.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "label",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 13,
+          "path": "#0/properties/section-position/position-fields/prop-x/label",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            119.0,
+            124.0,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": "text",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 14,
+          "path": "#0/properties/section-position/position-fields/prop-x/label/text",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            119.0,
+            8.42,
+            16.0
+          ],
+          "role": "text",
+          "text": "X"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#26262aff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 13,
+          "path": "#0/properties/section-position/position-fields/prop-x/box",
+          "radius": 8.0,
+          "rect": [
+            16.0,
+            143.0,
+            124.0,
+            32.0
+          ],
+          "role": "textbox",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "value",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 16,
+          "path": "#0/properties/section-position/position-fields/prop-x/box/value",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            143.0,
+            112.0,
+            32.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 17,
+          "path": "#0/properties/section-position/position-fields/prop-x/box/value/#0",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            159.0,
+            6.0,
+            0.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": true,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": "input",
+          "label": "X",
+          "opacity": 1.0,
+          "parent": 17,
+          "path": "#0/properties/section-position/position-fields/prop-x/box/value/input",
+          "radius": 0.0,
+          "rect": [
+            28.0,
+            150.5,
+            100.0,
+            17.0
+          ],
+          "role": "textbox",
+          "text": "10.5"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "prop-y",
+          "label": "Y",
+          "opacity": 1.0,
+          "parent": 12,
+          "path": "#0/properties/section-position/position-fields/prop-y",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            119.0,
+            124.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "label",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 20,
+          "path": "#0/properties/section-position/position-fields/prop-y/label",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            119.0,
+            124.0,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": "text",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 21,
+          "path": "#0/properties/section-position/position-fields/prop-y/label/text",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            119.0,
+            8.36,
+            16.0
+          ],
+          "role": "text",
+          "text": "Y"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#26262aff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 20,
+          "path": "#0/properties/section-position/position-fields/prop-y/box",
+          "radius": 8.0,
+          "rect": [
+            148.0,
+            143.0,
+            124.0,
+            32.0
+          ],
+          "role": "textbox",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "value",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 23,
+          "path": "#0/properties/section-position/position-fields/prop-y/box/value",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            143.0,
+            112.0,
+            32.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 24,
+          "path": "#0/properties/section-position/position-fields/prop-y/box/value/#0",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            159.0,
+            6.0,
+            0.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": true,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": "input",
+          "label": "Y",
+          "opacity": 1.0,
+          "parent": 24,
+          "path": "#0/properties/section-position/position-fields/prop-y/box/value/input",
+          "radius": 0.0,
+          "rect": [
+            160.0,
+            150.5,
+            100.0,
+            17.0
+          ],
+          "role": "textbox",
+          "text": "20"
+        },
+        {
+          "border": "#2a2a2eff",
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "section-size",
+          "label": "Size",
+          "opacity": 1.0,
+          "parent": 1,
+          "path": "#0/properties/section-size",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            191.0,
+            288.0,
+            119.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#f4f4f5ff",
+          "key": "title",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 27,
+          "path": "#0/properties/section-size/title",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            207.0,
+            256.0,
+            19.0
+          ],
+          "role": "heading",
+          "text": "Size"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "size-fields",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 27,
+          "path": "#0/properties/section-size/size-fields",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            238.0,
+            256.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "prop-w",
+          "label": "Width",
+          "opacity": 1.0,
+          "parent": 29,
+          "path": "#0/properties/section-size/size-fields/prop-w",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            238.0,
+            124.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "label",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 30,
+          "path": "#0/properties/section-size/size-fields/prop-w/label",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            238.0,
+            124.0,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": "text",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 31,
+          "path": "#0/properties/section-size/size-fields/prop-w/label/text",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            238.0,
+            33.97,
+            16.0
+          ],
+          "role": "text",
+          "text": "Width"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#26262aff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 30,
+          "path": "#0/properties/section-size/size-fields/prop-w/box",
+          "radius": 8.0,
+          "rect": [
+            16.0,
+            262.0,
+            124.0,
+            32.0
+          ],
+          "role": "textbox",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "value",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 33,
+          "path": "#0/properties/section-size/size-fields/prop-w/box/value",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            262.0,
+            112.0,
+            32.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 34,
+          "path": "#0/properties/section-size/size-fields/prop-w/box/value/#0",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            278.0,
+            6.0,
+            0.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": true,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": "input",
+          "label": "Width",
+          "opacity": 1.0,
+          "parent": 34,
+          "path": "#0/properties/section-size/size-fields/prop-w/box/value/input",
+          "radius": 0.0,
+          "rect": [
+            28.0,
+            269.5,
+            100.0,
+            17.0
+          ],
+          "role": "textbox",
+          "text": "100"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "prop-h",
+          "label": "Height",
+          "opacity": 1.0,
+          "parent": 29,
+          "path": "#0/properties/section-size/size-fields/prop-h",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            238.0,
+            124.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "label",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 37,
+          "path": "#0/properties/section-size/size-fields/prop-h/label",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            238.0,
+            124.0,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": "text",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 38,
+          "path": "#0/properties/section-size/size-fields/prop-h/label/text",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            238.0,
+            37.75,
+            16.0
+          ],
+          "role": "text",
+          "text": "Height"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#26262aff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 37,
+          "path": "#0/properties/section-size/size-fields/prop-h/box",
+          "radius": 8.0,
+          "rect": [
+            148.0,
+            262.0,
+            124.0,
+            32.0
+          ],
+          "role": "textbox",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "value",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 40,
+          "path": "#0/properties/section-size/size-fields/prop-h/box/value",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            262.0,
+            112.0,
+            32.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 41,
+          "path": "#0/properties/section-size/size-fields/prop-h/box/value/#0",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            278.0,
+            6.0,
+            0.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": true,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": "input",
+          "label": "Height",
+          "opacity": 1.0,
+          "parent": 41,
+          "path": "#0/properties/section-size/size-fields/prop-h/box/value/input",
+          "radius": 0.0,
+          "rect": [
+            160.0,
+            269.5,
+            100.0,
+            17.0
+          ],
+          "role": "textbox",
+          "text": "50.26"
+        }
+      ],
+      "format": "meldframe-properties/1",
+      "window": [
+        288.0,
+        1400.0
+      ]
+    },
+    "light": {
+      "a11y": {
+        "bounds": [
+          0.0,
+          0.0,
+          288.0,
+          1400.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              288.0,
+              310.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  0.0,
+                  0.0,
+                  288.0,
+                  72.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      16.0,
+                      16.0,
+                      256.0,
+                      56.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          16.0,
+                          40.0,
+                          256.0,
+                          32.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              16.0,
+                              40.0,
+                              244.0,
+                              32.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "click",
+                                  "focus",
+                                  "set-value",
+                                  "replace-selected-text",
+                                  "set-text-selection"
+                                ],
+                                "bounds": [
+                                  28.0,
+                                  47.5,
+                                  232.0,
+                                  17.0
+                                ],
+                                "key": "input",
+                                "name": "Name",
+                                "role": "text-input",
+                                "selection": [
+                                  1,
+                                  3,
+                                  1,
+                                  3
+                                ],
+                                "value": "Box"
+                              }
+                            ],
+                            "key": "value",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "box",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "prop-name",
+                    "name": "Name",
+                    "role": "group"
+                  }
+                ],
+                "key": "header",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  0.0,
+                  72.0,
+                  288.0,
+                  119.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      16.0,
+                      88.0,
+                      256.0,
+                      19.0
+                    ],
+                    "key": "title",
+                    "name": "Position",
+                    "role": "heading"
+                  },
+                  {
+                    "bounds": [
+                      16.0,
+                      119.0,
+                      256.0,
+                      56.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          16.0,
+                          119.0,
+                          124.0,
+                          56.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              16.0,
+                              143.0,
+                              124.0,
+                              32.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  16.0,
+                                  143.0,
+                                  112.0,
+                                  32.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "set-value",
+                                      "replace-selected-text",
+                                      "set-text-selection"
+                                    ],
+                                    "bounds": [
+                                      28.0,
+                                      150.5,
+                                      100.0,
+                                      17.0
+                                    ],
+                                    "key": "input",
+                                    "name": "X",
+                                    "role": "text-input",
+                                    "selection": [
+                                      1,
+                                      4,
+                                      1,
+                                      4
+                                    ],
+                                    "value": "10.5"
+                                  }
+                                ],
+                                "key": "value",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "box",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "prop-x",
+                        "name": "X",
+                        "role": "group"
+                      },
+                      {
+                        "bounds": [
+                          148.0,
+                          119.0,
+                          124.0,
+                          56.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              148.0,
+                              143.0,
+                              124.0,
+                              32.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  148.0,
+                                  143.0,
+                                  112.0,
+                                  32.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "set-value",
+                                      "replace-selected-text",
+                                      "set-text-selection"
+                                    ],
+                                    "bounds": [
+                                      160.0,
+                                      150.5,
+                                      100.0,
+                                      17.0
+                                    ],
+                                    "key": "input",
+                                    "name": "Y",
+                                    "role": "text-input",
+                                    "selection": [
+                                      1,
+                                      2,
+                                      1,
+                                      2
+                                    ],
+                                    "value": "20"
+                                  }
+                                ],
+                                "key": "value",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "box",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "prop-y",
+                        "name": "Y",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "position-fields",
+                    "role": "group"
+                  }
+                ],
+                "key": "section-position",
+                "name": "Position",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  0.0,
+                  191.0,
+                  288.0,
+                  119.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      16.0,
+                      207.0,
+                      256.0,
+                      19.0
+                    ],
+                    "key": "title",
+                    "name": "Size",
+                    "role": "heading"
+                  },
+                  {
+                    "bounds": [
+                      16.0,
+                      238.0,
+                      256.0,
+                      56.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          16.0,
+                          238.0,
+                          124.0,
+                          56.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              16.0,
+                              262.0,
+                              124.0,
+                              32.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  16.0,
+                                  262.0,
+                                  112.0,
+                                  32.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "set-value",
+                                      "replace-selected-text",
+                                      "set-text-selection"
+                                    ],
+                                    "bounds": [
+                                      28.0,
+                                      269.5,
+                                      100.0,
+                                      17.0
+                                    ],
+                                    "key": "input",
+                                    "name": "Width",
+                                    "role": "text-input",
+                                    "selection": [
+                                      1,
+                                      3,
+                                      1,
+                                      3
+                                    ],
+                                    "value": "100"
+                                  }
+                                ],
+                                "key": "value",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "box",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "prop-w",
+                        "name": "Width",
+                        "role": "group"
+                      },
+                      {
+                        "bounds": [
+                          148.0,
+                          238.0,
+                          124.0,
+                          56.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              148.0,
+                              262.0,
+                              124.0,
+                              32.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  148.0,
+                                  262.0,
+                                  112.0,
+                                  32.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "set-value",
+                                      "replace-selected-text",
+                                      "set-text-selection"
+                                    ],
+                                    "bounds": [
+                                      160.0,
+                                      269.5,
+                                      100.0,
+                                      17.0
+                                    ],
+                                    "key": "input",
+                                    "name": "Height",
+                                    "role": "text-input",
+                                    "selection": [
+                                      1,
+                                      5,
+                                      1,
+                                      5
+                                    ],
+                                    "value": "50.26"
+                                  }
+                                ],
+                                "key": "value",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "box",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "prop-h",
+                        "name": "Height",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "size-fields",
+                    "role": "group"
+                  }
+                ],
+                "key": "section-size",
+                "name": "Size",
+                "role": "group"
+              }
+            ],
+            "key": "properties",
+            "name": "Properties",
+            "role": "group"
+          },
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "role": "status",
+            "states": [
+              "live-polite"
+            ]
+          }
+        ],
+        "role": "window"
+      },
+      "elements": [
+        {
+          "border": null,
+          "description": null,
+          "fill": "#ffffffff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": null,
+          "path": "#0",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            1400.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": "#ececefff",
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "properties",
+          "label": "Properties",
+          "opacity": 1.0,
+          "parent": 0,
+          "path": "#0/properties",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            310.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "header",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 1,
+          "path": "#0/properties/header",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            72.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "prop-name",
+          "label": "Name",
+          "opacity": 1.0,
+          "parent": 2,
+          "path": "#0/properties/header/prop-name",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            16.0,
+            256.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "label",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 3,
+          "path": "#0/properties/header/prop-name/label",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            16.0,
+            256.0,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": "text",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 4,
+          "path": "#0/properties/header/prop-name/label/text",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            16.0,
+            33.61,
+            16.0
+          ],
+          "role": "text",
+          "text": "Name"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#f4f4f5ff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 3,
+          "path": "#0/properties/header/prop-name/box",
+          "radius": 8.0,
+          "rect": [
+            16.0,
+            40.0,
+            256.0,
+            32.0
+          ],
+          "role": "textbox",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "value",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 6,
+          "path": "#0/properties/header/prop-name/box/value",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            40.0,
+            244.0,
+            32.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 7,
+          "path": "#0/properties/header/prop-name/box/value/#0",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            56.0,
+            6.0,
+            0.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": true,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": "input",
+          "label": "Name",
+          "opacity": 1.0,
+          "parent": 7,
+          "path": "#0/properties/header/prop-name/box/value/input",
+          "radius": 0.0,
+          "rect": [
+            28.0,
+            47.5,
+            232.0,
+            17.0
+          ],
+          "role": "textbox",
+          "text": "Box"
+        },
+        {
+          "border": "#ececefff",
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "section-position",
+          "label": "Position",
+          "opacity": 1.0,
+          "parent": 1,
+          "path": "#0/properties/section-position",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            72.0,
+            288.0,
+            119.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#09090bff",
+          "key": "title",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 10,
+          "path": "#0/properties/section-position/title",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            88.0,
+            256.0,
+            19.0
+          ],
+          "role": "heading",
+          "text": "Position"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "position-fields",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 10,
+          "path": "#0/properties/section-position/position-fields",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            119.0,
+            256.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "prop-x",
+          "label": "X",
+          "opacity": 1.0,
+          "parent": 12,
+          "path": "#0/properties/section-position/position-fields/prop-x",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            119.0,
+            124.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "label",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 13,
+          "path": "#0/properties/section-position/position-fields/prop-x/label",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            119.0,
+            124.0,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": "text",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 14,
+          "path": "#0/properties/section-position/position-fields/prop-x/label/text",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            119.0,
+            8.42,
+            16.0
+          ],
+          "role": "text",
+          "text": "X"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#f4f4f5ff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 13,
+          "path": "#0/properties/section-position/position-fields/prop-x/box",
+          "radius": 8.0,
+          "rect": [
+            16.0,
+            143.0,
+            124.0,
+            32.0
+          ],
+          "role": "textbox",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "value",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 16,
+          "path": "#0/properties/section-position/position-fields/prop-x/box/value",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            143.0,
+            112.0,
+            32.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 17,
+          "path": "#0/properties/section-position/position-fields/prop-x/box/value/#0",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            159.0,
+            6.0,
+            0.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": true,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": "input",
+          "label": "X",
+          "opacity": 1.0,
+          "parent": 17,
+          "path": "#0/properties/section-position/position-fields/prop-x/box/value/input",
+          "radius": 0.0,
+          "rect": [
+            28.0,
+            150.5,
+            100.0,
+            17.0
+          ],
+          "role": "textbox",
+          "text": "10.5"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "prop-y",
+          "label": "Y",
+          "opacity": 1.0,
+          "parent": 12,
+          "path": "#0/properties/section-position/position-fields/prop-y",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            119.0,
+            124.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "label",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 20,
+          "path": "#0/properties/section-position/position-fields/prop-y/label",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            119.0,
+            124.0,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": "text",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 21,
+          "path": "#0/properties/section-position/position-fields/prop-y/label/text",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            119.0,
+            8.36,
+            16.0
+          ],
+          "role": "text",
+          "text": "Y"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#f4f4f5ff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 20,
+          "path": "#0/properties/section-position/position-fields/prop-y/box",
+          "radius": 8.0,
+          "rect": [
+            148.0,
+            143.0,
+            124.0,
+            32.0
+          ],
+          "role": "textbox",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "value",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 23,
+          "path": "#0/properties/section-position/position-fields/prop-y/box/value",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            143.0,
+            112.0,
+            32.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 24,
+          "path": "#0/properties/section-position/position-fields/prop-y/box/value/#0",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            159.0,
+            6.0,
+            0.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": true,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": "input",
+          "label": "Y",
+          "opacity": 1.0,
+          "parent": 24,
+          "path": "#0/properties/section-position/position-fields/prop-y/box/value/input",
+          "radius": 0.0,
+          "rect": [
+            160.0,
+            150.5,
+            100.0,
+            17.0
+          ],
+          "role": "textbox",
+          "text": "20"
+        },
+        {
+          "border": "#ececefff",
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "section-size",
+          "label": "Size",
+          "opacity": 1.0,
+          "parent": 1,
+          "path": "#0/properties/section-size",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            191.0,
+            288.0,
+            119.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#09090bff",
+          "key": "title",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 27,
+          "path": "#0/properties/section-size/title",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            207.0,
+            256.0,
+            19.0
+          ],
+          "role": "heading",
+          "text": "Size"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "size-fields",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 27,
+          "path": "#0/properties/section-size/size-fields",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            238.0,
+            256.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "prop-w",
+          "label": "Width",
+          "opacity": 1.0,
+          "parent": 29,
+          "path": "#0/properties/section-size/size-fields/prop-w",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            238.0,
+            124.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "label",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 30,
+          "path": "#0/properties/section-size/size-fields/prop-w/label",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            238.0,
+            124.0,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": "text",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 31,
+          "path": "#0/properties/section-size/size-fields/prop-w/label/text",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            238.0,
+            33.97,
+            16.0
+          ],
+          "role": "text",
+          "text": "Width"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#f4f4f5ff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 30,
+          "path": "#0/properties/section-size/size-fields/prop-w/box",
+          "radius": 8.0,
+          "rect": [
+            16.0,
+            262.0,
+            124.0,
+            32.0
+          ],
+          "role": "textbox",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "value",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 33,
+          "path": "#0/properties/section-size/size-fields/prop-w/box/value",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            262.0,
+            112.0,
+            32.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 34,
+          "path": "#0/properties/section-size/size-fields/prop-w/box/value/#0",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            278.0,
+            6.0,
+            0.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": true,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": "input",
+          "label": "Width",
+          "opacity": 1.0,
+          "parent": 34,
+          "path": "#0/properties/section-size/size-fields/prop-w/box/value/input",
+          "radius": 0.0,
+          "rect": [
+            28.0,
+            269.5,
+            100.0,
+            17.0
+          ],
+          "role": "textbox",
+          "text": "100"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "prop-h",
+          "label": "Height",
+          "opacity": 1.0,
+          "parent": 29,
+          "path": "#0/properties/section-size/size-fields/prop-h",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            238.0,
+            124.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "label",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 37,
+          "path": "#0/properties/section-size/size-fields/prop-h/label",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            238.0,
+            124.0,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": "text",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 38,
+          "path": "#0/properties/section-size/size-fields/prop-h/label/text",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            238.0,
+            37.75,
+            16.0
+          ],
+          "role": "text",
+          "text": "Height"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#f4f4f5ff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 37,
+          "path": "#0/properties/section-size/size-fields/prop-h/box",
+          "radius": 8.0,
+          "rect": [
+            148.0,
+            262.0,
+            124.0,
+            32.0
+          ],
+          "role": "textbox",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "value",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 40,
+          "path": "#0/properties/section-size/size-fields/prop-h/box/value",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            262.0,
+            112.0,
+            32.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 41,
+          "path": "#0/properties/section-size/size-fields/prop-h/box/value/#0",
+          "radius": 0.0,
+          "rect": [
+            148.0,
+            278.0,
+            6.0,
+            0.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": true,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": "input",
+          "label": "Height",
+          "opacity": 1.0,
+          "parent": 41,
+          "path": "#0/properties/section-size/size-fields/prop-h/box/value/input",
+          "radius": 0.0,
+          "rect": [
+            160.0,
+            269.5,
+            100.0,
+            17.0
+          ],
+          "role": "textbox",
+          "text": "50.26"
+        }
+      ],
+      "format": "meldframe-properties/1",
+      "window": [
+        288.0,
+        1400.0
+      ]
+    }
+  }
+}
