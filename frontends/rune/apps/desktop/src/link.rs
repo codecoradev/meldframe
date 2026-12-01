@@ -22,6 +22,7 @@ impl State {
             .expect("an empty file loads");
         State {
             file: Some(config.file.clone()),
+            actor: config.actor.clone(),
             config: Some(config),
             ..State::of(app)
         }
