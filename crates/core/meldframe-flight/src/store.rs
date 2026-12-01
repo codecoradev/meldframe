@@ -42,15 +42,27 @@ impl RunId {
 }
 
 /// True for the names a run's files may have: lowercase letters, digits, `-`, `_` and one `.`, at most 32 bytes, no
-/// separator and no `..`. A store must refuse any other name, so that no name can leave the run's directory.
+/// separator, no `..` and no name that Windows reserves (`con`, `nul`, ...). A store must refuse any other name, so that
+/// no name can leave the run's directory.
 pub fn valid_file_name(name: &str) -> bool {
-    !name.is_empty()
+    !reserved_on_windows(name)
+        && !name.is_empty()
         && name.len() <= 32
         && name.matches('.').count() <= 1
         && !name.starts_with('.')
         && name.bytes().all(|b| {
             b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'-' | b'_' | b'.')
         })
+}
+
+/// True for a name that Windows keeps for a device (`con`, `prn`, `aux`, `nul`, `com1` to `com9`, `lpt1` to `lpt9`), with or
+/// without an extension: a file of that name cannot be made there.
+fn reserved_on_windows(name: &str) -> bool {
+    let stem = name.split('.').next().unwrap_or("");
+    matches!(stem, "con" | "prn" | "aux" | "nul")
+        || (stem.len() == 4
+            && (stem.starts_with("com") || stem.starts_with("lpt"))
+            && matches!(stem.as_bytes()[3], b'1'..=b'9'))
 }
 
 /// A run on disk and what it takes.

@@ -39,5 +39,11 @@ meldframe-flight-os = { path = "../../crates/os/meldframe-flight-os" }
 meldframe-net-core = { path = "../../crates/core/meldframe-net-core" }
 meldframe-net-web = { path = "../../crates/os/meldframe-net-web" }
 
+[features]
+# The switch that forces a crash (`MELDFRAME_FLIGHT_FORCE`): for the tests of the recorder, and not in the shipped binary. The
+# tests turn it on through the dev-dependency below.
+force-crash = []
+
 [dev-dependencies]
+meldframe-desktop = { path = ".", features = ["force-crash"] }
 meldframe-camera = { path = "../../../../crates/core/meldframe-camera" }

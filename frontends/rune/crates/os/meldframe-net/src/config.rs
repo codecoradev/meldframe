@@ -63,7 +63,8 @@ impl fmt::Display for ConfigError {
 
 impl std::error::Error for ConfigError {}
 
-/// A bearer token. Its `Debug` output is fixed text, and only this crate can read it back.
+/// A bearer token. Its `Debug` output is fixed text, and nothing returns it: this crate reads it to build the header, and
+/// [`Token::expose`] hands it to a closure, for a scrubber that must know it.
 #[derive(Clone, PartialEq, Eq)]
 pub struct Token(String);
 

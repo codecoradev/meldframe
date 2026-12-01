@@ -36,6 +36,9 @@ fn main() {
     }
     // `try_run` and not `run`: `run` exits the process when the window cannot start, and the run would have no end.
     let result = app.try_run();
+    if let (Some(recorder), Err(e)) = (&recorder, &result) {
+        flight::window_failed(recorder, e);
+    }
     if let Some(recorder) = &recorder {
         recorder.finish();
     }

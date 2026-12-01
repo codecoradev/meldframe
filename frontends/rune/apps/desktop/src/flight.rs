@@ -6,9 +6,10 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
-use meldframe_flight::{BuildInfo, Scrubber};
+use meldframe_flight::{BuildInfo, Event, Kind, Scrubber, StoreError, Value};
 use meldframe_flight_os::{
-    DirStore, ForceKind, Recorder, RecorderConfig, build_bundle, default_dir, write_bundle,
+    DirStore, ForceKind, GpuReason, Recorder, RecorderConfig, build_bundle, default_dir,
+    write_bundle,
 };
 use meldframe_net::Config;
 use rune::AppHandle;
@@ -34,7 +35,12 @@ fn scrubber() -> Scrubber {
     let mut scrubber = Scrubber::new();
     if let Ok(config) = Config::from_process() {
         config.token.expose(&mut |token| {
-            scrubber.add_literal(token);
+            // A literal under 4 bytes is refused by the scrubber (it would cut ordinary words out of every message). The
+            // server asks 16 bytes or more of a token, so this is a token that will not work, but it is said and not
+            // silently left out.
+            if !scrubber.add_literal(token) {
+                eprintln!("flight recorder: the token is not registered with the scrubber (it is too short or not usable as one)");
+            }
         });
     }
     scrubber
@@ -62,16 +68,32 @@ pub fn start() -> Option<Arc<Recorder>> {
 /// command. The exit code otherwise: 0 when the file was written, 1 when it could not be, 2 for a command with no path. The
 /// file is new (an existing one is refused), the command starts no run, and it is the person who sends it (rule D3).
 pub fn support_bundle_command(args: &[String]) -> Option<i32> {
-    let at = args.iter().position(|a| a == "--support-bundle")?;
-    let Some(path) = args.get(at + 1) else {
+    // `--support-bundle <file>` and `--support-bundle=<file>`; anything else that begins with the name is a mistake, and
+    // is refused and not passed on to the window, which would start as if nothing had been asked.
+    let (at, inline) = args.iter().enumerate().find_map(|(i, a)| {
+        if a == "--support-bundle" {
+            Some((i, None))
+        } else {
+            a.strip_prefix("--support-bundle")
+                .map(|rest| (i, Some(rest.strip_prefix('=').map(str::to_owned))))
+        }
+    })?;
+    let path = match inline {
+        None => args.get(at + 1).cloned(),
+        Some(Some(value)) => Some(value),
+        Some(None) => None,
+    };
+    let Some(path) = path.filter(|p| !p.is_empty()) else {
         eprintln!("usage: meldframe-desktop --support-bundle <file>");
         return Some(2);
     };
+    let path = &path;
     let Some(dir) = default_dir() else {
         eprintln!("support bundle: no directory for the recorder (set MELDFRAME_FLIGHT_DIR)");
         return Some(1);
     };
-    let result = DirStore::new(dir)
+    let result = DirStore::open_existing(dir)
+        .map_err(|e| StoreError(format!("no recorded runs ({e})")))
         .and_then(|store| build_bundle(&store, &scrubber(), &build()))
         .and_then(|bundle| write_bundle(Path::new(path), &bundle).map(|()| bundle));
     match result {
@@ -97,6 +119,15 @@ pub fn support_bundle_command(args: &[String]) -> Option<i32> {
 }
 
 /// What `MELDFRAME_FLIGHT_FORCE` asks for, if it is set: `Ok(None)` when it is not, an error for a value that is not a crash.
+/// Only a build with the cargo feature `force-crash` looks at it (the tests of the recorder have it, through a
+/// dev-dependency; the shipped binary has not): without it this is always `Ok(None)`.
+#[cfg(not(feature = "force-crash"))]
+pub fn forced() -> Result<Option<(ForceKind, String)>, String> {
+    Ok(None)
+}
+
+/// See the build without the feature.
+#[cfg(feature = "force-crash")]
 pub fn forced() -> Result<Option<(ForceKind, String)>, String> {
     let Ok(value) = std::env::var(FORCE_VARIABLE) else {
         return Ok(None);
@@ -127,4 +158,16 @@ pub fn watch_gpu(recorder: Arc<Recorder>, handle: AppHandle<State>) {
                 recorder.poll_gpu(handle.window_error().as_deref());
             }
         });
+}
+
+/// A window that could not be made or that failed (`try_run` answered an error): the text is an error event of the log (made
+/// safe, scrubbed and cut there, and left out of every report and bundle), and when its words say the GPU (no adapter, a
+/// lost device) it also goes to the watch of the lost GPU, so that a report is written. An error about the display, which is
+/// not the GPU's, is the event alone.
+pub fn window_failed(recorder: &Recorder, error: &str) {
+    let tick = recorder.tick();
+    recorder.event(Event::new(tick, Kind::Error).with("window_failed", Value::untrusted(error)));
+    if GpuReason::classify(error) != GpuReason::Unknown {
+        recorder.poll_gpu(Some(error));
+    }
 }

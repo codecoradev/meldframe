@@ -50,6 +50,7 @@ impl RecorderConfig {
 pub struct Recorder {
     flight: SharedFlight<DirStore>,
     store: DirStore,
+    dir: PathBuf,
     build: BuildInfo,
     scrubber: Scrubber,
     gpu: Mutex<GpuLossWatch>,
@@ -71,7 +72,10 @@ impl Recorder {
     /// An error is a store that could not start the run: the caller goes on without a recorder. A signal handler that
     /// this system does not have is not an error.
     pub fn start(config: RecorderConfig) -> Result<Self, StoreError> {
-        let store = DirStore::new(&config.dir)?.keep_live_runs();
+        // The directory is made absolute now: the signal handler opens its file by this path long after the start, when the
+        // program may have changed its working directory.
+        let dir = std::path::absolute(&config.dir).unwrap_or_else(|_| config.dir.clone());
+        let store = DirStore::new(&dir)?.keep_live_runs();
         let started = Instant::now();
         let scrubber = config.scrubber;
         // Another process may start at the same moment and take the name this one chose: try the next, a few times.
@@ -111,6 +115,7 @@ impl Recorder {
         Ok(Self {
             flight,
             store,
+            dir,
             build: config.build,
             scrubber,
             gpu: Mutex::new(GpuLossWatch::new()),
@@ -118,6 +123,11 @@ impl Recorder {
             started,
             run: run_name,
         })
+    }
+
+    /// The directory of the runs, as an absolute path.
+    pub fn dir(&self) -> &std::path::Path {
+        &self.dir
     }
 
     /// The name of the run, which is its directory.
