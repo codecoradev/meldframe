@@ -9,6 +9,7 @@ pub mod bound;
 pub mod controls;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod gallery;
+pub mod words;
 
 pub use bar::{
     BAR_HEIGHT, BUTTON_HEIGHT, BUTTON_WIDTH, STATUS_WIDTH, THEME, button, colour, status_line,

@@ -1,0 +1,120 @@
+//! The two small pieces the views share (E8.3.5): the swatch of a colour and the words for a name that is nothing and for a count.
+
+use meldframe_ui_rune::bound::{self, Theme};
+use meldframe_ui_rune::controls::swatch;
+use meldframe_ui_rune::words::{NO_NAME, name_of, plural};
+use rune::{Color, Cx, El, Env, Runtime, col};
+
+/// A colour of a file written with the given hex digits (the source holds no colour literal, U4).
+fn h(digits: &str) -> String {
+    format!("#{digits}")
+}
+
+fn swatches(colours: &[&str]) -> Vec<rune::ElementInfo> {
+    thread_local! {
+        static COLOURS: std::cell::RefCell<Vec<String>> = const { std::cell::RefCell::new(Vec::new()) };
+    }
+    fn page(_: &(), _: &mut Cx<()>) -> El {
+        let edge = bound::colour(Theme::Dark, bound::Colour::Border);
+        COLOURS.with(|c| {
+            c.borrow()
+                .iter()
+                .fold(col(), |r, s| r.child(swatch(s, edge)))
+        })
+    }
+    COLOURS.set(colours.iter().map(|s| (*s).to_owned()).collect());
+    let mut rt = Runtime::new((), page, (200.0, 200.0), Env::new(true, 1.0));
+    rt.frame(0.0);
+    rt.elements()
+        .into_iter()
+        // Rune renames the later of equal keys among siblings (`swatch#dup1`).
+        .filter(|e| e.key.as_deref().is_some_and(|k| k.starts_with("swatch")))
+        .collect()
+}
+
+#[test]
+fn a_swatch_is_the_colour_it_is_given_a_step_of_space_square_and_nothing_for_a_text_that_is_not_one()
+ {
+    let accent = bound::colour(Theme::Dark, bound::Colour::Accent).hex();
+    let six = accent[..7].to_owned();
+    let s = swatches(&[&six, &format!("{six}80"), "none", "red", "", &h("abcd")]);
+    assert_eq!(s.len(), 6);
+    assert_eq!(
+        s[5].fill.hex(),
+        meldframe_ui_rune::controls::drawable(&h("aabbccdd"))
+            .unwrap()
+            .hex()
+    );
+    assert_eq!(s[0].fill.hex(), format!("{six}ff"));
+    assert_eq!(s[1].fill.hex(), format!("{six}80"));
+    for e in &s[2..5] {
+        assert_eq!(
+            e.fill.hex(),
+            Color::TRANSPARENT.hex(),
+            "a text that is not a hex colour draws nothing"
+        );
+    }
+    for e in &s {
+        assert_eq!((e.rect[2], e.rect[3]), (bound::space::S4, bound::space::S4));
+        assert!(e.border_color.is_some(), "it has an edge");
+    }
+}
+
+#[test]
+fn the_forms_the_core_takes_for_a_colour_are_drawn_and_a_text_that_is_not_one_is_not() {
+    use meldframe_ui_rune::controls::drawable;
+    // Three digits are six and four digits are eight, each written twice, as in CSS.
+    let long = drawable(&h("aabbcc")).expect("six digits");
+    assert_eq!(drawable(&h("abc")), Some(long));
+    assert_eq!(
+        drawable(&format!(" {} ", h("abc"))),
+        Some(long),
+        "spaces around it do not matter"
+    );
+    let alpha = drawable(&h("aabbccdd")).expect("eight digits");
+    assert_eq!(drawable(&h("abcd")), Some(alpha));
+    assert_ne!(alpha, long);
+    for not in [
+        "",
+        "#",
+        "#ab",
+        &h("abcde"),
+        "abc",
+        "none",
+        "red",
+        "#ggg",
+        "#abcg",
+        "#\u{e9}\u{e9}\u{e9}\u{e9}",
+    ] {
+        assert_eq!(drawable(not), None, "{not:?}");
+    }
+}
+
+#[test]
+fn a_name_that_is_nothing_is_the_one_word_and_a_name_is_itself() {
+    // The web client's word for a name that is nothing.
+    assert_eq!(name_of(""), "(no name)");
+    assert_eq!(NO_NAME, name_of(""));
+    assert_eq!(name_of("color/bg"), "color/bg");
+    assert_eq!(
+        name_of(" "),
+        " ",
+        "a name of spaces is the app layer's to make safe, not this word's"
+    );
+}
+
+#[test]
+fn a_count_has_its_noun_in_the_singular_for_one_and_commas_between_thousands() {
+    for (n, want) in [
+        (0, "0 uses"),
+        (1, "1 use"),
+        (2, "2 uses"),
+        (999, "999 uses"),
+        (1000, "1,000 uses"),
+        (5000, "5,000 uses"),
+        (1_234_567, "1,234,567 uses"),
+    ] {
+        assert_eq!(plural(n, "use", "uses"), want);
+    }
+    assert_eq!(plural(1, "alias", "aliases"), "1 alias");
+}
