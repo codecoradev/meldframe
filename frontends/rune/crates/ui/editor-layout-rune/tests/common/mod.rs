@@ -150,3 +150,28 @@ pub fn toggled(rt: &Runtime<Shown>, key: &str) -> Option<bool> {
 pub fn text(rt: &Runtime<Shown>, key: &str) -> Option<String> {
     element(rt, key).and_then(|e| e.text)
 }
+
+/// A key press and a frame.
+pub fn key(rt: &mut Runtime<Shown>, key: rune::edit::Key) {
+    rt.key(rune::edit::KeyEvent {
+        key,
+        mods: rune::edit::Mods::default(),
+    });
+    settle(rt);
+}
+
+/// Tab until the control keyed `key` has the focus, as a person does.
+#[track_caller]
+pub fn tab_to(rt: &mut Runtime<Shown>, to: &str) {
+    for _ in 0..20 {
+        key(rt, rune::edit::Key::Tab);
+        if rt
+            .elements()
+            .iter()
+            .any(|e| e.focused && e.key.as_deref() == Some(to))
+        {
+            return;
+        }
+    }
+    panic!("Tab never reached {to}");
+}

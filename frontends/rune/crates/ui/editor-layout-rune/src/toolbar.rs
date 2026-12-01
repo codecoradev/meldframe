@@ -23,7 +23,7 @@ const TOOLS: [(Tool, &str, &str); 5] = [
 
 /// The width of a button of the bar: two steps of the largest space token, as wide as the longest of the tool names takes, the
 /// same for each so the bar does not change width with the words. A bar of the kit's text buttons at their own widths and the
-/// spacing would be a different width for each name; this one is 495 points, inside the 504 the bar may take at 1280 wide with
+/// spacing would be a different width for each name; this one is 493 points (seven buttons of 64, the divider, seven gaps of 4 and the padding of 8 on each side), inside the 504 the bar may take at 1280 wide with
 /// the Activity tab open; the 36 point icon button of the design would make it narrower.
 const BUTTON_WIDTH: f32 = 2.0 * space::S6;
 
