@@ -11,6 +11,9 @@ use crate::{
     SignalGuard, build_bundle, install_panic_hook, install_signal_handler,
 };
 
+/// How many names a start tries when another process takes the one it chose.
+const START_ATTEMPTS: u64 = 50;
+
 /// The environment variable that names the directory, for a person who wants the files somewhere else.
 pub const DIR_VARIABLE: &str = "MELDFRAME_FLIGHT_DIR";
 
@@ -68,18 +71,26 @@ impl Recorder {
     /// An error is a store that could not start the run: the caller goes on without a recorder. A signal handler that
     /// this system does not have is not an error.
     pub fn start(config: RecorderConfig) -> Result<Self, StoreError> {
-        let store = DirStore::new(&config.dir)?;
-        let run = new_run_id(&store)?;
-        let run_name = run.as_str().to_owned();
+        let store = DirStore::new(&config.dir)?.keep_live_runs();
         let started = Instant::now();
         let scrubber = config.scrubber;
-        let flight = Flight::start(
-            store.clone(),
-            run.clone(),
-            config.build.clone(),
-            scrubber.clone(),
-            0,
-        )?;
+        // Another process may start at the same moment and take the name this one chose: try the next, a few times.
+        let mut attempt = 0;
+        let (run, flight) = loop {
+            let run = new_run_id(&store, attempt)?;
+            match Flight::start(
+                store.clone(),
+                run.clone(),
+                config.build.clone(),
+                scrubber.clone(),
+                0,
+            ) {
+                Ok(flight) => break (run, flight),
+                Err(e) if e.0 == "run exists" && attempt < START_ATTEMPTS => attempt += 1,
+                Err(e) => return Err(e),
+            }
+        };
+        let run_name = run.as_str().to_owned();
         let flight: SharedFlight<DirStore> = Arc::new(Mutex::new(flight));
         let mut signal = None;
         if config.install_hooks {
@@ -162,13 +173,13 @@ impl Recorder {
 
 /// A run that starts now: the milliseconds since the epoch, and one more when that name is taken or older than the newest
 /// run on disk, so that the names always sort oldest first.
-fn new_run_id(store: &DirStore) -> Result<RunId, StoreError> {
+fn new_run_id(store: &DirStore, attempt: u64) -> Result<RunId, StoreError> {
     let now = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_or(1, |d| d.as_millis() as u64)
         .max(1);
     let newest = store.runs()?.into_iter().map(|r| r.id).max();
-    let mut start = now;
+    let mut start = now + attempt;
     if let Some(newest) = newest {
         let digits: u64 = newest
             .as_str()
