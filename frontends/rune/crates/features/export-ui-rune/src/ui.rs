@@ -7,7 +7,7 @@
 
 use crate::out::Out;
 use crate::state::{Said, Shown, View};
-use crate::words::{self, file_of};
+use crate::words::{self, File, file_of};
 use meldframe_app_model::{Action, ActivityOp, ExportDialog, Panel, RightTab};
 use meldframe_io_core::{Clipboard, FileSave, SaveRequest, Saved};
 
@@ -52,6 +52,15 @@ impl ExportUi {
         }
     }
 
+    /// The file a Copy or a Save is about: the one the view shows, of the dialog the app layer holds now. None when there is no dialog,
+    /// when the dialog has an error (the app layer could not build the file: too large, or the frame is gone) or when the file text is
+    /// empty. The disabled buttons are not the only guard: an agent's change can make the file too large between the last draw and the
+    /// press, and a request then would put "" on the clipboard and save a file of 0 bytes under a name, saying it was saved.
+    fn file<'d>(&self, dialog: Option<&'d ExportDialog>) -> Option<File<'d>> {
+        let d = dialog.filter(|d| d.error.is_none())?;
+        Some(file_of(d, self.view.shown)).filter(|f| !f.text.is_empty())
+    }
+
     /// What the host does with a request: the view state it changes, the platform service it goes to, and the actions it hands the
     /// app layer, in order. `dialog` is the dialog the app layer holds now.
     pub fn handle(&mut self, out: Out, dialog: Option<&ExportDialog>, io: Io<'_>) -> Vec<Action> {
@@ -74,8 +83,7 @@ impl ExportUi {
                 vec![Action::SetExportFormat { format }]
             }
             Out::Copy => {
-                if let Some(d) = dialog {
-                    let file = file_of(d, self.view.shown);
+                if let Some(file) = self.file(dialog) {
                     self.view.said = Some(match io.clipboard.copy_text(file.text) {
                         Ok(()) => Said {
                             ok: true,
@@ -90,8 +98,7 @@ impl ExportUi {
                 Vec::new()
             }
             Out::Save => {
-                if let Some(d) = dialog {
-                    let file = file_of(d, self.view.shown);
+                if let Some(file) = self.file(dialog) {
                     let request = SaveRequest {
                         suggested: file.name,
                         mime: file.mime,
