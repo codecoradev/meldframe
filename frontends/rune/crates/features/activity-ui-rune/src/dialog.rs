@@ -12,9 +12,9 @@ use crate::batch::Send;
 use crate::ui::Out;
 use crate::words::{batch_heading, checkpoint_words, same_batch};
 use meldframe_app_model::{Action, ActivityOp, BatchRef, Confirm};
-use meldframe_ui_rune::bound::{self, Colour, colour, space};
+use meldframe_ui_rune::bound::space;
 use meldframe_ui_rune::controls::{Button, Dialog, Kit, Size, Variant};
-use rune::{El, col, row, text};
+use rune::{El, col, row};
 use std::rc::Rc;
 
 /// A button of the question that sends `action`; the key is put on the element the kit built.
@@ -130,12 +130,9 @@ pub(crate) fn question<S: 'static>(
         )
         .autofocus(),
     );
-    let body = col().gap(space::S3).padding(space::S4).child(
-        text(words)
-            .key("question-words")
-            .font(bound::label())
-            .color(colour(props.theme, Colour::Text)),
-    );
+    // The words are the Dialog's description, which the kit draws under the title and gives the dialog as its description; the body holds
+    // the buttons only, as the kit's own scenes do, so that the words are drawn and read out once.
+    let body = col().gap(space::S3).padding(space::S4);
     let press = Rc::clone(send);
     Dialog::new("question", title)
         .description(words)

@@ -26,15 +26,15 @@
               {
                 "bounds": [
                   16.0,
-                  696.0,
+                  710.5,
                   328.0,
-                  208.0
+                  179.0
                 ],
                 "children": [
                   {
                     "bounds": [
                       16.0,
-                      696.0,
+                      710.5,
                       328.0,
                       119.0
                     ],
@@ -42,7 +42,7 @@
                       {
                         "bounds": [
                           32.0,
-                          712.0,
+                          726.5,
                           278.0,
                           23.0
                         ],
@@ -52,7 +52,7 @@
                       {
                         "bounds": [
                           32.0,
-                          739.0,
+                          753.5,
                           278.0,
                           60.0
                         ],
@@ -66,7 +66,7 @@
                         ],
                         "bounds": [
                           310.0,
-                          710.0,
+                          724.5,
                           20.0,
                           20.0
                         ],
@@ -81,22 +81,11 @@
                   {
                     "bounds": [
                       16.0,
-                      815.0,
+                      829.5,
                       328.0,
-                      89.0
+                      60.0
                     ],
                     "children": [
-                      {
-                        "bounds": [
-                          32.0,
-                          831.0,
-                          296.0,
-                          17.0
-                        ],
-                        "key": "question-words",
-                        "name": "What its agent wrote last goes back, as a new batch of yours. What others wrote since stays.",
-                        "role": "label"
-                      },
                       {
                         "actions": [
                           "click",
@@ -104,7 +93,7 @@
                         ],
                         "bounds": [
                           32.0,
-                          860.0,
+                          845.5,
                           61.7,
                           28.0
                         ],
@@ -119,7 +108,7 @@
                         ],
                         "bounds": [
                           101.7,
-                          860.0,
+                          845.5,
                           63.8,
                           28.0
                         ],
@@ -2932,9 +2921,9 @@
       "radius": 12.0,
       "rect": [
         16.0,
-        696.0,
+        710.5,
         328.0,
-        208.0
+        179.0
       ],
       "role": "dialog",
       "text": null
@@ -2954,7 +2943,7 @@
       "radius": 0.0,
       "rect": [
         16.0,
-        696.0,
+        710.5,
         328.0,
         119.0
       ],
@@ -2976,7 +2965,7 @@
       "radius": 0.0,
       "rect": [
         32.0,
-        712.0,
+        726.5,
         278.0,
         87.0
       ],
@@ -2998,7 +2987,7 @@
       "radius": 0.0,
       "rect": [
         32.0,
-        712.0,
+        726.5,
         278.0,
         23.0
       ],
@@ -3020,7 +3009,7 @@
       "radius": 0.0,
       "rect": [
         32.0,
-        739.0,
+        753.5,
         278.0,
         60.0
       ],
@@ -3042,7 +3031,7 @@
       "radius": 8.0,
       "rect": [
         310.0,
-        710.0,
+        724.5,
         20.0,
         20.0
       ],
@@ -3064,7 +3053,7 @@
       "radius": 0.0,
       "rect": [
         312.0,
-        712.0,
+        726.5,
         16.0,
         16.0
       ],
@@ -3086,9 +3075,9 @@
       "radius": 0.0,
       "rect": [
         16.0,
-        815.0,
+        829.5,
         328.0,
-        89.0
+        60.0
       ],
       "role": "group",
       "text": null
@@ -3108,34 +3097,12 @@
       "radius": 0.0,
       "rect": [
         16.0,
-        815.0,
+        829.5,
         328.0,
-        89.0
+        60.0
       ],
       "role": "group",
       "text": null
-    },
-    {
-      "border": null,
-      "description": null,
-      "fill": "#00000000",
-      "focusable": false,
-      "inert": false,
-      "ink": "#18181bff",
-      "key": "question-words",
-      "label": null,
-      "opacity": 1.0,
-      "parent": 133,
-      "path": "kit-root/question-layer/question-dialog/body/#0/question-words",
-      "radius": 0.0,
-      "rect": [
-        32.0,
-        831.0,
-        296.0,
-        17.0
-      ],
-      "role": "text",
-      "text": "What its agent wrote last goes back, as a new batch of yours. What others wrote since stays."
     },
     {
       "border": null,
@@ -3148,11 +3115,11 @@
       "label": null,
       "opacity": 1.0,
       "parent": 133,
-      "path": "kit-root/question-layer/question-dialog/body/#0/#1",
+      "path": "kit-root/question-layer/question-dialog/body/#0/#0",
       "radius": 0.0,
       "rect": [
         32.0,
-        860.0,
+        845.5,
         296.0,
         28.0
       ],
@@ -3169,12 +3136,12 @@
       "key": "question-yes",
       "label": "Revert",
       "opacity": 1.0,
-      "parent": 135,
-      "path": "kit-root/question-layer/question-dialog/body/#0/#1/question-yes",
+      "parent": 134,
+      "path": "kit-root/question-layer/question-dialog/body/#0/#0/question-yes",
       "radius": 8.0,
       "rect": [
         32.0,
-        860.0,
+        845.5,
         61.69,
         28.0
       ],
@@ -3191,12 +3158,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 136,
-      "path": "kit-root/question-layer/question-dialog/body/#0/#1/question-yes/label",
+      "parent": 135,
+      "path": "kit-root/question-layer/question-dialog/body/#0/#0/question-yes/label",
       "radius": 0.0,
       "rect": [
         44.0,
-        865.5,
+        851.0,
         37.69,
         17.0
       ],
@@ -3213,12 +3180,12 @@
       "key": "question-cancel",
       "label": "Cancel",
       "opacity": 1.0,
-      "parent": 135,
-      "path": "kit-root/question-layer/question-dialog/body/#0/#1/question-cancel",
+      "parent": 134,
+      "path": "kit-root/question-layer/question-dialog/body/#0/#0/question-cancel",
       "radius": 8.0,
       "rect": [
         101.69,
-        860.0,
+        845.5,
         63.84,
         28.0
       ],
@@ -3235,12 +3202,12 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 138,
-      "path": "kit-root/question-layer/question-dialog/body/#0/#1/question-cancel/label",
+      "parent": 137,
+      "path": "kit-root/question-layer/question-dialog/body/#0/#0/question-cancel/label",
       "radius": 0.0,
       "rect": [
         113.69,
-        865.5,
+        851.0,
         39.84,
         17.0
       ],

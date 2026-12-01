@@ -46,7 +46,7 @@ fn revert_asks_the_question_with_its_words_and_the_focus_on_cancel() {
         "the title names the batch"
     );
     assert!(
-        text(&rt, "question-words")
+        question_words(&rt)
             .unwrap()
             .starts_with("What its agent wrote last goes back")
     );
@@ -65,6 +65,16 @@ fn revert_asks_the_question_with_its_words_and_the_focus_on_cancel() {
     );
 }
 
+/// The words of the question as the kit's Dialog draws them (its description, under the title in the header).
+fn question_words(rt: &Rt) -> Option<String> {
+    // The header holds the title first and the description after it.
+    rt.elements()
+        .into_iter()
+        .filter(|e| e.path.contains("question-dialog/header/") && e.role == "text")
+        .filter_map(|e| e.text)
+        .nth(1)
+}
+
 /// The word on a button: the text of the element under it.
 fn text_of_button(rt: &Rt, key: &str) -> Option<String> {
     let path = element(rt, key)?.path;
@@ -72,6 +82,30 @@ fn text_of_button(rt: &Rt, key: &str) -> Option<String> {
         .into_iter()
         .find(|e| e.path.starts_with(&format!("{path}/")) && e.text.is_some())
         .and_then(|e| e.text)
+}
+
+#[test]
+fn the_words_of_the_question_are_on_screen_once_and_are_also_its_description() {
+    let mut rt = busy();
+    ask_revert(&mut rt);
+    let words = question_words(&rt).expect("the kit draws the description under the title");
+    assert!(words.starts_with("What its agent wrote last goes back"));
+    // The kit's Dialog draws its description as the line under the title; a second copy of it in the body was read out twice and
+    // took room (the kit's own scenes put only the buttons in the body).
+    let drawn = rt
+        .elements()
+        .into_iter()
+        .filter(|e| e.role == "text" && e.text.as_deref() == Some(words.as_str()))
+        .count();
+    assert_eq!(drawn, 1, "the words are drawn once");
+    // And the dialog is described by them for a reader that does not see the screen.
+    let tree = rt.accessibility_tree();
+    assert!(
+        tree.nodes
+            .iter()
+            .any(|(_, n)| n.description() == Some(words.as_str())),
+        "the dialog has the words as its description"
+    );
 }
 
 #[test]
@@ -203,7 +237,7 @@ fn a_batch_that_would_change_nothing_says_so_and_has_only_close() {
     });
     rest(&mut rt);
     assert!(
-        text(&rt, "question-words")
+        question_words(&rt)
             .unwrap()
             .starts_with("Nothing left to revert")
     );
@@ -230,7 +264,7 @@ fn restore_asks_for_the_checkpoint_and_goes_ahead_only_for_it() {
             .any(|t| t == "Restore Before reverting claude's batch?")
     );
     assert!(
-        text(&rt, "question-words")
+        question_words(&rt)
             .unwrap()
             .starts_with("Restore the file to this point?")
     );
