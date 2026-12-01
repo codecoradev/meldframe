@@ -10,9 +10,13 @@ use meldframe_ui_rune::bound::{self, Colour, Theme, colour, space};
 use meldframe_ui_rune::controls::{Button, Dialog, Kit, Segment, Segmented, Tab, Tabs};
 use rune::{El, ScrollSpec, col, row, text};
 
-/// The most the contents of the dialog are high before they scroll, in points: with the tabs, the footer and the header the dialog is
-/// about 730 high, which fits the editor's smallest window (1280 by 800). The web copy's body scrolls the same way, under a dialog that
-/// is as high as its window; a window shorter than that is not handled here.
+/// The most the contents of the dialog are high before they scroll, in points. With the tabs, the footer and the header the dialog is
+/// 706 high with the review note shown and 627 without it (measured in the headless runtime, `tests/dialog_window.rs`), which fits
+/// the editor's smallest window (1280 by 800). In a shorter window the kit's Dialog caps the panel at the window less 16 points of
+/// margin on each side and the body gives way (it and the column that holds it may shrink): at a window 650 high the dialog is 618
+/// and the body 312, and the footer (Close, Copy, Save) stays on screen down to a window of about 340 points, where the body is
+/// nothing left to give; under that the footer is clipped. The web copy's body scrolls the same way under a dialog that is as high
+/// as its window.
 const BODY_HEIGHT: f32 = 400.0;
 use std::rc::Rc;
 
@@ -70,6 +74,8 @@ pub fn dialog<S: 'static>(
         .key(keys::BODY)
         .w_full()
         .max_h(BODY_HEIGHT)
+        .shrink()
+        .min_h(0.0)
         .scroll(ScrollSpec::default())
         .child(content);
     let close = Rc::clone(&send);
@@ -82,6 +88,8 @@ pub fn dialog<S: 'static>(
             col()
                 .gap(space::S3)
                 .padding(space::S4)
+                .shrink()
+                .min_h(0.0)
                 .child(tabs)
                 .child(region)
                 .child(footer),

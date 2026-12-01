@@ -198,6 +198,16 @@ pub fn live_with(theme: Theme, nodes: Vec<meldframe_protocol::Node>, adapters: A
     window(theme, nodes, adapters, ((560.0, 900.0), true))
 }
 
+/// The same in a window of `size` (width, height), with the adapters of the test.
+pub fn live_sized(
+    theme: Theme,
+    nodes: Vec<meldframe_protocol::Node>,
+    adapters: Adapters,
+    size: (f32, f32),
+) -> LiveRt {
+    window(theme, nodes, adapters, (size, true))
+}
+
 /// The same with a clipboard and a file dialog that work.
 pub fn live_dialog(theme: Theme, nodes: Vec<meldframe_protocol::Node>) -> LiveRt {
     live_with(theme, nodes, memory(Ok(()), Ok(Saved::Done)))
