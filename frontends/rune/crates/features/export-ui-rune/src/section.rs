@@ -1,0 +1,140 @@
+//! The Export section: a heading, the scale, Export as PNG with the plan under it, the button of the HTML dialog and a line of help.
+
+use crate::words::{png_text, scale_id, scale_label};
+use crate::{Out, Send, keys};
+use meldframe_app_model::{Action, AppLimits, ExportState, ExportTarget, PngOp, PngPlan, PngSink};
+use meldframe_ui_rune::bound::{self, Colour, Theme, colour, space};
+use meldframe_ui_rune::controls::{Button, Segment, Segmented, Size, Variant};
+use rune::{El, col, text};
+use std::rc::Rc;
+
+/// What the section draws.
+#[derive(Debug, Clone, Copy)]
+pub struct Props<'a> {
+    pub theme: Theme,
+    pub export: &'a ExportState,
+    pub limits: &'a AppLimits,
+}
+
+/// The section for the frame the app layer says can be exported, or nothing: there is no section for no selection, for several nodes
+/// and for a node that is not a frame (`ExportState::target` is none then).
+pub fn section<S: 'static>(props: Props<'_>, send: impl Fn(&mut S, Out) + 'static) -> Option<El> {
+    let target = props.export.target.as_ref()?;
+    let send: Send<S> = Rc::new(send);
+    let k = bound::shared_kit(props.theme);
+    let c = |role| colour(props.theme, role);
+    let plan = props.export.png.target.as_ref();
+    let ready = matches!(plan, Some(PngPlan::Ready { .. }));
+    let words = plan.map_or(String::new(), |p| {
+        png_text(
+            p,
+            &props.limits.export_scales,
+            props.limits.export_max_pixels,
+        )
+    });
+    let too_large = matches!(plan, Some(PngPlan::Refused { code, .. }) if code == "too_large");
+
+    let scales = props.limits.export_scales.clone();
+    let chosen = scales
+        .iter()
+        .find(|s| **s == props.export.png.scale)
+        .map(|s| scale_id(*s));
+    let segments = scales
+        .iter()
+        .map(|s| Segment::new(scale_id(*s), scale_label(*s)))
+        .collect();
+    let pick = Rc::clone(&send);
+    let scale = Segmented::new(keys::SCALE, "PNG scale", segments, chosen.as_deref())
+        .on_select(move |s: &mut S, id: &str| {
+            if let Some(scale) = scales.iter().find(|x| scale_id(**x) == id) {
+                let op = PngOp::SetScale { scale: *scale };
+                pick(s, Out::Action(Action::Png { op }));
+            }
+        })
+        .build(&k);
+
+    let export = Rc::clone(&send);
+    let png = export_button(&k, keys::PNG, "Export as PNG", ready, target, export);
+    let open = Rc::clone(&send);
+    let html = Button::new(keys::HTML, "HTML + Tailwind…")
+        .size(Size::Default)
+        .on_press(move |s: &mut S| open(s, Out::Action(Action::OpenExport {})))
+        .build(&k)
+        .w_full();
+
+    Some(
+        col()
+            .key(keys::SECTION)
+            .w_full()
+            .gap(space::S2)
+            .child(
+                text("Export")
+                    .key(keys::HEADING)
+                    .role("heading")
+                    .font(bound::label_strong())
+                    .color(c(Colour::TextStrong))
+                    .py(space::S2),
+            )
+            .child(scale)
+            .child(png)
+            .child(plan_line(props.theme, keys::PLAN, words, too_large))
+            .child(html)
+            .child(
+                text("Exports the selected frame. An agent can export the same way through MCP.")
+                    .key(keys::HELP)
+                    .font(caption())
+                    .color(c(Colour::TextMuted)),
+            ),
+    )
+}
+
+/// The primary button that exports the frame `target` as a PNG at the chosen scale. It is disabled unless the plan is ready.
+pub(crate) fn export_button<S: 'static>(
+    k: &meldframe_ui_rune::controls::Kit,
+    key: &'static str,
+    label: &str,
+    ready: bool,
+    target: &ExportTarget,
+    send: Send<S>,
+) -> El {
+    let id = target.id.clone();
+    Button::new(key, label)
+        .variant(Variant::Primary)
+        .disabled(!ready)
+        .on_press(move |s: &mut S| {
+            let op = PngOp::Export {
+                id: id.clone(),
+                to: PngSink::Download,
+            };
+            send(s, Out::Action(Action::Png { op }));
+        })
+        .build(k)
+        .w_full()
+}
+
+/// The line under the button: the plan, or why there is none. It is a status region that is always on the page, so a change of
+/// the plan is announced, and the refusal for size reads in the danger ink and the plan in the muted one, never by colour alone: the
+/// words say which.
+pub(crate) fn plan_line(theme: Theme, key: &'static str, words: String, too_large: bool) -> El {
+    let ink = if too_large {
+        Colour::DangerText
+    } else {
+        Colour::TextMuted
+    };
+    let font = if too_large { caption() } else { caption_mono() };
+    col()
+        .key(key)
+        .role("status")
+        .w_full()
+        .child(text(words).key("text").font(font).color(colour(theme, ink)))
+}
+
+/// The caption size at the regular weight, for a note (the kit's `caption` is the bold one of a count).
+pub(crate) fn caption() -> rune::TextStyle {
+    bound::text_style(bound::font_size::CAPTION, bound::font_weight::REGULAR)
+}
+
+/// The same in the mono face, for a file name and a size.
+pub(crate) fn caption_mono() -> rune::TextStyle {
+    caption().family(bound::font_family(true))
+}

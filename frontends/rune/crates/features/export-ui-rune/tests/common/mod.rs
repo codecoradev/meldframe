@@ -1,0 +1,9 @@
+//! What the tests share: the real app layer behind the section, and the words the glossary avoids.
+// Each test file uses some of these.
+#![allow(dead_code)]
+
+pub mod avoided;
+pub mod live;
+pub mod rig;
+pub mod states;
+pub use rig::*;
