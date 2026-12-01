@@ -204,7 +204,7 @@ fn why_create_cannot_be_used_is_what_the_app_knows_and_blames_nobody() {
     );
     assert_eq!(
         create_why_not(false, CheckpointsStatus::Loaded),
-        Some("This account may not make checkpoints in this file.")
+        Some("You may not make checkpoints in this file.")
     );
 }
 

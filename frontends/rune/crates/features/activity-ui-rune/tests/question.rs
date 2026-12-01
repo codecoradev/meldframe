@@ -46,7 +46,7 @@ fn revert_asks_the_question_with_its_words_and_the_focus_on_cancel() {
         "the title names the batch"
     );
     assert!(
-        text(&rt, "question-words")
+        question_words(&rt)
             .unwrap()
             .starts_with("What its agent wrote last goes back")
     );
@@ -65,6 +65,16 @@ fn revert_asks_the_question_with_its_words_and_the_focus_on_cancel() {
     );
 }
 
+/// The words of the question as the kit's Dialog draws them (its description, under the title in the header).
+fn question_words(rt: &Rt) -> Option<String> {
+    // The header holds the title first and the description after it.
+    rt.elements()
+        .into_iter()
+        .filter(|e| e.path.contains("question-dialog/header/") && e.role == "text")
+        .filter_map(|e| e.text)
+        .nth(1)
+}
+
 /// The word on a button: the text of the element under it.
 fn text_of_button(rt: &Rt, key: &str) -> Option<String> {
     let path = element(rt, key)?.path;
@@ -72,6 +82,30 @@ fn text_of_button(rt: &Rt, key: &str) -> Option<String> {
         .into_iter()
         .find(|e| e.path.starts_with(&format!("{path}/")) && e.text.is_some())
         .and_then(|e| e.text)
+}
+
+#[test]
+fn the_words_of_the_question_are_on_screen_once_and_are_also_its_description() {
+    let mut rt = busy();
+    ask_revert(&mut rt);
+    let words = question_words(&rt).expect("the kit draws the description under the title");
+    assert!(words.starts_with("What its agent wrote last goes back"));
+    // The kit's Dialog draws its description as the line under the title; a second copy of it in the body was read out twice and
+    // took room (the kit's own scenes put only the buttons in the body).
+    let drawn = rt
+        .elements()
+        .into_iter()
+        .filter(|e| e.role == "text" && e.text.as_deref() == Some(words.as_str()))
+        .count();
+    assert_eq!(drawn, 1, "the words are drawn once");
+    // And the dialog is described by them for a reader that does not see the screen.
+    let tree = rt.accessibility_tree();
+    assert!(
+        tree.nodes
+            .iter()
+            .any(|(_, n)| n.description() == Some(words.as_str())),
+        "the dialog has the words as its description"
+    );
 }
 
 #[test]
@@ -97,6 +131,15 @@ fn the_dialog_traps_the_focus_and_the_page_under_it_takes_no_press() {
     let before = rt.state.sent.len();
     press(&mut rt, "show-0-0");
     let sent = &rt.state.sent[before..];
+    // `all` of nothing is true: a press that sent nothing must not pass. Exactly the close was asked for, and it was Cancel.
+    assert!(
+        !sent.is_empty(),
+        "the press on the page was ignored, not answered as a press on the scrim"
+    );
+    assert_eq!(
+        sent.last().map(String::as_str),
+        Some("Action(Activity { op: Cancel })")
+    );
     assert!(sent.iter().all(|s| s.contains("Cancel")), "{sent:?}");
     assert!(!rt.state.sent.iter().any(|s| s.contains("SelectBatch")));
 }
@@ -116,6 +159,43 @@ fn escape_cancels_and_the_focus_goes_back_to_revert() {
         focused(&rt).as_deref(),
         Some("revert-0-0"),
         "back where it was"
+    );
+}
+
+/// The keys of the lanes and rows are their places (`revert-{lane}-{batch}`), so a lane that moves while the question is open is a
+/// known limit of this panel: the question is the app layer's and stays on the batch it names (by actor and prefix), but the focus
+/// that Cancel gives back looks for the control by the place it had, and the control is somewhere else now. The test holds what really
+/// happens, so that a change of it (keys by actor and prefix, or a kit that remembers the element) is seen and the limit is dropped
+/// from the crate's docs.
+#[test]
+fn a_question_stays_while_the_lanes_move_but_the_focus_is_not_given_back() {
+    let mut rt = busy();
+    update(&mut rt, |s| {
+        // A row of the second lane that can be reverted too, and both lanes open (a lane is open by default only while it is first).
+        s.activity.rows[3].revertable = true;
+        s.ui.set_lane("agent:cursor", true);
+        s.ui.set_lane("agent:claude", true);
+    });
+    ask_revert(&mut rt);
+    assert_eq!(focused(&rt).as_deref(), Some("question-cancel"));
+    // A new batch of the cursor agent puts its lane above claude's.
+    update(&mut rt, |s| s.activity.lanes.swap(0, 1));
+    assert!(
+        all_text(&rt).iter().any(|t| t == "Revert Batch 3?"),
+        "the question still names claude's batch 3: the app layer holds it by actor and prefix"
+    );
+    assert!(
+        element(&rt, "revert-1-0").is_some(),
+        "claude's batch 3 is in the second lane now"
+    );
+    assert_eq!(focused(&rt).as_deref(), Some("question-cancel"));
+    key(&mut rt, Key::Escape);
+    rest(&mut rt);
+    assert!(rt.state.confirm.is_none(), "Escape cancelled the question");
+    assert_eq!(
+        focused(&rt),
+        None,
+        "the focus is given back to nothing: not to claude's Revert (now `revert-1-0`) and not to the other lane's Revert (`revert-0-0`)"
     );
 }
 
@@ -157,7 +237,7 @@ fn a_batch_that_would_change_nothing_says_so_and_has_only_close() {
     });
     rest(&mut rt);
     assert!(
-        text(&rt, "question-words")
+        question_words(&rt)
             .unwrap()
             .starts_with("Nothing left to revert")
     );
@@ -184,7 +264,7 @@ fn restore_asks_for_the_checkpoint_and_goes_ahead_only_for_it() {
             .any(|t| t == "Restore Before reverting claude's batch?")
     );
     assert!(
-        text(&rt, "question-words")
+        question_words(&rt)
             .unwrap()
             .starts_with("Restore the file to this point?")
     );

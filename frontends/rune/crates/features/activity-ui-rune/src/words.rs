@@ -2,7 +2,8 @@
 //! and status, the summary, the clock, the review state in words, the checkpoint names, why Create cannot be used, and what the
 //! last refusal, revert or restore says. Pure, and no rule of the product: the lanes, their order, the counts and which row may be
 //! reverted are the app layer's (ADR-0021). The words are the web copy's (`packages/web-activity/src/view.ts`), which stays as it is
-//! until E8.6, so a change of one is a change of the other.
+//! until E8.6, so a change of one is a change of the other, except for one line: [`create_why_not`] says "You may not make
+//! checkpoints in this file." where the web copy says "This account may not ...", because `account` is a word `GLOSSARY.md` avoids.
 
 use meldframe_app_model::{
     ActivityLane, ActivityState, BatchRow, BatchStatus, BatchSummary, Checkpoint, CheckpointKind,
@@ -187,6 +188,9 @@ pub fn checkpoint_by(c: &Checkpoint) -> Option<String> {
 }
 
 /// Why Create checkpoint cannot be used, by what the app knows: nothing is blamed on the person for a list that is not there.
+/// The one line that is not the web copy's: `packages/web-activity/src/view.ts` still says "This account may not ...", and `account` is
+/// under `_Avoid_` in `GLOSSARY.md` (Workspace). The web copy and its tests are not touched here; they are reworded with the rest of the
+/// web copies at E8.6, and until then this line is the one place where the two differ.
 pub fn create_why_not(can_create: bool, status: CheckpointsStatus) -> Option<&'static str> {
     if can_create {
         return None;
@@ -194,7 +198,7 @@ pub fn create_why_not(can_create: bool, status: CheckpointsStatus) -> Option<&'s
     Some(match status {
         CheckpointsStatus::Unread => "The checkpoints have not loaded yet.",
         CheckpointsStatus::Absent => "This server does not keep checkpoints.",
-        CheckpointsStatus::Loaded => "This account may not make checkpoints in this file.",
+        CheckpointsStatus::Loaded => "You may not make checkpoints in this file.",
     })
 }
 

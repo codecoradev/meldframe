@@ -177,6 +177,28 @@ fn a_press_on_a_review_button_show_and_revert_sends_the_action_for_that_batch() 
 }
 
 #[test]
+fn each_review_button_sends_its_own_state_for_its_own_batch() {
+    // Accept alone cannot tell the buttons apart (a button that always sent Accepted passed): press the other two as well, on
+    // batches that offer them (batch 2 offers Needs review, batch 3 offers Clear).
+    let mut rt = busy();
+    press(&mut rt, "review-needsreview-0-1");
+    press(&mut rt, "review-unreviewed-0-0");
+    press(&mut rt, "review-accepted-0-0");
+    let (b2, b3) = (
+        "BatchRef { actor: \"agent:claude\", key_prefix: \"b2\" }",
+        "BatchRef { actor: \"agent:claude\", key_prefix: \"b3\" }",
+    );
+    assert_eq!(
+        rt.state.sent,
+        [
+            format!("Action(SetBatchReview {{ batch: {b2}, state: NeedsReview }})"),
+            format!("Action(SetBatchReview {{ batch: {b3}, state: Unreviewed }})"),
+            format!("Action(SetBatchReview {{ batch: {b3}, state: Accepted }})"),
+        ]
+    );
+}
+
+#[test]
 fn show_waits_for_nodes_and_a_batch_that_cannot_be_reverted_says_so() {
     let rt = busy();
     // Batch 1 has no nodes to select and cannot be reverted from this page.
@@ -196,7 +218,8 @@ fn show_waits_for_nodes_and_a_batch_that_cannot_be_reverted_says_so() {
 }
 
 #[test]
-fn a_batch_from_before_the_page_loaded_has_no_number_no_review_and_says_it_cannot_be_reverted() {
+fn a_batch_from_before_the_page_loaded_has_no_number_no_review_and_no_revert_and_no_line_about_it()
+{
     let mut rt = busy();
     update(&mut rt, |s| {
         let r = fixtures::row(
@@ -224,10 +247,27 @@ fn a_batch_from_before_the_page_loaded_has_no_number_no_review_and_says_it_canno
         "and no review buttons"
     );
     assert!(element(&rt, "revert-0-0").is_none());
+    // The web copy (`BatchItem.svelte`, `{:else if row.n !== null}`, and its test "offers neither the button nor the line about it for a
+    // row with no number") says nothing about Revert for such a row: its status line already says it has no header.
+    assert!(
+        element(&rt, "not-revertable-0-0").is_none(),
+        "no Cannot be reverted line for a row with no number, as the web copy has it"
+    );
+}
+
+/// The description the accessibility tree gives the card keyed `key`.
+fn described(rt: &Rt, key: &str) -> Option<String> {
+    let tree = rt.accessibility_tree();
+    let (_, node) = tree
+        .nodes
+        .iter()
+        .find(|(_, n)| n.author_id() == Some(key))
+        .unwrap_or_else(|| panic!("{key} is not in the accessibility tree"));
+    node.description().map(str::to_owned)
 }
 
 #[test]
-fn the_selected_batch_is_marked_in_its_border_and_the_others_are_not() {
+fn the_shown_batch_is_marked_in_its_border_and_in_words_and_the_others_are_not() {
     use meldframe_ui_rune::bound::{Colour, colour};
     let rt = busy();
     let border = |key: &str| element(&rt, key).unwrap().border_color.map(|c| c.hex());
@@ -239,6 +279,51 @@ fn the_selected_batch_is_marked_in_its_border_and_the_others_are_not() {
         border("batch-0-0"),
         Some(colour(Theme::Dark, Colour::Hairline).hex())
     );
+    // The web copy sets aria-current on it; Rune has none, so the card says it in its description: the colour is not the only mark.
+    assert_eq!(
+        described(&rt, "batch-0-1").as_deref(),
+        Some("Shown on the canvas")
+    );
+    assert_eq!(described(&rt, "batch-0-0"), None);
+    assert_eq!(described(&rt, "batch-0-2"), None);
+}
+
+#[test]
+fn two_lanes_that_share_a_key_prefix_do_not_share_the_selection() {
+    use meldframe_app_model::BatchRef;
+    use meldframe_ui_rune::bound::{Colour, colour};
+    // claude/b1 (lane 0, third batch) and cursor/b1 (lane 1, its only batch) have one prefix and are two batches.
+    let mut rt = busy();
+    update(&mut rt, |s| {
+        s.ui.set_lane("agent:cursor", true);
+        s.activity.selected = Some(BatchRef {
+            actor: "agent:cursor".into(),
+            key_prefix: "b1".into(),
+        });
+    });
+    let on = |rt: &Rt| -> Vec<&'static str> {
+        ["batch-0-0", "batch-0-1", "batch-0-2", "batch-1-0"]
+            .into_iter()
+            .filter(|k| {
+                element(rt, k).unwrap().border_color.map(|c| c.hex())
+                    == Some(colour(Theme::Dark, Colour::Selection).hex())
+            })
+            .collect()
+    };
+    assert_eq!(on(&rt), ["batch-1-0"], "only the cursor's batch");
+    assert_eq!(described(&rt, "batch-0-2"), None);
+    update(&mut rt, |s| {
+        s.activity.selected = Some(BatchRef {
+            actor: "agent:claude".into(),
+            key_prefix: "b1".into(),
+        });
+    });
+    assert_eq!(on(&rt), ["batch-0-2"], "only claude's batch");
+    assert_eq!(
+        described(&rt, "batch-0-2").as_deref(),
+        Some("Shown on the canvas")
+    );
+    assert_eq!(described(&rt, "batch-1-0"), None);
 }
 
 #[test]

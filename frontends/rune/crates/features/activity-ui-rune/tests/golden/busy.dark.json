@@ -458,6 +458,7 @@
                                 "role": "group"
                               }
                             ],
+                            "description": "Shown on the canvas",
                             "key": "batch-0-1",
                             "name": "Batch 2",
                             "role": "group"
@@ -1785,7 +1786,7 @@
     },
     {
       "border": "#60a5faff",
-      "description": null,
+      "description": "Shown on the canvas",
       "fill": "#60a5fa2e",
       "focusable": false,
       "inert": false,

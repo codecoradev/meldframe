@@ -49,6 +49,35 @@ fn app_codes() -> Vec<String> {
 }
 
 #[test]
+fn no_word_of_a_refusal_or_of_why_create_is_off_is_one_that_the_glossary_avoids() {
+    use activity_ui_rune::create_why_not;
+    // `GLOSSARY.md` puts `account`, `team` and `organization` under `_Avoid_` (Workspace). The web copy still says "This account may
+    // not make checkpoints" (until E8.6); this panel says "You".
+    let mut all: Vec<&str> = Vec::new();
+    for code in app_codes() {
+        for about in [About::Other, About::Checkpoint] {
+            all.extend(refusal_words(&code, about));
+        }
+    }
+    for status in [
+        CheckpointsStatus::Unread,
+        CheckpointsStatus::Absent,
+        CheckpointsStatus::Loaded,
+    ] {
+        all.extend(create_why_not(false, status));
+    }
+    assert!(all.len() > 20, "the scan found the words: {}", all.len());
+    for words in all {
+        for avoided in ["account", "team", "organization"] {
+            assert!(
+                !words.to_lowercase().contains(avoided),
+                "{avoided} in {words:?}"
+            );
+        }
+    }
+}
+
+#[test]
 fn the_codes_are_read_from_the_sources_and_include_the_ones_the_review_flows_refuse_with() {
     let codes = app_codes();
     for want in [
@@ -298,7 +327,7 @@ fn create_checkpoint_is_a_button_where_the_caller_may_make_one_and_says_why_not_
         ),
         (
             CheckpointsStatus::Loaded,
-            "This account may not make checkpoints in this file.",
+            "You may not make checkpoints in this file.",
         ),
     ] {
         update(&mut rt, |s| {
