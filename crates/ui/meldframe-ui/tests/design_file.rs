@@ -42,6 +42,17 @@ fn the_design_file_has_no_duplicate_key() {
     assert!(keys.len() > 100, "the block has {} keys", keys.len());
 }
 
+/// The comparison below goes through a map, which keeps the last of two equal keys and so cannot see a role or a scale entry
+/// written twice in `tokens.rs`: the list itself is checked here.
+#[test]
+fn the_tokens_module_has_no_duplicate_key() {
+    let keys: Vec<String> = tokens::all().into_iter().map(|(k, _)| k).collect();
+    let mut seen = std::collections::BTreeSet::new();
+    let twice: Vec<&String> = keys.iter().filter(|k| !seen.insert(k.as_str())).collect();
+    assert!(twice.is_empty(), "written twice in tokens.rs: {twice:?}");
+    assert!(keys.len() > 100, "the module lists {} keys", keys.len());
+}
+
 #[test]
 fn the_tokens_module_lists_exactly_the_keys_of_the_design_file() {
     let want: BTreeMap<_, _> = design_tokens().into_iter().collect();

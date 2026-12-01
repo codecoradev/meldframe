@@ -41,6 +41,7 @@
 mod camera;
 mod gesture;
 mod hover;
+mod look;
 mod overlay;
 mod paint;
 mod pointer;
@@ -48,7 +49,6 @@ mod scene;
 mod selection;
 
 use meldframe_app::{Action, App};
-use meldframe_ui_rune::colours;
 use rune::{El, Tx, el};
 use std::rc::Rc;
 
@@ -79,7 +79,7 @@ pub fn view<S: 'static>(
     let host = el()
         .key("canvas-host")
         .label("Canvas")
-        .fill(colours().bg)
+        .fill(look::page())
         .grow(1.0)
         .w_full()
         .clip_soft(0.0)

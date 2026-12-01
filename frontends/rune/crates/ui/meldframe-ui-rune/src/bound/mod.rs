@@ -5,7 +5,7 @@
 mod colour;
 mod scale;
 
-pub use colour::{colour, effect, shadow};
+pub use colour::{TokenError, colour, effect, parse, resolve, shadow, try_colour, try_effect};
 pub use meldframe_ui::tokens::{
     Colour, Effect, Theme, duration, opacity, radius, size, space, stroke,
 };

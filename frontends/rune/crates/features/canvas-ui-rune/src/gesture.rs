@@ -2,11 +2,11 @@
 //! the nodes that follow the pointer, the insertion line of a drop in a flow, and the box a resize or a draw would leave. This
 //! module reads that answer and draws it; which of them there is, and where, is the app layer's.
 
+use crate::look::{self, DRAFT_FILL_ALPHA, INSERTION_THICKNESS, STROKE};
 use crate::overlay::{at, on_screen};
 use meldframe_app::layout::canvas_overlay::slot_segment;
 use meldframe_app::{App, Camera, PointerPreview};
 use meldframe_camera::Rect;
-use meldframe_ui_rune::{INSERTION_THICKNESS, OVERLAY_FILL_ALPHA, OVERLAY_STROKE, colours};
 use rune::El;
 
 /// The parts of the preview, none while nothing is going on: `marquee`; `follow-<id>` for each node that moves with the pointer
@@ -15,12 +15,11 @@ pub fn elements(app: &App, camera: &Camera) -> Vec<El> {
     let Some(preview) = app.pointer_preview() else {
         return Vec::new();
     };
-    let t = colours();
     let outline = |key: String, world: &Rect| {
-        at(key, &on_screen(camera, world)).border(OVERLAY_STROKE, t.indicator)
+        at(key, &on_screen(camera, world)).border(STROKE, look::selection())
     };
     let tinted = |key: &str, world: &Rect| {
-        outline(key.into(), world).fill(t.indicator.alpha(OVERLAY_FILL_ALPHA))
+        outline(key.into(), world).fill(look::accent().alpha(DRAFT_FILL_ALPHA))
     };
     match preview {
         PointerPreview::Marquee { rect } => vec![tinted("marquee", &rect)],
@@ -45,7 +44,7 @@ pub fn elements(app: &App, camera: &Camera) -> Vec<El> {
                 })
                 .collect();
             if let Some(slot) = slot {
-                parts.push(insertion(camera, &slot.line).fill(t.indicator));
+                parts.push(insertion(camera, &slot.line).fill(look::accent()));
             }
             parts
         }
