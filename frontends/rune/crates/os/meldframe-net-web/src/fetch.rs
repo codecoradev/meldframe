@@ -58,6 +58,15 @@ pub async fn call(
             .map_err(|_| NoAnswer)?
             .unchecked_into();
         let status: u16 = response.status();
+        // The page's server says the Meldframe server did not answer (it made this answer up): that is no answer.
+        let marker = response
+            .headers()
+            .get(crate::proxy::PROXY_FAILURE_HEADER)
+            .ok()
+            .flatten();
+        if marker.is_some() {
+            return crate::proxy::answer_of(status, marker.as_deref(), String::new());
+        }
         let text_promise = response.text().map_err(|_| NoAnswer)?;
         let text: String = JsFuture::from(text_promise)
             .await
@@ -67,6 +76,6 @@ pub async fn call(
         if text.len() as u64 > u64::from(MAX_ANSWER) {
             return Err(NoAnswer);
         }
-        Ok((status, text))
+        crate::proxy::answer_of(status, None, text)
     }
 }

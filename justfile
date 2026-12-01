@@ -70,6 +70,12 @@ web-rune-live-smoke:
     cargo build -p meldframe-server
     node frontends/rune/apps/web-rune/scripts/smoke-live.mjs
 
+# The reconnect proof of the Rune web app (E8.4.2): the cursor of the socket, a server that stays down, an op in flight when it dies, no token in the page; takes about two minutes (same needs as web-rune-live-smoke)
+web-rune-live-e2e:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    cargo build -p meldframe-server
+    node frontends/rune/apps/web-rune/scripts/live-e2e.mjs
+
 # Open the built Rune web app in Chromium and assert its element tree (needs Playwright on NODE_PATH, see AGENTS.md)
 web-rune-smoke:
     node frontends/rune/apps/web-rune/scripts/smoke.mjs
