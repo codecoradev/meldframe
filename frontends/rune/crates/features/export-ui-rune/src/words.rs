@@ -6,6 +6,7 @@
 use crate::state::Shown;
 use meldframe_app_model::{ExportDialog, ExportFinding, ExportFormat, PngPlan, RasterSize};
 use meldframe_io_core::IoError;
+use std::collections::HashMap;
 
 /// What a person is shown for a scale: `0.5x`, `1x`, `3x`.
 pub fn scale_label(scale: f64) -> String {
@@ -187,7 +188,10 @@ pub fn review_text(unreviewed: Option<u32>) -> Option<String> {
 /// made safe to show.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FindingRow {
-    /// What the row is: the code and the node's id, never its place.
+    /// What the row is: the code and the node's id, never its place. The second finding with the same code and node reads
+    /// `code~2:node`, the third `code~3:node` (the export can say the same thing twice: `unresolved_binding` for a fill and for a
+    /// stroke, or a `missing_value` with no node for two variables). A code has no `:` or `~`, so no node id can make two rows alike.
+    /// When a finding with the same code and node is added above, the rows below it that share them move up one ordinal.
     pub identity: String,
     pub node: String,
     pub code: String,
@@ -195,18 +199,28 @@ pub struct FindingRow {
 }
 
 pub fn finding_rows(list: &[ExportFinding]) -> Vec<FindingRow> {
+    let mut seen: HashMap<(&str, &str), usize> = HashMap::new();
     list.iter()
-        .map(|f| FindingRow {
-            identity: format!("{}:{}", f.code, f.node.as_deref().unwrap_or("")),
-            node: f
-                .node_name
-                .clone()
-                .filter(|n| !n.is_empty())
-                .or_else(|| f.node.clone())
-                .filter(|n| !n.is_empty())
-                .unwrap_or_else(|| "This file".to_owned()),
-            code: f.code.clone(),
-            message: f.message.clone(),
+        .map(|f| {
+            let node = f.node.as_deref().unwrap_or("");
+            let n = seen.entry((f.code.as_str(), node)).or_insert(0);
+            *n += 1;
+            FindingRow {
+                identity: if *n == 1 {
+                    format!("{}:{node}", f.code)
+                } else {
+                    format!("{}~{n}:{node}", f.code)
+                },
+                node: f
+                    .node_name
+                    .clone()
+                    .filter(|n| !n.is_empty())
+                    .or_else(|| f.node.clone())
+                    .filter(|n| !n.is_empty())
+                    .unwrap_or_else(|| "This file".to_owned()),
+                code: f.code.clone(),
+                message: f.message.clone(),
+            }
         })
         .collect()
 }
