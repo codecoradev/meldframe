@@ -28,7 +28,8 @@ fn shift_tab(rt: &mut Rt) {
 
 /// Open the Revert question of batch 3 with the keyboard, as a person does: Tab to Revert, Space.
 fn ask_revert(rt: &mut Rt) {
-    tab_to(rt, "revert-0-0");
+    let revert = in_card(rt, "Batch 3", "revert").expect("Revert of batch 3");
+    tab_to(rt, &revert);
     key(rt, Key::Text(" ".into()));
     rest(rt);
 }
@@ -129,7 +130,7 @@ fn the_dialog_traps_the_focus_and_the_page_under_it_takes_no_press() {
     assert_eq!(seen.len(), 3, "and it visits all three controls: {seen:?}");
     // A press on a control of the page is a press on the scrim: it asks for the close and does not press Show.
     let before = rt.state.sent.len();
-    press(&mut rt, "show-0-0");
+    press(&mut rt, &bk("show", CLAUDE, "b3"));
     let sent = &rt.state.sent[before..];
     // `all` of nothing is true: a press that sent nothing must not pass. Exactly the close was asked for, and it was Cancel.
     assert!(
@@ -157,18 +158,95 @@ fn escape_cancels_and_the_focus_goes_back_to_revert() {
     assert!(rt.state.confirm.is_none());
     assert_eq!(
         focused(&rt).as_deref(),
-        Some("revert-0-0"),
+        Some(bk("revert", CLAUDE, "b3").as_str()),
         "back where it was"
     );
 }
 
-/// The keys of the lanes and rows are their places (`revert-{lane}-{batch}`), so a lane that moves while the question is open is a
-/// known limit of this panel: the question is the app layer's and stays on the batch it names (by actor and prefix), but the focus
-/// that Cancel gives back looks for the control by the place it had, and the control is somewhere else now. The test holds what really
-/// happens, so that a change of it (keys by actor and prefix, or a kit that remembers the element) is seen and the limit is dropped
-/// from the crate's docs.
+/// The control that starts with `kind` inside the card whose name is `card` (a batch's heading, a checkpoint's words). It finds the
+/// card by its name and the control by where it stands in the card, not by key, so that it says which batch or checkpoint a focus is on
+/// whatever the keys are.
+fn in_card(rt: &Rt, card: &str, kind: &str) -> Option<String> {
+    let path = rt
+        .elements()
+        .into_iter()
+        .find(|e| e.role == "group" && e.label.as_deref() == Some(card))?
+        .path;
+    rt.elements()
+        .into_iter()
+        .find(|e| {
+            e.path.starts_with(&format!("{path}/"))
+                && e.key.as_deref().is_some_and(|k| k.starts_with(kind))
+        })
+        .and_then(|e| e.key)
+}
+
+/// The control that has the focus, with the path it stands at.
+fn focus_path(rt: &Rt) -> Option<String> {
+    rt.elements()
+        .into_iter()
+        .find(|e| e.focused)
+        .map(|e| e.path)
+}
+
+/// The path of the control that starts with `kind` inside the card named `card`.
+fn path_in_card(rt: &Rt, card: &str, kind: &str) -> Option<String> {
+    let key = in_card(rt, card, kind)?;
+    let card_path = rt
+        .elements()
+        .into_iter()
+        .find(|e| e.role == "group" && e.label.as_deref() == Some(card))?
+        .path;
+    rt.elements()
+        .into_iter()
+        .find(|e| {
+            e.key.as_deref() == Some(key.as_str()) && e.path.starts_with(&format!("{card_path}/"))
+        })
+        .map(|e| e.path)
+}
+
+/// The two ways a lane moves under an open question: a new batch of the same agent at the head of its lane (what a working agent does),
+/// and another lane that comes above it.
+fn a_new_batch_of_claude(s: &mut Shown) {
+    let r = fixtures::row(CLAUDE, "b4", Some(4), serde_json::json!({}));
+    s.activity.rows.insert(0, value(r));
+    s.activity.lanes[0].batches.insert(0, "b4".into());
+}
+
 #[test]
-fn a_question_stays_while_the_lanes_move_but_the_focus_is_not_given_back() {
+fn a_new_batch_in_the_lane_while_the_question_is_open_gives_the_focus_back_to_the_same_batch() {
+    let mut rt = busy();
+    ask_revert(&mut rt);
+    update(&mut rt, a_new_batch_of_claude);
+    assert!(
+        all_text(&rt).iter().any(|t| t == "Revert Batch 3?"),
+        "the question still names batch 3"
+    );
+    key(&mut rt, Key::Escape);
+    rest(&mut rt);
+    assert!(rt.state.confirm.is_none());
+    let (b3, b4) = (
+        path_in_card(&rt, "Batch 3", "revert").expect("Revert of batch 3"),
+        path_in_card(&rt, "Batch 4", "revert").expect("Revert of the new batch 4"),
+    );
+    assert_ne!(b3, b4);
+    assert_eq!(
+        focus_path(&rt),
+        Some(b3),
+        "back on the Revert of batch 3, not of the new batch at its old place"
+    );
+    // Space there opens the question for batch 3 again, not for batch 4.
+    key(&mut rt, Key::Text(" ".into()));
+    rest(&mut rt);
+    assert!(
+        all_text(&rt).iter().any(|t| t == "Revert Batch 3?"),
+        "Space on the focused control asks about batch 3"
+    );
+    assert!(!all_text(&rt).iter().any(|t| t == "Revert Batch 4?"));
+}
+
+#[test]
+fn a_lane_that_swaps_places_while_the_question_is_open_gives_the_focus_back_to_the_same_batch() {
     let mut rt = busy();
     update(&mut rt, |s| {
         // A row of the second lane that can be reverted too, and both lanes open (a lane is open by default only while it is first).
@@ -182,20 +260,83 @@ fn a_question_stays_while_the_lanes_move_but_the_focus_is_not_given_back() {
     update(&mut rt, |s| s.activity.lanes.swap(0, 1));
     assert!(
         all_text(&rt).iter().any(|t| t == "Revert Batch 3?"),
-        "the question still names claude's batch 3: the app layer holds it by actor and prefix"
-    );
-    assert!(
-        element(&rt, "revert-1-0").is_some(),
-        "claude's batch 3 is in the second lane now"
+        "the question still names claude's batch 3"
     );
     assert_eq!(focused(&rt).as_deref(), Some("question-cancel"));
     key(&mut rt, Key::Escape);
     rest(&mut rt);
     assert!(rt.state.confirm.is_none(), "Escape cancelled the question");
+    let (claude, cursor) = (
+        path_in_card(&rt, "Batch 3", "revert").expect("claude's Revert"),
+        path_in_card(&rt, "Batch 7", "revert").expect("the other lane's Revert"),
+    );
+    assert_ne!(claude, cursor);
     assert_eq!(
-        focused(&rt),
-        None,
-        "the focus is given back to nothing: not to claude's Revert (now `revert-1-0`) and not to the other lane's Revert (`revert-0-0`)"
+        focus_path(&rt),
+        Some(claude),
+        "back on claude's Revert, which is in the second lane now"
+    );
+    assert_eq!(
+        focused(&rt).as_deref(),
+        Some(bk("revert", CLAUDE, "b3").as_str())
+    );
+}
+
+#[test]
+fn a_new_checkpoint_while_the_question_is_open_gives_the_focus_back_to_the_same_restore() {
+    let mut rt = busy();
+    let restore = in_card(&rt, "Before reverting claude's batch", "restore").expect("its Restore");
+    tab_to(&mut rt, &restore);
+    key(&mut rt, Key::Text(" ".into()));
+    rest(&mut rt);
+    update(&mut rt, |s| {
+        s.checkpoints.insert(
+            0,
+            value(fixtures::checkpoint(
+                "cp4",
+                4,
+                50,
+                "manual",
+                serde_json::json!({"label": "Newest"}),
+            )),
+        );
+    });
+    assert!(
+        all_text(&rt)
+            .iter()
+            .any(|t| t == "Restore Before reverting claude's batch?"),
+        "the question still names checkpoint 2"
+    );
+    key(&mut rt, Key::Escape);
+    rest(&mut rt);
+    assert_eq!(
+        focus_path(&rt),
+        path_in_card(&rt, "Before reverting claude's batch", "restore"),
+        "back on the Restore of the same checkpoint, which is the second row now"
+    );
+    assert_eq!(focused(&rt).as_deref(), Some(ck("restore", "cp2").as_str()));
+}
+
+#[test]
+fn a_lane_that_moves_keeps_the_focus_on_its_own_header() {
+    let mut rt = busy();
+    let head = rt
+        .elements()
+        .into_iter()
+        .find(|e| e.focusable && e.label.as_deref().is_some_and(|l| l.contains("cursor")))
+        .and_then(|e| e.key)
+        .expect("the header of cursor's lane");
+    tab_to(&mut rt, &head);
+    update(&mut rt, |s| s.activity.lanes.swap(0, 1));
+    let on = rt
+        .elements()
+        .into_iter()
+        .find(|e| e.focused)
+        .expect("a focus");
+    assert!(
+        on.label.as_deref().is_some_and(|l| l.contains("cursor")),
+        "the focus stays on the header of cursor's lane: {:?}",
+        on.label
     );
 }
 
@@ -255,7 +396,7 @@ fn a_batch_that_would_change_nothing_says_so_and_has_only_close() {
 #[test]
 fn restore_asks_for_the_checkpoint_and_goes_ahead_only_for_it() {
     let mut rt = busy();
-    tab_to(&mut rt, "restore-1");
+    tab_to(&mut rt, &ck("restore", "cp2"));
     key(&mut rt, Key::Text(" ".into()));
     rest(&mut rt);
     assert!(
@@ -276,12 +417,12 @@ fn restore_asks_for_the_checkpoint_and_goes_ahead_only_for_it() {
     );
     // Cancel gives the focus back to Restore of that checkpoint.
     let mut rt = busy();
-    tab_to(&mut rt, "restore-1");
+    tab_to(&mut rt, &ck("restore", "cp2"));
     key(&mut rt, Key::Text(" ".into()));
     rest(&mut rt);
     key(&mut rt, Key::Escape);
     rest(&mut rt);
-    assert_eq!(focused(&rt).as_deref(), Some("restore-1"));
+    assert_eq!(focused(&rt).as_deref(), Some(ck("restore", "cp2").as_str()));
 }
 
 #[test]
@@ -303,7 +444,7 @@ fn a_question_about_what_the_panel_does_not_hold_draws_nothing() {
 #[test]
 fn a_press_on_a_button_with_the_pointer_opens_the_same_question() {
     let mut rt = busy();
-    press(&mut rt, "revert-0-0");
+    press(&mut rt, &bk("revert", CLAUDE, "b3"));
     rest(&mut rt);
     assert!(rt.state.confirm.is_some());
     assert!(all_text(&rt).iter().any(|t| t == "Revert Batch 3?"));

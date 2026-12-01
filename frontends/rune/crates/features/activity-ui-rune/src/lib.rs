@@ -11,19 +11,20 @@
 //! hidden character), so nothing here cleans a text and a row is drawn from the rows alone. `tests/app.rs` feeds a note, actors and node
 //! names with U+202E and U+200B through the real app layer and asks the trees for them.
 //!
-//! Known limit: the keys of the lanes, batches and checkpoints are their places (`lane-head-{i}`, `revert-{lane}-{batch}`,
-//! `restore-{i}`). A new batch that moves a lane or a row while the question is open leaves the question as it is (the app layer holds
-//! it, by actor and prefix or by checkpoint id), but the focus that went to Cancel is not given back to the control that opened it: it
-//! is given back to nothing (`tests/question.rs`, `a_question_stays_while_the_lanes_move_but_the_focus_is_not_given_back`). Keys by
-//! actor and prefix (and checkpoint id) on the lane, the row and the two buttons give it back; that was tried and not kept, because it
-//! renames every key the tests and the goldens use. A lane the person never opened or folded is open only while it is first, so a new
-//! lane above it folds it.
+//! Keys: every key of a lane, a batch or a checkpoint is made from what it is, never from where it stands (`keys`: the actor of a lane,
+//! the actor and key prefix of a batch, the id of a checkpoint). A new batch that moves a row, or a lane that moves another, while the
+//! question is open leaves the question on the batch it named and gives the focus that Cancel or Escape returns back to the Revert (or
+//! Restore) that opened it (`tests/question.rs`, whose focus tests fail when the keys go back to places). That is proven in the headless Rune runtime on Linux;
+//! how a real window with a platform focus behaves is not proven. Two rows with one actor and prefix (a lane that lists a prefix
+//! twice) get one key and Rune renames the later one `#dup1`, so both still draw (`tests/keys.rs`). What is still by place is the
+//! default of a lane the person never opened or folded: it is open only while it is first, so a new lane above it folds it.
 //!
 //! The question before a Revert or a Restore is the kit's Dialog, put in the layer the host mounts over the page (`controls::mount`).
 
 mod batch;
 mod checkpoints;
 mod dialog;
+pub mod keys;
 mod lane;
 mod message;
 mod panel;
