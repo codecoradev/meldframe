@@ -5,6 +5,7 @@
 use super::rig::OWN;
 use activity_ui_rune::{Out, PanelUi, Props, panel};
 use meldframe_app::App;
+use meldframe_app::Frame;
 use meldframe_app_model::{Action, BatchHeader, BatchPage, CheckpointRow, ReviewState};
 use meldframe_ui_rune::bound::{self, Theme};
 use meldframe_ui_rune::controls::mount;
@@ -123,4 +124,29 @@ pub fn checkpoints(rows: Vec<CheckpointRow>, can_create: bool) -> Action {
 pub fn update_live(rt: &mut LiveRt, f: impl FnOnce(&mut Live)) {
     rt.update(|s, _| f(s));
     super::rig::settle(rt);
+}
+
+/// An op of another actor that the server ordered as number `seq`: it adds a node called `name` (the key says which batch it is in,
+/// `<prefix>:<index>`). Written as the JSON of the wire, so what the app layer decodes is what a server would send.
+pub fn remote_add(seq: u64, actor: &str, key: &str, id: &str, name: &str) -> Action {
+    let frame: Frame = serde_json::from_value(serde_json::json!({
+        "type": "event", "seq": seq, "actor": actor, "key": key,
+        "command": {"type": "addNode", "node": {"id": id, "type": "frame", "name": name, "parentId": null}},
+    }))
+    .expect("an event frame");
+    Action::Frame {
+        now_ms: 1_700_000_000_000,
+        frame,
+    }
+}
+
+/// The header of a batch of that actor arrives (the live frame of the server): the app layer makes the row from it and the ops it holds.
+pub fn batch_frame(h: BatchHeader, unreviewed: u32) -> Action {
+    Action::Frame {
+        now_ms: 1_700_000_000_000,
+        frame: Frame::Batch {
+            header: h,
+            unreviewed_count: unreviewed,
+        },
+    }
 }

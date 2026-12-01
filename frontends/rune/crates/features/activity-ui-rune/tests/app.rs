@@ -105,6 +105,37 @@ fn a_hostile_name_reaches_the_panel_clean_or_not_at_all() {
 }
 
 #[test]
+fn a_node_name_with_hidden_characters_reaches_the_summary_clean_or_not_at_all() {
+    // Ops of an agent go through the real app layer: two nodes, one named with U+202E and U+200B inside, one named with nothing but
+    // hidden characters. The summary of the row is made where the ops enter (`meldframe-activity`'s `clean_name`, which is
+    // `meldframe_text::label`); the panel draws what the row holds.
+    let mut rt = live(Theme::Dark);
+    let actor = "agent:namer";
+    tell(
+        &mut rt,
+        remote_add(1, actor, "b1:0", "n1", &format!("Hi{RLO}gh{ZWSP}lights")),
+    );
+    tell(
+        &mut rt,
+        remote_add(2, actor, "b1:1", "n2", &format!("{ZWSP}{RLO}{ZWSP}")),
+    );
+    tell(&mut rt, batch_frame(header(1, actor, "b1", None), 1));
+    assert_eq!(
+        text(&rt, "summary-0-0").as_deref(),
+        Some("2 added: Highlights"),
+        "the name is cleaned, and the one that is nothing after that is left out"
+    );
+    assert!(
+        !all_text(&rt).iter().any(|t| hidden(t)),
+        "a hidden character reached the tree: {:?}",
+        all_text(&rt)
+            .iter()
+            .filter(|t| hidden(t))
+            .collect::<Vec<_>>()
+    );
+}
+
+#[test]
 fn a_long_note_is_cut_where_it_enters_and_stays_inside_its_card() {
     let mut rt = hostile();
     let claude = rt
