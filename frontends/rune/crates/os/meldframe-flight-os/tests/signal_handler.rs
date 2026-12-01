@@ -186,6 +186,71 @@ fn the_handler_does_not_write_through_a_link_left_where_it_writes() {
     assert!(!run_dir(&tmp.0).join("report-signal.json").exists());
 }
 
+/// The probe, killed and failed if it has not ended in 15 seconds: a handler that hangs must not hang the test.
+fn probe_in_time(dir: &Path, mode: &str) -> std::process::ExitStatus {
+    let mut child = Command::new(PROBE)
+        .arg(dir)
+        .arg(mode)
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .expect("run the probe");
+    let start = std::time::Instant::now();
+    loop {
+        if let Some(status) = child.try_wait().expect("wait") {
+            return status;
+        }
+        if start.elapsed() > std::time::Duration::from_secs(15) {
+            let _ = child.kill();
+            let _ = child.wait();
+            panic!("{mode}: the process was still alive after 15 seconds: the handler hangs");
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+}
+
+#[test]
+fn a_report_that_could_not_be_written_whole_is_not_left_under_the_final_name() {
+    let tmp = Tmp::new();
+    let status = probe_in_time(&tmp.0, "signal-fsize");
+    assert_eq!(
+        status.signal(),
+        Some(libc::SIGSEGV),
+        "the process still dies of the signal"
+    );
+    let dir = run_dir(&tmp.0);
+    assert!(
+        !dir.join("report-signal.json").exists(),
+        "an empty or half report under the final name is worse than none"
+    );
+    assert!(
+        !dir.join("report-signal.json.part").exists(),
+        "and the half file is removed"
+    );
+}
+
+#[test]
+fn a_named_pipe_where_the_handler_writes_does_not_hang_it() {
+    for mode in ["signal-fifo", "signal-fifo-reader"] {
+        let tmp = Tmp::new();
+        let status = probe_in_time(&tmp.0, mode);
+        assert_eq!(
+            status.signal(),
+            Some(libc::SIGSEGV),
+            "{mode}: the process dies of the signal"
+        );
+        let dir = run_dir(&tmp.0);
+        assert!(
+            !dir.join("report-signal.json").exists(),
+            "{mode}: no report"
+        );
+        assert!(
+            !dir.join("report-signal.json.part").exists(),
+            "{mode}: the pipe is removed, not renamed"
+        );
+    }
+}
+
 #[test]
 fn the_probe_without_the_handler_leaves_no_signal_report() {
     let tmp = Tmp::new();
