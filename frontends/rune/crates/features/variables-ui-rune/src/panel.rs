@@ -1,9 +1,10 @@
 //! The panel: the search, the buttons of the dialogs, the mode switches, and the variables of each collection listed by type.
 
 use crate::field::{Wire, text_field};
+use crate::keys;
 use crate::look::note_font;
 use crate::ui::{Host, Out, PanelUi, SEARCH};
-use crate::words::{count_line, empty_line};
+use crate::words::{count_line, display, empty_line, shown_value};
 use meldframe_app_model::{Action, AppState, ManageOp, VariablesPanel};
 use meldframe_ui_rune::bound::{self, Colour as C, Theme, colour, space};
 use meldframe_ui_rune::controls::{Button, Kit, Size};
@@ -27,7 +28,15 @@ impl<'a> View<'a> {
 
 /// The fields of the panel as the app layer shows them: the search, and the value of each listed variable in the mode its collection is on.
 pub(crate) fn fields(state: &AppState) -> Vec<(String, String)> {
-    vec![(SEARCH.to_owned(), state.variables.query.clone())]
+    let mut out = vec![(SEARCH.to_owned(), state.variables.query.clone())];
+    for c in &state.variables.collections {
+        for v in &c.variables {
+            if let Some(val) = shown_value(c, &v.values) {
+                out.push((keys::value(&v.id, &val.mode), display(val)));
+            }
+        }
+    }
+    out
 }
 
 /// A small button that sends `action`.
@@ -57,6 +66,7 @@ fn search<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi, p: &VariablesPane
         p.query.clone(),
         Wire {
             change: Some(change),
+            commit: None,
             placeholder: "Search variables",
         },
     )
@@ -120,6 +130,10 @@ pub fn variables_panel<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi, view
                     Action::OpenVariablesExport {},
                 )),
         );
+    out = out.child(crate::list::list(kit, host, ui, view, &ink));
+    if let Some(words) = crate::list::truncated(p, &ink) {
+        out = out.child(words);
+    }
     if let Some(words) = empty_line(p) {
         out = out.child(
             text(words)

@@ -74,13 +74,16 @@ impl PanelUi {
         PanelUi::default()
     }
 
-    /// Bring the fields in step with the app layer: a field takes the app layer's text when it changed. The field is the search.
+    /// Bring the fields in step with the app layer: a field takes the app layer's text when it changed, and a field that left the panel
+    /// is dropped. The fields are the search and the value of each listed variable in the mode its collection is on.
     pub fn sync(&mut self, state: &AppState) {
         self.apply(crate::panel::fields(state));
     }
 
     /// Take `fields` (the key and the text the app layer shows for each) as the fields of the panel.
     pub(crate) fn apply(&mut self, fields: Vec<(String, String)>) {
+        self.drafts
+            .retain(|k, _| fields.iter().any(|(f, _)| f == k));
         for (key, value) in fields {
             match self.drafts.get_mut(&key) {
                 None => {
@@ -116,5 +119,13 @@ impl PanelUi {
     /// The text of a field as typed now.
     pub(crate) fn typed(&self, key: &str) -> String {
         self.edit(key).map(|e| e.text.clone()).unwrap_or_default()
+    }
+
+    /// Put back the text the app layer showed last: what a commit does once it is sent, so a refused text does not stay (an accepted one
+    /// is replaced by the app layer's own form of it at the sync).
+    pub(crate) fn revert(&mut self, key: &str) {
+        if let Some(d) = self.drafts.get_mut(key) {
+            d.edit.replace_text(d.shown.clone());
+        }
     }
 }

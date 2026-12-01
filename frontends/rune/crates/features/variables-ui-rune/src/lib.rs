@@ -1,32 +1,49 @@
 //! The Variables panel of the Rune front end (E8.3.5): the search, the buttons that open the manage view, Import variables and Export
-//! variables, and the count of the variables that match. It is the Rune copy of `packages/web-panels/src/VariablesPanel.svelte`
-//! and draws what `AppState::variables` says.
+//! variables, and the variables of each collection listed by type with a swatch, the name, and the value of the mode on view as a field.
+//! It is the Rune copy of `packages/web-panels/src/VariablesPanel.svelte` and draws what `AppState::variables` says.
 //!
-//! The crate holds no business state and no rule (U2). What matches a search, how many variables there are and what the panel lists are
-//! the app layer's, and every text that came from a file (a name of a collection, a mode, a variable) was made safe to show and capped
-//! once where it entered the app layer (rule U9: `meldframe_text::label` in `variables_view`), so the panel cleans nothing. What a
-//! person does becomes an [`Out`], which the host gives to the app layer:
+//! The crate holds no business state and no rule (U2). What matches a search, the rows, their order, the headings, the cap of 200 rows,
+//! the use counts and what a value comes to in its mode are the app layer's, and every text that came from a file (a name of a
+//! collection, a mode, a variable) was made safe to show and capped once where it entered the app layer (rule U9: `meldframe_text::label`
+//! in `variables_view`), so the panel cleans nothing. What a person does becomes an [`Out`], which the host gives to the app layer:
 //!
 //! - The search is sent as `Action::SetVariablesQuery` as it is typed (the kit's `Field::on_change`); the app layer trims and cuts it, and
 //!   the field shows its answer once the text changed under it.
+//! - A value is sent as typed, as `Action::Typed` with `TypedText::VariableValue`, when Return is pressed or the field is left, and
+//!   only when it differs from what the app layer shows; the panel parses nothing. A text the app layer refuses leaves the old text in
+//!   the field, and Escape puts it back too.
 //! - The three buttons send `Action::Manage` with `ManageOp::Open`, `Action::OpenVariablesImport` and `Action::OpenVariablesExport`.
 //!   The three dialogs are the app layer's state (`manage.open`, `variables_io`); the editor draws them in the layer above the page, so
 //!   that they stay when this panel goes.
 //!
-//! The text of the search lives in [`PanelUi`], the part of the view state the host keeps (the shell's `TextEdit` of the kit's `Field`):
-//! the host calls [`PanelUi::sync`] with the app state after every change of the app layer, and gives the panel a [`Host`] that says
-//! where the [`PanelUi`] lives in its state and how an [`Out`] is sent. The wiring into the editor root is a later slice (the editor
-//! layout, E8.3.3, is not in this stack).
+//! The text of each field lives in [`PanelUi`], the part of the view state the host keeps (the shell's `TextEdit` of the kit's `Field`): the
+//! host calls [`PanelUi::sync`] with the app state after every change of the app layer, so a value that changed elsewhere (another actor,
+//! an undo, a refused text) shows in its field, and gives the panel a [`Host`] that says where the [`PanelUi`] lives in its state and how
+//! an [`Out`] is sent. The wiring into the editor root is a later slice (the editor layout, E8.3.3, is not in this stack).
+//!
+//! Keys are made from ids (`keys`): the id of a collection, of a variable, and of a mode for the value field, never a place in the list.
+//! What that holds, in the headless Rune runtime on Linux (`tests/list.rs`): a variable added above the row being edited moves the row
+//! and leaves the focus and the text typed in it on the same field. The list scrolls (its height is the table's `variables-list`), so a
+//! row below the fold is reached with the keyboard.
 //!
 //! # Where it differs from the web copy
 //!
 //! - The search field has no `Search` prefix inside the box: its label is the placeholder and its accessible name.
+//! - A value that is an alias is shown as an arrow and the name of its target in the same field; the web draws the field with
+//!   a bound look, which the kit's `Field` has no state for.
+//! - A colour whose text is not one the swatch can draw (`controls::drawable`) shows no swatch, as the web's.
+//! - How many times a variable is used is the accessible description of its row (`used 2`, `unused`), where the web has a tooltip.
 
 mod field;
+mod list;
 mod look;
 mod panel;
+mod row;
 mod ui;
 mod words;
+
+#[doc(hidden)]
+pub mod keys;
 
 pub use panel::{View, variables_panel};
 pub use ui::{Host, Out, PanelUi};

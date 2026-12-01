@@ -1,4 +1,5 @@
-//! The one way a text field of the panel is made: its text is the host's edit, and a change of it becomes an action.
+//! The one way a text field of the panel is made: its text is the host's edit, a change or a commit becomes an action, and Escape puts the
+//! app layer's text back.
 
 use crate::ui::{Access, Host, PanelUi, Send};
 use meldframe_app_model::Action;
@@ -10,6 +11,8 @@ use std::rc::Rc;
 pub(crate) struct Wire {
     /// The action a change of the text sends as it is typed, if the app layer follows it (the search, a name with a check).
     pub change: Option<Rc<dyn Fn(String) -> Action>>,
+    /// The action a commit (Return, or leaving the field) sends.
+    pub commit: Option<Rc<dyn Fn(String) -> Action>>,
     /// Shown while the field is empty.
     pub placeholder: &'static str,
 }
@@ -39,6 +42,7 @@ pub(crate) fn text_field<S: 'static>(
         .size(FieldSize::Dense)
         .label_hidden()
         .placeholder(wire.placeholder)
+        // Escape puts the text of the app layer back (the field does it before it reports); there is nothing more to do.
         .on_edit({
             let (access, draft) = (access.clone(), draft.clone());
             move |s: &mut S| access(s).edit_mut(&draft)
@@ -50,5 +54,16 @@ pub(crate) fn text_field<S: 'static>(
             send(s, crate::ui::Out::Action(change(typed)));
         });
     }
-    field.build(kit).key(key)
+    if let Some(commit) = wire.commit {
+        let (access, send, draft) = (access.clone(), send.clone(), draft.clone());
+        field = field.on_commit(move |s: &mut S, _: &mut Tx| {
+            let typed = access(s).typed(&draft);
+            send(s, crate::ui::Out::Action(commit(typed)));
+            access(s).revert(&draft);
+        });
+    }
+    field
+        .on_cancel(|_: &mut S, _: &mut Tx| {})
+        .build(kit)
+        .key(key)
 }
