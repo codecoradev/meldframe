@@ -949,6 +949,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "export-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-app-model",
+ "meldframe-io-core",
+ "meldframe-protocol",
+ "meldframe-ui-rune",
+ "rune",
+ "rune-kit",
+ "serde_json",
+]
+
+[[package]]
 name = "fastrand"
 version = "2.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
