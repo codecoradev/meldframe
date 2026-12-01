@@ -1,5 +1,5 @@
 //! The browser's own I/O behind traits with null adapters (E8.4.2, rule L6): [`Download`] saves a file, [`Clipboard`] puts text
-//! or a PNG on the clipboard. The rules that decide what may be saved ([`save_check`]) are plain Rust and tested natively; the
+//! or a PNG on the clipboard, [`Opener`] opens an external [`Link`] (the rule is [`check_url`], and a link is made from a constant). The rules that decide what may be saved ([`save_check`]) are plain Rust and tested natively; the
 //! web adapters (wasm only) call the few lines of `js/io.js`, which a script counts and a test holds under 40.
 //!
 //! What a pasted or dropped file must pass before it is read and uploaded, and what the server's answer to the upload is called,
@@ -9,13 +9,17 @@
 //! test) has the same seam. No editor rule is here: the app layer decides what is saved or copied.
 
 mod intake;
+mod link;
 mod name;
 mod traits;
 #[cfg(target_arch = "wasm32")]
 mod web;
 
 pub use intake::{MAX_UPLOAD_BYTES, Refusal, check_read, of_answer, plan};
+pub use link::{Link, LinkRefused, MAX_LINK_BYTES, check_url};
 pub use name::{NameRefused, download_name, media_type};
-pub use traits::{Clipboard, Download, IoError, NullClipboard, NullDownload, save_check};
+pub use traits::{
+    Clipboard, Download, IoError, NullClipboard, NullDownload, NullOpener, Opener, save_check,
+};
 #[cfg(target_arch = "wasm32")]
-pub use web::{WebClipboard, WebDownload, read_bounded};
+pub use web::{WebClipboard, WebDownload, WebOpener, open_checked, read_bounded};
