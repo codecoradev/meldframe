@@ -2,8 +2,9 @@
 //! the same bytes, and the dump is the golden of that state. A golden is the element tree and the state of the app layer after
 //! the steps of the state; `MELDFRAME_UPDATE_GOLDEN=1` writes them and the diff of the pull request says what changed.
 //!
-//! The states are the layout at 1440 by 900 and 1280 by 800 (the other states of the layout come in the next branch). They are
-//! headless on Linux: no window of the platform and no GPU are involved.
+//! The states are the layout at 1440 by 900 and 1280 by 800, the Activity tab (the wider right card), the Layers card folded by
+//! Option+1, both cards folded by Option+1 and Option+2, and a tool chosen by a press. They are headless on Linux: no window of
+//! the platform and no GPU are involved.
 
 use serde_json::Value;
 use std::path::{Path, PathBuf};
@@ -11,7 +12,15 @@ use std::process::Command;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// Every state of the editor root, in the order of the golden files.
-const STATES: [&str; 2] = ["editor", "editor_1280"];
+const STATES: [&str; 7] = [
+    "editor",
+    "editor_1280",
+    "editor_activity",
+    "editor_activity_1280",
+    "editor_folded_left",
+    "editor_folded",
+    "editor_tool",
+];
 
 /// A directory of this call's own: the tests of a file run in parallel and may dump the same state at the same time.
 fn scratch(name: &str) -> PathBuf {
@@ -93,6 +102,14 @@ fn the_states_are_at_the_size_they_name_with_the_panels_the_app_layer_holds() {
     let cases = [
         ("editor", [1440.0, 900.0], (true, true), "design"),
         ("editor_1280", [1280.0, 800.0], (true, true), "design"),
+        ("editor_activity", [1440.0, 900.0], (true, true), "activity"),
+        (
+            "editor_folded_left",
+            [1440.0, 900.0],
+            (false, true),
+            "design",
+        ),
+        ("editor_folded", [1440.0, 900.0], (false, false), "design"),
     ];
     for (state, window, (layers, right), tab) in cases {
         let d = dump(state);
@@ -114,6 +131,8 @@ fn the_regions_of_each_size_are_the_ones_of_the_design() {
     for (state, w, h, right) in [
         ("editor", 1440.0, 900.0, 288.0),
         ("editor_1280", 1280.0, 800.0, 288.0),
+        ("editor_activity", 1440.0, 900.0, 360.0),
+        ("editor_activity_1280", 1280.0, 800.0, 360.0),
     ] {
         let d = dump(state);
         assert_eq!(
@@ -141,4 +160,11 @@ fn the_regions_of_each_size_are_the_ones_of_the_design() {
             "{state}: the bar clears the right card"
         );
     }
+}
+
+#[test]
+fn a_press_on_a_tool_changes_the_tool_in_the_dump() {
+    let d = dump("editor_tool");
+    assert_eq!(d["app"]["tool"], "rectangle");
+    assert_eq!(d["steps"], 1);
 }
