@@ -121,12 +121,35 @@ fn a_lock_poisoned_by_an_earlier_panic_is_still_used() {
 }
 
 #[test]
-fn the_ninth_report_of_a_run_is_capped_and_a_store_that_fails_is_failed() {
+fn a_panic_after_the_eight_reports_takes_the_last_slot_and_a_store_that_fails_is_failed() {
     let f = flight();
     for n in 0..8 {
         assert_eq!(report_panic(&f, n, &kind("boom")), Outcome::Written);
     }
-    assert_eq!(report_panic(&f, 9, &kind("boom")), Outcome::Capped);
+    // The panics that were caught used the eight; the one that ends the program is not the one without a report.
+    assert_eq!(report_panic(&f, 9, &kind("boom")), Outcome::Written);
+    assert_eq!(report_panic(&f, 10, &kind("boom")), Outcome::Written);
+    assert_eq!(reports(&f).len(), 8, "no ninth file");
+    {
+        let g = f.lock().expect("lock");
+        let text = String::from_utf8(g.store().read(g.run(), "report-08.json").expect("read"))
+            .expect("utf8");
+        assert!(
+            text.contains("\"tick\":10"),
+            "the newest panic is in the last slot: {text}"
+        );
+        let text = String::from_utf8(g.store().read(g.run(), "report-07.json").expect("read"))
+            .expect("utf8");
+        assert!(
+            text.contains("\"tick\":6"),
+            "the others are untouched: {text}"
+        );
+    }
+    // Only a panic takes the last slot; another kind past the eight is capped.
+    assert_eq!(
+        report_panic(&f, 11, &ReportKind::Signal { number: 6 }),
+        Outcome::Capped
+    );
 
     struct Broken(MemStore);
     impl Store for Broken {
