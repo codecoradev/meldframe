@@ -225,3 +225,9 @@ fn name(sig: c_int) -> &'static [u8] {
         _ => b"SIGNAL",
     }
 }
+
+/// Raises a segmentation fault in this thread, as a fault of the program would: for the forced crash of the shell's tests.
+pub(crate) fn raise_segv() {
+    // SAFETY: `raise` takes a signal number and nothing else; what follows is the handler, or the default action.
+    unsafe { libc::raise(libc::SIGSEGV) };
+}

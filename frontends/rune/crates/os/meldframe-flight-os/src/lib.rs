@@ -11,6 +11,7 @@
 
 mod bundle;
 mod dir_store;
+mod force;
 mod gpu_lost;
 mod panic_hook;
 mod recorder;
@@ -29,6 +30,7 @@ pub use bundle::{
     write_bundle,
 };
 pub use dir_store::DirStore;
+pub use force::ForceKind;
 pub use gpu_lost::{GpuLossWatch, GpuReason, report_gpu_lost};
 pub use panic_hook::{
     Clock, Outcome, PanicOptions, SharedFlight, install_panic_hook, report_panic,
