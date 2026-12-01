@@ -17,6 +17,13 @@ use web_sys::{RequestInit, Response};
 /// same bound as the native client's).
 pub const MAX_ANSWER: u32 = 32 * 1024 * 1024;
 
+/// How long one request may take, from the first byte sent to the last byte read. The loop of the half waits for each request in
+/// turn, and nothing else of it runs meanwhile (the app's timer for a stuck attempt included), so a server that accepts the
+/// connection and never answers would leave the page at Connecting for ever: the request gives itself up (no answer), and the app
+/// backs off and tries again. A load of the largest answer the half reads takes well under this on a loopback or a good link.
+#[cfg(target_arch = "wasm32")]
+const TIMEOUT_MS: u32 = 20_000;
+
 /// One request. `Err` only when no answer came (the fetch itself failed, or the answer is not
 /// text within the bound). The status and the text come back as they are.
 ///
@@ -41,6 +48,7 @@ pub async fn call(
             Method::Put => "PUT",
             Method::Post => "POST",
         });
+        init.set_signal(Some(&web_sys::AbortSignal::timeout_with_u32(TIMEOUT_MS)));
         if let Some(text) = body {
             init.set_body(&JsValue::from_str(text));
         }

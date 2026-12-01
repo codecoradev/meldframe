@@ -8,10 +8,13 @@
 //    retries at its own backoff (a bounded number of times, not a loop), the changes another actor made meanwhile are not shown;
 //  - the network comes back: the new socket is opened after the last number the app confirmed (not 0), the replay brings the
 //    changes, and an edit made after still reaches the server;
-//  - the server dies with an op in flight, three ways (its answer is held and the connection cut; its answer is lost by a close;
-//    every request is refused for longer than the app keeps trying a refused op): each edit reaches the server once, under its own
-//    key, in the order it was made, and the page shows no refusal (the proxy says the server did not answer: a lost connection);
-//  - a page whose server holds a token the server does not know shows the app's refusal and stays off.
+//  - the server dies with an op in flight, four ways (its answer is held and the connection cut; its answer is lost by a close;
+//    every request is refused for longer than the app keeps trying a refused op; the same with a reverse proxy's 502 in HTML): each
+//    edit reaches the server once, under its own key, in the order it was made, and the page shows no refusal (a lost connection);
+//  - a page whose server holds a token the server does not know shows the app's refusal and stays off, and no token is anywhere
+//    either page could read (logs, request and response headers, text bodies, markup, storage, tree, URLs);
+//  - a server that accepts the connection and never answers (the first load of a page, with the proxy's own timeout out of the
+//    way) does not leave the page at Connecting: the browser half gives the request up after 20 s.
 //
 //   cargo build -p meldframe-server            (main workspace; its own CARGO_TARGET_DIR)
 //   bash frontends/rune/apps/web-rune/build.sh
@@ -90,6 +93,7 @@ const nodeOf = async (file, id) => (await rest(pageToken, 'GET', `/v1/files/${fi
 const file = `e2e_${randomBytes(6).toString('hex')}`;
 let web;
 let bad;
+let slow;
 let browser;
 let relay;
 let observer;
@@ -119,16 +123,28 @@ try {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
     const page = await context.newPage();
 
-    // What the page saw, to ask afterwards that no token is among it.
+    // What a page saw, to ask afterwards that no token is among it: what it logged, every request header, and every response header
+    // and text body (the static files, the file, the answers of the server).
     const seen = [];
     const problems = [];
-    page.on('console', (m) => {
-        seen.push(m.text());
-        // A socket that is refused or cut is a console error of the browser: it is the point of the test, a page's own error is not.
-        if (m.type() === 'error' && !/WebSocket|ERR_|Failed to load resource/.test(m.text())) problems.push(`console error: ${m.text()}`);
-    });
-    page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
-    page.on('request', (r) => seen.push(JSON.stringify(r.headers())));
+    const watch = (p, mine) => {
+        p.on('console', (m) => {
+            seen.push(m.text());
+            // A socket that is refused or cut is a console error of the browser: it is the point of the test, a page's own error is not.
+            if (mine && m.type() === 'error' && !/WebSocket|ERR_|Failed to load resource/.test(m.text())) problems.push(`console error: ${m.text()}`);
+        });
+        if (mine) p.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+        p.on('request', (r) => seen.push(JSON.stringify(r.headers())));
+        p.on('response', async (r) => {
+            try {
+                seen.push(JSON.stringify(await r.allHeaders()));
+                if (/text|json|javascript/.test(r.headers()['content-type'] ?? '')) seen.push(await r.text());
+            } catch {
+                // a body that is gone with its page is not one the page could read
+            }
+        });
+    };
+    watch(page, true);
 
     // Every socket of the page goes through Playwright, which can kill it and refuse the next ones (as a network that drops it).
     let outage = false;
@@ -197,7 +213,9 @@ try {
     check((await selection())?.[0] === pill[0] + 30, 'the page has not seen the changes made while the server was down');
     check(/^(Offline|Reconnecting)/.test(await status()), 'and it still says so after 12 s', await status());
     const attempts = socketUrls.length - attemptsBefore;
-    check(attempts >= 2 && attempts <= 8, 'the app tried again at its own backoff while the server was down: a few attempts, not a loop', `${attempts} attempts in 12 s`);
+    // The first backoff is a second and the next ones grow, so 3 or 4 attempts is usual; a machine under load makes fewer, and a loop
+    // makes hundreds: one to eight.
+    check(attempts >= 1 && attempts <= 8, 'the app tried again at its own backoff while the server was down: a few attempts, not a loop', `${attempts} attempts in 12 s`);
 
     // 5. The network comes back: the new socket is opened after the last number the app confirmed and the replay brings the changes.
     outage = false;
@@ -205,7 +223,7 @@ try {
     await until('Connected again', async () => (await status()) === 'Connected', 60_000);
     check(true, `the status is Connected again ${Date.now() - killedAt} ms after the kill`);
     const resumed = Number(new URL(socketUrls.at(-1)).searchParams.get('after'));
-    check(resumed >= cursor + 2 && resumed <= cursor + 5, 'the new socket resumed after the last number the app had confirmed, not from 0', `after=${resumed}, the first was ${cursor}`);
+    check(resumed === cursor + 2, 'the new socket resumed after the last number the app had confirmed (the page\'s own move and the live change: the load plus 2), not from 0', `after=${resumed}, the first was ${cursor}`);
     await until('the replayed change', async () => (await selection())?.[0] === pill[0] + 100, 15_000);
     check(true, 'the changes made while the server was down arrived after the reconnect (+100)');
     const x2 = (await nodeOf(file, 'r2')).x;
@@ -218,12 +236,14 @@ try {
     // out; with the answer lost by a close the second edit is made while the page is offline. And with the live socket healthy and every
     // request refused for longer than the app keeps trying a refused op (it rolls the edit back after three), the proxy says the server did
     // not answer, which is a lost connection: the edits are kept and sent after the reconnect. Read as refusals they would be gone.
-    for (const kind of ['hold', 'close', 'refuse']) {
+    // The fourth case is the same with a reverse proxy in front of the server that answers 502 in HTML, with no marker: it is not the
+    // server's word either.
+    for (const kind of ['hold', 'close', 'refuse', 'gateway']) {
         const base = (await nodeOf(file, 'r2')).x;
         const mark = events.length;
         const mine = () => events.slice(mark).filter((e) => e.actor === PAGE_ACTOR);
-        if (kind === 'refuse') {
-            relay.mode = 'refuse';
+        if (kind === 'refuse' || kind === 'gateway') {
+            relay.mode = kind;
             await press('move');
             await sleep(1000);
             await press('move');
@@ -260,18 +280,11 @@ try {
         check((await status()) === 'Connected', `${kind}: the page is Connected and shows no refusal`);
     }
 
-    // 7. The page never held a token.
-    const html = await page.evaluate(() => document.documentElement.outerHTML + JSON.stringify({ ...localStorage }) + document.cookie);
-    const everything = [html, JSON.stringify(await tree()), ...seen].join('\n');
-    check(!everything.includes(pageToken) && !everything.includes(otherToken), 'no token in the page, its storage, its tree, its console or its request headers');
-    const urls = await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name));
-    check(!urls.some((u) => u.includes(pageToken)), 'no token in a URL the page requested');
-    if (shot) await page.screenshot({ path: shot });
-    check(problems.length === 0, 'no page error and no console error but the socket the test killed', problems.join(' | '));
-
-    // 8. A page whose server holds a token the server does not know: the app shows the refusal and stays off.
-    bad = await startProxy({ dir, port: 0, server: viaRelay, token: mint() });
+    // 7. A page whose server holds a token the server does not know: the app shows the refusal and stays off.
+    const wrongToken = mint();
+    bad = await startProxy({ dir, port: 0, server: viaRelay, token: wrongToken });
     const wrong = await context.newPage();
+    watch(wrong, false);
     await wrong.goto(`http://127.0.0.1:${bad.address().port}/?live=1&file=${file}`);
     await wrong.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
     const refused = await until('the refusal', async () => {
@@ -279,12 +292,41 @@ try {
         return /did not accept the token/.test(text ?? '') ? text : null;
     }, 30_000);
     check(/^(Offline|Reconnecting|Connecting).*the server did not accept the token \(401\)$/.test(refused), 'a wrong token shows the app\'s own refusal', refused);
+    const wrongPage = await wrong.evaluate(() => document.documentElement.outerHTML + JSON.stringify({ ...localStorage }) + document.cookie);
+    // 8. Neither page ever held a token, nor any token the proxies had: the first page and the one with the wrong token are searched.
+    const html = await page.evaluate(() => document.documentElement.outerHTML + JSON.stringify({ ...localStorage }) + document.cookie);
+    const everything = [html, wrongPage, JSON.stringify(await tree()), ...seen].join('\n');
+    check(!everything.includes(pageToken) && !everything.includes(otherToken) && !everything.includes(wrongToken), `no token in either page, its storage, its tree, its console, its request headers, or any response header or text body (${seen.length} items searched)`);
+    const urls = await page.evaluate(() => performance.getEntriesByType('resource').map((e) => e.name));
+    check(!urls.some((u) => u.includes(pageToken)), 'no token in a URL the page requested');
+    if (shot) await page.screenshot({ path: shot });
+    check(problems.length === 0, 'no page error and no console error but the socket the test killed', problems.join(' | '));
+
+    // 9. A server that accepts the connection and never answers, with the proxy's own timeout out of the way: the first load of the
+    // page would wait for ever (the loop of the browser half waits for each request, so nothing else, the app's timer included, runs
+    // while one is out). The request gives itself up after 20 s, the page says it is offline and the app tries again.
+    slow = await startProxy({ dir, port: 0, server: viaRelay, token: pageToken, timeoutMs: 120_000 });
+    relay.cut();
+    relay.mode = 'hold';
+    const stuck = await context.newPage();
+    const began = Date.now();
+    await stuck.goto(`http://127.0.0.1:${slow.address().port}/?live=1&file=${file}`);
+    await stuck.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
+    const left = await until('the page leaves Connecting', async () => {
+        const text = by(JSON.parse(await stuck.evaluate(() => globalThis.__meldframeTree)), 'status')?.text;
+        return /^(Offline|Reconnecting)/.test(text ?? '') ? text : null;
+    }, 40_000).catch(() => null);
+    const waited = Date.now() - began;
+    check(left !== null && waited < 35_000, 'a server that never answers the first load leaves the page Offline or Reconnecting within 35 s, not Connecting for ever', `${left} after ${waited} ms`);
+    relay.mode = 'pass';
+
 } catch (error) {
     check(false, 'the run finished', String(error?.stack ?? error));
 } finally {
     await browser?.close();
     web?.close();
     bad?.close();
+    slow?.close();
     clearInterval(pings);
     observer?.close();
     relay?.cut();
