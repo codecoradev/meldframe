@@ -1,5 +1,7 @@
-//! What the panel remembers, as plain data the host holds (the panel itself holds nothing): which lanes the person folded or opened,
-//! what the last request was about (a refusal's words depend on it), and the line the status region says. The question being
+//! What the panel remembers, as plain data the host holds: which lanes the person folded or opened, what the last request was about, and
+//! the line the status region says.
+//!
+//! The panel itself holds nothing, and a refusal's words depend on what the last request was about. The question being
 //! asked (revert a batch, restore a checkpoint), the tab and whether a checkpoint was made are the app layer's (`AppState::confirm`,
 //! `right_tab`, `Event::CheckpointMade`).
 

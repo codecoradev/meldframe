@@ -1,4 +1,5 @@
 //! One batch of a lane: its number, how far it got, the time, what it did, the agent's note, the review state, and Show and Revert.
+//!
 //! The note is text an agent wrote: it is drawn as text only, whole (the app layer cuts it to at most 500 characters and 3 line breaks
 //! with no hidden character, `Note::clean`, so it cannot take over the card), attributed to its full actor and in quotation marks. Which row may be
 //! reverted, and whether a revert would still change anything, is what the app layer says (`revertable`, `in_effect`).
