@@ -2,7 +2,8 @@
 //! straight from the call it was given, so a clipboard write is made in the person's input callback and not after an await.
 
 use crate::intake::{MAX_UPLOAD_BYTES, Refusal, check_read};
-use crate::traits::{Clipboard, Download, IoError, save_check};
+use crate::link::{Link, check_url};
+use crate::traits::{Clipboard, Download, IoError, Opener, save_check};
 use js_sys::{Promise, Uint8Array};
 use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::JsFuture;
@@ -15,6 +16,8 @@ extern "C" {
     fn copy_text(text: &str) -> Result<Promise, JsValue>;
     #[wasm_bindgen(catch, js_name = copyImage)]
     fn copy_image(bytes: &[u8], mime: &str) -> Result<Promise, JsValue>;
+    #[wasm_bindgen(catch, js_name = open)]
+    fn open_tab(url: &str) -> Result<(), JsValue>;
     #[wasm_bindgen(catch, js_name = read)]
     fn read_file(file: &JsValue, limit: f64) -> Result<Promise, JsValue>;
 }
@@ -54,4 +57,22 @@ impl Clipboard for WebClipboard {
     fn copy_png(&self, png: &[u8]) -> Result<Promise, IoError> {
         copy_image(png, "image/png").map_err(|_| IoError::Browser)
     }
+}
+
+/// Opens a [`Link`] in another tab with `noopener` and `noreferrer`.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct WebOpener;
+
+impl Opener for WebOpener {
+    fn open(&self, link: &Link) -> Result<(), IoError> {
+        open_tab(link.as_str()).map_err(|_| IoError::Browser)
+    }
+}
+
+/// Open `url` if it passes the rule of a link, for a script of the page and for the checks. The shell opens a [`Link`] through
+/// [`WebOpener`]; this takes text, so nothing that came from a model may be given to it, and nothing in the app layer or the shell
+/// calls it: the rule here is the second look, not the permission.
+pub fn open_checked(url: &str) -> Result<(), IoError> {
+    check_url(url).map_err(IoError::LinkRefused)?;
+    open_tab(url).map_err(|_| IoError::Browser)
 }

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, test } from 'node:test';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { save, copyText, copyImage, read } = await import(join(here, '..', '..', '..', 'crates', 'os', 'meldframe-browser-io', 'js', 'io.js'));
+const { save, copyText, copyImage, read, open } = await import(join(here, '..', '..', '..', 'crates', 'os', 'meldframe-browser-io', 'js', 'io.js'));
 
 const saved = {};
 let page;
@@ -106,5 +106,18 @@ describe('read', () => {
         assert.equal((await read(new Blob([new Uint8Array(4)]), 10)).byteLength, 4);
         const broken = { slice: () => ({ arrayBuffer: () => Promise.reject(new Error('unreadable')) }) };
         await assert.rejects(read(broken, 10), /unreadable/);
+    });
+});
+
+describe('open', () => {
+    test('opens the address in another tab with no way back and no word of where it came from', () => {
+        const calls = [];
+        Object.defineProperty(globalThis, 'window', { configurable: true, value: { open: (...a) => calls.push(a) } });
+        try {
+            open('https://docs.example.org/a');
+        } finally {
+            delete globalThis.window;
+        }
+        assert.deepEqual(calls, [['https://docs.example.org/a', '_blank', 'noopener,noreferrer']]);
     });
 });
