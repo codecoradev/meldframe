@@ -25,10 +25,16 @@ pub fn plural(n: usize, one: &str, many: &str) -> String {
 /// A size in words, to a tenth of a KiB or MiB (a size that rounds to 1,024.0 KiB reads 1.0 MiB). `None`, which the app layer says when
 /// there is no file, is said and never drawn as 0 bytes.
 pub fn size_text(bytes: Option<usize>) -> String {
+    size_text_u64(bytes.map(|b| b as u64))
+}
+
+/// [`size_text`] for a size of any `u64`. The rounding multiplies by ten, which a `usize` cannot do above about 429 MB on wasm32, so the
+/// sum is made in `u128`; a size the dialog refuses as too large can be of any size.
+pub fn size_text_u64(bytes: Option<u64>) -> String {
     let Some(b) = bytes else {
         return "Unknown size".to_owned();
     };
-    let tenths = |unit: usize| (b * 10 + unit / 2) / unit;
+    let tenths = |unit: u128| (u128::from(b) * 10 + unit / 2) / unit;
     let (kib, mib) = (tenths(1024), tenths(1024 * 1024));
     if b >= 1024 * 1024 || kib >= 10_240 {
         format!("{}.{} MiB", mib / 10, mib % 10)
