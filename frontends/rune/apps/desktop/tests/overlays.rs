@@ -393,9 +393,12 @@ fn the_shell_with_the_palette_open_and_with_the_sheet_open_are_goldens() {
     plain(&mut rt, Key::Escape);
     question_mark(&mut rt);
     common::golden("tree_sheet.json", tree_text(&rt).as_bytes());
-    let again = window(false);
+    // Closed again and faded out, the shell is the one a fresh window draws: an overlay leaves nothing behind in the tree.
+    plain(&mut rt, Key::Escape);
+    frames(&mut rt, 30);
+    assert_eq!(overlay(&rt), None);
     assert!(
-        tree_text(&again) == tree_text(&window(false)),
-        "the closed shell is the same on every run"
+        tree_text(&rt) == tree_text(&window(false)),
+        "the shell after the palette and the sheet were opened and closed is the shell of a fresh window"
     );
 }
