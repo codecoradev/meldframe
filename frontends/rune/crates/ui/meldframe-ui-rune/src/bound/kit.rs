@@ -1,6 +1,8 @@
-//! The token table as a `rune_kit::Kit`: the semantic tokens every component of the kit reads (E8.3.1). `kit(theme)` fills every
-//! field of the palette, the elevation, the type scale, the radii, the motion and the sizes of the controls from the table, and
-//! nothing from the kit's own neutral theme is read by a control built with it.
+//! The token table as a `rune_kit::Kit`: the semantic tokens the components of the kit read (E8.3.1). `kit(theme)` fills the whole
+//! palette, the elevation, the type scale, the radii, the motion, and the size and look of the buttons, icon buttons, switches and
+//! fields from the table. What it leaves as the kit's neutral defaults is what no control of this crate reads: the glyphs (the
+//! kit's icons), `blend_over`, `ring`, `forced` and the metrics of the other components (segmented, dialog, menu, popover,
+//! checkbox and the rest), which the slices that build those controls set.
 //!
 //! A control that needs another fill than the shared one (a primary button, a field in error) takes a copy of the kit with that
 //! role changed in `controls`, never a colour of its own.
@@ -15,7 +17,8 @@ use rune_kit::{
     Motion, Palette, Radius, StateColors, SwitchLook, SwitchMetrics, Type,
 };
 
-/// The width of a hairline outline: a field's and a switch's edge (DESIGN.md 5.1).
+/// The width of a hairline outline: a field's and a switch's edge. DESIGN.md 5.1 draws them 1 px, and the stroke scale of the
+/// table (selection 1.5, icon 1.5, focus 2) has no hairline, so this is the one width here that is not a token.
 pub const HAIRLINE: f32 = 1.0;
 
 /// The kit of `theme`.

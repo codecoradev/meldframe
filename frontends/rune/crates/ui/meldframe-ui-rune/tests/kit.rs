@@ -106,10 +106,8 @@ fn motion_follows_the_durations_and_nothing_but_the_three_overlays_casts_a_shado
     );
 }
 
-/// Rune's kit draws its own focus ring on a button and a switch at 2 points out and 2 wide, a number written in its source
-/// (`controls/actions.rs`, `controls/switch.rs` of the pinned revision), not read from the kit. This is the check that the table
-/// says the same, so that a change of the table or a bump of Rune that moves one of them fails here.
-#[test]
-fn the_ring_rune_s_kit_draws_on_a_button_is_the_ring_of_the_table() {
-    assert_eq!((stroke::FOCUS, stroke::FOCUS_OFFSET), (2.0, 2.0));
-}
+// What this file does not hold: the 2 point focus ring that Rune's kit draws on a button and a switch, and the half opacity it
+// dims a disabled control with, are numbers written in the pinned kit's own source (`controls/actions.rs`, `controls/switch.rs`
+// and `Kit::disabled_dim` in `tokens/kit.rs`), and the kit has no public way to read or set them, so no test of the kit's values
+// can see a bump of Rune change them. `tests/pixels.rs` reads both in the pixels of a render against `stroke.focus`,
+// `stroke.focus-offset` and `opacity.disabled`, and is what a bump of the revision (decision 46) must run.

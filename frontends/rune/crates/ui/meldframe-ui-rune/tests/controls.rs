@@ -4,7 +4,7 @@
 //!
 //! `MELDFRAME_UPDATE_GOLDEN=1` writes the goldens; the change is then read in the diff.
 
-use meldframe_ui_rune::bound::{self, Colour, Theme, size, stroke};
+use meldframe_ui_rune::bound::{self, Colour, Theme, size};
 use meldframe_ui_rune::gallery::{Gallery, Kind, Six, dump, runtime};
 use rune::Runtime;
 use serde_json::{Value, json};
@@ -216,9 +216,8 @@ fn the_fills_of_a_button_are_the_roles_of_the_state_matrix_in_both_themes() {
 }
 
 #[test]
-fn the_ring_and_the_focus_colour_are_the_tokens() {
-    // The kit draws the ring on a button and a switch itself, at the width and offset of the table (tests/kit.rs holds the pair).
-    assert_eq!((stroke::FOCUS, stroke::FOCUS_OFFSET), (2.0, 2.0));
+fn the_kit_hands_its_controls_the_selection_colour_for_the_ring() {
+    // The width, the offset and what is drawn are Rune's (tests/pixels.rs reads them in the pixels); the colour is the kit's.
     for theme in Theme::ALL {
         assert_eq!(
             bound::kit(theme).c.border_focus.hex()[..7],

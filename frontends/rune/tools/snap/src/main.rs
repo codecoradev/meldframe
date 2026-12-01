@@ -13,13 +13,12 @@
 //! 2 a state, a script or an argument that is not right (the message says which).
 //!
 //! `--kit` renders one control of the Rune UI kit (E8.3.1) in one state and theme on a page of its own, such as
-//! `button-primary:hover:dark`, `field-error:focus:light` or `switch:selected:dark`, with the same two outputs: the dump is the
-//! document of the goldens of `meldframe-ui-rune` (`meldframe-kit/1`: the elements with their fill, border and ink, and the
+//! `button-primary:hover:dark`, `field-error:focus:light` or `switch:selected:dark`, with the same two outputs: the dump is the one
+//! the goldens of `meldframe-ui-rune` hold (`meldframe-kit/1`: the elements with their fill, border and ink, and the
 //! accessibility tree), the PNG is Rune's headless render of the page. A state a control has no meaning for is refused (exit 2) with
 //! the ones it has.
 //!
 //! # A state
-//!
 //!
 //! A state is the file `<name>.json` of the scenes directory (`tools/snap/scenes`, or `--scenes`): `{"nodes": [...], "steps":
 //! [...]}`, the nodes as the protocol reads them and the steps optional. The window opens on those nodes as a connected file;
