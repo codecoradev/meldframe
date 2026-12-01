@@ -27,6 +27,7 @@ meldframe-protocol = { path = "../../../../crates/core/meldframe-protocol" }
 meldframe-ui-rune = { path = "../../crates/ui/meldframe-ui-rune" }
 canvas-ui-rune = { path = "../../crates/features/canvas-ui-rune" }
 editor-layout-rune = { path = "../../crates/ui/editor-layout-rune" }
+layers-ui-rune = { path = "../../crates/features/layers-ui-rune" }
 meldframe-text = { path = "../../../../crates/core/meldframe-text" }
 serde_json = "1"
 
