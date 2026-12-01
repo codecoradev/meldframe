@@ -134,3 +134,25 @@ fn a_run_that_is_still_going_is_not_deleted_by_the_retention_of_another_process(
         "all 24 live runs ended and kept their files: {ended}"
     );
 }
+
+#[test]
+fn forty_processes_live_together_under_the_cap_all_keep_their_runs() {
+    let tmp = Tmp::new();
+    old_runs(&tmp.0.join("flight"), MAX_RUNS as u64 + 2);
+    let outs = start_all(&tmp.0.join("flight"), 40, "300");
+    for (i, out) in outs.iter().enumerate() {
+        assert_eq!(
+            out.status.code(),
+            Some(0),
+            "process {i}: {}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+    }
+    let mut names: Vec<String> = outs
+        .iter()
+        .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_owned())
+        .collect();
+    names.sort();
+    names.dedup();
+    assert_eq!(names.len(), 40, "{names:?}");
+}

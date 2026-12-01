@@ -29,7 +29,7 @@ pub use bundle::{
     Bundle, MAX_BUNDLE_BYTES, MAX_BUNDLE_LINES, MAX_BUNDLE_RUNS, build_bundle, build_bundle_with,
     write_bundle,
 };
-pub use dir_store::DirStore;
+pub use dir_store::{DirStore, LIVE_WINDOW, MAX_LIVE_RUNS};
 pub use force::ForceKind;
 pub use gpu_lost::{GpuLossWatch, GpuReason, report_gpu_lost};
 pub use panic_hook::{

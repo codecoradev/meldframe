@@ -26,7 +26,16 @@ use meldframe_flight::{
 pub struct DirStore {
     root: PathBuf,
     keep_live: bool,
+    /// The number of runs on disk, counted at the first deletion of a store that keeps live runs and kept up to date by
+    /// the deletions after it.
+    runs_now: Option<usize>,
 }
+
+/// The most runs that the guard for live runs keeps. Past this many runs on disk the oldest is deleted even if it looks live.
+/// The guard is for instances that start together, which are a handful; a run that crashed has no end record either, so
+/// without a cap a crash loop would keep every run it made for a day and neither the cap of 10 runs nor the 16 MiB would
+/// hold. With it a directory holds at most this many runs and a new one, each at most `MAX_RUN_BYTES`.
+pub const MAX_LIVE_RUNS: usize = 50;
 
 /// A run with no end record whose files or directory were touched within this long looks live: another process may be
 /// writing to it.
@@ -42,6 +51,7 @@ impl DirStore {
         Ok(Self {
             root,
             keep_live: false,
+            runs_now: None,
         })
     }
 
@@ -53,6 +63,7 @@ impl DirStore {
             Ok(m) if m.is_dir() => Ok(Self {
                 root,
                 keep_live: false,
+                runs_now: None,
             }),
             Ok(_) => Err(StoreError(
                 "the recorder's directory is not a directory".into(),
@@ -61,10 +72,12 @@ impl DirStore {
         }
     }
 
-    /// The same store, set to refuse to delete a run that looks live (no `end.json`, and touched within [`LIVE_WINDOW`]). The
-    /// retention rule of `Flight::start` then keeps it, counts it as one that could not be deleted and deletes the next
-    /// oldest in its place, so a process that starts never deletes the run of one that is going. A run that crashed has no end
-    /// record either and is kept until it is a day old.
+    /// The same store, set to refuse to delete a run that looks live (no `end.json`, and touched within [`LIVE_WINDOW`]) while
+    /// there are no more than [`MAX_LIVE_RUNS`] runs on disk. The retention rule of `Flight::start` then keeps it, counts it
+    /// as one that could not be deleted and asks about the next oldest, so a process that starts does not delete the run of
+    /// one that is going. A run that crashed has no end record either: it is kept until it is a day old or until there are
+    /// more than [`MAX_LIVE_RUNS`] runs, and then the oldest goes. A time that is in the future or metadata that cannot be
+    /// read counts as live, which the cap bounds.
     pub fn keep_live_runs(mut self) -> Self {
         self.keep_live = true;
         self
@@ -167,7 +180,7 @@ impl Store for DirStore {
         let mut b = builder();
         b.recursive(false);
         b.create(&dir).map_err(|e| match e.kind() {
-            io::ErrorKind::AlreadyExists => StoreError("run exists".into()),
+            io::ErrorKind::AlreadyExists => StoreError::run_exists(),
             _ => fail("create the run", &e),
         })
     }
@@ -251,9 +264,18 @@ impl Store for DirStore {
 
     fn delete_run(&mut self, run: &RunId) -> Result<(), StoreError> {
         let dir = self.run_dir(run)?;
-        if self.keep_live && self.looks_live(run) {
-            return Err(StoreError("run looks live".into()));
+        if self.keep_live {
+            let count = match self.runs_now {
+                Some(n) => n,
+                None => self.runs().map_or(0, |r| r.len()),
+            };
+            self.runs_now = Some(count);
+            if count <= MAX_LIVE_RUNS && self.looks_live(run) {
+                return Err(StoreError("run looks live".into()));
+            }
         }
-        fs::remove_dir_all(dir).map_err(|e| fail("delete the run", &e))
+        fs::remove_dir_all(dir).map_err(|e| fail("delete the run", &e))?;
+        self.runs_now = self.runs_now.map(|n| n.saturating_sub(1));
+        Ok(())
     }
 }

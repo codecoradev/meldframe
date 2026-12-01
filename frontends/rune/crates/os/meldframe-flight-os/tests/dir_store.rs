@@ -350,3 +350,61 @@ fn a_store_that_keeps_live_runs_refuses_to_delete_one_that_looks_live() {
         .delete_run(&run(1))
         .expect("a store that does not keep live runs deletes any");
 }
+
+#[test]
+fn live_runs_are_kept_only_up_to_a_cap_so_a_crash_loop_cannot_grow_the_directory_without_bound() {
+    use meldframe_flight::Flight;
+    use meldframe_flight_os::MAX_LIVE_RUNS;
+    let tmp = Tmp::new();
+    let mut s = DirStore::new(tmp.path().join("flight")).expect("store");
+    // 400 runs that ended by a crash: no end record, and just made, so every one looks live.
+    for n in 1..=400 {
+        s.create_run(&run(n)).expect("create");
+        s.write(&run(n), "meta.json", b"{}").expect("write");
+    }
+    let build = BuildInfo::new("1.2.3", "abcdef0123456789", "x86_64-linux");
+    let started = std::time::Instant::now();
+    let flight =
+        Flight::start(s.keep_live_runs(), run(1_000), build, Scrubber::new(), 0).expect("start");
+    assert!(
+        started.elapsed() < std::time::Duration::from_secs(20),
+        "{:?}",
+        started.elapsed()
+    );
+    let mut ids: Vec<RunId> = flight
+        .store()
+        .runs()
+        .expect("runs")
+        .into_iter()
+        .map(|r| r.id)
+        .collect();
+    ids.sort();
+    assert_eq!(ids.len(), MAX_LIVE_RUNS + 1, "the cap and the new run");
+    assert_eq!(
+        ids[0],
+        run(400 - MAX_LIVE_RUNS as u64 + 1),
+        "the oldest went, the newest live ones stayed"
+    );
+    assert_eq!(
+        flight.stuck_runs(),
+        MAX_LIVE_RUNS,
+        "and the start says how many it could not delete"
+    );
+}
+
+#[test]
+fn a_run_that_is_not_live_goes_whatever_the_cap_says_and_below_the_cap_a_live_one_stays() {
+    let tmp = Tmp::new();
+    let mut s = DirStore::new(tmp.path().join("flight"))
+        .expect("store")
+        .keep_live_runs();
+    for n in 1..=3 {
+        s.create_run(&run(n)).expect("create");
+    }
+    assert_eq!(
+        s.delete_run(&run(1)).expect_err("live and under the cap").0,
+        "run looks live"
+    );
+    s.write(&run(2), "end.json", b"{}").expect("end");
+    s.delete_run(&run(2)).expect("ended");
+}

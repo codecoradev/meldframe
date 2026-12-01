@@ -90,7 +90,7 @@ impl Recorder {
                 0,
             ) {
                 Ok(flight) => break (run, flight),
-                Err(e) if e.0 == "run exists" && attempt < START_ATTEMPTS => attempt += 1,
+                Err(e) if e.is_run_exists() && attempt < START_ATTEMPTS => attempt += 1,
                 Err(e) => return Err(e),
             }
         };
