@@ -81,7 +81,11 @@ export function isPagesOwn(headers, port, upgrade = false) {
     return headers.origin === `http://${headers.host}`;
 }
 
-/** Whether a request that is not a read says it holds JSON: a cross-site form can send nothing else than a form type. */
+/**
+ * Whether a request that is not a read says it holds JSON: a cross-site form can send nothing else than a form type. The test is
+ * a prefix, so `application/jsonp` and the like pass too: a browser sends no such type from a form, and the server reads a body as
+ * JSON whatever its type says, so nothing is gained by being stricter.
+ */
 export function isJsonWrite(method, contentType) {
     return method === 'GET' || method === 'HEAD' || String(contentType ?? '').toLowerCase().startsWith('application/json');
 }
@@ -134,7 +138,8 @@ function forward(req, res, target, token, timeoutMs) {
 }
 
 /** Pipe one WebSocket upgrade to `target`; a refusal of the handshake goes back to the page as it is. */
-function forwardUpgrade(req, socket, head, target, token) {
+function forwardUpgrade(req, socket, head, target, token, timeoutMs) {
+    let timedOut = false;
     const up = request({
         host: connectHost(target),
         port: target.port || 80,
@@ -142,7 +147,14 @@ function forwardUpgrade(req, socket, head, target, token) {
         method: req.method,
         headers: upstreamHeaders(req.headers, token, target.host, true),
     });
+    // A server that accepts the connection and never answers the handshake is given up on, as a silent request is; the timer ends
+    // with the handshake, because a WebSocket is quiet between frames.
+    const timer = setTimeout(() => {
+        timedOut = true;
+        up.destroy();
+    }, timeoutMs);
     up.on('upgrade', (answer, upSocket, upHead) => {
+        clearTimeout(timer);
         const lines = [`HTTP/1.1 ${answer.statusCode} ${answer.statusMessage}`];
         for (let i = 0; i < answer.rawHeaders.length; i += 2) lines.push(`${answer.rawHeaders[i]}: ${answer.rawHeaders[i + 1]}`);
         socket.write(`${lines.join('\r\n')}\r\n\r\n`);
@@ -158,11 +170,18 @@ function forwardUpgrade(req, socket, head, target, token) {
         upSocket.on('close', () => socket.destroy());
     });
     up.on('response', (answer) => {
+        clearTimeout(timer);
         // The server refused the handshake (a 401 for a token it does not know): the page reads the status as it is.
         socket.end(`HTTP/1.1 ${answer.statusCode} ${answer.statusMessage}\r\ncontent-length: 0\r\nconnection: close\r\n\r\n`);
         up.destroy();
     });
-    up.on('error', () => socket.end(`HTTP/1.1 502 Bad Gateway\r\n${FAILURE_HEADER}: unreachable\r\ncontent-length: 0\r\nconnection: close\r\n\r\n`));
+    up.on('error', () => {
+        clearTimeout(timer);
+        const [status, words] = timedOut ? [504, 'Gateway Timeout'] : [502, 'Bad Gateway'];
+        socket.end(`HTTP/1.1 ${status} ${words}\r\n${FAILURE_HEADER}: unreachable\r\ncontent-length: 0\r\nconnection: close\r\n\r\n`);
+    });
+    // The page left before the handshake ended.
+    socket.on('close', () => clearTimeout(timer));
     socket.on('error', () => up.destroy());
     up.end();
 }
@@ -179,7 +198,7 @@ export function checkTarget(server, allowRemote) {
     try {
         url = new URL(server);
     } catch {
-        return `${server} is not an address`;
+        return 'the address of the server is not an address';
     }
     if (url.protocol !== 'http:') return `${url.protocol}//${url.host} is not an http:// address (the proxy has no TLS)`;
     if (!LOOPBACK.has(url.hostname) && !allowRemote) {
@@ -210,7 +229,7 @@ export function start({ dir, port = 0, server, token, timeoutMs = UPSTREAM_TIMEO
         if (!req.url.startsWith('/v1/')) socket.destroy();
         else if (!isPagesOwn(req.headers, app.address().port, true)) socket.end('HTTP/1.1 403 Forbidden\r\ncontent-length: 0\r\nconnection: close\r\n\r\n');
         else if (String(req.headers.upgrade).toLowerCase() !== 'websocket') socket.end('HTTP/1.1 400 Bad Request\r\ncontent-length: 0\r\nconnection: close\r\n\r\n');
-        else forwardUpgrade(req, socket, head, target, token);
+        else forwardUpgrade(req, socket, head, target, token, timeoutMs);
     });
     return new Promise((resolve, reject) => {
         app.once('error', reject);
@@ -274,7 +293,7 @@ async function main() {
         console.error(`proxy.mjs: ${error.message}`);
         process.exit(1);
     }
-    console.log(`Rune web app (live): http://127.0.0.1:${app.address().port}/  (static ${dir}, /v1 to ${server})`);
+    console.log(`Rune web app (live): http://127.0.0.1:${app.address().port}/  (static ${dir}, /v1 to ${new URL(server).host})`);
 }
 
 // Run as a command (not when imported): the path may come through a symlink, so compare the real ones.
