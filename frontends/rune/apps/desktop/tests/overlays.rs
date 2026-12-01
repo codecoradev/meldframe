@@ -187,6 +187,11 @@ fn control_or_command_and_k_opens_the_palette_with_the_focus_in_its_field_and_ag
 
 #[test]
 fn typing_is_text_it_narrows_the_list_and_runs_no_tool_key() {
+    // Proves that the keys R and E and a `?` pressed in the field are text for the field: they narrow the list, make no tool, open
+    // no sheet and tell the app layer nothing. It does not prove the app layer's own rule that a field owns every key
+    // (`KeyFocus::TextField`, `owned` in `keys/decide.rs` of the app layer, covered by the app layer's own tests in
+    // `crates/app/meldframe-app/tests/key_input.rs`): the field takes these keys before the window hears them, so that rule is not
+    // reached from here.
     let mut rt = window(false);
     command_k(&mut rt, false);
     let before: AppState = rig::app(&rt).state().clone();
@@ -198,7 +203,23 @@ fn typing_is_text_it_narrows_the_list_and_runs_no_tool_key() {
             .map(|e| e.id)
             .collect()
     };
-    // `?` opens the sheet from the page; typed into the field it is text (with the Shift and the physical Slash a real press has).
+    let all = ids(&rt, "");
+    // First the letters of two tool keys (R is the Rectangle tool, E the Ellipse): the list narrows to what the app layer gives for
+    // them, and not to nothing, so that a field that swallowed them (a list that stays whole) or a key table that took them (a tool
+    // chosen) fails here.
+    type_text(&mut rt, "re");
+    let narrowed = ids(&rt, "re");
+    assert!(
+        !narrowed.is_empty() && narrowed.len() < all.len(),
+        "\"re\" keeps some entries and drops others: {narrowed:?}"
+    );
+    assert_eq!(rows(&rt), narrowed, "the field took R and E as text");
+    assert_eq!(
+        tool(&rt),
+        before.tool,
+        "R and E typed in the field are not tool keys"
+    );
+    // Then `?`, which opens the sheet from the page: with the Shift and the physical Slash a real press has, it is text here.
     question_mark(&mut rt);
     assert_eq!(
         overlay(&rt),
@@ -206,23 +227,21 @@ fn typing_is_text_it_narrows_the_list_and_runs_no_tool_key() {
         "`?` typed in the field does not open the sheet"
     );
     assert!(!exists(&rt, "sheet"), "and no sheet is drawn");
-    assert_ne!(
-        ids(&rt, "?"),
-        ids(&rt, ""),
-        "(a `?` that narrows the list is a `?` the field took)"
-    );
-    assert_eq!(rows(&rt), ids(&rt, "?"), "the field took it as text");
-    type_text(&mut rt, "vrt");
+    assert!(exists(&rt, "palette"), "and the palette is still drawn");
     assert_eq!(
-        tool(&rt),
-        before.tool,
-        "V, R and T typed in the field are not tool keys"
+        rows(&rt),
+        ids(&rt, "re?"),
+        "the field took `?` as text: the list is the app layer's for the query with it"
+    );
+    assert_ne!(
+        rows(&rt),
+        narrowed,
+        "(and the `?` changed the list, so it did reach the field)"
     );
     assert!(
         rig::app(&rt).state() == &before,
         "the app layer was told nothing"
     );
-    assert_eq!(rows(&rt), ids(&rt, "?vrt"));
     assert_eq!(
         rt.state.outbox().len(),
         sent,
