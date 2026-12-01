@@ -1,0 +1,2331 @@
+{
+  "control": "switch",
+  "themes": {
+    "dark": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#d4d4d8ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#4a4a52ff",
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#a1a1aaff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              94.27,
+              22.0,
+              12.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "disabled",
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#d4d4d8ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#4a4a52ff",
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#a1a1aaff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              94.27,
+              22.0,
+              12.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#d4d4d8ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#4a4a52ff",
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#a1a1aaff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              94.27,
+              22.0,
+              12.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#d4d4d8ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#4a4a52ff",
+            "description": null,
+            "fill": "#3a3a40ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#a1a1aaff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              94.27,
+              22.0,
+              14.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "pressed": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#d4d4d8ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#4a4a52ff",
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#a1a1aaff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              94.27,
+              22.0,
+              16.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "selected": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "checked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#d4d4d8ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#2563ebff",
+            "description": null,
+            "fill": "#2563ebff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              110.27,
+              22.0,
+              12.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      }
+    },
+    "light": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#27272aff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#a1a1aaff",
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#52525bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              94.27,
+              22.0,
+              12.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "disabled",
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#27272aff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#a1a1aaff",
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#52525bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              94.27,
+              22.0,
+              12.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#27272aff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#a1a1aaff",
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#52525bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              94.27,
+              22.0,
+              12.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#27272aff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#a1a1aaff",
+            "description": null,
+            "fill": "#e4e4e7ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#52525bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              94.27,
+              22.0,
+              14.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "pressed": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#27272aff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#a1a1aaff",
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#52525bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              94.27,
+              22.0,
+              16.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "selected": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    108.3,
+                    24.0
+                  ],
+                  "key": "subject",
+                  "name": "Clip content",
+                  "role": "switch",
+                  "states": [
+                    "checked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              24.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Clip content",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              108.27,
+              24.0
+            ],
+            "role": "switch",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#27272aff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              20.0,
+              68.27,
+              16.0
+            ],
+            "role": "text",
+            "text": "Clip content"
+          },
+          {
+            "border": "#2563ebff",
+            "description": null,
+            "fill": "#2563ebff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "control",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/control",
+            "radius": 8.0,
+            "rect": [
+              92.27,
+              20.0,
+              32.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "page/#0/subject/control/thumb",
+            "radius": 6.0,
+            "rect": [
+              110.27,
+              22.0,
+              12.0,
+              12.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,289 @@
+//! The controls on a page of their own: one control of one kind in one state and one theme, for a headless run. The tests of
+//! the crate keep an element tree golden of every state of every control, and `snap` renders a scene to a PNG, so that the
+//! picture and the document the golden holds are of the same page.
+//!
+//! A scene names a control, a theme and a state of the six of `/?states`: default, hover, pressed, focus, disabled and selected.
+//! Hover, pressed and focus are the forced states of the kit (`State`), so a scene needs no pointer; a state a control has no
+//! meaning for (a text button is never selected) is not a scene.
+
+use crate::bound::{self, Colour, Theme, colour, size, space};
+use crate::controls::{Button, IconButton, State, Switch, Variant};
+use rune::{AppSpec, Cx, El, Env, Runtime, col, el};
+use serde_json::{Value, json};
+use std::cell::Cell;
+use std::path::Path;
+
+/// The size of the page of a scene, in points.
+pub const WINDOW: (f32, f32) = (360.0, 150.0);
+
+/// The control a scene shows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Kind {
+    Primary,
+    Secondary,
+    Destructive,
+    Ghost,
+    Toggle,
+    Icon,
+    Switch,
+    /// Four controls in a column, enabled and disabled, in the order Tab visits them (keyboard tests).
+    Strip,
+}
+
+impl Kind {
+    /// Every control of the goldens, in a stable order.
+    pub const ALL: [Kind; 7] = [
+        Kind::Primary,
+        Kind::Secondary,
+        Kind::Destructive,
+        Kind::Ghost,
+        Kind::Toggle,
+        Kind::Icon,
+        Kind::Switch,
+    ];
+
+    pub const fn name(self) -> &'static str {
+        match self {
+            Kind::Primary => "button-primary",
+            Kind::Secondary => "button-secondary",
+            Kind::Destructive => "button-destructive",
+            Kind::Ghost => "button-ghost",
+            Kind::Toggle => "button-toggle",
+            Kind::Icon => "icon-button",
+            Kind::Switch => "switch",
+            Kind::Strip => "strip",
+        }
+    }
+
+    /// The states the control has: a text button is never selected.
+    pub fn states(self) -> &'static [Six] {
+        use Six::*;
+        match self {
+            Kind::Primary | Kind::Secondary | Kind::Destructive | Kind::Ghost => {
+                &[Default, Hover, Pressed, Focus, Disabled]
+            }
+            Kind::Toggle | Kind::Icon | Kind::Switch => {
+                &[Default, Hover, Pressed, Focus, Disabled, Selected]
+            }
+            Kind::Strip => &[Default, Hover, Focus, Disabled],
+        }
+    }
+}
+
+/// The six states of `/?states`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Six {
+    Default,
+    Hover,
+    Pressed,
+    Focus,
+    Disabled,
+    Selected,
+}
+
+impl Six {
+    pub const fn name(self) -> &'static str {
+        match self {
+            Six::Default => "default",
+            Six::Hover => "hover",
+            Six::Pressed => "pressed",
+            Six::Focus => "focus",
+            Six::Disabled => "disabled",
+            Six::Selected => "selected",
+        }
+    }
+}
+
+/// The state of a page of the gallery: the scene, the value of the switch, and what the controls did.
+#[derive(Debug)]
+pub struct Gallery {
+    pub kind: Kind,
+    pub theme: Theme,
+    pub six: Six,
+    /// Whether the switch is on (the app layer's answer, here the page's own).
+    pub on: bool,
+    /// What the controls reported, in order: `press:<key>` and `toggle`.
+    pub log: Vec<String>,
+}
+
+impl Gallery {
+    pub fn new(kind: Kind, six: Six, theme: Theme) -> Gallery {
+        Gallery {
+            kind,
+            theme,
+            six,
+            on: six == Six::Selected,
+            log: Vec::new(),
+        }
+    }
+
+    fn forced(&self) -> State {
+        match self.six {
+            Six::Hover => State::Hover,
+            Six::Pressed => State::Pressed,
+            Six::Focus => State::Focus,
+            Six::Disabled => State::Disabled,
+            Six::Default | Six::Selected => State::Rest,
+        }
+    }
+}
+
+fn press(key: &'static str) -> impl Fn(&mut Gallery) + 'static {
+    move |g: &mut Gallery| g.log.push(format!("press:{key}"))
+}
+
+fn switch(key: &'static str, on: bool, state: State) -> Switch {
+    Switch::new(key, "Clip content", on)
+        .state(state)
+        .on_toggle(|g: &mut Gallery| {
+            g.on = !g.on;
+            g.log.push("toggle".into());
+        })
+}
+
+/// The view of a page: the control of the scene on the canvas colour, a step of space in.
+pub fn view(g: &Gallery, _: &mut Cx<Gallery>) -> El {
+    let k = bound::kit(g.theme);
+    let state = g.forced();
+    let selected = g.six == Six::Selected;
+    let body = match g.kind {
+        Kind::Primary => Button::new("subject", "Save")
+            .variant(Variant::Primary)
+            .state(state)
+            .on_press(press("subject"))
+            .build(&k),
+        Kind::Secondary => Button::new("subject", "Cancel")
+            .state(state)
+            .on_press(press("subject"))
+            .build(&k),
+        Kind::Destructive => Button::new("subject", "Revoke")
+            .variant(Variant::Destructive)
+            .state(state)
+            .on_press(press("subject"))
+            .build(&k),
+        Kind::Ghost => Button::new("subject", "Reset")
+            .variant(Variant::Ghost)
+            .state(state)
+            .on_press(press("subject"))
+            .build(&k),
+        Kind::Toggle => Button::new("subject", "Snap to grid")
+            .toggle(selected)
+            .state(state)
+            .on_press(press("subject"))
+            .build(&k),
+        Kind::Icon => IconButton::new("subject", "Search layers", k.glyph.search)
+            .pressed(selected)
+            .state(state)
+            .on_press(press("subject"))
+            .build(&k),
+        Kind::Switch => switch("subject", g.on, state).build(&k),
+        Kind::Strip => el_strip(g, &k),
+    };
+    col()
+        .key("page")
+        .w_full()
+        .h_full()
+        .fill(colour(g.theme, Colour::Canvas))
+        .padding(space::S4)
+        .items_start()
+        .child(el().w(size::SIDEBAR).child(body))
+}
+
+/// A button, a disabled button, a switch and a last button: the order Tab visits is the order of the tree, and the disabled one is not
+/// visited.
+fn el_strip(g: &Gallery, k: &rune_kit::Kit) -> El {
+    col()
+        .gap(space::S2)
+        .child(
+            Button::new("first", "Save")
+                .variant(Variant::Primary)
+                .on_press(press("first"))
+                .build(k),
+        )
+        .child(
+            Button::new("off", "Cancel")
+                .disabled(true)
+                .on_press(press("off"))
+                .build(k),
+        )
+        .child(switch("switch", g.on, State::Rest).build(k))
+        .child(
+            Button::new("last", "Revoke")
+                .variant(Variant::Destructive)
+                .on_press(press("last"))
+                .build(k),
+        )
+}
+
+/// The page headless at scale 1 with its first frames run.
+pub fn runtime(g: Gallery) -> Runtime<Gallery> {
+    rune::text::set_system_fonts(false);
+    let env = Env::new(g.theme == Theme::Dark, 1.0);
+    let mut rt = Runtime::new(g, view, WINDOW, env);
+    for _ in 0..4 {
+        if !rt.frame(0.0) && !rt.has_pending_input() {
+            break;
+        }
+    }
+    rt
+}
+
+/// The page as stable JSON, format `meldframe-kit/1`: the window and one object for each element (`path`, `key`, `role`, `label`,
+/// `description`, `text`, `rect` as x, y, width and height in points, `fill`, `border` and `ink` as hex or null, `radius`,
+/// `opacity`, `focusable`, `inert`, `parent`), the keys sorted and the numbers rounded to hundredths. The accessibility tree
+/// is the `a11y` list: role, name, description, whether it is disabled and its checked state.
+pub fn dump(rt: &Runtime<Gallery>) -> Value {
+    let round = |v: f32| (f64::from(v) * 100.0).round() / 100.0;
+    let elements: Vec<Value> = rt
+        .elements()
+        .into_iter()
+        .map(|e| {
+            json!({
+                "path": e.path, "key": e.key, "role": e.role, "label": e.label, "description": e.description,
+                "text": e.text, "rect": e.rect.map(round), "fill": e.fill.hex(),
+                "border": e.border_color.map(|c| c.hex()), "ink": e.text_color.map(|c| c.hex()),
+                "radius": round(e.radius), "opacity": round(e.opacity), "focusable": e.focusable,
+                "inert": e.inert, "parent": e.parent,
+            })
+        })
+        .collect();
+    json!({
+        "format": "meldframe-kit/1",
+        "window": [WINDOW.0, WINDOW.1],
+        "elements": elements,
+        "a11y": rt.accessibility_json(),
+    })
+}
+
+thread_local! {
+    /// The scene the next window starts from: an app spec takes its first state from a plain function.
+    static SCENE: Cell<Option<(Kind, Six, Theme)>> = const { Cell::new(None) };
+}
+
+fn init() -> Gallery {
+    let (kind, six, theme) = SCENE
+        .get()
+        .expect("a scene was set before the window was made");
+    Gallery::new(kind, six, theme)
+}
+
+/// The page rendered to the PNG `out` at scale 1 by Rune's headless renderer, on the adapter wgpu finds (the one
+/// `VK_ICD_FILENAMES` names, for a software run): the pixels are that adapter's, a picture to look at and to read a pixel of
+/// on the same machine, never a golden for another.
+pub fn snap(g: &Gallery, out: &Path) -> Result<(), String> {
+    rune::text::set_system_fonts(false);
+    SCENE.set(Some((g.kind, g.six, g.theme)));
+    let (w, h) = WINDOW;
+    let argv = [
+        "--snap".to_owned(),
+        out.display().to_string(),
+        "--size".to_owned(),
+        format!("{}x{}", w as u32, h as u32),
+        "--scale".to_owned(),
+        "1".to_owned(),
+    ];
+    rune::App::new(AppSpec::new("Meldframe kit", WINDOW, init, view))
+        .args(argv)
+        .try_run()
+        .map_err(|e| format!("{e:?}"))
+}

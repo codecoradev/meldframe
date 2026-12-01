@@ -1,0 +1,1803 @@
+{
+  "control": "button-toggle",
+  "themes": {
+    "dark": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    101.4,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.44,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    101.4,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "disabled",
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.44,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    101.4,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.44,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    101.4,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#3a3a40ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.44,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "pressed": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    101.4,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#26262aff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.44,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "selected": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    102.0,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "checked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#1f2540ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.98,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#c7d2feff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.98,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      }
+    },
+    "light": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    101.4,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.44,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    101.4,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "disabled",
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.44,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    101.4,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.44,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    101.4,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e4e4e7ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.44,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "pressed": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    101.4,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "unchecked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#f4f4f5ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.44,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "selected": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "actions": [
+                    "click",
+                    "focus"
+                  ],
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    102.0,
+                    32.0
+                  ],
+                  "key": "subject",
+                  "name": "Snap to grid",
+                  "role": "button",
+                  "states": [
+                    "checked"
+                  ]
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e0e7ffff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Snap to grid",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              101.98,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#3730a3ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              69.98,
+              17.0
+            ],
+            "role": "text",
+            "text": "Snap to grid"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      }
+    }
+  }
+}
