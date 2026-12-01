@@ -161,13 +161,13 @@ pub fn watch_gpu(recorder: Arc<Recorder>, handle: AppHandle<State>) {
 }
 
 /// A window that could not be made or that failed (`try_run` answered an error): the text is an error event of the log (made
-/// safe, scrubbed and cut there, and left out of every report and bundle), and when its words say the GPU (no adapter, a
-/// lost device) it also goes to the watch of the lost GPU, so that a report is written. An error about the display, which is
-/// not the GPU's, is the event alone.
+/// safe, scrubbed and cut there, and left out of every report and bundle), and when it names the GPU
+/// (`GpuReason::mentions_gpu`: a GPU, an adapter, wgpu, Vulkan, Metal, DX12) it also goes to the watch of the lost GPU, so that
+/// a report is written. An error about the display or about an input or audio device is the event alone.
 pub fn window_failed(recorder: &Recorder, error: &str) {
     let tick = recorder.tick();
     recorder.event(Event::new(tick, Kind::Error).with("window_failed", Value::untrusted(error)));
-    if GpuReason::classify(error) != GpuReason::Unknown {
+    if GpuReason::mentions_gpu(error) {
         recorder.poll_gpu(Some(error));
     }
 }

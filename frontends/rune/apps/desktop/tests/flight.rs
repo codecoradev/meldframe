@@ -397,6 +397,12 @@ fn a_window_failure_that_names_the_gpu_is_a_report_and_one_that_names_the_displa
         0,
         "a display error is an event of the log and no GPU report"
     );
+    meldframe_desktop::flight::window_failed(&recorder, "the input device was removed");
+    assert_eq!(
+        reports(&recorder),
+        0,
+        "an unrelated device error is no GPU report"
+    );
     meldframe_desktop::flight::window_failed(&recorder, "no GPU adapter or device found");
     assert_eq!(reports(&recorder), 1);
     let text = recorder.with_flight(|f| {

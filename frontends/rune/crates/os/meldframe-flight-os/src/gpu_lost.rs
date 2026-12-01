@@ -52,15 +52,30 @@ impl GpuReason {
         }
     }
 
+    /// True when the message names the GPU: `gpu`, `adapter`, `graphics device`, `wgpu`, `vulkan`, `metal`, `dx12` or `d3d`,
+    /// in the first [`READ_BYTES`] bytes and without regard to case. A message about the display, an input device or the
+    /// audio is not one, and is not given to the watch of the lost GPU. A guess, like [`GpuReason::classify`].
+    pub fn mentions_gpu(message: &str) -> bool {
+        let text = head(message).to_ascii_lowercase();
+        [
+            "gpu",
+            "adapter",
+            "graphics device",
+            "wgpu",
+            "vulkan",
+            "metal",
+            "dx12",
+            "d3d",
+        ]
+        .iter()
+        .any(|w| text.contains(w))
+    }
+
     /// Sorts a driver's message by keywords, in the first [`READ_BYTES`] bytes and without regard to case. A guess:
     /// the message is not ours and its words change with the driver, so a message that fits none is `Unknown`. The text
     /// is read and dropped; none of it reaches the result.
     pub fn classify(message: &str) -> GpuReason {
-        let mut end = message.len().min(READ_BYTES);
-        while !message.is_char_boundary(end) {
-            end -= 1;
-        }
-        let text = message[..end].to_ascii_lowercase();
+        let text = head(message).to_ascii_lowercase();
         let has = |words: &[&str]| words.iter().any(|w| text.contains(w));
         if has(&["out of memory", "outofmemory", "out_of_memory"]) {
             GpuReason::OutOfMemory
@@ -73,12 +88,21 @@ impl GpuReason {
             GpuReason::DeviceLost
         } else if has(&["validation", "internal", "uncaptured"]) {
             GpuReason::Uncaptured
-        } else if has(&["adapter", "no gpu", "device"]) {
+        } else if has(&["adapter", "gpu", "graphics device", "request_device"]) {
             GpuReason::InitFailed
         } else {
             GpuReason::Unknown
         }
     }
+}
+
+/// The first [`READ_BYTES`] bytes of `message`, cut on a character boundary.
+fn head(message: &str) -> &str {
+    let mut end = message.len().min(READ_BYTES);
+    while !message.is_char_boundary(end) {
+        end -= 1;
+    }
+    &message[..end]
 }
 
 /// Writes the report of a lost GPU: the log gets `detail` as a scrubbed and cut field of a notice, and the report gets

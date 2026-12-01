@@ -144,11 +144,25 @@ pub(crate) fn options() -> OpenOptions {
     o
 }
 
-/// `options` that refuse to open a link at the last part of the path (O_NOFOLLOW); on other systems they are unchanged.
+/// `options` that refuse to open a link at the last part of the path (O_NOFOLLOW) and that never wait for the other end of
+/// a pipe that was put there (O_NONBLOCK, which a regular file ignores); on other systems they are unchanged.
 fn no_follow(options: &mut OpenOptions) -> &mut OpenOptions {
     #[cfg(unix)]
-    std::os::unix::fs::OpenOptionsExt::custom_flags(options, libc::O_NOFOLLOW);
+    std::os::unix::fs::OpenOptionsExt::custom_flags(options, libc::O_NOFOLLOW | libc::O_NONBLOCK);
     options
+}
+
+/// `file` when it is a regular file, checked on the open descriptor (what the path names may have changed since a check
+/// of the path); a pipe or a device that was put there is refused.
+fn regular(file: fs::File) -> io::Result<fs::File> {
+    if file.metadata()?.is_file() {
+        Ok(file)
+    } else {
+        Err(io::Error::new(
+            io::ErrorKind::InvalidInput,
+            "not a regular file",
+        ))
+    }
 }
 
 /// True when `path` exists and is a link (to anything).
@@ -216,6 +230,7 @@ impl Store for DirStore {
         }
         let mut file = no_follow(options().append(true).create(true))
             .open(&path)
+            .and_then(regular)
             .map_err(|e| fail("append to the file", &e))?;
         file.write_all(data)
             .map_err(|e| fail("append to the file", &e))
@@ -231,6 +246,7 @@ impl Store for DirStore {
         let limit = MAX_BUNDLE_FILE as u64 + 1;
         no_follow(OpenOptions::new().read(true))
             .open(&path)
+            .and_then(regular)
             .and_then(|f| f.take(limit).read_to_end(&mut out))
             .map_err(|e| fail("read the file", &e))?;
         if out.len() as u64 >= limit {

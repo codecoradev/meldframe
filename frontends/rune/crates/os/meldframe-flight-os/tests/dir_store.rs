@@ -408,3 +408,41 @@ fn a_run_that_is_not_live_goes_whatever_the_cap_says_and_below_the_cap_a_live_on
     s.write(&run(2), "end.json", b"{}").expect("end");
     s.delete_run(&run(2)).expect("ended");
 }
+
+#[cfg(unix)]
+#[test]
+#[allow(unsafe_code)]
+fn an_append_or_a_read_of_a_named_pipe_planted_at_a_file_name_fails_and_does_not_wait() {
+    use std::os::unix::ffi::OsStrExt;
+    let tmp = Tmp::new();
+    let mut s = store(&tmp);
+    s.create_run(&run(1)).expect("create");
+    let dir = tmp.path().join("flight").join(run(1).as_str());
+    for (name, reader) in [("events.jsonl", false), ("meta.json", true)] {
+        let path = dir.join(name);
+        let c = std::ffi::CString::new(path.as_os_str().as_bytes()).expect("path");
+        // SAFETY: `c` is a NUL-terminated path.
+        assert_eq!(unsafe { libc::mkfifo(c.as_ptr(), 0o600) }, 0);
+        // With a reader the open for writing succeeds, and then the file is not a regular one.
+        let _held = reader.then(|| {
+            std::os::unix::fs::OpenOptionsExt::custom_flags(
+                fs::OpenOptions::new().read(true),
+                libc::O_NONBLOCK,
+            )
+            .open(&path)
+            .expect("reader")
+        });
+        let (tx, rx) = std::sync::mpsc::channel();
+        let mut s2 = s.clone();
+        let run1 = run(1);
+        std::thread::spawn(move || {
+            let a = s2.append(&run1, name, b"x").is_err();
+            let r = s2.read(&run1, name).is_err();
+            let _ = tx.send((a, r));
+        });
+        let (append_failed, read_failed) = rx
+            .recv_timeout(std::time::Duration::from_secs(10))
+            .expect("it did not wait for the pipe");
+        assert!(append_failed && read_failed, "{name}");
+    }
+}

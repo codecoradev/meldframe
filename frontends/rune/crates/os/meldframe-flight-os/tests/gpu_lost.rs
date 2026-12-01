@@ -100,6 +100,22 @@ fn a_driver_message_is_sorted_into_a_word_of_ours_and_never_kept() {
             GpuReason::InitFailed,
             "init_failed",
         ),
+        ("no input device", GpuReason::Unknown, "unknown"),
+        (
+            "could not open the keyboard device",
+            GpuReason::Unknown,
+            "unknown",
+        ),
+        (
+            "no graphics device found",
+            GpuReason::InitFailed,
+            "init_failed",
+        ),
+        (
+            "wgpu: request_device failed",
+            GpuReason::InitFailed,
+            "init_failed",
+        ),
         ("something else entirely", GpuReason::Unknown, "unknown"),
         ("", GpuReason::Unknown, "unknown"),
     ] {
@@ -224,4 +240,27 @@ fn a_run_that_has_its_reports_is_capped_and_the_watch_says_so() {
         watch.poll(&f, n * 2 + 1, None);
     }
     assert_eq!(watch.poll(&f, 99, Some("lost")), Some(Outcome::Capped));
+}
+
+#[test]
+fn only_a_message_that_names_the_gpu_is_taken_for_one() {
+    for (message, gpu) in [
+        ("no GPU adapter found", true),
+        ("the wgpu surface was lost", true),
+        ("Vulkan: ERROR_DEVICE_LOST", true),
+        ("Metal command buffer failed", true),
+        ("DX12 device removed", true),
+        ("no graphics device found", true),
+        ("neither WAYLAND_DISPLAY nor DISPLAY is set", false),
+        ("the input device was removed", false),
+        ("the audio device is lost", false),
+        ("could not open the keyboard device", false),
+        ("", false),
+    ] {
+        assert_eq!(GpuReason::mentions_gpu(message), gpu, "{message:?}");
+    }
+    assert!(
+        !GpuReason::mentions_gpu(&format!("{} gpu", "x".repeat(2_000))),
+        "only the first 1,024 bytes are read"
+    );
 }
