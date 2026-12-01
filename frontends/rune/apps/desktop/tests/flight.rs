@@ -258,3 +258,149 @@ fn a_token_that_has_no_known_shape_is_removed_from_the_log_because_the_shell_reg
     assert!(log.contains("gpu_detail"), "the detail is logged: {log}");
     assert!(!log.contains("plain-words-only"), "{log}");
 }
+
+#[test]
+fn the_equals_form_of_the_bundle_command_works_and_a_form_that_is_not_known_is_refused() {
+    let tmp = Tmp::new();
+    desktop(&tmp.flight(), Some("gpu-lost"))
+        .output()
+        .expect("run");
+    let out_file = tmp.0.join("equals.json");
+    let out = desktop(&tmp.flight(), None)
+        .arg(format!("--support-bundle={}", out_file.display()))
+        .output()
+        .expect("run");
+    assert_eq!(out.status.code(), Some(0), "{out:?}");
+    assert!(out_file.exists());
+    for bad in [
+        "--support-bundle=",
+        "--support-bundles",
+        "--support-bundle-file=x",
+    ] {
+        let out = desktop(&tmp.flight(), None).arg(bad).output().expect("run");
+        assert_eq!(out.status.code(), Some(2), "{bad}: {out:?}");
+        assert!(
+            String::from_utf8_lossy(&out.stderr).contains("usage"),
+            "{bad}"
+        );
+    }
+}
+
+#[test]
+fn the_bundle_command_does_not_create_the_directory_of_a_recorder_that_never_ran() {
+    let tmp = Tmp::new();
+    let out_file = tmp.0.join("none.json");
+    let out = desktop(&tmp.flight(), None)
+        .arg("--support-bundle")
+        .arg(&out_file)
+        .output()
+        .expect("run");
+    assert_eq!(out.status.code(), Some(1), "{out:?}");
+    assert!(!tmp.flight().exists(), "nothing was made");
+    assert!(!out_file.exists());
+    assert!(
+        String::from_utf8_lossy(&out.stderr).contains("no recorded runs"),
+        "{out:?}"
+    );
+}
+
+#[test]
+fn a_token_too_short_for_the_scrubber_is_said_and_not_silently_left_out() {
+    let tmp = Tmp::new();
+    let out_file = tmp.0.join("short.json");
+    let out = desktop(&tmp.flight(), Some("gpu-lost"))
+        .env("MELDFRAME_TOKEN", "abc")
+        .output()
+        .expect("run");
+    let said = String::from_utf8_lossy(&out.stderr);
+    assert!(
+        said.contains("token") && said.contains("not registered"),
+        "{said}"
+    );
+    assert_eq!(out.status.code(), Some(0), "the app goes on: {out:?}");
+    let bundle = desktop(&tmp.flight(), None)
+        .env("MELDFRAME_TOKEN", "abc")
+        .arg("--support-bundle")
+        .arg(&out_file)
+        .output()
+        .expect("run");
+    assert!(
+        String::from_utf8_lossy(&bundle.stderr).contains("not registered"),
+        "{bundle:?}"
+    );
+    let ok = desktop(&tmp.flight(), Some("gpu-lost"))
+        .output()
+        .expect("run");
+    assert!(
+        !String::from_utf8_lossy(&ok.stderr).contains("not registered"),
+        "a token of 16 bytes or more is registered"
+    );
+}
+
+/// A window that cannot be made ends the run with an error event, not as if the person had closed it. Linux only: there the
+/// test has no display, and on another system the binary would open a window.
+#[cfg(target_os = "linux")]
+#[test]
+fn a_window_that_cannot_be_made_is_in_the_log_as_an_error_and_the_run_still_ends() {
+    let tmp = Tmp::new();
+    let out = desktop(&tmp.flight(), None).output().expect("run");
+    assert_eq!(out.status.code(), Some(1), "no display: {out:?}");
+    let log = fs::read_to_string(run_dir(&tmp.flight()).join("events.jsonl")).expect("log");
+    let error = log
+        .lines()
+        .find(|l| l.contains("\"kind\":\"error\""))
+        .unwrap_or_else(|| panic!("an error event in {log}"));
+    assert!(error.contains("window_failed"), "{error}");
+    assert!(run_dir(&tmp.flight()).join("end.json").exists());
+    assert!(!log.contains(TOKEN));
+    let bundle = tmp.0.join("failed.json");
+    let b = desktop(&tmp.flight(), None)
+        .arg("--support-bundle")
+        .arg(&bundle)
+        .output()
+        .expect("run");
+    assert_eq!(b.status.code(), Some(0), "{b:?}");
+    let text = fs::read_to_string(&bundle).expect("bundle");
+    assert!(
+        !text.contains("DISPLAY"),
+        "the error text is not in the bundle: {text}"
+    );
+}
+
+#[test]
+fn a_window_failure_that_names_the_gpu_is_a_report_and_one_that_names_the_display_is_not() {
+    use meldframe_flight::{BuildInfo, Store};
+    use meldframe_flight_os::{Recorder, RecorderConfig};
+    let tmp = Tmp::new();
+    let mut config = RecorderConfig::new(
+        tmp.flight(),
+        BuildInfo::new("1.2.3", "abcdef0123456789", "x86_64-linux"),
+    );
+    config.install_hooks = false;
+    let recorder = Recorder::start(config).expect("start");
+    meldframe_desktop::flight::window_failed(
+        &recorder,
+        "neither WAYLAND_DISPLAY nor DISPLAY is set",
+    );
+    let reports = |r: &Recorder| {
+        r.with_flight(|f| {
+            f.store()
+                .files(f.run())
+                .expect("files")
+                .into_iter()
+                .filter(|i| i.name.starts_with("report-"))
+                .count()
+        })
+    };
+    assert_eq!(
+        reports(&recorder),
+        0,
+        "a display error is an event of the log and no GPU report"
+    );
+    meldframe_desktop::flight::window_failed(&recorder, "no GPU adapter or device found");
+    assert_eq!(reports(&recorder), 1);
+    let text = recorder.with_flight(|f| {
+        String::from_utf8(f.store().read(f.run(), "report-01.json").expect("report")).expect("utf8")
+    });
+    assert!(text.contains("\"reason\":\"init_failed\""), "{text}");
+}

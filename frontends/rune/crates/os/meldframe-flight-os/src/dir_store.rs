@@ -45,6 +45,22 @@ impl DirStore {
         })
     }
 
+    /// A store over a root that exists: an error when it does not, and nothing is made. For a reader (the support bundle),
+    /// which must not create the directory of a recorder that never ran.
+    pub fn open_existing(root: impl Into<PathBuf>) -> Result<Self, StoreError> {
+        let root = root.into();
+        match fs::metadata(&root) {
+            Ok(m) if m.is_dir() => Ok(Self {
+                root,
+                keep_live: false,
+            }),
+            Ok(_) => Err(StoreError(
+                "the recorder's directory is not a directory".into(),
+            )),
+            Err(e) => Err(fail("open the recorder's directory", &e)),
+        }
+    }
+
     /// The same store, set to refuse to delete a run that looks live (no `end.json`, and touched within [`LIVE_WINDOW`]). The
     /// retention rule of `Flight::start` then keeps it, counts it as one that could not be deleted and deletes the next
     /// oldest in its place, so a process that starts never deletes the run of one that is going. A run that crashed has no end

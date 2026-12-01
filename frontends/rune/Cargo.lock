@@ -1794,6 +1794,7 @@ dependencies = [
  "canvas-ui-rune",
  "meldframe-app",
  "meldframe-camera",
+ "meldframe-desktop",
  "meldframe-flight",
  "meldframe-flight-os",
  "meldframe-net",

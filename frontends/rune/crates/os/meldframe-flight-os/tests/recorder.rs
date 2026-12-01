@@ -235,3 +235,29 @@ fn the_registered_literal_of_the_shell_is_scrubbed_from_every_file() {
     });
     assert!(!log.contains("dev-token-value-1234"), "{log}");
 }
+
+#[test]
+fn a_relative_directory_is_made_absolute_when_the_recorder_starts() {
+    // The signal handler opens its file by path, long after the start, when the program may have changed its directory.
+    let name = format!("meldframe-rel-flight-{}", std::process::id());
+    let cwd = std::env::current_dir().expect("cwd");
+    // Removed even when an assertion fails.
+    struct Clean(PathBuf);
+    impl Drop for Clean {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+    let _clean = Clean(cwd.join(&name));
+    let r = {
+        let mut c = RecorderConfig::new(
+            PathBuf::from(&name),
+            BuildInfo::new("1.2.3", "abcdef0123456789", "x86_64-linux"),
+        );
+        c.install_hooks = false;
+        Recorder::start(c).expect("start")
+    };
+    assert!(r.dir().is_absolute(), "{:?}", r.dir());
+    assert_eq!(r.dir(), cwd.join(&name));
+    assert!(cwd.join(&name).join(r.run_name()).is_dir());
+}
