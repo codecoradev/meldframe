@@ -173,10 +173,6 @@ fn the_style_asks_the_app_layer_for_plain_css_and_the_second_file_goes_with_the_
         rt.state.app.state().export.dialog.as_ref().unwrap().format,
         ExportFormat::Css
     );
-    assert_eq!(
-        rt.state.app.state().export.dialog.as_ref().unwrap().format,
-        ExportFormat::Css
-    );
     assert!(
         element(&rt, "export-file").is_none(),
         "plain CSS has no second file"
