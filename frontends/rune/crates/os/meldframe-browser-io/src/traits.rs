@@ -1,5 +1,6 @@
 //! The seams: what a shell asks of the browser, and the adapters that answer "not here".
 
+use crate::link::{Link, LinkRefused};
 use crate::name::{NameRefused, download_name, media_type};
 
 /// Why an I/O call did not happen.
@@ -9,6 +10,8 @@ pub enum IoError {
     Unavailable,
     /// The name or the type was refused before anything was made.
     Refused(NameRefused),
+    /// The URL is not a link that may be opened ([`crate::check_url`]).
+    LinkRefused(LinkRefused),
     /// The browser said no (a permission, no focus, no person's input behind the call).
     Browser,
 }
@@ -31,6 +34,22 @@ pub trait Clipboard {
     type Done;
     fn copy_text(&self, text: &str) -> Result<Self::Done, IoError>;
     fn copy_png(&self, png: &[u8]) -> Result<Self::Done, IoError>;
+}
+
+/// Open an external link in another tab, with no way back to this page (`noopener`) and no word of where the person came from
+/// (`noreferrer`). Only a [`Link`] is taken, and a [`Link`] is made from a constant of the program.
+pub trait Opener {
+    fn open(&self, link: &Link) -> Result<(), IoError>;
+}
+
+/// The opener that opens nothing.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct NullOpener;
+
+impl Opener for NullOpener {
+    fn open(&self, _: &Link) -> Result<(), IoError> {
+        Err(IoError::Unavailable)
+    }
 }
 
 /// The download that saves nothing.
@@ -70,6 +89,8 @@ mod tests {
         );
         assert_eq!(NullClipboard.copy_text("x"), Err(IoError::Unavailable));
         assert_eq!(NullClipboard.copy_png(b"x"), Err(IoError::Unavailable));
+        let link = Link::from_constant("https://docs.example.org/").expect("a link");
+        assert_eq!(NullOpener.open(&link), Err(IoError::Unavailable));
     }
 
     #[test]
