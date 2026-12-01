@@ -107,12 +107,14 @@ fn set_up() -> Result<(), SignalError> {
         }
     }
     for sig in SIGNALS {
-        // SAFETY: a zeroed `sigaction` is valid (no flags, an empty mask); the handler is an `extern "C"` function that
-        // takes the signal number, and the flag says it runs on the alternate stack.
+        // SAFETY: a zeroed `sigaction` is valid (no flags); the handler is an `extern "C"` function that takes the signal
+        // number, the flag says it runs on the alternate stack, and the mask holds every signal while it runs, so that a
+        // fault inside it ends the process (the kernel kills a thread that faults with the signal blocked) and does not
+        // enter it again to wait for ever.
         let mut action: libc::sigaction = unsafe { std::mem::zeroed() };
         action.sa_sigaction = on_signal as extern "C" fn(c_int) as usize;
         action.sa_flags = libc::SA_ONSTACK;
-        unsafe { libc::sigemptyset(&mut action.sa_mask) };
+        unsafe { libc::sigfillset(&mut action.sa_mask) };
         if unsafe { libc::sigaction(sig, &action, ptr::null_mut()) } != 0 {
             return Err(SignalError::Os("sigaction"));
         }
@@ -120,8 +122,13 @@ fn set_up() -> Result<(), SignalError> {
     Ok(())
 }
 
-/// The handler. It calls nothing but `open`, `write`, `close`, `rename`, `pause`, `signal` and `raise`, and a few functions of this file
-/// that use no allocation, no lock and no formatting machinery.
+/// How long the handler may take to write the report, in seconds: a write that stalls (a pipe, a network home directory)
+/// is ended by the default action of `SIGALRM` and not waited for.
+const WRITE_SECONDS: libc::c_uint = 2;
+
+/// The handler. It calls nothing but `alarm`, `pthread_sigmask`, `open`, `fstat`, `write`, `close`, `rename`, `unlink`,
+/// `pause`, `signal` and `raise`, and a few functions of this file that use no allocation, no lock and no formatting
+/// machinery.
 extern "C" fn on_signal(sig: c_int) {
     if BUSY.swap(true, Ordering::AcqRel) {
         // Another thread is writing the report and will end the process: wait for that, without spinning.
@@ -132,8 +139,22 @@ extern "C" fn on_signal(sig: c_int) {
     }
     let state = STATE.load(Ordering::Acquire);
     if !state.is_null() {
+        // The alarm ends a write that stalls: `SIGALRM` is set to its default action (it ends the process) and let through
+        // the mask that holds every signal in here, and it is cancelled when the report is done.
+        // SAFETY: `signal`, `sigemptyset`, `sigaddset`, `pthread_sigmask` and `alarm` are async-signal-safe; `set` is a
+        // plain struct on this stack.
+        unsafe {
+            libc::signal(libc::SIGALRM, libc::SIG_DFL);
+            let mut set: libc::sigset_t = std::mem::zeroed();
+            libc::sigemptyset(&mut set);
+            libc::sigaddset(&mut set, libc::SIGALRM);
+            libc::pthread_sigmask(libc::SIG_UNBLOCK, &set, ptr::null_mut());
+            libc::alarm(WRITE_SECONDS);
+        }
         // SAFETY: the pointer is the leaked `Box` of `install`, which is never freed while the handler is installed.
         write_report(unsafe { &*state }, sig);
+        // SAFETY: `alarm` is async-signal-safe.
+        unsafe { libc::alarm(0) };
     }
     // The default action is restored only now, after the report: a second thread that faults while the first writes is
     // held in the loop above and not killed half way. This signal is blocked until the handler returns, so the process
@@ -166,20 +187,33 @@ fn write_report(state: &Preformed, sig: c_int) {
     ] {
         len = push(&mut buf, len, part);
     }
-    // SAFETY: `part` is a NUL-terminated string that lives as long as the process; the flags refuse a link and the file
-    // is private to the person.
+    // SAFETY: `part` is a NUL-terminated string that lives as long as the process; the flags refuse a link, never wait
+    // for a reader of a pipe, and the file is private to the person.
     let fd = unsafe {
         libc::open(
             state.part.as_ptr(),
-            libc::O_WRONLY | libc::O_CREAT | libc::O_TRUNC | libc::O_CLOEXEC | libc::O_NOFOLLOW,
+            libc::O_WRONLY
+                | libc::O_CREAT
+                | libc::O_TRUNC
+                | libc::O_CLOEXEC
+                | libc::O_NOFOLLOW
+                | libc::O_NONBLOCK,
             0o600 as libc::c_uint,
         )
     };
     if fd < 0 {
+        // A pipe with no reader fails here and would stay: take away what is in the way, so the next run is not blocked by it.
+        // SAFETY: `unlink` takes a NUL-terminated path.
+        unsafe { libc::unlink(state.part.as_ptr()) };
         return;
     }
+    // Only a regular file is a report: a pipe or a device that was put there is removed, not renamed over the report.
+    // SAFETY: `stat` is a plain struct that `fstat` fills in.
+    let mut stat: libc::stat = unsafe { std::mem::zeroed() };
+    let regular =
+        unsafe { libc::fstat(fd, &mut stat) } == 0 && stat.st_mode & libc::S_IFMT == libc::S_IFREG;
     let mut done = 0;
-    while done < len {
+    while regular && done < len {
         // SAFETY: `buf[done..len]` is initialised memory of this stack frame.
         let n = unsafe { libc::write(fd, buf[done..len].as_ptr().cast::<c_void>(), len - done) };
         if n <= 0 {
@@ -187,10 +221,18 @@ fn write_report(state: &Preformed, sig: c_int) {
         }
         done += n as usize;
     }
+    // The report goes under its name only when every byte was written and the file closed without an error; otherwise
+    // the half file is removed, because an empty or cut report under the final name is worse than none.
     // SAFETY: `fd` is the descriptor opened above; both paths are NUL-terminated strings that live as long as the process.
     unsafe {
-        libc::close(fd);
-        libc::rename(state.part.as_ptr(), state.path.as_ptr());
+        let closed = libc::close(fd) == 0;
+        if regular && done == len && len > 0 && closed {
+            if libc::rename(state.part.as_ptr(), state.path.as_ptr()) != 0 {
+                libc::unlink(state.part.as_ptr());
+            }
+        } else {
+            libc::unlink(state.part.as_ptr());
+        }
     }
 }
 
