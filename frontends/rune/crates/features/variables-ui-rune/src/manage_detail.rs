@@ -3,9 +3,12 @@
 
 use crate::keys;
 use crate::manage_form::{Form, name_form};
+use crate::manage_rename::{is_editing, rename_button, rename_field};
 use crate::manage_words::summary;
 use crate::ui::{Host, PanelUi};
-use meldframe_app_model::{Action, CollectionRow, ManageState, VariableEntity, VariablesPanel};
+use meldframe_app_model::{
+    Action, CollectionRow, ManageState, ManageTarget, VariableEntity, VariablesPanel,
+};
 use meldframe_protocol::VarType;
 use meldframe_ui_rune::bound::{self, Colour as C, Theme, colour, size, space};
 use meldframe_ui_rune::controls::{Kit, Segment, Segmented};
@@ -45,12 +48,33 @@ fn modes<S: 'static>(
 ) -> El {
     let mut chips = row().w_full().gap(space::S2).flex_wrap();
     for (i, mode) in c.modes.iter().enumerate() {
+        let target = ManageTarget::Mode {
+            collection: c.id.clone(),
+            id: mode.id.clone(),
+        };
+        let subject = format!("mode {}", name_of(&mode.name));
+        let key = keys::mode("manage-mode", &c.id, &mode.id);
+        if is_editing(m.rename.as_ref(), &target) {
+            if let Some(f) = &m.rename {
+                chips = chips.child(
+                    col()
+                        .key(key)
+                        .w_full()
+                        .padding(space::S2)
+                        .radius(bound::radius::MD)
+                        .fill(colour(theme, C::Field))
+                        .child(rename_field(kit, host, ui, f, &m.limits, &subject)),
+                );
+            }
+            continue;
+        }
         let mut chip = row()
-            .key(keys::mode("manage-mode", &c.id, &mode.id))
+            .key(key)
             .role("group")
             .label(name_of(&mode.name))
             .gap(space::S2)
-            .px(space::S3)
+            .pl(space::S3)
+            .pr(space::S1)
             .py(space::S1)
             .radius(bound::radius::MD)
             .fill(colour(theme, C::Field))
@@ -72,6 +96,7 @@ fn modes<S: 'static>(
                 C::TextMuted,
             ));
         }
+        chip = chip.child(rename_button(kit, host, &target, &subject));
         chips = chips.child(chip);
     }
     // The mode the next one copies: the default (first) unless another was picked and is still there.
@@ -211,42 +236,50 @@ fn variables<S: 'static>(
         .label(format!("Variables of {}", name_of(&c.name)))
         .w_full();
     for v in &c.variables {
-        table = table.child(
-            row()
-                .key(keys::variable("manage-var", &v.id))
-                .role("row")
-                .w_full()
-                .gap(space::S2)
-                .py(space::S1)
-                .items_center()
-                .child(
-                    small(
-                        theme,
-                        name_of(&v.name).to_owned(),
-                        keys::variable("manage-var-name", &v.id),
-                        C::Text,
-                    )
-                    .truncate()
-                    .grow(1.0)
-                    .min_w(0.0),
-                )
-                .child(small(
-                    theme,
-                    crate::words::type_label(v.kind).to_owned(),
-                    keys::variable("manage-var-type", &v.id),
-                    C::TextSecondary,
-                ))
-                .child(small(
-                    theme,
-                    v.used_by.to_string(),
-                    keys::variable("manage-var-uses", &v.id),
-                    if v.used_by == 0 {
-                        C::TextMuted
-                    } else {
-                        C::Text
-                    },
-                )),
-        );
+        let target = ManageTarget::Variable { id: v.id.clone() };
+        let subject = name_of(&v.name).to_owned();
+        let name_cell = match m.rename.as_ref().filter(|f| f.target == target) {
+            Some(f) => rename_field(kit, host, ui, f, &m.limits, &subject)
+                .grow(1.0)
+                .min_w(0.0),
+            None => small(
+                theme,
+                subject.clone(),
+                keys::variable("manage-var-name", &v.id),
+                C::Text,
+            )
+            .truncate()
+            .grow(1.0)
+            .min_w(0.0),
+        };
+        let mut line = row()
+            .key(keys::variable("manage-var", &v.id))
+            .role("row")
+            .w_full()
+            .gap(space::S2)
+            .py(space::S1)
+            .items_center()
+            .child(name_cell)
+            .child(small(
+                theme,
+                crate::words::type_label(v.kind).to_owned(),
+                keys::variable("manage-var-type", &v.id),
+                C::TextSecondary,
+            ))
+            .child(small(
+                theme,
+                v.used_by.to_string(),
+                keys::variable("manage-var-uses", &v.id),
+                if v.used_by == 0 {
+                    C::TextMuted
+                } else {
+                    C::Text
+                },
+            ));
+        if !is_editing(m.rename.as_ref(), &target) {
+            line = line.child(rename_button(kit, host, &target, &subject));
+        }
+        table = table.child(line);
     }
     out = out.child(table);
     if c.matched > c.variables.len() {
@@ -267,6 +300,55 @@ fn type_id(k: VarType) -> &'static str {
     }
 }
 
+/// The title of a collection (or the field that renames it), its summary, and its Rename button.
+fn header<S: 'static>(
+    kit: &Kit,
+    host: &Host<S>,
+    ui: &PanelUi,
+    theme: Theme,
+    c: &CollectionRow,
+    panel: &VariablesPanel,
+    m: &ManageState,
+) -> El {
+    let target = ManageTarget::Collection { id: c.id.clone() };
+    let subject = format!("collection {}", name_of(&c.name));
+    let editing = is_editing(m.rename.as_ref(), &target);
+    let title = match m.rename.as_ref().filter(|_| editing) {
+        Some(f) => rename_field(kit, host, ui, f, &m.limits, &subject),
+        None => text(name_of(&c.name))
+            .key("manage-title")
+            .role("heading")
+            .font(bound::text_style(
+                bound::font_size::TITLE,
+                bound::font_weight::SEMIBOLD,
+            ))
+            .color(colour(theme, C::TextStrong))
+            .truncate(),
+    };
+    let mut buttons = row().gap(space::S2);
+    if !editing {
+        buttons = buttons.child(rename_button(kit, host, &target, &subject));
+    }
+    row()
+        .w_full()
+        .gap(space::S3)
+        .items_start()
+        .child(
+            col()
+                .gap(space::S1)
+                .grow(1.0)
+                .min_w(0.0)
+                .child(title)
+                .child(small(
+                    theme,
+                    summary(c, panel),
+                    "manage-summary".into(),
+                    C::TextMuted,
+                )),
+        )
+        .child(buttons)
+}
+
 /// The detail of `c`: the title and summary, the modes and the variables.
 pub(crate) fn detail<S: 'static>(
     kit: &Kit,
@@ -282,27 +364,7 @@ pub(crate) fn detail<S: 'static>(
         .w_full()
         .gap(space::S4)
         .padding(space::S4)
-        .child(
-            col()
-                .gap(space::S1)
-                .child(
-                    text(name_of(&c.name))
-                        .key("manage-title")
-                        .role("heading")
-                        .font(bound::text_style(
-                            bound::font_size::TITLE,
-                            bound::font_weight::SEMIBOLD,
-                        ))
-                        .color(colour(theme, C::TextStrong))
-                        .truncate(),
-                )
-                .child(small(
-                    theme,
-                    summary(c, panel),
-                    "manage-summary".into(),
-                    C::TextMuted,
-                )),
-        )
+        .child(header(kit, host, ui, theme, c, panel, m))
         .child(modes(kit, host, ui, theme, c, m))
         .child(variables(kit, host, ui, theme, c, m))
 }

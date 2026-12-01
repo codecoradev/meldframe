@@ -2,7 +2,7 @@
 //! added for a golden is scanned too.
 
 use super::*;
-use meldframe_app::{Action, BindField, ManageOp};
+use meldframe_app::{Action, BindField, ManageOp, ManageTarget};
 use meldframe_ui_rune::bound::Theme;
 
 /// The name of a theme in a golden's file name.
@@ -82,6 +82,19 @@ pub fn states(theme: Theme) -> Vec<(String, Rt)> {
             op: ManageOp::Open {},
         },
     );
+    // A rename in progress with a name the app layer refuses.
+    let mut rename = window(theme);
+    widen(&mut rename);
+    for op in [
+        ManageOp::Open {},
+        ManageOp::StartRename {
+            target: ManageTarget::Variable { id: "bg".into() },
+        },
+        ManageOp::SetRenameText { text: "ink".into() },
+    ] {
+        act(&mut rename, Action::Manage { op });
+    }
+    add("manage-rename", rename);
     add("manage", manage);
     out
 }

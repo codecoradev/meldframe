@@ -192,10 +192,19 @@ pub fn manage_dialog<S: 'static>(
                 .children(shown(&v).map(|c| detail(kit, host, ui, c, v.panel, v.manage))),
         );
     Dialog::new("manage-dialog", "Manage variables")
-        .description("Add and remove collections, modes and variables. A removal asks first, and one undo takes it back.")
+        .description(
+            "Add and rename collections, modes and variables. One undo takes a rename back.",
+        )
         .width(size::ACTIVITY * 2.0)
         .child(body.child(main))
         .open(v.manage.open)
-        .on_close(move |s: &mut S| send(s, Out::Action(Action::Manage { op: ManageOp::Close {} })))
+        .on_close(move |s: &mut S| {
+            send(
+                s,
+                Out::Action(Action::Manage {
+                    op: ManageOp::Close {},
+                }),
+            )
+        })
         .build(kit, layer);
 }

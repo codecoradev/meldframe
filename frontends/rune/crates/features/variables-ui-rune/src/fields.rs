@@ -16,6 +16,9 @@ pub(crate) fn fields(state: &AppState) -> Vec<(String, String)> {
         (keys::draft_key("mode"), drafts.mode.text.clone()),
         (keys::draft_key("variable"), drafts.variable.text.clone()),
     ];
+    if let Some(r) = &state.manage.rename {
+        out.push(("rename".to_owned(), r.text.clone()));
+    }
     for c in &state.variables.collections {
         for v in &c.variables {
             if let Some(val) = shown_value(c, &v.values) {

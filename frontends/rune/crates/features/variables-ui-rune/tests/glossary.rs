@@ -67,8 +67,18 @@ fn no_word_of_a_table_of_words_is_a_term_the_glossary_avoids() {
         }
         all.push(variables_ui_rune::name_warning(kind, NameWarning::Same));
     }
+    // The rename's hints and what changed under the field.
+    for kind in [
+        VariableEntity::Collection,
+        VariableEntity::Mode,
+        VariableEntity::Variable,
+    ] {
+        all.push(variables_ui_rune::rename_hint(kind, true));
+        all.push(variables_ui_rune::rename_hint(kind, false));
+    }
+    all.extend(variables_ui_rune::moved_words("a", "b"));
     all.push(variables_ui_rune::NAME_RULE_WORDS.to_owned());
     all.push(variables_ui_rune::summary(&panel.collections[0], &panel));
-    assert!(all.len() >= 25, "{all:?}");
+    assert!(all.len() >= 34, "{all:?}");
     assert_none_avoided(all.iter().map(String::as_str), &[]);
 }

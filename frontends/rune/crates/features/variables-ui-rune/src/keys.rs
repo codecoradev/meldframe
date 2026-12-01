@@ -6,6 +6,16 @@
 //! no two parts share a key. The functions are `pub` (and hidden from the docs) as test support, so that the tests ask the tree for a
 //! key by the same rule the panel uses; a host does not need them.
 
+/// The identity of a target of the manage view: `collection@c1`, `mode@c1@dark`, `variable@bg`.
+pub fn target(t: &meldframe_app_model::ManageTarget) -> String {
+    use meldframe_app_model::ManageTarget as T;
+    match t {
+        T::Collection { id } => format!("collection@{id}"),
+        T::Mode { collection, id } => format!("mode@{collection}@{id}"),
+        T::Variable { id } => format!("variable@{id}"),
+    }
+}
+
 /// The key of the search field in the view state and the tree.
 pub const SEARCH: &str = "search";
 
