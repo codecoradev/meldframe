@@ -77,6 +77,11 @@ impl PanelUi {
     /// Bring every field in step with the app layer: a field takes the app layer's text when it changed (another actor, an undo), the
     /// drafts of another node are forgotten, and a field that left the panel is dropped. The fields are the view's own: the same
     /// sections run once with nothing drawn.
+    ///
+    /// Cost: this runs the whole `sections` builder with a collecting context, so every element of the panel is built and discarded on
+    /// each change (only the image tiles are skipped), and the cost of building the panel about doubles for each change the host syncs.
+    /// A reviewer measured, in a release build, about 8.3 ms for a dispatch with 200 tiles open (about 1.4 ms a frame), linear to about
+    /// 20 ms at 500 tiles; a debug build was not timed and no budget is set.
     pub fn sync(&mut self, view: &View) {
         let Some(p) = view.properties else {
             self.clear();

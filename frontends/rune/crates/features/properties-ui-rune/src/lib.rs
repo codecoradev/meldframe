@@ -14,8 +14,8 @@
 //! The text of a field lives in [`PanelUi`], the part of the view state the host keeps for the panel (the shell's `TextEdit` of
 //! the kit's `Field`): the host calls [`PanelUi::sync`] with `AppState::properties` after every change of the app layer, so a
 //! value that changed elsewhere (another actor, an undo, a refused text) shows in the field, and gives the panel a [`Host`] that
-//! says where the [`PanelUi`] lives in its state and how an action is sent. The editor layout takes the panel as a part the host
-//! passes in; the wiring into the editor root is a later slice.
+//! says where the [`PanelUi`] lives in its state and how an action is sent. The wiring into the editor root is a later slice (the editor
+//! layout, E8.3.3, is not in this stack).
 //!
 //! # Where it differs from the web copy
 //!
