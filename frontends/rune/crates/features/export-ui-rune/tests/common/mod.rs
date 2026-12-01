@@ -3,6 +3,7 @@
 #![allow(dead_code)]
 
 pub mod avoided;
+pub mod dialogs;
 pub mod live;
 pub mod rig;
 pub mod states;

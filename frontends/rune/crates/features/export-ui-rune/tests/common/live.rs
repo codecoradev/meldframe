@@ -1,16 +1,16 @@
-//! The rig of the tests that go through the real app layer: the section over an `App` that holds a file, with the kit's
+//! The rig of the tests that go through the real app layer: the section and the dialog over an `App` that holds a file, with the kit's
 //! page mount, no window system, the view state the host holds (`ExportUi`) and the platform services as adapters the tests choose. A
 //! press goes through `ExportUi::handle` as a host does, and what it hands the app layer is dispatched to it; the effects the app asks
 //! of a shell are kept.
 
-use export_ui_rune::{ExportUi, Io, Out, Props, section};
+use export_ui_rune::{DialogProps, ExportUi, Io, Out, Props, dialog, section};
 use meldframe_app::{Action, App, Effect, Event, Frame};
 use meldframe_io_core::{
     Clipboard, FileSave, IoError, MemoryClipboard, MemorySave, NullClipboard, NullFileSave, Saved,
 };
 use meldframe_ui_rune::bound::{self, Theme};
-use meldframe_ui_rune::controls::mount;
-use rune::{Cx, El, Env, Runtime, col};
+use meldframe_ui_rune::controls::{IconButton, Menu, MenuItem, mount};
+use rune::{Cx, El, Env, Runtime, col, row};
 use serde_json::{Value, json};
 
 /// The actor of the window.
@@ -32,6 +32,9 @@ pub struct Live {
     pub app: App,
     pub ui: ExportUi,
     pub adapters: Adapters,
+    /// Whether the window has the menu that has a row for the dialog, and whether it is open.
+    pub with_menu: bool,
+    pub menu_open: bool,
     /// What the controls sent, as `Debug` text (an action as itself).
     pub sent: Vec<String>,
     /// The effects the app asked of the shell, in order.
@@ -80,7 +83,25 @@ fn view(s: &Live, cx: &mut Cx<Live>) -> El {
     let k = bound::shared_kit(s.theme);
     let st = s.app.state();
     let send = |s: &mut Live, out: Out| s.out(out);
+    let mut layer = Vec::new();
+    // The menu of the editor that has a row for the dialog, to open it from: the focus goes back to its button.
+    let trigger = IconButton::new("file-menu-button", "File menu", k.glyph.chevron_down)
+        .on_press(|s: &mut Live| s.menu_open = !s.menu_open)
+        .build(&k);
+    let menu = Menu::new("file", "File menu", trigger)
+        .item(
+            MenuItem::new("export", "Export…").on_select(|s: &mut Live| {
+                s.menu_open = false;
+                s.out(Out::Action(Action::OpenExport {}));
+            }),
+        )
+        .open(s.menu_open)
+        .on_close(|s: &mut Live| s.menu_open = false)
+        .build(&k, &mut layer);
     let mut page = col().w_full();
+    if s.with_menu {
+        page = page.child(row().child(menu));
+    }
     let props = Props {
         theme: s.theme,
         export: &st.export,
@@ -89,7 +110,18 @@ fn view(s: &Live, cx: &mut Cx<Live>) -> El {
     if let Some(section) = section(props, send) {
         page = page.child(section);
     }
-    mount(cx, &k, page, Vec::new())
+    dialog(
+        DialogProps {
+            theme: s.theme,
+            export: &st.export,
+            limits: &st.limits,
+            unreviewed: st.activity.unreviewed_count,
+            ui: &s.ui,
+        },
+        send,
+        &mut layer,
+    );
+    mount(cx, &k, page, layer)
 }
 
 /// A node of the file as the wire writes it.
@@ -116,8 +148,13 @@ pub fn text_node(id: &str, parent: &str, name: &str) -> meldframe_protocol::Node
     )
 }
 
-/// A connected app over `nodes`, behind the section at the width of the editor's right card (360), with the platform services of `adapters`.
-pub fn live_with(theme: Theme, nodes: Vec<meldframe_protocol::Node>, adapters: Adapters) -> LiveRt {
+/// A connected app over `nodes`, behind the section and the dialog in a window the size of the editor's right card and a bit more.
+fn window(
+    theme: Theme,
+    nodes: Vec<meldframe_protocol::Node>,
+    adapters: Adapters,
+    (size, with_menu): ((f32, f32), bool),
+) -> LiveRt {
     rune::text::set_system_fonts(false);
     let mut app = App::new(OWN, "test", 1, nodes, 0).expect("the file loads");
     app.dispatch(Action::Connected { now_ms: 0 });
@@ -126,17 +163,14 @@ pub fn live_with(theme: Theme, nodes: Vec<meldframe_protocol::Node>, adapters: A
         app,
         ui: ExportUi::default(),
         adapters,
+        with_menu,
+        menu_open: false,
         sent: Vec::new(),
         effects: Vec::new(),
         events: Vec::new(),
         seq: 0,
     };
-    let mut rt = Runtime::new(
-        live,
-        view,
-        (360.0, 600.0),
-        Env::new(theme == Theme::Dark, 1.0),
-    );
+    let mut rt = Runtime::new(live, view, size, Env::new(theme == Theme::Dark, 1.0));
     super::rig::settle(&mut rt);
     rt
 }
@@ -148,8 +182,24 @@ pub fn memory(answer_copy: Result<(), IoError>, answer_save: Result<Saved, IoErr
     }
 }
 
-/// The same with a clipboard and a file dialog that work.
+/// A connected app behind the section alone, at the width of the editor's right card (360), with a clipboard and a file dialog that work.
 pub fn live(theme: Theme, nodes: Vec<meldframe_protocol::Node>) -> LiveRt {
+    window(
+        theme,
+        nodes,
+        memory(Ok(()), Ok(Saved::Done)),
+        ((360.0, 600.0), false),
+    )
+}
+
+/// A connected app behind the section and the dialog, in a window the size of the editor's smallest (1280 by 800) is not needed: the
+/// dialog is 480 wide and about 730 high, so 560 by 900 holds it, with the menu that has a row for it.
+pub fn live_with(theme: Theme, nodes: Vec<meldframe_protocol::Node>, adapters: Adapters) -> LiveRt {
+    window(theme, nodes, adapters, ((560.0, 900.0), true))
+}
+
+/// The same with a clipboard and a file dialog that work.
+pub fn live_dialog(theme: Theme, nodes: Vec<meldframe_protocol::Node>) -> LiveRt {
     live_with(theme, nodes, memory(Ok(()), Ok(Saved::Done)))
 }
 
