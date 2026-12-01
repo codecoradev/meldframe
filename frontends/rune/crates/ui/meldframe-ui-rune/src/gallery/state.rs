@@ -25,6 +25,8 @@ pub struct Gallery {
     pub on: bool,
     /// The id of the selected tab (the app layer's answer, here the page's own).
     pub tab: String,
+    /// The id of the chosen segment (the app layer's answer, here the page's own).
+    pub segment: String,
     /// Whether the menu and the popover of their scenes are open (the shell's answer, here the page's own).
     pub menu_open: bool,
     pub popover_open: bool,
@@ -32,7 +34,7 @@ pub struct Gallery {
     pub dialog: Option<&'static str>,
     /// Whether the button that opens the export dialog is left out of the page (the opener went away).
     pub hide_export: bool,
-    /// What the controls reported, in order: `press:<key>`, `toggle`, `select:<id>`, `commit:<text>`, `cancel`, `close` and `close:<dialog>`.
+    /// What the controls reported, in order: `press:<key>`, `toggle`, `select:<id>`, `segment:<id>`, `commit:<text>`, `cancel`, `close` and `close:<dialog>`.
     pub log: Vec<String>,
 }
 
@@ -47,6 +49,7 @@ impl Gallery {
             refuse: false,
             on: six == Six::Selected,
             tab: "design".to_owned(),
+            segment: "1".to_owned(),
             menu_open: kind == Kind::Menu,
             popover_open: kind == Kind::Popover,
             dialog: (kind == Kind::Dialog).then_some("confirm"),

@@ -1,0 +1,5247 @@
+{
+  "control": "segmented",
+  "themes": {
+    "dark": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#26262aff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#4a4a52ff",
+            "description": null,
+            "fill": "#3a3a40ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#f4f4f5ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.05,
+              25.5,
+              11.91,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.95,
+              25.5,
+              14.09,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#26262aff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#4a4a52ff",
+            "description": null,
+            "fill": "#3a3a40ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#f4f4f5ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.05,
+              25.5,
+              11.91,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.95,
+              25.5,
+              14.09,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#26262aff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#4a4a52ff",
+            "description": null,
+            "fill": "#3a3a40ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#f4f4f5ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.05,
+              25.5,
+              11.91,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.95,
+              25.5,
+              14.09,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#26262aff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#4a4a52ff",
+            "description": null,
+            "fill": "#3a3a40ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#f4f4f5ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.05,
+              25.5,
+              11.91,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.95,
+              25.5,
+              14.09,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "pressed": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#26262aff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#4a4a52ff",
+            "description": null,
+            "fill": "#3a3a40ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#f4f4f5ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.05,
+              25.5,
+              11.91,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.95,
+              25.5,
+              14.09,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "selected": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#26262aff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.17,
+              25.5,
+              11.67,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#4a4a52ff",
+            "description": null,
+            "fill": "#3a3a40ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#f4f4f5ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.84,
+              25.5,
+              14.31,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      }
+    },
+    "light": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#f4f4f5ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#a1a1aaff",
+            "description": null,
+            "fill": "#e4e4e7ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#09090bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.05,
+              25.5,
+              11.91,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.95,
+              25.5,
+              14.09,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#f4f4f5ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#a1a1aaff",
+            "description": null,
+            "fill": "#e4e4e7ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#09090bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.05,
+              25.5,
+              11.91,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.95,
+              25.5,
+              14.09,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#f4f4f5ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#a1a1aaff",
+            "description": null,
+            "fill": "#e4e4e7ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#09090bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.05,
+              25.5,
+              11.91,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.95,
+              25.5,
+              14.09,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#f4f4f5ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#a1a1aaff",
+            "description": null,
+            "fill": "#e4e4e7ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#09090bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.05,
+              25.5,
+              11.91,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.95,
+              25.5,
+              14.09,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "pressed": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#f4f4f5ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#a1a1aaff",
+            "description": null,
+            "fill": "#e4e4e7ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#09090bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.05,
+              25.5,
+              11.91,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.95,
+              25.5,
+              14.09,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "selected": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    36.0
+                  ],
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        20.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-0.5",
+                      "name": "0.5x",
+                      "position": 1,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        68.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-1",
+                      "name": "1x",
+                      "position": 2,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        116.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-2",
+                      "name": "2x",
+                      "position": 3,
+                      "role": "radio-button",
+                      "states": [
+                        "checked"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        164.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-3",
+                      "name": "3x",
+                      "position": 4,
+                      "role": "radio-button",
+                      "states": [
+                        "unchecked"
+                      ]
+                    },
+                    {
+                      "bounds": [
+                        212.0,
+                        20.0,
+                        48.0,
+                        28.0
+                      ],
+                      "key": "scale-4",
+                      "name": "4x",
+                      "position": 5,
+                      "role": "radio-button",
+                      "states": [
+                        "disabled",
+                        "unchecked"
+                      ]
+                    }
+                  ],
+                  "key": "scale",
+                  "name": "PNG scale",
+                  "orientation": "horizontal",
+                  "role": "radio-group",
+                  "setSize": 5
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#f4f4f5ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale",
+            "label": "PNG scale",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/scale",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              36.0
+            ],
+            "role": "radiogroup",
+            "text": null
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-0.5",
+            "label": "0.5x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-0.5",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/scale/scale-0.5/label",
+            "radius": 0.0,
+            "rect": [
+              31.58,
+              25.5,
+              24.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "0.5x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-1",
+            "label": "1x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-1",
+            "radius": 6.0,
+            "rect": [
+              68.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/scale/scale-1/label",
+            "radius": 0.0,
+            "rect": [
+              86.17,
+              25.5,
+              11.67,
+              17.0
+            ],
+            "role": "text",
+            "text": "1x"
+          },
+          {
+            "border": "#a1a1aaff",
+            "description": null,
+            "fill": "#e4e4e7ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-2",
+            "label": "2x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-2",
+            "radius": 6.0,
+            "rect": [
+              116.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#09090bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "page/#0/scale/scale-2/label",
+            "radius": 0.0,
+            "rect": [
+              132.84,
+              25.5,
+              14.31,
+              17.0
+            ],
+            "role": "text",
+            "text": "2x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "scale-3",
+            "label": "3x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-3",
+            "radius": 6.0,
+            "rect": [
+              164.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "page/#0/scale/scale-3/label",
+            "radius": 0.0,
+            "rect": [
+              180.89,
+              25.5,
+              14.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "3x"
+          },
+          {
+            "border": "#00000000",
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scale-4",
+            "label": "4x",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/scale/scale-4",
+            "radius": 6.0,
+            "rect": [
+              212.0,
+              20.0,
+              48.0,
+              28.0
+            ],
+            "role": "radio",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "page/#0/scale/scale-4/label",
+            "radius": 0.0,
+            "rect": [
+              228.72,
+              25.5,
+              14.56,
+              17.0
+            ],
+            "role": "text",
+            "text": "4x"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      }
+    }
+  }
+}
