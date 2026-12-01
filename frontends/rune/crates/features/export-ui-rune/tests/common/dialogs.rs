@@ -61,3 +61,31 @@ pub fn texts_under(rt: &LiveRt, key: &str) -> Vec<String> {
     }
     out
 }
+
+/// The live frame of the server that says how many batches wait for a review (the header of a batch an agent wrote).
+pub fn loaded(unreviewed_count: u32) -> meldframe_app::Action {
+    use meldframe_app_model::{BatchHeader, ReviewState};
+    meldframe_app::Action::Frame {
+        now_ms: 1_700_000_000_000,
+        frame: meldframe_app::Frame::Batch {
+            header: BatchHeader {
+                n: 1,
+                rev: 1,
+                actor: "agent:claude".into(),
+                key_prefix: "b1".into(),
+                tool: "apply_commands".into(),
+                commands: 4,
+                written: 4,
+                atomic: false,
+                first_seq: 1,
+                last_seq: 4,
+                at_ms: 1_700_000_000_000,
+                note: None,
+                review: ReviewState::Unreviewed,
+                reviewed_by: None,
+                reviewed_at_ms: None,
+            },
+            unreviewed_count,
+        },
+    }
+}

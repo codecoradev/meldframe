@@ -137,34 +137,6 @@ fn review_closes_the_dialog_and_opens_the_activity_tab_of_the_right_card() {
     assert!(st.panels.properties, "the right card is open");
 }
 
-/// The live frame of the server that says how many batches wait for a review (the header of a batch an agent wrote).
-fn loaded(unreviewed_count: u32) -> Action {
-    use meldframe_app_model::{BatchHeader, ReviewState};
-    Action::Frame {
-        now_ms: 1_700_000_000_000,
-        frame: meldframe_app::Frame::Batch {
-            header: BatchHeader {
-                n: 1,
-                rev: 1,
-                actor: "agent:claude".into(),
-                key_prefix: "b1".into(),
-                tool: "apply_commands".into(),
-                commands: 4,
-                written: 4,
-                atomic: false,
-                first_seq: 1,
-                last_seq: 4,
-                at_ms: 1_700_000_000_000,
-                note: None,
-                review: ReviewState::Unreviewed,
-                reviewed_by: None,
-                reviewed_at_ms: None,
-            },
-            unreviewed_count,
-        },
-    }
-}
-
 #[test]
 fn the_dialog_opens_with_the_focus_on_the_selected_tab_and_not_on_its_close_button() {
     let rt = opened();
