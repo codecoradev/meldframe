@@ -1,4 +1,4 @@
-//! A square button that shows an icon only (ghost): a name is required, because an icon says nothing to a screen reader.
+//! A square button that shows an icon only (ghost): a name is always given, because an icon says nothing to a screen reader (an empty label falls back to "Icon button").
 
 use super::{Kit, State, name, tinted};
 use crate::bound::{self, Colour as C};
@@ -17,7 +17,7 @@ pub struct IconButton {
 
 impl IconButton {
     pub fn new(key: &'static str, label: impl Into<String>, icon: &'static Icon) -> IconButton {
-        let label = name(&label.into(), "IconButton");
+        let label = name(&label.into(), "Icon button");
         IconButton {
             key,
             inner: rune_kit::IconButton::new(icon).label(label),

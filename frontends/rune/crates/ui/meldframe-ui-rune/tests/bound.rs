@@ -201,3 +201,17 @@ fn every_role_of_the_table_resolves_in_both_themes_without_a_panic() {
 fn a_role_whose_text_does_not_parse_stops_the_view_naming_the_token() {
     bound::resolve("colour.dark.canvas", "#12345");
 }
+
+/// The sizes of the bar are public (the editor layout reads them) and are derived from the table, not written out.
+#[test]
+fn the_sizes_of_the_bar_and_its_button_are_public_and_come_from_the_table() {
+    use meldframe_ui_rune::{BAR_HEIGHT, BUTTON_HEIGHT, BUTTON_WIDTH, STATUS_WIDTH};
+    assert_eq!(BUTTON_HEIGHT, bound::size::CONTROL_MD);
+    assert_eq!(
+        BUTTON_HEIGHT, 28.0,
+        "the value the layout of the bar was drawn with"
+    );
+    assert_eq!(BUTTON_WIDTH, 2.0 * bound::size::CONTROL_XL);
+    assert_eq!(STATUS_WIDTH, 5.0 * bound::size::CONTROL_LG);
+    assert_eq!(BAR_HEIGHT, bound::size::CONTROL_LG + 2.0 * bound::space::S1);
+}

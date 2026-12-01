@@ -1,5 +1,5 @@
 //! The controls of the kit, headless (E8.3.1): an element tree golden of every state of every control in both themes, the same
-//! document `meldframe-snap --kit` writes, the properties every control has in every state (a name, a role, a hit area of 24
+//! dump `meldframe-snap --kit` writes, the properties every control has in every state (a name, a role, a hit area of 24
 //! points or more, the dimming of a disabled one) and the live states the runtime drives (hover, press, keyboard focus).
 //!
 //! `MELDFRAME_UPDATE_GOLDEN=1` writes the goldens; the change is then read in the diff.
@@ -20,7 +20,7 @@ fn text(value: &Value) -> String {
     text
 }
 
-/// Every state of the control in both themes as one document: `{theme: {state: dump}}`.
+/// Every state of the control in both themes as one dump: `{theme: {state: dump}}`.
 fn matrix(kind: Kind) -> Value {
     let mut themes = serde_json::Map::new();
     for theme in Theme::ALL {
@@ -223,6 +223,31 @@ fn the_ring_and_the_focus_colour_are_the_tokens() {
         assert_eq!(
             bound::kit(theme).c.border_focus.hex()[..7],
             *Colour::Selection.value(theme)
+        );
+    }
+}
+
+/// A label that is empty or only spaces (text that came from a file, U9) does not stop the view: the control takes the word for
+/// what it is as its name, so it still has one in the accessibility tree.
+#[test]
+fn an_empty_label_never_stops_the_view_and_the_control_is_named_for_what_it_is() {
+    use meldframe_ui_rune::controls::{Button, Field, IconButton, Switch};
+    use rune::{Cx, El, Env, TextEdit};
+    fn page(_: &(), _: &mut Cx<()>) -> El {
+        let k = bound::kit(Theme::Dark);
+        rune::col()
+            .child(Button::new("b", " ").build(&k))
+            .child(IconButton::new("i", "", k.glyph.close).build(&k))
+            .child(Switch::new("s", "\t", false).build(&k))
+            .child(Field::new("f", "", "", &TextEdit::new("")).build(&k))
+    }
+    let mut rt = Runtime::new((), page, (320.0, 240.0), Env::new(true, 1.0));
+    rt.frame(0.0);
+    let tree = rt.accessibility_json().to_string();
+    for name in ["Button", "Icon button", "Switch", "Field"] {
+        assert!(
+            tree.contains(&format!("\"name\":\"{name}\"")),
+            "{name} in {tree}"
         );
     }
 }

@@ -170,17 +170,82 @@ fn a_keystroke_in_a_field_is_the_fields_own_and_a_commit_is_reported_on_return()
     assert_eq!(rt.state.log, ["commit:2405"]);
 }
 
+// The contract of a field (`controls::Field`): a commit is reported when Return is pressed or the field is left and the text in
+// the edit is not the text the app layer shows; Escape puts the app layer's text back, reports a cancel and leaves nothing to
+// commit. So an edit is committed once, a cancel is never followed by a commit, and passing through an untouched field commits
+// nothing. The field keeps no state of its own: the app layer answering the commit is what makes the second one unnecessary.
+
 #[test]
-fn leaving_a_field_commits_and_escape_cancels() {
+fn return_and_then_leaving_the_field_commit_once() {
+    let mut rt = strip();
+    into_field(&mut rt);
+    press(&mut rt, Key::Text("5".into()));
+    press(&mut rt, Key::Enter);
+    tab(&mut rt);
+    assert_eq!(rt.state.log, ["commit:2405"]);
+}
+
+#[test]
+fn leaving_an_edited_field_commits_once_and_the_edit_is_not_committed_again_after_a_return_to_it() {
     let mut rt = strip();
     into_field(&mut rt);
     press(&mut rt, Key::Text("7".into()));
     tab(&mut rt);
     assert_eq!(rt.state.log, ["commit:2407"], "leaving the field commits");
+    // Round to the field again (the last button, the first, the switch, the field) and out: nothing more is committed.
+    for _ in 0..3 {
+        tab(&mut rt);
+    }
+    assert_eq!(focused(&rt).as_deref(), Some("input"));
+    tab(&mut rt);
+    assert_eq!(rt.state.log, ["commit:2407"]);
+}
+
+#[test]
+fn escape_puts_the_text_back_reports_a_cancel_and_leaving_afterwards_commits_nothing() {
     let mut rt = strip();
     into_field(&mut rt);
+    press(&mut rt, Key::Text("7".into()));
     press(&mut rt, Key::Escape);
+    assert_eq!(rt.state.edit.text, "240", "the app layer's text is back");
     assert_eq!(rt.state.log, ["cancel"]);
+    tab(&mut rt);
+    assert_eq!(
+        rt.state.log,
+        ["cancel"],
+        "a cancel is not followed by a commit"
+    );
+}
+
+#[test]
+fn passing_through_an_untouched_field_and_pressing_return_in_it_commit_nothing() {
+    let mut rt = strip();
+    into_field(&mut rt);
+    press(&mut rt, Key::Enter);
+    tab(&mut rt);
+    assert!(rt.state.log.is_empty(), "{:?}", rt.state.log);
+}
+
+#[test]
+fn a_text_the_app_layer_refused_is_committed_again_on_leaving_because_the_edit_still_differs() {
+    let mut rt = strip();
+    rt.state.refuse = true;
+    into_field(&mut rt);
+    press(&mut rt, Key::Text("5".into()));
+    press(&mut rt, Key::Enter);
+    tab(&mut rt);
+    assert_eq!(rt.state.log, ["commit:2405", "commit:2405"]);
+}
+
+#[test]
+fn return_and_space_press_an_icon_button_too() {
+    for key in [Key::Text(" ".into()), Key::Enter] {
+        let mut rt = runtime(Gallery::new(Kind::Icon, Six::Default, Theme::Dark));
+        tab(&mut rt);
+        assert_eq!(focused(&rt).as_deref(), Some("subject"));
+        press(&mut rt, key);
+        assert_eq!(rt.state.log, ["press:subject"]);
+    }
 }
 
 #[test]
