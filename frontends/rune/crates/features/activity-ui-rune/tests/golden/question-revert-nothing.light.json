@@ -1012,7 +1012,7 @@
     },
     {
       "border": "#2563ebff",
-      "description": null,
+      "description": "Shown on the canvas",
       "fill": "#dbeafeff",
       "focusable": false,
       "inert": true,

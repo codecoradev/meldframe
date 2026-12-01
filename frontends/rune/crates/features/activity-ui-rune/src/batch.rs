@@ -86,6 +86,11 @@ pub(crate) fn card<S: 'static>(
         } else {
             c(Colour::Field)
         });
+    if selected {
+        // The web copy sets `aria-current` on it; Rune has no such state, so the card says it in words: the border and the fill are
+        // not the only mark.
+        card = card.description("Shown on the canvas");
+    }
     card = card.child(
         row()
             .w_full()
