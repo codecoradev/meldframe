@@ -289,7 +289,7 @@ fn too_large() -> LiveRt {
 }
 
 /// A copy or a save of a dialog that has no file asks nothing of the platform and says nothing: the disabled buttons are not the only
-/// guard, because an agent's change can make the file too large between the last draw and the press (the request is made with the
+/// check, because an agent's change can make the file too large between the last draw and the press (the request is made with the
 /// dialog the app layer holds now).
 #[test]
 fn a_copy_or_a_save_of_a_dialog_with_an_error_asks_nothing_of_the_platform_and_says_nothing() {
@@ -304,7 +304,7 @@ fn a_copy_or_a_save_of_a_dialog_with_an_error_asks_nothing_of_the_platform_and_s
     assert!(copied(&rt).is_empty(), "nothing reached the clipboard");
     assert!(saved(&rt).is_empty(), "nothing reached the file dialog");
     assert_eq!(said(&rt), None);
-    // The same holds for the stylesheet shown, and the guard does not stop a dialog that has a file.
+    // The same holds for the stylesheet shown, and the check does not stop a dialog that has a file.
     send(&mut rt, Out::Shown(Shown::Css));
     send(&mut rt, Out::Copy);
     send(&mut rt, Out::Save);
