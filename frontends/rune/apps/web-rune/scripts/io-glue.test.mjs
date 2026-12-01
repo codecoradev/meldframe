@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, test } from 'node:test';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const { save, copyText, copyImage } = await import(join(here, '..', '..', '..', 'crates', 'os', 'meldframe-browser-io', 'js', 'io.js'));
+const { save, copyText, copyImage, read } = await import(join(here, '..', '..', '..', 'crates', 'os', 'meldframe-browser-io', 'js', 'io.js'));
 
 const saved = {};
 let page;
@@ -90,5 +90,21 @@ describe('the clipboard', () => {
     test('a refusal of the browser is the promise\'s, not swallowed', async () => {
         globalThis.navigator.clipboard.writeText = () => Promise.reject(new Error('not allowed'));
         await assert.rejects(copyText('x'), /not allowed/);
+    });
+});
+
+describe('read', () => {
+    test('asks for at most one byte past the limit, whatever size the file says it has', async () => {
+        const asked = [];
+        const file = { size: 3, slice: (from, to) => (asked.push([from, to]), new Blob([new Uint8Array(100)]).slice(from, to)) };
+        const buffer = await read(file, 10);
+        assert.deepEqual(asked, [[0, 11]]);
+        assert.equal(buffer.byteLength, 11, 'a file over the limit comes back one byte over it, which is how it is seen to be');
+    });
+
+    test('hands back all of a file that is under the limit, and the browser\'s refusal is the promise\'s', async () => {
+        assert.equal((await read(new Blob([new Uint8Array(4)]), 10)).byteLength, 4);
+        const broken = { slice: () => ({ arrayBuffer: () => Promise.reject(new Error('unreadable')) }) };
+        await assert.rejects(read(broken, 10), /unreadable/);
     });
 });
