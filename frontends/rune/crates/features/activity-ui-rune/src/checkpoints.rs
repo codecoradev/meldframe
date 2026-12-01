@@ -1,4 +1,6 @@
-//! The checkpoints of this window, newest first, each with Restore. A checkpoint is the file as the server confirmed it after change
+//! The checkpoints of this window, newest first, each with Restore.
+//!
+//! A checkpoint is the file as the server confirmed it after change
 //! `seq`; a restore adds new changes at the end of the log and never rewrites it. Restore asks the question first (the app layer holds
 //! it, `AppState::confirm`), and the question is the dialog of the panel.
 

@@ -1,6 +1,7 @@
-//! The question the app layer holds before a Revert or a Restore (`AppState::confirm`), drawn as the kit's Dialog: a modal surface over
-//! a scrim with the words and two buttons, Revert (or Restore) and Cancel, and the focus on Cancel, the safe one, when it opens. The
-//! focus rules are the kit's (`meldframe-ui-rune` `tests/focus.rs`): Tab and Shift+Tab cycle over the dialog's controls and the page under
+//! The question the app layer holds before a Revert or a Restore (`AppState::confirm`), drawn as the kit's Dialog.
+//!
+//! It is a modal surface over a scrim with the words and two buttons, Revert (or Restore) and Cancel, and the focus on Cancel, the safe
+//! one, when it opens. The focus rules are the kit's (`meldframe-ui-rune` `tests/focus.rs`): Tab and Shift+Tab cycle over the dialog's controls and the page under
 //! it takes neither focus nor press, Escape and a press on the scrim ask for the close (`Action::Activity` `Cancel`), and the focus goes back
 //! to the control that had it when the dialog opened (Revert of the batch, Restore of the checkpoint). A batch whose revert would change
 //! nothing (`in_effect` false) has the words and a Close button only.

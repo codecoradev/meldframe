@@ -1,6 +1,7 @@
-//! The words of the panel and the small rules that join and word what `AppState::activity` says: a lane's line, a batch's heading
-//! and status, the summary, the clock, the review state in words, the checkpoint names, why Create cannot be used, and what the
-//! last refusal, revert or restore says. Pure, and no rule of the product: the lanes, their order, the counts and which row may be
+//! The words of the panel and the small rules that join and word what `AppState::activity` says.
+//!
+//! They are a lane's line, a batch's heading and status, the summary, the clock, the review state in words, the checkpoint names, why
+//! Create cannot be used, and what the last refusal, revert or restore says. Pure, and no rule of the product: the lanes, their order, the counts and which row may be
 //! reverted are the app layer's (ADR-0021). The words are the web copy's (`packages/web-activity/src/view.ts`), which stays as it is
 //! until E8.6, so a change of one is a change of the other, except for one line: [`create_why_not`] says "You may not make
 //! checkpoints in this file." where the web copy says "This account may not ...", because `account` is a word `GLOSSARY.md` avoids.

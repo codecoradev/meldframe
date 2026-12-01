@@ -1,6 +1,7 @@
-//! The status line of the panel: what the last refusal, revert or restore says, in the web copy's words (`packages/web-activity/src/view.ts`),
-//! and which words a code gets by what the person asked for last (`forbidden` means one thing for a review and another for a checkpoint).
-//! Pure, and no rule of the product: whether a request was refused is the app layer's (`Event::Refused`). A code with no words here is
+//! The status line of the panel: what the last refusal, revert or restore says, and which words a code gets by what the person asked for last.
+//!
+//! The words are the web copy's (`packages/web-activity/src/view.ts`); `forbidden` means one thing for a review and another for a
+//! checkpoint. Pure, and no rule of the product: whether a request was refused is the app layer's (`Event::Refused`). A code with no words here is
 //! left to the page's toast: the panel never prints a raw code.
 
 use crate::words::plural;
