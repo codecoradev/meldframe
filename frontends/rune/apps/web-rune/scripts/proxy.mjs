@@ -14,7 +14,8 @@
 // standard web client (`packages/web-tools/src/proxy-guard.ts`) hold here too:
 //  - only the page's own request is forwarded: its loopback address as Host, `Sec-Fetch-Site` same-origin or none, the page as
 //    `Origin` when there is one, and always one on a WebSocket (a browser sends it; a script that does not is not the page);
-//  - a write must be `application/json`, which a cross-site form cannot send (415 otherwise);
+//  - a write must be `application/json`, which a cross-site form cannot send, or the upload of an image (`POST /v1/assets` with the
+//    raw bytes: 415 otherwise);
 //  - the headers that say where a request came from (`X-Forwarded-*`, `Forwarded`, `X-Real-IP`) and the marker of an answer this
 //    proxy made up are the proxy's to say: the page's are dropped, and so is the marker on the server's answer;
 //  - a server that stays silent for 14 s gets a 504, one that is not there a 502, both with the marker (a lost connection, not
@@ -88,6 +89,20 @@ export function isPagesOwn(headers, port, upgrade = false) {
  */
 export function isJsonWrite(method, contentType) {
     return method === 'GET' || method === 'HEAD' || String(contentType ?? '').toLowerCase().startsWith('application/json');
+}
+
+/** The types an upload of an image may say it has: the page sends bytes, and the server tells the type from them. */
+const UPLOAD_TYPES = new Set(['application/octet-stream', 'image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+
+/**
+ * Whether a write may be forwarded: JSON, or the one route that takes the raw bytes of an image (`POST /v1/assets`, and no other
+ * path or verb) with one of the types of an upload. A cross-site form cannot send either type, and a cross-site `fetch` with one
+ * of them needs a preflight that the proxy never answers.
+ */
+export function isAllowedWrite(method, url, contentType) {
+    if (isJsonWrite(method, contentType)) return true;
+    const path = String(url).split('?')[0];
+    return method === 'POST' && path === '/v1/assets' && UPLOAD_TYPES.has(String(contentType ?? '').split(';')[0].trim().toLowerCase());
 }
 
 /** Say that the server did not answer, in a way the page can tell from a refusal: 504 for a silence, 502 for a server that is not there. */
@@ -222,7 +237,7 @@ export function start({ dir, port = 0, server, token, timeoutMs = UPSTREAM_TIMEO
     const app = createServer((req, res) => {
         if (!req.url.startsWith('/v1/')) files(req, res);
         else if (!isPagesOwn(req.headers, app.address().port)) res.writeHead(403).end();
-        else if (!isJsonWrite(req.method, req.headers['content-type'])) res.writeHead(415).end();
+        else if (!isAllowedWrite(req.method, req.url, req.headers['content-type'])) res.writeHead(415).end();
         else forward(req, res, target, token, timeoutMs);
     });
     app.on('upgrade', (req, socket, head) => {
