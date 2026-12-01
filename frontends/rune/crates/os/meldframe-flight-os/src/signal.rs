@@ -33,6 +33,7 @@ pub enum SignalError {
 pub struct SignalGuard(());
 
 impl SignalGuard {
+    #[cfg_attr(not(unix), allow(dead_code))]
     pub(crate) fn new() -> Self {
         SignalGuard(())
     }
