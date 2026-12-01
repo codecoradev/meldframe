@@ -77,8 +77,8 @@ fn focus(state: &State, focused: Option<&str>) -> KeyFocus {
 ///
 /// Answered is `Event::KeyHandled`, the app layer's own word for "the key was the editor's", and not "some event was raised": a
 /// key can make an action that raises another event and moves nothing (an arrow that the file refuses raises `Event::Refused`), and
-/// that key is left to whatever else answers it. `a_key_the_app_layer_refused_is_not_answered_so_the_window_does_not_consume_it`
-/// (`tests/keys.rs`) holds that.
+/// that key is left to whatever else answers it. `the_window_consumes_a_key_only_when_the_app_layer_marked_it_as_the_editors`
+/// (`tests/keys.rs`, which calls this function) holds that.
 pub fn on_key(state: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
     let focus = focus(state, tx.focused());
     match input(
@@ -95,7 +95,7 @@ pub fn on_key(state: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
 
 impl State {
     /// Send a key to the app layer and say whether it answered: `Event::KeyHandled` was raised for it.
-    pub fn apply_key(&mut self, input: KeyInput) -> bool {
+    pub(crate) fn apply_key(&mut self, input: KeyInput) -> bool {
         let before = self.app().state().overlay;
         let effects = self.app.dispatch(Action::Key { input });
         self.settle(effects, before)
