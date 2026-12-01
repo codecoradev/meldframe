@@ -8,7 +8,7 @@
 use crate::State;
 use command_ui_rune::{Handlers, Palette, Sheet};
 use meldframe_app::keys::sheet::sheet;
-use meldframe_app::{Action, Effect, Overlay, OverlayOp, PaletteRan};
+use meldframe_app::{Action, Effect, Event, Overlay, OverlayOp, PaletteRan};
 use meldframe_camera::visible_world_rect;
 use meldframe_ui_rune::controls::Kit;
 use rune::{El, TextEdit};
@@ -69,13 +69,13 @@ impl State {
     }
 
     /// What follows an action or an entry of the palette: the events are taken, the effects go to the transport (or wait in the outbox
-    /// of a state with none), and the view state of the palette is forgotten when the overlay changed. True when an event was raised.
-    pub(crate) fn settle(&mut self, effects: Vec<Effect>, before: Option<Overlay>) -> bool {
-        let changed = !self.app.take_events().is_empty();
+    /// of a state with none), and the view state of the palette is forgotten when the overlay changed. The events it took are returned.
+    pub(crate) fn settle(&mut self, effects: Vec<Effect>, before: Option<Overlay>) -> Vec<Event> {
+        let events = self.app.take_events();
         self.route(effects);
         if self.app.state().overlay != before {
             self.palette = PaletteView::default();
         }
-        changed
+        events
     }
 }

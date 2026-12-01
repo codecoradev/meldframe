@@ -406,3 +406,44 @@ fn the_focus_decides_which_keys_are_the_editors_a_control_keeps_enter_and_a_card
         "a plain key stays with the card"
     );
 }
+
+#[test]
+fn a_key_the_app_layer_refused_is_not_answered_so_the_window_does_not_consume_it() {
+    // The window consumes a key when the app layer says it was the editor's (`Event::KeyHandled`), not when it merely raised an event:
+    // an arrow that the file refuses (a step past the limit of a coordinate) raises `Event::Refused` and moves nothing, so it goes
+    // on to whatever else answers it, as an arrow that moves nothing does.
+    let edge: Vec<Node> = serde_json::from_value(json!([
+        {"id": "f1", "type": "frame", "x": 0, "y": 0, "w": 400, "h": 300},
+        {"id": "far", "type": "rect", "parentId": "f1", "x": 1000000, "y": 20, "w": 50, "h": 40},
+        {"id": "r1", "type": "rect", "parentId": "f1", "x": 20, "y": 20, "w": 50, "h": 40}
+    ]))
+    .expect("the nodes parse");
+    let right = |state: &mut State, id: &str| {
+        state.act(Action::Select {
+            ids: vec![id.to_owned()],
+        });
+        let input = KeyInput {
+            key: "ArrowRight".into(),
+            code: "ArrowRight".into(),
+            modifiers: Modifiers::default(),
+            repeat: false,
+            composing: false,
+            focus: KeyFocus::Page,
+        };
+        let dump = |s: &State| serde_json::to_value(s.app().nodes()).unwrap();
+        let before = dump(state);
+        let answered = state.apply_key(input);
+        (answered, dump(state) != before)
+    };
+    let mut state = State::with_nodes(edge, true);
+    assert_eq!(
+        right(&mut state, "r1"),
+        (true, true),
+        "an arrow that moves the selection is answered"
+    );
+    assert_eq!(
+        right(&mut state, "far"),
+        (false, false),
+        "an arrow the file refuses moves nothing and is not answered"
+    );
+}

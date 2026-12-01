@@ -147,7 +147,7 @@ impl State {
     pub fn apply(&mut self, action: Action) -> bool {
         let before = self.app.state().overlay;
         let effects = self.app.dispatch(action);
-        self.settle(effects, before)
+        !self.settle(effects, before).is_empty()
     }
 
     /// Hand the effects of the app to the half of this target; a state with none keeps them in its outbox.
