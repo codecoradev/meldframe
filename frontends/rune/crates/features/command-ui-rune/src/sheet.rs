@@ -7,10 +7,11 @@
 //! rules of `tests/focus.rs` of `meldframe-ui-rune`), which makes the page under it inert while it is open, and `?` closes it as
 //! Escape does.
 
+use crate::chip::chip;
 use meldframe_app::keys::sheet::SheetGroup;
 use meldframe_ui_rune::bound::{self, Colour as C, HAIRLINE, colour, radius, size, space};
 use meldframe_ui_rune::controls::{IconButton, Kit};
-use rune::{El, Key, KeyEvent, ScrollSpec, Tx, col, el, row, text};
+use rune::{El, Key, KeyEvent, ScrollSpec, Tx, col, row, text};
 use rune_kit::ControlSize;
 
 /// The sheet of `groups`.
@@ -134,21 +135,4 @@ impl<'a> Sheet<'a> {
                 .child(panel),
         );
     }
-}
-
-/// One key as a chip: the field fill, a hairline `menu-border` edge, mono caption text.
-fn chip(c: &impl Fn(C) -> rune::Color, key: &str) -> El {
-    el().key(format!("key-{key}"))
-        .px(space::S1)
-        .radius(radius::XS)
-        .fill(c(C::Field))
-        .border(HAIRLINE, c(C::MenuBorder))
-        .child(
-            text(key.to_owned())
-                .font(
-                    bound::text_style(bound::font_size::CAPTION, bound::font_weight::REGULAR)
-                        .family(bound::font_family(true)),
-                )
-                .color(c(C::TextMuted)),
-        )
 }
