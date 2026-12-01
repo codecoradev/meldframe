@@ -1,9 +1,11 @@
 //! The web adapters: the Rust side of `js/io.js`. Each call checks what it can in Rust and then makes one call into the glue,
 //! straight from the call it was given, so a clipboard write is made in the person's input callback and not after an await.
 
+use crate::intake::{MAX_UPLOAD_BYTES, Refusal, check_read};
 use crate::traits::{Clipboard, Download, IoError, save_check};
-use js_sys::Promise;
+use js_sys::{Promise, Uint8Array};
 use wasm_bindgen::prelude::*;
+use wasm_bindgen_futures::JsFuture;
 
 #[wasm_bindgen(module = "/js/io.js")]
 extern "C" {
@@ -13,6 +15,20 @@ extern "C" {
     fn copy_text(text: &str) -> Result<Promise, JsValue>;
     #[wasm_bindgen(catch, js_name = copyImage)]
     fn copy_image(bytes: &[u8], mime: &str) -> Result<Promise, JsValue>;
+    #[wasm_bindgen(catch, js_name = read)]
+    fn read_file(file: &JsValue, limit: f64) -> Result<Promise, JsValue>;
+}
+
+/// The bytes of a `File` or `Blob`, at most one past [`MAX_UPLOAD_BYTES`] of them read, and counted when they are in hand: the
+/// size the page gives for the file is not looked at, so a file that says it is small and is not is seen to be large.
+pub async fn read_bounded(file: &JsValue) -> Result<Vec<u8>, Refusal> {
+    let promise = read_file(file, MAX_UPLOAD_BYTES as f64).map_err(|_| Refusal::Unreadable)?;
+    let buffer = JsFuture::from(promise)
+        .await
+        .map_err(|_| Refusal::Unreadable)?;
+    let bytes = Uint8Array::new(&buffer);
+    check_read(bytes.length() as usize)?;
+    Ok(bytes.to_vec())
 }
 
 /// Saves through a Blob and a click on a link with `download`.
