@@ -86,7 +86,7 @@ pub(crate) fn list<S: 'static>(
                         ),
                 );
             }
-            section = section.child(variable_row(kit, host, ui, c, v));
+            section = section.child(variable_row(kit, host, ui, c, v, view.target));
         }
         if let Some(more) = more_line(c) {
             section = section.child(note(more, keys::collection("var-more", &c.id)));

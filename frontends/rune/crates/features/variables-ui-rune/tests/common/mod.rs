@@ -59,6 +59,7 @@ fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
                     .panel_override
                     .as_ref()
                     .unwrap_or(&s.app.state().variables),
+                ..View::of(s.app.state())
             },
         ));
     controls::mount(cx, &kit, page, Vec::new())
@@ -286,4 +287,11 @@ pub fn a11y(rt: &Rt, key: &str) -> Value {
     }
     find(&rt.accessibility_json(), key)
         .unwrap_or_else(|| panic!("no accessibility node keyed {key}"))
+}
+
+/// Whether the accessibility tree says the control keyed `key` has `state` (`checked`, `pressed`, `disabled`).
+pub fn has_state(rt: &Rt, key: &str, state: &str) -> bool {
+    a11y(rt, key)["states"]
+        .as_array()
+        .is_some_and(|s| s.iter().any(|v| v == state))
 }

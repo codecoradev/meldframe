@@ -12,13 +12,14 @@ use meldframe_ui_rune::words::name_of;
 use rune::{El, col, row, text};
 use std::rc::Rc;
 
-/// The row of `v`, a variable of collection `c`.
+/// The row of `v`, a variable of collection `c`. `target` is the one selected node, which the bind buttons act on.
 pub(crate) fn variable_row<S: 'static>(
     kit: &Kit,
     host: &Host<S>,
     ui: &PanelUi,
     c: &CollectionRow,
     v: &VariableRow,
+    target: Option<&str>,
 ) -> El {
     let theme = if kit.dark { Theme::Dark } else { Theme::Light };
     let ink = |role| colour(theme, role);
@@ -80,12 +81,16 @@ pub(crate) fn variable_row<S: 'static>(
             .min_w(0.0),
         );
     }
-    col()
+    let mut out = col()
         .key(keys::variable("var", &v.id))
         .role("group")
         .label(name.clone())
         .description(use_words(v.used_by))
         .w_full()
         .gap(space::S1)
-        .child(head)
+        .child(head);
+    if let Some(binds) = crate::binds::group(kit, host, target, v) {
+        out = out.child(binds);
+    }
+    out
 }

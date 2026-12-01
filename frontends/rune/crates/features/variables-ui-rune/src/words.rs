@@ -4,7 +4,7 @@
 //! The rules behind them (what matches a search, what is listed, which field a variable fits) are the app layer's: they arrive as data
 //! and this words them.
 
-use meldframe_app_model::{CollectionRow, ModeValue, VariablesPanel};
+use meldframe_app_model::{BindField, CollectionRow, ModeValue, VariablesPanel};
 use meldframe_protocol::VarType;
 use meldframe_ui_rune::words::{name_of, plural};
 
@@ -15,6 +15,18 @@ pub fn type_label(kind: VarType) -> &'static str {
         VarType::Number => "Number",
     }
 }
+
+/// The word on the button of a field a variable can be bound to.
+pub fn field_label(field: BindField) -> &'static str {
+    match field {
+        BindField::Fill => "Fill",
+        BindField::Radius => "Radius",
+        BindField::Opacity => "Opacity",
+    }
+}
+
+/// The hint under the mode switches.
+pub const MODE_HINT: &str = "Switch mode to edit its values.";
 
 /// How many variables match the search, of how many there are: `3 of 12`.
 pub fn count_line(p: &VariablesPanel) -> String {

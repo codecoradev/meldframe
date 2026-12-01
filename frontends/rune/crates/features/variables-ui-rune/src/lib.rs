@@ -12,6 +12,10 @@
 //! - A value is sent as typed, as `Action::Typed` with `TypedText::VariableValue`, when Return is pressed or the field is left, and
 //!   only when it differs from what the app layer shows; the panel parses nothing. A text the app layer refuses leaves the old text in
 //!   the field, and Escape puts it back too.
+//! - A mode is chosen with the kit's segmented control, one for each collection that has more than one mode, as `Action::SetMode`.
+//! - The buttons under a row bind its variable to a field of the one selected node: Fill for a colour, Radius and Opacity for a number
+//!   (the app layer lists the fields the node takes, none for no node or several), as `Action::BindProperty`; one that is on lets it go.
+//!   The bind picker of a field is the Properties panel's, not drawn here.
 //! - The three buttons send `Action::Manage` with `ManageOp::Open`, `Action::OpenVariablesImport` and `Action::OpenVariablesExport`.
 //!   The three dialogs are the app layer's state (`manage.open`, `variables_io`); the editor draws them in the layer above the page, so
 //!   that they stay when this panel goes.
@@ -32,11 +36,15 @@
 //! - A value that is an alias is shown as an arrow and the name of its target in the same field; the web draws the field with
 //!   a bound look, which the kit's `Field` has no state for.
 //! - A colour whose text is not one the swatch can draw (`controls::drawable`) shows no swatch, as the web's.
+//! - The bind buttons are always shown under the row of a variable when a node is selected; the web's appear over the name on hover or
+//!   focus. They are the kit's small toggle buttons.
 //! - How many times a variable is used is the accessible description of its row (`used 2`, `unused`), where the web has a tooltip.
 
+mod binds;
 mod field;
 mod list;
 mod look;
+mod modes;
 mod panel;
 mod row;
 mod ui;

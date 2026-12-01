@@ -16,12 +16,18 @@ use std::rc::Rc;
 pub struct View<'a> {
     /// The panel the app layer built: empty while the panel is closed.
     pub panel: &'a VariablesPanel,
+    /// The one selected node, which the bind buttons act on; none for no selection or several.
+    pub target: Option<&'a str>,
 }
 
 impl<'a> View<'a> {
     pub fn of(state: &'a AppState) -> View<'a> {
         View {
             panel: &state.variables,
+            target: match state.selection.as_slice() {
+                [id] => Some(id),
+                _ => None,
+            },
         }
     }
 }
@@ -130,6 +136,9 @@ pub fn variables_panel<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi, view
                     Action::OpenVariablesExport {},
                 )),
         );
+    for m in crate::modes::switches(kit, host, p, &ink) {
+        out = out.child(m);
+    }
     out = out.child(crate::list::list(kit, host, ui, view, &ink));
     if let Some(words) = crate::list::truncated(p, &ink) {
         out = out.child(words);
