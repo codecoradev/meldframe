@@ -107,5 +107,30 @@ pub fn states(theme: Theme) -> Vec<(String, Rt)> {
     }
     add("manage-removal", removal);
     add("manage", manage);
+    // The Import variables dialog: empty, imported with a report, and refused for more than 50 variables.
+    add("import-empty", import_open(theme, None));
+    add(
+        "import-imported",
+        import_open(
+            theme,
+            Some(concat!(":root { --brand-500: #", "112233; --font: Inter; }").into()),
+        ),
+    );
+    let many: String = (0..51).map(|i| format!("--v{i}: {i}px; ")).collect();
+    add(
+        "import-refused",
+        import_open(theme, Some(format!(":root {{ {many} }}"))),
+    );
     out
+}
+
+/// The Import variables dialog open over the panel, with `text` imported when there is one.
+fn import_open(theme: Theme, text: Option<String>) -> Rt {
+    let mut rt = window_with(nodes(FILE), Vec::new(), &[], theme);
+    widen(&mut rt);
+    act(&mut rt, Action::OpenVariablesImport {});
+    if let Some(text) = text {
+        act(&mut rt, Action::ImportVariables { text });
+    }
+    rt
 }

@@ -9,7 +9,7 @@ use meldframe_ui_rune::bound::{Colour, Theme, colour, shared_kit, size, space};
 use meldframe_ui_rune::controls;
 use rune::{Cx, El, ElementInfo, Env, Key, KeyEvent, Mods, Runtime, col};
 use serde_json::{Value, json};
-use variables_ui_rune::{Host, Out, PanelUi, View, manage_dialog, variables_panel};
+use variables_ui_rune::{Host, Out, PanelUi, View, import_dialog, manage_dialog, variables_panel};
 
 pub mod states;
 
@@ -57,6 +57,7 @@ fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
         ..View::of(s.app.state())
     };
     manage_dialog(&kit, &host, &s.ui, view, &mut layer);
+    import_dialog(&kit, &host, &s.ui, view, &mut layer);
     let page = col()
         .w_full()
         .fill(colour(s.theme, Colour::Surface))

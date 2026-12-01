@@ -62,6 +62,8 @@
 mod binds;
 mod field;
 mod fields;
+mod import;
+mod import_state;
 mod import_words;
 mod list;
 mod look;
@@ -82,6 +84,7 @@ mod words;
 #[doc(hidden)]
 pub mod keys;
 
+pub use import::import_dialog;
 pub use import_words::*;
 pub use manage::manage_dialog;
 pub use manage_rename_words::*;

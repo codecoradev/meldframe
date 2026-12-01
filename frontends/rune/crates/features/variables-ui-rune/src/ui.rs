@@ -5,6 +5,7 @@
 //! shell's `TextEdit` of the kit's `Field`); the host calls [`PanelUi::sync`] with the app state after every change of the app layer, so
 //! a value that changed elsewhere (another actor, an undo, a refused text) shows in the field.
 
+use crate::import_state::ImportUi;
 use meldframe_app_model::{Action, AppState};
 use meldframe_protocol::VarType;
 use rune::TextEdit;
@@ -69,6 +70,8 @@ pub struct PanelUi {
     kind: Option<VarType>,
     /// For each collection, the mode the next mode of it copies the values of (none: the default one).
     copy_from: BTreeMap<String, String>,
+    /// The text of the Import variables dialog.
+    pub(crate) import: ImportUi,
 }
 
 impl PanelUi {
@@ -80,6 +83,7 @@ impl PanelUi {
     /// is dropped. The fields are the search and the value of each listed variable in the mode its collection is on.
     pub fn sync(&mut self, state: &AppState) {
         self.apply(crate::fields::fields(state));
+        self.import.sync(&state.variables_io);
     }
 
     /// Take `fields` (the key and the text the app layer shows for each) as the fields of the panel.

@@ -66,8 +66,10 @@ fn the_header_buttons_open_the_manage_view_and_the_two_dialogs_by_app_state() {
     click(&mut rt, "var-import");
     assert_eq!(sent_json(&rt)[2], json!({"type": "openVariablesImport"}));
     assert!(rt.state.app.state().variables_io.import_open);
+    // The Import variables dialog covers the page too: close it as its Close button does.
+    act(&mut rt, meldframe_app::Action::CloseVariablesImport {});
     click(&mut rt, "var-export");
-    assert_eq!(sent_json(&rt)[3], json!({"type": "openVariablesExport"}));
+    assert_eq!(sent_json(&rt)[4], json!({"type": "openVariablesExport"}));
     assert!(rt.state.app.state().variables_io.export.is_some());
     for (key, name) in [
         ("var-manage", "Manage"),
