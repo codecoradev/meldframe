@@ -2,6 +2,9 @@
 //! the same bytes, and the dump is the golden of that state. A golden is the element tree and the state of the app layer after
 //! the steps of the state; `MELDFRAME_UPDATE_GOLDEN=1` writes them and the diff of the pull request says what changed.
 //!
+//! The states of the Layers panel in the left card are the rows with a selection, with a folded node, with other actors' changes, of
+//! an empty file and of the hostile names of `hostile-names-e2e.mjs` (U9).
+//!
 //! The states are the layout at 1440 by 900 and 1280 by 800, the Activity tab (the wider right card), the Layers card folded by
 //! Option+1, both cards folded by Option+1 and Option+2, and a tool chosen by a press. They are headless on Linux: no window of
 //! the platform and no GPU are involved.
@@ -12,7 +15,7 @@ use std::process::Command;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// Every state of the editor root, in the order of the golden files.
-const STATES: [&str; 7] = [
+const STATES: [&str; 12] = [
     "editor",
     "editor_1280",
     "editor_activity",
@@ -20,6 +23,11 @@ const STATES: [&str; 7] = [
     "editor_folded_left",
     "editor_folded",
     "editor_tool",
+    "editor_layers_selected",
+    "editor_layers_folded",
+    "editor_layers_actors",
+    "editor_layers_empty",
+    "editor_layers_hostile",
 ];
 
 /// A directory of this call's own: the tests of a file run in parallel and may dump the same state at the same time.
@@ -167,4 +175,77 @@ fn a_press_on_a_tool_changes_the_tool_in_the_dump() {
     let d = dump("editor_tool");
     assert_eq!(d["app"]["tool"], "rectangle");
     assert_eq!(d["steps"], 1);
+}
+
+/// What a screen must never show: the controls and the bidirectional and zero-width characters of the hostile names.
+fn hidden(s: &str) -> bool {
+    s.chars().any(|c| {
+        matches!(c,
+            '\u{00ad}' | '\u{200b}'..='\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2060}'..='\u{206f}'
+            | '\u{2800}' | '\u{3164}' | '\u{feff}')
+            || c.is_control()
+    })
+}
+
+fn text(d: &Value, key: &str) -> Option<String> {
+    element(d, key)?["text"].as_str().map(str::to_owned)
+}
+
+#[test]
+fn the_layers_panel_shows_the_rows_of_the_app_layer_in_the_left_card() {
+    let d = dump("editor");
+    let card = rect(&d, "layers-card");
+    let list = rect(&d, "layer-list");
+    // The rows are inside the card, under its header, and one of them is the front node of the page.
+    assert!(list[0] >= card[0] && list[0] + list[2] <= card[0] + card[2]);
+    assert!(list[1] >= card[1] + 52.0);
+    assert_eq!(text(&d, "name-root").as_deref(), Some("Page"));
+    assert_eq!(text(&d, "name-r1").as_deref(), Some("Box"));
+    let d = dump("editor_layers_empty");
+    assert_eq!(
+        text(&d, "layers-empty").as_deref(),
+        Some("Nothing here yet.")
+    );
+}
+
+#[test]
+fn a_press_on_a_row_and_on_a_disclosure_change_the_app_state_in_the_dump() {
+    let d = dump("editor_layers_selected");
+    assert_eq!(d["app"]["selection"], serde_json::json!(["r1"]));
+    let d = dump("editor_layers_folded");
+    assert_eq!(d["app"]["panels"]["collapsed"], serde_json::json!(["f1"]));
+    assert!(element(&d, "layer-f1").is_some() && element(&d, "layer-r1").is_none());
+    assert!(d["app"]["selection"].as_array().unwrap().is_empty());
+}
+
+#[test]
+fn the_actors_of_the_rows_are_named_and_your_own_change_has_no_label() {
+    let d = dump("editor_layers_actors");
+    assert_eq!(text(&d, "actor-name-r1").as_deref(), Some("claude"));
+    assert_eq!(text(&d, "actor-name-f1").as_deref(), Some("dev"));
+    assert!(
+        element(&d, "actor-r2").is_none(),
+        "user:desktop is this window"
+    );
+}
+
+#[test]
+fn hostile_names_reach_the_tree_clean() {
+    let d = dump("editor_layers_hostile");
+    assert_eq!(text(&d, "name-hero").as_deref(), Some("Hero x"));
+    assert_eq!(text(&d, "name-title").as_deref(), Some("Title x"));
+    assert_eq!(text(&d, "name-blank").as_deref(), Some("(no name)"));
+    assert_eq!(text(&d, "actor-name-hero").as_deref(), Some("\u{1F300}x"));
+    for e in d["elements"].as_array().unwrap() {
+        for field in ["text", "label"] {
+            if let Some(s) = e[field].as_str() {
+                assert!(
+                    !hidden(s),
+                    "{:?} of {:?} holds a hidden character",
+                    s,
+                    e["key"]
+                );
+            }
+        }
+    }
 }
