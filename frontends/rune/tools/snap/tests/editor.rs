@@ -236,6 +236,15 @@ fn hostile_names_reach_the_tree_clean() {
     assert_eq!(text(&d, "name-title").as_deref(), Some("Title x"));
     assert_eq!(text(&d, "name-blank").as_deref(), Some("(no name)"));
     assert_eq!(text(&d, "actor-name-hero").as_deref(), Some("\u{1F300}x"));
+    // A name of 256 characters is cut by its style: it ends inside its button, which ends inside the card.
+    assert_eq!(text(&d, "name-long").map(|t| t.chars().count()), Some(256));
+    let (name, pick, card) = (
+        rect(&d, "name-long"),
+        rect(&d, "pick-long"),
+        rect(&d, "layers-card"),
+    );
+    assert!(name[2] > 0.0 && name[0] + name[2] <= pick[0] + pick[2] + 0.01);
+    assert!(pick[0] + pick[2] <= card[0] + card[2]);
     for e in d["elements"].as_array().unwrap() {
         for field in ["text", "label"] {
             if let Some(s) = e[field].as_str() {
@@ -247,5 +256,23 @@ fn hostile_names_reach_the_tree_clean() {
                 );
             }
         }
+    }
+}
+
+#[test]
+fn a_folded_layers_card_still_shows_the_file_name_inside_itself() {
+    for state in ["editor_folded_left", "editor_folded"] {
+        let d = dump(state);
+        let (card, name) = (rect(&d, "top-left-card"), rect(&d, "file-name"));
+        assert!(name[2] > 0.0, "{state}: the name has a width {name:?}");
+        assert!(
+            name[0] >= card[0] && name[0] + name[2] <= card[0] + card[2],
+            "{state}"
+        );
+        assert_eq!(
+            text(&d, "file-name").as_deref(),
+            Some("Untitled"),
+            "{state}"
+        );
     }
 }
