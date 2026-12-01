@@ -191,6 +191,27 @@ fn typing_is_text_it_narrows_the_list_and_runs_no_tool_key() {
     command_k(&mut rt, false);
     let before: AppState = rig::app(&rt).state().clone();
     let sent = rt.state.outbox().len();
+    let ids = |rt: &Runtime<State>, query: &str| -> Vec<String> {
+        rig::app(rt)
+            .palette(query, false)
+            .into_iter()
+            .map(|e| e.id)
+            .collect()
+    };
+    // `?` opens the sheet from the page; typed into the field it is text (with the Shift and the physical Slash a real press has).
+    question_mark(&mut rt);
+    assert_eq!(
+        overlay(&rt),
+        Some(Overlay::Palette),
+        "`?` typed in the field does not open the sheet"
+    );
+    assert!(!exists(&rt, "sheet"), "and no sheet is drawn");
+    assert_ne!(
+        ids(&rt, "?"),
+        ids(&rt, ""),
+        "(a `?` that narrows the list is a `?` the field took)"
+    );
+    assert_eq!(rows(&rt), ids(&rt, "?"), "the field took it as text");
     type_text(&mut rt, "vrt");
     assert_eq!(
         tool(&rt),
@@ -201,12 +222,7 @@ fn typing_is_text_it_narrows_the_list_and_runs_no_tool_key() {
         rig::app(&rt).state() == &before,
         "the app layer was told nothing"
     );
-    let want: Vec<String> = rig::app(&rt)
-        .palette("vrt", false)
-        .into_iter()
-        .map(|e| e.id)
-        .collect();
-    assert_eq!(rows(&rt), want);
+    assert_eq!(rows(&rt), ids(&rt, "?vrt"));
     assert_eq!(
         rt.state.outbox().len(),
         sent,
