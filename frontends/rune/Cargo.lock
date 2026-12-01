@@ -1803,12 +1803,14 @@ name = "meldframe-desktop"
 version = "0.0.0"
 dependencies = [
  "canvas-ui-rune",
+ "editor-layout-rune",
  "meldframe-app",
  "meldframe-camera",
  "meldframe-net",
  "meldframe-net-core",
  "meldframe-net-web",
  "meldframe-protocol",
+ "meldframe-text",
  "meldframe-ui-rune",
  "rune",
  "serde_json",

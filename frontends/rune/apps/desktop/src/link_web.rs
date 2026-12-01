@@ -21,6 +21,7 @@ impl State {
         let app =
             App::new(&config.actor, "web", session(), Vec::new(), 0).expect("an empty file loads");
         State {
+            file: Some(config.file.clone()),
             web_config: Some(config),
             ..State::of(app)
         }
