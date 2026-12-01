@@ -20,38 +20,50 @@
               ],
               "children": [
                 {
-                  "actions": [
-                    "click",
-                    "focus"
-                  ],
                   "bounds": [
-                    16.0,
-                    16.0,
-                    32.0,
-                    32.0
+                    0.0,
+                    0.0,
+                    360.0,
+                    150.0
                   ],
-                  "key": "first",
-                  "name": "Search layers",
-                  "role": "button",
-                  "shortcut": "Super+K"
-                },
-                {
-                  "actions": [
-                    "click",
-                    "focus"
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "key": "first",
+                      "name": "Search layers",
+                      "role": "button",
+                      "shortcut": "Super+K"
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        56.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "key": "second",
+                      "name": "Panels",
+                      "role": "button"
+                    }
                   ],
-                  "bounds": [
-                    56.0,
-                    16.0,
-                    32.0,
-                    32.0
-                  ],
-                  "key": "second",
-                  "name": "Panels",
-                  "role": "button"
+                  "key": "page",
+                  "role": "group"
                 }
               ],
-              "key": "page",
+              "key": "kit-root",
               "role": "group"
             },
             {
@@ -73,6 +85,28 @@
           {
             "border": null,
             "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
             "fill": "#161618ff",
             "focusable": false,
             "inert": false,
@@ -80,8 +114,8 @@
             "key": "page",
             "label": null,
             "opacity": 1.0,
-            "parent": null,
-            "path": "page",
+            "parent": 0,
+            "path": "kit-root/page",
             "radius": 0.0,
             "rect": [
               0.0,
@@ -102,8 +136,8 @@
             "key": null,
             "label": null,
             "opacity": 1.0,
-            "parent": 0,
-            "path": "page/#0",
+            "parent": 1,
+            "path": "kit-root/page/#0",
             "radius": 0.0,
             "rect": [
               16.0,
@@ -124,8 +158,8 @@
             "key": null,
             "label": null,
             "opacity": 1.0,
-            "parent": 1,
-            "path": "page/#0/#0",
+            "parent": 2,
+            "path": "kit-root/page/#0/#0",
             "radius": 0.0,
             "rect": [
               16.0,
@@ -146,8 +180,8 @@
             "key": "first",
             "label": "Search layers",
             "opacity": 1.0,
-            "parent": 2,
-            "path": "page/#0/#0/first",
+            "parent": 3,
+            "path": "kit-root/page/#0/#0/first",
             "radius": 8.0,
             "rect": [
               16.0,
@@ -168,8 +202,8 @@
             "key": "icon",
             "label": null,
             "opacity": 1.0,
-            "parent": 3,
-            "path": "page/#0/#0/first/icon",
+            "parent": 4,
+            "path": "kit-root/page/#0/#0/first/icon",
             "radius": 0.0,
             "rect": [
               24.0,
@@ -190,8 +224,8 @@
             "key": "second",
             "label": "Panels",
             "opacity": 1.0,
-            "parent": 2,
-            "path": "page/#0/#0/second",
+            "parent": 3,
+            "path": "kit-root/page/#0/#0/second",
             "radius": 8.0,
             "rect": [
               56.0,
@@ -212,8 +246,8 @@
             "key": "icon",
             "label": null,
             "opacity": 1.0,
-            "parent": 5,
-            "path": "page/#0/#0/second/icon",
+            "parent": 6,
+            "path": "kit-root/page/#0/#0/second/icon",
             "radius": 0.0,
             "rect": [
               64.0,
@@ -250,36 +284,48 @@
               "children": [
                 {
                   "bounds": [
-                    16.0,
-                    16.0,
-                    32.0,
-                    32.0
+                    0.0,
+                    0.0,
+                    360.0,
+                    150.0
                   ],
-                  "key": "first",
-                  "name": "Search layers",
-                  "role": "button",
-                  "shortcut": "Super+K",
-                  "states": [
-                    "disabled"
-                  ]
-                },
-                {
-                  "actions": [
-                    "click",
-                    "focus"
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "key": "first",
+                      "name": "Search layers",
+                      "role": "button",
+                      "shortcut": "Super+K",
+                      "states": [
+                        "disabled"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        56.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "key": "second",
+                      "name": "Panels",
+                      "role": "button"
+                    }
                   ],
-                  "bounds": [
-                    56.0,
-                    16.0,
-                    32.0,
-                    32.0
-                  ],
-                  "key": "second",
-                  "name": "Panels",
-                  "role": "button"
+                  "key": "page",
+                  "role": "group"
                 }
               ],
-              "key": "page",
+              "key": "kit-root",
               "role": "group"
             },
             {
@@ -301,6 +347,28 @@
           {
             "border": null,
             "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
             "fill": "#161618ff",
             "focusable": false,
             "inert": false,
@@ -308,8 +376,8 @@
             "key": "page",
             "label": null,
             "opacity": 1.0,
-            "parent": null,
-            "path": "page",
+            "parent": 0,
+            "path": "kit-root/page",
             "radius": 0.0,
             "rect": [
               0.0,
@@ -330,8 +398,8 @@
             "key": null,
             "label": null,
             "opacity": 1.0,
-            "parent": 0,
-            "path": "page/#0",
+            "parent": 1,
+            "path": "kit-root/page/#0",
             "radius": 0.0,
             "rect": [
               16.0,
@@ -352,8 +420,8 @@
             "key": null,
             "label": null,
             "opacity": 1.0,
-            "parent": 1,
-            "path": "page/#0/#0",
+            "parent": 2,
+            "path": "kit-root/page/#0/#0",
             "radius": 0.0,
             "rect": [
               16.0,
@@ -374,8 +442,8 @@
             "key": "first",
             "label": "Search layers",
             "opacity": 1.0,
-            "parent": 2,
-            "path": "page/#0/#0/first",
+            "parent": 3,
+            "path": "kit-root/page/#0/#0/first",
             "radius": 8.0,
             "rect": [
               16.0,
@@ -396,8 +464,8 @@
             "key": "icon",
             "label": null,
             "opacity": 1.0,
-            "parent": 3,
-            "path": "page/#0/#0/first/icon",
+            "parent": 4,
+            "path": "kit-root/page/#0/#0/first/icon",
             "radius": 0.0,
             "rect": [
               24.0,
@@ -418,8 +486,8 @@
             "key": "second",
             "label": "Panels",
             "opacity": 1.0,
-            "parent": 2,
-            "path": "page/#0/#0/second",
+            "parent": 3,
+            "path": "kit-root/page/#0/#0/second",
             "radius": 8.0,
             "rect": [
               56.0,
@@ -440,8 +508,8 @@
             "key": "icon",
             "label": null,
             "opacity": 1.0,
-            "parent": 5,
-            "path": "page/#0/#0/second/icon",
+            "parent": 6,
+            "path": "kit-root/page/#0/#0/second/icon",
             "radius": 0.0,
             "rect": [
               64.0,
@@ -1185,38 +1253,50 @@
               ],
               "children": [
                 {
-                  "actions": [
-                    "click",
-                    "focus"
-                  ],
                   "bounds": [
-                    16.0,
-                    16.0,
-                    32.0,
-                    32.0
+                    0.0,
+                    0.0,
+                    360.0,
+                    150.0
                   ],
-                  "key": "first",
-                  "name": "Search layers",
-                  "role": "button",
-                  "shortcut": "Super+K"
-                },
-                {
-                  "actions": [
-                    "click",
-                    "focus"
+                  "children": [
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "key": "first",
+                      "name": "Search layers",
+                      "role": "button",
+                      "shortcut": "Super+K"
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        56.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "key": "second",
+                      "name": "Panels",
+                      "role": "button"
+                    }
                   ],
-                  "bounds": [
-                    56.0,
-                    16.0,
-                    32.0,
-                    32.0
-                  ],
-                  "key": "second",
-                  "name": "Panels",
-                  "role": "button"
+                  "key": "page",
+                  "role": "group"
                 }
               ],
-              "key": "page",
+              "key": "kit-root",
               "role": "group"
             },
             {
@@ -1238,6 +1318,28 @@
           {
             "border": null,
             "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
             "fill": "#e9e9ecff",
             "focusable": false,
             "inert": false,
@@ -1245,8 +1347,8 @@
             "key": "page",
             "label": null,
             "opacity": 1.0,
-            "parent": null,
-            "path": "page",
+            "parent": 0,
+            "path": "kit-root/page",
             "radius": 0.0,
             "rect": [
               0.0,
@@ -1267,8 +1369,8 @@
             "key": null,
             "label": null,
             "opacity": 1.0,
-            "parent": 0,
-            "path": "page/#0",
+            "parent": 1,
+            "path": "kit-root/page/#0",
             "radius": 0.0,
             "rect": [
               16.0,
@@ -1289,8 +1391,8 @@
             "key": null,
             "label": null,
             "opacity": 1.0,
-            "parent": 1,
-            "path": "page/#0/#0",
+            "parent": 2,
+            "path": "kit-root/page/#0/#0",
             "radius": 0.0,
             "rect": [
               16.0,
@@ -1311,8 +1413,8 @@
             "key": "first",
             "label": "Search layers",
             "opacity": 1.0,
-            "parent": 2,
-            "path": "page/#0/#0/first",
+            "parent": 3,
+            "path": "kit-root/page/#0/#0/first",
             "radius": 8.0,
             "rect": [
               16.0,
@@ -1333,8 +1435,8 @@
             "key": "icon",
             "label": null,
             "opacity": 1.0,
-            "parent": 3,
-            "path": "page/#0/#0/first/icon",
+            "parent": 4,
+            "path": "kit-root/page/#0/#0/first/icon",
             "radius": 0.0,
             "rect": [
               24.0,
@@ -1355,8 +1457,8 @@
             "key": "second",
             "label": "Panels",
             "opacity": 1.0,
-            "parent": 2,
-            "path": "page/#0/#0/second",
+            "parent": 3,
+            "path": "kit-root/page/#0/#0/second",
             "radius": 8.0,
             "rect": [
               56.0,
@@ -1377,8 +1479,8 @@
             "key": "icon",
             "label": null,
             "opacity": 1.0,
-            "parent": 5,
-            "path": "page/#0/#0/second/icon",
+            "parent": 6,
+            "path": "kit-root/page/#0/#0/second/icon",
             "radius": 0.0,
             "rect": [
               64.0,
@@ -1415,36 +1517,48 @@
               "children": [
                 {
                   "bounds": [
-                    16.0,
-                    16.0,
-                    32.0,
-                    32.0
+                    0.0,
+                    0.0,
+                    360.0,
+                    150.0
                   ],
-                  "key": "first",
-                  "name": "Search layers",
-                  "role": "button",
-                  "shortcut": "Super+K",
-                  "states": [
-                    "disabled"
-                  ]
-                },
-                {
-                  "actions": [
-                    "click",
-                    "focus"
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "key": "first",
+                      "name": "Search layers",
+                      "role": "button",
+                      "shortcut": "Super+K",
+                      "states": [
+                        "disabled"
+                      ]
+                    },
+                    {
+                      "actions": [
+                        "click",
+                        "focus"
+                      ],
+                      "bounds": [
+                        56.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "key": "second",
+                      "name": "Panels",
+                      "role": "button"
+                    }
                   ],
-                  "bounds": [
-                    56.0,
-                    16.0,
-                    32.0,
-                    32.0
-                  ],
-                  "key": "second",
-                  "name": "Panels",
-                  "role": "button"
+                  "key": "page",
+                  "role": "group"
                 }
               ],
-              "key": "page",
+              "key": "kit-root",
               "role": "group"
             },
             {
@@ -1466,6 +1580,28 @@
           {
             "border": null,
             "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
             "fill": "#e9e9ecff",
             "focusable": false,
             "inert": false,
@@ -1473,8 +1609,8 @@
             "key": "page",
             "label": null,
             "opacity": 1.0,
-            "parent": null,
-            "path": "page",
+            "parent": 0,
+            "path": "kit-root/page",
             "radius": 0.0,
             "rect": [
               0.0,
@@ -1495,8 +1631,8 @@
             "key": null,
             "label": null,
             "opacity": 1.0,
-            "parent": 0,
-            "path": "page/#0",
+            "parent": 1,
+            "path": "kit-root/page/#0",
             "radius": 0.0,
             "rect": [
               16.0,
@@ -1517,8 +1653,8 @@
             "key": null,
             "label": null,
             "opacity": 1.0,
-            "parent": 1,
-            "path": "page/#0/#0",
+            "parent": 2,
+            "path": "kit-root/page/#0/#0",
             "radius": 0.0,
             "rect": [
               16.0,
@@ -1539,8 +1675,8 @@
             "key": "first",
             "label": "Search layers",
             "opacity": 1.0,
-            "parent": 2,
-            "path": "page/#0/#0/first",
+            "parent": 3,
+            "path": "kit-root/page/#0/#0/first",
             "radius": 8.0,
             "rect": [
               16.0,
@@ -1561,8 +1697,8 @@
             "key": "icon",
             "label": null,
             "opacity": 1.0,
-            "parent": 3,
-            "path": "page/#0/#0/first/icon",
+            "parent": 4,
+            "path": "kit-root/page/#0/#0/first/icon",
             "radius": 0.0,
             "rect": [
               24.0,
@@ -1583,8 +1719,8 @@
             "key": "second",
             "label": "Panels",
             "opacity": 1.0,
-            "parent": 2,
-            "path": "page/#0/#0/second",
+            "parent": 3,
+            "path": "kit-root/page/#0/#0/second",
             "radius": 8.0,
             "rect": [
               56.0,
@@ -1605,8 +1741,8 @@
             "key": "icon",
             "label": null,
             "opacity": 1.0,
-            "parent": 5,
-            "path": "page/#0/#0/second/icon",
+            "parent": 6,
+            "path": "kit-root/page/#0/#0/second/icon",
             "radius": 0.0,
             "rect": [
               64.0,
