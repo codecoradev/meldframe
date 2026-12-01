@@ -189,7 +189,7 @@ try {
         if (url.length > 3 && out.includes(url.slice(0, 20))) linkLeaked += 1;
     }
     await page.waitForTimeout(500);
-    check(linksRefused, `${hostileLinks.length} hostile addresses (javascript:, data:, //host, a user in front of the host, a port, an address, a hidden or non-ASCII character, 3,000 characters) are refused with fixed words`);
+    check(linksRefused, `${hostileLinks.length} hostile addresses (javascript:, data:, //host, a name in front of the host, a port, an address, a hidden or non-ASCII character, 3,000 characters) are refused with fixed words`);
     check(linkLeaked === 0 && tabs.length === 1 && (await page.evaluate(() => globalThis.__pwned)) === undefined, 'none of them is in the words, none opened a tab, and no code of theirs ran', `${tabs.length} tabs`);
 
     const problems = [...page.problems, ...bare.problems].filter((p) => !/clipboard|Permissions policy|NotAllowed/i.test(p));

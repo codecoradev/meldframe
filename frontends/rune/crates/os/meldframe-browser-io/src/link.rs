@@ -19,7 +19,7 @@ pub enum LinkRefused {
     NotPlain,
     /// Not `https://`: `javascript:`, `data:`, `blob:`, `file:`, `http:`, `mailto:`, `//host` and `https:host` all end here.
     Scheme,
-    /// A user and a password (`https://good.example@evil.example`), a port or a backslash.
+    /// A name and a password in front of the host (`https://good.example@evil.example`), a port or a backslash.
     Authority,
     /// A host that is empty, an IP address, `localhost`, a single label, a label that is empty, too long, starts or ends with `-`,
     /// or begins with `xn--`.
@@ -152,7 +152,7 @@ mod tests {
         let authority = |url| assert_eq!(check_url(url), Err(LinkRefused::Authority), "{url}");
         authority("https://good.example@evil.example/");
         authority("https://evil.example@good.example/");
-        authority("https://user:pass@example.org/");
+        authority("https://name:pass@example.org/");
         authority("https://good.example\\@evil.example/");
         authority("https://example.org\\.evil.example/");
         authority("https://example.org/a\\b");
