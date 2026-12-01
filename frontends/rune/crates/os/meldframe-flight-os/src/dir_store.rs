@@ -1,6 +1,6 @@
 //! `DirStore`: the runs of the flight recorder as directories of a few named files under one root.
 
-use std::fs::{self, DirBuilder, File, OpenOptions};
+use std::fs::{self, DirBuilder, OpenOptions};
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 
@@ -12,9 +12,16 @@ use meldframe_flight::{
 /// A [`Store`] over a directory: `<root>/<run>/<file>`. On Unix the directories are made `0700` and the files `0600`,
 /// because a report is the file a person may send and nobody else on the machine has a reason to read it.
 ///
-/// Every name is checked before it reaches the file system ([`check_file_name`], [`RunId::parse`]), a link is never
-/// followed (a run or a file that is a link is refused or skipped, and a write replaces a file by renaming a new one
-/// over it), and an error names the operation and the kind of failure and never a path.
+/// Every name is checked before it reaches the file system ([`check_file_name`], [`RunId::parse`]), and an error names the
+/// operation and the kind of failure and never a path.
+///
+/// What holds about links, exactly: a write puts its data in a new file made with `create_new` after removing whatever was
+/// at the temporary name (a link there is removed, not followed) and renames it over the target (a link at the target is
+/// replaced, not followed); an append and a read open with `O_NOFOLLOW` (on Unix), so a link at the file is refused; a
+/// run directory that is a link is refused by a check before the open, and between that check and the open there is a
+/// window in which a person with write access to the root could swap it, so the root is as safe as its owner keeps it: a
+/// store is for a directory that only this person can write. An existing root keeps its mode (it may be a directory the
+/// person chose); what the store makes inside it is `0700` and `0600`.
 #[derive(Debug, Clone)]
 pub struct DirStore {
     root: PathBuf,
@@ -71,6 +78,13 @@ pub(crate) fn options() -> OpenOptions {
     o
 }
 
+/// `options` that refuse to open a link at the last part of the path (O_NOFOLLOW); on other systems they are unchanged.
+fn no_follow(options: &mut OpenOptions) -> &mut OpenOptions {
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::custom_flags(options, libc::O_NOFOLLOW);
+    options
+}
+
 /// True when `path` exists and is a link (to anything).
 fn is_link(path: &Path) -> bool {
     fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_symlink())
@@ -111,11 +125,14 @@ impl Store for DirStore {
         // half way leaves this and not a torn report, and `rename` replaces the target (a link is replaced, not followed).
         let part = path.with_file_name(format!("{name}.part"));
         let result = (|| {
-            let mut file = options()
-                .write(true)
-                .create(true)
-                .truncate(true)
-                .open(&part)?;
+            // What is at the temporary name is removed first (a link is removed, not followed; a stale half file goes), and
+            // the new file is made with `create_new` (O_EXCL), which fails on anything that is there, link or not.
+            match fs::remove_file(&part) {
+                Ok(()) => {}
+                Err(e) if e.kind() == io::ErrorKind::NotFound => {}
+                Err(e) => return Err(e),
+            }
+            let mut file = options().write(true).create_new(true).open(&part)?;
             file.write_all(data)?;
             file.sync_all()?;
             fs::rename(&part, &path)
@@ -131,9 +148,7 @@ impl Store for DirStore {
         if is_link(&path) {
             return Err(StoreError("file is a link".into()));
         }
-        let mut file = options()
-            .append(true)
-            .create(true)
+        let mut file = no_follow(options().append(true).create(true))
             .open(&path)
             .map_err(|e| fail("append to the file", &e))?;
         file.write_all(data)
@@ -148,7 +163,8 @@ impl Store for DirStore {
         }
         let mut out = Vec::new();
         let limit = MAX_BUNDLE_FILE as u64 + 1;
-        File::open(&path)
+        no_follow(OpenOptions::new().read(true))
+            .open(&path)
             .and_then(|f| f.take(limit).read_to_end(&mut out))
             .map_err(|e| fail("read the file", &e))?;
         if out.len() as u64 >= limit {
