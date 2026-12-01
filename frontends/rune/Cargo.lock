@@ -2947,6 +2947,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5"
 
 [[package]]
+name = "properties-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-app-model",
+ "meldframe-protocol",
+ "meldframe-text",
+ "meldframe-ui-rune",
+ "png 0.17.16",
+ "rune",
+ "rune-kit",
+ "serde_json",
+]
+
+[[package]]
 name = "psm"
 version = "0.1.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
