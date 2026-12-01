@@ -6,6 +6,9 @@
 //! (`tests/one_place.rs` scans for them).
 
 pub mod bound;
+pub mod controls;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod gallery;
 
 use bound::{Colour, Theme, size, space};
 use rune::{El, el, text};

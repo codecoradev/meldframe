@@ -174,7 +174,9 @@ fn table<T>(f: impl Fn(ControlSize) -> T) -> BySize<T> {
     }
 }
 
-/// The sizes of the controls: the five control heights of the table in the five sizes of the kit (24, 28, 32, 34, 36).
+/// The sizes of the controls. A text button is 28 (`Regular`), 32 (`Large`) or 34 high (`ExtraLarge`): the kit sets its text in 9 and
+/// 11 points at `Mini` and `Small`, which no control of ours uses, so those two hold the smallest hit area and are not exposed. An
+/// icon button is 24, 28, 32 or 36 square.
 fn metrics(t: Theme, k: &Kit) -> Metrics {
     let by = |mini, small, regular, large, extra_large| BySize {
         mini,
@@ -185,12 +187,19 @@ fn metrics(t: Theme, k: &Kit) -> Metrics {
     };
     let heights = by(
         size::CONTROL_SM,
+        size::CONTROL_SM,
         size::CONTROL_MD,
         size::CONTROL_LG,
         size::CONTROL_WIDE,
+    );
+    let squares = by(
+        size::CONTROL_SM,
+        size::CONTROL_MD,
+        size::CONTROL_LG,
+        size::CONTROL_XL,
         size::CONTROL_XL,
     );
-    let padding = by(space::S3, space::S3, space::S4, space::S4, space::S4);
+    let padding = by(space::S3, space::S3, space::S3, space::S4, space::S4);
     let glyph = space::S4;
     let button = |i: ControlSize| ButtonMetrics {
         height: heights.get(i),
@@ -199,7 +208,7 @@ fn metrics(t: Theme, k: &Kit) -> Metrics {
         icon: glyph,
     };
     let square = |i: ControlSize| IconButtonMetrics {
-        size: heights.get(i),
+        size: squares.get(i),
         radius: radius::MD,
         icon: glyph,
     };
