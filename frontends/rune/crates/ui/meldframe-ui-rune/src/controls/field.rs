@@ -1,12 +1,20 @@
 //! A labelled text field with an error state. The field shows the text the shell hands it (a `TextEdit` of the shell's state, which
-//! Rune edits: keystrokes, caret and the input method's composition stay in it, E8.3.8) and reports only a commit: Return or
-//! leaving the field, or a cancel with Escape. The shell turns a commit into `Action::Typed`; nothing is sent for a keystroke, and
-//! no composition is handled here.
-
+//! Rune edits: keystrokes, caret and the input method's composition stay in it, E8.3.8) next to the text the app layer shows
+//! (`value`), and reports a commit and a cancel; nothing is sent for a keystroke, and no composition is handled here. The shell
+//! turns a commit into `Action::Typed`.
+//!
+//! The contract, with the field keeping no state of its own:
+//! - A commit is reported when Return is pressed or the field is left, and only when the text in the edit is not `value`: an edit
+//!   is committed once (once the app layer shows the committed text, the next Return or leaving finds no difference), passing
+//!   through an untouched field commits nothing, and Return in one commits nothing (the web field's `change` does not fire either).
+//! - Escape puts `value` back in the edit, reports a cancel, and so a cancel is never followed by a commit.
+//! - A text that the app layer refuses stays different from `value`, so leaving the field commits it again: the app layer is asked
+//!   once more, and the shell may put its text back instead.
 use super::{Kit, State, name};
 use crate::bound::{Colour as C, colour};
 use rune::{El, LiveRegion};
 use rune::{Key, KeyEvent, TextEdit, Tx, text};
+use std::any::Any;
 use std::rc::Rc;
 
 /// 28 for a dense row, 32 by default, 34 for a field that spans a dialog (the three heights of `DESIGN.md` 5.1).
@@ -20,9 +28,13 @@ pub enum FieldSize {
 
 type Edit = Box<dyn FnOnce(rune_kit::TextInput) -> rune_kit::TextInput>;
 
+/// Where the edit lives in the shell's state `S`.
+type Access<S> = Rc<dyn for<'a> Fn(&'a mut S) -> &'a mut TextEdit>;
+
 pub struct Field {
     key: &'static str,
     label: String,
+    value: String,
     edit: TextEdit,
     placeholder: String,
     help: Option<String>,
@@ -30,14 +42,22 @@ pub struct Field {
     size: FieldSize,
     state: State,
     wire: Vec<Edit>,
+    /// The `Access<S>` of `on_edit`, kept as `Any` because the field is not generic over the state.
+    access: Option<Rc<dyn Any>>,
 }
 
 impl Field {
-    /// A field named `label` (shown above it, and its accessible name) that shows `edit`.
-    pub fn new(key: &'static str, label: impl Into<String>, edit: &TextEdit) -> Field {
+    /// A field named `label` (shown above it, and its accessible name) that shows `edit`, while the app layer shows `value`.
+    pub fn new(
+        key: &'static str,
+        label: impl Into<String>,
+        value: impl Into<String>,
+        edit: &TextEdit,
+    ) -> Field {
         Field {
             key,
             label: name(&label.into(), "Field"),
+            value: value.into(),
             edit: edit.clone(),
             placeholder: String::new(),
             help: None,
@@ -45,6 +65,7 @@ impl Field {
             size: FieldSize::default(),
             state: State::Rest,
             wire: Vec::new(),
+            access: None,
         }
     }
     /// Shown while the field is empty, such as `Mixed` for a value the parts of a whole do not share.
@@ -72,30 +93,53 @@ impl Field {
         self
     }
     disabled!();
-    /// Where the edit lives in the shell's state: Rune writes the person's keystrokes there.
+    /// Where the edit lives in the shell's state: Rune writes the person's keystrokes there. Call it before `on_commit` and
+    /// `on_cancel`, which read and reset the edit through it.
     pub fn on_edit<S: 'static>(
         mut self,
         f: impl for<'a> Fn(&'a mut S) -> &'a mut TextEdit + 'static,
     ) -> Self {
-        self.wire.push(Box::new(move |i| i.on_edit(f)));
+        let access: Access<S> = Rc::new(f);
+        self.access = Some(Rc::new(access.clone()));
+        self.wire
+            .push(Box::new(move |i| i.on_edit(move |s: &mut S| access(s))));
         self
     }
-    /// Called with the typed text in the state's edit when the person presses Return or leaves the field.
+    fn access<S: 'static>(&self) -> Access<S> {
+        self.access
+            .as_ref()
+            .and_then(|a| a.downcast_ref::<Access<S>>())
+            .expect("Field::on_edit with the same state comes before on_commit and on_cancel")
+            .clone()
+    }
+    /// Called when the person presses Return or leaves the field with text in the edit that is not `value`.
     pub fn on_commit<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
-        let f = Rc::new(f);
-        let on_return = f.clone();
+        let (access, value, f) = (self.access::<S>(), self.value.clone(), Rc::new(f));
+        let changed = Rc::new(move |s: &mut S| access(s).text != value);
+        let (on_return, on_leave, changed_on_return, changed_on_leave) =
+            (f.clone(), f, changed.clone(), changed);
         self.wire.push(Box::new(move |i| {
-            i.on_submit(move |s: &mut S, tx: &mut Tx| on_return(s, tx))
-                .on_blur(move |s: &mut S, tx: &mut Tx| f(s, tx))
+            i.on_submit(move |s: &mut S, tx: &mut Tx| {
+                if changed_on_return(s) {
+                    on_return(s, tx);
+                }
+            })
+            .on_blur(move |s: &mut S, tx: &mut Tx| {
+                if changed_on_leave(s) {
+                    on_leave(s, tx);
+                }
+            })
         }));
         self
     }
-    /// Called when the person presses Escape in the field: the shell puts the app layer's text back in the edit.
+    /// Called when the person presses Escape in the field, after the field has put `value` back in the edit.
     pub fn on_cancel<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
+        let (access, value) = (self.access::<S>(), self.value.clone());
         self.wire.push(Box::new(move |i| {
             i.on_key(move |s: &mut S, ev: &KeyEvent, tx: &mut Tx| {
                 let cancel = ev.key == Key::Escape;
                 if cancel {
+                    access(s).replace_text(value.clone());
                     f(s, tx);
                 }
                 cancel

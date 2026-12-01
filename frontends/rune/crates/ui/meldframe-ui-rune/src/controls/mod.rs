@@ -5,7 +5,7 @@
 //! The six states of `/?states` (default, hover, pressed, focus, disabled, selected) are the live ones of the runtime (the pointer
 //! over it, held down, keyboard focus) and, for a gallery or a golden, the forced ones (`State`): `selected` is a toggle button
 //! that is on, an icon button that is pressed, and a switch that is on. A control has a name and a role in the accessibility
-//! tree, and a hit area of 24 points or more.
+//! tree (an empty label falls back to the control's own word), and a hit area of 24 points or more.
 
 /// `Debug` for a builder that holds closures: its name and its key.
 macro_rules! debug_builder {
@@ -77,11 +77,13 @@ pub(crate) fn theme_of(k: &Kit) -> Theme {
     if k.dark { Theme::Dark } else { Theme::Light }
 }
 
-/// An accessible name is not optional: an icon-only control has no other (the web's `requireLabel`).
+/// The accessible name of a control. A label that is empty or only spaces (text that came from a file reaches a control through
+/// the app layer, U9) never stops the view: the control is named for what it is (`what`), so it still has a name in the
+/// accessibility tree.
 pub(crate) fn name(label: &str, what: &str) -> String {
-    assert!(
-        !label.trim().is_empty(),
-        "{what} needs a label: an icon-only control has no other name"
-    );
-    label.to_owned()
+    if label.trim().is_empty() {
+        what.to_owned()
+    } else {
+        label.to_owned()
+    }
 }
