@@ -112,16 +112,18 @@ fn the_focus_ring_of_every_control_is_the_ring_of_the_tokens_in_both_themes() {
     for theme in Theme::ALL {
         let page = srgb8(theme, Colour::Canvas);
         let ring = srgb8(theme, Colour::Selection);
-        for (kind, key) in [
-            (Kind::Secondary, "subject"),
-            (Kind::Primary, "subject"),
-            (Kind::Destructive, "subject"),
-            (Kind::Ghost, "subject"),
-            (Kind::Toggle, "subject"),
-            (Kind::Icon, "subject"),
+        for (kind, key, clear_outside) in [
+            (Kind::Secondary, "subject", true),
+            (Kind::Primary, "subject", true),
+            (Kind::Destructive, "subject", true),
+            (Kind::Ghost, "subject", true),
+            (Kind::Toggle, "subject", true),
+            (Kind::Icon, "subject", true),
             // The switch draws the ring around its track, and the field around its box.
-            (Kind::Switch, "control"),
-            (Kind::Field, "box"),
+            (Kind::Switch, "control", true),
+            (Kind::Field, "box", true),
+            // A tab's ring is in the gap between two tabs, and the tab before it is what is outside the ring.
+            (Kind::Tabs, "tab-activity", false),
         ] {
             let [x, y, _, h] = rect(kind, theme, key);
             let what = format!("{} {}", kind.name(), theme.name());
@@ -132,11 +134,13 @@ fn the_focus_ring_of_every_control_is_the_ring_of_the_tokens_in_both_themes() {
                 ring,
                 &format!("{what}: the ring is the selection colour"),
             );
-            near(
-                focus.at(x - outer, mid),
-                page,
-                &format!("{what}: nothing outside the ring"),
-            );
+            if clear_outside {
+                near(
+                    focus.at(x - outer, mid),
+                    page,
+                    &format!("{what}: nothing outside the ring"),
+                );
+            }
             near(
                 focus.at(x - inner + 1.0, mid),
                 page,
@@ -183,5 +187,48 @@ fn a_disabled_control_is_drawn_at_the_opacity_of_the_table_in_both_themes() {
                 &format!("{what} disabled is the opacity of the table"),
             );
         }
+    }
+}
+
+#[test]
+fn the_selected_tab_and_the_open_tooltip_are_the_roles_of_the_table_in_both_themes() {
+    if !software() {
+        return;
+    }
+    for theme in Theme::ALL {
+        // The selected tab is filled with `hairline`: 4 points in from its left edge, where no text is.
+        let [x, y, _, h] = rect(Kind::Tabs, theme, "tab-design");
+        near(
+            shot(Kind::Tabs, Six::Default, theme).at(x + 4.0, y + h / 2.0),
+            srgb8(theme, Colour::Hairline),
+            &format!("the selected tab {}", theme.name()),
+        );
+        // The tab that is not selected has no fill: the page shows.
+        let [x, y, _, h] = rect(Kind::Tabs, theme, "tab-activity");
+        near(
+            shot(Kind::Tabs, Six::Default, theme).at(x + 4.0, y + h / 2.0),
+            srgb8(theme, Colour::Canvas),
+            &format!("a tab that is not selected {}", theme.name()),
+        );
+        // The open tooltip is `surface-raised`: 4 points in from its left edge.
+        let scene = Gallery::new(Kind::Tooltip, Six::Hover, theme);
+        let d = gallery::dump(&gallery::runtime(scene));
+        let tip = d["elements"]
+            .as_array()
+            .expect("elements")
+            .iter()
+            .find(|e| e["key"] == "tip-tooltip")
+            .expect("the open tooltip is on the page");
+        let r: Vec<f32> = tip["rect"]
+            .as_array()
+            .expect("rect")
+            .iter()
+            .map(|v| v.as_f64().expect("a number") as f32)
+            .collect();
+        near(
+            shot(Kind::Tooltip, Six::Hover, theme).at(r[0] + 3.0, r[1] + r[3] / 2.0),
+            srgb8(theme, Colour::SurfaceRaised),
+            &format!("the open tooltip {}", theme.name()),
+        );
     }
 }

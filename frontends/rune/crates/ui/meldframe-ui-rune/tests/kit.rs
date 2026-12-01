@@ -111,3 +111,21 @@ fn motion_follows_the_durations_and_nothing_but_the_three_overlays_casts_a_shado
 // and `Kit::disabled_dim` in `tokens/kit.rs`), and the kit has no public way to read or set them, so no test of the kit's values
 // can see a bump of Rune change them. `tests/pixels.rs` reads both in the pixels of a render against `stroke.focus`,
 // `stroke.focus-offset` and `opacity.disabled`, and is what a bump of the revision (decision 46) must run.
+
+/// The shell builds the kit once for the frame and the controls borrow it: `shared_kit` hands out the same kit each time, one
+/// for each theme, and it is the kit `kit` builds. (A kit built on every view parses about ninety colours each time.)
+#[test]
+fn the_shared_kit_is_built_once_for_each_theme_and_is_the_kit_of_the_table() {
+    for theme in Theme::ALL {
+        let (a, b) = (bound::shared_kit(theme), bound::shared_kit(theme));
+        assert!(std::rc::Rc::ptr_eq(&a, &b), "{}: one kit", theme.name());
+        let fresh = bound::kit(theme);
+        assert_eq!(a.dark, fresh.dark);
+        assert_eq!(hex6(a.c.border_focus), hex6(fresh.c.border_focus));
+        assert_eq!(a.radius.md, fresh.radius.md);
+    }
+    assert!(!std::rc::Rc::ptr_eq(
+        &bound::shared_kit(Theme::Dark),
+        &bound::shared_kit(Theme::Light)
+    ));
+}

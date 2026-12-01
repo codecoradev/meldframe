@@ -16,6 +16,8 @@ use rune_kit::{
     ButtonMetrics, BySize, ControlSize, Elevation, FieldMetrics, IconButtonMetrics, Kit, Metrics,
     Motion, Palette, Radius, StateColors, SwitchLook, SwitchMetrics, Type,
 };
+use std::cell::RefCell;
+use std::rc::Rc;
 
 /// The width of a hairline outline: a field's and a switch's edge. DESIGN.md 5.1 draws them 1 px, and the stroke scale of the
 /// table (selection 1.5, icon 1.5, focus 2) has no hairline, so this is the one width here that is not a token.
@@ -43,6 +45,22 @@ pub fn kit(theme: Theme) -> Kit {
     k.invalid_text = true;
     k.metrics = metrics(theme, &k);
     k
+}
+
+thread_local! {
+    /// The kit of each theme, built the first time a view asks for it: the table is constant, so it never goes stale.
+    static KITS: RefCell<[Option<Rc<Kit>>; 2]> = const { RefCell::new([None, None]) };
+}
+
+/// The kit of `theme`, built once on this thread and handed out again: a view that called `kit` on every frame would parse about
+/// ninety colours each time. Controls borrow it (`build(&shared)`).
+pub fn shared_kit(theme: Theme) -> Rc<Kit> {
+    let at = usize::from(theme == Theme::Light);
+    KITS.with(|kits| {
+        kits.borrow_mut()[at]
+            .get_or_insert_with(|| Rc::new(kit(theme)))
+            .clone()
+    })
 }
 
 /// A critically damped spring that settles in about `ms` milliseconds.
