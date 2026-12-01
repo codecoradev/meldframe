@@ -132,7 +132,8 @@ pub(crate) fn question<S: 'static>(
         .autofocus(),
     );
     // The words are the Dialog's description, which the kit draws under the title and gives the dialog as its description; the body holds
-    // the buttons only, as the kit's own scenes do, so that the words are drawn and read out once.
+    // the buttons only, as the kit's own scenes do, so that the words are drawn once. (In the accessibility tree they are a label node and
+    // the dialog's description, which is the kit's own pattern; what a screen reader says of that is not proven.)
     let body = col().gap(space::S3).padding(space::S4);
     let press = Rc::clone(send);
     Dialog::new("question", title)

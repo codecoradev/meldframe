@@ -97,6 +97,15 @@ const CHECKPOINT_REFUSALS: &[(&str, &str)] = &[
     ("not_found", "That checkpoint is no longer on the server."),
 ];
 
+/// Every code the panel has words for, in either table (a code of both is listed twice), so that a test can read the words of the codes
+/// that only the server sends (`rate_limited`, `unavailable`) and not only the ones the app layer's sources name.
+pub fn refusal_codes() -> impl Iterator<Item = &'static str> {
+    REFUSALS
+        .iter()
+        .chain(CHECKPOINT_REFUSALS)
+        .map(|(code, _)| *code)
+}
+
 /// What the person asked for last, which decides the words of a refusal.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum About {
