@@ -1,0 +1,13 @@
+{
+  "root": "editor",
+  "window": [1440, 900],
+  "nodes": [
+    {"id": "root", "type": "frame", "name": "Page", "x": 0, "y": 0, "w": 800, "h": 560, "fill": "#f4f4f5"},
+    {"id": "f1", "type": "frame", "name": "Card", "parentId": "root", "x": 100, "y": 100, "w": 300, "h": 200, "fill": "#ffffff", "radius": 12},
+    {"id": "r1", "type": "rect", "name": "Box", "parentId": "f1", "x": 10, "y": 10, "w": 50, "h": 40, "fill": "#3366cc"},
+    {"id": "r2", "type": "rect", "name": "Pill", "parentId": "root", "x": 450, "y": 120, "w": 200, "h": 80, "fill": "#cc3366", "radius": 40}
+  ],
+  "steps": [
+    {"key": {"key": "1", "code": "Digit1", "modifiers": {"alt": true}, "focus": "page"}}
+  ]
+}
