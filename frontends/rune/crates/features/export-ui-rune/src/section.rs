@@ -2,7 +2,7 @@
 
 use crate::words::{png_text, scale_id, scale_label};
 use crate::{Out, Send, keys};
-use meldframe_app_model::{Action, AppLimits, ExportState, ExportTarget, PngOp, PngPlan, PngSink};
+use meldframe_app_model::{Action, AppLimits, ExportState, PngOp, PngPlan, PngSink};
 use meldframe_ui_rune::bound::{self, Colour, Theme, colour, space};
 use meldframe_ui_rune::controls::{Button, Segment, Segmented, Size, Variant};
 use rune::{El, col, text};
@@ -54,7 +54,7 @@ pub fn section<S: 'static>(props: Props<'_>, send: impl Fn(&mut S, Out) + 'stati
         .build(&k);
 
     let export = Rc::clone(&send);
-    let png = export_button(&k, keys::PNG, "Export as PNG", ready, target, export);
+    let png = export_button(&k, keys::PNG, "Export as PNG", ready, &target.id, export);
     let open = Rc::clone(&send);
     let html = Button::new(keys::HTML, "HTML + Tailwind…")
         .size(Size::Default)
@@ -94,10 +94,10 @@ pub(crate) fn export_button<S: 'static>(
     key: &'static str,
     label: &str,
     ready: bool,
-    target: &ExportTarget,
+    id: &str,
     send: Send<S>,
 ) -> El {
-    let id = target.id.clone();
+    let id = id.to_owned();
     Button::new(key, label)
         .variant(Variant::Primary)
         .disabled(!ready)

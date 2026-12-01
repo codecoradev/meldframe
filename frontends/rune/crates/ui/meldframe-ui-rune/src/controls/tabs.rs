@@ -81,6 +81,7 @@ pub struct Tabs {
     tabs: Vec<Tab>,
     selected: String,
     pick: Option<Pick>,
+    autofocus: bool,
 }
 
 impl Tabs {
@@ -96,7 +97,14 @@ impl Tabs {
             tabs,
             selected: selected.into(),
             pick: None,
+            autofocus: false,
         }
+    }
+    /// The selected tab is what a modal that holds the tabs focuses when it opens (`El::autofocus`), where Rune would take the first
+    /// control of the modal, which is its close button.
+    pub fn autofocus_selected(mut self, on: bool) -> Self {
+        self.autofocus = on;
+        self
     }
     picks!();
 
@@ -152,6 +160,9 @@ impl Tabs {
                 Badge::Count(n) if n > 0 => e = e.child(badge(&c, n.to_string())),
                 Badge::Unknown => e = e.child(badge(&c, "?".to_owned())),
                 _ => {}
+            }
+            if on && self.autofocus {
+                e = e.autofocus();
             }
             e = e.focus_ring(stroke::FOCUS, stroke::FOCUS_OFFSET, ring);
             if tab.state == State::Focus {

@@ -1,0 +1,167 @@
+//! The Export dialog: the kit's Dialog over the page with the tabs, the HTML tab and the PNG tab.
+
+use crate::section::{export_button, plan_line};
+use crate::ui::{ExportUi, Tab as TabId};
+use crate::words::png_text;
+use crate::{Out, Send, html, keys};
+use meldframe_app_model::{Action, AppLimits, ExportState, PngOp, PngPlan};
+use meldframe_ui_rune::bound::{self, Colour, Theme, colour, space};
+use meldframe_ui_rune::controls::{Button, Dialog, Kit, Segment, Segmented, Tab, Tabs};
+use rune::{El, ScrollSpec, col, row, text};
+
+/// The most the contents of the dialog are high before they scroll, in points: with the tabs, the footer and the header the dialog is
+/// about 730 high, which fits the editor's smallest window (1280 by 800). The web copy's body scrolls the same way, under a dialog that
+/// is as high as its window; a window shorter than that is not handled here.
+const BODY_HEIGHT: f32 = 400.0;
+use std::rc::Rc;
+
+/// What the dialog draws.
+#[derive(Debug, Clone, Copy)]
+pub struct DialogProps<'a> {
+    pub theme: Theme,
+    pub export: &'a ExportState,
+    pub limits: &'a AppLimits,
+    /// `AppState::activity.unreviewed_count`: none while the list of batches has not loaded.
+    pub unreviewed: Option<u32>,
+    pub ui: &'a ExportUi,
+}
+
+/// The dialog, put in `layer` while the app layer holds one (`ExportState::dialog`); there is nothing of it in the page otherwise. The
+/// focus rules are the kit's (`meldframe-ui-rune` `tests/focus.rs`); on opening, the focus is on the selected tab.
+pub fn dialog<S: 'static>(
+    props: DialogProps<'_>,
+    send: impl Fn(&mut S, Out) + 'static,
+    layer: &mut Vec<El>,
+) {
+    let Some(d) = props.export.dialog.as_ref() else {
+        return;
+    };
+    let send: Send<S> = Rc::new(send);
+    let k = bound::shared_kit(props.theme);
+    let view = props.ui.view_for(&d.frame);
+    let pick = Rc::clone(&send);
+    let tabs = Tabs::new(
+        keys::TABS,
+        "Export format",
+        vec![Tab::new("html", "HTML + Tailwind"), Tab::new("png", "PNG")],
+        if view.tab == TabId::Png {
+            "png"
+        } else {
+            "html"
+        },
+    )
+    .autofocus_selected(true)
+    .on_select(move |s: &mut S, id: &str| {
+        pick(
+            s,
+            Out::Tab(if id == "png" { TabId::Png } else { TabId::Html }),
+        );
+    })
+    .build(&k);
+    let (content, footer) = if view.tab == TabId::Png {
+        png_tab(props, &k, &send)
+    } else {
+        html::html_tab(props.theme, &k, d, &view, props.unreviewed, &send)
+    };
+    // The contents scroll when they are taller than the dialog is meant to be; the tabs and the footer (the review note, the line the
+    // last copy or save said, and the buttons) stay where they are.
+    let region = col()
+        .key(keys::BODY)
+        .w_full()
+        .max_h(BODY_HEIGHT)
+        .scroll(ScrollSpec::default())
+        .child(content);
+    let close = Rc::clone(&send);
+    Dialog::new(keys::DIALOG, format!("Export {}", d.name))
+        .description(format!(
+            "Export the frame {} as HTML or as a PNG image. Your file is not changed.",
+            d.name
+        ))
+        .child(
+            col()
+                .gap(space::S3)
+                .padding(space::S4)
+                .child(tabs)
+                .child(region)
+                .child(footer),
+        )
+        .open(true)
+        .on_close(move |s: &mut S| close(s, Out::Action(Action::CloseExport {})))
+        .build(&k, layer);
+}
+
+/// The PNG tab: the scale, the plan of the dialog's own frame (not whatever is selected now), Close and Export as PNG.
+fn png_tab<S: 'static>(props: DialogProps<'_>, k: &Kit, send: &Send<S>) -> (El, El) {
+    let c = |role| colour(props.theme, role);
+    let Some(d) = props.export.dialog.as_ref() else {
+        return (col(), col());
+    };
+    let plan = props.export.png.dialog.as_ref();
+    let ready = matches!(plan, Some(PngPlan::Ready { .. }));
+    let too_large = matches!(plan, Some(PngPlan::Refused { code, .. }) if code == "too_large");
+    let words = plan.map_or_else(
+        || crate::words::NOTHING.to_owned(),
+        |p| {
+            png_text(
+                p,
+                &props.limits.export_scales,
+                props.limits.export_max_pixels,
+            )
+        },
+    );
+    let scales = props.limits.export_scales.clone();
+    let chosen = scales
+        .iter()
+        .find(|s| **s == props.export.png.scale)
+        .map(|s| crate::words::scale_id(*s));
+    let to = Rc::clone(send);
+    let scale = Segmented::new(
+        keys::DIALOG_SCALE,
+        "Scale",
+        scales
+            .iter()
+            .map(|s| Segment::new(crate::words::scale_id(*s), crate::words::scale_label(*s)))
+            .collect(),
+        chosen.as_deref(),
+    )
+    .on_select(move |s: &mut S, id: &str| {
+        if let Some(scale) = scales.iter().find(|x| crate::words::scale_id(**x) == id) {
+            let op = PngOp::SetScale { scale: *scale };
+            to(s, Out::Action(Action::Png { op }));
+        }
+    })
+    .build(k);
+    let close = Rc::clone(send);
+    let png = export_button(
+        k,
+        keys::DIALOG_PNG,
+        "Export as PNG",
+        ready,
+        &d.frame,
+        Rc::clone(send),
+    );
+    let body = col()
+        .key(keys::PNG_TAB)
+        .w_full()
+        .gap(space::S3)
+        .child(
+            text("Scale")
+                .font(bound::label_strong())
+                .color(c(Colour::TextStrong)),
+        )
+        .child(scale)
+        .child(plan_line(props.theme, keys::DIALOG_PLAN, words, too_large));
+    let footer = col().key(keys::FOOTER).w_full().child(
+        row()
+            .w_full()
+            .gap(space::S2)
+            .justify_end()
+            .child(
+                Button::new(keys::CLOSE, "Close")
+                    .on_press(move |s: &mut S| close(s, Out::Action(Action::CloseExport {})))
+                    .build(k),
+            )
+            .child(png),
+    );
+    (body, footer)
+}
