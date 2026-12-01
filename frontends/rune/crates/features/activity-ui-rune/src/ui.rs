@@ -1,8 +1,10 @@
-//! What the panel remembers, as plain data the host holds (the panel itself holds nothing): which lanes the person folded or opened.
-//! The question being asked (revert a batch, restore a checkpoint), the tab and whether a checkpoint was made are the app layer's
-//! (`AppState::confirm`, `right_tab`, `Event::CheckpointMade`).
+//! What the panel remembers, as plain data the host holds (the panel itself holds nothing): which lanes the person folded or opened,
+//! what the last request was about (a refusal's words depend on it), and the line the status region says. The question being
+//! asked (revert a batch, restore a checkpoint), the tab and whether a checkpoint was made are the app layer's (`AppState::confirm`,
+//! `right_tab`, `Event::CheckpointMade`).
 
-use meldframe_app_model::Action;
+use crate::message::{About, Message, Tone, message_for};
+use meldframe_app_model::{Action, ActivityOp, Event};
 use std::collections::BTreeMap;
 
 /// What a control of the panel asks the host for: an action for the app layer, or a change of the panel's own view state.
@@ -24,6 +26,10 @@ pub enum Out {
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct PanelUi {
     lanes: BTreeMap<String, bool>,
+    about: About,
+    /// The line of the status region: a refusal, a revert or a restore in words. The host clears it after a few seconds
+    /// (`duration::NOTICE`); it holds no clock.
+    pub message: Option<Message>,
 }
 
 impl PanelUi {
@@ -35,5 +41,41 @@ impl PanelUi {
     /// Open or fold a lane (the answer to [`Out::Lane`]).
     pub fn set_lane(&mut self, actor: &str, open: bool) {
         self.lanes.insert(actor.to_owned(), open);
+    }
+
+    /// What the last request was about after `a` was sent: a checkpoint's request (Create, a confirmed revert or restore) or
+    /// anything else. A review goes back to the words of a review; other actions leave it as it was.
+    pub fn sent(&mut self, a: &Action) {
+        self.about = match a {
+            Action::CreateCheckpoint { .. }
+            | Action::Activity {
+                op: ActivityOp::ConfirmRevert { .. } | ActivityOp::ConfirmRestore { .. },
+            } => About::Checkpoint,
+            Action::SetBatchReview { .. } => About::Other,
+            _ => self.about,
+        };
+    }
+
+    /// What the events of one dispatch do to an open panel: a checkpoint this window asked for was made (the line says so), or the
+    /// line says what a refusal, a revert or a restore was, or nothing. True when the line changed.
+    pub fn saw(&mut self, events: &[Event]) -> bool {
+        let next = if events
+            .iter()
+            .any(|e| matches!(e, Event::CheckpointMade { .. }))
+        {
+            Some(Message {
+                tone: Tone::Info,
+                text: "Checkpoint made.".to_owned(),
+            })
+        } else {
+            message_for(events, self.about)
+        };
+        match next {
+            Some(m) if self.message.as_ref() != Some(&m) => {
+                self.message = Some(m);
+                true
+            }
+            _ => false,
+        }
     }
 }

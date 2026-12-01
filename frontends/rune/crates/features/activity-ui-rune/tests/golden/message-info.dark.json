@@ -1,0 +1,3710 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      360.0,
+      1600.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          360.0,
+          1600.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              360.0,
+              1261.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  12.0,
+                  0.0,
+                  336.0,
+                  33.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      12.0,
+                      0.0,
+                      336.0,
+                      33.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          24.0,
+                          8.0,
+                          310.1,
+                          17.0
+                        ],
+                        "key": "message-text",
+                        "name": "Reverted: 4 changes sent. One undo takes them back.",
+                        "role": "label"
+                      }
+                    ],
+                    "key": "message-line",
+                    "role": "group"
+                  }
+                ],
+                "key": "activity-message",
+                "name": "Reverted: 4 changes sent. One undo takes them back.",
+                "role": "status",
+                "states": [
+                  "live-polite"
+                ]
+              },
+              {
+                "bounds": [
+                  12.0,
+                  41.0,
+                  336.0,
+                  33.0
+                ],
+                "key": "recent-title",
+                "name": "Recent work",
+                "role": "heading"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  82.0,
+                  336.0,
+                  835.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      12.0,
+                      82.0,
+                      336.0,
+                      17.0
+                    ],
+                    "key": "review-count",
+                    "name": "3 batches to review",
+                    "role": "label"
+                  },
+                  {
+                    "bounds": [
+                      12.0,
+                      107.0,
+                      336.0,
+                      668.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "collapse"
+                        ],
+                        "bounds": [
+                          12.0,
+                          107.0,
+                          336.0,
+                          45.0
+                        ],
+                        "key": "lane-head-0",
+                        "name": "Fold claude, Agent, working, 12 changes, 3 batches",
+                        "role": "button",
+                        "states": [
+                          "expanded"
+                        ]
+                      },
+                      {
+                        "bounds": [
+                          12.0,
+                          160.0,
+                          336.0,
+                          615.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              12.0,
+                              160.0,
+                              336.0,
+                              241.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  24.0,
+                                  168.0,
+                                  43.9,
+                                  17.0
+                                ],
+                                "key": "heading-0-0",
+                                "name": "Batch 3",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  289.5,
+                                  168.0,
+                                  46.5,
+                                  17.0
+                                ],
+                                "key": "clock-0-0",
+                                "name": "22:13:20",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  193.0,
+                                  312.0,
+                                  17.0
+                                ],
+                                "key": "status-0-0",
+                                "name": "Applied",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  218.0,
+                                  88.4,
+                                  16.0
+                                ],
+                                "children": [
+                                  {
+                                    "bounds": [
+                                      32.0,
+                                      218.0,
+                                      72.4,
+                                      16.0
+                                    ],
+                                    "name": "Needs review",
+                                    "role": "label"
+                                  }
+                                ],
+                                "key": "review-0-0",
+                                "role": "group"
+                              },
+                              {
+                                "bounds": [
+                                  120.4,
+                                  218.0,
+                                  212.5,
+                                  16.0
+                                ],
+                                "key": "review-by-0-0",
+                                "name": "Last changed by person:ada at 22:12:50",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  242.0,
+                                  312.0,
+                                  17.0
+                                ],
+                                "key": "summary-0-0",
+                                "name": "2 added, 1 changed: Hero, Title",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  267.0,
+                                  312.0,
+                                  54.0
+                                ],
+                                "children": [
+                                  {
+                                    "bounds": [
+                                      24.0,
+                                      267.0,
+                                      312.0,
+                                      16.0
+                                    ],
+                                    "key": "note-from-0-0",
+                                    "name": "Agent note from agent:claude",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "bounds": [
+                                      24.0,
+                                      287.0,
+                                      312.0,
+                                      34.0
+                                    ],
+                                    "key": "note-text-0-0",
+                                    "name": "“Moved the hero into the grid.\nThe title follows it.”",
+                                    "role": "label"
+                                  }
+                                ],
+                                "key": "note-0-0",
+                                "name": "Agent note from agent:claude",
+                                "role": "figure"
+                              },
+                              {
+                                "actions": [
+                                  "click",
+                                  "focus"
+                                ],
+                                "bounds": [
+                                  24.0,
+                                  329.0,
+                                  56.0,
+                                  28.0
+                                ],
+                                "key": "show-0-0",
+                                "name": "Show",
+                                "role": "button"
+                              },
+                              {
+                                "actions": [
+                                  "click",
+                                  "focus"
+                                ],
+                                "bounds": [
+                                  88.0,
+                                  329.0,
+                                  61.1,
+                                  28.0
+                                ],
+                                "key": "revert-0-0",
+                                "name": "Revert",
+                                "role": "button"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  365.0,
+                                  312.0,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      24.0,
+                                      365.0,
+                                      64.8,
+                                      28.0
+                                    ],
+                                    "key": "review-accepted-0-0",
+                                    "name": "Accept: Batch 3",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      96.8,
+                                      365.0,
+                                      54.5,
+                                      28.0
+                                    ],
+                                    "key": "review-unreviewed-0-0",
+                                    "name": "Clear: Batch 3",
+                                    "role": "button"
+                                  }
+                                ],
+                                "key": "review-set-0-0",
+                                "name": "Review Batch 3",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "batch-0-0",
+                            "name": "Batch 3",
+                            "role": "group"
+                          },
+                          {
+                            "bounds": [
+                              12.0,
+                              409.0,
+                              336.0,
+                              204.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  24.0,
+                                  417.0,
+                                  43.8,
+                                  17.0
+                                ],
+                                "key": "heading-0-1",
+                                "name": "Batch 2",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  289.5,
+                                  417.0,
+                                  46.5,
+                                  17.0
+                                ],
+                                "key": "clock-0-1",
+                                "name": "22:13:20",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  442.0,
+                                  312.0,
+                                  17.0
+                                ],
+                                "key": "status-0-1",
+                                "name": "18 of 30 applied",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  467.0,
+                                  312.0,
+                                  17.0
+                                ],
+                                "key": "not-in-effect-0-1",
+                                "name": "Not in effect any more: what it wrote was written again since, or it was reverted.",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  492.0,
+                                  86.3,
+                                  16.0
+                                ],
+                                "children": [
+                                  {
+                                    "bounds": [
+                                      32.0,
+                                      492.0,
+                                      70.3,
+                                      16.0
+                                    ],
+                                    "name": "Not reviewed",
+                                    "role": "label"
+                                  }
+                                ],
+                                "key": "review-0-1",
+                                "role": "group"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  516.0,
+                                  312.0,
+                                  17.0
+                                ],
+                                "key": "summary-0-1",
+                                "name": "5 changed, 1 removed: Card",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "click",
+                                  "focus"
+                                ],
+                                "bounds": [
+                                  24.0,
+                                  541.0,
+                                  56.0,
+                                  28.0
+                                ],
+                                "key": "show-0-1",
+                                "name": "Show",
+                                "role": "button"
+                              },
+                              {
+                                "actions": [
+                                  "click",
+                                  "focus"
+                                ],
+                                "bounds": [
+                                  88.0,
+                                  541.0,
+                                  61.1,
+                                  28.0
+                                ],
+                                "key": "revert-0-1",
+                                "name": "Revert",
+                                "role": "button"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  577.0,
+                                  312.0,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      24.0,
+                                      577.0,
+                                      64.8,
+                                      28.0
+                                    ],
+                                    "key": "review-accepted-0-1",
+                                    "name": "Accept: Batch 2",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      96.8,
+                                      577.0,
+                                      102.2,
+                                      28.0
+                                    ],
+                                    "key": "review-needsreview-0-1",
+                                    "name": "Needs review: Batch 2",
+                                    "role": "button"
+                                  }
+                                ],
+                                "key": "review-set-0-1",
+                                "name": "Review Batch 2",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "batch-0-1",
+                            "name": "Batch 2",
+                            "role": "group"
+                          },
+                          {
+                            "bounds": [
+                              12.0,
+                              621.0,
+                              336.0,
+                              154.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  24.0,
+                                  629.0,
+                                  41.4,
+                                  17.0
+                                ],
+                                "key": "heading-0-2",
+                                "name": "Batch 1",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  289.5,
+                                  629.0,
+                                  46.5,
+                                  17.0
+                                ],
+                                "key": "clock-0-2",
+                                "name": "22:13:20",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  654.0,
+                                  312.0,
+                                  17.0
+                                ],
+                                "key": "status-0-2",
+                                "name": "Applied",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  679.0,
+                                  67.2,
+                                  16.0
+                                ],
+                                "children": [
+                                  {
+                                    "bounds": [
+                                      32.0,
+                                      679.0,
+                                      51.2,
+                                      16.0
+                                    ],
+                                    "name": "Accepted",
+                                    "role": "label"
+                                  }
+                                ],
+                                "key": "review-0-2",
+                                "role": "group"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  703.0,
+                                  56.0,
+                                  28.0
+                                ],
+                                "key": "show-0-2",
+                                "name": "Show",
+                                "role": "button",
+                                "states": [
+                                  "disabled"
+                                ]
+                              },
+                              {
+                                "bounds": [
+                                  88.0,
+                                  709.0,
+                                  185.3,
+                                  16.0
+                                ],
+                                "key": "not-revertable-0-2",
+                                "name": "Cannot be reverted from this page.",
+                                "role": "label"
+                              },
+                              {
+                                "bounds": [
+                                  24.0,
+                                  739.0,
+                                  312.0,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      24.0,
+                                      739.0,
+                                      102.2,
+                                      28.0
+                                    ],
+                                    "key": "review-needsreview-0-2",
+                                    "name": "Needs review: Batch 1",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      134.2,
+                                      739.0,
+                                      54.5,
+                                      28.0
+                                    ],
+                                    "key": "review-unreviewed-0-2",
+                                    "name": "Clear: Batch 1",
+                                    "role": "button"
+                                  }
+                                ],
+                                "key": "review-set-0-2",
+                                "name": "Review Batch 1",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "batch-0-2",
+                            "name": "Batch 1",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "lane-body-0",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "lane-0",
+                    "name": "claude lane",
+                    "role": "group"
+                  },
+                  {
+                    "bounds": [
+                      12.0,
+                      783.0,
+                      336.0,
+                      45.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "expand"
+                        ],
+                        "bounds": [
+                          12.0,
+                          783.0,
+                          336.0,
+                          45.0
+                        ],
+                        "key": "lane-head-1",
+                        "name": "Open cursor, Agent, idle, 3 changes, 1 batch",
+                        "role": "button",
+                        "states": [
+                          "collapsed"
+                        ]
+                      }
+                    ],
+                    "key": "lane-1",
+                    "name": "cursor lane",
+                    "role": "group"
+                  },
+                  {
+                    "bounds": [
+                      12.0,
+                      836.0,
+                      336.0,
+                      45.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "expand"
+                        ],
+                        "bounds": [
+                          12.0,
+                          836.0,
+                          336.0,
+                          45.0
+                        ],
+                        "key": "lane-head-2",
+                        "name": "Open You, Person, quiet, 1 change, 1 batch",
+                        "role": "button",
+                        "states": [
+                          "collapsed"
+                        ]
+                      }
+                    ],
+                    "key": "lane-2",
+                    "name": "You lane",
+                    "role": "group"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      12.0,
+                      889.0,
+                      137.7,
+                      28.0
+                    ],
+                    "key": "older",
+                    "name": "Show older batches",
+                    "role": "button"
+                  }
+                ],
+                "key": "recent-work",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  925.0,
+                  336.0,
+                  33.0
+                ],
+                "key": "checkpoints-title",
+                "name": "Checkpoints",
+                "role": "heading"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  966.0,
+                  336.0,
+                  28.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      12.0,
+                      966.0,
+                      129.3,
+                      28.0
+                    ],
+                    "key": "checkpoint-create",
+                    "name": "Create checkpoint",
+                    "role": "button"
+                  }
+                ],
+                "key": "checkpoint-new",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  12.0,
+                  1002.0,
+                  336.0,
+                  247.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      12.0,
+                      1002.0,
+                      336.0,
+                      93.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          24.0,
+                          1010.0,
+                          220.8,
+                          17.0
+                        ],
+                        "key": "checkpoint-name-0",
+                        "name": "Before the review",
+                        "role": "label"
+                      },
+                      {
+                        "bounds": [
+                          252.8,
+                          1010.0,
+                          83.2,
+                          17.0
+                        ],
+                        "key": "checkpoint-seq-0",
+                        "name": "After change 41",
+                        "role": "label"
+                      },
+                      {
+                        "bounds": [
+                          24.0,
+                          1035.0,
+                          312.0,
+                          16.0
+                        ],
+                        "key": "checkpoint-by-0",
+                        "name": "Made by ada",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          24.0,
+                          1059.0,
+                          67.8,
+                          28.0
+                        ],
+                        "key": "restore-0",
+                        "name": "Restore",
+                        "role": "button"
+                      }
+                    ],
+                    "key": "checkpoint-0",
+                    "name": "Before the review",
+                    "role": "group"
+                  },
+                  {
+                    "bounds": [
+                      12.0,
+                      1103.0,
+                      336.0,
+                      69.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          24.0,
+                          1111.0,
+                          218.2,
+                          17.0
+                        ],
+                        "key": "checkpoint-name-1",
+                        "name": "Before reverting claude's batch",
+                        "role": "label"
+                      },
+                      {
+                        "bounds": [
+                          250.2,
+                          1111.0,
+                          85.8,
+                          17.0
+                        ],
+                        "key": "checkpoint-seq-1",
+                        "name": "After change 30",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          24.0,
+                          1136.0,
+                          67.8,
+                          28.0
+                        ],
+                        "key": "restore-1",
+                        "name": "Restore",
+                        "role": "button"
+                      }
+                    ],
+                    "key": "checkpoint-1",
+                    "name": "Before reverting claude's batch",
+                    "role": "group"
+                  },
+                  {
+                    "bounds": [
+                      12.0,
+                      1180.0,
+                      336.0,
+                      69.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          24.0,
+                          1188.0,
+                          220.9,
+                          17.0
+                        ],
+                        "key": "checkpoint-name-2",
+                        "name": "Before claude's run",
+                        "role": "label"
+                      },
+                      {
+                        "bounds": [
+                          252.9,
+                          1188.0,
+                          83.1,
+                          17.0
+                        ],
+                        "key": "checkpoint-seq-2",
+                        "name": "After change 12",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          24.0,
+                          1213.0,
+                          67.8,
+                          28.0
+                        ],
+                        "key": "restore-2",
+                        "name": "Restore",
+                        "role": "button"
+                      }
+                    ],
+                    "key": "checkpoint-2",
+                    "name": "Before claude's run",
+                    "role": "group"
+                  }
+                ],
+                "key": "checkpoints",
+                "role": "group"
+              }
+            ],
+            "key": "activity",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        1600.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        1600.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "activity",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/activity",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        360.0,
+        1261.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "activity-message",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/activity-message",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        0.0,
+        336.0,
+        33.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "message-line",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/#0/activity/activity-message/message-line",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        0.0,
+        336.0,
+        33.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "message-text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/activity/activity-message/message-line/message-text",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        8.0,
+        310.13,
+        17.0
+      ],
+      "role": "text",
+      "text": "Reverted: 4 changes sent. One undo takes them back."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "recent-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/recent-title",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        41.0,
+        336.0,
+        33.0
+      ],
+      "role": "heading",
+      "text": "Recent work"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "recent-work",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/recent-work",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        82.0,
+        336.0,
+        835.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "review-count",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "kit-root/#0/activity/recent-work/review-count",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        82.0,
+        336.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "3 batches to review"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "lane-0",
+      "label": "claude lane",
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "kit-root/#0/activity/recent-work/lane-0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        107.0,
+        336.0,
+        668.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "lane-head-0",
+      "label": "Fold claude, Agent, working, 12 changes, 3 batches",
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        107.0,
+        336.0,
+        45.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 10,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        111.0,
+        336.0,
+        37.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        111.0,
+        336.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#71717aff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 12,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        111.5,
+        24.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "v"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#fb923cff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "lane-dot-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 12,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0/lane-dot-0",
+      "radius": 999.0,
+      "rect": [
+        44.0,
+        115.5,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "lane-name-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 12,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0/lane-name-0",
+      "radius": 0.0,
+      "rect": [
+        60.0,
+        111.0,
+        288.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "claude"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "lane-summary-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/lane-summary-0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        132.0,
+        336.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Agent, working, 12 changes, 3 batches"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "lane-body-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        160.0,
+        336.0,
+        615.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": "#2a2a2eff",
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "batch-0-0",
+      "label": "Batch 3",
+      "opacity": 1.0,
+      "parent": 17,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        160.0,
+        336.0,
+        241.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        168.0,
+        312.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "heading-0-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 19,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#0/heading-0-0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        168.0,
+        43.92,
+        17.0
+      ],
+      "role": "text",
+      "text": "Batch 3"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "clock-0-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 19,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#0/clock-0-0",
+      "radius": 0.0,
+      "rect": [
+        289.52,
+        168.0,
+        46.48,
+        17.0
+      ],
+      "role": "text",
+      "text": "22:13:20"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "status-0-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/status-0-0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        193.0,
+        312.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "Applied"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#2",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        218.0,
+        312.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2b2118ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "review-0-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 23,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#2/review-0-0",
+      "radius": 999.0,
+      "rect": [
+        24.0,
+        218.0,
+        88.38,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#fdba74ff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 24,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#2/review-0-0/#0",
+      "radius": 0.0,
+      "rect": [
+        32.0,
+        218.0,
+        72.38,
+        16.0
+      ],
+      "role": "text",
+      "text": "Needs review"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "review-by-0-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 23,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#2/review-by-0-0",
+      "radius": 0.0,
+      "rect": [
+        120.38,
+        218.0,
+        212.53,
+        16.0
+      ],
+      "role": "text",
+      "text": "Last changed by person:ada at 22:12:50"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "summary-0-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/summary-0-0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        242.0,
+        312.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "2 added, 1 changed: Hero, Title"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "note-0-0",
+      "label": "Agent note from agent:claude",
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/note-0-0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        267.0,
+        312.0,
+        54.0
+      ],
+      "role": "figure",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "note-from-0-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 28,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/note-0-0/note-from-0-0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        267.0,
+        312.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Agent note from agent:claude"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "note-text-0-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 28,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/note-0-0/note-text-0-0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        287.0,
+        312.0,
+        34.0
+      ],
+      "role": "text",
+      "text": "“Moved the hero into the grid.\nThe title follows it.”"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#5",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        329.0,
+        312.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "show-0-0",
+      "label": "Show",
+      "opacity": 1.0,
+      "parent": 31,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#5/show-0-0",
+      "radius": 8.0,
+      "rect": [
+        24.0,
+        329.0,
+        55.97,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 32,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#5/show-0-0/label",
+      "radius": 0.0,
+      "rect": [
+        36.0,
+        334.5,
+        31.97,
+        17.0
+      ],
+      "role": "text",
+      "text": "Show"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "revert-0-0",
+      "label": "Revert",
+      "opacity": 1.0,
+      "parent": 31,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#5/revert-0-0",
+      "radius": 8.0,
+      "rect": [
+        87.97,
+        329.0,
+        61.08,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 34,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#5/revert-0-0/label",
+      "radius": 0.0,
+      "rect": [
+        99.97,
+        334.5,
+        37.08,
+        17.0
+      ],
+      "role": "text",
+      "text": "Revert"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "review-set-0-0",
+      "label": "Review Batch 3",
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        365.0,
+        312.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "review-accepted-0-0",
+      "label": "Accept: Batch 3",
+      "opacity": 1.0,
+      "parent": 36,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-accepted-0-0",
+      "radius": 8.0,
+      "rect": [
+        24.0,
+        365.0,
+        64.83,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 37,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-accepted-0-0/label",
+      "radius": 0.0,
+      "rect": [
+        36.0,
+        370.5,
+        40.83,
+        17.0
+      ],
+      "role": "text",
+      "text": "Accept"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "review-unreviewed-0-0",
+      "label": "Clear: Batch 3",
+      "opacity": 1.0,
+      "parent": 36,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-unreviewed-0-0",
+      "radius": 8.0,
+      "rect": [
+        96.83,
+        365.0,
+        54.45,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 39,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-unreviewed-0-0/label",
+      "radius": 0.0,
+      "rect": [
+        108.83,
+        370.5,
+        30.45,
+        17.0
+      ],
+      "role": "text",
+      "text": "Clear"
+    },
+    {
+      "border": "#60a5faff",
+      "description": null,
+      "fill": "#60a5fa2e",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "batch-0-1",
+      "label": "Batch 2",
+      "opacity": 1.0,
+      "parent": 17,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        409.0,
+        336.0,
+        204.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 41,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        417.0,
+        312.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "heading-0-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 42,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#0/heading-0-1",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        417.0,
+        43.77,
+        17.0
+      ],
+      "role": "text",
+      "text": "Batch 2"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "clock-0-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 42,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#0/clock-0-1",
+      "radius": 0.0,
+      "rect": [
+        289.52,
+        417.0,
+        46.48,
+        17.0
+      ],
+      "role": "text",
+      "text": "22:13:20"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "status-0-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 41,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/status-0-1",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        442.0,
+        312.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "18 of 30 applied"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "not-in-effect-0-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 41,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/not-in-effect-0-1",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        467.0,
+        312.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "Not in effect any more: what it wrote was written again since, or it was reverted."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 41,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#3",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        492.0,
+        312.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "review-0-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 47,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#3/review-0-1",
+      "radius": 999.0,
+      "rect": [
+        24.0,
+        492.0,
+        86.25,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 48,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#3/review-0-1/#0",
+      "radius": 0.0,
+      "rect": [
+        32.0,
+        492.0,
+        70.25,
+        16.0
+      ],
+      "role": "text",
+      "text": "Not reviewed"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "summary-0-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 41,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/summary-0-1",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        516.0,
+        312.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "5 changed, 1 removed: Card"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 41,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#5",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        541.0,
+        312.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "show-0-1",
+      "label": "Show",
+      "opacity": 1.0,
+      "parent": 51,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#5/show-0-1",
+      "radius": 8.0,
+      "rect": [
+        24.0,
+        541.0,
+        55.97,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 52,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#5/show-0-1/label",
+      "radius": 0.0,
+      "rect": [
+        36.0,
+        546.5,
+        31.97,
+        17.0
+      ],
+      "role": "text",
+      "text": "Show"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "revert-0-1",
+      "label": "Revert",
+      "opacity": 1.0,
+      "parent": 51,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#5/revert-0-1",
+      "radius": 8.0,
+      "rect": [
+        87.97,
+        541.0,
+        61.08,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 54,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/#5/revert-0-1/label",
+      "radius": 0.0,
+      "rect": [
+        99.97,
+        546.5,
+        37.08,
+        17.0
+      ],
+      "role": "text",
+      "text": "Revert"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "review-set-0-1",
+      "label": "Review Batch 2",
+      "opacity": 1.0,
+      "parent": 41,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/review-set-0-1",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        577.0,
+        312.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "review-accepted-0-1",
+      "label": "Accept: Batch 2",
+      "opacity": 1.0,
+      "parent": 56,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/review-set-0-1/review-accepted-0-1",
+      "radius": 8.0,
+      "rect": [
+        24.0,
+        577.0,
+        64.83,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 57,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/review-set-0-1/review-accepted-0-1/label",
+      "radius": 0.0,
+      "rect": [
+        36.0,
+        582.5,
+        40.83,
+        17.0
+      ],
+      "role": "text",
+      "text": "Accept"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "review-needsreview-0-1",
+      "label": "Needs review: Batch 2",
+      "opacity": 1.0,
+      "parent": 56,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/review-set-0-1/review-needsreview-0-1",
+      "radius": 8.0,
+      "rect": [
+        96.83,
+        577.0,
+        102.22,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 59,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-1/review-set-0-1/review-needsreview-0-1/label",
+      "radius": 0.0,
+      "rect": [
+        108.83,
+        582.5,
+        78.22,
+        17.0
+      ],
+      "role": "text",
+      "text": "Needs review"
+    },
+    {
+      "border": "#2a2a2eff",
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "batch-0-2",
+      "label": "Batch 1",
+      "opacity": 1.0,
+      "parent": 17,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        621.0,
+        336.0,
+        154.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 61,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        629.0,
+        312.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "heading-0-2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 62,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#0/heading-0-2",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        629.0,
+        41.36,
+        17.0
+      ],
+      "role": "text",
+      "text": "Batch 1"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "clock-0-2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 62,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#0/clock-0-2",
+      "radius": 0.0,
+      "rect": [
+        289.52,
+        629.0,
+        46.48,
+        17.0
+      ],
+      "role": "text",
+      "text": "22:13:20"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "status-0-2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 61,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/status-0-2",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        654.0,
+        312.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "Applied"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 61,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#2",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        679.0,
+        312.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "review-0-2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 66,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#2/review-0-2",
+      "radius": 999.0,
+      "rect": [
+        24.0,
+        679.0,
+        67.17,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 67,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#2/review-0-2/#0",
+      "radius": 0.0,
+      "rect": [
+        32.0,
+        679.0,
+        51.17,
+        16.0
+      ],
+      "role": "text",
+      "text": "Accepted"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 61,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#3",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        703.0,
+        312.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "show-0-2",
+      "label": "Show",
+      "opacity": 1.0,
+      "parent": 69,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#3/show-0-2",
+      "radius": 8.0,
+      "rect": [
+        24.0,
+        703.0,
+        55.97,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 70,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#3/show-0-2/label",
+      "radius": 0.0,
+      "rect": [
+        36.0,
+        708.5,
+        31.97,
+        17.0
+      ],
+      "role": "text",
+      "text": "Show"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "not-revertable-0-2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 69,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/#3/not-revertable-0-2",
+      "radius": 0.0,
+      "rect": [
+        87.97,
+        709.0,
+        185.33,
+        16.0
+      ],
+      "role": "text",
+      "text": "Cannot be reverted from this page."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "review-set-0-2",
+      "label": "Review Batch 1",
+      "opacity": 1.0,
+      "parent": 61,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/review-set-0-2",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        739.0,
+        312.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "review-needsreview-0-2",
+      "label": "Needs review: Batch 1",
+      "opacity": 1.0,
+      "parent": 73,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/review-set-0-2/review-needsreview-0-2",
+      "radius": 8.0,
+      "rect": [
+        24.0,
+        739.0,
+        102.22,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 74,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/review-set-0-2/review-needsreview-0-2/label",
+      "radius": 0.0,
+      "rect": [
+        36.0,
+        744.5,
+        78.22,
+        17.0
+      ],
+      "role": "text",
+      "text": "Needs review"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "review-unreviewed-0-2",
+      "label": "Clear: Batch 1",
+      "opacity": 1.0,
+      "parent": 73,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/review-set-0-2/review-unreviewed-0-2",
+      "radius": 8.0,
+      "rect": [
+        134.22,
+        739.0,
+        54.45,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 76,
+      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-2/review-set-0-2/review-unreviewed-0-2/label",
+      "radius": 0.0,
+      "rect": [
+        146.22,
+        744.5,
+        30.45,
+        17.0
+      ],
+      "role": "text",
+      "text": "Clear"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "lane-1",
+      "label": "cursor lane",
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "kit-root/#0/activity/recent-work/lane-1",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        783.0,
+        336.0,
+        45.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "lane-head-1",
+      "label": "Open cursor, Agent, idle, 3 changes, 1 batch",
+      "opacity": 1.0,
+      "parent": 78,
+      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        783.0,
+        336.0,
+        45.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 79,
+      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        787.0,
+        336.0,
+        37.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 80,
+      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        787.0,
+        336.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#71717aff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 81,
+      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        787.5,
+        24.0,
+        16.0
+      ],
+      "role": "text",
+      "text": ">"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2dd4bfff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "lane-dot-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 81,
+      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0/lane-dot-1",
+      "radius": 999.0,
+      "rect": [
+        44.0,
+        791.5,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "lane-name-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 81,
+      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0/lane-name-1",
+      "radius": 0.0,
+      "rect": [
+        60.0,
+        787.0,
+        288.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "cursor"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "lane-summary-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 80,
+      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/lane-summary-1",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        808.0,
+        336.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Agent, idle, 3 changes, 1 batch"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "lane-2",
+      "label": "You lane",
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "kit-root/#0/activity/recent-work/lane-2",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        836.0,
+        336.0,
+        45.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "lane-head-2",
+      "label": "Open You, Person, quiet, 1 change, 1 batch",
+      "opacity": 1.0,
+      "parent": 86,
+      "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        836.0,
+        336.0,
+        45.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 87,
+      "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        840.0,
+        336.0,
+        37.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 88,
+      "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        840.0,
+        336.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#71717aff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 89,
+      "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        840.5,
+        24.0,
+        16.0
+      ],
+      "role": "text",
+      "text": ">"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#6e60eaff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "lane-dot-2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 89,
+      "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0/#0/lane-dot-2",
+      "radius": 999.0,
+      "rect": [
+        44.0,
+        844.5,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "lane-name-2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 89,
+      "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0/#0/lane-name-2",
+      "radius": 0.0,
+      "rect": [
+        60.0,
+        840.0,
+        288.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "You"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "lane-summary-2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 88,
+      "path": "kit-root/#0/activity/recent-work/lane-2/lane-head-2/#0/lane-summary-2",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        861.0,
+        336.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Person, quiet, 1 change, 1 batch"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "kit-root/#0/activity/recent-work/#4",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        889.0,
+        336.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "older",
+      "label": "Show older batches",
+      "opacity": 1.0,
+      "parent": 94,
+      "path": "kit-root/#0/activity/recent-work/#4/older",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        889.0,
+        137.72,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 95,
+      "path": "kit-root/#0/activity/recent-work/#4/older/label",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        894.5,
+        113.72,
+        17.0
+      ],
+      "role": "text",
+      "text": "Show older batches"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "checkpoints-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/checkpoints-title",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        925.0,
+        336.0,
+        33.0
+      ],
+      "role": "heading",
+      "text": "Checkpoints"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoint-new",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/checkpoint-new",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        966.0,
+        336.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 98,
+      "path": "kit-root/#0/activity/checkpoint-new/#0",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        966.0,
+        336.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoint-create",
+      "label": "Create checkpoint",
+      "opacity": 1.0,
+      "parent": 99,
+      "path": "kit-root/#0/activity/checkpoint-new/#0/checkpoint-create",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        966.0,
+        129.23,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 100,
+      "path": "kit-root/#0/activity/checkpoint-new/#0/checkpoint-create/label",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        971.5,
+        105.23,
+        17.0
+      ],
+      "role": "text",
+      "text": "Create checkpoint"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoints",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/activity/checkpoints",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        1002.0,
+        336.0,
+        247.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": "#2a2a2eff",
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoint-0",
+      "label": "Before the review",
+      "opacity": 1.0,
+      "parent": 102,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-0",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        1002.0,
+        336.0,
+        93.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 103,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        1010.0,
+        312.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "checkpoint-name-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 104,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#0/checkpoint-name-0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        1010.0,
+        220.8,
+        17.0
+      ],
+      "role": "text",
+      "text": "Before the review"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "checkpoint-seq-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 104,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#0/checkpoint-seq-0",
+      "radius": 0.0,
+      "rect": [
+        252.8,
+        1010.0,
+        83.2,
+        17.0
+      ],
+      "role": "text",
+      "text": "After change 41"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "checkpoint-by-0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 103,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/checkpoint-by-0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        1035.0,
+        312.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Made by ada"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 103,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#2",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        1059.0,
+        312.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "restore-0",
+      "label": "Restore",
+      "opacity": 1.0,
+      "parent": 108,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#2/restore-0",
+      "radius": 8.0,
+      "rect": [
+        24.0,
+        1059.0,
+        67.81,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 109,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#2/restore-0/label",
+      "radius": 0.0,
+      "rect": [
+        36.0,
+        1064.5,
+        43.81,
+        17.0
+      ],
+      "role": "text",
+      "text": "Restore"
+    },
+    {
+      "border": "#2a2a2eff",
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoint-1",
+      "label": "Before reverting claude's batch",
+      "opacity": 1.0,
+      "parent": 102,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-1",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        1103.0,
+        336.0,
+        69.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 111,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        1111.0,
+        312.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "checkpoint-name-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 112,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#0/checkpoint-name-1",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        1111.0,
+        218.17,
+        17.0
+      ],
+      "role": "text",
+      "text": "Before reverting claude's batch"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "checkpoint-seq-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 112,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#0/checkpoint-seq-1",
+      "radius": 0.0,
+      "rect": [
+        250.17,
+        1111.0,
+        85.83,
+        17.0
+      ],
+      "role": "text",
+      "text": "After change 30"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 111,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#1",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        1136.0,
+        312.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "restore-1",
+      "label": "Restore",
+      "opacity": 1.0,
+      "parent": 115,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#1/restore-1",
+      "radius": 8.0,
+      "rect": [
+        24.0,
+        1136.0,
+        67.81,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 116,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-1/#1/restore-1/label",
+      "radius": 0.0,
+      "rect": [
+        36.0,
+        1141.5,
+        43.81,
+        17.0
+      ],
+      "role": "text",
+      "text": "Restore"
+    },
+    {
+      "border": "#2a2a2eff",
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "checkpoint-2",
+      "label": "Before claude's run",
+      "opacity": 1.0,
+      "parent": 102,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-2",
+      "radius": 8.0,
+      "rect": [
+        12.0,
+        1180.0,
+        336.0,
+        69.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 118,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#0",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        1188.0,
+        312.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "checkpoint-name-2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 119,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#0/checkpoint-name-2",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        1188.0,
+        220.92,
+        17.0
+      ],
+      "role": "text",
+      "text": "Before claude's run"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "checkpoint-seq-2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 119,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#0/checkpoint-seq-2",
+      "radius": 0.0,
+      "rect": [
+        252.92,
+        1188.0,
+        83.08,
+        17.0
+      ],
+      "role": "text",
+      "text": "After change 12"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 118,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#1",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        1213.0,
+        312.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "restore-2",
+      "label": "Restore",
+      "opacity": 1.0,
+      "parent": 122,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#1/restore-2",
+      "radius": 8.0,
+      "rect": [
+        24.0,
+        1213.0,
+        67.81,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 123,
+      "path": "kit-root/#0/activity/checkpoints/checkpoint-2/#1/restore-2/label",
+      "radius": 0.0,
+      "rect": [
+        36.0,
+        1218.5,
+        43.81,
+        17.0
+      ],
+      "role": "text",
+      "text": "Restore"
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    360.0,
+    1600.0
+  ]
+}

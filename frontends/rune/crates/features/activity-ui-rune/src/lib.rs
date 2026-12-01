@@ -8,21 +8,24 @@
 //! enter the app layer (rule U9: the note by `meldframe-activity`'s `Note`, which refuses a hidden character, and the actor by the
 //! strict profile), so nothing here cleans a text and a row is drawn from the rows alone.
 //!
-//! This branch adds the checkpoints; the question before a Revert or a Restore and the status line come in the next ones.
+//! This branch adds the status line and Create checkpoint; the question before a Revert or a Restore comes in the next one.
 
 mod batch;
 mod checkpoints;
 mod lane;
+mod message;
 mod ui;
 mod words;
 
 pub use batch::Send;
+pub use message::*;
 pub use ui::{Out, PanelUi};
 pub use words::*;
 
 use meldframe_app_model::{Action, ActivityState, Checkpoint, CheckpointsStatus, Confirm};
-use meldframe_ui_rune::bound::{self, Colour, Theme, colour, space};
+use meldframe_ui_rune::bound::{self, Colour, Theme, colour, radius, space};
 use meldframe_ui_rune::controls::Badge;
+use meldframe_ui_rune::controls::Kit;
 use rune::{El, col, row, text};
 use std::rc::Rc;
 
@@ -59,6 +62,60 @@ pub fn tab_badge_label(unreviewed: Option<u32>) -> &'static str {
     } else {
         "batches to review"
     }
+}
+
+/// The status region: always on the page, and the line is put into it, because a region that appears together with its text is not
+/// announced. The tone is told by the fill and by the words, never by the colour alone.
+fn status_line(theme: Theme, ui: &PanelUi) -> El {
+    let region = col().key("activity-message").role("status").w_full();
+    let Some(m) = &ui.message else { return region };
+    let fill = match m.tone {
+        Tone::Warning => Colour::WarningBg,
+        Tone::Info => Colour::Field,
+    };
+    region.child(
+        row()
+            .key("message-line")
+            .w_full()
+            .px(space::S3)
+            .py(space::S2)
+            .radius(radius::MD)
+            .fill(colour(theme, fill))
+            .child(
+                text(m.text.clone())
+                    .key("message-text")
+                    .font(bound::label())
+                    .color(colour(theme, Colour::TextStrong)),
+            ),
+    )
+}
+
+/// Create checkpoint: a button where this caller may make one, and the reason in text where not (a list that has not loaded and a
+/// server with no checkpoints are not the person's doing). It sends no name: the field for one needs the typed text path (E8.3.4).
+fn create<S: 'static>(theme: Theme, k: &Kit, send: &Send<S>, props: Props<'_>) -> El {
+    let mut out = col()
+        .key("checkpoint-new")
+        .w_full()
+        .gap(space::S2)
+        .child(row().w_full().child(batch::small(
+            k,
+            send,
+            "checkpoint-create".to_owned(),
+            "Create checkpoint",
+            Out::Action(Action::CreateCheckpoint {
+                label: String::new(),
+            }),
+            props.can_create,
+        )));
+    if let Some(why) = create_why_not(props.can_create, props.status) {
+        out = out.child(
+            text(why)
+                .key("checkpoint-create-why")
+                .font(bound::caption())
+                .color(colour(theme, Colour::TextMuted)),
+        );
+    }
+    out
 }
 
 /// A heading of a section.
@@ -124,8 +181,10 @@ pub fn panel<S: 'static>(props: Props<'_>, send: impl Fn(&mut S, Out) + 'static)
         .px(space::S3)
         .pb(space::S3)
         .gap(space::S2)
+        .child(status_line(theme, props.ui))
         .child(section(theme, "recent-title", "Recent work"))
         .child(recent)
         .child(section(theme, "checkpoints-title", "Checkpoints"))
+        .child(create(theme, &k, &send, props))
         .child(checkpoints::list(theme, &k, &send, props.checkpoints))
 }
