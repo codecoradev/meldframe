@@ -24,6 +24,9 @@ impl Drop for Bomb {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.get(2).map(String::as_str) == Some("recorder") {
+        return recorder_mode(&args);
+    }
     let (Some(dir), Some(mode)) = (args.get(1), args.get(2)) else {
         eprintln!("usage: meldframe-flight-probe <dir> <mode>");
         std::process::exit(2);
@@ -200,4 +203,30 @@ fn recurse(n: u64) -> u64 {
     let frame = [n; 128];
     std::hint::black_box(&frame);
     recurse(n + 1) + frame[7]
+}
+
+/// `recorder <hold_ms>`: starts a `Recorder` in the directory, holds it for `hold_ms`, logs an event, ends the run and prints
+/// its name. For the test that starts many of these at once.
+fn recorder_mode(args: &[String]) {
+    use meldframe_flight_os::{Recorder, RecorderConfig};
+    let hold: u64 = args.get(3).and_then(|h| h.parse().ok()).unwrap_or(0);
+    let build = BuildInfo::new("1.2.3", "abcdef0123456789", "x86_64-linux");
+    let mut config = RecorderConfig::new(std::path::PathBuf::from(&args[1]), build);
+    config.install_hooks = false;
+    let recorder = match Recorder::start(config) {
+        Ok(r) => r,
+        Err(e) => {
+            eprintln!("start failed: {e}");
+            std::process::exit(3);
+        }
+    };
+    std::thread::sleep(std::time::Duration::from_millis(hold));
+    let wrote = recorder
+        .with_flight(|f| f.event(Event::new(1, Kind::Notice).with("held", Value::Count(hold))));
+    if let Err(e) = wrote {
+        eprintln!("write failed: {e}");
+        std::process::exit(4);
+    }
+    recorder.finish();
+    println!("{}", recorder.run_name());
 }
