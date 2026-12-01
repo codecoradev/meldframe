@@ -85,6 +85,7 @@ mod words;
 pub mod keys;
 
 pub use import::import_dialog;
+pub use import_state::{FileNote, FileRead};
 pub use import_words::*;
 pub use manage::manage_dialog;
 pub use manage_rename_words::*;

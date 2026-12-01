@@ -5,30 +5,11 @@
 
 mod common;
 
+use common::import::*;
 use common::*;
 use meldframe_app::Action;
 use meldframe_ui_rune::bound::Theme;
 use serde_json::json;
-
-// (The colour is written in two pieces: the literal-colour check of `ui-literals` reads a hex colour in a test as a colour of the UI.)
-const CSS: &str = concat!(":root { --brand-500: #", "112233; --radius: 4px; }");
-
-fn opened() -> Rt {
-    let mut rt = window_with(nodes(FILE), Vec::new(), &[], Theme::Dark);
-    widen(&mut rt);
-    act(&mut rt, Action::OpenVariablesImport {});
-    rt.state.sent.clear();
-    rt
-}
-
-fn paste(rt: &mut Rt, css: &str) {
-    tab_to_field(rt, "import-text");
-    type_text(rt, css);
-}
-
-fn io(rt: &Rt) -> &meldframe_app::VariablesIo {
-    &rt.state.app.state().variables_io
-}
 
 #[test]
 fn the_dialog_is_open_when_the_app_layer_says_so_and_closing_it_keeps_the_text() {
@@ -254,18 +235,26 @@ fn a_text_that_changes_puts_the_result_away_once_and_clear_starts_again() {
 }
 
 #[test]
-fn tab_visits_the_field_and_the_buttons_that_can_be_used_and_stays_in_the_dialog() {
+fn tab_visits_the_field_the_file_chooser_and_the_buttons_that_can_be_used_and_stays_in_the_dialog()
+{
     let mut rt = opened();
     assert_eq!(
         order(&mut rt),
-        ["CSS to import", "Close", "Close"],
+        ["CSS to import", "Choose a file\u{2026}", "Close", "Close"],
         "Clear and Import are off for no text, the close button of the kit's dialog comes last"
     );
     // The focus is in the field after the paste, so the walk starts after it and ends on it.
     paste(&mut rt, CSS);
     assert_eq!(
         order(&mut rt),
-        ["Clear", "Close", "Import", "Close", "CSS to import"]
+        [
+            "Choose a file\u{2026}",
+            "Clear",
+            "Close",
+            "Import",
+            "Close",
+            "CSS to import"
+        ]
     );
 }
 

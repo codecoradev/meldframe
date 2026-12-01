@@ -5,7 +5,7 @@
 //! shell's `TextEdit` of the kit's `Field`); the host calls [`PanelUi::sync`] with the app state after every change of the app layer, so
 //! a value that changed elsewhere (another actor, an undo, a refused text) shows in the field.
 
-use crate::import_state::ImportUi;
+use crate::import_state::{FileRead, ImportUi};
 use meldframe_app_model::{Action, AppState};
 use meldframe_protocol::VarType;
 use rune::TextEdit;
@@ -22,6 +22,9 @@ use std::rc::Rc;
 pub enum Out {
     /// An action for the app layer.
     Action(Action),
+    /// The person pressed Choose a file in the Import variables dialog: the host shows its file chooser, reads the file and hands what
+    /// it found to [`PanelUi::file_read`]. (No trait for a file to read exists in `meldframe-io-core` yet: that crate has only a save.)
+    ChooseImportFile,
 }
 
 /// Where the panel's [`PanelUi`] lives in the host's state `S`.
@@ -70,7 +73,7 @@ pub struct PanelUi {
     kind: Option<VarType>,
     /// For each collection, the mode the next mode of it copies the values of (none: the default one).
     copy_from: BTreeMap<String, String>,
-    /// The text of the Import variables dialog.
+    /// The text and the note of the Import variables dialog.
     pub(crate) import: ImportUi,
 }
 
@@ -84,6 +87,12 @@ impl PanelUi {
     pub fn sync(&mut self, state: &AppState) {
         self.apply(crate::fields::fields(state));
         self.import.sync(&state.variables_io);
+    }
+
+    /// What the host read of the file the person chose in the Import variables dialog (`Out::ChooseImportFile`): the field takes the text
+    /// of a file that was read, and the note says why one was not. The actions are for the app layer, in order.
+    pub fn file_read(&mut self, read: FileRead) -> Vec<Action> {
+        self.import.file_read(read)
     }
 
     /// Take `fields` (the key and the text the app layer shows for each) as the fields of the panel.

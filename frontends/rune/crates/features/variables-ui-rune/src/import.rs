@@ -1,8 +1,8 @@
-//! The Import variables dialog: the field for the CSS text, Clear, the help, the result of the last import and its report, and Close and
-//! Import.
+//! The Import variables dialog: the field for the CSS text, the file chooser, the help, the result of the last import and its report, and
+//! Close and Import.
 //!
 //! Whether it is open, what the last import came to (the status, the counts, the report) and the name of the file the text came from are the
-//! app layer's (`VariablesIo`); the text of the field is the view's ([`PanelUi`]). Import sends the text as it is
+//! app layer's (`VariablesIo`); the text of the field and the note about the file are the view's ([`PanelUi`]). Import sends the text as it is
 //! (`ImportVariables`: the app layer reads it, refuses it or makes the commands as one undo step), and a text that changes puts away the
 //! result it was not made from (`ClearVariablesImport`).
 
@@ -39,7 +39,7 @@ pub fn import_dialog<S: 'static>(
         .gap(space::S3)
         .padding(space::S4)
         .child(field(kit, host, ui))
-        .child(clear_row(kit, host, ui));
+        .child(file_row(kit, host, ui, &v, theme));
     for (i, line) in import_help(max).into_iter().enumerate() {
         body = body.child(
             text(line)
@@ -79,19 +79,43 @@ fn field<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi) -> El {
         .build(kit)
 }
 
-/// Clear, which empties the field.
-fn clear_row<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi) -> El {
+/// Choose a file, Clear and the note about the file.
+fn file_row<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi, v: &View, theme: Theme) -> El {
     let (access, send) = (host.ui.clone(), host.send.clone());
-    row().w_full().gap(space::S3).center_y().child(
-        Button::new("import-clear", "Clear")
-            .disabled(ui.import.text().is_empty())
-            .on_press(move |s: &mut S| {
-                if let Some(a) = access(s).import.clear() {
-                    send(s, Out::Action(a));
-                }
-            })
-            .build(kit),
-    )
+    let choose = host.send.clone();
+    let empty = ui.import.text().is_empty();
+    let mut line = row()
+        .w_full()
+        .gap(space::S3)
+        .center_y()
+        .child(
+            Button::new("import-choose", "Choose a file\u{2026}")
+                .on_press(move |s: &mut S| choose(s, Out::ChooseImportFile))
+                .build(kit),
+        )
+        .child(
+            Button::new("import-clear", "Clear")
+                .disabled(empty)
+                .on_press(move |s: &mut S| {
+                    if let Some(a) = access(s).import.clear() {
+                        send(s, Out::Action(a));
+                    }
+                })
+                .build(kit),
+        );
+    // A status region that is always on the page, so the note is announced when it is put in.
+    let mut note = row().key("import-note").role("status").grow(1.0).min_w(0.0);
+    if let Some(n) = ui.import.note(v.io.import_source.as_deref()) {
+        note = note.child(
+            text(n.text)
+                .key("text")
+                .font(bound::label())
+                .color(colour(theme, if n.ok { C::TextMuted } else { C::Danger }))
+                .truncate(),
+        );
+    }
+    line = line.child(note);
+    line
 }
 
 fn footer<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi) -> El {

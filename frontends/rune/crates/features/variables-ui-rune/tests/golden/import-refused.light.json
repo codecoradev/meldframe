@@ -143,8 +143,23 @@
                             "role": "group"
                           },
                           {
+                            "actions": [
+                              "click",
+                              "focus"
+                            ],
                             "bounds": [
                               136.0,
+                              569.0,
+                              117.9,
+                              32.0
+                            ],
+                            "key": "import-choose",
+                            "name": "Choose a file…",
+                            "role": "button"
+                          },
+                          {
+                            "bounds": [
+                              265.9,
                               569.0,
                               62.5,
                               32.0
@@ -154,6 +169,19 @@
                             "role": "button",
                             "states": [
                               "disabled"
+                            ]
+                          },
+                          {
+                            "bounds": [
+                              340.3,
+                              585.0,
+                              483.7,
+                              0.0
+                            ],
+                            "key": "import-note",
+                            "role": "status",
+                            "states": [
+                              "live-polite"
                             ]
                           },
                           {
@@ -1127,6 +1155,50 @@
       "border": null,
       "description": null,
       "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "import-choose",
+      "label": "Choose a file…",
+      "opacity": 1.0,
+      "parent": 36,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1/import-choose",
+      "radius": 8.0,
+      "rect": [
+        136.0,
+        569.0,
+        117.86,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 37,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1/import-choose/label",
+      "radius": 0.0,
+      "rect": [
+        152.0,
+        576.5,
+        85.86,
+        17.0
+      ],
+      "role": "text",
+      "text": "Choose a file…"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
       "focusable": false,
       "inert": false,
       "ink": null,
@@ -1137,7 +1209,7 @@
       "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1/import-clear",
       "radius": 8.0,
       "rect": [
-        136.0,
+        265.86,
         569.0,
         62.45,
         32.0
@@ -1155,17 +1227,39 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 37,
+      "parent": 39,
       "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1/import-clear/label",
       "radius": 0.0,
       "rect": [
-        152.0,
+        281.86,
         576.5,
         30.45,
         17.0
       ],
       "role": "text",
       "text": "Clear"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "import-note",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 36,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1/import-note",
+      "radius": 0.0,
+      "rect": [
+        340.31,
+        585.0,
+        483.69,
+        0.0
+      ],
+      "role": "status",
+      "text": null
     },
     {
       "border": null,
@@ -1265,7 +1359,7 @@
       "key": "import-summary",
       "label": null,
       "opacity": 1.0,
-      "parent": 42,
+      "parent": 45,
       "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-result/import-summary",
       "radius": 8.0,
       "rect": [
@@ -1287,7 +1381,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 43,
+      "parent": 46,
       "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-result/import-summary/#0",
       "radius": 0.0,
       "rect": [
@@ -1309,7 +1403,7 @@
       "key": "import-title",
       "label": null,
       "opacity": 1.0,
-      "parent": 44,
+      "parent": 47,
       "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-result/import-summary/#0/import-title",
       "radius": 0.0,
       "rect": [
@@ -1331,7 +1425,7 @@
       "key": "import-line@0",
       "label": null,
       "opacity": 1.0,
-      "parent": 43,
+      "parent": 46,
       "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-result/import-summary/import-line@0",
       "radius": 0.0,
       "rect": [
@@ -1375,7 +1469,7 @@
       "key": "import-close",
       "label": "Close",
       "opacity": 1.0,
-      "parent": 47,
+      "parent": 50,
       "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#6/import-close",
       "radius": 8.0,
       "rect": [
@@ -1397,7 +1491,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 48,
+      "parent": 51,
       "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#6/import-close/label",
       "radius": 0.0,
       "rect": [
@@ -1419,7 +1513,7 @@
       "key": "import-run",
       "label": "Import",
       "opacity": 1.0,
-      "parent": 47,
+      "parent": 50,
       "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#6/import-run",
       "radius": 8.0,
       "rect": [
@@ -1441,7 +1535,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 50,
+      "parent": 53,
       "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#6/import-run/label",
       "radius": 0.0,
       "rect": [
