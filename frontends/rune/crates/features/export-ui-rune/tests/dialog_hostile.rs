@@ -106,12 +106,7 @@ fn the_files_are_saved_under_clean_names_the_html_the_stylesheet_and_the_png() {
     press(&mut rt, "export-save");
     let names: Vec<String> = saved(&rt).into_iter().map(|f| f.0).collect();
     assert_eq!(names, ["Hero Frame.html", "meldframe.css"]);
-    assert_eq!(
-        text(&rt, "export-said-text")
-            .or_else(|| said(&rt))
-            .as_deref(),
-        Some("meldframe.css saved.")
-    );
+    assert_eq!(said(&rt).as_deref(), Some("meldframe.css saved."));
     press(&mut rt, "tab-png");
     press(&mut rt, "export-dialog-png");
     let files: Vec<_> = rt

@@ -32,6 +32,16 @@ fn a_dialog_opened_again_starts_on_the_html_tab_shows_the_html_and_says_nothing(
     assert!(states(&tab).contains(&"selected".to_owned()), "{tab}");
 }
 
+/// The lines of the file the preview draws, without the line numbers.
+fn preview_lines(rt: &LiveRt) -> Vec<String> {
+    let all = texts_under(rt, "export-code");
+    all.iter()
+        .enumerate()
+        .filter(|(i, _)| i % 2 == 1)
+        .map(|(_, t)| t.clone())
+        .collect()
+}
+
 #[test]
 fn an_open_dialog_follows_an_agents_change_to_the_frame_and_keeps_the_tab_and_the_file_shown() {
     let mut rt = opened();
@@ -47,12 +57,23 @@ fn an_open_dialog_follows_an_agents_change_to_the_frame_and_keeps_the_tab_and_th
         element(&rt, "export-code").unwrap().label.as_deref(),
         Some("meldframe.css preview")
     );
+    // The stylesheet of the Tailwind form does not depend on the frame's size (it is the same text before and after), so what the
+    // preview draws is that text, line for line: the lines are the second column of the rows after the line numbers.
     let d = rt.state.app.state().export.dialog.clone().unwrap();
-    let lines = texts_under(&rt, "export-code");
+    assert_eq!(preview_lines(&rt), d.css.lines().collect::<Vec<_>>());
+    // The HTML file carries the size: shown again, the preview is the new text, with the 812 in it, and not the old one.
+    press(&mut rt, "export-file-html");
+    let lines = preview_lines(&rt);
+    assert_eq!(lines, after.lines().collect::<Vec<_>>());
     assert!(
-        lines.iter().any(|l| l.contains("812")) == d.css.contains("812"),
-        "the preview is the new stylesheet"
+        lines.iter().any(|l| l.contains("812")),
+        "the new width is in the preview: {lines:?}"
     );
+    assert!(
+        !before.contains("812") && before.lines().any(|l| l.contains("600")),
+        "the old text had the old width"
+    );
+    press(&mut rt, "export-file-css");
     // A change of the name is in the title, and the focus stays where it was.
     tab_to(&mut rt, "export-file-css");
     remote_update(

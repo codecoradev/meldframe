@@ -287,6 +287,15 @@ fn every_control_of_the_dialog_has_a_name_a_role_and_a_hit_area_of_24_or_more() 
             ("export-save", "button"),
         ],
     );
+    // The groups and the dialog itself, which the loop above does not cover: a role and a name each.
+    for (key, role, name) in [
+        ("export-tabs", "tablist", "Export format"),
+        ("export-style", "radiogroup", "Style"),
+        ("export-dialog", "dialog", "Export Landing"),
+    ] {
+        let e = element(&rt, key).unwrap_or_else(|| panic!("no {key}"));
+        assert_eq!((e.role, e.label.as_deref()), (role, Some(name)), "{key}");
+    }
     // The header's Close is the kit's own (`rune_kit::Dialog` sets its box to 20 by 20 in its own source): named and a button, but under
     // the 24 points of a hit area. See `the_header_close_is_the_kits_20_points_...`.
     let close = element(&rt, "close").expect("the header's Close");
@@ -303,18 +312,6 @@ fn every_control_of_the_dialog_has_a_name_a_role_and_a_hit_area_of_24_or_more() 
             ("export-close", "button"),
             ("export-dialog-png", "button"),
         ],
-    );
-    for (key, role, name) in [
-        ("export-tabs", "tablist", "Export format"),
-        ("export-style", "radiogroup", "Style"),
-        ("export-dialog", "dialog", "Export Landing"),
-    ] {
-        let _ = (key, role, name);
-    }
-    assert_eq!(element(&rt, "export-tabs").unwrap().role, "tablist");
-    assert_eq!(
-        element(&rt, "export-tabs").unwrap().label.as_deref(),
-        Some("Export format")
     );
     assert_eq!(
         node(&rt, "export-dialog-plan")["role"],
