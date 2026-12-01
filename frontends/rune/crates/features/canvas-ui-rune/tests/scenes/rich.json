@@ -1,0 +1,14 @@
+[
+  {"id": "page", "type": "frame", "x": 0, "y": 0, "w": 400, "h": 300, "fill": "#ffffff", "clip": false},
+  {"id": "g", "type": "rect", "parentId": "page", "x": 10, "y": 10, "w": 100, "h": 20, "fill": "#ff0000", "gradient": {"kind": "linear", "angle": 90, "stops": [{"pos": 0, "color": "#000000"}, {"pos": 1, "color": "#ffffff"}]}},
+  {"id": "g0", "type": "rect", "parentId": "page", "fill": "none", "x": 10, "y": 40, "w": 100, "h": 20, "gradient": {"kind": "linear", "angle": 0, "stops": [{"pos": 0, "color": "#000000"}, {"pos": 1, "color": "#ffffff"}]}},
+  {"id": "go", "type": "rect", "parentId": "page", "fill": "none", "x": 10, "y": 70, "w": 100, "h": 20, "opacity": 0.5, "gradient": {"kind": "linear", "angle": 90, "stops": [{"pos": 0, "color": "#000000"}, {"pos": 1, "color": "#ffffff"}]}},
+  {"id": "s", "type": "rect", "parentId": "page", "x": 150, "y": 10, "w": 40, "h": 40, "fill": "#ffffff", "shadows": [{"x": 10, "y": 10, "blur": 0, "spread": 0, "color": "#ff0000"}]},
+  {"id": "s2", "type": "rect", "parentId": "page", "x": 230, "y": 10, "w": 40, "h": 40, "fill": "#ffffff", "shadows": [{"x": 10, "y": 10, "blur": 0, "spread": 0, "color": "#ff0000"}, {"x": 5, "y": 5, "blur": 0, "spread": 0, "color": "#0000ff"}]},
+  {"id": "tr", "type": "rect", "parentId": "page", "x": 300, "y": 10, "w": 40, "h": 40, "fill": "#ffffff00", "shadows": [{"x": 10, "y": 10, "blur": 0, "spread": 0, "color": "#ff0000"}]},
+  {"id": "c", "type": "frame", "parentId": "page", "x": 10, "y": 110, "w": 50, "h": 50, "fill": "#c8c8c8", "radius": 10, "clip": true, "border": {"width": 4, "color": "#0000ff", "position": "center"}, "shadows": [{"x": 60, "y": 0, "blur": 0, "spread": 0, "color": "#ff0000"}]},
+  {"id": "k", "type": "rect", "parentId": "c", "x": 20, "y": 20, "w": 80, "h": 80, "fill": "#008000"},
+  {"id": "card", "type": "frame", "parentId": "page", "x": 350, "y": 70, "w": 40, "h": 36, "fill": "#eeeeee", "radius": 8},
+  {"id": "dot", "type": "rect", "parentId": "card", "x": 8, "y": 8, "w": 12, "h": 12, "fill": "#336699"},
+  {"id": "rg", "type": "rect", "parentId": "page", "fill": "none", "x": 280, "y": 200, "w": 80, "h": 80, "gradient": {"kind": "radial", "stops": [{"pos": 0, "color": "#ff0000"}, {"pos": 1, "color": "#0000ff"}]}}
+]

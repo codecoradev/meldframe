@@ -6,7 +6,7 @@
 //!
 //! # What is drawn
 //!
-//! The scene (`paint`): the fill of each box with its own alpha and its corner radius, and the border of a box, each at the
+//! The scene (`paint`, the flat part): the fill of each box with its own alpha and its corner radius, and the border of a box, each at the
 //! world rectangle of `meldframe_render::world_rects` (the placement `HitIndex` reads, so the rectangles of the painter and of a
 //! click are the same ones; only the rectangles, not the clip or the visibility the hit rule also reads). The opacity of a node
 //! is multiplied down the tree, as the web canvas does it (Pixi fades each part alone: a box under a faded frame is as faded as
@@ -29,14 +29,27 @@
 //! move with no button is the hover, a leave abandons the gesture, a wheel or a two-finger scroll is `CameraOp::Wheel` and a pinch
 //! (or Ctrl and the wheel) is `CameraOp::ZoomAt`. Nothing else in the window answers a hit.
 //!
+//! # Gradients, shadows and clip (E8.3.2, second slice)
+//!
+//! A Rune shape holds flat colours only, so the boxes that have more are elements (`tree`, `rich`): the scene is the flat shape
+//! it always was when no box needs one, and otherwise a parent element whose children come in the paint order of the file, a flat
+//! shape for each run of plain boxes and an element for each box that needs one. A gradient is Rune's own, at the CSS line of the
+//! angle (`El::linear_gradient`, the radial one reaches the farthest corner); the shadows of a box are an element behind it, in
+//! the model's order, outside the box's own clip; a frame that clips is the parent element of the boxes in it, and only when
+//! something in it sticks out (`clip` is on by default, and most frames cut nothing). The border of such a box is a stroke of the
+//! flat shape after its element, so the clip never cuts it and it lies over what the box clips. The opacity of a box is multiplied
+//! into every colour, as for the flat shape. The scene is built again for a new `App::scene_epoch` and never for a camera change.
+//!
 //! # What is not drawn, and what is not done
 //!
-//! Text, gradients, images, shadows and a `clip` (a Rune shape cannot be cut by a box: a clip would need an element for each
-//! clipping frame and no longer one shape): a box a clip would cut is painted whole. Those are the criteria C1 to C3 and the
-//! last box of E8.3.2. Guides: the app layer exposes no guide (neither a snap line nor a distance), so none is drawn; that is a
-//! gap of the app layer and not of this crate. The touch rings of the Activity panel (`AppState::activity.touches`) are not
-//! drawn yet: the data is exposed, the colours of an actor's tone and the ring's geometry are not bound to the Rune tokens.
-//! Space held for a pan, and a pointer that is not the primary button, are not sent: the window has no key state for them yet.
+//! Text, and image fills (the next slice). A shadow is not cut out of the inside of its own box (the web canvas draws the box over
+//! it with a cut), so a box with a translucent fill, none or an opacity below 1 shows its shadow through; and an ellipse that is
+//! not a circle is a pill, as on the web canvas. The border of a box with no element of its own is drawn right after its fill, so
+//! its children cover it (the web canvas draws it over them). Guides: the app layer exposes no guide (neither a snap line nor a
+//! distance), so none is drawn; that is a gap of the app layer and not of this crate. The touch rings of the Activity panel
+//! (`AppState::activity.touches`) are not drawn yet: the data is exposed, the colours of an actor's tone and the ring's geometry
+//! are not bound to the Rune tokens. Space held for a pan, and a pointer that is not the primary button, are not sent: the window
+//! has no key state for them yet.
 
 mod camera;
 mod gesture;
@@ -45,8 +58,10 @@ mod look;
 mod overlay;
 mod paint;
 mod pointer;
+mod rich;
 mod scene;
 mod selection;
+mod tree;
 
 use meldframe_app::{Action, App};
 use rune::{El, Tx, el};

@@ -1,12 +1,14 @@
-//! The cache of the scene's canvas element: the shape is built for one `App::scene_epoch` and handed on until it moves.
+//! The cache of the scene's canvas element: the element is built for one `App::scene_epoch` and handed on until it moves.
 
-use crate::paint::paint;
+use crate::tree::scene;
 use meldframe_app::App;
-use rune::{El, canvas};
+use rune::El;
 use std::cell::{Cell, RefCell};
 
 /// The canvas element of the scene for the epoch it was built at. A Rune `El` shares its shape when it is cloned, so handing
-/// it on costs the clone of an element and never a copy of the shape; the only deep copy is the one the build makes.
+/// it on costs the clone of an element and never a copy of the shape; the only deep copy is the one the build makes. A scene
+/// whose boxes need elements of their own (a gradient, shadows, a clip that cuts) holds those too, and a clone of them costs an
+/// element for each such box.
 #[derive(Default)]
 pub struct SceneShape {
     held: RefCell<Option<(u64, El)>>,
@@ -33,10 +35,7 @@ impl SceneShape {
         {
             return el.clone();
         }
-        let el = canvas(app.with_scene(|_, boxes| paint(boxes)))
-            .key("canvas")
-            .w_full()
-            .h_full();
+        let el = app.with_scene(|_, boxes| scene(boxes));
         self.builds.set(self.builds.get() + 1);
         *self.held.borrow_mut() = Some((epoch, el.clone()));
         el

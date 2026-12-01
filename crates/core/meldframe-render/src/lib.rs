@@ -26,5 +26,5 @@ pub use meldframe_variables::ModeChoice;
 pub use paint_bounds::PaintBounds;
 pub use resolve::{
     Fields, Paint, PaintedBorder, PaintedBox, PaintedGradient, PaintedImage, PaintedShadow,
-    resolve, resolve_with,
+    parse_fill, resolve, resolve_with,
 };
