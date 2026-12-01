@@ -303,3 +303,50 @@ fn a_whole_run_goes_to_disk_and_the_next_start_applies_retention() {
         serde_json::from_slice(&s.read(&run(12), "report-01.json").expect("report")).expect("json");
     assert_eq!(report["detail"]["number"], 11);
 }
+
+#[cfg(unix)]
+#[test]
+fn a_store_that_keeps_live_runs_refuses_to_delete_one_that_looks_live() {
+    use std::time::{Duration, SystemTime};
+    let tmp = Tmp::new();
+    let mut s = DirStore::new(tmp.path().join("flight"))
+        .expect("store")
+        .keep_live_runs();
+    let root = tmp.path().join("flight");
+    let age = |run: &RunId, days: u64| {
+        let t = SystemTime::now() - Duration::from_secs(days * 24 * 60 * 60 + 60);
+        let dir = root.join(run.as_str());
+        for e in fs::read_dir(&dir).expect("dir").flatten() {
+            fs::File::open(e.path())
+                .expect("open")
+                .set_modified(t)
+                .expect("set");
+        }
+        fs::File::open(&dir)
+            .expect("open dir")
+            .set_modified(t)
+            .expect("set");
+    };
+    for n in 1..=4 {
+        s.create_run(&run(n)).expect("create");
+        s.write(&run(n), "meta.json", b"{}").expect("write");
+    }
+    s.write(&run(2), "end.json", b"{}").expect("end");
+    age(&run(3), 2);
+    age(&run(4), 0);
+    assert_eq!(
+        s.delete_run(&run(1)).expect_err("fresh, no end").0,
+        "run looks live"
+    );
+    s.delete_run(&run(2)).expect("an ended run goes");
+    s.delete_run(&run(3))
+        .expect("a run with no end that nothing touched for two days goes");
+    assert!(
+        s.delete_run(&run(4)).is_err(),
+        "one touched a minute ago is live"
+    );
+    let mut plain = DirStore::new(&root).expect("store");
+    plain
+        .delete_run(&run(1))
+        .expect("a store that does not keep live runs deletes any");
+}
