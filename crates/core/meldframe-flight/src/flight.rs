@@ -10,7 +10,7 @@ use crate::record::{BuildInfo, Event, Kind, Sample, Value};
 use crate::report::ReportKind;
 use crate::ring::Ring;
 use crate::scrub::Scrubber;
-use crate::store::{RunId, Store, StoreError, plan_retention_except};
+use crate::store::{RunId, Store, StoreError, over_retention};
 
 /// The log of a run: one JSON object a line, events and samples.
 pub const LOG_FILE: &str = "events.jsonl";
@@ -50,7 +50,7 @@ pub struct Flight<S: Store> {
 }
 
 impl<S: Store> Flight<S> {
-    /// Starts `run`: deletes the oldest runs the retention rule asks for ([`plan_retention_except`]), creates the run
+    /// Starts `run`: deletes the oldest runs the retention rule asks for ([`crate::plan_retention_except`]), creates the run
     /// and writes its meta record. A run that cannot be deleted stays, in the count and in the bytes, and the next
     /// oldest is deleted in its place; how many stayed is [`Flight::stuck_runs`] and a notice event says so.
     pub fn start(
@@ -60,12 +60,24 @@ impl<S: Store> Flight<S> {
         scrubber: Scrubber,
         tick: u64,
     ) -> Result<Self, StoreError> {
+        // One pass over the runs, oldest first: each is asked about once. What cannot be deleted stays, in the count and in
+        // the bytes, and the next oldest is asked in its place, which is what `plan_retention_except` plans; this does it
+        // without making the plan again after each answer, which took time with the cube of the runs that stayed.
         let mut runs = store.runs()?;
-        let mut stuck: Vec<RunId> = Vec::new();
-        while let Some(old) = plan_retention_except(&runs, &stuck).into_iter().next() {
-            match store.delete_run(&old) {
-                Ok(()) => runs.retain(|r| r.id != old),
-                Err(_) => stuck.push(old),
+        runs.sort_by(|a, b| a.id.cmp(&b.id));
+        let mut total: u64 = runs.iter().map(|r| r.bytes).sum();
+        let mut left = runs.len();
+        let mut stuck = 0;
+        for old in &runs {
+            if !over_retention(left, total) {
+                break;
+            }
+            match store.delete_run(&old.id) {
+                Ok(()) => {
+                    total -= old.bytes;
+                    left -= 1;
+                }
+                Err(_) => stuck += 1,
             }
         }
         store.create_run(&run)?;
@@ -80,7 +92,7 @@ impl<S: Store> Flight<S> {
             log_bytes: 0,
             log_lines: 0,
             dropped: 0,
-            stuck: stuck.len(),
+            stuck,
             reports: 0,
         };
         flight.event(Event::new(tick, Kind::Start))?;

@@ -11,6 +11,21 @@ use crate::limits::{MAX_RUN_BYTES, MAX_RUNS, MAX_TOTAL_BYTES};
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct StoreError(pub String);
 
+/// The text of the error that `create_run` answers for a name that is taken.
+pub const RUN_EXISTS: &str = "run exists";
+
+impl StoreError {
+    /// The error of `create_run` for a run that exists.
+    pub fn run_exists() -> Self {
+        StoreError(RUN_EXISTS.into())
+    }
+
+    /// True for the error of [`StoreError::run_exists`]: a start that meets it may try the next name.
+    pub fn is_run_exists(&self) -> bool {
+        self.0 == RUN_EXISTS
+    }
+}
+
 impl fmt::Display for StoreError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(&self.0)
@@ -106,15 +121,14 @@ pub fn plan_retention(runs: &[RunInfo]) -> Vec<RunId> {
 /// Like [`plan_retention`], for runs that could not be deleted (`stuck`): they stay in the count and in the bytes, and
 /// the plan takes the next oldest runs in their place. A caller deletes the plan's first run, and asks again.
 pub fn plan_retention_except(runs: &[RunInfo], stuck: &[RunId]) -> Vec<RunId> {
+    let stuck: std::collections::HashSet<&RunId> = stuck.iter().collect();
     let mut sorted: Vec<&RunInfo> = runs.iter().collect();
     sorted.sort_by(|a, b| a.id.cmp(&b.id));
     let mut total: u64 = sorted.iter().map(|r| r.bytes).sum();
     let mut left = sorted.len();
     let mut out = Vec::new();
     for run in sorted {
-        let over_count = left + 1 > MAX_RUNS;
-        let over_bytes = total + MAX_RUN_BYTES as u64 > MAX_TOTAL_BYTES as u64;
-        if !(over_count || over_bytes) {
+        if !over_retention(left, total) {
             break;
         }
         if stuck.contains(&run.id) {
@@ -125,6 +139,13 @@ pub fn plan_retention_except(runs: &[RunInfo], stuck: &[RunId]) -> Vec<RunId> {
         left -= 1;
     }
     out
+}
+
+/// True when `left` runs of `total` bytes are too many for a new run to start beside them: more than [`MAX_RUNS`] with it, or
+/// more bytes than [`MAX_TOTAL_BYTES`] with the room [`MAX_RUN_BYTES`] for it. The one test of the rule, for the plan and
+/// for `Flight::start`.
+pub(crate) fn over_retention(left: usize, total: u64) -> bool {
+    left + 1 > MAX_RUNS || total + MAX_RUN_BYTES as u64 > MAX_TOTAL_BYTES as u64
 }
 
 /// A store in memory.
@@ -168,7 +189,7 @@ impl Store for MemStore {
 
     fn create_run(&mut self, run: &RunId) -> Result<(), StoreError> {
         if self.runs.contains_key(run) {
-            return Err(StoreError("run exists".into()));
+            return Err(StoreError::run_exists());
         }
         self.runs.insert(run.clone(), BTreeMap::new());
         Ok(())
