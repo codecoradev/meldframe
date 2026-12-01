@@ -1849,6 +1849,7 @@ dependencies = [
 name = "meldframe-flight-os"
 version = "0.0.0"
 dependencies = [
+ "libc",
  "meldframe-flight",
  "serde_json",
 ]
