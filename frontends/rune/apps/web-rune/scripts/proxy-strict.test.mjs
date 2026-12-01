@@ -82,8 +82,10 @@ function handshake(headers, target = port) {
             upgraded.add(socket);
             resolve({ status: res.statusCode, socket });
         });
-        req.on('response', (res) => resolve({ status: res.statusCode }));
+        req.on('response', (res) => resolve({ status: res.statusCode, headers: res.headers }));
         req.on('error', reject);
+        // A proxy that never answers the handshake fails the test where it is, not the run.
+        req.setTimeout(5_000, () => req.destroy(new Error('no answer to the handshake in 5000 ms')));
         req.end();
     });
 }
@@ -130,6 +132,56 @@ describe('a server that does not answer in time', () => {
             slow.closeAllConnections();
             silent.close();
             for (const socket of held) socket.destroy();
+        }
+    });
+
+    test('a handshake the server leaves unanswered is a 504 with the marker, not a page that waits for ever', async () => {
+        const held = new Set();
+        const silent = tcpServer((socket) => held.add(socket.on('data', () => {}).on('error', () => {})));
+        await new Promise((resolve) => silent.listen(0, '127.0.0.1', resolve));
+        const slow = await start({ dir: tmpdir(), port: 0, server: `http://127.0.0.1:${silent.address().port}`, token: TOKEN, timeoutMs: 300 });
+        try {
+            const began = Date.now();
+            const answer = await handshake({ origin: `http://127.0.0.1:${slow.address().port}` }, slow.address().port);
+            assert.equal(answer.status, 504);
+            assert.equal(answer.headers['x-meldframe-proxy'], 'unreachable');
+            assert.ok(Date.now() - began < 4_000, 'answered at the timeout');
+        } finally {
+            slow.close();
+            slow.closeAllConnections();
+            silent.close();
+            for (const socket of held) socket.destroy();
+        }
+    });
+
+    test('a socket that is open and quiet after the handshake is not cut by the timeout (a WebSocket is quiet between frames)', async () => {
+        const quick = await start({ dir: tmpdir(), port: 0, server: `http://127.0.0.1:${upstream.address().port}`, token: TOKEN, timeoutMs: 300 });
+        try {
+            const { status, socket } = await handshake({ origin: `http://127.0.0.1:${quick.address().port}` }, quick.address().port);
+            assert.equal(status, 101);
+            let closed = false;
+            socket.on('close', () => (closed = true));
+            await new Promise((resolve) => setTimeout(resolve, 900));
+            assert.equal(closed, false);
+        } finally {
+            quick.close();
+            quick.closeAllConnections();
+        }
+    });
+
+    test('a handshake to a server that is not there is a 502 with the marker', async () => {
+        const probe = createServer();
+        await new Promise((resolve) => probe.listen(0, '127.0.0.1', resolve));
+        const gone = probe.address().port;
+        await new Promise((resolve) => probe.close(resolve));
+        const down = await start({ dir: tmpdir(), port: 0, server: `http://127.0.0.1:${gone}`, token: TOKEN });
+        try {
+            const answer = await handshake({ origin: `http://127.0.0.1:${down.address().port}` }, down.address().port);
+            assert.equal(answer.status, 502);
+            assert.equal(answer.headers['x-meldframe-proxy'], 'unreachable');
+        } finally {
+            down.close();
+            down.closeAllConnections();
         }
     });
 
@@ -269,5 +321,32 @@ describe('where the proxy may send the token', () => {
         assert.equal(refused.code, 1);
         assert.match(refused.err, /MELDFRAME_WEB_ALLOW_REMOTE=1/);
         assert.ok(!refused.err.includes(TOKEN));
+    });
+
+    test('the command says where it forwards to by host and port only: a password in the address is never printed', async () => {
+        const run = (server) =>
+            new Promise((resolve) => {
+                const child = spawn(process.execPath, [join(dirname(fileURLToPath(import.meta.url)), 'proxy.mjs'), '--port', '0', '--server', server], {
+                    env: { ...process.env, MELDFRAME_TOKEN: TOKEN },
+                    stdio: ['ignore', 'pipe', 'pipe'],
+                });
+                let out = '';
+                const finish = () => {
+                    child.kill();
+                    resolve(out);
+                };
+                child.stdout.on('data', (c) => ((out += c), finish()));
+                child.stderr.on('data', (c) => ((out += c), finish()));
+                child.on('exit', () => resolve(out));
+                setTimeout(finish, 5_000).unref();
+            });
+        const started = await run('http://name:hunter2@127.0.0.1:9');
+        assert.match(started, /\/v1 to 127\.0\.0\.1:9\)/);
+        assert.ok(!started.includes('hunter2') && !started.includes('name:'));
+        const refused = await run('http://name:hunter2@example.com:9');
+        assert.ok(!refused.includes('hunter2'));
+        const broken = await run('http://name:hunter2@[bad');
+        assert.match(broken, /not an address/);
+        assert.ok(!broken.includes('hunter2'));
     });
 });
