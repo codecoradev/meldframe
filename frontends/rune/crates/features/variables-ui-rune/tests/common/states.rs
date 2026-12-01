@@ -112,11 +112,15 @@ pub fn states(theme: Theme) -> Vec<(String, Rt)> {
     add("import-empty", import_open(theme, None));
     let mut file = import_open(theme, None);
     file.update(|s, _| {
-        for a in s.ui.file_read(variables_ui_rune::FileRead::Text {
-            name: "colors.css".into(),
-            bytes: 2048,
-            text: concat!(":root { --brand-500: #", "112233; }").into(),
-        }) {
+        let ticket = s.ui.begin_choose();
+        for a in s.ui.file_read(
+            ticket,
+            variables_ui_rune::FileRead::Text {
+                name: "colors.css".into(),
+                bytes: 2048,
+                text: concat!(":root { --brand-500: #", "112233; }").into(),
+            },
+        ) {
             s.dispatch(a);
         }
     });
@@ -125,9 +129,13 @@ pub fn states(theme: Theme) -> Vec<(String, Rt)> {
     // A file that was too large to read: the reason in the note, in the danger colour, and the field as it was.
     let mut refused = import_open(theme, None);
     refused.update(|s, _| {
-        s.ui.file_read(variables_ui_rune::FileRead::TooLarge {
-            bytes: 2 * 1024 * 1024,
-        });
+        let ticket = s.ui.begin_choose();
+        s.ui.file_read(
+            ticket,
+            variables_ui_rune::FileRead::TooLarge {
+                bytes: 2 * 1024 * 1024,
+            },
+        );
     });
     settle(&mut refused);
     add("import-file-refused", refused);

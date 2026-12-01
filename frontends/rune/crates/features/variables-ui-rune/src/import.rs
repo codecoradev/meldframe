@@ -82,7 +82,7 @@ fn field<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi) -> El {
 /// Choose a file, Clear and the note about the file.
 fn file_row<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi, v: &View, theme: Theme) -> El {
     let (access, send) = (host.ui.clone(), host.send.clone());
-    let choose = host.send.clone();
+    let (choose, access_choose) = (host.send.clone(), host.ui.clone());
     let empty = ui.import.text().is_empty();
     let mut line = row()
         .w_full()
@@ -90,7 +90,10 @@ fn file_row<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi, v: &View, theme
         .center_y()
         .child(
             Button::new("import-choose", "Choose a file\u{2026}")
-                .on_press(move |s: &mut S| choose(s, Out::ChooseImportFile))
+                .on_press(move |s: &mut S| {
+                    let ticket = access_choose(s).import.begin_choose();
+                    choose(s, Out::ChooseImportFile(ticket));
+                })
                 .build(kit),
         )
         .child(

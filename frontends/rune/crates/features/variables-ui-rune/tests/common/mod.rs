@@ -28,6 +28,8 @@ pub struct Shown {
     pub events: Vec<Event>,
     /// How many times the person pressed Choose a file in the Import variables dialog.
     pub chose_file: usize,
+    /// The ticket of the latest press on Choose a file: what a host keeps until its chooser answers.
+    pub ticket: Option<variables_ui_rune::Ticket>,
 }
 
 pub type Rt = Runtime<Shown>;
@@ -48,7 +50,10 @@ fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
         |s: &mut Shown| &mut s.ui,
         |s: &mut Shown, out| match out {
             Out::Action(a) => s.dispatch(a),
-            Out::ChooseImportFile => s.chose_file += 1,
+            Out::ChooseImportFile(t) => {
+                s.chose_file += 1;
+                s.ticket = Some(t);
+            }
         },
     );
     // The card the panel is in: the colour its fields are drawn against, and its padding.
@@ -161,6 +166,7 @@ pub fn window_with(file: Vec<Node>, commands: Vec<Command>, select: &[&str], the
         sent: Vec::new(),
         events: Vec::new(),
         chose_file: 0,
+        ticket: None,
     };
     let mut rt = Runtime::new(
         shown,

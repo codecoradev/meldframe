@@ -15,7 +15,8 @@ use variables_ui_rune::FileRead;
 fn chosen(rt: &mut Rt, read: FileRead) -> Vec<Action> {
     let mut actions = Vec::new();
     rt.update(|s, _| {
-        actions = s.ui.file_read(read);
+        let ticket = s.ui.begin_choose();
+        actions = s.ui.file_read(ticket, read);
         for a in actions.clone() {
             s.dispatch(a);
         }
@@ -198,11 +199,15 @@ fn a_file_read_while_the_result_of_an_applied_import_is_still_shown_is_not_clear
     assert!(element(&rt, "import-title").is_some());
     let mut actions = Vec::new();
     rt.update(|s, _| {
-        actions = s.ui.file_read(FileRead::Text {
-            name: "a.css".into(),
-            bytes: 10,
-            text: ":root { --other: 1px; }".into(),
-        });
+        let ticket = s.ui.begin_choose();
+        actions = s.ui.file_read(
+            ticket,
+            FileRead::Text {
+                name: "a.css".into(),
+                bytes: 10,
+                text: ":root { --other: 1px; }".into(),
+            },
+        );
         s.ui.sync(s.app.state());
         for a in actions.clone() {
             s.dispatch(a);
