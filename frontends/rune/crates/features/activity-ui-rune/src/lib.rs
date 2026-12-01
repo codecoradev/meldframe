@@ -8,10 +8,11 @@
 //! enter the app layer (rule U9: the note by `meldframe-activity`'s `Note`, which refuses a hidden character, and the actor by the
 //! strict profile), so nothing here cleans a text and a row is drawn from the rows alone.
 //!
-//! This branch adds the status line and Create checkpoint; the question before a Revert or a Restore comes in the next one.
+//! The question before a Revert or a Restore is the kit's Dialog, put in the layer the host mounts over the page (`controls::mount`).
 
 mod batch;
 mod checkpoints;
+mod dialog;
 mod lane;
 mod message;
 mod ui;
@@ -39,7 +40,7 @@ pub struct Props<'a> {
     pub status: CheckpointsStatus,
     /// The actor of this window: its lane is called You.
     pub own: &'a str,
-    /// The question being asked, or none: drawn from the next branch on.
+    /// The question being asked, or none.
     pub confirm: Option<&'a Confirm>,
     pub ui: &'a PanelUi,
     /// The zone the clock is written in, minutes east of UTC.
@@ -128,12 +129,18 @@ fn section(theme: Theme, key: &'static str, title: &'static str) -> El {
         .py(space::S2)
 }
 
-/// The panel: the status region, Recent work (the count to review, the lanes, older batches) and Checkpoints.
-pub fn panel<S: 'static>(props: Props<'_>, send: impl Fn(&mut S, Out) + 'static) -> El {
+/// The panel: the status region, Recent work (the count to review, the lanes, older batches) and Checkpoints. The question being
+/// asked, if any, goes in `layer`, which the host mounts over the page.
+pub fn panel<S: 'static>(
+    props: Props<'_>,
+    send: impl Fn(&mut S, Out) + 'static,
+    layer: &mut Vec<El>,
+) -> El {
     let send: Send<S> = Rc::new(send);
     let theme = props.theme;
     let k = bound::shared_kit(theme);
     let c = |role| colour(theme, role);
+    dialog::question(&props, &k, &send, layer);
     let lanes = lane_views(props.activity, props.own);
     let mut recent = col().key("recent-work").w_full().gap(space::S2);
     if let Some(line) = review_count_line(props.activity.unreviewed_count) {

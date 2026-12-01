@@ -6,7 +6,7 @@
 mod common;
 
 use common::*;
-use meldframe_app_model::{CheckpointsStatus, Event};
+use meldframe_app_model::{BatchRef, CheckpointsStatus, Confirm, Event};
 use meldframe_ui_rune::bound::Theme;
 use serde_json::json;
 
@@ -50,6 +50,30 @@ fn states(theme: Theme) -> Vec<(String, Rt)> {
     });
     add("headerless", headerless);
     add("empty-unknown", window(theme, fixtures::empty_unknown()));
+    let mut revert = window(theme, fixtures::busy());
+    update(&mut revert, |s| {
+        s.confirm = Some(Confirm::revert(&BatchRef {
+            actor: "agent:claude".into(),
+            key_prefix: "b3".into(),
+        }));
+    });
+    rest(&mut revert);
+    add("question-revert", revert);
+    let mut nothing = window(theme, fixtures::busy());
+    update(&mut nothing, |s| {
+        s.confirm = Some(Confirm::revert(&BatchRef {
+            actor: "agent:claude".into(),
+            key_prefix: "b2".into(),
+        }));
+    });
+    rest(&mut nothing);
+    add("question-revert-nothing", nothing);
+    let mut restore = window(theme, fixtures::busy());
+    update(&mut restore, |s| {
+        s.confirm = Some(Confirm::Restore { id: "cp1".into() });
+    });
+    rest(&mut restore);
+    add("question-restore", restore);
     let mut warning = window(theme, fixtures::busy());
     update(&mut warning, |s| {
         s.ui.saw(&[Event::Refused {

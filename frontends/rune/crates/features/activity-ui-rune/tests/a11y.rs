@@ -108,14 +108,14 @@ fn space_and_return_both_press_the_buttons_of_the_panel() {
     tab_to(&mut rt, "show-0-0");
     key(&mut rt, rune::Key::Text(" ".into()));
     key(&mut rt, rune::Key::Enter);
-    tab_to(&mut rt, "restore-0");
+    tab_to(&mut rt, "checkpoint-create");
     key(&mut rt, rune::Key::Text(" ".into()));
     key(&mut rt, rune::Key::Enter);
     let sent = &rt.state.sent;
     assert_eq!(sent.len(), 4, "{sent:?}");
     assert_eq!(sent[0], sent[1], "Space and Return press Show alike");
-    assert!(sent[0].contains("SelectBatch") && sent[2].contains("AskRestore"));
-    assert_eq!(sent[2], sent[3]);
+    assert!(sent[0].contains("SelectBatch") && sent[2].contains("CreateCheckpoint"));
+    assert_eq!(sent[2], sent[3], "and Create checkpoint");
 }
 
 /// The tabs of the right card as the layout draws them, with the Activity count the panel's helpers give.

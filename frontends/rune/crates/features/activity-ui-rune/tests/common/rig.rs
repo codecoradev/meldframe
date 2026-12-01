@@ -3,7 +3,9 @@
 //! an action is its own tests'.
 use super::fixtures::Data;
 use activity_ui_rune::{Out, PanelUi, Props, panel};
-use meldframe_app_model::{ActivityState, Checkpoint, CheckpointsStatus, Confirm};
+use meldframe_app_model::{
+    Action, ActivityOp, ActivityState, Checkpoint, CheckpointsStatus, Confirm,
+};
 use meldframe_ui_rune::bound::{self, Theme};
 use meldframe_ui_rune::controls::mount;
 use rune::{Cx, El, ElementInfo, Env, Runtime, col};
@@ -27,6 +29,7 @@ pub type Rt = Runtime<Shown>;
 
 fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
     let k = bound::shared_kit(s.theme);
+    let mut layer = Vec::new();
     let page = col().w_full().child(panel(
         Props {
             theme: s.theme,
@@ -41,12 +44,25 @@ fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
         },
         |s: &mut Shown, out| {
             s.sent.push(format!("{out:?}"));
-            if let Out::Lane { actor, open } = &out {
-                s.ui.set_lane(actor, *open);
+            match &out {
+                Out::Lane { actor, open } => s.ui.set_lane(actor, *open),
+                // What `meldframe-app` does with the questions (its `confirm.rs` tests hold the rules): ask opens, an answer closes.
+                Out::Action(Action::Activity { op }) => match op {
+                    ActivityOp::AskRevert { batch } => s.confirm = Some(Confirm::revert(batch)),
+                    ActivityOp::AskRestore { id } => {
+                        s.confirm = Some(Confirm::Restore { id: id.clone() })
+                    }
+                    ActivityOp::Cancel {}
+                    | ActivityOp::ConfirmRevert { .. }
+                    | ActivityOp::ConfirmRestore { .. } => s.confirm = None,
+                    ActivityOp::SetTab { .. } => {}
+                },
+                Out::Action(_) => {}
             }
         },
+        &mut layer,
     ));
-    mount(cx, &k, page, Vec::new())
+    mount(cx, &k, page, layer)
 }
 
 /// The panel at the width of the right card's Activity tab (360) over `data`, in a window tall enough for all of it.
@@ -78,6 +94,13 @@ pub fn settle(rt: &mut Rt) {
     }
     rt.settle_all();
     rt.frame(0.0);
+}
+
+/// Let the entrance of an open dialog and the exit of a closed one finish, as a window's frames do.
+pub fn rest(rt: &mut Rt) {
+    for _ in 0..40 {
+        rt.frame(1.0 / 60.0);
+    }
 }
 
 /// Change the data the way the app layer would, then draw.
