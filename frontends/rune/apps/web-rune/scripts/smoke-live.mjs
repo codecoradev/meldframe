@@ -33,11 +33,13 @@ const VIEWPORT = { width: 1280, height: 800 };
 const ACTOR = 'user:dev';
 
 // What the bounds below pin, with room for a slow machine, measured on one machine (Chromium 158 headless, software GL, loopback).
-// The page connects in 0.4 s: 3.1 s without the first load, 2.9 s when a socket frame does not wake the loop (the connect bound
-// is the one that catches both). Six changes show on a second page within 0.1 s of their click (read without any call into it that
+// The page connects in 0.4 s (5.0 s once, on a cold start after other checks, which is why the bound on the whole connect is wide).
+// Without the first load the file is asked for only after the app's own backoff, about 3 s after the page has drawn: the bound on
+// that gap (the first request for the file, from the first frame) catches it and does not move with a cold start. Six changes show on a second page within 0.1 s of their click (read without any call into it that
 // could wake its loop), and 0.8 to 1 s when a socket frame does not wake the loop. An idle page sets two timers a second, 240 when
 // the loop's sleep is computed backwards, and 0.3 when the machine's timers run on a clock that steps back an hour.
-const CONNECT_MS = 2_000;
+const CONNECT_MS = 5_000;
+const FIRST_LOAD_MS = 1_500;
 const SHOWN_MS = 500;
 const MOVES = 6;
 const STEPPED_TIMERS_PER_S = 1.2;
@@ -145,9 +147,14 @@ async function open(name, { failFirstLoad = false, failWebSocket = false, actor 
     page.on('response', (r) => {
         if (r.url().includes('/v1/')) page.calls.push(`${r.request().method()} ${new URL(r.url()).pathname} ${r.status()}`);
     });
+    // The first request for the file, and the first frame, so that the gap between them does not depend on how long a cold page took.
+    page.on('request', (r) => {
+        if (page.firstLoad === undefined && r.method() === 'GET' && r.url().endsWith(`/v1/files/${name}`)) page.firstLoad = Date.now();
+    });
     page.startedAt = Date.now();
     await page.goto(`${pageUrl}/?live=1&file=${name}&actor=${actor}`);
     await page.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
+    page.drawnAt = Date.now();
     return page;
 }
 const tree = async (page) => JSON.parse(await page.evaluate(() => globalThis.__meldframeTree));
@@ -185,7 +192,10 @@ try {
     check(now === 'Connected', 'the status says Connected', now);
     const connectedIn = Date.now() - page.startedAt;
     check(page.calls.includes(`GET /v1/files/${file} 200`), 'the page asked for the file and the proxy answered 200', page.calls.join(', '));
-    // The page connects in well under a second here; the first load asked for only after the app's own backoff took about 3 s.
+    // The page asks for the file as its first act (before or just after its first frame is seen from here); without that the app's
+    // own backoff asks for it about 3 s later. A page that never asked has no gap to measure.
+    const asked = page.firstLoad === undefined ? Infinity : page.firstLoad - page.drawnAt;
+    check(asked <= FIRST_LOAD_MS, `the page asks for the file within ${FIRST_LOAD_MS} ms of its first frame`, `${asked} ms`);
     check(connectedIn <= CONNECT_MS, `the page is Connected within ${CONNECT_MS} ms of the navigation`, `${connectedIn} ms`);
     // A second page connects now and has the time the checks below take to settle (the first seconds of a page are busy), so
     // what it shows after the change came over its socket.
@@ -223,7 +233,11 @@ try {
     const moved = log.nodes.find((n) => n.id === 'box1');
     check(log.seq > seq && moved?.x === 20 && moved?.y === 10, 'the op is in the log of the server: the node is at x 20', `seq ${seq} to ${log.seq}, x ${moved?.x}`);
     check(moved?.lastActor === ACTOR, `the server attributes the edit to ${ACTOR}`, String(moved?.lastActor));
-    check(page.calls.some((c) => /^POST \/v1\/files\/[^/]+\/tools\/apply_commands 200$/.test(c)), 'the op went out as one POST the proxy forwarded', page.calls.join(', '));
+    // The answer reaches the page a few milliseconds after the server has applied the op, and the page's own record of it a little
+    // later (the first run of four read it too early): give it two seconds.
+    const posted = () => page.calls.some((c) => /^POST \/v1\/files\/[^/]+\/tools\/apply_commands 200$/.test(c));
+    for (const end = Date.now() + 2_000; !posted() && Date.now() < end; ) await page.waitForTimeout(50);
+    check(posted(), 'the op went out as one POST the proxy forwarded', page.calls.join(', '));
 
     // x 115 is inside the box only after the move (10 to 110 before, 20 to 120 after): the live socket brought the change.
     const seen = await selectAt(other, 115, 40);

@@ -1,4 +1,6 @@
-//! The scene file: the nodes a page opens on. The format is the one of the states of `tools/snap` (`{"nodes": [...]}`); a
+//! The scene file: the nodes a page opens on.
+//!
+//! The format is the one of the states of `tools/snap` (`{"nodes": [...]}`); a
 //! `steps` list in it is the harness's scripted input and means nothing to a page, so it is left unread.
 
 use meldframe_desktop::State;

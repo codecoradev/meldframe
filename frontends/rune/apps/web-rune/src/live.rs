@@ -1,4 +1,6 @@
-//! The live half of the page (E8.4.2, slice 3): `open_live` starts the shell on the page's own
+//! The live half of the page: it opens the file of the page's own origin through the dev proxy.
+//!
+//! (E8.4.2, slice 3) `open_live` starts the shell on the page's own
 //! origin, reading the file of the dev server through the dev proxy (`scripts/proxy.mjs`, which
 //! adds the development token). The page args say which file and actor: `?file=` and `?actor=`,
 //! read by [`page_args_of`]; the defaults are the seeded file and the dev token's actor, which the

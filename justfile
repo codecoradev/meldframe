@@ -62,13 +62,19 @@ web-rune-live:
 
 # Unit tests of the dev proxy of the Rune web app (E8.4.2): a fake server behind it, no browser, no build
 web-rune-proxy-test:
-    node --test frontends/rune/apps/web-rune/scripts/proxy.test.mjs
+    node --test frontends/rune/apps/web-rune/scripts/proxy.test.mjs frontends/rune/apps/web-rune/scripts/proxy-strict.test.mjs
 
 # Open the Rune web app with `?live=1` in Chromium against a development server of this revision started in memory, and assert the load, Connected, an op of the page in the server's log and a second page that sees it (needs Playwright on NODE_PATH, a build and `cargo build -p meldframe-server`, see AGENTS.md)
 web-rune-live-smoke:
     @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
     cargo build -p meldframe-server
     node frontends/rune/apps/web-rune/scripts/smoke-live.mjs
+
+# The reconnect proof of the Rune web app (E8.4.2): the cursor of the socket, a server that stays down, an op in flight when it dies, no token in the page; takes about two minutes (same needs as web-rune-live-smoke)
+web-rune-live-e2e:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    cargo build -p meldframe-server
+    node frontends/rune/apps/web-rune/scripts/live-e2e.mjs
 
 # Open the built Rune web app in Chromium and assert its element tree (needs Playwright on NODE_PATH, see AGENTS.md)
 web-rune-smoke:
