@@ -5,7 +5,7 @@ use super::{Gallery, Kind, Six};
 use crate::bound::{self, Colour, colour, size, space};
 use crate::controls::{
     self, Badge, Button, Dialog, Field, IconButton, Menu, MenuItem, Popover, Segment, Segmented,
-    State, Switch, Tab, Tabs, Variant, tooltip,
+    State, Switch, Tab, Tabs, TextArea, Variant, tooltip,
 };
 use rune::{Cx, El, col, el, row};
 
@@ -41,6 +41,16 @@ fn field(
         Some(e) => f.error(e),
         None => f,
     }
+}
+
+/// A multi-line field of four lines: the page's own edit, and what the field reported (`change:<text>`).
+fn textarea(g: &Gallery) -> TextArea {
+    TextArea::new("subject", "CSS to import", &g.edit)
+        .rows(4)
+        .placeholder("Paste CSS with a :root block")
+        .state(g.forced())
+        .on_edit(|g: &mut Gallery| &mut g.edit)
+        .on_change(|g: &mut Gallery, _| g.log.push(format!("change:{}", g.edit.text)))
 }
 
 fn switch(key: &'static str, on: bool, state: State) -> Switch {
@@ -373,6 +383,7 @@ pub fn view(g: &Gallery, cx: &mut Cx<Gallery>) -> El {
         Kind::FieldError => {
             field(g, "subject", "Width", Some("Enter a number from 1 to 4096")).build(k)
         }
+        Kind::TextArea => textarea(g).build(k),
         Kind::Switch => switch("subject", g.on, state).build(k),
         Kind::Segmented => segmented(g, k),
         Kind::Tabs => tabs(g, k),

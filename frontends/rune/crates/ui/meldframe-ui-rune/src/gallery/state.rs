@@ -8,6 +8,9 @@ use rune::TextEdit;
 /// The text a field starts with, in the edit and as the app layer's value.
 const FIELD_TEXT: &str = "240";
 
+/// The text a multi-line field starts with.
+const AREA_TEXT: &str = ":root {\n  --radius: 8px;\n}";
+
 /// The state of a page of the gallery: the scene, the shell-side value a field shows, and what the controls did.
 #[derive(Debug)]
 pub struct Gallery {
@@ -40,12 +43,17 @@ pub struct Gallery {
 
 impl Gallery {
     pub fn new(kind: Kind, six: Six, theme: Theme) -> Gallery {
+        let text = if kind == Kind::TextArea {
+            AREA_TEXT
+        } else {
+            FIELD_TEXT
+        };
         Gallery {
             kind,
             theme,
             six,
-            edit: TextEdit::new(FIELD_TEXT),
-            value: FIELD_TEXT.to_owned(),
+            edit: TextEdit::new(text),
+            value: text.to_owned(),
             refuse: false,
             on: six == Six::Selected,
             tab: "design".to_owned(),

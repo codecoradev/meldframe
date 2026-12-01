@@ -79,7 +79,7 @@ fn element<'a>(dump: &'a Value, key: &str) -> &'a Value {
 /// field, the second tab of a tab list (the one a scene puts in a state), the first button of a pair that has a tooltip.
 fn pressable(kind: Kind, dump: &Value) -> &Value {
     let key = match kind {
-        Kind::Field | Kind::FieldError => "box",
+        Kind::Field | Kind::FieldError | Kind::TextArea => "box",
         Kind::Segmented => "scale-2",
         Kind::Tabs => "tab-activity",
         Kind::Tooltip => "first",
@@ -94,7 +94,7 @@ fn pressable(kind: Kind, dump: &Value) -> &Value {
 /// The element that carries the name of a control (and takes its focus): the control itself, or for a field its editor.
 fn named(kind: Kind, dump: &Value) -> &Value {
     match kind {
-        Kind::Field | Kind::FieldError => element(dump, "input"),
+        Kind::Field | Kind::FieldError | Kind::TextArea => element(dump, "input"),
         _ => pressable(kind, dump),
     }
 }
