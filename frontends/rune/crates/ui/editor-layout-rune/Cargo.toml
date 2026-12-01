@@ -1,0 +1,21 @@
+[package]
+name = "editor-layout-rune"
+description = "The layout of the editor in the Rune front end: the cards, the tool bar and the status, placed from the measures of DESIGN.md, around the canvas and the panels the host hands it (E8.3.3)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "ui"
+
+[lints]
+workspace = true
+
+[dependencies]
+rune = { workspace = true }
+meldframe-ui-rune = { path = "../meldframe-ui-rune" }
+meldframe-app = { path = "../../../../../crates/app/meldframe-app" }
+
+[dev-dependencies]
+meldframe-protocol = { path = "../../../../../crates/core/meldframe-protocol" }
+serde_json = "1"
