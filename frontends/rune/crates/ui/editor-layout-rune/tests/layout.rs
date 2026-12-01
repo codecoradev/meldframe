@@ -115,7 +115,7 @@ fn the_activity_tab_is_wider_and_the_canvas_gives_way() {
 }
 
 #[test]
-fn option_1_and_option_2_fold_and_open_the_cards_by_the_state_of_the_app_layer() {
+fn option_1_and_option_2_as_key_actions_of_the_app_layer_fold_and_open_the_cards() {
     for (w, h) in SIZES {
         let mut rt = window((w, h));
         assert!(rt.state.app.state().panels.layers && rt.state.app.state().panels.properties);
@@ -205,4 +205,70 @@ fn undo_and_redo_send_their_own_actions_when_the_history_has_something_for_them(
     assert_eq!(history(&rt), (false, true, 0), "undo took the node back");
     press(&mut rt, "redo");
     assert_eq!(history(&rt), (true, false, 1), "redo brought it again");
+}
+
+#[test]
+fn a_folded_card_shows_the_file_name_and_centres_its_toggle_as_the_open_header_does() {
+    for (w, h) in SIZES {
+        let mut rt = window((w, h));
+        option_digit(&mut rt, "1");
+        let (card, name, toggle) = (
+            rect(&rt, "top-left-card"),
+            rect(&rt, "file-name"),
+            rect(&rt, "layers-toggle"),
+        );
+        assert!(name[2] > 0.0, "{w}x{h}: the name has a width: {name:?}");
+        assert!(
+            name[0] >= card[0] && right_of(name) <= right_of(card),
+            "{w}x{h}: the name {name:?} is inside the card {card:?}"
+        );
+        assert!(
+            right_of(name) <= toggle[0],
+            "{w}x{h}: the name ends before the toggle"
+        );
+        assert_eq!(
+            common::text(&rt, "file-name").as_deref(),
+            Some("Page"),
+            "{w}x{h}"
+        );
+        // The toggle is as far from the top of the card as from its bottom (the open header has 11.5 and 11.5 over 51).
+        let (above, below) = (toggle[1] - card[1], bottom_of(card) - bottom_of(toggle));
+        assert!(
+            (above - below).abs() < 0.01,
+            "{w}x{h}: {above} above, {below} below"
+        );
+        // And so for the right card's toggle.
+        option_digit(&mut rt, "2");
+        let (card, toggle) = (rect(&rt, "top-right-card"), rect(&rt, "right-toggle"));
+        let (above, below) = (toggle[1] - card[1], bottom_of(card) - bottom_of(toggle));
+        assert!(
+            (above - below).abs() < 0.01,
+            "{w}x{h}: {above} above, {below} below"
+        );
+    }
+}
+
+#[test]
+fn a_long_file_name_is_cut_in_the_folded_card_at_the_width_of_the_design() {
+    let mut rt = common::window_named((1440.0, 900.0), &"n".repeat(200));
+    option_digit(&mut rt, "1");
+    let card = rect(&rt, "top-left-card");
+    // max-w-48 of the web copy: 192 points for the name, so the card is a few buttons wider than that and no more.
+    assert!(
+        rect(&rt, "file-name")[2] <= 192.0 + 0.01,
+        "{:?}",
+        rect(&rt, "file-name")
+    );
+    assert!(card[2] < 192.0 + 72.0 + 40.0, "{card:?}");
+}
+
+#[test]
+fn the_status_strip_stands_eight_points_above_the_bar_and_the_names_of_the_tabs_are_a_group() {
+    let rt = window(SIZES[0]);
+    let (strip, bar) = (rect(&rt, "status-strip"), rect(&rt, "toolbar"));
+    assert_eq!(bar[1] - bottom_of(strip), 8.0, "the gap above the bar");
+    assert_eq!(
+        element(&rt, "right-tabs").map(|e| (e.role, e.label)),
+        Some(("group", Some("Panel sections".into())))
+    );
 }
