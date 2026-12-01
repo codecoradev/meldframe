@@ -204,4 +204,9 @@ fn a_panic_after_the_reports_are_used_up_is_capped_and_still_exits() {
         8,
         "a run writes at most eight reports"
     );
+    let (text, _) = &reports(&tmp.0)[7];
+    assert!(
+        text.contains("\"tick\":21"),
+        "the twelfth panic, the newest, is in the last slot: {text}"
+    );
 }

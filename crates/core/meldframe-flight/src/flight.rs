@@ -159,12 +159,33 @@ impl<S: Store> Flight<S> {
     /// that the panicking thread may already hold, or the program hangs where it should have left a report. Take
     /// such a lock with `try_lock` and leave without a report when it is not free.
     pub fn report(&mut self, tick: u64, kind: &ReportKind) -> Result<Option<String>, StoreError> {
+        self.write_report(tick, kind, false)
+    }
+
+    /// As [`Flight::report`], except that when the run has written [`MAX_REPORTS`] already the report goes into the last
+    /// slot and replaces what was there, so the newest is never the one that has none. For a panic: a program that
+    /// catches panics can use up the eight, and the panic that ends it comes after them.
+    pub fn report_latest(
+        &mut self,
+        tick: u64,
+        kind: &ReportKind,
+    ) -> Result<Option<String>, StoreError> {
+        self.write_report(tick, kind, true)
+    }
+
+    fn write_report(
+        &mut self,
+        tick: u64,
+        kind: &ReportKind,
+        replace_last: bool,
+    ) -> Result<Option<String>, StoreError> {
         // The log may be what is broken (a full disk, a lost permission), and the report is what must survive: the
         // event is in the ring either way, so the report has it, and a failure to log it is not the caller's to handle.
         let _ = self.event(Event::new(tick, kind.event_kind()));
-        if self.reports >= MAX_REPORTS {
+        if self.reports >= MAX_REPORTS && !replace_last {
             return Ok(None);
         }
+        let slot = (self.reports + 1).min(MAX_REPORTS);
         let detail = kind.detail(&self.scrubber);
         let keep_text = kind.keeps_text();
         let mut recent = REPORT_RECENT;
@@ -191,10 +212,10 @@ impl<S: Store> Flight<S> {
             }
             recent /= 2;
         };
-        let name = report_file(self.reports + 1);
+        let name = report_file(slot);
         self.store.write(&self.run, &name, text.as_bytes())?;
         // Only a report that was written takes a slot, so a store that fails does not use up the run's eight.
-        self.reports += 1;
+        self.reports = slot;
         Ok(Some(name))
     }
 

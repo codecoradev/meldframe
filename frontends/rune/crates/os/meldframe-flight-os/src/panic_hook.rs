@@ -44,7 +44,13 @@ pub fn report_panic<S: Store>(flight: &Mutex<Flight<S>>, tick: u64, kind: &Repor
         Err(TryLockError::Poisoned(poisoned)) => poisoned.into_inner(),
         Err(TryLockError::WouldBlock) => return Outcome::Busy,
     };
-    match guard.report(tick, kind) {
+    // A panic that comes after the eight reports takes the last slot: caught panics may have used the others, and the one
+    // that ends the program must not be the one without a report.
+    let written = match kind {
+        ReportKind::Panic { .. } => guard.report_latest(tick, kind),
+        _ => guard.report(tick, kind),
+    };
+    match written {
         Ok(Some(_)) => Outcome::Written,
         Ok(None) => Outcome::Capped,
         Err(_) => Outcome::Failed,
