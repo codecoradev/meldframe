@@ -142,12 +142,12 @@ impl<'a, S: 'static> Ctx<'a, S> {
     /// What a choice of a segmented control sends: the property for the choice `i`, and nothing when the node has it already.
     pub fn choose(
         &self,
-        now: usize,
+        now: Option<usize>,
         property: impl Fn(usize) -> Property + 'static,
     ) -> impl Fn(&mut S, usize, &mut Tx) + 'static {
         let (send, id) = (self.sender(), self.p.id.clone());
         move |s: &mut S, i: usize, _: &mut Tx| {
-            if i != now
+            if Some(i) != now
                 && let Some(send) = &send
             {
                 send(

@@ -31,8 +31,7 @@ pub(crate) fn border<S: 'static>(ctx: &Ctx<S>) -> El {
     if p.border.width > 0.0 {
         let at = BORDER_POSITIONS
             .iter()
-            .position(|(b, _)| *b == p.border.position)
-            .unwrap_or(0);
+            .position(|(b, _)| *b == p.border.position);
         let options = BORDER_POSITIONS.map(|(_, name)| (name, name));
         let (send, id) = (ctx.sender(), p.id.clone());
         let remove = IconButton::new("remove", "Remove border", ctx.kit.glyph.dash)

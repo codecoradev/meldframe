@@ -12,10 +12,7 @@ use rune::{El, col};
 
 pub(crate) fn layout<S: 'static>(ctx: &Ctx<S>) -> El {
     let p = ctx.p;
-    let at = LAYOUT_MODES
-        .iter()
-        .position(|(m, _)| *m == p.layout)
-        .unwrap_or(0);
+    let at = LAYOUT_MODES.iter().position(|(m, _)| *m == p.layout);
     let mut body = vec![segmented(
         ctx,
         "layout",
@@ -62,11 +59,8 @@ pub(crate) fn layout<S: 'static>(ctx: &Ctx<S>) -> El {
             })
             .collect();
         body.push(pair("padding-sides", sides));
-        let align = ALIGNS.iter().position(|(a, _)| *a == p.align).unwrap_or(0);
-        let justify = JUSTIFIES
-            .iter()
-            .position(|(j, _)| *j == p.justify)
-            .unwrap_or(0);
+        let align = ALIGNS.iter().position(|(a, _)| *a == p.align);
+        let justify = JUSTIFIES.iter().position(|(j, _)| *j == p.justify);
         body.push(
             col()
                 .key("layout-places")

@@ -23,6 +23,12 @@
 //!   numbers are in the face of the text, not the mono one.
 //! - The two checkboxes of the web (Clip content, Absolute position) are the kit's switch, the only on-off control it has.
 //! - The segmented control is built here from the tokens (the kit has none); it is a radio group, as the web's is.
+//!
+//! # Where it does as the web copy does
+//!
+//! - A segmented control chooses as the arrow keys move: arrowing across Linear and Radial sends one `SetProperty` each (an undo step
+//!   each), and arrowing onto Image sends `OpenAssets`, after which the focus goes to the first tile once the list is there and so
+//!   leaves the radio group. A value the control does not list shows no segment chosen.
 
 mod appearance;
 mod bind;

@@ -265,3 +265,91 @@ fn tab_visits_the_type_the_colour_and_for_a_gradient_the_angle_the_stops_and_the
         "the remove buttons are disabled at two stops and out of the order"
     );
 }
+
+#[test]
+fn arrows_choose_as_they_move_so_the_gradients_are_an_undo_step_each_and_image_opens_the_picker() {
+    // As the web's segmented control does: a choice is made by moving onto it, and the Image type opens the picker.
+    let mut rt = window(nodes(FILE), &["r1"], Theme::Dark);
+    click(&mut rt, "prop-fill-type-solid");
+    rt.state.sent.clear();
+    press_key(&mut rt, Key::Right);
+    press_key(&mut rt, Key::Right);
+    assert_eq!(props(&rt).fill_kind, FillKind::Radial);
+    assert_eq!(
+        sent_json(&rt)
+            .iter()
+            .map(|a| a["property"]["value"].clone())
+            .collect::<Vec<_>>(),
+        [json!("linear"), json!("radial")],
+        "Linear and Radial are one SetProperty each, so one undo step each"
+    );
+    press_key(&mut rt, Key::Right);
+    assert_eq!(
+        sent_json(&rt).last().unwrap(),
+        &json!({"type": "openAssets", "id": "r1"})
+    );
+    assert_eq!(
+        props(&rt).fill_kind,
+        FillKind::Radial,
+        "the image is not chosen yet"
+    );
+    assert_eq!(
+        focused(&rt).and_then(|e| e.key).as_deref(),
+        Some("prop-fill-type-image"),
+        "the focus is still on the segment while the list is read"
+    );
+    let request = rt.state.app.state().assets.request;
+    act(
+        &mut rt,
+        meldframe_app::Action::AssetsLoaded {
+            request,
+            after: None,
+            page: meldframe_app::AssetPage {
+                assets: assets(0, 3),
+                next: None,
+            },
+        },
+    );
+    assert_eq!(
+        focused(&rt).and_then(|e| e.key).as_deref(),
+        Some("image-tile-0"),
+        "and goes to the first tile once there is one, leaving the radio group"
+    );
+}
+
+#[test]
+fn a_fill_type_the_switch_does_not_list_shows_no_segment_chosen_and_the_first_is_the_tab_stop() {
+    let mut rt = window(nodes(FILE), &["r1"], Theme::Dark);
+    // The node holds a gradient, but the app layer says gradients cannot be painted here: the switch has no Linear to show.
+    rt.update(|s, _| {
+        let mut p = s.app.state().properties.clone().expect("a selected node");
+        p.fill_kind = FillKind::Linear;
+        p.gradient_allowed = false;
+        s.props_override = Some(p);
+    });
+    settle(&mut rt);
+    assert_eq!(options(&rt), ["Solid", "Image", "None"]);
+    for key in [
+        "prop-fill-type-solid",
+        "prop-fill-type-image",
+        "prop-fill-type-none",
+    ] {
+        assert!(!checked(&rt, key), "{key} is not what the node has");
+    }
+    let mut visited = Vec::new();
+    for _ in 0..40 {
+        press_key(&mut rt, Key::Tab);
+        visited.extend(focused(&rt).and_then(|e| e.key));
+    }
+    let mut stops: Vec<_> = visited
+        .iter()
+        .filter(|k| k.starts_with("prop-fill-type-"))
+        .collect();
+    // Tab wraps round the panel within the 40 presses, so the stop is visited more than once.
+    stops.dedup();
+    assert_eq!(
+        stops,
+        ["prop-fill-type-solid"],
+        "the group is one Tab stop, at its first segment (Rune's rule when no segment is selected)"
+    );
+}

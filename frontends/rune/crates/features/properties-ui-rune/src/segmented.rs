@@ -10,14 +10,15 @@ use meldframe_ui_rune::bound::{
 use rune::{Color, El, Orientation, Tx, row, text};
 use std::rc::Rc;
 
-/// The options as `(shown, name)` (the words on a segment and its accessible name, the same for most), the index of the chosen one, and what a press of option `i` does. `key` is the group's;
+/// The options as `(shown, name)` (the words on a segment and its accessible name, the same for most), the index of the chosen one (none
+/// when the node holds a value the control does not list: no segment is shown chosen, and Rune makes the first the Tab stop, as the web's does), and what a press of option `i` does. `key` is the group's;
 /// each option is `<key>-<shown in lower case>`.
 pub(crate) fn segmented<S: 'static>(
     ctx: &Ctx<S>,
     key: &str,
     label: &str,
     options: &[(&str, &str)],
-    chosen: usize,
+    chosen: Option<usize>,
     pick: impl Fn(&mut S, usize, &mut Tx) + 'static,
 ) -> El {
     let c = |role| ctx.c(role);
@@ -34,7 +35,7 @@ pub(crate) fn segmented<S: 'static>(
         .radius(radius::MD)
         .padding(space::S1);
     for (i, (shown, name)) in options.iter().enumerate() {
-        let on = i == chosen;
+        let on = chosen == Some(i);
         let (weight, ink) = if on {
             (font_weight::SEMIBOLD, c(C::TextStrong))
         } else {

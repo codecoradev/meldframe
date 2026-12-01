@@ -23,10 +23,7 @@ pub(crate) fn text_section<S: 'static>(ctx: &Ctx<S>) -> El {
     )];
     if let (Some(weight), Some(align)) = (p.font_weight, p.text_align) {
         body.push(weight_menu(ctx, weight));
-        let at = TEXT_ALIGNS
-            .iter()
-            .position(|(a, ..)| *a == align)
-            .unwrap_or(0);
+        let at = TEXT_ALIGNS.iter().position(|(a, ..)| *a == align);
         let options = TEXT_ALIGNS.map(|(_, shown, name)| (shown, name));
         body.push(
             col()

@@ -33,10 +33,7 @@ fn types(p: &meldframe_app_model::Properties) -> Vec<(FillKind, &'static str)> {
 pub(crate) fn fill<S: 'static>(ctx: &Ctx<S>) -> El {
     let p = ctx.p;
     let types = types(p);
-    let at = types
-        .iter()
-        .position(|(k, _)| *k == p.fill_kind)
-        .unwrap_or(0);
+    let at = types.iter().position(|(k, _)| *k == p.fill_kind);
     let options: Vec<(&str, &str)> = types.iter().map(|&(_, name)| (name, name)).collect();
     let (send, id, now) = (ctx.sender(), p.id.clone(), p.fill_kind);
     let kinds: Vec<FillKind> = types.iter().map(|&(k, _)| k).collect();

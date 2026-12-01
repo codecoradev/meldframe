@@ -55,7 +55,7 @@ pub(crate) fn size<S: 'static>(ctx: &Ctx<S>) -> El {
         ("sh", "Height sizing", Axis::Height, p.sh),
     ] {
         let options = SIZE_MODES.map(|(_, name)| (name, name));
-        let at = SIZE_MODES.iter().position(|(m, _)| *m == now).unwrap_or(0);
+        let at = SIZE_MODES.iter().position(|(m, _)| *m == now);
         modes = modes
             .child(ctx.label(label, C::TextMuted).key(format!("{key}-caption")))
             .child(segmented(

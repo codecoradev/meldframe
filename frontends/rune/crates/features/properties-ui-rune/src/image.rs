@@ -364,7 +364,7 @@ pub(crate) fn current<S: 'static>(ctx: &Ctx<S>) -> Vec<El> {
                 .on_press_tx(open)
                 .build(ctx.kit),
         );
-    let at = IMAGE_FITS.iter().position(|(f, _)| *f == fit).unwrap_or(0);
+    let at = IMAGE_FITS.iter().position(|(f, _)| *f == fit);
     let options = IMAGE_FITS.map(|(_, name)| (name, name));
     let fits = segmented(
         ctx,
@@ -373,7 +373,7 @@ pub(crate) fn current<S: 'static>(ctx: &Ctx<S>) -> Vec<El> {
         &options,
         at,
         move |s: &mut S, i: usize, _: &mut Tx| {
-            if i != at
+            if Some(i) != at
                 && let Some(send) = &send
             {
                 send(
