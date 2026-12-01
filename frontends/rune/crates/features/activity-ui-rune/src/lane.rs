@@ -2,6 +2,7 @@
 //! lane is open, its batches newest first, or, for a lane whose batches the app holds no row for, the stretches of work it did.
 
 use crate::batch::{Send, card};
+use crate::keys;
 use crate::ui::{Out, PanelUi};
 use crate::words::{LaneView, clock_text, lane_summary, plural};
 use meldframe_app_model::{ActivityState, ActorTone};
@@ -21,10 +22,11 @@ pub(crate) fn tone(t: ActorTone) -> Colour {
 }
 
 /// The header of a lane: one button that opens or folds it, named for what it does to which lane, with its summary under the name.
-fn header<S: 'static>(theme: Theme, l: &LaneView<'_>, i: usize, open: bool, send: &Send<S>) -> El {
+fn header<S: 'static>(theme: Theme, l: &LaneView<'_>, open: bool, send: &Send<S>) -> El {
     let c = |role| colour(theme, role);
     let (actor, press) = (l.lane.actor.clone(), Rc::clone(send));
-    el().key(format!("lane-head-{i}"))
+    let id = |kind: &str| keys::lane(kind, &l.lane.actor);
+    el().key(id("lane-head"))
         .role("button")
         .label(format!(
             "{} {}, {}",
@@ -69,7 +71,7 @@ fn header<S: 'static>(theme: Theme, l: &LaneView<'_>, i: usize, open: bool, send
                                 .a11y_hidden(),
                         )
                         .child(
-                            el().key(format!("lane-dot-{i}"))
+                            el().key(id("lane-dot"))
                                 .size(space::S2, space::S2)
                                 .radius(radius::PILL)
                                 .fill(c(tone(l.lane.view.tone)))
@@ -77,7 +79,7 @@ fn header<S: 'static>(theme: Theme, l: &LaneView<'_>, i: usize, open: bool, send
                         )
                         .child(
                             text(l.name.clone())
-                                .key(format!("lane-name-{i}"))
+                                .key(id("lane-name"))
                                 .font(bound::label_strong())
                                 .color(c(Colour::TextStrong))
                                 .truncate()
@@ -87,7 +89,7 @@ fn header<S: 'static>(theme: Theme, l: &LaneView<'_>, i: usize, open: bool, send
                 )
                 .child(
                     text(lane_summary(l))
-                        .key(format!("lane-summary-{i}"))
+                        .key(id("lane-summary"))
                         .font(bound::caption())
                         .color(c(Colour::TextMuted))
                         .pl(size::CONTROL_SM + space::S2 + space::S2 + space::S2)
@@ -112,16 +114,17 @@ pub(crate) fn lanes<S: 'static>(
         .enumerate()
         .map(|(i, l)| {
             let open = ui.lane_open(&l.lane.actor, i);
+            let id = |kind: &str| keys::lane(kind, &l.lane.actor);
             let mut lane = col()
-                .key(format!("lane-{i}"))
+                .key(id("lane"))
                 .role("group")
                 .label(format!("{} lane", l.name))
                 .w_full()
                 .gap(space::S2)
-                .child(header(theme, l, i, open, send));
+                .child(header(theme, l, open, send));
             if open && !l.rows.is_empty() {
-                let mut list = col().key(format!("lane-body-{i}")).w_full().gap(space::S2);
-                for (bi, r) in l.rows.iter().enumerate() {
+                let mut list = col().key(id("lane-body")).w_full().gap(space::S2);
+                for r in &l.rows {
                     let selected = activity
                         .selected
                         .as_ref()
@@ -131,7 +134,6 @@ pub(crate) fn lanes<S: 'static>(
                         k,
                         send,
                         r,
-                        (i, bi),
                         selected,
                         activity.can_review,
                         utc_offset_min,
@@ -140,7 +142,7 @@ pub(crate) fn lanes<S: 'static>(
                 lane = lane.child(list);
             } else if open {
                 let mut runs = col()
-                    .key(format!("lane-runs-{i}"))
+                    .key(id("lane-runs"))
                     .w_full()
                     .gap(space::S1)
                     .pl(space::S5);

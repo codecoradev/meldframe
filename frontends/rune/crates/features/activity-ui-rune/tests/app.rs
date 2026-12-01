@@ -72,16 +72,21 @@ fn hostile_in(theme: Theme) -> LiveRt {
 fn a_hostile_name_reaches_the_panel_clean_or_not_at_all() {
     let mut rt = hostile();
     // The astral actor is a lane named by its clean name, the one with the override in its name never made a row.
-    let lane = |rt: &LiveRt, name: &str| {
-        (0..4).any(|i| text(rt, &format!("lane-name-{i}")).as_deref() == Some(name))
+    let names = |rt: &LiveRt| -> Vec<String> {
+        let lanes = &rt.state.app.state().activity.lanes;
+        lanes
+            .iter()
+            .filter_map(|l| text(rt, &lk("lane-name", &l.actor)))
+            .collect()
     };
+    let lane = |rt: &LiveRt, name: &str| names(rt).iter().any(|n| n == name);
     assert!(
         lane(&rt, &format!("{SWIRL}x")),
         "the lane of the agent outside the BMP"
     );
     assert!(lane(&rt, "claude"));
     assert!(
-        !(0..4).any(|i| text(&rt, &format!("lane-name-{i}")).is_some_and(|n| n.contains("ev"))),
+        !names(&rt).iter().any(|n| n.contains("ev")),
         "a header with a hidden character in its actor is dropped"
     );
     // Open both lanes: the note of the first batch and the long one.
@@ -121,7 +126,7 @@ fn a_node_name_with_hidden_characters_reaches_the_summary_clean_or_not_at_all() 
     );
     tell(&mut rt, batch_frame(header(1, actor, "b1", None), 1));
     assert_eq!(
-        text(&rt, "summary-0-0").as_deref(),
+        text(&rt, &bk("summary", actor, "b1")).as_deref(),
         Some("2 added: Highlights"),
         "the name is cleaned, and the one that is nothing after that is left out"
     );
@@ -138,18 +143,9 @@ fn a_node_name_with_hidden_characters_reaches_the_summary_clean_or_not_at_all() 
 #[test]
 fn a_long_note_is_cut_where_it_enters_and_stays_inside_its_card() {
     let mut rt = hostile();
-    let claude = rt
-        .state
-        .app
-        .state()
-        .activity
-        .lanes
-        .iter()
-        .position(|l| l.actor == "agent:claude")
-        .unwrap();
     let actor = "agent:claude".to_owned();
     update_live(&mut rt, |s| s.ui.set_lane(&actor, true));
-    let note = text(&rt, &format!("note-text-{claude}-0")).expect("the note of batch 3");
+    let note = text(&rt, &bk("note-text", "agent:claude", "b3")).expect("the note of batch 3");
     let inner = note.trim_matches(|c| c == '\u{201c}' || c == '\u{201d}');
     assert!(
         inner.chars().count() <= 500,
@@ -162,8 +158,8 @@ fn a_long_note_is_cut_where_it_enters_and_stays_inside_its_card() {
         "the hidden characters are gone and the rest is as written: {inner:?}"
     );
     let (card, text_rect) = (
-        rect(&rt, &format!("batch-{claude}-0")),
-        rect(&rt, &format!("note-text-{claude}-0")),
+        rect(&rt, &bk("batch", "agent:claude", "b3")),
+        rect(&rt, &bk("note-text", "agent:claude", "b3")),
     );
     assert!(
         text_rect[0] >= card[0] && text_rect[0] + text_rect[2] <= card[0] + card[2] + 0.5,
@@ -174,7 +170,7 @@ fn a_long_note_is_cut_where_it_enters_and_stays_inside_its_card() {
         "the card holds the whole note"
     );
     // A reviewer whose actor holds a hidden character is not shown as the one who last changed it.
-    assert!(element(&rt, &format!("review-by-{claude}-0")).is_none());
+    assert!(element(&rt, &bk("review-by", "agent:claude", "b3")).is_none());
 }
 
 #[test]
@@ -183,15 +179,6 @@ fn the_dot_of_the_lane_wears_the_tone_the_app_layer_gave_the_actor() {
     use meldframe_ui_rune::bound::{Colour, colour};
     let rt = hostile();
     let agent = format!("agent:{SWIRL}x");
-    let i = rt
-        .state
-        .app
-        .state()
-        .activity
-        .lanes
-        .iter()
-        .position(|l| l.actor == agent)
-        .unwrap();
     let role = match ActorView::of(&agent).tone {
         ActorTone::Agent1 => Colour::Agent1,
         ActorTone::Agent2 => Colour::Agent2,
@@ -199,7 +186,7 @@ fn the_dot_of_the_lane_wears_the_tone_the_app_layer_gave_the_actor() {
         ActorTone::Person => Colour::Person,
     };
     assert_eq!(
-        element(&rt, &format!("lane-dot-{i}")).unwrap().fill.hex(),
+        element(&rt, &lk("lane-dot", &agent)).unwrap().fill.hex(),
         colour(Theme::Dark, role).hex(),
         "one actor, one colour"
     );
@@ -227,7 +214,7 @@ fn the_count_is_unknown_until_the_app_has_been_told_and_then_the_servers_number(
         Some("1 batch to review")
     );
     assert!(
-        element(&rt, "review-accepted-0-0").is_none(),
+        element(&rt, &bk("review-accepted", "agent:x", "b1")).is_none(),
         "this person may not review"
     );
 }
@@ -239,7 +226,7 @@ fn a_review_button_asks_the_app_layer_which_asks_the_server() {
         &mut rt,
         page(vec![header(1, "agent:x", "b1", None)], 1, true),
     );
-    press(&mut rt, "review-accepted-0-0");
+    press(&mut rt, &bk("review-accepted", "agent:x", "b1"));
     assert!(
         rt.state
             .effects
@@ -263,8 +250,21 @@ fn restore_goes_through_the_question_of_the_app_layer_and_back() {
         at_ms: 1,
     };
     tell(&mut rt, checkpoints(vec![row(2, 20), row(1, 10)], true));
-    assert_eq!(text(&rt, "checkpoint-name-0").as_deref(), Some("Point 2"));
-    tab_to(&mut rt, "restore-1");
+    // The app layer makes the ids; the checkpoints are keyed by them, newest first.
+    let ids: Vec<String> = rt
+        .state
+        .app
+        .state()
+        .checkpoints
+        .iter()
+        .map(|c| c.id.clone())
+        .collect();
+    assert_eq!(
+        text(&rt, &ck("checkpoint-name", &ids[0])).as_deref(),
+        Some("Point 2")
+    );
+    let restore = ck("restore", &ids[1]);
+    tab_to(&mut rt, &restore);
     key(&mut rt, Key::Text(" ".into()));
     rest(&mut rt);
     let id = rt.state.app.state().checkpoints[1].id.clone();
@@ -280,9 +280,9 @@ fn restore_goes_through_the_question_of_the_app_layer_and_back() {
         rt.state.app.state().confirm.is_none(),
         "Escape cancelled it in the app layer"
     );
-    assert_eq!(focused(&rt).as_deref(), Some("restore-1"));
+    assert_eq!(focused(&rt).as_deref(), Some(restore.as_str()));
     // And the confirmed restore asks the transport for the file at the checkpoint.
-    press(&mut rt, "restore-1");
+    press(&mut rt, &restore);
     rest(&mut rt);
     press(&mut rt, "question-yes");
     assert!(

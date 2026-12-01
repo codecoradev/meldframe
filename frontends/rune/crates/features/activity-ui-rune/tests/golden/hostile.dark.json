@@ -86,7 +86,7 @@
                           336.0,
                           45.0
                         ],
-                        "key": "lane-head-0",
+                        "key": "lane-head@agent:claude",
                         "name": "Fold claude, Agent, idle, 4 changes, 1 batch",
                         "role": "button",
                         "states": [
@@ -116,7 +116,7 @@
                                   43.9,
                                   17.0
                                 ],
-                                "key": "heading-0-0",
+                                "key": "heading@12.agent:claude.b3",
                                 "name": "Batch 3",
                                 "role": "label"
                               },
@@ -127,7 +127,7 @@
                                   46.5,
                                   17.0
                                 ],
-                                "key": "clock-0-0",
+                                "key": "clock@12.agent:claude.b3",
                                 "name": "22:13:20",
                                 "role": "label"
                               },
@@ -138,7 +138,7 @@
                                   312.0,
                                   17.0
                                 ],
-                                "key": "status-0-0",
+                                "key": "status@12.agent:claude.b3",
                                 "name": "Applied",
                                 "role": "label"
                               },
@@ -161,7 +161,7 @@
                                     "role": "label"
                                   }
                                 ],
-                                "key": "review-0-0",
+                                "key": "review@12.agent:claude.b3",
                                 "role": "group"
                               },
                               {
@@ -179,7 +179,7 @@
                                       312.0,
                                       16.0
                                     ],
-                                    "key": "note-from-0-0",
+                                    "key": "note-from@12.agent:claude.b3",
                                     "name": "Agent note from agent:claude",
                                     "role": "label"
                                   },
@@ -190,12 +190,12 @@
                                       312.0,
                                       68.0
                                     ],
-                                    "key": "note-text-0-0",
+                                    "key": "note-text@12.agent:claude.b3",
                                     "name": "“Hero moved\nline two\nline three\nline four line five wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww”",
                                     "role": "label"
                                   }
                                 ],
-                                "key": "note-0-0",
+                                "key": "note@12.agent:claude.b3",
                                 "name": "Agent note from agent:claude",
                                 "role": "figure"
                               },
@@ -206,7 +206,7 @@
                                   56.0,
                                   28.0
                                 ],
-                                "key": "show-0-0",
+                                "key": "show@12.agent:claude.b3",
                                 "name": "Show",
                                 "role": "button",
                                 "states": [
@@ -220,7 +220,7 @@
                                   185.3,
                                   16.0
                                 ],
-                                "key": "not-revertable-0-0",
+                                "key": "not-revertable@12.agent:claude.b3",
                                 "name": "Cannot be reverted from this page.",
                                 "role": "label"
                               },
@@ -243,7 +243,7 @@
                                       64.8,
                                       28.0
                                     ],
-                                    "key": "review-accepted-0-0",
+                                    "key": "review-accepted@12.agent:claude.b3",
                                     "name": "Accept: Batch 3",
                                     "role": "button"
                                   },
@@ -258,26 +258,26 @@
                                       102.2,
                                       28.0
                                     ],
-                                    "key": "review-needsreview-0-0",
+                                    "key": "review-needsreview@12.agent:claude.b3",
                                     "name": "Needs review: Batch 3",
                                     "role": "button"
                                   }
                                 ],
-                                "key": "review-set-0-0",
+                                "key": "review-set@12.agent:claude.b3",
                                 "name": "Review Batch 3",
                                 "role": "group"
                               }
                             ],
-                            "key": "batch-0-0",
+                            "key": "batch@12.agent:claude.b3",
                             "name": "Batch 3",
                             "role": "group"
                           }
                         ],
-                        "key": "lane-body-0",
+                        "key": "lane-body@agent:claude",
                         "role": "group"
                       }
                     ],
-                    "key": "lane-0",
+                    "key": "lane@agent:claude",
                     "name": "claude lane",
                     "role": "group"
                   },
@@ -301,7 +301,7 @@
                           336.0,
                           45.0
                         ],
-                        "key": "lane-head-1",
+                        "key": "lane-head@agent:🌀x",
                         "name": "Fold 🌀x, Agent, idle, 4 changes, 1 batch",
                         "role": "button",
                         "states": [
@@ -331,7 +331,7 @@
                                   41.4,
                                   17.0
                                 ],
-                                "key": "heading-1-0",
+                                "key": "heading@11.agent:🌀x.h1",
                                 "name": "Batch 1",
                                 "role": "label"
                               },
@@ -342,7 +342,7 @@
                                   46.5,
                                   17.0
                                 ],
-                                "key": "clock-1-0",
+                                "key": "clock@11.agent:🌀x.h1",
                                 "name": "22:13:20",
                                 "role": "label"
                               },
@@ -353,7 +353,7 @@
                                   312.0,
                                   17.0
                                 ],
-                                "key": "status-1-0",
+                                "key": "status@11.agent:🌀x.h1",
                                 "name": "Applied",
                                 "role": "label"
                               },
@@ -376,7 +376,7 @@
                                     "role": "label"
                                   }
                                 ],
-                                "key": "review-1-0",
+                                "key": "review@11.agent:🌀x.h1",
                                 "role": "group"
                               },
                               {
@@ -394,7 +394,7 @@
                                       312.0,
                                       16.0
                                     ],
-                                    "key": "note-from-1-0",
+                                    "key": "note-from@11.agent:🌀x.h1",
                                     "name": "Agent note from agent:🌀x",
                                     "role": "label"
                                   },
@@ -405,12 +405,12 @@
                                       312.0,
                                       17.0
                                     ],
-                                    "key": "note-text-1-0",
+                                    "key": "note-text@11.agent:🌀x.h1",
                                     "name": "“Hostile names.”",
                                     "role": "label"
                                   }
                                 ],
-                                "key": "note-1-0",
+                                "key": "note@11.agent:🌀x.h1",
                                 "name": "Agent note from agent:🌀x",
                                 "role": "figure"
                               },
@@ -421,7 +421,7 @@
                                   56.0,
                                   28.0
                                 ],
-                                "key": "show-1-0",
+                                "key": "show@11.agent:🌀x.h1",
                                 "name": "Show",
                                 "role": "button",
                                 "states": [
@@ -435,7 +435,7 @@
                                   185.3,
                                   16.0
                                 ],
-                                "key": "not-revertable-1-0",
+                                "key": "not-revertable@11.agent:🌀x.h1",
                                 "name": "Cannot be reverted from this page.",
                                 "role": "label"
                               },
@@ -458,7 +458,7 @@
                                       64.8,
                                       28.0
                                     ],
-                                    "key": "review-accepted-1-0",
+                                    "key": "review-accepted@11.agent:🌀x.h1",
                                     "name": "Accept: Batch 1",
                                     "role": "button"
                                   },
@@ -473,26 +473,26 @@
                                       102.2,
                                       28.0
                                     ],
-                                    "key": "review-needsreview-1-0",
+                                    "key": "review-needsreview@11.agent:🌀x.h1",
                                     "name": "Needs review: Batch 1",
                                     "role": "button"
                                   }
                                 ],
-                                "key": "review-set-1-0",
+                                "key": "review-set@11.agent:🌀x.h1",
                                 "name": "Review Batch 1",
                                 "role": "group"
                               }
                             ],
-                            "key": "batch-1-0",
+                            "key": "batch@11.agent:🌀x.h1",
                             "name": "Batch 1",
                             "role": "group"
                           }
                         ],
-                        "key": "lane-body-1",
+                        "key": "lane-body@agent:🌀x",
                         "role": "group"
                       }
                     ],
-                    "key": "lane-1",
+                    "key": "lane@agent:🌀x",
                     "name": "🌀x lane",
                     "role": "group"
                   }
@@ -561,7 +561,7 @@
                           225.4,
                           17.0
                         ],
-                        "key": "checkpoint-name-0",
+                        "key": "checkpoint-name@1",
                         "name": "Before",
                         "role": "label"
                       },
@@ -572,7 +572,7 @@
                           78.6,
                           17.0
                         ],
-                        "key": "checkpoint-seq-0",
+                        "key": "checkpoint-seq@1",
                         "name": "After change 9",
                         "role": "label"
                       },
@@ -583,7 +583,7 @@
                           312.0,
                           16.0
                         ],
-                        "key": "checkpoint-by-0",
+                        "key": "checkpoint-by@1",
                         "name": "Made by 🌀x",
                         "role": "label"
                       },
@@ -598,12 +598,12 @@
                           67.8,
                           28.0
                         ],
-                        "key": "restore-0",
+                        "key": "restore@1",
                         "name": "Restore",
                         "role": "button"
                       }
                     ],
-                    "key": "checkpoint-0",
+                    "key": "checkpoint@1",
                     "name": "Before",
                     "role": "group"
                   }
@@ -796,11 +796,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "lane-0",
+      "key": "lane@agent:claude",
       "label": "claude lane",
       "opacity": 1.0,
       "parent": 5,
-      "path": "kit-root/#0/activity/recent-work/lane-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -818,11 +818,11 @@
       "focusable": true,
       "inert": false,
       "ink": null,
-      "key": "lane-head-0",
+      "key": "lane-head@agent:claude",
       "label": "Fold claude, Agent, idle, 4 changes, 1 batch",
       "opacity": 1.0,
       "parent": 7,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-head@agent:claude",
       "radius": 8.0,
       "rect": [
         12.0,
@@ -844,7 +844,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 8,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -866,7 +866,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 9,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -888,7 +888,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 10,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0/#0",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -906,11 +906,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "lane-dot-0",
+      "key": "lane-dot@agent:claude",
       "label": null,
       "opacity": 1.0,
       "parent": 10,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0/lane-dot-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0/lane-dot@agent:claude",
       "radius": 999.0,
       "rect": [
         44.0,
@@ -928,11 +928,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#f4f4f5ff",
-      "key": "lane-name-0",
+      "key": "lane-name@agent:claude",
       "label": null,
       "opacity": 1.0,
       "parent": 10,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/#0/lane-name-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0/lane-name@agent:claude",
       "radius": 0.0,
       "rect": [
         60.0,
@@ -950,11 +950,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#a1a1aaff",
-      "key": "lane-summary-0",
+      "key": "lane-summary@agent:claude",
       "label": null,
       "opacity": 1.0,
       "parent": 9,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-head-0/#0/lane-summary-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/lane-summary@agent:claude",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -972,11 +972,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "lane-body-0",
+      "key": "lane-body@agent:claude",
       "label": null,
       "opacity": 1.0,
       "parent": 7,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -994,11 +994,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "batch-0-0",
+      "key": "batch@12.agent:claude.b3",
       "label": "Batch 3",
       "opacity": 1.0,
       "parent": 15,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3",
       "radius": 8.0,
       "rect": [
         12.0,
@@ -1020,7 +1020,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 16,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#0",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1038,11 +1038,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#f4f4f5ff",
-      "key": "heading-0-0",
+      "key": "heading@12.agent:claude.b3",
       "label": null,
       "opacity": 1.0,
       "parent": 17,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#0/heading-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#0/heading@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1060,11 +1060,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#a1a1aaff",
-      "key": "clock-0-0",
+      "key": "clock@12.agent:claude.b3",
       "label": null,
       "opacity": 1.0,
       "parent": 17,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#0/clock-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#0/clock@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         289.52,
@@ -1082,11 +1082,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#d4d4d8ff",
-      "key": "status-0-0",
+      "key": "status@12.agent:claude.b3",
       "label": null,
       "opacity": 1.0,
       "parent": 16,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/status-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/status@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1108,7 +1108,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 16,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#2",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#2",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1126,11 +1126,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "review-0-0",
+      "key": "review@12.agent:claude.b3",
       "label": null,
       "opacity": 1.0,
       "parent": 21,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#2/review-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#2/review@12.agent:claude.b3",
       "radius": 999.0,
       "rect": [
         24.0,
@@ -1152,7 +1152,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 22,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#2/review-0-0/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#2/review@12.agent:claude.b3/#0",
       "radius": 0.0,
       "rect": [
         32.0,
@@ -1170,11 +1170,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "note-0-0",
+      "key": "note@12.agent:claude.b3",
       "label": "Agent note from agent:claude",
       "opacity": 1.0,
       "parent": 16,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/note-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/note@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1192,11 +1192,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#a1a1aaff",
-      "key": "note-from-0-0",
+      "key": "note-from@12.agent:claude.b3",
       "label": null,
       "opacity": 1.0,
       "parent": 24,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/note-0-0/note-from-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/note@12.agent:claude.b3/note-from@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1214,11 +1214,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#e4e4e7ff",
-      "key": "note-text-0-0",
+      "key": "note-text@12.agent:claude.b3",
       "label": null,
       "opacity": 1.0,
       "parent": 24,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/note-0-0/note-text-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/note@12.agent:claude.b3/note-text@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1240,7 +1240,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 16,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#4",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#4",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1258,11 +1258,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "show-0-0",
+      "key": "show@12.agent:claude.b3",
       "label": "Show",
       "opacity": 1.0,
       "parent": 27,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#4/show-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#4/show@12.agent:claude.b3",
       "radius": 8.0,
       "rect": [
         24.0,
@@ -1284,7 +1284,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 28,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#4/show-0-0/label",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#4/show@12.agent:claude.b3/label",
       "radius": 0.0,
       "rect": [
         36.0,
@@ -1302,11 +1302,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#a1a1aaff",
-      "key": "not-revertable-0-0",
+      "key": "not-revertable@12.agent:claude.b3",
       "label": null,
       "opacity": 1.0,
       "parent": 27,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/#4/not-revertable-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#4/not-revertable@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         87.97,
@@ -1324,11 +1324,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "review-set-0-0",
+      "key": "review-set@12.agent:claude.b3",
       "label": "Review Batch 3",
       "opacity": 1.0,
       "parent": 16,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/review-set@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1346,11 +1346,11 @@
       "focusable": true,
       "inert": false,
       "ink": null,
-      "key": "review-accepted-0-0",
+      "key": "review-accepted@12.agent:claude.b3",
       "label": "Accept: Batch 3",
       "opacity": 1.0,
       "parent": 31,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-accepted-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/review-set@12.agent:claude.b3/review-accepted@12.agent:claude.b3",
       "radius": 8.0,
       "rect": [
         24.0,
@@ -1372,7 +1372,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 32,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-accepted-0-0/label",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/review-set@12.agent:claude.b3/review-accepted@12.agent:claude.b3/label",
       "radius": 0.0,
       "rect": [
         36.0,
@@ -1390,11 +1390,11 @@
       "focusable": true,
       "inert": false,
       "ink": null,
-      "key": "review-needsreview-0-0",
+      "key": "review-needsreview@12.agent:claude.b3",
       "label": "Needs review: Batch 3",
       "opacity": 1.0,
       "parent": 31,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-needsreview-0-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/review-set@12.agent:claude.b3/review-needsreview@12.agent:claude.b3",
       "radius": 8.0,
       "rect": [
         96.83,
@@ -1416,7 +1416,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 34,
-      "path": "kit-root/#0/activity/recent-work/lane-0/lane-body-0/batch-0-0/review-set-0-0/review-needsreview-0-0/label",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/review-set@12.agent:claude.b3/review-needsreview@12.agent:claude.b3/label",
       "radius": 0.0,
       "rect": [
         108.83,
@@ -1434,11 +1434,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "lane-1",
+      "key": "lane@agent:🌀x",
       "label": "🌀x lane",
       "opacity": 1.0,
       "parent": 5,
-      "path": "kit-root/#0/activity/recent-work/lane-1",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -1456,11 +1456,11 @@
       "focusable": true,
       "inert": false,
       "ink": null,
-      "key": "lane-head-1",
+      "key": "lane-head@agent:🌀x",
       "label": "Fold 🌀x, Agent, idle, 4 changes, 1 batch",
       "opacity": 1.0,
       "parent": 36,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-head@agent:🌀x",
       "radius": 8.0,
       "rect": [
         12.0,
@@ -1482,7 +1482,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 37,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-head@agent:🌀x/#0",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -1504,7 +1504,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 38,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-head@agent:🌀x/#0/#0",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -1526,7 +1526,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 39,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-head@agent:🌀x/#0/#0/#0",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -1544,11 +1544,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "lane-dot-1",
+      "key": "lane-dot@agent:🌀x",
       "label": null,
       "opacity": 1.0,
       "parent": 39,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0/lane-dot-1",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-head@agent:🌀x/#0/#0/lane-dot@agent:🌀x",
       "radius": 999.0,
       "rect": [
         44.0,
@@ -1566,11 +1566,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#f4f4f5ff",
-      "key": "lane-name-1",
+      "key": "lane-name@agent:🌀x",
       "label": null,
       "opacity": 1.0,
       "parent": 39,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/#0/lane-name-1",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-head@agent:🌀x/#0/#0/lane-name@agent:🌀x",
       "radius": 0.0,
       "rect": [
         60.0,
@@ -1588,11 +1588,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#a1a1aaff",
-      "key": "lane-summary-1",
+      "key": "lane-summary@agent:🌀x",
       "label": null,
       "opacity": 1.0,
       "parent": 38,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-head-1/#0/lane-summary-1",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-head@agent:🌀x/#0/lane-summary@agent:🌀x",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -1610,11 +1610,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "lane-body-1",
+      "key": "lane-body@agent:🌀x",
       "label": null,
       "opacity": 1.0,
       "parent": 36,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x",
       "radius": 0.0,
       "rect": [
         12.0,
@@ -1632,11 +1632,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "batch-1-0",
+      "key": "batch@11.agent:🌀x.h1",
       "label": "Batch 1",
       "opacity": 1.0,
       "parent": 44,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1",
       "radius": 8.0,
       "rect": [
         12.0,
@@ -1658,7 +1658,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 45,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/#0",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1676,11 +1676,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#f4f4f5ff",
-      "key": "heading-1-0",
+      "key": "heading@11.agent:🌀x.h1",
       "label": null,
       "opacity": 1.0,
       "parent": 46,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/#0/heading-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/#0/heading@11.agent:🌀x.h1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1698,11 +1698,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#a1a1aaff",
-      "key": "clock-1-0",
+      "key": "clock@11.agent:🌀x.h1",
       "label": null,
       "opacity": 1.0,
       "parent": 46,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/#0/clock-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/#0/clock@11.agent:🌀x.h1",
       "radius": 0.0,
       "rect": [
         289.52,
@@ -1720,11 +1720,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#d4d4d8ff",
-      "key": "status-1-0",
+      "key": "status@11.agent:🌀x.h1",
       "label": null,
       "opacity": 1.0,
       "parent": 45,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/status-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/status@11.agent:🌀x.h1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1746,7 +1746,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 45,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/#2",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/#2",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1764,11 +1764,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "review-1-0",
+      "key": "review@11.agent:🌀x.h1",
       "label": null,
       "opacity": 1.0,
       "parent": 50,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/#2/review-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/#2/review@11.agent:🌀x.h1",
       "radius": 999.0,
       "rect": [
         24.0,
@@ -1790,7 +1790,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 51,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/#2/review-1-0/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/#2/review@11.agent:🌀x.h1/#0",
       "radius": 0.0,
       "rect": [
         32.0,
@@ -1808,11 +1808,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "note-1-0",
+      "key": "note@11.agent:🌀x.h1",
       "label": "Agent note from agent:🌀x",
       "opacity": 1.0,
       "parent": 45,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/note-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/note@11.agent:🌀x.h1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1830,11 +1830,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#a1a1aaff",
-      "key": "note-from-1-0",
+      "key": "note-from@11.agent:🌀x.h1",
       "label": null,
       "opacity": 1.0,
       "parent": 53,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/note-1-0/note-from-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/note@11.agent:🌀x.h1/note-from@11.agent:🌀x.h1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1852,11 +1852,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#e4e4e7ff",
-      "key": "note-text-1-0",
+      "key": "note-text@11.agent:🌀x.h1",
       "label": null,
       "opacity": 1.0,
       "parent": 53,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/note-1-0/note-text-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/note@11.agent:🌀x.h1/note-text@11.agent:🌀x.h1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1878,7 +1878,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 45,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/#4",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/#4",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1896,11 +1896,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "show-1-0",
+      "key": "show@11.agent:🌀x.h1",
       "label": "Show",
       "opacity": 1.0,
       "parent": 56,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/#4/show-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/#4/show@11.agent:🌀x.h1",
       "radius": 8.0,
       "rect": [
         24.0,
@@ -1922,7 +1922,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 57,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/#4/show-1-0/label",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/#4/show@11.agent:🌀x.h1/label",
       "radius": 0.0,
       "rect": [
         36.0,
@@ -1940,11 +1940,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#a1a1aaff",
-      "key": "not-revertable-1-0",
+      "key": "not-revertable@11.agent:🌀x.h1",
       "label": null,
       "opacity": 1.0,
       "parent": 56,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/#4/not-revertable-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/#4/not-revertable@11.agent:🌀x.h1",
       "radius": 0.0,
       "rect": [
         87.97,
@@ -1962,11 +1962,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "review-set-1-0",
+      "key": "review-set@11.agent:🌀x.h1",
       "label": "Review Batch 1",
       "opacity": 1.0,
       "parent": 45,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/review-set-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/review-set@11.agent:🌀x.h1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1984,11 +1984,11 @@
       "focusable": true,
       "inert": false,
       "ink": null,
-      "key": "review-accepted-1-0",
+      "key": "review-accepted@11.agent:🌀x.h1",
       "label": "Accept: Batch 1",
       "opacity": 1.0,
       "parent": 60,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/review-set-1-0/review-accepted-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/review-set@11.agent:🌀x.h1/review-accepted@11.agent:🌀x.h1",
       "radius": 8.0,
       "rect": [
         24.0,
@@ -2010,7 +2010,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 61,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/review-set-1-0/review-accepted-1-0/label",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/review-set@11.agent:🌀x.h1/review-accepted@11.agent:🌀x.h1/label",
       "radius": 0.0,
       "rect": [
         36.0,
@@ -2028,11 +2028,11 @@
       "focusable": true,
       "inert": false,
       "ink": null,
-      "key": "review-needsreview-1-0",
+      "key": "review-needsreview@11.agent:🌀x.h1",
       "label": "Needs review: Batch 1",
       "opacity": 1.0,
       "parent": 60,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/review-set-1-0/review-needsreview-1-0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/review-set@11.agent:🌀x.h1/review-needsreview@11.agent:🌀x.h1",
       "radius": 8.0,
       "rect": [
         96.83,
@@ -2054,7 +2054,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 63,
-      "path": "kit-root/#0/activity/recent-work/lane-1/lane-body-1/batch-1-0/review-set-1-0/review-needsreview-1-0/label",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:🌀x/lane-body@agent:🌀x/batch@11.agent:🌀x.h1/review-set@11.agent:🌀x.h1/review-needsreview@11.agent:🌀x.h1/label",
       "radius": 0.0,
       "rect": [
         108.83,
@@ -2204,11 +2204,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": "checkpoint-0",
+      "key": "checkpoint@1",
       "label": "Before",
       "opacity": 1.0,
       "parent": 70,
-      "path": "kit-root/#0/activity/checkpoints/checkpoint-0",
+      "path": "kit-root/#0/activity/checkpoints/checkpoint@1",
       "radius": 8.0,
       "rect": [
         12.0,
@@ -2230,7 +2230,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 71,
-      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#0",
+      "path": "kit-root/#0/activity/checkpoints/checkpoint@1/#0",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -2248,11 +2248,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#f4f4f5ff",
-      "key": "checkpoint-name-0",
+      "key": "checkpoint-name@1",
       "label": null,
       "opacity": 1.0,
       "parent": 72,
-      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#0/checkpoint-name-0",
+      "path": "kit-root/#0/activity/checkpoints/checkpoint@1/#0/checkpoint-name@1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -2270,11 +2270,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#a1a1aaff",
-      "key": "checkpoint-seq-0",
+      "key": "checkpoint-seq@1",
       "label": null,
       "opacity": 1.0,
       "parent": 72,
-      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#0/checkpoint-seq-0",
+      "path": "kit-root/#0/activity/checkpoints/checkpoint@1/#0/checkpoint-seq@1",
       "radius": 0.0,
       "rect": [
         257.39,
@@ -2292,11 +2292,11 @@
       "focusable": false,
       "inert": false,
       "ink": "#a1a1aaff",
-      "key": "checkpoint-by-0",
+      "key": "checkpoint-by@1",
       "label": null,
       "opacity": 1.0,
       "parent": 71,
-      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/checkpoint-by-0",
+      "path": "kit-root/#0/activity/checkpoints/checkpoint@1/checkpoint-by@1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -2318,7 +2318,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 71,
-      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#2",
+      "path": "kit-root/#0/activity/checkpoints/checkpoint@1/#2",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -2336,11 +2336,11 @@
       "focusable": true,
       "inert": false,
       "ink": null,
-      "key": "restore-0",
+      "key": "restore@1",
       "label": "Restore",
       "opacity": 1.0,
       "parent": 76,
-      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#2/restore-0",
+      "path": "kit-root/#0/activity/checkpoints/checkpoint@1/#2/restore@1",
       "radius": 8.0,
       "rect": [
         24.0,
@@ -2362,7 +2362,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 77,
-      "path": "kit-root/#0/activity/checkpoints/checkpoint-0/#2/restore-0/label",
+      "path": "kit-root/#0/activity/checkpoints/checkpoint@1/#2/restore@1/label",
       "radius": 0.0,
       "rect": [
         36.0,

@@ -5,6 +5,7 @@
 //! it, `AppState::confirm`), and the question is the dialog of the panel.
 
 use crate::batch::{Send, small};
+use crate::keys;
 use crate::ui::Out;
 use crate::words::{checkpoint_by, checkpoint_words};
 use meldframe_app_model::{Action, ActivityOp, Checkpoint};
@@ -29,9 +30,10 @@ pub(crate) fn list<S: 'static>(
                 .color(c(Colour::TextMuted)),
         );
     }
-    for (i, cp) in checkpoints.iter().enumerate() {
+    for cp in checkpoints {
+        let id = |kind: &str| keys::checkpoint(kind, &cp.id);
         let mut card = col()
-            .key(format!("checkpoint-{i}"))
+            .key(id("checkpoint"))
             .role("group")
             .label(checkpoint_words(cp))
             .w_full()
@@ -48,14 +50,14 @@ pub(crate) fn list<S: 'static>(
                     .justify_between()
                     .child(
                         text(checkpoint_words(cp))
-                            .key(format!("checkpoint-name-{i}"))
+                            .key(id("checkpoint-name"))
                             .font(bound::label_strong())
                             .color(c(Colour::TextStrong))
                             .grow(1.0),
                     )
                     .child(
                         text(format!("After change {}", cp.seq))
-                            .key(format!("checkpoint-seq-{i}"))
+                            .key(id("checkpoint-seq"))
                             .font(bound::caption())
                             .color(c(Colour::TextMuted)),
                     ),
@@ -63,7 +65,7 @@ pub(crate) fn list<S: 'static>(
         if let Some(by) = checkpoint_by(cp) {
             card = card.child(
                 text(by)
-                    .key(format!("checkpoint-by-{i}"))
+                    .key(id("checkpoint-by"))
                     .font(bound::caption())
                     .color(c(Colour::TextMuted)),
             );
@@ -72,7 +74,7 @@ pub(crate) fn list<S: 'static>(
         card = card.child(row().w_full().child(small(
             k,
             send,
-            format!("restore-{i}"),
+            id("restore"),
             "Restore",
             Out::Action(Action::Activity {
                 op: ActivityOp::AskRestore { id: cp.id.clone() },

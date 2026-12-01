@@ -23,28 +23,28 @@ fn every_control_has_a_name_a_role_and_a_hit_area_of_24_points_or_more() {
         let controls: Vec<_> = rt.elements().into_iter().filter(|e| e.focusable).collect();
         // The controls of the file: three lane headers, the open lane's batches (Show, Revert and the review buttons each may have;
         // Show of batch 1 has no nodes and is no stop), Show older batches and a Restore for each checkpoint.
-        let keys: Vec<_> = controls.iter().filter_map(|c| c.key.as_deref()).collect();
+        let keys: Vec<_> = controls.iter().filter_map(|c| c.key.clone()).collect();
         assert_eq!(
             keys,
-            [
-                "lane-head-0",
-                "show-0-0",
-                "revert-0-0",
-                "review-accepted-0-0",
-                "review-unreviewed-0-0",
-                "show-0-1",
-                "revert-0-1",
-                "review-accepted-0-1",
-                "review-needsreview-0-1",
-                "review-needsreview-0-2",
-                "review-unreviewed-0-2",
-                "lane-head-1",
-                "lane-head-2",
-                "older",
-                "checkpoint-create",
-                "restore-0",
-                "restore-1",
-                "restore-2",
+            vec![
+                lk("lane-head", CLAUDE),
+                bk("show", CLAUDE, "b3"),
+                bk("revert", CLAUDE, "b3"),
+                bk("review-accepted", CLAUDE, "b3"),
+                bk("review-unreviewed", CLAUDE, "b3"),
+                bk("show", CLAUDE, "b2"),
+                bk("revert", CLAUDE, "b2"),
+                bk("review-accepted", CLAUDE, "b2"),
+                bk("review-needsreview", CLAUDE, "b2"),
+                bk("review-needsreview", CLAUDE, "b1"),
+                bk("review-unreviewed", CLAUDE, "b1"),
+                lk("lane-head", CURSOR),
+                lk("lane-head", ADA),
+                "older".to_owned(),
+                "checkpoint-create".to_owned(),
+                ck("restore", "cp3"),
+                ck("restore", "cp2"),
+                ck("restore", "cp1"),
             ]
         );
         for c in &controls {
@@ -81,11 +81,11 @@ fn tab_goes_down_the_controls_in_the_order_of_the_page() {
     assert_eq!(
         in_tree[..5],
         [
-            "lane-head-0",
-            "show-0-0",
-            "revert-0-0",
-            "review-accepted-0-0",
-            "review-unreviewed-0-0"
+            lk("lane-head", CLAUDE),
+            bk("show", CLAUDE, "b3"),
+            bk("revert", CLAUDE, "b3"),
+            bk("review-accepted", CLAUDE, "b3"),
+            bk("review-unreviewed", CLAUDE, "b3")
         ]
     );
     let mut seen = Vec::new();
@@ -105,7 +105,7 @@ fn tab_goes_down_the_controls_in_the_order_of_the_page() {
 #[test]
 fn space_and_return_both_press_the_buttons_of_the_panel() {
     let mut rt = busy();
-    tab_to(&mut rt, "show-0-0");
+    tab_to(&mut rt, &bk("show", CLAUDE, "b3"));
     key(&mut rt, rune::Key::Text(" ".into()));
     key(&mut rt, rune::Key::Enter);
     tab_to(&mut rt, "checkpoint-create");

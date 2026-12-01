@@ -4,6 +4,7 @@
 //! with no hidden character, `Note::clean`, so it cannot take over the card), attributed to its full actor and in quotation marks. Which row may be
 //! reverted, and whether a revert would still change anything, is what the app layer says (`revertable`, `in_effect`).
 
+use crate::keys;
 use crate::ui::Out;
 use crate::words::{
     batch_heading, clock_text, review_choices, review_words, reviewed_by, status_words,
@@ -45,20 +46,21 @@ pub(crate) fn small<S: 'static>(
         .key(key)
 }
 
-/// The batch card. `li` and `bi` are the lane's and the batch's place, which make its keys; `selected` is the row Show marked.
+/// The batch card. Its keys are made from the batch's actor and key prefix (`keys::batch`), not from its place; `selected` is the row
+/// Show marked.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn card<S: 'static>(
     theme: Theme,
     k: &Kit,
     send: &Send<S>,
     r: &BatchRow,
-    (li, bi): (usize, usize),
     selected: bool,
     can_review: bool,
     utc_offset_min: i32,
 ) -> El {
     let c = |role| colour(theme, role);
     let heading = batch_heading(r);
+    let id = |kind: &str| keys::batch(kind, &r.actor, &r.key_prefix);
     let line = |t: String, key: String| {
         text(t)
             .key(key)
@@ -66,7 +68,7 @@ pub(crate) fn card<S: 'static>(
             .color(c(Colour::TextSecondary))
     };
     let mut card = col()
-        .key(format!("batch-{li}-{bi}"))
+        .key(id("batch"))
         .role("group")
         .label(heading.clone())
         .w_full()
@@ -99,23 +101,23 @@ pub(crate) fn card<S: 'static>(
             .justify_between()
             .child(
                 text(heading.clone())
-                    .key(format!("heading-{li}-{bi}"))
+                    .key(id("heading"))
                     .font(bound::label_strong())
                     .color(c(Colour::TextStrong)),
             )
             .child(
                 text(clock_text(r.at_ms, utc_offset_min))
-                    .key(format!("clock-{li}-{bi}"))
+                    .key(id("clock"))
                     .font(bound::caption())
                     .color(c(Colour::TextMuted)),
             ),
     );
-    card = card.child(line(status_words(r), format!("status-{li}-{bi}")));
+    card = card.child(line(status_words(r), id("status")));
     if r.in_effect == Some(false) {
         card = card.child(line(
             "Not in effect any more: what it wrote was written again since, or it was reverted."
                 .to_owned(),
-            format!("not-in-effect-{li}-{bi}"),
+            id("not-in-effect"),
         ));
     }
     if r.n.is_some() {
@@ -126,7 +128,7 @@ pub(crate) fn card<S: 'static>(
         };
         let mut meta = row().w_full().gap(space::S2).center_y().flex_wrap().child(
             row()
-                .key(format!("review-{li}-{bi}"))
+                .key(id("review"))
                 .px(space::S2)
                 .radius(radius::PILL)
                 .fill(c(tone.0))
@@ -139,7 +141,7 @@ pub(crate) fn card<S: 'static>(
         if let Some(by) = reviewed_by(r, utc_offset_min) {
             meta = meta.child(
                 text(by)
-                    .key(format!("review-by-{li}-{bi}"))
+                    .key(id("review-by"))
                     .font(bound::caption())
                     .color(c(Colour::TextMuted)),
             );
@@ -149,7 +151,7 @@ pub(crate) fn card<S: 'static>(
     if let Some(s) = summary_words(r.summary.as_ref()) {
         card = card.child(
             text(s)
-                .key(format!("summary-{li}-{bi}"))
+                .key(id("summary"))
                 .font(bound::label())
                 .color(c(Colour::Text)),
         );
@@ -157,20 +159,20 @@ pub(crate) fn card<S: 'static>(
     if let Some(note) = &r.note {
         card = card.child(
             col()
-                .key(format!("note-{li}-{bi}"))
+                .key(id("note"))
                 .role("figure")
                 .label(format!("Agent note from {}", r.actor))
                 .w_full()
                 .gap(space::S1)
                 .child(
                     text(format!("Agent note from {}", r.actor))
-                        .key(format!("note-from-{li}-{bi}"))
+                        .key(id("note-from"))
                         .font(bound::caption())
                         .color(c(Colour::TextMuted)),
                 )
                 .child(
                     text(format!("\u{201c}{note}\u{201d}"))
-                        .key(format!("note-text-{li}-{bi}"))
+                        .key(id("note-text"))
                         .font(bound::label())
                         .color(c(Colour::Text)),
                 ),
@@ -184,7 +186,7 @@ pub(crate) fn card<S: 'static>(
         .child(small(
             k,
             send,
-            format!("show-{li}-{bi}"),
+            id("show"),
             "Show",
             Out::Action(Action::SelectBatch {
                 batch: reference(r),
@@ -195,7 +197,7 @@ pub(crate) fn card<S: 'static>(
         actions = actions.child(small(
             k,
             send,
-            format!("revert-{li}-{bi}"),
+            id("revert"),
             "Revert",
             Out::Action(Action::Activity {
                 op: ActivityOp::AskRevert {
@@ -207,7 +209,7 @@ pub(crate) fn card<S: 'static>(
     } else if r.n.is_some() {
         actions = actions.child(
             text("Cannot be reverted from this page.")
-                .key(format!("not-revertable-{li}-{bi}"))
+                .key(id("not-revertable"))
                 .font(bound::caption())
                 .color(c(Colour::TextMuted)),
         );
@@ -216,7 +218,7 @@ pub(crate) fn card<S: 'static>(
     let choices = review_choices(r, can_review);
     if !choices.is_empty() {
         let mut group = row()
-            .key(format!("review-set-{li}-{bi}"))
+            .key(id("review-set"))
             .role("group")
             .label(format!("Review {heading}"))
             .w_full()
@@ -224,7 +226,7 @@ pub(crate) fn card<S: 'static>(
             .center_y()
             .flex_wrap();
         for (state, label) in choices {
-            let key = format!("review-{}-{li}-{bi}", format!("{state:?}").to_lowercase());
+            let key = id(&format!("review-{}", format!("{state:?}").to_lowercase()));
             let b = small(
                 k,
                 send,
