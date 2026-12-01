@@ -22,6 +22,12 @@ pub struct Shown {
     pub theme: Theme,
     /// What the panel draws instead of the app layer's own answer (a state the app layer cannot make here).
     pub panel_override: Option<VariablesPanel>,
+    /// The dialogs' state and the limits the Import variables dialog draws instead of the app layer's own (two numbers the app layer
+    /// takes from one constant, so a test that tells them apart has to make them).
+    pub io_override: Option<(
+        meldframe_app_model::VariablesIo,
+        meldframe_app_model::AppLimits,
+    )>,
     /// What the panel asked for, in order.
     pub sent: Vec<Action>,
     /// The events of every dispatch, in order.
@@ -64,6 +70,10 @@ fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
             .as_ref()
             .unwrap_or(&s.app.state().variables),
         ..View::of(s.app.state())
+    };
+    let view = match &s.io_override {
+        Some((io, limits)) => View { io, limits, ..view },
+        None => view,
     };
     manage_dialog(&kit, &host, &s.ui, view, &mut layer);
     import_dialog(&kit, &host, &s.ui, view, &mut layer);
@@ -163,6 +173,7 @@ pub fn window_with(file: Vec<Node>, commands: Vec<Command>, select: &[&str], the
         ui,
         theme,
         panel_override: None,
+        io_override: None,
         sent: Vec::new(),
         events: Vec::new(),
         chose_file: 0,
