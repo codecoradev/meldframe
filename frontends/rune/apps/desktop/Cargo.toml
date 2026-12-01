@@ -31,6 +31,8 @@ serde_json = "1"
 # The network half uses blocking sockets and threads: native only (E8.4.1 builds this crate for wasm32).
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 meldframe-net = { path = "../../crates/os/meldframe-net" }
+meldframe-flight = { path = "../../../../crates/core/meldframe-flight" }
+meldframe-flight-os = { path = "../../crates/os/meldframe-flight-os" }
 
 # The browser half (E8.4.2): the same shell over fetch and the browser's WebSocket.
 [target.'cfg(target_arch = "wasm32")'.dependencies]

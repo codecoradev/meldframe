@@ -18,6 +18,8 @@
 //! server's events halts the app and is not loaded again.
 
 #[cfg(not(target_arch = "wasm32"))]
+pub mod flight;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod headless;
 #[cfg(not(target_arch = "wasm32"))]
 mod link;
