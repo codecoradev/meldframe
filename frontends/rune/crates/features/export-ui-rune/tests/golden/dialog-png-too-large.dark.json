@@ -358,7 +358,7 @@
                               "focus"
                             ],
                             "bounds": [
-                              -16.6,
+                              315.9,
                               556.0,
                               64.6,
                               32.0
@@ -369,9 +369,9 @@
                           },
                           {
                             "bounds": [
-                              56.0,
+                              388.5,
                               556.0,
-                              448.0,
+                              115.5,
                               32.0
                             ],
                             "key": "export-dialog-png",
@@ -1756,7 +1756,7 @@
       "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#0/export-close",
       "radius": 8.0,
       "rect": [
-        -16.59,
+        315.92,
         556.0,
         64.59,
         32.0
@@ -1778,7 +1778,7 @@
       "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#0/export-close/label",
       "radius": 0.0,
       "rect": [
-        -0.59,
+        331.92,
         563.5,
         32.59,
         17.0
@@ -1800,9 +1800,9 @@
       "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#0/export-dialog-png",
       "radius": 8.0,
       "rect": [
-        56.0,
+        388.52,
         556.0,
-        448.0,
+        115.48,
         32.0
       ],
       "role": "button",
@@ -1822,7 +1822,7 @@
       "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#0/export-dialog-png/label",
       "radius": 0.0,
       "rect": [
-        238.27,
+        404.52,
         563.5,
         83.48,
         17.0

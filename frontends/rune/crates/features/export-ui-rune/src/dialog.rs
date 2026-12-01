@@ -1,6 +1,6 @@
 //! The Export dialog: the kit's Dialog over the page with the tabs, the HTML tab and the PNG tab.
 
-use crate::section::{export_button, plan_line};
+use crate::section::{plan_line, png_button};
 use crate::state::Tab as TabId;
 use crate::ui::ExportUi;
 use crate::words::png_text;
@@ -13,10 +13,21 @@ use rune::{El, ScrollSpec, col, row, text};
 /// The most the contents of the dialog are high before they scroll, in points. With the tabs, the footer and the header the dialog is
 /// 706 high with the review note shown and 627 without it (measured in the headless runtime, `tests/dialog_window.rs`), which fits
 /// the editor's smallest window (1280 by 800). In a shorter window the kit's Dialog caps the panel at the window less 16 points of
-/// margin on each side and the body gives way (it and the column that holds it may shrink): at a window 650 high the dialog is 618
-/// and the body 312, and the footer (Close, Copy, Save) stays on screen down to a window of about 340 points, where the body is
-/// nothing left to give; under that the footer is clipped. The web copy's body scrolls the same way under a dialog that is as high
-/// as its window.
+/// margin on each side and the body gives way (it and the column that holds it may shrink), and the footer stays on screen, inside the
+/// panel on both axes, on both tabs, down to a window of about 340 points, where the body is nothing left to give; under that the
+/// footer is clipped. What the body gives up is the HTML tab's preview, which is below the Style row and the file switch and is
+/// reached by scrolling the body (`tests/dialog_window.rs` scrolls it with the wheel): measured here, in points,
+///
+/// | window high | body high | preview in view before a scroll (of 288) | most in view after scrolling |
+/// |---|---|---|---|
+/// | 900 | 400 | 275 | 288 |
+/// | 650 | 312 | 187 | 288 |
+/// | 450 | 112 | 0 (only the Style row) | 112 |
+/// | 340 | 2 | 0 | 2 |
+///
+/// So under about 700 points the preview needs a scroll, at 450 only 112 points of it (a few lines) are in view at a time, and at 340
+/// it cannot be read. The tests pin the rows of 650, 450 and 340 (the 900 row was measured, not pinned). The keyboard path to the
+/// preview (the region takes focus) was not tried.
 const BODY_HEIGHT: f32 = 400.0;
 use std::rc::Rc;
 
@@ -141,7 +152,7 @@ fn png_tab<S: 'static>(props: DialogProps<'_>, k: &Kit, send: &Send<S>) -> (El, 
     })
     .build(k);
     let close = Rc::clone(send);
-    let png = export_button(
+    let png = png_button(
         k,
         keys::DIALOG_PNG,
         "Export as PNG",

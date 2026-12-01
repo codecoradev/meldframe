@@ -41,6 +41,9 @@ pub struct Live {
     pub effects: Vec<Effect>,
     pub events: Vec<Event>,
     pub seq: u64,
+    /// The export state the window draws instead of the app layer's, for a state the app layer does not make (a dialog with no file
+    /// and no error). The requests still go to the app layer.
+    pub drawn: Option<meldframe_app_model::ExportState>,
 }
 
 pub type LiveRt = Runtime<Live>;
@@ -102,9 +105,10 @@ fn view(s: &Live, cx: &mut Cx<Live>) -> El {
     if s.with_menu {
         page = page.child(row().child(menu));
     }
+    let export = s.drawn.as_ref().unwrap_or(&st.export);
     let props = Props {
         theme: s.theme,
-        export: &st.export,
+        export,
         limits: &st.limits,
     };
     if let Some(section) = section(props, send) {
@@ -113,7 +117,7 @@ fn view(s: &Live, cx: &mut Cx<Live>) -> El {
     dialog(
         DialogProps {
             theme: s.theme,
-            export: &st.export,
+            export,
             limits: &st.limits,
             unreviewed: st.activity.unreviewed_count,
             ui: &s.ui,
@@ -169,6 +173,7 @@ fn window(
         effects: Vec::new(),
         events: Vec::new(),
         seq: 0,
+        drawn: None,
     };
     let mut rt = Runtime::new(live, view, size, Env::new(theme == Theme::Dark, 1.0));
     super::rig::settle(&mut rt);
