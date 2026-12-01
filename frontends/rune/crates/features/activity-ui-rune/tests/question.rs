@@ -97,6 +97,15 @@ fn the_dialog_traps_the_focus_and_the_page_under_it_takes_no_press() {
     let before = rt.state.sent.len();
     press(&mut rt, "show-0-0");
     let sent = &rt.state.sent[before..];
+    // `all` of nothing is true: a press that sent nothing must not pass. Exactly the close was asked for, and it was Cancel.
+    assert!(
+        !sent.is_empty(),
+        "the press on the page was ignored, not answered as a press on the scrim"
+    );
+    assert_eq!(
+        sent.last().map(String::as_str),
+        Some("Action(Activity { op: Cancel })")
+    );
     assert!(sent.iter().all(|s| s.contains("Cancel")), "{sent:?}");
     assert!(!rt.state.sent.iter().any(|s| s.contains("SelectBatch")));
 }
