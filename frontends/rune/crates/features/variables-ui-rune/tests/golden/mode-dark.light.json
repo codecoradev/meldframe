@@ -1,0 +1,3243 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      288.0,
+      1400.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          288.0,
+          1400.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              16.0,
+              16.0,
+              256.0,
+              388.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  16.0,
+                  16.0,
+                  256.0,
+                  28.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      16.0,
+                      16.0,
+                      256.0,
+                      28.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          16.0,
+                          16.0,
+                          244.0,
+                          28.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "click",
+                              "focus",
+                              "set-value",
+                              "replace-selected-text",
+                              "set-text-selection"
+                            ],
+                            "bounds": [
+                              28.0,
+                              21.5,
+                              232.0,
+                              17.0
+                            ],
+                            "key": "input",
+                            "name": "Search variables",
+                            "placeholder": "Search variables",
+                            "role": "text-input",
+                            "value": ""
+                          }
+                        ],
+                        "key": "value",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "box",
+                    "role": "group"
+                  }
+                ],
+                "key": "var-search",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  16.0,
+                  52.0,
+                  256.0,
+                  28.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      16.0,
+                      52.0,
+                      70.3,
+                      28.0
+                    ],
+                    "key": "var-manage",
+                    "name": "Manage",
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      241.5,
+                      58.0,
+                      30.5,
+                      16.0
+                    ],
+                    "key": "var-count",
+                    "name": "6 of 6",
+                    "role": "label"
+                  }
+                ],
+                "key": "var-header",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  16.0,
+                  88.0,
+                  256.0,
+                  28.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      16.0,
+                      88.0,
+                      116.9,
+                      28.0
+                    ],
+                    "key": "var-import",
+                    "name": "Import variables",
+                    "role": "button"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      140.9,
+                      88.0,
+                      116.9,
+                      28.0
+                    ],
+                    "key": "var-export",
+                    "name": "Export variables",
+                    "role": "button"
+                  }
+                ],
+                "key": "var-dialogs",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  16.0,
+                  124.0,
+                  256.0,
+                  56.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      16.0,
+                      124.0,
+                      256.0,
+                      16.0
+                    ],
+                    "key": "name",
+                    "name": "appearance",
+                    "role": "label"
+                  },
+                  {
+                    "bounds": [
+                      16.0,
+                      144.0,
+                      256.0,
+                      36.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          20.0,
+                          148.0,
+                          122.0,
+                          28.0
+                        ],
+                        "key": "modes-light",
+                        "name": "Light",
+                        "position": 1,
+                        "role": "radio-button",
+                        "states": [
+                          "unchecked"
+                        ]
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          146.0,
+                          148.0,
+                          122.0,
+                          28.0
+                        ],
+                        "key": "modes-dark",
+                        "name": "Dark",
+                        "position": 2,
+                        "role": "radio-button",
+                        "states": [
+                          "checked"
+                        ]
+                      }
+                    ],
+                    "key": "var-modes@c1",
+                    "name": "Mode of appearance",
+                    "orientation": "horizontal",
+                    "role": "radio-group",
+                    "setSize": 2
+                  }
+                ],
+                "key": "var-modes-group@c1",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  16.0,
+                  188.0,
+                  256.0,
+                  16.0
+                ],
+                "key": "var-mode-hint",
+                "name": "Switch mode to edit its values.",
+                "role": "label"
+              },
+              {
+                "actions": [
+                  "scroll-up",
+                  "scroll-down",
+                  "set-scroll-offset"
+                ],
+                "bounds": [
+                  16.0,
+                  212.0,
+                  256.0,
+                  192.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "scroll-into-view"
+                    ],
+                    "bounds": [
+                      16.0,
+                      212.0,
+                      256.0,
+                      243.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          16.0,
+                          212.0,
+                          256.0,
+                          25.0
+                        ],
+                        "key": "title",
+                        "name": "appearance",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          16.0,
+                          241.0,
+                          256.0,
+                          25.0
+                        ],
+                        "key": "type@c1@color",
+                        "name": "Color 3",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          16.0,
+                          270.0,
+                          256.0,
+                          28.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              16.0,
+                              270.0,
+                              256.0,
+                              28.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  40.0,
+                                  275.5,
+                                  100.0,
+                                  17.0
+                                ],
+                                "key": "var-name@bg",
+                                "name": "bg",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  148.0,
+                                  270.0,
+                                  124.0,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      148.0,
+                                      270.0,
+                                      124.0,
+                                      28.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          148.0,
+                                          270.0,
+                                          112.0,
+                                          28.0
+                                        ],
+                                        "children": [
+                                          {
+                                            "actions": [
+                                              "click",
+                                              "focus",
+                                              "set-value",
+                                              "replace-selected-text",
+                                              "set-text-selection",
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              160.0,
+                                              275.5,
+                                              100.0,
+                                              17.0
+                                            ],
+                                            "key": "input",
+                                            "name": "bg in Dark",
+                                            "role": "text-input",
+                                            "selection": [
+                                              1,
+                                              7,
+                                              1,
+                                              7
+                                            ],
+                                            "value": "#1e1e21"
+                                          }
+                                        ],
+                                        "key": "value",
+                                        "role": "group"
+                                      }
+                                    ],
+                                    "key": "box",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "var-value@bg@dark",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "var-head@bg",
+                            "role": "group"
+                          }
+                        ],
+                        "description": "used 1",
+                        "key": "var@bg",
+                        "name": "bg",
+                        "role": "group"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          16.0,
+                          302.0,
+                          256.0,
+                          28.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              16.0,
+                              302.0,
+                              256.0,
+                              28.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  40.0,
+                                  307.5,
+                                  100.0,
+                                  17.0
+                                ],
+                                "key": "var-name@ink",
+                                "name": "ink",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  148.0,
+                                  302.0,
+                                  124.0,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      148.0,
+                                      302.0,
+                                      124.0,
+                                      28.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          148.0,
+                                          302.0,
+                                          112.0,
+                                          28.0
+                                        ],
+                                        "children": [
+                                          {
+                                            "actions": [
+                                              "click",
+                                              "focus",
+                                              "set-value",
+                                              "replace-selected-text",
+                                              "set-text-selection",
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              160.0,
+                                              307.5,
+                                              100.0,
+                                              17.0
+                                            ],
+                                            "key": "input",
+                                            "name": "ink in Dark",
+                                            "role": "text-input",
+                                            "selection": [
+                                              1,
+                                              4,
+                                              1,
+                                              4
+                                            ],
+                                            "value": "→ bg"
+                                          }
+                                        ],
+                                        "key": "value",
+                                        "role": "group"
+                                      }
+                                    ],
+                                    "key": "box",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "var-value@ink@dark",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "var-head@ink",
+                            "role": "group"
+                          }
+                        ],
+                        "description": "unused",
+                        "key": "var@ink",
+                        "name": "ink",
+                        "role": "group"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          16.0,
+                          334.0,
+                          256.0,
+                          28.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              16.0,
+                              334.0,
+                              256.0,
+                              28.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  40.0,
+                                  339.5,
+                                  100.0,
+                                  17.0
+                                ],
+                                "key": "var-name@accent",
+                                "name": "accent",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  148.0,
+                                  334.0,
+                                  124.0,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      148.0,
+                                      334.0,
+                                      124.0,
+                                      28.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          148.0,
+                                          334.0,
+                                          112.0,
+                                          28.0
+                                        ],
+                                        "children": [
+                                          {
+                                            "actions": [
+                                              "click",
+                                              "focus",
+                                              "set-value",
+                                              "replace-selected-text",
+                                              "set-text-selection",
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              160.0,
+                                              339.5,
+                                              100.0,
+                                              17.0
+                                            ],
+                                            "key": "input",
+                                            "name": "accent in Dark",
+                                            "role": "text-input",
+                                            "selection": [
+                                              1,
+                                              7,
+                                              1,
+                                              7
+                                            ],
+                                            "value": "#3b82f6"
+                                          }
+                                        ],
+                                        "key": "value",
+                                        "role": "group"
+                                      }
+                                    ],
+                                    "key": "box",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "var-value@accent@dark",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "var-head@accent",
+                            "role": "group"
+                          }
+                        ],
+                        "description": "unused",
+                        "key": "var@accent",
+                        "name": "accent",
+                        "role": "group"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          16.0,
+                          366.0,
+                          256.0,
+                          25.0
+                        ],
+                        "key": "type@c1@number",
+                        "name": "Number 2",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          16.0,
+                          395.0,
+                          256.0,
+                          28.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              16.0,
+                              395.0,
+                              256.0,
+                              28.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  400.5,
+                                  124.0,
+                                  17.0
+                                ],
+                                "key": "var-name@round",
+                                "name": "round",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  148.0,
+                                  395.0,
+                                  124.0,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      148.0,
+                                      395.0,
+                                      124.0,
+                                      28.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          148.0,
+                                          395.0,
+                                          112.0,
+                                          28.0
+                                        ],
+                                        "children": [
+                                          {
+                                            "actions": [
+                                              "click",
+                                              "focus",
+                                              "set-value",
+                                              "replace-selected-text",
+                                              "set-text-selection",
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              160.0,
+                                              400.5,
+                                              100.0,
+                                              17.0
+                                            ],
+                                            "key": "input",
+                                            "name": "round in Dark",
+                                            "role": "text-input",
+                                            "selection": [
+                                              1,
+                                              2,
+                                              1,
+                                              2
+                                            ],
+                                            "value": "12"
+                                          }
+                                        ],
+                                        "key": "value",
+                                        "role": "group"
+                                      }
+                                    ],
+                                    "key": "box",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "var-value@round@dark",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "var-head@round",
+                            "role": "group"
+                          }
+                        ],
+                        "description": "unused",
+                        "key": "var@round",
+                        "name": "round",
+                        "role": "group"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          16.0,
+                          427.0,
+                          256.0,
+                          28.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              16.0,
+                              427.0,
+                              256.0,
+                              28.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  432.5,
+                                  124.0,
+                                  17.0
+                                ],
+                                "key": "var-name@fade",
+                                "name": "fade",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  148.0,
+                                  427.0,
+                                  124.0,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      148.0,
+                                      427.0,
+                                      124.0,
+                                      28.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          148.0,
+                                          427.0,
+                                          112.0,
+                                          28.0
+                                        ],
+                                        "children": [
+                                          {
+                                            "actions": [
+                                              "click",
+                                              "focus",
+                                              "set-value",
+                                              "replace-selected-text",
+                                              "set-text-selection",
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              160.0,
+                                              432.5,
+                                              100.0,
+                                              17.0
+                                            ],
+                                            "key": "input",
+                                            "name": "fade in Dark",
+                                            "role": "text-input",
+                                            "selection": [
+                                              1,
+                                              3,
+                                              1,
+                                              3
+                                            ],
+                                            "value": "0.5"
+                                          }
+                                        ],
+                                        "key": "value",
+                                        "role": "group"
+                                      }
+                                    ],
+                                    "key": "box",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "var-value@fade@dark",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "var-head@fade",
+                            "role": "group"
+                          }
+                        ],
+                        "description": "unused",
+                        "key": "var@fade",
+                        "name": "fade",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "collection@c1",
+                    "name": "appearance",
+                    "role": "group"
+                  },
+                  {
+                    "actions": [
+                      "scroll-into-view"
+                    ],
+                    "bounds": [
+                      16.0,
+                      455.0,
+                      256.0,
+                      86.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          16.0,
+                          455.0,
+                          256.0,
+                          25.0
+                        ],
+                        "key": "title",
+                        "name": "spacing",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          16.0,
+                          484.0,
+                          256.0,
+                          25.0
+                        ],
+                        "key": "type@c2@number",
+                        "name": "Number 1",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          16.0,
+                          513.0,
+                          256.0,
+                          28.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              16.0,
+                              513.0,
+                              256.0,
+                              28.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  16.0,
+                                  518.5,
+                                  124.0,
+                                  17.0
+                                ],
+                                "key": "var-name@gap",
+                                "name": "gap",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  148.0,
+                                  513.0,
+                                  124.0,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      148.0,
+                                      513.0,
+                                      124.0,
+                                      28.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          148.0,
+                                          513.0,
+                                          112.0,
+                                          28.0
+                                        ],
+                                        "children": [
+                                          {
+                                            "actions": [
+                                              "click",
+                                              "focus",
+                                              "set-value",
+                                              "replace-selected-text",
+                                              "set-text-selection",
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              160.0,
+                                              518.5,
+                                              100.0,
+                                              17.0
+                                            ],
+                                            "key": "input",
+                                            "name": "gap in default",
+                                            "role": "text-input",
+                                            "selection": [
+                                              1,
+                                              1,
+                                              1,
+                                              1
+                                            ],
+                                            "value": "8"
+                                          }
+                                        ],
+                                        "key": "value",
+                                        "role": "group"
+                                      }
+                                    ],
+                                    "key": "box",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "var-value@gap@m1",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "var-head@gap",
+                            "role": "group"
+                          }
+                        ],
+                        "description": "unused",
+                        "key": "var@gap",
+                        "name": "gap",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "collection@c2",
+                    "name": "spacing",
+                    "role": "group"
+                  }
+                ],
+                "key": "var-list",
+                "role": "scroll-view",
+                "scroll": [
+                  0.0,
+                  0.0,
+                  137.0
+                ],
+                "states": [
+                  "clips"
+                ]
+              }
+            ],
+            "key": "variables",
+            "name": "Variables",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        288.0,
+        1400.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        288.0,
+        1400.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "variables",
+      "label": "Variables",
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/variables",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        256.0,
+        388.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-search",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-search",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/#0/variables/var-search/box",
+      "radius": 8.0,
+      "rect": [
+        16.0,
+        16.0,
+        256.0,
+        28.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "value",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/variables/var-search/box/value",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        244.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/#0/variables/var-search/box/value/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        30.0,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "input",
+      "label": "Search variables",
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/#0/variables/var-search/box/value/input",
+      "radius": 0.0,
+      "rect": [
+        28.0,
+        21.5,
+        232.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": ""
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-header",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-header",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        52.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "var-manage",
+      "label": "Manage",
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/variables/var-header/var-manage",
+      "radius": 8.0,
+      "rect": [
+        16.0,
+        52.0,
+        70.3,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/#0/variables/var-header/var-manage/label",
+      "radius": 0.0,
+      "rect": [
+        28.0,
+        57.5,
+        46.3,
+        17.0
+      ],
+      "role": "text",
+      "text": "Manage"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/variables/var-header/#1",
+      "radius": 0.0,
+      "rect": [
+        94.3,
+        66.0,
+        139.2,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "var-count",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/variables/var-header/var-count",
+      "radius": 0.0,
+      "rect": [
+        241.5,
+        58.0,
+        30.5,
+        16.0
+      ],
+      "role": "text",
+      "text": "6 of 6"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-dialogs",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-dialogs",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        88.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "var-import",
+      "label": "Import variables",
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/#0/variables/var-dialogs/var-import",
+      "radius": 8.0,
+      "rect": [
+        16.0,
+        88.0,
+        116.89,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "kit-root/#0/variables/var-dialogs/var-import/label",
+      "radius": 0.0,
+      "rect": [
+        28.0,
+        93.5,
+        92.89,
+        17.0
+      ],
+      "role": "text",
+      "text": "Import variables"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "var-export",
+      "label": "Export variables",
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/#0/variables/var-dialogs/var-export",
+      "radius": 8.0,
+      "rect": [
+        140.89,
+        88.0,
+        116.89,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 16,
+      "path": "kit-root/#0/variables/var-dialogs/var-export/label",
+      "radius": 0.0,
+      "rect": [
+        152.89,
+        93.5,
+        92.89,
+        17.0
+      ],
+      "role": "text",
+      "text": "Export variables"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-modes-group@c1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-modes-group@c1",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        124.0,
+        256.0,
+        56.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "name",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/#0/variables/var-modes-group@c1/name",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        124.0,
+        256.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "appearance"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-modes@c1",
+      "label": "Mode of appearance",
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/#0/variables/var-modes-group@c1/var-modes@c1",
+      "radius": 8.0,
+      "rect": [
+        16.0,
+        144.0,
+        256.0,
+        36.0
+      ],
+      "role": "radiogroup",
+      "text": null
+    },
+    {
+      "border": "#00000000",
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "modes-light",
+      "label": "Light",
+      "opacity": 1.0,
+      "parent": 20,
+      "path": "kit-root/#0/variables/var-modes-group@c1/var-modes@c1/modes-light",
+      "radius": 6.0,
+      "rect": [
+        20.0,
+        148.0,
+        122.0,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 21,
+      "path": "kit-root/#0/variables/var-modes-group@c1/var-modes@c1/modes-light/label",
+      "radius": 0.0,
+      "rect": [
+        66.73,
+        153.5,
+        28.55,
+        17.0
+      ],
+      "role": "text",
+      "text": "Light"
+    },
+    {
+      "border": "#a1a1aaff",
+      "description": null,
+      "fill": "#e4e4e7ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "modes-dark",
+      "label": "Dark",
+      "opacity": 1.0,
+      "parent": 20,
+      "path": "kit-root/#0/variables/var-modes-group@c1/var-modes@c1/modes-dark",
+      "radius": 6.0,
+      "rect": [
+        146.0,
+        148.0,
+        122.0,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 23,
+      "path": "kit-root/#0/variables/var-modes-group@c1/var-modes@c1/modes-dark/label",
+      "radius": 0.0,
+      "rect": [
+        193.33,
+        153.5,
+        27.34,
+        17.0
+      ],
+      "role": "text",
+      "text": "Dark"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "var-mode-hint",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-mode-hint",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        188.0,
+        256.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Switch mode to edit its values."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-list",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-list",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        212.0,
+        256.0,
+        192.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "collection@c1",
+      "label": "appearance",
+      "opacity": 1.0,
+      "parent": 26,
+      "path": "kit-root/#0/variables/var-list/collection@c1",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        212.0,
+        256.0,
+        243.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/#0/variables/var-list/collection@c1/title",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        212.0,
+        256.0,
+        25.0
+      ],
+      "role": "heading",
+      "text": "appearance"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "type@c1@color",
+      "label": "Color 3",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/#0/variables/var-list/collection@c1/type@c1@color",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        241.0,
+        256.0,
+        25.0
+      ],
+      "role": "heading",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "type",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 29,
+      "path": "kit-root/#0/variables/var-list/collection@c1/type@c1@color/type",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        249.0,
+        30.59,
+        17.0
+      ],
+      "role": "text",
+      "text": "Color"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "count",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 29,
+      "path": "kit-root/#0/variables/var-list/collection@c1/type@c1@color/count",
+      "radius": 0.0,
+      "rect": [
+        54.59,
+        249.0,
+        6.8,
+        17.0
+      ],
+      "role": "text",
+      "text": "3"
+    },
+    {
+      "border": null,
+      "description": "used 1",
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var@bg",
+      "label": "bg",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@bg",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        270.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-head@bg",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 32,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@bg/var-head@bg",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        270.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 33,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@bg/var-head@bg/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        275.5,
+        124.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": "#e4e4e7ff",
+      "description": null,
+      "fill": "#1e1e21ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "swatch",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 34,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@bg/var-head@bg/#0/swatch",
+      "radius": 4.0,
+      "rect": [
+        16.0,
+        276.0,
+        16.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#27272aff",
+      "key": "var-name@bg",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 34,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@bg/var-head@bg/#0/var-name@bg",
+      "radius": 0.0,
+      "rect": [
+        40.0,
+        275.5,
+        100.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "bg"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-value@bg@dark",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 33,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@bg/var-head@bg/var-value@bg@dark",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        270.0,
+        124.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 37,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@bg/var-head@bg/var-value@bg@dark/box",
+      "radius": 8.0,
+      "rect": [
+        148.0,
+        270.0,
+        124.0,
+        28.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "value",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 38,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@bg/var-head@bg/var-value@bg@dark/box/value",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        270.0,
+        112.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 39,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@bg/var-head@bg/var-value@bg@dark/box/value/#0",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        284.0,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "input",
+      "label": "bg in Dark",
+      "opacity": 1.0,
+      "parent": 39,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@bg/var-head@bg/var-value@bg@dark/box/value/input",
+      "radius": 0.0,
+      "rect": [
+        160.0,
+        275.5,
+        100.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": "#1e1e21"
+    },
+    {
+      "border": null,
+      "description": "unused",
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var@ink",
+      "label": "ink",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@ink",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        302.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-head@ink",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 42,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@ink/var-head@ink",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        302.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 43,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@ink/var-head@ink/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        307.5,
+        124.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": "#e4e4e7ff",
+      "description": null,
+      "fill": "#1e1e21ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "swatch",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 44,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@ink/var-head@ink/#0/swatch",
+      "radius": 4.0,
+      "rect": [
+        16.0,
+        308.0,
+        16.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#27272aff",
+      "key": "var-name@ink",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 44,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@ink/var-head@ink/#0/var-name@ink",
+      "radius": 0.0,
+      "rect": [
+        40.0,
+        307.5,
+        100.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "ink"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-value@ink@dark",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 43,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@ink/var-head@ink/var-value@ink@dark",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        302.0,
+        124.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 47,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@ink/var-head@ink/var-value@ink@dark/box",
+      "radius": 8.0,
+      "rect": [
+        148.0,
+        302.0,
+        124.0,
+        28.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "value",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 48,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@ink/var-head@ink/var-value@ink@dark/box/value",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        302.0,
+        112.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 49,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@ink/var-head@ink/var-value@ink@dark/box/value/#0",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        316.0,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "input",
+      "label": "ink in Dark",
+      "opacity": 1.0,
+      "parent": 49,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@ink/var-head@ink/var-value@ink@dark/box/value/input",
+      "radius": 0.0,
+      "rect": [
+        160.0,
+        307.5,
+        100.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": "→ bg"
+    },
+    {
+      "border": null,
+      "description": "unused",
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var@accent",
+      "label": "accent",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@accent",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        334.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-head@accent",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 52,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@accent/var-head@accent",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        334.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 53,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@accent/var-head@accent/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        339.5,
+        124.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": "#e4e4e7ff",
+      "description": null,
+      "fill": "#3b82f6ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "swatch",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 54,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@accent/var-head@accent/#0/swatch",
+      "radius": 4.0,
+      "rect": [
+        16.0,
+        340.0,
+        16.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#27272aff",
+      "key": "var-name@accent",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 54,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@accent/var-head@accent/#0/var-name@accent",
+      "radius": 0.0,
+      "rect": [
+        40.0,
+        339.5,
+        100.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "accent"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-value@accent@dark",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 53,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@accent/var-head@accent/var-value@accent@dark",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        334.0,
+        124.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 57,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@accent/var-head@accent/var-value@accent@dark/box",
+      "radius": 8.0,
+      "rect": [
+        148.0,
+        334.0,
+        124.0,
+        28.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "value",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 58,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@accent/var-head@accent/var-value@accent@dark/box/value",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        334.0,
+        112.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 59,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@accent/var-head@accent/var-value@accent@dark/box/value/#0",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        348.0,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "input",
+      "label": "accent in Dark",
+      "opacity": 1.0,
+      "parent": 59,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@accent/var-head@accent/var-value@accent@dark/box/value/input",
+      "radius": 0.0,
+      "rect": [
+        160.0,
+        339.5,
+        100.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": "#3b82f6"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "type@c1@number",
+      "label": "Number 2",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/#0/variables/var-list/collection@c1/type@c1@number",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        366.0,
+        256.0,
+        25.0
+      ],
+      "role": "heading",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "type",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 62,
+      "path": "kit-root/#0/variables/var-list/collection@c1/type@c1@number/type",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        374.0,
+        45.52,
+        17.0
+      ],
+      "role": "text",
+      "text": "Number"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "count",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 62,
+      "path": "kit-root/#0/variables/var-list/collection@c1/type@c1@number/count",
+      "radius": 0.0,
+      "rect": [
+        69.52,
+        374.0,
+        6.72,
+        17.0
+      ],
+      "role": "text",
+      "text": "2"
+    },
+    {
+      "border": null,
+      "description": "unused",
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var@round",
+      "label": "round",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@round",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        395.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-head@round",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 65,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@round/var-head@round",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        395.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 66,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@round/var-head@round/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        400.5,
+        124.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#27272aff",
+      "key": "var-name@round",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 67,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@round/var-head@round/#0/var-name@round",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        400.5,
+        124.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "round"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-value@round@dark",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 66,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@round/var-head@round/var-value@round@dark",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        395.0,
+        124.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 69,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@round/var-head@round/var-value@round@dark/box",
+      "radius": 8.0,
+      "rect": [
+        148.0,
+        395.0,
+        124.0,
+        28.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "value",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 70,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@round/var-head@round/var-value@round@dark/box/value",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        395.0,
+        112.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 71,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@round/var-head@round/var-value@round@dark/box/value/#0",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        409.0,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "input",
+      "label": "round in Dark",
+      "opacity": 1.0,
+      "parent": 71,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@round/var-head@round/var-value@round@dark/box/value/input",
+      "radius": 0.0,
+      "rect": [
+        160.0,
+        400.5,
+        100.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": "12"
+    },
+    {
+      "border": null,
+      "description": "unused",
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var@fade",
+      "label": "fade",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@fade",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        427.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-head@fade",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 74,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@fade/var-head@fade",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        427.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 75,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@fade/var-head@fade/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        432.5,
+        124.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#27272aff",
+      "key": "var-name@fade",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 76,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@fade/var-head@fade/#0/var-name@fade",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        432.5,
+        124.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "fade"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-value@fade@dark",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 75,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@fade/var-head@fade/var-value@fade@dark",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        427.0,
+        124.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 78,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@fade/var-head@fade/var-value@fade@dark/box",
+      "radius": 8.0,
+      "rect": [
+        148.0,
+        427.0,
+        124.0,
+        28.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "value",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 79,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@fade/var-head@fade/var-value@fade@dark/box/value",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        427.0,
+        112.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 80,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@fade/var-head@fade/var-value@fade@dark/box/value/#0",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        441.0,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "input",
+      "label": "fade in Dark",
+      "opacity": 1.0,
+      "parent": 80,
+      "path": "kit-root/#0/variables/var-list/collection@c1/var@fade/var-head@fade/var-value@fade@dark/box/value/input",
+      "radius": 0.0,
+      "rect": [
+        160.0,
+        432.5,
+        100.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": "0.5"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "collection@c2",
+      "label": "spacing",
+      "opacity": 1.0,
+      "parent": 26,
+      "path": "kit-root/#0/variables/var-list/collection@c2",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        455.0,
+        256.0,
+        86.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 83,
+      "path": "kit-root/#0/variables/var-list/collection@c2/title",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        455.0,
+        256.0,
+        25.0
+      ],
+      "role": "heading",
+      "text": "spacing"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "type@c2@number",
+      "label": "Number 1",
+      "opacity": 1.0,
+      "parent": 83,
+      "path": "kit-root/#0/variables/var-list/collection@c2/type@c2@number",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        484.0,
+        256.0,
+        25.0
+      ],
+      "role": "heading",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "type",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 85,
+      "path": "kit-root/#0/variables/var-list/collection@c2/type@c2@number/type",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        492.0,
+        45.52,
+        17.0
+      ],
+      "role": "text",
+      "text": "Number"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "count",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 85,
+      "path": "kit-root/#0/variables/var-list/collection@c2/type@c2@number/count",
+      "radius": 0.0,
+      "rect": [
+        69.52,
+        492.0,
+        4.48,
+        17.0
+      ],
+      "role": "text",
+      "text": "1"
+    },
+    {
+      "border": null,
+      "description": "unused",
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var@gap",
+      "label": "gap",
+      "opacity": 1.0,
+      "parent": 83,
+      "path": "kit-root/#0/variables/var-list/collection@c2/var@gap",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        513.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-head@gap",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 88,
+      "path": "kit-root/#0/variables/var-list/collection@c2/var@gap/var-head@gap",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        513.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 89,
+      "path": "kit-root/#0/variables/var-list/collection@c2/var@gap/var-head@gap/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        518.5,
+        124.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#27272aff",
+      "key": "var-name@gap",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 90,
+      "path": "kit-root/#0/variables/var-list/collection@c2/var@gap/var-head@gap/#0/var-name@gap",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        518.5,
+        124.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "gap"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-value@gap@m1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 89,
+      "path": "kit-root/#0/variables/var-list/collection@c2/var@gap/var-head@gap/var-value@gap@m1",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        513.0,
+        124.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 92,
+      "path": "kit-root/#0/variables/var-list/collection@c2/var@gap/var-head@gap/var-value@gap@m1/box",
+      "radius": 8.0,
+      "rect": [
+        148.0,
+        513.0,
+        124.0,
+        28.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "value",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 93,
+      "path": "kit-root/#0/variables/var-list/collection@c2/var@gap/var-head@gap/var-value@gap@m1/box/value",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        513.0,
+        112.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 94,
+      "path": "kit-root/#0/variables/var-list/collection@c2/var@gap/var-head@gap/var-value@gap@m1/box/value/#0",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        527.0,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "input",
+      "label": "gap in default",
+      "opacity": 1.0,
+      "parent": 94,
+      "path": "kit-root/#0/variables/var-list/collection@c2/var@gap/var-head@gap/var-value@gap@m1/box/value/input",
+      "radius": 0.0,
+      "rect": [
+        160.0,
+        518.5,
+        100.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": "8"
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    288.0,
+    1400.0
+  ]
+}

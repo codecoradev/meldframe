@@ -11,6 +11,8 @@ use rune::{Cx, El, ElementInfo, Env, Key, KeyEvent, Mods, Runtime, col};
 use serde_json::{Value, json};
 use variables_ui_rune::{Host, Out, PanelUi, View, variables_panel};
 
+pub mod states;
+
 pub const OWN: &str = "person:ada";
 
 pub struct Shown {
@@ -82,7 +84,7 @@ pub fn hex(theme: Theme, role: Colour) -> String {
     colour(theme, role).hex()[..7].to_owned()
 }
 
-fn command(v: Value) -> Command {
+pub fn command(v: Value) -> Command {
     serde_json::from_value(v).expect("a command")
 }
 

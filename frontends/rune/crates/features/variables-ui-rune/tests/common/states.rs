@@ -1,0 +1,77 @@
+//! The states of the panel that have goldens (`goldens.rs`) and that the glossary scan reads (`glossary.rs`): one place, so that a state
+//! added for a golden is scanned too.
+
+use super::*;
+use meldframe_app::{Action, BindField};
+use meldframe_ui_rune::bound::Theme;
+
+/// The name of a theme in a golden's file name.
+pub fn word(t: Theme) -> &'static str {
+    match t {
+        Theme::Dark => "dark",
+        Theme::Light => "light",
+    }
+}
+
+/// A collection of one mode, `n` numbers, over the file of `FILE`.
+pub fn cut(n: usize, theme: Theme) -> Rt {
+    let mut commands = vec![command(
+        serde_json::json!({"type": "addCollection", "collection": {"id": "c1", "name": "appearance",
+        "modes": [{"id": "light", "name": "Light"}]}}),
+    )];
+    for i in 0..n {
+        commands.push(command(serde_json::json!({"type": "addVariable", "variable": {"id": format!("v{i:03}"), "collection": "c1",
+            "name": format!("v{i:03}"), "type": "number", "values": {"light": i}}})));
+    }
+    window_with(nodes(FILE), commands, &[], theme)
+}
+
+/// Every state that has a golden, in both themes: the list, a node selected (the bind buttons), a field bound, the other mode, a search with
+/// no match, a file with no variables, and one collection of one mode.
+pub fn states(theme: Theme) -> Vec<(String, Rt)> {
+    let mut out = Vec::new();
+    let mut add = |name: &str, rt: Rt| out.push((format!("{name}.{}", word(theme)), rt));
+    add("list", window(theme));
+    add(
+        "selected",
+        window_with(nodes(FILE), variables(), &["r1"], theme),
+    );
+    let mut bound = window_with(nodes(FILE), variables(), &["r1"], theme);
+    act(
+        &mut bound,
+        Action::BindProperty {
+            id: "r1".into(),
+            field: BindField::Opacity,
+            variable: Some("fade".into()),
+        },
+    );
+    add("bound", bound);
+    let mut dark = window(theme);
+    act(
+        &mut dark,
+        Action::SetMode {
+            collection: "c1".into(),
+            mode: Some("dark".into()),
+        },
+    );
+    add("mode-dark", dark);
+    let mut none = window(theme);
+    act(
+        &mut none,
+        Action::SetVariablesQuery {
+            query: "zzz".into(),
+        },
+    );
+    add("no-match", none);
+    add("empty", window_with(nodes(FILE), Vec::new(), &[], theme));
+    add(
+        "one-collection",
+        window_with(
+            nodes(FILE),
+            variables().into_iter().take(6).collect(),
+            &[],
+            theme,
+        ),
+    );
+    out
+}
