@@ -2,8 +2,7 @@
 //! unit, the preview of a file that is long, has long lines, or is empty, and the rows of a report whose node has no name.
 
 use export_ui_rune::words::{
-    PREVIEW_LINE_CHARS, PREVIEW_LINES, copy_failed, finding_rows, preview_of, review_text,
-    save_failed, size_text,
+    copy_failed, finding_rows, preview_of, review_text, save_failed, size_text,
 };
 use meldframe_app_model::ExportFinding;
 use meldframe_io_core::IoError;
@@ -41,26 +40,36 @@ fn the_preview_is_the_first_lines_without_an_empty_one_for_the_last_line_break_a
     assert_eq!(p.lines, ["a", "", "b"], "an empty line in the middle stays");
     let p = preview_of("");
     assert_eq!((p.lines.len(), p.total), (0, 0));
-    let long: String = (1..=PREVIEW_LINES + 25)
-        .map(|i| format!("line {i}\n"))
-        .collect();
+    // The caps are written out here as the numbers the note and the web copy state (400 lines): a test that imported the constant
+    // would follow it when it changes.
+    let long: String = (1..=425).map(|i| format!("line {i}\n")).collect();
     let p = preview_of(&long);
-    assert_eq!(p.lines.len(), PREVIEW_LINES);
-    assert_eq!(p.total, PREVIEW_LINES + 25);
-    assert_eq!(p.lines.last().unwrap(), &format!("line {PREVIEW_LINES}"));
+    assert_eq!(p.lines.len(), 400);
+    assert_eq!(p.total, 425);
+    assert_eq!(p.lines.last().unwrap(), "line 400");
+    let exactly: String = (1..=400).map(|i| format!("line {i}\n")).collect();
+    let p = preview_of(&exactly);
+    assert_eq!((p.lines.len(), p.total), (400, 400));
+    let one_more: String = (1..=401).map(|i| format!("line {i}\n")).collect();
+    assert_eq!(preview_of(&one_more).lines.len(), 400);
 }
 
 #[test]
 fn a_long_line_is_cut_in_the_preview_with_an_ellipsis_and_a_short_one_is_not() {
-    let exact = "x".repeat(PREVIEW_LINE_CHARS);
+    let exact = "x".repeat(400);
     let p = preview_of(&exact);
     assert_eq!((p.lines[0].as_str(), p.shortened), (exact.as_str(), false));
-    let over = "y".repeat(PREVIEW_LINE_CHARS + 1);
+    let over = "y".repeat(401);
     let p = preview_of(&over);
     assert!(p.shortened);
-    assert_eq!(p.lines[0], format!("{}…", "y".repeat(PREVIEW_LINE_CHARS)));
+    assert_eq!(
+        p.lines[0].chars().count(),
+        401,
+        "400 characters and the ellipsis"
+    );
+    assert_eq!(p.lines[0], format!("{}…", "y".repeat(400)));
     // It counts characters and not bytes: 400 four-byte characters are not over.
-    let wide = "\u{1f300}".repeat(PREVIEW_LINE_CHARS);
+    let wide = "\u{1f300}".repeat(400);
     assert!(!preview_of(&wide).shortened);
 }
 
