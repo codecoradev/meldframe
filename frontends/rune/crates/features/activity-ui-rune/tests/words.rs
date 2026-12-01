@@ -239,3 +239,24 @@ fn only_the_first_lane_is_open_until_the_person_opens_or_folds_one() {
         "a lane with no choice follows the default"
     );
 }
+
+#[test]
+fn asking_to_revert_opens_the_lane_of_the_batch_and_no_other_action_or_lane_is_pinned() {
+    use meldframe_app_model::{Action, ActivityOp, BatchRef};
+    let batch = BatchRef {
+        actor: "agent:b".into(),
+        key_prefix: "p".into(),
+    };
+    let mut ui = PanelUi::default();
+    assert!(!ui.lane_open("agent:b", 1));
+    ui.sent(&Action::SelectBatch {
+        batch: batch.clone(),
+    });
+    assert!(!ui.lane_open("agent:b", 1), "Show pins nothing");
+    ui.sent(&Action::Activity {
+        op: ActivityOp::AskRevert { batch },
+    });
+    assert!(ui.lane_open("agent:b", 1), "its lane is open at any place");
+    assert!(ui.lane_open("agent:b", 5));
+    assert!(!ui.lane_open("agent:c", 1), "another lane is not pinned");
+}

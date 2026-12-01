@@ -60,7 +60,7 @@ const REFUSALS: &[(&str, &str)] = &[
     ),
     (
         "key_reused",
-        "The server already has a different checkpoint under that request. Try again.",
+        "The server already has a different checkpoint under that key. Try again.",
     ),
     (
         "checkpoint_failed",
@@ -98,7 +98,9 @@ const CHECKPOINT_REFUSALS: &[(&str, &str)] = &[
 ];
 
 /// Every code the panel has words for, in either table (a code of both is listed twice), so that a test can read the words of the codes
-/// that only the server sends (`rate_limited`, `unavailable`) and not only the ones the app layer's sources name.
+/// that only the server sends (`rate_limited`, `unavailable`) and not only the ones the app layer's sources name. Test support, not an
+/// interface for a host.
+#[doc(hidden)]
 pub fn refusal_codes() -> impl Iterator<Item = &'static str> {
     REFUSALS
         .iter()
