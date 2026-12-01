@@ -118,7 +118,7 @@ pub fn run(checks: bool, build: bool, cold: bool, out: &Path) -> Report {
             "c10.manifest_rev_lines",
             revs.len() as i64,
             "count",
-            &[("expected", "9")],
+            &[("expected", "10")],
         )
         .word(
             "c10.manifest_revs_equal_the_pin",
@@ -150,7 +150,7 @@ pub fn run(checks: bool, build: bool, cold: bool, out: &Path) -> Report {
     }
     r.int("c10.lock_git_sources", sources.len() as i64, "count", &[]);
     let mut deny_missing = false;
-    let mut ok = all_pinned && patches.len() == 8 && revs.len() == 9 && sources.len() == 1;
+    let mut ok = all_pinned && patches.len() == 8 && revs.len() == 10 && sources.len() == 1;
     if checks {
         for (name, args) in [
             ("c10.cargo_xtask_deps_check", &["xtask", "deps-check"][..]),
@@ -353,11 +353,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn the_pins_of_the_manifest_are_the_nine_revisions_and_the_eight_patches() {
+    fn the_pins_of_the_manifest_are_the_ten_revisions_and_the_eight_patches() {
         let text = std::fs::read_to_string(workspace().join("Cargo.toml")).expect("the manifest");
         let (patches, revs) = pins(&text);
         assert_eq!(patches.len(), 8, "{patches:?}");
-        assert_eq!(revs.len(), 9);
+        assert_eq!(revs.len(), 10, "rune, rune-kit and the eight patches");
         assert!(revs.iter().all(|r| r == RUNE_REVISION));
     }
 

@@ -1976,6 +1976,7 @@ version = "0.0.0"
 dependencies = [
  "meldframe-ui",
  "rune",
+ "rune-kit",
 ]
 
 [[package]]
@@ -3251,6 +3252,17 @@ dependencies = [
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "rune-kit"
+version = "0.0.1"
+source = "git+https://github.com/anomalyco/rune?rev=048528dc35f0a7499887f334330fd9704cdd8e51#048528dc35f0a7499887f334330fd9704cdd8e51"
+dependencies = [
+ "icu_normalizer",
+ "rune",
+ "rune-motion",
+ "unicode-segmentation",
 ]
 
 [[package]]

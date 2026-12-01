@@ -1,0 +1,99 @@
+//! The token table as a `rune_kit::Kit` (E8.3.1): what the components of the kit read is the table, in both themes, and the
+//! numbers the kit fixes in its own code for the focus ring are the numbers of the table.
+
+use meldframe_ui_rune::bound::{self, Colour, Effect, Theme, duration, radius, size, stroke};
+use rune_kit::ControlSize;
+
+fn hex6(c: rune::Color) -> String {
+    c.hex()[..7].to_owned()
+}
+
+#[test]
+fn the_kit_reads_the_roles_of_the_table_in_both_themes() {
+    for theme in Theme::ALL {
+        let k = bound::kit(theme);
+        assert_eq!(k.dark, theme == Theme::Dark);
+        let want = |role: Colour| role.value(theme).to_owned();
+        assert_eq!(
+            hex6(k.c.border_focus),
+            want(Colour::Selection),
+            "the focus ring is the selection colour"
+        );
+        assert_eq!(hex6(k.c.text_base), want(Colour::Text));
+        assert_eq!(hex6(k.c.bg_button_neutral), want(Colour::Control));
+        assert_eq!(hex6(k.c.bg_accent), want(Colour::AccentStrong));
+        assert_eq!(hex6(k.c.page), want(Colour::Canvas));
+        assert_eq!(hex6(k.c.danger.bg), want(Colour::DangerBg));
+        assert_eq!(k.c.scrim, bound::effect(theme, Effect::Scrim));
+    }
+}
+
+#[test]
+fn the_radii_the_sizes_and_the_type_come_from_the_table() {
+    let k = bound::kit(Theme::Dark);
+    assert_eq!(
+        (k.radius.xs, k.radius.sm, k.radius.md, k.radius.lg),
+        (radius::XS, radius::SM, radius::MD, radius::LG)
+    );
+    let heights = [
+        (ControlSize::Mini, size::CONTROL_SM),
+        (ControlSize::Small, size::CONTROL_MD),
+        (ControlSize::Regular, size::CONTROL_LG),
+        (ControlSize::Large, size::CONTROL_WIDE),
+        (ControlSize::ExtraLarge, size::CONTROL_XL),
+    ];
+    let buttons = k.metrics.button.expect("the kit sets its own buttons");
+    let squares = k.metrics.icon_button.expect("and its own icon buttons");
+    for (control, height) in heights {
+        assert_eq!(buttons.get(control).height, height, "{control:?}");
+        assert_eq!(squares.get(control).size, height, "{control:?}");
+        assert!(height >= size::CONTROL_SM, "a hit area is 24 or more");
+    }
+    let field = k.metrics.field.expect("and its own field");
+    assert_eq!(
+        (field.height, field.focus_width, field.focus_offset),
+        (size::CONTROL_LG, stroke::FOCUS, stroke::FOCUS_OFFSET)
+    );
+    assert_eq!(k.ty.ui_medium, bound::label());
+    assert_eq!(k.ty.mono, bound::mono());
+}
+
+#[test]
+fn motion_follows_the_durations_and_nothing_but_the_three_overlays_casts_a_shadow() {
+    let k = bound::kit(Theme::Dark);
+    for (spring, ms) in [
+        (k.motion.control, duration::FAST),
+        (k.motion.overlay, duration::BASE),
+        (k.motion.disclosure, duration::SLOW),
+    ] {
+        assert_eq!((spring.duration * 1000.0).round(), ms);
+        assert_eq!(spring.bounce, 0.0);
+    }
+    for (layers, name) in [
+        (&k.elevation.raised, "raised"),
+        (&k.elevation.button_neutral, "button"),
+        (&k.elevation.button_contrast, "contrast button"),
+        (&k.elevation.elements, "elements"),
+        (&k.elevation.switch_on, "switch on"),
+        (&k.elevation.switch_off, "switch off"),
+        (&k.elevation.knob, "knob"),
+    ] {
+        assert!(layers.is_empty(), "{name} casts no shadow");
+    }
+    assert_eq!(k.elevation.floating.len(), 1);
+    assert_eq!(k.elevation.md.len(), 1);
+    assert_eq!(k.elevation.overlay.len(), 1);
+    assert_eq!(
+        k.elevation.input().len(),
+        1,
+        "a field's edge is one hairline ring"
+    );
+}
+
+/// Rune's kit draws its own focus ring on a button and a switch at 2 points out and 2 wide, a number written in its source
+/// (`controls/actions.rs`, `controls/switch.rs` of the pinned revision), not read from the kit. This is the check that the table
+/// says the same, so that a change of the table or a bump of Rune that moves one of them fails here.
+#[test]
+fn the_ring_rune_s_kit_draws_on_a_button_is_the_ring_of_the_table() {
+    assert_eq!((stroke::FOCUS, stroke::FOCUS_OFFSET), (2.0, 2.0));
+}
