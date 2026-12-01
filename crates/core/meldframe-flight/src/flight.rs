@@ -176,7 +176,8 @@ impl<S: Store> Flight<S> {
 
     /// As [`Flight::report`], except that when the run has written [`MAX_REPORTS`] already the report goes into the last
     /// slot and replaces what was there, so the newest is never the one that has none. For a panic: a program that
-    /// catches panics can use up the eight, and the panic that ends it comes after them.
+    /// catches panics can use up the eight, and the panic that ends it comes after them. What was in the last slot is lost
+    /// whatever kind it was: a panic after eight reports can replace a lost GPU's report, and a later one replaces that panic's.
     pub fn report_latest(
         &mut self,
         tick: u64,

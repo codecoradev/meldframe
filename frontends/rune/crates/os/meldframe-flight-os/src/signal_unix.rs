@@ -126,9 +126,13 @@ fn set_up() -> Result<(), SignalError> {
 /// is ended by the default action of `SIGALRM` and not waited for.
 const WRITE_SECONDS: libc::c_uint = 2;
 
-/// The handler. It calls nothing but `alarm`, `pthread_sigmask`, `open`, `fstat`, `write`, `close`, `rename`, `unlink`,
-/// `pause`, `signal` and `raise`, and a few functions of this file that use no allocation, no lock and no formatting
-/// machinery.
+/// The handler. It calls nothing but `signal`, `sigemptyset`, `sigaddset`, `pthread_sigmask`, `alarm`, `open`, `fstat`,
+/// `write`, `close`, `rename`, `unlink`, `pause` and `raise` (each async-signal-safe), and a few functions of this file that
+/// use no allocation, no lock and no formatting machinery.
+///
+/// The alarm is a defence in depth and has no test: a write that stalls needs a file system that stalls, and the cases a test
+/// can make (a pipe where the report goes, an open that would wait) are ended earlier by the non-blocking open and the
+/// regular-file check. Without those two the alarm ended the pipe case at two seconds, by hand, which is all that was seen of it.
 extern "C" fn on_signal(sig: c_int) {
     if BUSY.swap(true, Ordering::AcqRel) {
         // Another thread is writing the report and will end the process: wait for that, without spinning.
