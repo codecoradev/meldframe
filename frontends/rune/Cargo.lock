@@ -1837,6 +1837,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-flight"
+version = "0.0.0"
+dependencies = [
+ "meldframe-protocol",
+ "meldframe-text",
+ "serde_json",
+]
+
+[[package]]
+name = "meldframe-flight-os"
+version = "0.0.0"
+dependencies = [
+ "meldframe-flight",
+ "serde_json",
+]
+
+[[package]]
 name = "meldframe-history"
 version = "0.0.0"
 dependencies = [
