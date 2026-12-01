@@ -291,3 +291,22 @@ fn a_zoomed_camera_scales_the_scene_and_not_the_handles() {
     assert_eq!(rect(&d, "handle-se")[2..], [8.0, 8.0]);
     std::fs::remove_dir_all(&dir).ok();
 }
+
+/// How opaque the element keyed `key` is in a dump (a button that cannot be used is drawn faded).
+fn opacity(d: &Value, key: &str) -> f64 {
+    element(d, key)["opacity"].as_f64().expect("a number")
+}
+
+#[test]
+fn move_is_enabled_once_a_node_is_selected_and_faded_while_nothing_is() {
+    let dir = scratch("move");
+    // Nothing is selected: the app layer would refuse the nudge, so the button is faded.
+    let none = dump("fixture", &[], &dir.join("none.json"));
+    assert_eq!(opacity(&none, "move"), 0.4);
+    // A node is selected (the state `selected` clicks a box): Move can be used and is drawn whole. The dump is of the window at
+    // rest, so the fade has finished by then, which an earlier dump taken mid-spring did not show.
+    let some = dump("selected", &[], &dir.join("some.json"));
+    assert_eq!(selection(&some), ["r1"]);
+    assert_eq!(opacity(&some, "move"), 1.0);
+    std::fs::remove_dir_all(&dir).ok();
+}

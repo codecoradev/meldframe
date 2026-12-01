@@ -4,7 +4,8 @@
   "nodes": [
     {"id": "hero", "type": "frame", "name": "He\u202ero x\u200b", "x": 0, "y": 0, "w": 480, "h": 260, "fill": "#1d3b6e"},
     {"id": "title", "type": "text", "name": "Ti\u200btle x\u202e", "parentId": "hero", "x": 32, "y": 32, "w": 300, "h": 40, "text": "Hello", "fontSize": 24, "fill": "#ffffff"},
-    {"id": "blank", "type": "rect", "name": "\u200b\u202e\u200b", "x": 500, "y": 0, "w": 10, "h": 10, "fill": "#335577"}
+    {"id": "blank", "type": "rect", "name": "\u200b\u202e\u200b", "x": 500, "y": 0, "w": 10, "h": 10, "fill": "#335577"},
+    {"id": "long", "type": "rect", "name": "wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-wide-w", "x": 600, "y": 0, "w": 10, "h": 10, "fill": "#335577"}
   ],
   "steps": [
     {"action": {"type": "attribute", "actors": {"hero": "agent:\ud83c\udf00x"}}}
