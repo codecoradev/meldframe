@@ -232,3 +232,58 @@ fn the_selected_tab_and_the_open_tooltip_are_the_roles_of_the_table_in_both_them
         );
     }
 }
+
+/// The box `[x, y, w, h]` of the element keyed `key` on the page of the scene `kind`, `six`.
+fn rect_in(kind: Kind, six: Six, theme: Theme, key: &str) -> [f32; 4] {
+    let d = gallery::dump(&gallery::runtime(Gallery::new(kind, six, theme)));
+    let e = d["elements"]
+        .as_array()
+        .expect("elements")
+        .iter()
+        .find(|e| e["key"] == key)
+        .unwrap_or_else(|| panic!("no element {key}"));
+    let r: Vec<f32> = e["rect"]
+        .as_array()
+        .expect("rect")
+        .iter()
+        .map(|v| v.as_f64().expect("a number") as f32)
+        .collect();
+    [r[0], r[1], r[2], r[3]]
+}
+
+#[test]
+fn the_menu_surface_the_highlighted_row_and_the_popover_surface_are_the_roles_of_the_table() {
+    if !software() {
+        return;
+    }
+    for theme in Theme::ALL {
+        let raised = srgb8(theme, Colour::SurfaceRaised);
+        // The menu: the surface in the padding left of a row, and the row under the highlight, 4 points in where no text is.
+        let menu = shot(Kind::Menu, Six::Hover, theme);
+        let [x, y, _, h] = rect_in(Kind::Menu, Six::Hover, theme, "file-menu");
+        near(
+            menu.at(x + 2.0, y + h / 2.0),
+            raised,
+            &format!("the menu surface {}", theme.name()),
+        );
+        let [x, y, _, h] = rect_in(Kind::Menu, Six::Hover, theme, "duplicate");
+        near(
+            menu.at(x + 4.0, y + h / 2.0),
+            srgb8(theme, Colour::Control),
+            &format!("the highlighted row {}", theme.name()),
+        );
+        let [x, y, _, h] = rect_in(Kind::Menu, Six::Hover, theme, "delete");
+        near(
+            menu.at(x + 4.0, y + h / 2.0),
+            raised,
+            &format!("a row that is not highlighted {}", theme.name()),
+        );
+        // The popover: the surface in its padding.
+        let [x, y, _, h] = rect_in(Kind::Popover, Six::Default, theme, "share-content");
+        near(
+            shot(Kind::Popover, Six::Default, theme).at(x + 3.0, y + h / 2.0),
+            raised,
+            &format!("the popover surface {}", theme.name()),
+        );
+    }
+}

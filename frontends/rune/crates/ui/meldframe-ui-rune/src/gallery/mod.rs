@@ -20,6 +20,20 @@ use scenes::view;
 /// The size of the page of a scene, in points.
 pub const WINDOW: (f32, f32) = (360.0, 150.0);
 
+/// The size of the page of a scene that draws overlays taller than a control, in points.
+pub const TALL: (f32, f32) = (360.0, 280.0);
+
+impl Kind {
+    /// The size of the page of this kind of scene.
+    pub fn window(self) -> (f32, f32) {
+        if matches!(self, Kind::Menu | Kind::Popover) {
+            TALL
+        } else {
+            WINDOW
+        }
+    }
+}
+
 /// The control a scene shows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
@@ -34,13 +48,15 @@ pub enum Kind {
     Switch,
     Tabs,
     Tooltip,
+    Menu,
+    Popover,
     /// Four controls in a row, enabled and disabled, in the order Tab visits them (keyboard tests).
     Strip,
 }
 
 impl Kind {
     /// Every control of the goldens, in a stable order.
-    pub const ALL: [Kind; 11] = [
+    pub const ALL: [Kind; 13] = [
         Kind::Primary,
         Kind::Secondary,
         Kind::Destructive,
@@ -52,6 +68,8 @@ impl Kind {
         Kind::Switch,
         Kind::Tabs,
         Kind::Tooltip,
+        Kind::Menu,
+        Kind::Popover,
     ];
 
     pub const fn name(self) -> &'static str {
@@ -67,6 +85,8 @@ impl Kind {
             Kind::Switch => "switch",
             Kind::Tabs => "tabs",
             Kind::Tooltip => "tooltip",
+            Kind::Menu => "menu",
+            Kind::Popover => "popover",
             Kind::Strip => "strip",
         }
     }
@@ -83,6 +103,8 @@ impl Kind {
             }
             Kind::Tabs => &[Default, Hover, Pressed, Focus, Disabled, Selected],
             Kind::Tooltip => &[Default, Hover, Focus, Disabled],
+            Kind::Menu => &[Default, Hover, Disabled],
+            Kind::Popover => &[Default, Hover, Pressed, Focus, Disabled],
             Kind::Field | Kind::FieldError | Kind::Strip => &[Default, Hover, Focus, Disabled],
         }
     }
@@ -132,7 +154,10 @@ pub struct Gallery {
     pub on: bool,
     /// The id of the selected tab (the app layer's answer, here the page's own).
     pub tab: String,
-    /// What the controls reported, in order: `press:<key>`, `toggle`, `select:<id>`, `commit:<text>` and `cancel`.
+    /// Whether the menu and the popover of their scenes are open (the shell's answer, here the page's own).
+    pub menu_open: bool,
+    pub popover_open: bool,
+    /// What the controls reported, in order: `press:<key>`, `toggle`, `select:<id>`, `commit:<text>`, `cancel` and `close`.
     pub log: Vec<String>,
 }
 
@@ -147,6 +172,8 @@ impl Gallery {
             refuse: false,
             on: six == Six::Selected,
             tab: "design".to_owned(),
+            menu_open: kind == Kind::Menu,
+            popover_open: kind == Kind::Popover,
             log: Vec::new(),
         }
     }
@@ -166,7 +193,8 @@ impl Gallery {
 pub fn runtime(g: Gallery) -> Runtime<Gallery> {
     rune::text::set_system_fonts(false);
     let env = Env::new(g.theme == Theme::Dark, 1.0);
-    let mut rt = Runtime::new(g, view, WINDOW, env);
+    let window = g.kind.window();
+    let mut rt = Runtime::new(g, view, window, env);
     for _ in 0..4 {
         if !rt.frame(0.0) && !rt.has_pending_input() {
             break;
@@ -196,7 +224,7 @@ pub fn dump(rt: &Runtime<Gallery>) -> Value {
         .collect();
     json!({
         "format": "meldframe-kit/1",
-        "window": [WINDOW.0, WINDOW.1],
+        "window": [rt.window_viewport().0, rt.window_viewport().1],
         "elements": elements,
         "a11y": rt.accessibility_json(),
     })
@@ -262,7 +290,7 @@ fn init() -> Gallery {
 pub fn snap(g: &Gallery, out: &Path) -> Result<(), String> {
     rune::text::set_system_fonts(false);
     SCENE.set(Some((g.kind, g.six, g.theme)));
-    let (w, h) = WINDOW;
+    let (w, h) = g.kind.window();
     let argv = [
         "--snap".to_owned(),
         out.display().to_string(),
@@ -271,7 +299,7 @@ pub fn snap(g: &Gallery, out: &Path) -> Result<(), String> {
         "--scale".to_owned(),
         "1".to_owned(),
     ];
-    rune::App::new(AppSpec::new("Meldframe kit", WINDOW, init, view))
+    rune::App::new(AppSpec::new("Meldframe kit", g.kind.window(), init, view))
         .args(argv)
         .try_run()
         .map_err(|e| format!("{e:?}"))
