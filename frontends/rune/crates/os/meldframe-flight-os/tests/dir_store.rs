@@ -184,6 +184,37 @@ fn a_link_is_never_followed() {
 
 #[cfg(unix)]
 #[test]
+fn a_link_planted_at_the_temporary_name_of_a_write_is_replaced_and_not_followed() {
+    use std::os::unix::fs::symlink;
+    let tmp = Tmp::new();
+    let mut s = store(&tmp);
+    s.create_run(&run(1)).expect("create");
+    let dir = tmp.path().join("flight").join(run(1).as_str());
+    let outside = tmp.path().join("outside.txt");
+    fs::write(&outside, "keep").expect("outside");
+    symlink(&outside, dir.join("meta.json.part")).expect("link");
+    s.write(&run(1), "meta.json", b"mine")
+        .expect("the write goes on");
+    assert_eq!(
+        fs::read_to_string(&outside).expect("outside"),
+        "keep",
+        "nothing was written through the link"
+    );
+    assert_eq!(s.read(&run(1), "meta.json").expect("read"), b"mine");
+    // A stale half file of a write that was cut short is replaced, whatever it held.
+    fs::write(dir.join("meta.json.part"), "stale half").expect("stale");
+    s.write(&run(1), "meta.json", b"again").expect("write");
+    assert_eq!(s.read(&run(1), "meta.json").expect("read"), b"again");
+    let names: Vec<String> = fs::read_dir(&dir)
+        .expect("dir")
+        .flatten()
+        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .collect();
+    assert_eq!(names, ["meta.json"], "no part file is left");
+}
+
+#[cfg(unix)]
+#[test]
 fn directories_are_private_to_the_person_and_so_are_files() {
     use std::os::unix::fs::PermissionsExt;
     let tmp = Tmp::new();
