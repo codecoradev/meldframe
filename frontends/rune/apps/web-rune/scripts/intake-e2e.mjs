@@ -100,7 +100,9 @@ const fillOf = async () => (await json(`/v1/files/${file}`)).nodes.find((n) => n
 
 const browser = await chromium.launch();
 try {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    // The clipboard is the browser's own here: a real Control+V pastes what `navigator.clipboard` was given.
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, permissions: ['clipboard-read', 'clipboard-write'] });
+    const page = await context.newPage();
     const problems = [];
     // The uploads, counted where they arrive (the proxy), at once: the page's own record of a request with a 10 MiB body comes late.
     const uploads = [];
@@ -108,6 +110,17 @@ try {
     // The browser logs every 4xx answer as an error of the resource; the refusals of the server are the point of some checks.
     page.on('console', (m) => m.type() === 'error' && !/Failed to load resource/.test(m.text()) && problems.push(`console error: ${m.text()}`));
     page.on('pageerror', (e) => problems.push(`page error: ${e.message}`));
+    // Everything the page read from the proxy and the server, to ask at the end that no token is among it.
+    const read = [];
+    page.on('request', (r) => read.push(JSON.stringify(r.headers())));
+    page.on('response', async (r) => {
+        try {
+            read.push(JSON.stringify(await r.allHeaders()));
+            if (/text|json|javascript/.test(r.headers()['content-type'] ?? '')) read.push(await r.text());
+        } catch {
+            // a body that is gone with its page is not one the page could read
+        }
+    });
     await page.goto(`http://127.0.0.1:${proxy.address().port}/?live=1&file=${file}&actor=${ACTOR}`);
     await page.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
     const tree = async () => JSON.parse(await page.evaluate(() => globalThis.__meldframeTree));
@@ -260,6 +273,81 @@ try {
     });
     await sleep(500);
     check(text.prevented === false && over === false && (await status()) === quiet && uploads.length === afterNone, 'pasted text and a drag with no file are left alone');
+
+    // 6. A field that takes text is the field's: a paste into it, an image included, is not a file for the selected shape, and a drag
+    // over it is the browser's. The paste here is a real one (Control+V with the clipboard filled through the browser's own API).
+    await page.evaluate(() => {
+        for (const [tag, id, top] of [['textarea', 'field', 0], ['div', 'editable', 60]]) {
+            const el = Object.assign(document.createElement(tag), { id });
+            el.style.cssText = `position:fixed;z-index:99999;left:300px;top:${top}px;width:200px;height:50px;background:#fff`;
+            if (tag === 'div') el.contentEditable = 'true';
+            document.body.append(el);
+        }
+    });
+    const value = (id) => page.evaluate((k) => document.getElementById(k).value ?? document.getElementById(k).textContent, id);
+    const setClipboard = (png64) =>
+        page.evaluate(async (b64) => {
+            if (!b64) return navigator.clipboard.writeText('hello');
+            const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': new Blob([bytes], { type: 'image/png' }) })]);
+            return undefined;
+        }, png64);
+    const paste = () => page.keyboard.press('ControlOrMeta+V');
+    const fillBefore = await fillOf();
+    const sentBefore = uploads.length;
+    const statusBefore = await status();
+    await setClipboard('');
+    await page.click('#field');
+    await paste();
+    check((await value('field')) === 'hello', 'a real paste of text into a text field reaches the field', await value('field'));
+    const thirdPng = png([77, 88, 99]);
+    await setClipboard(b64(thirdPng));
+    await page.click('#field');
+    await paste();
+    await page.click('#editable');
+    await paste();
+    await sleep(1200);
+    check(uploads.length === sentBefore && (await fillOf()) === fillBefore && (await status()) === statusBefore, 'an image pasted into a text field or an editable element uploads nothing and fills nothing, and says nothing');
+    const overField = await page.evaluate(() => {
+        const transfer = new DataTransfer();
+        transfer.items.add(new File([new Uint8Array([1])], 'a.png', { type: 'image/png' }));
+        const out = {};
+        for (const id of ['field', 'editable']) {
+            const over = new DragEvent('dragover', { bubbles: true, cancelable: true, dataTransfer: transfer });
+            document.getElementById(id).dispatchEvent(over);
+            document.getElementById(id).dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer }));
+            out[id] = over.defaultPrevented;
+        }
+        return out;
+    });
+    await sleep(500);
+    check(overField.field === false && overField.editable === false && uploads.length === sentBefore, 'a drag with a file over a field is left to the browser, and a drop on it uploads nothing', JSON.stringify(overField));
+    // The same image pasted with the shape selected and nothing else focused is a file for the shape: the real paste fills it.
+    await select();
+    await page.evaluate(() => document.activeElement?.blur());
+    await paste();
+    // The browser hands a pasted image over as a PNG of its own making, not as the bytes that were put on the clipboard: the id is
+    // whatever the server made of what arrived, so the check is that the fill changed and the asset is a PNG of one pixel.
+    const pasted = await until(async () => ((await fillOf()) !== fillBefore ? fillOf() : undefined), 15_000);
+    const pastedAsset = pasted ? await asServer(`/v1/assets/${pasted}`) : undefined;
+    const pastedBytes = pastedAsset ? Buffer.from(await pastedAsset.arrayBuffer()) : Buffer.alloc(0);
+    check(pasted !== undefined && /^[0-9a-f]{64}$/.test(pasted) && pastedBytes.subarray(1, 4).toString() === 'PNG' && pastedBytes.readUInt32BE(16) === 1, 'the same image pasted with the shape selected, by a real paste, fills the shape with a PNG of 1 by 1', `${pasted}`);
+    // An event that another listener has dealt with (it called preventDefault) is not ours either.
+    const fourthPng = png([11, 22, 33]);
+    const handled = await page.evaluate((b64) => {
+        const stop = (e) => e.preventDefault();
+        document.addEventListener('paste', stop, true);
+        const transfer = new DataTransfer();
+        transfer.items.add(new File([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))], 'h.png', { type: 'image/png' }));
+        document.body.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData: transfer }));
+        document.removeEventListener('paste', stop, true);
+        return true;
+    }, b64(fourthPng));
+    await sleep(1000);
+    check(handled && (await fillOf()) === pasted, 'a paste that another listener already handled is not taken');
+
+    // 7. No token in anything the page read, from the proxy or the server.
+    check(!read.join('\n').includes(token), `no token in a header or a text body the page read (${read.length} items searched)`);
 
     check(problems.length === 0, 'no page error or console error', problems.join(' | '));
 } catch (error) {

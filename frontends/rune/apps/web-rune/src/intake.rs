@@ -10,7 +10,26 @@ use meldframe_desktop::{Incoming, post, selected_nodes};
 use meldframe_net_web::WebConfig;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::spawn_local;
-use web_sys::{ClipboardEvent, DataTransfer, DragEvent, Event, File};
+use web_sys::{ClipboardEvent, DataTransfer, DragEvent, Element, Event, File, HtmlElement};
+
+/// Whether the event is for a field that takes text, or for something another listener has already dealt with. A paste into an
+/// input, a textarea (Rune's hidden one among them), a select or an element that can be edited is the field's, whatever the
+/// clipboard holds, and a drag over such a field is the browser's to handle: neither is a file for the selected shape.
+fn not_ours(event: &Event) -> bool {
+    let editable = event.target().is_some_and(|target| {
+        target.dyn_ref::<Element>().is_some_and(|element| {
+            element
+                .closest("input, textarea, select")
+                .ok()
+                .flatten()
+                .is_some()
+                || element
+                    .dyn_ref::<HtmlElement>()
+                    .is_some_and(HtmlElement::is_content_editable)
+        })
+    });
+    editable || event.default_prevented()
+}
 
 /// Listen for a paste and a drop on the page. Called once, by the live entry: with no server there is nowhere to upload to.
 pub(crate) fn install(config: WebConfig) {
@@ -26,6 +45,9 @@ pub(crate) fn install(config: WebConfig) {
     listen(
         "paste",
         Box::new(move |event: Event| {
+            if not_ours(&event) {
+                return;
+            }
             let transfer = event
                 .dyn_ref::<ClipboardEvent>()
                 .and_then(ClipboardEvent::clipboard_data);
@@ -36,11 +58,13 @@ pub(crate) fn install(config: WebConfig) {
     listen(
         "dragover",
         Box::new(|event: Event| {
-            if carries_files(
-                event
-                    .dyn_ref::<DragEvent>()
-                    .and_then(DragEvent::data_transfer),
-            ) {
+            if !not_ours(&event)
+                && carries_files(
+                    event
+                        .dyn_ref::<DragEvent>()
+                        .and_then(DragEvent::data_transfer),
+                )
+            {
                 event.prevent_default();
             }
         }),
@@ -51,7 +75,7 @@ pub(crate) fn install(config: WebConfig) {
             let transfer = event
                 .dyn_ref::<DragEvent>()
                 .and_then(DragEvent::data_transfer);
-            if carries_files(transfer.clone()) {
+            if !not_ours(&event) && carries_files(transfer.clone()) {
                 event.prevent_default();
                 take(transfer, &config);
             }
