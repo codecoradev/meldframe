@@ -5,7 +5,7 @@ use crate::bound::{self, Colour as C};
 use rune::{El, Icon, Tx};
 use rune_kit::{ControlSize, IconButtonVariant};
 
-/// An icon button, 24, 28, 32 or 36 square. `pressed` makes it a toggle (`aria-pressed`) drawn selected: the `control` fill and a
+/// An icon button, 24, 28, 32 or 36 square, whose label is its name and its tooltip. `pressed` makes it a toggle (`aria-pressed`) drawn selected: the `control` fill and a
 /// hairline `border-strong` outline, because the fill alone is about 1.3:1 against a card (the web client's rule).
 pub struct IconButton {
     key: &'static str,
@@ -20,7 +20,7 @@ impl IconButton {
         let label = name(&label.into(), "Icon button");
         IconButton {
             key,
-            inner: rune_kit::IconButton::new(icon).label(label),
+            inner: rune_kit::IconButton::new(icon).help(label),
             size: ControlSize::Regular,
             pressed: None,
             state: State::Rest,
@@ -29,6 +29,11 @@ impl IconButton {
     /// 24 (`Mini`), 28 (`Small`), 32 (`Regular`, the default) or 36 (`Large`) square.
     pub fn size(mut self, s: ControlSize) -> Self {
         self.size = s;
+        self
+    }
+    /// A shortcut the tooltip shows after the label (`cmd+k` reads as the Command key and K).
+    pub fn shortcut(mut self, s: impl Into<String>) -> Self {
+        self.inner = self.inner.shortcut(s);
         self
     }
     pub fn pressed(mut self, on: bool) -> Self {
