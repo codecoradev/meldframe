@@ -48,17 +48,73 @@ fn app_codes() -> Vec<String> {
     found.into_iter().collect()
 }
 
+/// The words of `GLOSSARY.md`'s `_Avoid_` lines that could come up in this panel's text: Workspace (team, organization, account), File
+/// (document), Actor (user, author), Lane and Run (session), Review (approval), Revert (rollback), Checkpoint (snapshot), Op (operation)
+/// and Mutation. Not here: `undo`, which the panel says of one's own batch (`One undo takes them back.`, as the glossary allows), and
+/// `request`, which the words for `key_reused` use for the server's request and not for an Op.
+const AVOIDED: [&str; 12] = [
+    "account",
+    "team",
+    "organization",
+    "document",
+    "user",
+    "author",
+    "session",
+    "approval",
+    "rollback",
+    "snapshot",
+    "operation",
+    "mutation",
+];
+
+/// Whether `words` holds `avoided`, or its plural, as a whole word (`steam` does not hold `team`).
+fn holds(words: &str, avoided: &str) -> bool {
+    words
+        .to_lowercase()
+        .split(|c: char| !c.is_alphabetic())
+        .any(|w| w == avoided || w.strip_suffix('s') == Some(avoided))
+}
+
 #[test]
 fn no_word_of_a_refusal_or_of_why_create_is_off_is_one_that_the_glossary_avoids() {
-    use activity_ui_rune::create_why_not;
-    // `GLOSSARY.md` puts `account`, `team` and `organization` under `_Avoid_` (Workspace). The web copy still says "This account may
-    // not make checkpoints" (until E8.6); this panel says "You".
+    use activity_ui_rune::{create_why_not, refusal_codes};
+    // The web copy still says "This account may not make checkpoints" (until E8.6); this panel says "You".
     let mut all: Vec<&str> = Vec::new();
+    // Every code of both tables, read from them and not from the app layer's sources (a code only the server sends is in no source of
+    // the app layer), each in the words of both kinds of request.
+    for code in refusal_codes() {
+        for about in [About::Other, About::Checkpoint] {
+            all.extend(refusal_words(code, about));
+        }
+    }
+    // And the codes the app layer's sources name.
     for code in app_codes() {
         for about in [About::Other, About::Checkpoint] {
             all.extend(refusal_words(&code, about));
         }
     }
+    let said: Vec<String> = [
+        Event::Reverted {
+            requested: 4,
+            skipped: vec![
+                RevertSkip {
+                    node: "n".into(),
+                    what: "x".into(),
+                    reason: meldframe_app_model::RevertSkipReason::ChangedSince,
+                };
+                2
+            ],
+        },
+        Event::Restored {
+            id: "cp".into(),
+            requested: 4,
+        },
+    ]
+    .iter()
+    .filter_map(|e| message_for(std::slice::from_ref(e), About::Other))
+    .map(|m| m.text)
+    .collect();
+    all.extend(said.iter().map(String::as_str));
     for status in [
         CheckpointsStatus::Unread,
         CheckpointsStatus::Absent,
@@ -66,15 +122,25 @@ fn no_word_of_a_refusal_or_of_why_create_is_off_is_one_that_the_glossary_avoids(
     ] {
         all.extend(create_why_not(false, status));
     }
-    assert!(all.len() > 20, "the scan found the words: {}", all.len());
+    assert!(all.len() > 30, "the scan found the words: {}", all.len());
     for words in all {
-        for avoided in ["account", "team", "organization"] {
-            assert!(
-                !words.to_lowercase().contains(avoided),
-                "{avoided} in {words:?}"
-            );
+        for avoided in AVOIDED {
+            assert!(!holds(words, avoided), "{avoided} in {words:?}");
         }
     }
+}
+
+#[test]
+fn the_check_for_avoided_words_sees_a_whole_word_and_not_a_part_of_one() {
+    assert!(holds("Too fast: ask your team to wait.", "team"));
+    assert!(holds(
+        "Your organization lost that checkpoint.",
+        "organization"
+    ));
+    assert!(holds("Two Teams may not.", "team"));
+    assert!(holds("Ask the team-mate.", "team"), "a hyphen ends a word");
+    assert!(!holds("Steam is not it.", "team"));
+    assert!(!holds("Accounting is not it.", "account"));
 }
 
 #[test]
