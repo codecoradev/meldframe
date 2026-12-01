@@ -13,6 +13,11 @@ workspace = true
 
 [dependencies]
 meldframe-flight = { path = "../../../../../crates/core/meldframe-flight" }
+serde_json = "1"
+
+# The fatal-signal handler (Unix only): sigaction, sigaltstack, open, write and raise.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
 
 [[bin]]
 name = "meldframe-flight-probe"
@@ -21,5 +26,3 @@ path = "src/bin/probe.rs"
 test = false
 doc = false
 
-[dev-dependencies]
-serde_json = "1"
