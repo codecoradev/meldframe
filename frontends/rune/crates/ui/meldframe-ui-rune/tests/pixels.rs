@@ -287,3 +287,31 @@ fn the_menu_surface_the_highlighted_row_and_the_popover_surface_are_the_roles_of
         );
     }
 }
+
+#[test]
+fn the_dialog_panel_and_the_scrim_over_the_page_are_the_tokens_in_both_themes() {
+    if !software() {
+        return;
+    }
+    for theme in Theme::ALL {
+        let shot = shot(Kind::Dialog, Six::Default, theme);
+        let [x, y, _, h] = rect_in(Kind::Dialog, Six::Default, theme, "confirm-dialog");
+        near(
+            shot.at(x + 3.0, y + h / 2.0),
+            srgb8(theme, Colour::Surface),
+            &format!("the dialog panel {}", theme.name()),
+        );
+        // The scrim in a corner of the window, away from the panel and its shadow: the page under the scrim colour.
+        let scrim = bound::effect(theme, bound::Effect::Scrim);
+        let page = srgb8(theme, Colour::Canvas);
+        let under = [0, 1, 2].map(|i| {
+            let ink = [scrim.r, scrim.g, scrim.b].map(|v| (v * 255.0).round())[i];
+            (page[i] * (1.0 - scrim.a) + ink * scrim.a).round()
+        });
+        near(
+            shot.at(2.0, 2.0),
+            under,
+            &format!("the scrim over the page {}", theme.name()),
+        );
+    }
+}

@@ -4,8 +4,8 @@
 use super::{Gallery, Kind, Six};
 use crate::bound::{self, Colour, colour, size, space};
 use crate::controls::{
-    self, Badge, Button, Field, IconButton, Menu, MenuItem, Popover, State, Switch, Tab, Tabs,
-    Variant, tooltip,
+    self, Badge, Button, Dialog, Field, IconButton, Menu, MenuItem, Popover, State, Switch, Tab,
+    Tabs, Variant, tooltip,
 };
 use rune::{Cx, El, col, el, row};
 
@@ -154,6 +154,122 @@ fn popover(g: &Gallery, k: &rune_kit::Kit, layer: &mut Vec<El>) -> El {
         .build(k, layer)
 }
 
+/// The confirmation dialog, open, over the button that opened it; the forced state is the Delete button's.
+fn dialog(g: &Gallery, k: &rune_kit::Kit, layer: &mut Vec<El>) -> El {
+    confirm(g, k, layer, g.forced());
+    Button::new("opener", "Delete file...")
+        .on_press(|g: &mut Gallery| g.dialog = Some("confirm"))
+        .build(k)
+}
+
+/// The confirm dialog of the scenes (`dialog` is `Some("confirm")` while it is open).
+fn confirm(g: &Gallery, k: &rune_kit::Kit, layer: &mut Vec<El>, state: State) {
+    let cancel = Button::new("cancel", "Cancel")
+        .on_press(|g: &mut Gallery| {
+            g.dialog = None;
+            g.log.push("cancel".into());
+        })
+        .build(k);
+    let delete = Button::new("delete", "Delete")
+        .variant(Variant::Destructive)
+        .state(state)
+        .on_press(|g: &mut Gallery| {
+            g.dialog = None;
+            g.log.push("delete".into());
+        })
+        .build(k);
+    Dialog::new("confirm", "Delete file?")
+        .description("It is removed from the workspace.")
+        .child(
+            row()
+                .gap(space::S2)
+                .padding(space::S4)
+                .child(cancel)
+                .child(delete),
+        )
+        .open(g.dialog == Some("confirm"))
+        .on_close(|g: &mut Gallery| {
+            g.dialog = None;
+            g.log.push("close:confirm".into());
+        })
+        .build(k, layer);
+}
+
+/// The scene of the focus rules: a menu whose row opens the confirm dialog, a button that opens an export dialog, a palette whose
+/// entry opens the confirm dialog, and a button that opens nothing (the page under a dialog).
+fn handoff(g: &Gallery, k: &rune_kit::Kit, layer: &mut Vec<El>) -> El {
+    let open = |id: &'static str| move |g: &mut Gallery| g.dialog = Some(id);
+    let trigger = IconButton::new("menu-button", "File menu", k.glyph.chevron_down)
+        .on_press(|g: &mut Gallery| g.menu_open = !g.menu_open)
+        .build(k);
+    let menu = Menu::new("file", "File menu", trigger)
+        .item(MenuItem::new("rename", "Rename").on_select(|g: &mut Gallery| g.menu_open = false))
+        .item(
+            MenuItem::new("delete-row", "Delete...").on_select(|g: &mut Gallery| {
+                g.menu_open = false;
+                g.dialog = Some("confirm");
+            }),
+        )
+        .open(g.menu_open)
+        .on_close(|g: &mut Gallery| g.menu_open = false)
+        .build(k, layer);
+    let export = Dialog::new("export", "Export frame")
+        .child(
+            row()
+                .gap(space::S2)
+                .padding(space::S4)
+                .child(
+                    Button::new("export-copy", "Copy")
+                        .on_press(press("export-copy"))
+                        .build(k),
+                )
+                .child(
+                    Button::new("export-done", "Done")
+                        .on_press(|g: &mut Gallery| g.dialog = None)
+                        .build(k),
+                ),
+        )
+        .open(g.dialog == Some("export"))
+        .on_close(|g: &mut Gallery| {
+            g.dialog = None;
+            g.log.push("close:export".into());
+        });
+    export.build(k, layer);
+    let palette = Dialog::new("palette", "Commands")
+        .child(
+            row().padding(space::S4).child(
+                Button::new("palette-delete", "Delete file...")
+                    .on_press(open("confirm"))
+                    .build(k),
+            ),
+        )
+        .open(g.dialog == Some("palette"))
+        .on_close(|g: &mut Gallery| {
+            g.dialog = None;
+            g.log.push("close:palette".into());
+        });
+    palette.build(k, layer);
+    confirm(g, k, layer, State::Rest);
+    let mut bar = row().gap(space::S2).child(menu);
+    if !g.hide_export {
+        bar = bar.child(
+            Button::new("export-button", "Export...")
+                .on_press(open("export"))
+                .build(k),
+        );
+    }
+    bar.child(
+        Button::new("palette-button", "Palette")
+            .on_press(open("palette"))
+            .build(k),
+    )
+    .child(
+        Button::new("other-button", "Other")
+            .on_press(press("other-button"))
+            .build(k),
+    )
+}
+
 /// A button, a disabled button, a switch, a field and a last button: the order Tab visits is the order of the tree, and the disabled
 /// one is not visited.
 fn strip(g: &Gallery, k: &rune_kit::Kit) -> El {
@@ -227,6 +343,8 @@ pub fn view(g: &Gallery, cx: &mut Cx<Gallery>) -> El {
         Kind::Tooltip => tooltips(g, k, &mut layer),
         Kind::Menu => menu(g, k, &mut layer),
         Kind::Popover => popover(g, k, &mut layer),
+        Kind::Dialog => dialog(g, k, &mut layer),
+        Kind::Handoff => handoff(g, k, &mut layer),
         Kind::Strip => strip(g, k),
     };
     let page = col()
@@ -237,5 +355,14 @@ pub fn view(g: &Gallery, cx: &mut Cx<Gallery>) -> El {
         .padding(space::S4)
         .items_start()
         .child(el().w(size::SIDEBAR).child(body));
-    controls::mount(cx, k, page, layer)
+    // A scene with overlays is rooted as the kit asks; one without keeps its page as it is.
+    if matches!(
+        g.kind,
+        Kind::Tooltip | Kind::Menu | Kind::Popover | Kind::Dialog | Kind::Handoff
+    ) {
+        controls::mount(cx, k, page, layer)
+    } else {
+        cx.help_look(tooltip::look(k));
+        page
+    }
 }

@@ -1,0 +1,6057 @@
+{
+  "control": "dialog",
+  "themes": {
+    "dark": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        68.5,
+                        328.0,
+                        143.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            68.5,
+                            328.0,
+                            79.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                32.0,
+                                84.5,
+                                278.0,
+                                23.0
+                              ],
+                              "name": "Delete file?",
+                              "role": "label"
+                            },
+                            {
+                              "bounds": [
+                                32.0,
+                                111.5,
+                                278.0,
+                                20.0
+                              ],
+                              "name": "It is removed from the workspace.",
+                              "role": "label"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                310.0,
+                                82.5,
+                                20.0,
+                                20.0
+                              ],
+                              "key": "close",
+                              "name": "Close",
+                              "role": "button",
+                              "states": [
+                                "focused"
+                              ]
+                            }
+                          ],
+                          "key": "header",
+                          "role": "group"
+                        },
+                        {
+                          "bounds": [
+                            16.0,
+                            147.5,
+                            328.0,
+                            64.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                32.0,
+                                163.5,
+                                71.8,
+                                32.0
+                              ],
+                              "key": "cancel",
+                              "name": "Cancel",
+                              "role": "button"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                111.8,
+                                163.5,
+                                69.2,
+                                32.0
+                              ],
+                              "key": "delete",
+                              "name": "Delete",
+                              "role": "button"
+                            }
+                          ],
+                          "key": "body",
+                          "role": "group"
+                        }
+                      ],
+                      "description": "It is removed from the workspace.",
+                      "key": "confirm-dialog",
+                      "name": "Delete file?",
+                      "role": "dialog",
+                      "states": [
+                        "modal"
+                      ]
+                    }
+                  ],
+                  "key": "confirm-layer",
+                  "role": "group"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "opener",
+            "label": "Delete file...",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/opener",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              100.61,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/opener/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              68.61,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete file..."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000080",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-layer",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-layer",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "It is removed from the workspace.",
+            "fill": "#1e1e21ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "confirm-dialog",
+            "label": "Delete file?",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "kit-root/confirm-layer/confirm-dialog",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              143.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              79.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              47.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              23.0
+            ],
+            "role": "text",
+            "text": "Delete file?"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#1",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              111.5,
+              278.0,
+              20.0
+            ],
+            "role": "text",
+            "text": "It is removed from the workspace."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close",
+            "radius": 8.0,
+            "rect": [
+              310.0,
+              82.5,
+              20.0,
+              20.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              312.0,
+              84.5,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "cancel",
+            "label": "Cancel",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel",
+            "radius": 8.0,
+            "rect": [
+              32.0,
+              163.5,
+              71.84,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel/label",
+            "radius": 0.0,
+            "rect": [
+              48.0,
+              171.0,
+              39.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "Cancel"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#b91c1cff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete",
+            "radius": 8.0,
+            "rect": [
+              111.84,
+              163.5,
+              69.22,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete/label",
+            "radius": 0.0,
+            "rect": [
+              127.84,
+              171.0,
+              37.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        68.5,
+                        328.0,
+                        143.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            68.5,
+                            328.0,
+                            79.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                32.0,
+                                84.5,
+                                278.0,
+                                23.0
+                              ],
+                              "name": "Delete file?",
+                              "role": "label"
+                            },
+                            {
+                              "bounds": [
+                                32.0,
+                                111.5,
+                                278.0,
+                                20.0
+                              ],
+                              "name": "It is removed from the workspace.",
+                              "role": "label"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                310.0,
+                                82.5,
+                                20.0,
+                                20.0
+                              ],
+                              "key": "close",
+                              "name": "Close",
+                              "role": "button",
+                              "states": [
+                                "focused"
+                              ]
+                            }
+                          ],
+                          "key": "header",
+                          "role": "group"
+                        },
+                        {
+                          "bounds": [
+                            16.0,
+                            147.5,
+                            328.0,
+                            64.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                32.0,
+                                163.5,
+                                71.8,
+                                32.0
+                              ],
+                              "key": "cancel",
+                              "name": "Cancel",
+                              "role": "button"
+                            },
+                            {
+                              "bounds": [
+                                111.8,
+                                163.5,
+                                69.2,
+                                32.0
+                              ],
+                              "key": "delete",
+                              "name": "Delete",
+                              "role": "button",
+                              "states": [
+                                "disabled"
+                              ]
+                            }
+                          ],
+                          "key": "body",
+                          "role": "group"
+                        }
+                      ],
+                      "description": "It is removed from the workspace.",
+                      "key": "confirm-dialog",
+                      "name": "Delete file?",
+                      "role": "dialog",
+                      "states": [
+                        "modal"
+                      ]
+                    }
+                  ],
+                  "key": "confirm-layer",
+                  "role": "group"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "opener",
+            "label": "Delete file...",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/opener",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              100.61,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/opener/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              68.61,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete file..."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000080",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-layer",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-layer",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "It is removed from the workspace.",
+            "fill": "#1e1e21ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "confirm-dialog",
+            "label": "Delete file?",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "kit-root/confirm-layer/confirm-dialog",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              143.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              79.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              47.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              23.0
+            ],
+            "role": "text",
+            "text": "Delete file?"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#1",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              111.5,
+              278.0,
+              20.0
+            ],
+            "role": "text",
+            "text": "It is removed from the workspace."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close",
+            "radius": 8.0,
+            "rect": [
+              310.0,
+              82.5,
+              20.0,
+              20.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              312.0,
+              84.5,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "cancel",
+            "label": "Cancel",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel",
+            "radius": 8.0,
+            "rect": [
+              32.0,
+              163.5,
+              71.84,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel/label",
+            "radius": 0.0,
+            "rect": [
+              48.0,
+              171.0,
+              39.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "Cancel"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#b91c1cff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete",
+            "radius": 8.0,
+            "rect": [
+              111.84,
+              163.5,
+              69.22,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete/label",
+            "radius": 0.0,
+            "rect": [
+              127.84,
+              171.0,
+              37.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        68.5,
+                        328.0,
+                        143.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            68.5,
+                            328.0,
+                            79.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                32.0,
+                                84.5,
+                                278.0,
+                                23.0
+                              ],
+                              "name": "Delete file?",
+                              "role": "label"
+                            },
+                            {
+                              "bounds": [
+                                32.0,
+                                111.5,
+                                278.0,
+                                20.0
+                              ],
+                              "name": "It is removed from the workspace.",
+                              "role": "label"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                310.0,
+                                82.5,
+                                20.0,
+                                20.0
+                              ],
+                              "key": "close",
+                              "name": "Close",
+                              "role": "button",
+                              "states": [
+                                "focused"
+                              ]
+                            }
+                          ],
+                          "key": "header",
+                          "role": "group"
+                        },
+                        {
+                          "bounds": [
+                            16.0,
+                            147.5,
+                            328.0,
+                            64.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                32.0,
+                                163.5,
+                                71.8,
+                                32.0
+                              ],
+                              "key": "cancel",
+                              "name": "Cancel",
+                              "role": "button"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                111.8,
+                                163.5,
+                                69.2,
+                                32.0
+                              ],
+                              "key": "delete",
+                              "name": "Delete",
+                              "role": "button"
+                            }
+                          ],
+                          "key": "body",
+                          "role": "group"
+                        }
+                      ],
+                      "description": "It is removed from the workspace.",
+                      "key": "confirm-dialog",
+                      "name": "Delete file?",
+                      "role": "dialog",
+                      "states": [
+                        "modal"
+                      ]
+                    }
+                  ],
+                  "key": "confirm-layer",
+                  "role": "group"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "opener",
+            "label": "Delete file...",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/opener",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              100.61,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/opener/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              68.61,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete file..."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000080",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-layer",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-layer",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "It is removed from the workspace.",
+            "fill": "#1e1e21ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "confirm-dialog",
+            "label": "Delete file?",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "kit-root/confirm-layer/confirm-dialog",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              143.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              79.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              47.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              23.0
+            ],
+            "role": "text",
+            "text": "Delete file?"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#1",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              111.5,
+              278.0,
+              20.0
+            ],
+            "role": "text",
+            "text": "It is removed from the workspace."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close",
+            "radius": 8.0,
+            "rect": [
+              310.0,
+              82.5,
+              20.0,
+              20.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              312.0,
+              84.5,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "cancel",
+            "label": "Cancel",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel",
+            "radius": 8.0,
+            "rect": [
+              32.0,
+              163.5,
+              71.84,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel/label",
+            "radius": 0.0,
+            "rect": [
+              48.0,
+              171.0,
+              39.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "Cancel"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#b91c1cff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete",
+            "radius": 8.0,
+            "rect": [
+              111.84,
+              163.5,
+              69.22,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete/label",
+            "radius": 0.0,
+            "rect": [
+              127.84,
+              171.0,
+              37.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        68.5,
+                        328.0,
+                        143.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            68.5,
+                            328.0,
+                            79.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                32.0,
+                                84.5,
+                                278.0,
+                                23.0
+                              ],
+                              "name": "Delete file?",
+                              "role": "label"
+                            },
+                            {
+                              "bounds": [
+                                32.0,
+                                111.5,
+                                278.0,
+                                20.0
+                              ],
+                              "name": "It is removed from the workspace.",
+                              "role": "label"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                310.0,
+                                82.5,
+                                20.0,
+                                20.0
+                              ],
+                              "key": "close",
+                              "name": "Close",
+                              "role": "button",
+                              "states": [
+                                "focused"
+                              ]
+                            }
+                          ],
+                          "key": "header",
+                          "role": "group"
+                        },
+                        {
+                          "bounds": [
+                            16.0,
+                            147.5,
+                            328.0,
+                            64.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                32.0,
+                                163.5,
+                                71.8,
+                                32.0
+                              ],
+                              "key": "cancel",
+                              "name": "Cancel",
+                              "role": "button"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                111.8,
+                                163.5,
+                                69.2,
+                                32.0
+                              ],
+                              "key": "delete",
+                              "name": "Delete",
+                              "role": "button"
+                            }
+                          ],
+                          "key": "body",
+                          "role": "group"
+                        }
+                      ],
+                      "description": "It is removed from the workspace.",
+                      "key": "confirm-dialog",
+                      "name": "Delete file?",
+                      "role": "dialog",
+                      "states": [
+                        "modal"
+                      ]
+                    }
+                  ],
+                  "key": "confirm-layer",
+                  "role": "group"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "opener",
+            "label": "Delete file...",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/opener",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              100.61,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/opener/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              68.61,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete file..."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000080",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-layer",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-layer",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "It is removed from the workspace.",
+            "fill": "#1e1e21ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "confirm-dialog",
+            "label": "Delete file?",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "kit-root/confirm-layer/confirm-dialog",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              143.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              79.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              47.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              23.0
+            ],
+            "role": "text",
+            "text": "Delete file?"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#1",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              111.5,
+              278.0,
+              20.0
+            ],
+            "role": "text",
+            "text": "It is removed from the workspace."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close",
+            "radius": 8.0,
+            "rect": [
+              310.0,
+              82.5,
+              20.0,
+              20.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              312.0,
+              84.5,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "cancel",
+            "label": "Cancel",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel",
+            "radius": 8.0,
+            "rect": [
+              32.0,
+              163.5,
+              71.84,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel/label",
+            "radius": 0.0,
+            "rect": [
+              48.0,
+              171.0,
+              39.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "Cancel"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#991b1bff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete",
+            "radius": 8.0,
+            "rect": [
+              111.84,
+              163.5,
+              69.22,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete/label",
+            "radius": 0.0,
+            "rect": [
+              127.84,
+              171.0,
+              37.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "pressed": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        68.5,
+                        328.0,
+                        143.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            68.5,
+                            328.0,
+                            79.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                32.0,
+                                84.5,
+                                278.0,
+                                23.0
+                              ],
+                              "name": "Delete file?",
+                              "role": "label"
+                            },
+                            {
+                              "bounds": [
+                                32.0,
+                                111.5,
+                                278.0,
+                                20.0
+                              ],
+                              "name": "It is removed from the workspace.",
+                              "role": "label"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                310.0,
+                                82.5,
+                                20.0,
+                                20.0
+                              ],
+                              "key": "close",
+                              "name": "Close",
+                              "role": "button",
+                              "states": [
+                                "focused"
+                              ]
+                            }
+                          ],
+                          "key": "header",
+                          "role": "group"
+                        },
+                        {
+                          "bounds": [
+                            16.0,
+                            147.5,
+                            328.0,
+                            64.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                32.0,
+                                163.5,
+                                71.8,
+                                32.0
+                              ],
+                              "key": "cancel",
+                              "name": "Cancel",
+                              "role": "button"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                111.8,
+                                163.5,
+                                69.2,
+                                32.0
+                              ],
+                              "key": "delete",
+                              "name": "Delete",
+                              "role": "button"
+                            }
+                          ],
+                          "key": "body",
+                          "role": "group"
+                        }
+                      ],
+                      "description": "It is removed from the workspace.",
+                      "key": "confirm-dialog",
+                      "name": "Delete file?",
+                      "role": "dialog",
+                      "states": [
+                        "modal"
+                      ]
+                    }
+                  ],
+                  "key": "confirm-layer",
+                  "role": "group"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "opener",
+            "label": "Delete file...",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/opener",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              100.61,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/opener/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              68.61,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete file..."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000080",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-layer",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-layer",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "It is removed from the workspace.",
+            "fill": "#1e1e21ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "confirm-dialog",
+            "label": "Delete file?",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "kit-root/confirm-layer/confirm-dialog",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              143.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              79.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              47.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              23.0
+            ],
+            "role": "text",
+            "text": "Delete file?"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#1",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              111.5,
+              278.0,
+              20.0
+            ],
+            "role": "text",
+            "text": "It is removed from the workspace."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close",
+            "radius": 8.0,
+            "rect": [
+              310.0,
+              82.5,
+              20.0,
+              20.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              312.0,
+              84.5,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "cancel",
+            "label": "Cancel",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel",
+            "radius": 8.0,
+            "rect": [
+              32.0,
+              163.5,
+              71.84,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel/label",
+            "radius": 0.0,
+            "rect": [
+              48.0,
+              171.0,
+              39.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "Cancel"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#7f1d1dff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete",
+            "radius": 8.0,
+            "rect": [
+              111.84,
+              163.5,
+              69.22,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete/label",
+            "radius": 0.0,
+            "rect": [
+              127.84,
+              171.0,
+              37.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      }
+    },
+    "light": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        68.5,
+                        328.0,
+                        143.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            68.5,
+                            328.0,
+                            79.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                32.0,
+                                84.5,
+                                278.0,
+                                23.0
+                              ],
+                              "name": "Delete file?",
+                              "role": "label"
+                            },
+                            {
+                              "bounds": [
+                                32.0,
+                                111.5,
+                                278.0,
+                                20.0
+                              ],
+                              "name": "It is removed from the workspace.",
+                              "role": "label"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                310.0,
+                                82.5,
+                                20.0,
+                                20.0
+                              ],
+                              "key": "close",
+                              "name": "Close",
+                              "role": "button",
+                              "states": [
+                                "focused"
+                              ]
+                            }
+                          ],
+                          "key": "header",
+                          "role": "group"
+                        },
+                        {
+                          "bounds": [
+                            16.0,
+                            147.5,
+                            328.0,
+                            64.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                32.0,
+                                163.5,
+                                71.8,
+                                32.0
+                              ],
+                              "key": "cancel",
+                              "name": "Cancel",
+                              "role": "button"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                111.8,
+                                163.5,
+                                69.2,
+                                32.0
+                              ],
+                              "key": "delete",
+                              "name": "Delete",
+                              "role": "button"
+                            }
+                          ],
+                          "key": "body",
+                          "role": "group"
+                        }
+                      ],
+                      "description": "It is removed from the workspace.",
+                      "key": "confirm-dialog",
+                      "name": "Delete file?",
+                      "role": "dialog",
+                      "states": [
+                        "modal"
+                      ]
+                    }
+                  ],
+                  "key": "confirm-layer",
+                  "role": "group"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "opener",
+            "label": "Delete file...",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/opener",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              100.61,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/opener/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              68.61,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete file..."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000059",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-layer",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-layer",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "It is removed from the workspace.",
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "confirm-dialog",
+            "label": "Delete file?",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "kit-root/confirm-layer/confirm-dialog",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              143.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              79.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              47.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              23.0
+            ],
+            "role": "text",
+            "text": "Delete file?"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#1",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              111.5,
+              278.0,
+              20.0
+            ],
+            "role": "text",
+            "text": "It is removed from the workspace."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close",
+            "radius": 8.0,
+            "rect": [
+              310.0,
+              82.5,
+              20.0,
+              20.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              312.0,
+              84.5,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "cancel",
+            "label": "Cancel",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel",
+            "radius": 8.0,
+            "rect": [
+              32.0,
+              163.5,
+              71.84,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel/label",
+            "radius": 0.0,
+            "rect": [
+              48.0,
+              171.0,
+              39.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "Cancel"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#b91c1cff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete",
+            "radius": 8.0,
+            "rect": [
+              111.84,
+              163.5,
+              69.22,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete/label",
+            "radius": 0.0,
+            "rect": [
+              127.84,
+              171.0,
+              37.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        68.5,
+                        328.0,
+                        143.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            68.5,
+                            328.0,
+                            79.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                32.0,
+                                84.5,
+                                278.0,
+                                23.0
+                              ],
+                              "name": "Delete file?",
+                              "role": "label"
+                            },
+                            {
+                              "bounds": [
+                                32.0,
+                                111.5,
+                                278.0,
+                                20.0
+                              ],
+                              "name": "It is removed from the workspace.",
+                              "role": "label"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                310.0,
+                                82.5,
+                                20.0,
+                                20.0
+                              ],
+                              "key": "close",
+                              "name": "Close",
+                              "role": "button",
+                              "states": [
+                                "focused"
+                              ]
+                            }
+                          ],
+                          "key": "header",
+                          "role": "group"
+                        },
+                        {
+                          "bounds": [
+                            16.0,
+                            147.5,
+                            328.0,
+                            64.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                32.0,
+                                163.5,
+                                71.8,
+                                32.0
+                              ],
+                              "key": "cancel",
+                              "name": "Cancel",
+                              "role": "button"
+                            },
+                            {
+                              "bounds": [
+                                111.8,
+                                163.5,
+                                69.2,
+                                32.0
+                              ],
+                              "key": "delete",
+                              "name": "Delete",
+                              "role": "button",
+                              "states": [
+                                "disabled"
+                              ]
+                            }
+                          ],
+                          "key": "body",
+                          "role": "group"
+                        }
+                      ],
+                      "description": "It is removed from the workspace.",
+                      "key": "confirm-dialog",
+                      "name": "Delete file?",
+                      "role": "dialog",
+                      "states": [
+                        "modal"
+                      ]
+                    }
+                  ],
+                  "key": "confirm-layer",
+                  "role": "group"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "opener",
+            "label": "Delete file...",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/opener",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              100.61,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/opener/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              68.61,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete file..."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000059",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-layer",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-layer",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "It is removed from the workspace.",
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "confirm-dialog",
+            "label": "Delete file?",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "kit-root/confirm-layer/confirm-dialog",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              143.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              79.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              47.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              23.0
+            ],
+            "role": "text",
+            "text": "Delete file?"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#1",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              111.5,
+              278.0,
+              20.0
+            ],
+            "role": "text",
+            "text": "It is removed from the workspace."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close",
+            "radius": 8.0,
+            "rect": [
+              310.0,
+              82.5,
+              20.0,
+              20.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              312.0,
+              84.5,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "cancel",
+            "label": "Cancel",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel",
+            "radius": 8.0,
+            "rect": [
+              32.0,
+              163.5,
+              71.84,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel/label",
+            "radius": 0.0,
+            "rect": [
+              48.0,
+              171.0,
+              39.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "Cancel"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#b91c1cff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete",
+            "radius": 8.0,
+            "rect": [
+              111.84,
+              163.5,
+              69.22,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete/label",
+            "radius": 0.0,
+            "rect": [
+              127.84,
+              171.0,
+              37.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        68.5,
+                        328.0,
+                        143.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            68.5,
+                            328.0,
+                            79.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                32.0,
+                                84.5,
+                                278.0,
+                                23.0
+                              ],
+                              "name": "Delete file?",
+                              "role": "label"
+                            },
+                            {
+                              "bounds": [
+                                32.0,
+                                111.5,
+                                278.0,
+                                20.0
+                              ],
+                              "name": "It is removed from the workspace.",
+                              "role": "label"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                310.0,
+                                82.5,
+                                20.0,
+                                20.0
+                              ],
+                              "key": "close",
+                              "name": "Close",
+                              "role": "button",
+                              "states": [
+                                "focused"
+                              ]
+                            }
+                          ],
+                          "key": "header",
+                          "role": "group"
+                        },
+                        {
+                          "bounds": [
+                            16.0,
+                            147.5,
+                            328.0,
+                            64.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                32.0,
+                                163.5,
+                                71.8,
+                                32.0
+                              ],
+                              "key": "cancel",
+                              "name": "Cancel",
+                              "role": "button"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                111.8,
+                                163.5,
+                                69.2,
+                                32.0
+                              ],
+                              "key": "delete",
+                              "name": "Delete",
+                              "role": "button"
+                            }
+                          ],
+                          "key": "body",
+                          "role": "group"
+                        }
+                      ],
+                      "description": "It is removed from the workspace.",
+                      "key": "confirm-dialog",
+                      "name": "Delete file?",
+                      "role": "dialog",
+                      "states": [
+                        "modal"
+                      ]
+                    }
+                  ],
+                  "key": "confirm-layer",
+                  "role": "group"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "opener",
+            "label": "Delete file...",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/opener",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              100.61,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/opener/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              68.61,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete file..."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000059",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-layer",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-layer",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "It is removed from the workspace.",
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "confirm-dialog",
+            "label": "Delete file?",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "kit-root/confirm-layer/confirm-dialog",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              143.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              79.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              47.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              23.0
+            ],
+            "role": "text",
+            "text": "Delete file?"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#1",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              111.5,
+              278.0,
+              20.0
+            ],
+            "role": "text",
+            "text": "It is removed from the workspace."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close",
+            "radius": 8.0,
+            "rect": [
+              310.0,
+              82.5,
+              20.0,
+              20.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              312.0,
+              84.5,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "cancel",
+            "label": "Cancel",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel",
+            "radius": 8.0,
+            "rect": [
+              32.0,
+              163.5,
+              71.84,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel/label",
+            "radius": 0.0,
+            "rect": [
+              48.0,
+              171.0,
+              39.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "Cancel"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#b91c1cff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete",
+            "radius": 8.0,
+            "rect": [
+              111.84,
+              163.5,
+              69.22,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete/label",
+            "radius": 0.0,
+            "rect": [
+              127.84,
+              171.0,
+              37.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        68.5,
+                        328.0,
+                        143.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            68.5,
+                            328.0,
+                            79.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                32.0,
+                                84.5,
+                                278.0,
+                                23.0
+                              ],
+                              "name": "Delete file?",
+                              "role": "label"
+                            },
+                            {
+                              "bounds": [
+                                32.0,
+                                111.5,
+                                278.0,
+                                20.0
+                              ],
+                              "name": "It is removed from the workspace.",
+                              "role": "label"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                310.0,
+                                82.5,
+                                20.0,
+                                20.0
+                              ],
+                              "key": "close",
+                              "name": "Close",
+                              "role": "button",
+                              "states": [
+                                "focused"
+                              ]
+                            }
+                          ],
+                          "key": "header",
+                          "role": "group"
+                        },
+                        {
+                          "bounds": [
+                            16.0,
+                            147.5,
+                            328.0,
+                            64.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                32.0,
+                                163.5,
+                                71.8,
+                                32.0
+                              ],
+                              "key": "cancel",
+                              "name": "Cancel",
+                              "role": "button"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                111.8,
+                                163.5,
+                                69.2,
+                                32.0
+                              ],
+                              "key": "delete",
+                              "name": "Delete",
+                              "role": "button"
+                            }
+                          ],
+                          "key": "body",
+                          "role": "group"
+                        }
+                      ],
+                      "description": "It is removed from the workspace.",
+                      "key": "confirm-dialog",
+                      "name": "Delete file?",
+                      "role": "dialog",
+                      "states": [
+                        "modal"
+                      ]
+                    }
+                  ],
+                  "key": "confirm-layer",
+                  "role": "group"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "opener",
+            "label": "Delete file...",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/opener",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              100.61,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/opener/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              68.61,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete file..."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000059",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-layer",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-layer",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "It is removed from the workspace.",
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "confirm-dialog",
+            "label": "Delete file?",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "kit-root/confirm-layer/confirm-dialog",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              143.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              79.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              47.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              23.0
+            ],
+            "role": "text",
+            "text": "Delete file?"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#1",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              111.5,
+              278.0,
+              20.0
+            ],
+            "role": "text",
+            "text": "It is removed from the workspace."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close",
+            "radius": 8.0,
+            "rect": [
+              310.0,
+              82.5,
+              20.0,
+              20.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              312.0,
+              84.5,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "cancel",
+            "label": "Cancel",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel",
+            "radius": 8.0,
+            "rect": [
+              32.0,
+              163.5,
+              71.84,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel/label",
+            "radius": 0.0,
+            "rect": [
+              48.0,
+              171.0,
+              39.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "Cancel"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#991b1bff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete",
+            "radius": 8.0,
+            "rect": [
+              111.84,
+              163.5,
+              69.22,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete/label",
+            "radius": 0.0,
+            "rect": [
+              127.84,
+              171.0,
+              37.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "pressed": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        68.5,
+                        328.0,
+                        143.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            68.5,
+                            328.0,
+                            79.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                32.0,
+                                84.5,
+                                278.0,
+                                23.0
+                              ],
+                              "name": "Delete file?",
+                              "role": "label"
+                            },
+                            {
+                              "bounds": [
+                                32.0,
+                                111.5,
+                                278.0,
+                                20.0
+                              ],
+                              "name": "It is removed from the workspace.",
+                              "role": "label"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                310.0,
+                                82.5,
+                                20.0,
+                                20.0
+                              ],
+                              "key": "close",
+                              "name": "Close",
+                              "role": "button",
+                              "states": [
+                                "focused"
+                              ]
+                            }
+                          ],
+                          "key": "header",
+                          "role": "group"
+                        },
+                        {
+                          "bounds": [
+                            16.0,
+                            147.5,
+                            328.0,
+                            64.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                32.0,
+                                163.5,
+                                71.8,
+                                32.0
+                              ],
+                              "key": "cancel",
+                              "name": "Cancel",
+                              "role": "button"
+                            },
+                            {
+                              "actions": [
+                                "click",
+                                "focus"
+                              ],
+                              "bounds": [
+                                111.8,
+                                163.5,
+                                69.2,
+                                32.0
+                              ],
+                              "key": "delete",
+                              "name": "Delete",
+                              "role": "button"
+                            }
+                          ],
+                          "key": "body",
+                          "role": "group"
+                        }
+                      ],
+                      "description": "It is removed from the workspace.",
+                      "key": "confirm-dialog",
+                      "name": "Delete file?",
+                      "role": "dialog",
+                      "states": [
+                        "modal"
+                      ]
+                    }
+                  ],
+                  "key": "confirm-layer",
+                  "role": "group"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "opener",
+            "label": "Delete file...",
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/opener",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              100.61,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/opener/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              68.61,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete file..."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000059",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "confirm-layer",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/confirm-layer",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "It is removed from the workspace.",
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "confirm-dialog",
+            "label": "Delete file?",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "kit-root/confirm-layer/confirm-dialog",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              143.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              68.5,
+              328.0,
+              79.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              47.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#0",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              84.5,
+              278.0,
+              23.0
+            ],
+            "role": "text",
+            "text": "Delete file?"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/#0/#1",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              111.5,
+              278.0,
+              20.0
+            ],
+            "role": "text",
+            "text": "It is removed from the workspace."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close",
+            "radius": 8.0,
+            "rect": [
+              310.0,
+              82.5,
+              20.0,
+              20.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/confirm-layer/confirm-dialog/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              312.0,
+              84.5,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/confirm-layer/confirm-dialog/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              147.5,
+              328.0,
+              64.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "cancel",
+            "label": "Cancel",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel",
+            "radius": 8.0,
+            "rect": [
+              32.0,
+              163.5,
+              71.84,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/cancel/label",
+            "radius": 0.0,
+            "rect": [
+              48.0,
+              171.0,
+              39.84,
+              17.0
+            ],
+            "role": "text",
+            "text": "Cancel"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#7f1d1dff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete",
+            "radius": 8.0,
+            "rect": [
+              111.84,
+              163.5,
+              69.22,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/confirm-layer/confirm-dialog/body/#0/delete/label",
+            "radius": 0.0,
+            "rect": [
+              127.84,
+              171.0,
+              37.22,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      }
+    }
+  }
+}
