@@ -12,6 +12,6 @@ mod scenes;
 mod state;
 
 pub use kind::{Kind, Six, TALL, WINDOW};
-pub use run::{dump, parse, runtime, snap};
+pub use run::{dump, dump_of, parse, runtime, snap, snap_spec};
 pub use scenes::view;
 pub use state::Gallery;
