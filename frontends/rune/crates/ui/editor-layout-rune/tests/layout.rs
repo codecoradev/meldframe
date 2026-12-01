@@ -100,6 +100,8 @@ fn the_activity_tab_is_wider_and_the_canvas_gives_way() {
             [272.0, 0.0, w - 272.0 - 372.0, h]
         );
         let bar = rect(&rt, "toolbar");
+        // The widest bar that is clear of the card at 1280 is 504 points (`measure` tests).
+        assert!(bar[2] <= 504.0, "{w}x{h}: the bar is {} wide", bar[2]);
         assert!(
             right[0] - right_of(bar) >= 16.0,
             "{w}x{h}: the bar is clear of the wider card"
