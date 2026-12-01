@@ -82,6 +82,8 @@ fn pressable(kind: Kind, dump: &Value) -> &Value {
         Kind::Field | Kind::FieldError => "box",
         Kind::Tabs => "tab-activity",
         Kind::Tooltip => "first",
+        Kind::Menu => "duplicate",
+        Kind::Popover => "copy",
         _ => "subject",
     };
     element(dump, key)

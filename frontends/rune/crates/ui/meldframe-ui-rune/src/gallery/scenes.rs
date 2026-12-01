@@ -4,7 +4,8 @@
 use super::{Gallery, Kind, Six};
 use crate::bound::{self, Colour, colour, size, space};
 use crate::controls::{
-    self, Badge, Button, Field, IconButton, State, Switch, Tab, Tabs, Variant, tooltip,
+    self, Badge, Button, Field, IconButton, Menu, MenuItem, Popover, State, Switch, Tab, Tabs,
+    Variant, tooltip,
 };
 use rune::{Cx, El, col, el, row};
 
@@ -106,6 +107,53 @@ fn tooltips(g: &Gallery, k: &rune_kit::Kit, layer: &mut Vec<El>) -> El {
     row().gap(space::S2).child(first).child(second)
 }
 
+/// A menu behind an icon button; open, with the forced state on its second row.
+fn menu(g: &Gallery, k: &rune_kit::Kit, layer: &mut Vec<El>) -> El {
+    let state = g.forced();
+    let trigger = IconButton::new("menu-button", "File menu", k.glyph.chevron_down)
+        .on_press(|g: &mut Gallery| g.menu_open = !g.menu_open)
+        .build(k);
+    let item = |id: &'static str, label: &'static str| {
+        MenuItem::new(id, label).on_select(move |g: &mut Gallery| {
+            g.menu_open = false;
+            g.log.push(format!("select:{id}"));
+        })
+    };
+    Menu::new("file", "File menu", trigger)
+        .item(item("rename", "Rename").shortcut("cmd+r"))
+        .item(item("duplicate", "Duplicate").state(state))
+        .item(item("export", "Export").disabled(true))
+        .item(item("delete", "Delete"))
+        .open(g.menu_open)
+        .on_close(|g: &mut Gallery| {
+            g.menu_open = false;
+            g.log.push("close".into());
+        })
+        .build(k, layer)
+}
+
+/// A popover behind a button; open, with the forced state on the button in its body.
+fn popover(g: &Gallery, k: &rune_kit::Kit, layer: &mut Vec<El>) -> El {
+    let trigger = Button::new("share-button", "Share")
+        .on_press(|g: &mut Gallery| g.popover_open = !g.popover_open)
+        .build(k);
+    let copy = Button::new("copy", "Copy link")
+        .variant(Variant::Primary)
+        .state(g.forced())
+        .on_press(press("copy"))
+        .build(k);
+    Popover::new("share", trigger)
+        .title("Share link")
+        .description("Anyone with the link can view the file.")
+        .child(copy)
+        .open(g.popover_open)
+        .on_close(|g: &mut Gallery| {
+            g.popover_open = false;
+            g.log.push("close".into());
+        })
+        .build(k, layer)
+}
+
 /// A button, a disabled button, a switch, a field and a last button: the order Tab visits is the order of the tree, and the disabled
 /// one is not visited.
 fn strip(g: &Gallery, k: &rune_kit::Kit) -> El {
@@ -177,6 +225,8 @@ pub fn view(g: &Gallery, cx: &mut Cx<Gallery>) -> El {
         Kind::Switch => switch("subject", g.on, state).build(k),
         Kind::Tabs => tabs(g, k),
         Kind::Tooltip => tooltips(g, k, &mut layer),
+        Kind::Menu => menu(g, k, &mut layer),
+        Kind::Popover => popover(g, k, &mut layer),
         Kind::Strip => strip(g, k),
     };
     let page = col()

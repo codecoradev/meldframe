@@ -1,4 +1,4 @@
-//! The controls the Rune views share, on `rune-kit` (E8.3.1): a button, an icon button, a field, a switch, tabs and a tooltip. Each is a builder
+//! The controls the Rune views share, on `rune-kit` (E8.3.1): a button, an icon button, a field, a switch, tabs, a tooltip, a menu and a popover. Each is a builder
 //! that ends in `build(&kit) -> El` with the kit of `bound::kit(theme)`; none reads a colour, size or duration of its own, and
 //! none holds state of the product (U2): a control is given what it shows and what a press or a commit does.
 //!
@@ -44,6 +44,8 @@ macro_rules! presses {
 mod button;
 mod field;
 mod icon_button;
+mod menu;
+mod popover;
 mod switch;
 mod tabs;
 pub mod tooltip;
@@ -51,6 +53,8 @@ pub mod tooltip;
 pub use button::{Button, Size, Variant};
 pub use field::{Field, FieldSize};
 pub use icon_button::IconButton;
+pub use menu::{Item as MenuItem, Menu};
+pub use popover::Popover;
 pub use rune_kit::{Kit, State};
 pub use switch::Switch;
 pub use tabs::{Badge, Tab, Tabs};

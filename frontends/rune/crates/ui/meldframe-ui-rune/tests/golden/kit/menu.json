@@ -1,0 +1,4895 @@
+{
+  "control": "menu",
+  "themes": {
+    "dark": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            32.0,
+                            32.0
+                          ],
+                          "controls": [
+                            "file-menu"
+                          ],
+                          "hasPopup": "menu",
+                          "key": "menu-button",
+                          "name": "File menu",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "file-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    56.0,
+                    192.0,
+                    120.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        56.0,
+                        192.0,
+                        120.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "scroll-up",
+                            "scroll-down",
+                            "set-scroll-offset"
+                          ],
+                          "bounds": [
+                            16.0,
+                            56.0,
+                            192.0,
+                            120.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "scroll-into-view"
+                              ],
+                              "bounds": [
+                                16.0,
+                                56.0,
+                                192.0,
+                                120.0
+                              ],
+                              "children": [
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    60.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "rename",
+                                  "name": "Rename",
+                                  "role": "menu-item",
+                                  "shortcut": "Super+R",
+                                  "states": [
+                                    "focused"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    88.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "duplicate",
+                                  "name": "Duplicate",
+                                  "role": "menu-item"
+                                },
+                                {
+                                  "actions": [
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    116.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "export",
+                                  "name": "Export",
+                                  "role": "menu-item",
+                                  "states": [
+                                    "disabled"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    144.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "delete",
+                                  "name": "Delete",
+                                  "role": "menu-item"
+                                }
+                              ],
+                              "key": "rows",
+                              "role": "group"
+                            }
+                          ],
+                          "key": "scroll",
+                          "role": "scroll-view",
+                          "scroll": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "states": [
+                            "clips"
+                          ]
+                        }
+                      ],
+                      "key": "file-scroll-area",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "file-menu",
+                  "name": "File menu",
+                  "role": "menu"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/file-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "menu-button",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/file-trigger/menu-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#a1a1aaff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/file-trigger/menu-button/icon",
+            "radius": 0.0,
+            "rect": [
+              24.0,
+              24.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#3a3a4280",
+            "description": null,
+            "fill": "#26262bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-menu",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-menu",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "menu",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-scroll-area",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/file-menu/file-scroll-area",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "rows",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "rename",
+            "label": "Rename",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              60.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              112.7,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              45.89,
+              17.0
+            ],
+            "role": "text",
+            "text": "Rename"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "shortcut",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/shortcut",
+            "radius": 0.0,
+            "rect": [
+              152.7,
+              68.5,
+              45.3,
+              11.0
+            ],
+            "role": "text",
+            "text": "Super+R"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "duplicate",
+            "label": "Duplicate",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              88.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              53.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Duplicate"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "export",
+            "label": "Export",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              116.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 19,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              36.94,
+              17.0
+            ],
+            "role": "text",
+            "text": "Export"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              144.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 21,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 22,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              36.38,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll-bar",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar",
+            "radius": 0.0,
+            "rect": [
+              194.0,
+              58.0,
+              14.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb-slot",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 24,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot",
+            "radius": 0.0,
+            "rect": [
+              196.0,
+              58.0,
+              10.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e33ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 25,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot/thumb",
+            "radius": 5.0,
+            "rect": [
+              200.0,
+              58.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            32.0,
+                            32.0
+                          ],
+                          "controls": [
+                            "file-menu"
+                          ],
+                          "hasPopup": "menu",
+                          "key": "menu-button",
+                          "name": "File menu",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "file-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    56.0,
+                    192.0,
+                    120.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        56.0,
+                        192.0,
+                        120.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "scroll-up",
+                            "scroll-down",
+                            "set-scroll-offset"
+                          ],
+                          "bounds": [
+                            16.0,
+                            56.0,
+                            192.0,
+                            120.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "scroll-into-view"
+                              ],
+                              "bounds": [
+                                16.0,
+                                56.0,
+                                192.0,
+                                120.0
+                              ],
+                              "children": [
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    60.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "rename",
+                                  "name": "Rename",
+                                  "role": "menu-item",
+                                  "shortcut": "Super+R",
+                                  "states": [
+                                    "focused"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    88.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "duplicate",
+                                  "name": "Duplicate",
+                                  "role": "menu-item",
+                                  "states": [
+                                    "disabled"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    116.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "export",
+                                  "name": "Export",
+                                  "role": "menu-item",
+                                  "states": [
+                                    "disabled"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    144.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "delete",
+                                  "name": "Delete",
+                                  "role": "menu-item"
+                                }
+                              ],
+                              "key": "rows",
+                              "role": "group"
+                            }
+                          ],
+                          "key": "scroll",
+                          "role": "scroll-view",
+                          "scroll": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "states": [
+                            "clips"
+                          ]
+                        }
+                      ],
+                      "key": "file-scroll-area",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "file-menu",
+                  "name": "File menu",
+                  "role": "menu"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/file-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "menu-button",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/file-trigger/menu-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#a1a1aaff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/file-trigger/menu-button/icon",
+            "radius": 0.0,
+            "rect": [
+              24.0,
+              24.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#3a3a4280",
+            "description": null,
+            "fill": "#26262bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-menu",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-menu",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "menu",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-scroll-area",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/file-menu/file-scroll-area",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "rows",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "rename",
+            "label": "Rename",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              60.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              112.7,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              45.89,
+              17.0
+            ],
+            "role": "text",
+            "text": "Rename"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "shortcut",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/shortcut",
+            "radius": 0.0,
+            "rect": [
+              152.7,
+              68.5,
+              45.3,
+              11.0
+            ],
+            "role": "text",
+            "text": "Super+R"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "duplicate",
+            "label": "Duplicate",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              88.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              53.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Duplicate"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "export",
+            "label": "Export",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              116.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 19,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              36.94,
+              17.0
+            ],
+            "role": "text",
+            "text": "Export"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              144.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 21,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 22,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              36.38,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll-bar",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar",
+            "radius": 0.0,
+            "rect": [
+              194.0,
+              58.0,
+              14.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb-slot",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 24,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot",
+            "radius": 0.0,
+            "rect": [
+              196.0,
+              58.0,
+              10.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e33ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 25,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot/thumb",
+            "radius": 5.0,
+            "rect": [
+              200.0,
+              58.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            32.0,
+                            32.0
+                          ],
+                          "controls": [
+                            "file-menu"
+                          ],
+                          "hasPopup": "menu",
+                          "key": "menu-button",
+                          "name": "File menu",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "file-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    56.0,
+                    192.0,
+                    120.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        56.0,
+                        192.0,
+                        120.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "scroll-up",
+                            "scroll-down",
+                            "set-scroll-offset"
+                          ],
+                          "bounds": [
+                            16.0,
+                            56.0,
+                            192.0,
+                            120.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "scroll-into-view"
+                              ],
+                              "bounds": [
+                                16.0,
+                                56.0,
+                                192.0,
+                                120.0
+                              ],
+                              "children": [
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    60.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "rename",
+                                  "name": "Rename",
+                                  "role": "menu-item",
+                                  "shortcut": "Super+R",
+                                  "states": [
+                                    "focused"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    88.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "duplicate",
+                                  "name": "Duplicate",
+                                  "role": "menu-item"
+                                },
+                                {
+                                  "actions": [
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    116.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "export",
+                                  "name": "Export",
+                                  "role": "menu-item",
+                                  "states": [
+                                    "disabled"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    144.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "delete",
+                                  "name": "Delete",
+                                  "role": "menu-item"
+                                }
+                              ],
+                              "key": "rows",
+                              "role": "group"
+                            }
+                          ],
+                          "key": "scroll",
+                          "role": "scroll-view",
+                          "scroll": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "states": [
+                            "clips"
+                          ]
+                        }
+                      ],
+                      "key": "file-scroll-area",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "file-menu",
+                  "name": "File menu",
+                  "role": "menu"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/file-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "menu-button",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/file-trigger/menu-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#a1a1aaff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/file-trigger/menu-button/icon",
+            "radius": 0.0,
+            "rect": [
+              24.0,
+              24.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#3a3a4280",
+            "description": null,
+            "fill": "#26262bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-menu",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-menu",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "menu",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-scroll-area",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/file-menu/file-scroll-area",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "rows",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "rename",
+            "label": "Rename",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              60.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              112.7,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              45.89,
+              17.0
+            ],
+            "role": "text",
+            "text": "Rename"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#a1a1aaff",
+            "key": "shortcut",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/shortcut",
+            "radius": 0.0,
+            "rect": [
+              152.7,
+              68.5,
+              45.3,
+              11.0
+            ],
+            "role": "text",
+            "text": "Super+R"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "duplicate",
+            "label": "Duplicate",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              88.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              53.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Duplicate"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "export",
+            "label": "Export",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              116.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 19,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              36.94,
+              17.0
+            ],
+            "role": "text",
+            "text": "Export"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              144.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 21,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 22,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              36.38,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll-bar",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar",
+            "radius": 0.0,
+            "rect": [
+              194.0,
+              58.0,
+              14.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb-slot",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 24,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot",
+            "radius": 0.0,
+            "rect": [
+              196.0,
+              58.0,
+              10.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e33ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 25,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot/thumb",
+            "radius": 5.0,
+            "rect": [
+              200.0,
+              58.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      }
+    },
+    "light": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            32.0,
+                            32.0
+                          ],
+                          "controls": [
+                            "file-menu"
+                          ],
+                          "hasPopup": "menu",
+                          "key": "menu-button",
+                          "name": "File menu",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "file-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    56.0,
+                    192.0,
+                    120.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        56.0,
+                        192.0,
+                        120.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "scroll-up",
+                            "scroll-down",
+                            "set-scroll-offset"
+                          ],
+                          "bounds": [
+                            16.0,
+                            56.0,
+                            192.0,
+                            120.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "scroll-into-view"
+                              ],
+                              "bounds": [
+                                16.0,
+                                56.0,
+                                192.0,
+                                120.0
+                              ],
+                              "children": [
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    60.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "rename",
+                                  "name": "Rename",
+                                  "role": "menu-item",
+                                  "shortcut": "Super+R",
+                                  "states": [
+                                    "focused"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    88.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "duplicate",
+                                  "name": "Duplicate",
+                                  "role": "menu-item"
+                                },
+                                {
+                                  "actions": [
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    116.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "export",
+                                  "name": "Export",
+                                  "role": "menu-item",
+                                  "states": [
+                                    "disabled"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    144.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "delete",
+                                  "name": "Delete",
+                                  "role": "menu-item"
+                                }
+                              ],
+                              "key": "rows",
+                              "role": "group"
+                            }
+                          ],
+                          "key": "scroll",
+                          "role": "scroll-view",
+                          "scroll": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "states": [
+                            "clips"
+                          ]
+                        }
+                      ],
+                      "key": "file-scroll-area",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "file-menu",
+                  "name": "File menu",
+                  "role": "menu"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/file-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "menu-button",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/file-trigger/menu-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#52525bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/file-trigger/menu-button/icon",
+            "radius": 0.0,
+            "rect": [
+              24.0,
+              24.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#d4d4d880",
+            "description": null,
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-menu",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-menu",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "menu",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-scroll-area",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/file-menu/file-scroll-area",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "rows",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "rename",
+            "label": "Rename",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              60.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              112.7,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              45.89,
+              17.0
+            ],
+            "role": "text",
+            "text": "Rename"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "shortcut",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/shortcut",
+            "radius": 0.0,
+            "rect": [
+              152.7,
+              68.5,
+              45.3,
+              11.0
+            ],
+            "role": "text",
+            "text": "Super+R"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "duplicate",
+            "label": "Duplicate",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              88.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              53.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Duplicate"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "export",
+            "label": "Export",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              116.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 19,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              36.94,
+              17.0
+            ],
+            "role": "text",
+            "text": "Export"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              144.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 21,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 22,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              36.38,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll-bar",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar",
+            "radius": 0.0,
+            "rect": [
+              194.0,
+              58.0,
+              14.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb-slot",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 24,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot",
+            "radius": 0.0,
+            "rect": [
+              196.0,
+              58.0,
+              10.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e4e4e7ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 25,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot/thumb",
+            "radius": 5.0,
+            "rect": [
+              200.0,
+              58.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            32.0,
+                            32.0
+                          ],
+                          "controls": [
+                            "file-menu"
+                          ],
+                          "hasPopup": "menu",
+                          "key": "menu-button",
+                          "name": "File menu",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "file-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    56.0,
+                    192.0,
+                    120.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        56.0,
+                        192.0,
+                        120.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "scroll-up",
+                            "scroll-down",
+                            "set-scroll-offset"
+                          ],
+                          "bounds": [
+                            16.0,
+                            56.0,
+                            192.0,
+                            120.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "scroll-into-view"
+                              ],
+                              "bounds": [
+                                16.0,
+                                56.0,
+                                192.0,
+                                120.0
+                              ],
+                              "children": [
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    60.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "rename",
+                                  "name": "Rename",
+                                  "role": "menu-item",
+                                  "shortcut": "Super+R",
+                                  "states": [
+                                    "focused"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    88.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "duplicate",
+                                  "name": "Duplicate",
+                                  "role": "menu-item",
+                                  "states": [
+                                    "disabled"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    116.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "export",
+                                  "name": "Export",
+                                  "role": "menu-item",
+                                  "states": [
+                                    "disabled"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    144.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "delete",
+                                  "name": "Delete",
+                                  "role": "menu-item"
+                                }
+                              ],
+                              "key": "rows",
+                              "role": "group"
+                            }
+                          ],
+                          "key": "scroll",
+                          "role": "scroll-view",
+                          "scroll": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "states": [
+                            "clips"
+                          ]
+                        }
+                      ],
+                      "key": "file-scroll-area",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "file-menu",
+                  "name": "File menu",
+                  "role": "menu"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/file-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "menu-button",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/file-trigger/menu-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#52525bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/file-trigger/menu-button/icon",
+            "radius": 0.0,
+            "rect": [
+              24.0,
+              24.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#d4d4d880",
+            "description": null,
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-menu",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-menu",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "menu",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-scroll-area",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/file-menu/file-scroll-area",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "rows",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "rename",
+            "label": "Rename",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              60.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              112.7,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              45.89,
+              17.0
+            ],
+            "role": "text",
+            "text": "Rename"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "shortcut",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/shortcut",
+            "radius": 0.0,
+            "rect": [
+              152.7,
+              68.5,
+              45.3,
+              11.0
+            ],
+            "role": "text",
+            "text": "Super+R"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "duplicate",
+            "label": "Duplicate",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              88.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              53.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Duplicate"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "export",
+            "label": "Export",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              116.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 19,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              36.94,
+              17.0
+            ],
+            "role": "text",
+            "text": "Export"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              144.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 21,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 22,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              36.38,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll-bar",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar",
+            "radius": 0.0,
+            "rect": [
+              194.0,
+              58.0,
+              14.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb-slot",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 24,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot",
+            "radius": 0.0,
+            "rect": [
+              196.0,
+              58.0,
+              10.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e4e4e7ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 25,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot/thumb",
+            "radius": 5.0,
+            "rect": [
+              200.0,
+              58.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        32.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            32.0,
+                            32.0
+                          ],
+                          "controls": [
+                            "file-menu"
+                          ],
+                          "hasPopup": "menu",
+                          "key": "menu-button",
+                          "name": "File menu",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "file-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    56.0,
+                    192.0,
+                    120.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        56.0,
+                        192.0,
+                        120.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "scroll-up",
+                            "scroll-down",
+                            "set-scroll-offset"
+                          ],
+                          "bounds": [
+                            16.0,
+                            56.0,
+                            192.0,
+                            120.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "scroll-into-view"
+                              ],
+                              "bounds": [
+                                16.0,
+                                56.0,
+                                192.0,
+                                120.0
+                              ],
+                              "children": [
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    60.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "rename",
+                                  "name": "Rename",
+                                  "role": "menu-item",
+                                  "shortcut": "Super+R",
+                                  "states": [
+                                    "focused"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    88.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "duplicate",
+                                  "name": "Duplicate",
+                                  "role": "menu-item"
+                                },
+                                {
+                                  "actions": [
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    116.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "export",
+                                  "name": "Export",
+                                  "role": "menu-item",
+                                  "states": [
+                                    "disabled"
+                                  ]
+                                },
+                                {
+                                  "actions": [
+                                    "click",
+                                    "focus",
+                                    "scroll-into-view"
+                                  ],
+                                  "bounds": [
+                                    20.0,
+                                    144.0,
+                                    184.0,
+                                    28.0
+                                  ],
+                                  "key": "delete",
+                                  "name": "Delete",
+                                  "role": "menu-item"
+                                }
+                              ],
+                              "key": "rows",
+                              "role": "group"
+                            }
+                          ],
+                          "key": "scroll",
+                          "role": "scroll-view",
+                          "scroll": [
+                            0.0,
+                            0.0,
+                            0.0
+                          ],
+                          "states": [
+                            "clips"
+                          ]
+                        }
+                      ],
+                      "key": "file-scroll-area",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "file-menu",
+                  "name": "File menu",
+                  "role": "menu"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/file-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "menu-button",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/file-trigger/menu-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": "#52525bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/file-trigger/menu-button/icon",
+            "radius": 0.0,
+            "rect": [
+              24.0,
+              24.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": true,
+            "ink": null,
+            "key": "file-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#d4d4d880",
+            "description": null,
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-menu",
+            "label": "File menu",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/file-menu",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "menu",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "file-scroll-area",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/file-menu/file-scroll-area",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "rows",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 9,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              192.0,
+              120.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "rename",
+            "label": "Rename",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              60.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              112.7,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              65.5,
+              45.89,
+              17.0
+            ],
+            "role": "text",
+            "text": "Rename"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#52525bff",
+            "key": "shortcut",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 11,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/rename/shortcut",
+            "radius": 0.0,
+            "rect": [
+              152.7,
+              68.5,
+              45.3,
+              11.0
+            ],
+            "role": "text",
+            "text": "Super+R"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "duplicate",
+            "label": "Duplicate",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              88.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 16,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/duplicate/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              93.5,
+              53.44,
+              17.0
+            ],
+            "role": "text",
+            "text": "Duplicate"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "export",
+            "label": "Export",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              116.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 18,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 19,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/export/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              121.5,
+              36.94,
+              17.0
+            ],
+            "role": "text",
+            "text": "Export"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "delete",
+            "label": "Delete",
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete",
+            "radius": 6.0,
+            "rect": [
+              20.0,
+              144.0,
+              184.0,
+              28.0
+            ],
+            "role": "menuitem",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "content",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 21,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              166.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 22,
+            "path": "kit-root/file-menu/file-scroll-area/scroll/rows/delete/content/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              149.5,
+              36.38,
+              17.0
+            ],
+            "role": "text",
+            "text": "Delete"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "scroll-bar",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar",
+            "radius": 0.0,
+            "rect": [
+              194.0,
+              58.0,
+              14.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb-slot",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 24,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot",
+            "radius": 0.0,
+            "rect": [
+              196.0,
+              58.0,
+              10.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e4e4e7ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "thumb",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 25,
+            "path": "kit-root/file-menu/file-scroll-area/scroll-bar/thumb-slot/thumb",
+            "radius": 5.0,
+            "rect": [
+              200.0,
+              58.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      }
+    }
+  }
+}
