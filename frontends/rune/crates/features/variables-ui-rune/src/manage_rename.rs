@@ -1,4 +1,4 @@
-//! The Rename button of the manage view and the field that takes the place of a name while it is renamed.
+//! The Rename and Remove buttons of the manage view and the field that takes the place of a name while it is renamed.
 //!
 //! The field is app state (`ManageState::rename`): its text, what the name comes to (the rules of an addition without the own name among the
 //! names taken; a text that is the name it has now or the one the field opened with is no change, so an untouched field never undoes another
@@ -25,6 +25,11 @@ pub(crate) fn is_editing(f: Option<&RenameField>, t: &ManageTarget) -> bool {
 /// The key of the Rename button of a target, where the focus goes back to.
 pub(crate) fn rename_key(t: &ManageTarget) -> String {
     format!("manage-rename@{}", keys::target(t))
+}
+
+/// The key of the Remove button of a target.
+pub(crate) fn remove_key(t: &ManageTarget) -> String {
+    format!("manage-remove@{}", keys::target(t))
 }
 
 fn ask<S: 'static>(
@@ -64,6 +69,24 @@ pub(crate) fn rename_button<S: 'static>(
             ManageOp::StartRename { target: t.clone() },
             "manage-renaming",
         ),
+    )
+}
+
+/// The Remove button: `shown` is its word (`Remove`, `Remove collection`).
+pub(crate) fn remove_button<S: 'static>(
+    kit: &Kit,
+    host: &Host<S>,
+    t: &ManageTarget,
+    shown: &'static str,
+    subject: &str,
+) -> El {
+    ask(
+        kit,
+        host,
+        remove_key(t),
+        shown,
+        format!("Remove {subject}"),
+        (ManageOp::AskRemove { target: t.clone() }, "remove-cancel"),
     )
 }
 

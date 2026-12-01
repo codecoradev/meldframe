@@ -1,11 +1,12 @@
-//! The words of a rename: what the field says about the export and what changed under it.
+//! The words of a rename and of the question before a removal: what the field says about the export, what changed under it, and what each
+//! answer of the question does.
 //!
-//! Which text is no change and what a rename is checked against are the app layer's (`ManageState::rename`): they arrive as data and
-//! this words them.
+//! Which text is no change, what a rename is checked against, what a removal touches and the numbers of it are the app layer's
+//! (`ManageState::rename`, `removal`): they arrive as data and this words them.
 
 use crate::manage_words::{NAME_RULE_WORDS, Note, Tone, name_error, name_warning};
-use meldframe_app_model::{ManageLimits, RenameField, VariableEntity};
-use meldframe_ui_rune::words::name_of;
+use meldframe_app_model::{ManageLimits, ManageTarget, Removal, RenameField, VariableEntity};
+use meldframe_ui_rune::words::{name_of, plural};
 
 const ALIASES: &str = "Bindings and aliases keep working.";
 
@@ -61,4 +62,58 @@ pub fn moved_words(opened: &str, current: &str) -> Option<String> {
             name_of(current)
         )
     })
+}
+
+/// What a removal's question says and the button that goes ahead.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RemovalWords {
+    pub text: String,
+    /// `Detach` when something is let go first, `Remove` when nothing is.
+    pub confirm: &'static str,
+}
+
+/// The words of the question before a removal, for what the app layer says it touches.
+pub fn removal_words(r: &Removal) -> RemovalWords {
+    let name = format!("\u{201c}{}\u{201d}", name_of(&r.name));
+    match &r.target {
+        ManageTarget::Mode { .. } => RemovalWords {
+            text: format!(
+                "Remove the mode {name}? Its values go; the other modes keep theirs. Undo brings it back."
+            ),
+            confirm: "Remove",
+        },
+        ManageTarget::Variable { .. } if !r.detach => RemovalWords {
+            text: format!("Remove {name}? Nothing uses it. Undo brings it back."),
+            confirm: "Remove",
+        },
+        ManageTarget::Variable { .. } => RemovalWords {
+            text: format!(
+                "{name} has {} (node fields and aliases). Detach turns each use into a plain value (a node takes the value of the default mode), then removes the variable. One undo puts it all back.",
+                plural(r.uses, "use", "uses")
+            ),
+            confirm: "Detach",
+        },
+        ManageTarget::Collection { .. } if !r.detach => RemovalWords {
+            text: format!("Remove the empty collection {name}? Undo brings it back."),
+            confirm: "Remove",
+        },
+        ManageTarget::Collection { .. } => {
+            let used = if r.uses == 0 {
+                "Nothing uses them.".to_owned()
+            } else {
+                format!(
+                    "There {} {} in the file (node fields and aliases; aliases among these variables count too).",
+                    if r.uses == 1 { "is" } else { "are" },
+                    plural(r.uses, "use", "uses")
+                )
+            };
+            RemovalWords {
+                text: format!(
+                    "Remove the collection {name} with {}? {used} Detach turns every use into a plain value, then removes the variables and the collection. One undo puts it all back.",
+                    plural(r.variables, "variable", "variables")
+                ),
+                confirm: "Detach",
+            }
+        }
+    }
 }

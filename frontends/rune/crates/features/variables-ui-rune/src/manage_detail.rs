@@ -3,7 +3,7 @@
 
 use crate::keys;
 use crate::manage_form::{Form, name_form};
-use crate::manage_rename::{is_editing, rename_button, rename_field};
+use crate::manage_rename::{is_editing, remove_button, rename_button, rename_field};
 use crate::manage_words::summary;
 use crate::ui::{Host, PanelUi};
 use meldframe_app_model::{
@@ -97,6 +97,9 @@ fn modes<S: 'static>(
             ));
         }
         chip = chip.child(rename_button(kit, host, &target, &subject));
+        if i > 0 {
+            chip = chip.child(remove_button(kit, host, &target, "Remove", &subject));
+        }
         chips = chips.child(chip);
     }
     // The mode the next one copies: the default (first) unless another was picked and is still there.
@@ -279,7 +282,7 @@ fn variables<S: 'static>(
         if !is_editing(m.rename.as_ref(), &target) {
             line = line.child(rename_button(kit, host, &target, &subject));
         }
-        table = table.child(line);
+        table = table.child(line.child(remove_button(kit, host, &target, "Remove", &subject)));
     }
     out = out.child(table);
     if c.matched > c.variables.len() {
@@ -300,7 +303,7 @@ fn type_id(k: VarType) -> &'static str {
     }
 }
 
-/// The title of a collection (or the field that renames it), its summary, and its Rename button.
+/// The title of a collection (or the field that renames it), its summary, and its Rename and Remove buttons.
 fn header<S: 'static>(
     kit: &Kit,
     host: &Host<S>,
@@ -329,6 +332,13 @@ fn header<S: 'static>(
     if !editing {
         buttons = buttons.child(rename_button(kit, host, &target, &subject));
     }
+    buttons = buttons.child(remove_button(
+        kit,
+        host,
+        &target,
+        "Remove collection",
+        &subject,
+    ));
     row()
         .w_full()
         .gap(space::S3)

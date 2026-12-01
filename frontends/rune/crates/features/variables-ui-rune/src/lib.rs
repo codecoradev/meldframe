@@ -31,7 +31,9 @@
 //! A Rename button on a collection, a mode and a variable opens a field in its place with the name as it is (`ManageOp::StartRename`; the
 //! field takes the focus); Return saves (`SubmitRename`: one op and one undo step, or nothing when the text is no change) and Escape cancels
 //! (`CancelRename`), read before the field sees them, and either way the focus goes back to the Rename button. A name the app layer refuses
-//! stays in the field with its words and Save off.
+//! stays in the field with its words and Save off. A Remove button asks (`AskRemove`) and the question (`removal_words`) says what will be
+//! let go: Cancel takes the focus, Escape cancels it without closing the view, Remove or Detach goes ahead (`ConfirmRemove`, one undo step
+//! for the whole detach), and the focus goes back to the button that asked.
 //!
 //! The text of each field lives in [`PanelUi`], the part of the view state the host keeps (the shell's `TextEdit` of the kit's `Field`): the
 //! host calls [`PanelUi::sync`] with the app state after every change of the app layer, so a value that changed elsewhere (another actor,
@@ -65,6 +67,7 @@ mod look;
 mod manage;
 mod manage_detail;
 mod manage_form;
+mod manage_question;
 mod manage_rename;
 mod manage_rename_words;
 mod manage_words;

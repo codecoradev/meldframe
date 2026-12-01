@@ -82,7 +82,7 @@ pub fn states(theme: Theme) -> Vec<(String, Rt)> {
             op: ManageOp::Open {},
         },
     );
-    // A rename in progress with a name the app layer refuses.
+    // A rename in progress with a name the app layer refuses, and the question before a removal of a used variable.
     let mut rename = window(theme);
     widen(&mut rename);
     for op in [
@@ -95,6 +95,17 @@ pub fn states(theme: Theme) -> Vec<(String, Rt)> {
         act(&mut rename, Action::Manage { op });
     }
     add("manage-rename", rename);
+    let mut removal = window(theme);
+    widen(&mut removal);
+    for op in [
+        ManageOp::Open {},
+        ManageOp::AskRemove {
+            target: ManageTarget::Variable { id: "bg".into() },
+        },
+    ] {
+        act(&mut removal, Action::Manage { op });
+    }
+    add("manage-removal", removal);
     add("manage", manage);
     out
 }

@@ -7,6 +7,7 @@
 use crate::keys;
 use crate::manage_detail::detail;
 use crate::manage_form::{Form, name_form};
+use crate::manage_question::question;
 use crate::ui::{Host, Out, PanelUi};
 use crate::view::View;
 use meldframe_app_model::{Action, CollectionRow, ManageOp, VariableEntity};
@@ -189,22 +190,19 @@ pub fn manage_dialog<S: 'static>(
                 .min_w(0.0)
                 .max_h(size::CHAT + size::LAYERS)
                 .scroll(ScrollSpec::default())
+                .children(v.manage.removal.as_ref().map(|r| {
+                    col()
+                        .w_full()
+                        .padding(space::S4)
+                        .child(question(kit, host, r))
+                }))
                 .children(shown(&v).map(|c| detail(kit, host, ui, c, v.panel, v.manage))),
         );
     Dialog::new("manage-dialog", "Manage variables")
-        .description(
-            "Add and rename collections, modes and variables. One undo takes a rename back.",
-        )
+        .description("Add and remove collections, modes and variables. A removal asks first, and one undo takes it back.")
         .width(size::ACTIVITY * 2.0)
         .child(body.child(main))
         .open(v.manage.open)
-        .on_close(move |s: &mut S| {
-            send(
-                s,
-                Out::Action(Action::Manage {
-                    op: ManageOp::Close {},
-                }),
-            )
-        })
+        .on_close(move |s: &mut S| send(s, Out::Action(Action::Manage { op: ManageOp::Close {} })))
         .build(kit, layer);
 }

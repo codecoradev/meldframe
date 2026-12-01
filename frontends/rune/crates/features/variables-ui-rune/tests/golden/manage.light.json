@@ -56,7 +56,7 @@
                           670.0,
                           20.0
                         ],
-                        "name": "Add and rename collections, modes and variables. One undo takes a rename back.",
+                        "name": "Add and remove collections, modes and variables. A removal asks first, and one undo takes it back.",
                         "role": "label"
                       },
                       {
@@ -315,7 +315,7 @@
                                     "bounds": [
                                       416.0,
                                       318.5,
-                                      325.6,
+                                      188.6,
                                       23.0
                                     ],
                                     "key": "manage-title",
@@ -329,7 +329,7 @@
                                     "bounds": [
                                       416.0,
                                       345.5,
-                                      325.6,
+                                      188.6,
                                       17.0
                                     ],
                                     "key": "manage-summary",
@@ -343,13 +343,29 @@
                                       "scroll-into-view"
                                     ],
                                     "bounds": [
-                                      753.6,
+                                      616.6,
                                       318.5,
                                       70.4,
                                       28.0
                                     ],
                                     "key": "manage-rename@collection@c1",
                                     "name": "Rename collection appearance",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      695.0,
+                                      318.5,
+                                      129.0,
+                                      28.0
+                                    ],
+                                    "key": "manage-remove@collection@c1",
+                                    "name": "Remove collection appearance",
                                     "role": "button"
                                   },
                                   {
@@ -444,7 +460,7 @@
                                         "bounds": [
                                           593.9,
                                           405.5,
-                                          121.1,
+                                          199.2,
                                           36.0
                                         ],
                                         "children": [
@@ -476,6 +492,22 @@
                                             ],
                                             "key": "manage-rename@mode@c1@dark",
                                             "name": "Rename mode Dark",
+                                            "role": "button"
+                                          },
+                                          {
+                                            "actions": [
+                                              "click",
+                                              "focus",
+                                              "scroll-into-view"
+                                            ],
+                                            "bounds": [
+                                              719.1,
+                                              409.5,
+                                              70.1,
+                                              28.0
+                                            ],
+                                            "key": "manage-remove@mode@c1@dark",
+                                            "name": "Remove mode Dark",
                                             "role": "button"
                                           }
                                         ],
@@ -868,7 +900,7 @@
                                                 "bounds": [
                                                   416.0,
                                                   690.0,
-                                                  278.1,
+                                                  200.1,
                                                   17.0
                                                 ],
                                                 "key": "manage-var-name@bg",
@@ -880,7 +912,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  702.1,
+                                                  624.1,
                                                   690.0,
                                                   30.6,
                                                   17.0
@@ -894,7 +926,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  740.7,
+                                                  662.7,
                                                   690.0,
                                                   4.9,
                                                   17.0
@@ -910,7 +942,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  753.6,
+                                                  675.5,
                                                   684.5,
                                                   70.4,
                                                   28.0
@@ -918,10 +950,26 @@
                                                 "key": "manage-rename@variable@bg",
                                                 "name": "Rename bg",
                                                 "role": "button"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "click",
+                                                  "focus",
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  753.9,
+                                                  684.5,
+                                                  70.1,
+                                                  28.0
+                                                ],
+                                                "key": "manage-remove@variable@bg",
+                                                "name": "Remove bg",
+                                                "role": "button"
                                               }
                                             ],
                                             "key": "manage-var@bg",
-                                            "name": "bg Color 1 Rename bg",
+                                            "name": "bg Color 1 Rename bg Remove bg",
                                             "role": "row"
                                           },
                                           {
@@ -942,7 +990,7 @@
                                                 "bounds": [
                                                   416.0,
                                                   726.0,
-                                                  275.4,
+                                                  197.4,
                                                   17.0
                                                 ],
                                                 "key": "manage-var-name@ink",
@@ -954,7 +1002,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  699.4,
+                                                  621.4,
                                                   726.0,
                                                   30.6,
                                                   17.0
@@ -968,7 +1016,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  738.0,
+                                                  660.0,
                                                   726.0,
                                                   7.6,
                                                   17.0
@@ -984,7 +1032,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  753.6,
+                                                  675.5,
                                                   720.5,
                                                   70.4,
                                                   28.0
@@ -992,10 +1040,26 @@
                                                 "key": "manage-rename@variable@ink",
                                                 "name": "Rename ink",
                                                 "role": "button"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "click",
+                                                  "focus",
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  753.9,
+                                                  720.5,
+                                                  70.1,
+                                                  28.0
+                                                ],
+                                                "key": "manage-remove@variable@ink",
+                                                "name": "Remove ink",
+                                                "role": "button"
                                               }
                                             ],
                                             "key": "manage-var@ink",
-                                            "name": "ink Color 0 Rename ink",
+                                            "name": "ink Color 0 Rename ink Remove ink",
                                             "role": "row"
                                           },
                                           {
@@ -1016,7 +1080,7 @@
                                                 "bounds": [
                                                   416.0,
                                                   762.0,
-                                                  275.4,
+                                                  197.4,
                                                   17.0
                                                 ],
                                                 "key": "manage-var-name@accent",
@@ -1028,7 +1092,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  699.4,
+                                                  621.4,
                                                   762.0,
                                                   30.6,
                                                   17.0
@@ -1042,7 +1106,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  738.0,
+                                                  660.0,
                                                   762.0,
                                                   7.6,
                                                   17.0
@@ -1058,7 +1122,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  753.6,
+                                                  675.5,
                                                   756.5,
                                                   70.4,
                                                   28.0
@@ -1066,10 +1130,26 @@
                                                 "key": "manage-rename@variable@accent",
                                                 "name": "Rename accent",
                                                 "role": "button"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "click",
+                                                  "focus",
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  753.9,
+                                                  756.5,
+                                                  70.1,
+                                                  28.0
+                                                ],
+                                                "key": "manage-remove@variable@accent",
+                                                "name": "Remove accent",
+                                                "role": "button"
                                               }
                                             ],
                                             "key": "manage-var@accent",
-                                            "name": "accent Color 0 Rename accent",
+                                            "name": "accent Color 0 Rename accent Remove accent",
                                             "role": "row"
                                           },
                                           {
@@ -1090,7 +1170,7 @@
                                                 "bounds": [
                                                   416.0,
                                                   798.0,
-                                                  260.5,
+                                                  182.4,
                                                   17.0
                                                 ],
                                                 "key": "manage-var-name@round",
@@ -1102,7 +1182,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  684.5,
+                                                  606.4,
                                                   798.0,
                                                   45.5,
                                                   17.0
@@ -1116,7 +1196,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  738.0,
+                                                  660.0,
                                                   798.0,
                                                   7.6,
                                                   17.0
@@ -1132,7 +1212,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  753.6,
+                                                  675.5,
                                                   792.5,
                                                   70.4,
                                                   28.0
@@ -1140,10 +1220,26 @@
                                                 "key": "manage-rename@variable@round",
                                                 "name": "Rename round",
                                                 "role": "button"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "click",
+                                                  "focus",
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  753.9,
+                                                  792.5,
+                                                  70.1,
+                                                  28.0
+                                                ],
+                                                "key": "manage-remove@variable@round",
+                                                "name": "Remove round",
+                                                "role": "button"
                                               }
                                             ],
                                             "key": "manage-var@round",
-                                            "name": "round Number 0 Rename round",
+                                            "name": "round Number 0 Rename round Remove round",
                                             "role": "row"
                                           },
                                           {
@@ -1164,7 +1260,7 @@
                                                 "bounds": [
                                                   416.0,
                                                   834.0,
-                                                  260.5,
+                                                  182.4,
                                                   17.0
                                                 ],
                                                 "key": "manage-var-name@fade",
@@ -1176,7 +1272,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  684.5,
+                                                  606.4,
                                                   834.0,
                                                   45.5,
                                                   17.0
@@ -1190,7 +1286,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  738.0,
+                                                  660.0,
                                                   834.0,
                                                   7.6,
                                                   17.0
@@ -1206,7 +1302,7 @@
                                                   "scroll-into-view"
                                                 ],
                                                 "bounds": [
-                                                  753.6,
+                                                  675.5,
                                                   828.5,
                                                   70.4,
                                                   28.0
@@ -1214,10 +1310,26 @@
                                                 "key": "manage-rename@variable@fade",
                                                 "name": "Rename fade",
                                                 "role": "button"
+                                              },
+                                              {
+                                                "actions": [
+                                                  "click",
+                                                  "focus",
+                                                  "scroll-into-view"
+                                                ],
+                                                "bounds": [
+                                                  753.9,
+                                                  828.5,
+                                                  70.1,
+                                                  28.0
+                                                ],
+                                                "key": "manage-remove@variable@fade",
+                                                "name": "Remove fade",
+                                                "role": "button"
                                               }
                                             ],
                                             "key": "manage-var@fade",
-                                            "name": "fade Number 0 Rename fade",
+                                            "name": "fade Number 0 Rename fade Remove fade",
                                             "role": "row"
                                           }
                                         ],
@@ -1255,7 +1367,7 @@
                     "role": "group"
                   }
                 ],
-                "description": "Add and rename collections, modes and variables. One undo takes a rename back.",
+                "description": "Add and remove collections, modes and variables. A removal asks first, and one undo takes it back.",
                 "key": "manage-dialog-dialog",
                 "name": "Manage variables",
                 "role": "dialog",
@@ -3467,7 +3579,7 @@
     },
     {
       "border": null,
-      "description": "Add and rename collections, modes and variables. One undo takes a rename back.",
+      "description": "Add and remove collections, modes and variables. A removal asks first, and one undo takes it back.",
       "fill": "#ffffffff",
       "focusable": false,
       "inert": false,
@@ -3573,7 +3685,7 @@
         20.0
       ],
       "role": "text",
-      "text": "Add and rename collections, modes and variables. One undo takes a rename back."
+      "text": "Add and remove collections, modes and variables. A removal asks first, and one undo takes it back."
     },
     {
       "border": null,
@@ -4251,7 +4363,7 @@
       "rect": [
         416.0,
         318.5,
-        325.59,
+        188.56,
         44.0
       ],
       "role": "group",
@@ -4273,7 +4385,7 @@
       "rect": [
         416.0,
         318.5,
-        325.59,
+        188.56,
         23.0
       ],
       "role": "heading",
@@ -4295,7 +4407,7 @@
       "rect": [
         416.0,
         345.5,
-        325.59,
+        188.56,
         17.0
       ],
       "role": "text",
@@ -4315,9 +4427,9 @@
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/#0/#1",
       "radius": 0.0,
       "rect": [
-        753.59,
+        616.56,
         318.5,
-        70.41,
+        207.44,
         28.0
       ],
       "role": "group",
@@ -4337,7 +4449,7 @@
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/#0/#1/manage-rename@collection@c1",
       "radius": 8.0,
       "rect": [
-        753.59,
+        616.56,
         318.5,
         70.41,
         28.0
@@ -4359,13 +4471,57 @@
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/#0/#1/manage-rename@collection@c1/label",
       "radius": 0.0,
       "rect": [
-        765.59,
+        628.56,
         324.0,
         46.41,
         17.0
       ],
       "role": "text",
       "text": "Rename"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "manage-remove@collection@c1",
+      "label": "Remove collection appearance",
+      "opacity": 1.0,
+      "parent": 137,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/#0/#1/manage-remove@collection@c1",
+      "radius": 8.0,
+      "rect": [
+        694.97,
+        318.5,
+        129.03,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 140,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/#0/#1/manage-remove@collection@c1/label",
+      "radius": 0.0,
+      "rect": [
+        706.97,
+        324.0,
+        105.03,
+        17.0
+      ],
+      "role": "text",
+      "text": "Remove collection"
     },
     {
       "border": null,
@@ -4399,7 +4555,7 @@
       "key": "modes-title",
       "label": null,
       "opacity": 1.0,
-      "parent": 140,
+      "parent": 142,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/modes-title",
       "radius": 0.0,
       "rect": [
@@ -4421,7 +4577,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 140,
+      "parent": 142,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1",
       "radius": 0.0,
       "rect": [
@@ -4443,7 +4599,7 @@
       "key": "manage-mode@c1@light",
       "label": "Light",
       "opacity": 1.0,
-      "parent": 142,
+      "parent": 144,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@light",
       "radius": 8.0,
       "rect": [
@@ -4465,7 +4621,7 @@
       "key": "name",
       "label": null,
       "opacity": 1.0,
-      "parent": 143,
+      "parent": 145,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@light/name",
       "radius": 0.0,
       "rect": [
@@ -4487,7 +4643,7 @@
       "key": "default",
       "label": null,
       "opacity": 1.0,
-      "parent": 143,
+      "parent": 145,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@light/default",
       "radius": 0.0,
       "rect": [
@@ -4509,7 +4665,7 @@
       "key": "manage-rename@mode@c1@light",
       "label": "Rename mode Light",
       "opacity": 1.0,
-      "parent": 143,
+      "parent": 145,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@light/manage-rename@mode@c1@light",
       "radius": 8.0,
       "rect": [
@@ -4531,7 +4687,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 146,
+      "parent": 148,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@light/manage-rename@mode@c1@light/label",
       "radius": 0.0,
       "rect": [
@@ -4553,13 +4709,13 @@
       "key": "manage-mode@c1@dark",
       "label": "Dark",
       "opacity": 1.0,
-      "parent": 142,
+      "parent": 144,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@dark",
       "radius": 8.0,
       "rect": [
         593.94,
         405.5,
-        121.11,
+        199.17,
         36.0
       ],
       "role": "group",
@@ -4575,7 +4731,7 @@
       "key": "name",
       "label": null,
       "opacity": 1.0,
-      "parent": 148,
+      "parent": 150,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@dark/name",
       "radius": 0.0,
       "rect": [
@@ -4597,7 +4753,7 @@
       "key": "manage-rename@mode@c1@dark",
       "label": "Rename mode Dark",
       "opacity": 1.0,
-      "parent": 148,
+      "parent": 150,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@dark/manage-rename@mode@c1@dark",
       "radius": 8.0,
       "rect": [
@@ -4619,7 +4775,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 150,
+      "parent": 152,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@dark/manage-rename@mode@c1@dark/label",
       "radius": 0.0,
       "rect": [
@@ -4634,6 +4790,50 @@
     {
       "border": null,
       "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "manage-remove@mode@c1@dark",
+      "label": "Remove mode Dark",
+      "opacity": 1.0,
+      "parent": 150,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@dark/manage-remove@mode@c1@dark",
+      "radius": 8.0,
+      "rect": [
+        719.05,
+        409.5,
+        70.06,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 154,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/#1/manage-mode@c1@dark/manage-remove@mode@c1@dark/label",
+      "radius": 0.0,
+      "rect": [
+        731.05,
+        415.0,
+        46.06,
+        17.0
+      ],
+      "role": "text",
+      "text": "Remove"
+    },
+    {
+      "border": null,
+      "description": null,
       "fill": "#00000000",
       "focusable": false,
       "inert": false,
@@ -4641,7 +4841,7 @@
       "key": "manage-form-mode",
       "label": null,
       "opacity": 1.0,
-      "parent": 140,
+      "parent": 142,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode",
       "radius": 0.0,
       "rect": [
@@ -4663,7 +4863,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 152,
+      "parent": 156,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0",
       "radius": 0.0,
       "rect": [
@@ -4685,7 +4885,7 @@
       "key": "manage-new-mode",
       "label": null,
       "opacity": 1.0,
-      "parent": 153,
+      "parent": 157,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-new-mode",
       "radius": 0.0,
       "rect": [
@@ -4707,7 +4907,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 154,
+      "parent": 158,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-new-mode/box",
       "radius": 8.0,
       "rect": [
@@ -4729,7 +4929,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 155,
+      "parent": 159,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-new-mode/box/value",
       "radius": 0.0,
       "rect": [
@@ -4751,7 +4951,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 156,
+      "parent": 160,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-new-mode/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -4773,7 +4973,7 @@
       "key": "input",
       "label": "New mode name",
       "opacity": 1.0,
-      "parent": 156,
+      "parent": 160,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-new-mode/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -4795,7 +4995,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 153,
+      "parent": 157,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1",
       "radius": 0.0,
       "rect": [
@@ -4817,7 +5017,7 @@
       "key": "manage-copy-from@c1",
       "label": "Copy the values of the new mode from",
       "opacity": 1.0,
-      "parent": 159,
+      "parent": 163,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1/manage-copy-from@c1",
       "radius": 8.0,
       "rect": [
@@ -4839,7 +5039,7 @@
       "key": "copy-from-light",
       "label": "Light",
       "opacity": 1.0,
-      "parent": 160,
+      "parent": 164,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1/manage-copy-from@c1/copy-from-light",
       "radius": 6.0,
       "rect": [
@@ -4861,7 +5061,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 161,
+      "parent": 165,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1/manage-copy-from@c1/copy-from-light/label",
       "radius": 0.0,
       "rect": [
@@ -4883,7 +5083,7 @@
       "key": "copy-from-dark",
       "label": "Dark",
       "opacity": 1.0,
-      "parent": 160,
+      "parent": 164,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1/manage-copy-from@c1/copy-from-dark",
       "radius": 6.0,
       "rect": [
@@ -4905,7 +5105,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 163,
+      "parent": 167,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/#1/manage-copy-from@c1/copy-from-dark/label",
       "radius": 0.0,
       "rect": [
@@ -4927,7 +5127,7 @@
       "key": "manage-add-mode",
       "label": "Add mode",
       "opacity": 1.0,
-      "parent": 153,
+      "parent": 157,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-add-mode",
       "radius": 8.0,
       "rect": [
@@ -4949,7 +5149,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 165,
+      "parent": 169,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-modes@c1/manage-form-mode/#0/manage-add-mode/label",
       "radius": 0.0,
       "rect": [
@@ -4993,7 +5193,7 @@
       "key": "variables-title",
       "label": null,
       "opacity": 1.0,
-      "parent": 167,
+      "parent": 171,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/variables-title",
       "radius": 0.0,
       "rect": [
@@ -5015,7 +5215,7 @@
       "key": "manage-form-variable",
       "label": null,
       "opacity": 1.0,
-      "parent": 167,
+      "parent": 171,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable",
       "radius": 0.0,
       "rect": [
@@ -5037,7 +5237,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 169,
+      "parent": 173,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0",
       "radius": 0.0,
       "rect": [
@@ -5059,7 +5259,7 @@
       "key": "manage-new-variable",
       "label": null,
       "opacity": 1.0,
-      "parent": 170,
+      "parent": 174,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-new-variable",
       "radius": 0.0,
       "rect": [
@@ -5081,7 +5281,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 171,
+      "parent": 175,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-new-variable/box",
       "radius": 8.0,
       "rect": [
@@ -5103,7 +5303,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 172,
+      "parent": 176,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-new-variable/box/value",
       "radius": 0.0,
       "rect": [
@@ -5125,7 +5325,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 173,
+      "parent": 177,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-new-variable/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -5147,7 +5347,7 @@
       "key": "input",
       "label": "New variable name",
       "opacity": 1.0,
-      "parent": 173,
+      "parent": 177,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-new-variable/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -5169,7 +5369,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 170,
+      "parent": 174,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1",
       "radius": 0.0,
       "rect": [
@@ -5191,7 +5391,7 @@
       "key": "manage-new-type",
       "label": "Type of the new variable",
       "opacity": 1.0,
-      "parent": 176,
+      "parent": 180,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1/manage-new-type",
       "radius": 8.0,
       "rect": [
@@ -5213,7 +5413,7 @@
       "key": "new-type-color",
       "label": "Color",
       "opacity": 1.0,
-      "parent": 177,
+      "parent": 181,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1/manage-new-type/new-type-color",
       "radius": 6.0,
       "rect": [
@@ -5235,7 +5435,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 178,
+      "parent": 182,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1/manage-new-type/new-type-color/label",
       "radius": 0.0,
       "rect": [
@@ -5257,7 +5457,7 @@
       "key": "new-type-number",
       "label": "Number",
       "opacity": 1.0,
-      "parent": 177,
+      "parent": 181,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1/manage-new-type/new-type-number",
       "radius": 6.0,
       "rect": [
@@ -5279,7 +5479,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 180,
+      "parent": 184,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/#1/manage-new-type/new-type-number/label",
       "radius": 0.0,
       "rect": [
@@ -5301,7 +5501,7 @@
       "key": "manage-add-variable",
       "label": "Add variable",
       "opacity": 1.0,
-      "parent": 170,
+      "parent": 174,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-add-variable",
       "radius": 8.0,
       "rect": [
@@ -5323,7 +5523,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 182,
+      "parent": 186,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/#0/manage-add-variable/label",
       "radius": 0.0,
       "rect": [
@@ -5345,7 +5545,7 @@
       "key": "manage-note-variable",
       "label": null,
       "opacity": 1.0,
-      "parent": 169,
+      "parent": 173,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-form-variable/manage-note-variable",
       "radius": 0.0,
       "rect": [
@@ -5367,7 +5567,7 @@
       "key": "manage-vars",
       "label": "Variables of appearance",
       "opacity": 1.0,
-      "parent": 167,
+      "parent": 171,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars",
       "radius": 0.0,
       "rect": [
@@ -5389,7 +5589,7 @@
       "key": "manage-var@bg",
       "label": null,
       "opacity": 1.0,
-      "parent": 185,
+      "parent": 189,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg",
       "radius": 0.0,
       "rect": [
@@ -5411,13 +5611,13 @@
       "key": "manage-var-name@bg",
       "label": null,
       "opacity": 1.0,
-      "parent": 186,
+      "parent": 190,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg/manage-var-name@bg",
       "radius": 0.0,
       "rect": [
         416.0,
         690.0,
-        278.11,
+        200.05,
         17.0
       ],
       "role": "text",
@@ -5433,11 +5633,11 @@
       "key": "manage-var-type@bg",
       "label": null,
       "opacity": 1.0,
-      "parent": 186,
+      "parent": 190,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg/manage-var-type@bg",
       "radius": 0.0,
       "rect": [
-        702.11,
+        624.05,
         690.0,
         30.59,
         17.0
@@ -5455,11 +5655,11 @@
       "key": "manage-var-uses@bg",
       "label": null,
       "opacity": 1.0,
-      "parent": 186,
+      "parent": 190,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg/manage-var-uses@bg",
       "radius": 0.0,
       "rect": [
-        740.7,
+        662.64,
         690.0,
         4.89,
         17.0
@@ -5477,11 +5677,11 @@
       "key": "manage-rename@variable@bg",
       "label": "Rename bg",
       "opacity": 1.0,
-      "parent": 186,
+      "parent": 190,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg/manage-rename@variable@bg",
       "radius": 8.0,
       "rect": [
-        753.59,
+        675.53,
         684.5,
         70.41,
         28.0
@@ -5499,17 +5699,61 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 190,
+      "parent": 194,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg/manage-rename@variable@bg/label",
       "radius": 0.0,
       "rect": [
-        765.59,
+        687.53,
         690.0,
         46.41,
         17.0
       ],
       "role": "text",
       "text": "Rename"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "manage-remove@variable@bg",
+      "label": "Remove bg",
+      "opacity": 1.0,
+      "parent": 190,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg/manage-remove@variable@bg",
+      "radius": 8.0,
+      "rect": [
+        753.94,
+        684.5,
+        70.06,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 196,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@bg/manage-remove@variable@bg/label",
+      "radius": 0.0,
+      "rect": [
+        765.94,
+        690.0,
+        46.06,
+        17.0
+      ],
+      "role": "text",
+      "text": "Remove"
     },
     {
       "border": null,
@@ -5521,7 +5765,7 @@
       "key": "manage-var@ink",
       "label": null,
       "opacity": 1.0,
-      "parent": 185,
+      "parent": 189,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink",
       "radius": 0.0,
       "rect": [
@@ -5543,13 +5787,13 @@
       "key": "manage-var-name@ink",
       "label": null,
       "opacity": 1.0,
-      "parent": 192,
+      "parent": 198,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink/manage-var-name@ink",
       "radius": 0.0,
       "rect": [
         416.0,
         726.0,
-        275.42,
+        197.36,
         17.0
       ],
       "role": "text",
@@ -5565,11 +5809,11 @@
       "key": "manage-var-type@ink",
       "label": null,
       "opacity": 1.0,
-      "parent": 192,
+      "parent": 198,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink/manage-var-type@ink",
       "radius": 0.0,
       "rect": [
-        699.42,
+        621.36,
         726.0,
         30.59,
         17.0
@@ -5587,11 +5831,11 @@
       "key": "manage-var-uses@ink",
       "label": null,
       "opacity": 1.0,
-      "parent": 192,
+      "parent": 198,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink/manage-var-uses@ink",
       "radius": 0.0,
       "rect": [
-        738.02,
+        659.95,
         726.0,
         7.58,
         17.0
@@ -5609,11 +5853,11 @@
       "key": "manage-rename@variable@ink",
       "label": "Rename ink",
       "opacity": 1.0,
-      "parent": 192,
+      "parent": 198,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink/manage-rename@variable@ink",
       "radius": 8.0,
       "rect": [
-        753.59,
+        675.53,
         720.5,
         70.41,
         28.0
@@ -5631,17 +5875,61 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 196,
+      "parent": 202,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink/manage-rename@variable@ink/label",
       "radius": 0.0,
       "rect": [
-        765.59,
+        687.53,
         726.0,
         46.41,
         17.0
       ],
       "role": "text",
       "text": "Rename"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "manage-remove@variable@ink",
+      "label": "Remove ink",
+      "opacity": 1.0,
+      "parent": 198,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink/manage-remove@variable@ink",
+      "radius": 8.0,
+      "rect": [
+        753.94,
+        720.5,
+        70.06,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 204,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@ink/manage-remove@variable@ink/label",
+      "radius": 0.0,
+      "rect": [
+        765.94,
+        726.0,
+        46.06,
+        17.0
+      ],
+      "role": "text",
+      "text": "Remove"
     },
     {
       "border": null,
@@ -5653,7 +5941,7 @@
       "key": "manage-var@accent",
       "label": null,
       "opacity": 1.0,
-      "parent": 185,
+      "parent": 189,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent",
       "radius": 0.0,
       "rect": [
@@ -5675,13 +5963,13 @@
       "key": "manage-var-name@accent",
       "label": null,
       "opacity": 1.0,
-      "parent": 198,
+      "parent": 206,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent/manage-var-name@accent",
       "radius": 0.0,
       "rect": [
         416.0,
         762.0,
-        275.42,
+        197.36,
         17.0
       ],
       "role": "text",
@@ -5697,11 +5985,11 @@
       "key": "manage-var-type@accent",
       "label": null,
       "opacity": 1.0,
-      "parent": 198,
+      "parent": 206,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent/manage-var-type@accent",
       "radius": 0.0,
       "rect": [
-        699.42,
+        621.36,
         762.0,
         30.59,
         17.0
@@ -5719,11 +6007,11 @@
       "key": "manage-var-uses@accent",
       "label": null,
       "opacity": 1.0,
-      "parent": 198,
+      "parent": 206,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent/manage-var-uses@accent",
       "radius": 0.0,
       "rect": [
-        738.02,
+        659.95,
         762.0,
         7.58,
         17.0
@@ -5741,11 +6029,11 @@
       "key": "manage-rename@variable@accent",
       "label": "Rename accent",
       "opacity": 1.0,
-      "parent": 198,
+      "parent": 206,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent/manage-rename@variable@accent",
       "radius": 8.0,
       "rect": [
-        753.59,
+        675.53,
         756.5,
         70.41,
         28.0
@@ -5763,17 +6051,61 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 202,
+      "parent": 210,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent/manage-rename@variable@accent/label",
       "radius": 0.0,
       "rect": [
-        765.59,
+        687.53,
         762.0,
         46.41,
         17.0
       ],
       "role": "text",
       "text": "Rename"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "manage-remove@variable@accent",
+      "label": "Remove accent",
+      "opacity": 1.0,
+      "parent": 206,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent/manage-remove@variable@accent",
+      "radius": 8.0,
+      "rect": [
+        753.94,
+        756.5,
+        70.06,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 212,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@accent/manage-remove@variable@accent/label",
+      "radius": 0.0,
+      "rect": [
+        765.94,
+        762.0,
+        46.06,
+        17.0
+      ],
+      "role": "text",
+      "text": "Remove"
     },
     {
       "border": null,
@@ -5785,7 +6117,7 @@
       "key": "manage-var@round",
       "label": null,
       "opacity": 1.0,
-      "parent": 185,
+      "parent": 189,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round",
       "radius": 0.0,
       "rect": [
@@ -5807,13 +6139,13 @@
       "key": "manage-var-name@round",
       "label": null,
       "opacity": 1.0,
-      "parent": 204,
+      "parent": 214,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round/manage-var-name@round",
       "radius": 0.0,
       "rect": [
         416.0,
         798.0,
-        260.5,
+        182.44,
         17.0
       ],
       "role": "text",
@@ -5829,11 +6161,11 @@
       "key": "manage-var-type@round",
       "label": null,
       "opacity": 1.0,
-      "parent": 204,
+      "parent": 214,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round/manage-var-type@round",
       "radius": 0.0,
       "rect": [
-        684.5,
+        606.44,
         798.0,
         45.52,
         17.0
@@ -5851,11 +6183,11 @@
       "key": "manage-var-uses@round",
       "label": null,
       "opacity": 1.0,
-      "parent": 204,
+      "parent": 214,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round/manage-var-uses@round",
       "radius": 0.0,
       "rect": [
-        738.02,
+        659.95,
         798.0,
         7.58,
         17.0
@@ -5873,11 +6205,11 @@
       "key": "manage-rename@variable@round",
       "label": "Rename round",
       "opacity": 1.0,
-      "parent": 204,
+      "parent": 214,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round/manage-rename@variable@round",
       "radius": 8.0,
       "rect": [
-        753.59,
+        675.53,
         792.5,
         70.41,
         28.0
@@ -5895,17 +6227,61 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 208,
+      "parent": 218,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round/manage-rename@variable@round/label",
       "radius": 0.0,
       "rect": [
-        765.59,
+        687.53,
         798.0,
         46.41,
         17.0
       ],
       "role": "text",
       "text": "Rename"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "manage-remove@variable@round",
+      "label": "Remove round",
+      "opacity": 1.0,
+      "parent": 214,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round/manage-remove@variable@round",
+      "radius": 8.0,
+      "rect": [
+        753.94,
+        792.5,
+        70.06,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 220,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@round/manage-remove@variable@round/label",
+      "radius": 0.0,
+      "rect": [
+        765.94,
+        798.0,
+        46.06,
+        17.0
+      ],
+      "role": "text",
+      "text": "Remove"
     },
     {
       "border": null,
@@ -5917,7 +6293,7 @@
       "key": "manage-var@fade",
       "label": null,
       "opacity": 1.0,
-      "parent": 185,
+      "parent": 189,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade",
       "radius": 0.0,
       "rect": [
@@ -5939,13 +6315,13 @@
       "key": "manage-var-name@fade",
       "label": null,
       "opacity": 1.0,
-      "parent": 210,
+      "parent": 222,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade/manage-var-name@fade",
       "radius": 0.0,
       "rect": [
         416.0,
         834.0,
-        260.5,
+        182.44,
         17.0
       ],
       "role": "text",
@@ -5961,11 +6337,11 @@
       "key": "manage-var-type@fade",
       "label": null,
       "opacity": 1.0,
-      "parent": 210,
+      "parent": 222,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade/manage-var-type@fade",
       "radius": 0.0,
       "rect": [
-        684.5,
+        606.44,
         834.0,
         45.52,
         17.0
@@ -5983,11 +6359,11 @@
       "key": "manage-var-uses@fade",
       "label": null,
       "opacity": 1.0,
-      "parent": 210,
+      "parent": 222,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade/manage-var-uses@fade",
       "radius": 0.0,
       "rect": [
-        738.02,
+        659.95,
         834.0,
         7.58,
         17.0
@@ -6005,11 +6381,11 @@
       "key": "manage-rename@variable@fade",
       "label": "Rename fade",
       "opacity": 1.0,
-      "parent": 210,
+      "parent": 222,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade/manage-rename@variable@fade",
       "radius": 8.0,
       "rect": [
-        753.59,
+        675.53,
         828.5,
         70.41,
         28.0
@@ -6027,17 +6403,61 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 214,
+      "parent": 226,
       "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade/manage-rename@variable@fade/label",
       "radius": 0.0,
       "rect": [
-        765.59,
+        687.53,
         834.0,
         46.41,
         17.0
       ],
       "role": "text",
       "text": "Rename"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "manage-remove@variable@fade",
+      "label": "Remove fade",
+      "opacity": 1.0,
+      "parent": 222,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade/manage-remove@variable@fade",
+      "radius": 8.0,
+      "rect": [
+        753.94,
+        828.5,
+        70.06,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 228,
+      "path": "kit-root/manage-dialog-layer/manage-dialog-dialog/body/manage/#0/manage-detail-pane/manage-detail@c1/manage-variables@c1/manage-vars/manage-var@fade/manage-remove@variable@fade/label",
+      "radius": 0.0,
+      "rect": [
+        765.94,
+        834.0,
+        46.06,
+        17.0
+      ],
+      "role": "text",
+      "text": "Remove"
     }
   ],
   "format": "meldframe-kit/1",

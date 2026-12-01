@@ -67,7 +67,8 @@ fn no_word_of_a_table_of_words_is_a_term_the_glossary_avoids() {
         }
         all.push(variables_ui_rune::name_warning(kind, NameWarning::Same));
     }
-    // The rename's hints and what changed under the field.
+    // The rename's hints, what changed under the field, the question before every kind of removal.
+    use meldframe_app::{ManageTarget, Removal};
     for kind in [
         VariableEntity::Collection,
         VariableEntity::Mode,
@@ -77,8 +78,29 @@ fn no_word_of_a_table_of_words_is_a_term_the_glossary_avoids() {
         all.push(variables_ui_rune::rename_hint(kind, false));
     }
     all.extend(variables_ui_rune::moved_words("a", "b"));
+    let target = |n: usize| match n {
+        0 => ManageTarget::Collection { id: "c".into() },
+        1 => ManageTarget::Mode {
+            collection: "c".into(),
+            id: "m".into(),
+        },
+        _ => ManageTarget::Variable { id: "v".into() },
+    };
+    for n in 0..3 {
+        for (detach, uses) in [(false, 0), (true, 1), (true, 2)] {
+            let r = Removal {
+                target: target(n),
+                name: "x".into(),
+                detach,
+                uses,
+                variables: 2,
+            };
+            let w = variables_ui_rune::removal_words(&r);
+            all.extend([w.text, w.confirm.to_owned()]);
+        }
+    }
     all.push(variables_ui_rune::NAME_RULE_WORDS.to_owned());
     all.push(variables_ui_rune::summary(&panel.collections[0], &panel));
-    assert!(all.len() >= 34, "{all:?}");
+    assert!(all.len() >= 52, "{all:?}");
     assert_none_avoided(all.iter().map(String::as_str), &[]);
 }
