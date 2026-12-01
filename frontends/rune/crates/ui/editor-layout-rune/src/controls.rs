@@ -1,11 +1,12 @@
-//! What the cards, the tool bar and the headers press: the buttons of `meldframe-ui-rune` as they are on `develop`, given
-//! the focus ring of the design and a pressed state where the control toggles. No control is written here. The tool bar of the
-//! design has 36 point icon buttons with a tooltip, tabs and menus; those are kit controls that are not in
-//! `meldframe-ui-rune` yet, so each place that waits for one says so, and swapping one in is a change of the call here.
+//! What the cards, the tool bar and the headers press: the text button of `meldframe-ui-rune` (`controls::Button`, on `rune-kit`:
+//! its six states, its focus ring from the table, its name and role), small (28 points high), and a toggle where the control
+//! is on or off. No control is written here. The tool bar of the design has 36 point icon buttons with a tooltip, tabs and menus:
+//! the icon button exists in the kit, but it draws a glyph and the kit has no icon set to draw the tools with, and the tabs and
+//! the menus are not in the kit yet, so each place that waits for one says so.
 
 use meldframe_app::Action;
-use meldframe_ui_rune::bound::{Colour, Theme, colour, stroke};
-use meldframe_ui_rune::button;
+use meldframe_ui_rune::bound::{Theme, kit};
+use meldframe_ui_rune::controls::{Button, Size};
 use rune::El;
 use std::rc::Rc;
 
@@ -13,16 +14,7 @@ use std::rc::Rc;
 /// and holds no rule (U2).
 pub type Send<S> = Rc<dyn Fn(&mut S, Action)>;
 
-/// The ring a keyboard focus draws around a control: the focus stroke at its offset in the selection colour.
-pub(crate) fn ring(control: El, theme: Theme) -> El {
-    control.focus_ring(
-        stroke::FOCUS,
-        stroke::FOCUS_OFFSET,
-        colour(theme, Colour::Selection),
-    )
-}
-
-/// A button that sends `action` when pressed (and does nothing when it cannot be used).
+/// A button that sends `action` when pressed (and does nothing when it cannot be used). Space and Return both press it.
 pub(crate) fn pressing<S: 'static>(
     send: &Send<S>,
     theme: Theme,
@@ -32,15 +24,14 @@ pub(crate) fn pressing<S: 'static>(
     action: Action,
 ) -> El {
     let send = Rc::clone(send);
-    ring(
-        button(key, label, enabled, move |s: &mut S| {
-            send(s, action.clone())
-        }),
-        theme,
-    )
+    Button::new(key, label)
+        .size(Size::Small)
+        .disabled(!enabled)
+        .on_press(move |s: &mut S| send(s, action.clone()))
+        .build(&kit(theme))
 }
 
-/// A button that is pressed in while `on`: told by the accessibility tree and by the selected fill.
+/// A button that is pressed in while `on`: told by the accessibility tree (`aria-pressed`) and by the chip colours.
 pub(crate) fn toggle<S: 'static>(
     send: &Send<S>,
     theme: Theme,
@@ -49,10 +40,10 @@ pub(crate) fn toggle<S: 'static>(
     on: bool,
     action: Action,
 ) -> El {
-    let b = pressing(send, theme, key, label, true, action).checked(on);
-    if on {
-        b.fill(colour(theme, Colour::ControlSelected))
-    } else {
-        b
-    }
+    let send = Rc::clone(send);
+    Button::new(key, label)
+        .size(Size::Small)
+        .toggle(on)
+        .on_press(move |s: &mut S| send(s, action.clone()))
+        .build(&kit(theme))
 }
