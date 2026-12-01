@@ -447,3 +447,31 @@ fn a_key_the_app_layer_refused_is_not_answered_so_the_window_does_not_consume_it
         "an arrow the file refuses moves nothing and is not answered"
     );
 }
+
+#[test]
+fn the_primary_modifier_alone_is_command_on_a_mac_and_control_elsewhere() {
+    use meldframe_desktop::keys::modifiers;
+    // Rune reports the primary modifier as `cmd`, with `ctrl` or `logo` beside it where the platform sets them; the app layer must
+    // read `cmd` by itself too (a platform or a runtime that sets only that one).
+    let only = Mods {
+        cmd: true,
+        ..Mods::default()
+    };
+    let mac = modifiers(only, true);
+    assert_eq!(
+        (mac.meta, mac.ctrl),
+        (true, false),
+        "a Mac: Command is meta"
+    );
+    let other = modifiers(only, false);
+    assert_eq!(
+        (other.meta, other.ctrl),
+        (false, true),
+        "elsewhere: it is Control"
+    );
+    // And no modifier is not the command key on either.
+    for on_a_mac in [true, false] {
+        let none = modifiers(Mods::default(), on_a_mac);
+        assert_eq!((none.meta, none.ctrl), (false, false));
+    }
+}
