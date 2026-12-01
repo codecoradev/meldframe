@@ -20,7 +20,7 @@
       "text": null
     },
     {
-      "fill": "#1c1d20ff",
+      "fill": "#1e1e21ff",
       "focusable": false,
       "key": "bar",
       "label": null,
@@ -39,7 +39,7 @@
       "text": null
     },
     {
-      "fill": "#ffffff0d",
+      "fill": "#2e2e34ff",
       "focusable": true,
       "key": "move",
       "label": "Move",
@@ -68,20 +68,20 @@
       "radius": 0.0,
       "rect": [
         32.16,
-        12.5,
+        11.5,
         31.69,
-        15.0
+        17.0
       ],
       "role": "text",
       "scale": 1.0,
       "text": "Move"
     },
     {
-      "fill": "#ffffff0d",
+      "fill": "#2e2e34ff",
       "focusable": false,
       "key": "undo",
       "label": "Undo",
-      "opacity": 0.4,
+      "opacity": 0.5,
       "parent": 1,
       "path": "#0/bar/undo",
       "radius": 6.0,
@@ -100,15 +100,15 @@
       "focusable": false,
       "key": null,
       "label": null,
-      "opacity": 0.4,
+      "opacity": 0.5,
       "parent": 4,
       "path": "#0/bar/undo/#0",
       "radius": 0.0,
       "rect": [
         112.61,
-        12.5,
+        11.5,
         30.78,
-        15.0
+        17.0
       ],
       "role": "text",
       "scale": 1.0,
@@ -125,16 +125,16 @@
       "radius": 0.0,
       "rect": [
         172.0,
-        12.5,
+        11.5,
         160.0,
-        15.0
+        17.0
       ],
       "role": "text",
       "scale": 1.0,
       "text": "Connected"
     },
     {
-      "fill": "#121314ff",
+      "fill": "#161618ff",
       "focusable": false,
       "key": "canvas-host",
       "label": "Canvas",
@@ -229,7 +229,7 @@
       "text": null
     },
     {
-      "fill": "#fafafaff",
+      "fill": "#ffffffff",
       "focusable": false,
       "key": "handle-nw",
       "label": null,
@@ -248,7 +248,7 @@
       "text": null
     },
     {
-      "fill": "#fafafaff",
+      "fill": "#ffffffff",
       "focusable": false,
       "key": "handle-n",
       "label": null,
@@ -267,7 +267,7 @@
       "text": null
     },
     {
-      "fill": "#fafafaff",
+      "fill": "#ffffffff",
       "focusable": false,
       "key": "handle-ne",
       "label": null,
@@ -286,7 +286,7 @@
       "text": null
     },
     {
-      "fill": "#fafafaff",
+      "fill": "#ffffffff",
       "focusable": false,
       "key": "handle-e",
       "label": null,
@@ -305,7 +305,7 @@
       "text": null
     },
     {
-      "fill": "#fafafaff",
+      "fill": "#ffffffff",
       "focusable": false,
       "key": "handle-se",
       "label": null,
@@ -324,7 +324,7 @@
       "text": null
     },
     {
-      "fill": "#fafafaff",
+      "fill": "#ffffffff",
       "focusable": false,
       "key": "handle-s",
       "label": null,
@@ -343,7 +343,7 @@
       "text": null
     },
     {
-      "fill": "#fafafaff",
+      "fill": "#ffffffff",
       "focusable": false,
       "key": "handle-sw",
       "label": null,
@@ -362,7 +362,7 @@
       "text": null
     },
     {
-      "fill": "#fafafaff",
+      "fill": "#ffffffff",
       "focusable": false,
       "key": "handle-w",
       "label": null,

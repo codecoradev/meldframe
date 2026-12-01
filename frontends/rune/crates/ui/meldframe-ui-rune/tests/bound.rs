@@ -35,10 +35,9 @@ fn every_translucent_role_binds_to_its_colour_or_its_shadow() {
             if value.contains("px") {
                 let shadow = bound::shadow(theme, *role)
                     .unwrap_or_else(|| panic!("{what} is a shadow: {value}"));
-                assert_eq!(
-                    bound::effect(theme, *role),
-                    rune::Color::TRANSPARENT,
-                    "{what} has no colour of its own"
+                assert!(
+                    bound::try_effect(theme, *role).is_err(),
+                    "{what} has no colour of its own, and says so instead of drawing transparent"
                 );
                 let (x, rest) = value.split_once(' ').expect("x");
                 let (y, rest) = rest.split_once(' ').expect("y");
@@ -146,4 +145,59 @@ fn the_scales_a_control_reads_are_the_table_itself() {
     ] {
         assert_eq!(a, b);
     }
+}
+
+#[test]
+fn a_malformed_value_is_an_error_that_names_it_and_never_a_transparent_colour() {
+    // Bad values are made from values of the table, so that no colour is written out here (ui-literals).
+    let canvas = Colour::Canvas.value(Theme::Dark);
+    let scrim = Effect::Scrim.value(Theme::Dark);
+    let bad = [
+        String::new(),
+        "red".to_owned(),
+        canvas[..6].to_owned(),
+        format!("{canvas}0"),
+        canvas.replace('1', "g"),
+        scrim.replace(",0.5", ""),
+        scrim.replace("0.5)", "0.5,9)"),
+        scrim.replacen('0', "256", 1),
+        scrim.replace("0.5", "1.5"),
+        scrim.replace("0.5", "-0.1"),
+        scrim.replace("0.5", "x"),
+        scrim.replacen("rgba", "rgb", 1),
+        Effect::ShadowFloat.value(Theme::Dark).to_owned(),
+    ];
+    for text in &bad {
+        let err = bound::parse(text).expect_err(text);
+        assert!(err.to_string().contains(&format!("{text:?}")), "{err}");
+    }
+    assert_eq!(bound::parse(canvas).map(rgb_hex), Ok(canvas.to_owned()));
+    for spaced in [format!(" {scrim} "), scrim.replace(',', ", ")] {
+        let c = bound::parse(&spaced).expect("spaces are fine");
+        assert_eq!((rgb_hex(c), c.a), (rgb_hex(rune::Color::BLACK), 0.5));
+    }
+}
+
+#[test]
+fn every_role_of_the_table_resolves_in_both_themes_without_a_panic() {
+    for theme in Theme::ALL {
+        for role in Colour::ALL {
+            bound::try_colour(theme, *role).unwrap_or_else(|e| panic!("{e}"));
+        }
+        for role in Effect::ALL {
+            let shadow = bound::shadow(theme, *role).is_some();
+            assert_eq!(
+                bound::try_effect(theme, *role).is_ok(),
+                !shadow,
+                "{}",
+                role.name()
+            );
+        }
+    }
+}
+
+#[test]
+#[should_panic(expected = "token colour.dark.canvas")]
+fn a_role_whose_text_does_not_parse_stops_the_view_naming_the_token() {
+    bound::resolve("colour.dark.canvas", "#12345");
 }

@@ -32,7 +32,8 @@ use meldframe_net::{Config, ConfigError, Net as NativeNet, Problem};
 #[cfg(target_arch = "wasm32")]
 use meldframe_net_web::{Problem, WebNet as Net};
 use meldframe_protocol::Node;
-use meldframe_ui_rune::{BAR_HEIGHT, button, colours, space, status_line};
+use meldframe_ui_rune::bound::{Colour, space};
+use meldframe_ui_rune::{BAR_HEIGHT, button, colour, status_line};
 use rune::{AppSpec, Cx, El, col, row};
 
 /// The size the window opens at, in points.
@@ -214,7 +215,7 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
         .center_y()
         .gap(space::S2)
         .px(space::S3)
-        .fill(colours().card)
+        .fill(colour(Colour::Surface))
         .child(button("move", "Move", can_move, |s: &mut State| {
             // The step is the app layer's rule (`Action::Nudge`): the coarse one, 10 units, to the right.
             s.act(Action::Nudge {
