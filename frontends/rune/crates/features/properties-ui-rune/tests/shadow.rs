@@ -4,7 +4,7 @@
 mod common;
 
 use common::*;
-use meldframe_app::Event;
+use meldframe_app::{Action, Event, Property};
 use meldframe_ui_rune::bound::{Colour, Theme, colour};
 use rune::Key;
 use serde_json::{Value, json};
@@ -195,5 +195,34 @@ fn tab_goes_through_a_shadow_the_colour_the_remove_button_and_the_four_numbers_t
             "prop-shadow-0-spread",
             "prop-shadow-add",
         ]
+    );
+}
+
+#[test]
+fn a_draft_in_a_shadow_that_is_removed_does_not_come_back_in_the_shadow_that_is_added_after_it() {
+    let mut rt = window_shadowed(2, Theme::Dark);
+    let original = shown(&rt, "shadow-1-x");
+    enter(&mut rt, "shadow-1-x", "77");
+    assert_eq!(shown(&rt, "shadow-1-x"), "77");
+    // Another actor (or the person, from the keyboard) removes the second shadow before the draft is committed.
+    act(
+        &mut rt,
+        Action::SetProperty {
+            id: "r1".into(),
+            property: Property::RemoveShadow(1),
+        },
+    );
+    assert!(element(&rt, "prop-shadow-1").is_none());
+    act(
+        &mut rt,
+        Action::SetProperty {
+            id: "r1".into(),
+            property: Property::AddShadow {},
+        },
+    );
+    assert_eq!(
+        shown(&rt, "shadow-1-x"),
+        original,
+        "the new second shadow shows what the app layer says"
     );
 }

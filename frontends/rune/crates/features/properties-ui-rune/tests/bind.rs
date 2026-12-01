@@ -216,3 +216,29 @@ fn opening_it_with_the_keyboard_takes_the_focus_to_the_search_and_a_row_is_press
     assert_eq!(sent_json(&rt)[0]["variable"], "fade");
     assert!(!is_open(&rt));
 }
+
+#[test]
+fn text_typed_in_the_search_and_not_committed_is_forgotten_when_the_picker_closes_and_opens_again()
+{
+    let mut rt = file();
+    open_opacity(&mut rt);
+    rt.state.sent.clear();
+    enter(&mut rt, "picker-query", "fa");
+    assert_eq!(shown(&rt, "picker-query"), "fa", "the draft is on screen");
+    assert!(
+        element(&rt, "picker-row-round").is_some(),
+        "and nothing was sent: the rows are not filtered"
+    );
+    assert!(rt.state.sent.is_empty());
+    act(&mut rt, Action::ClosePicker {});
+    open_opacity(&mut rt);
+    assert_eq!(rt.state.app.state().picker.as_ref().unwrap().query, "");
+    assert_eq!(
+        shown(&rt, "picker-query"),
+        "",
+        "the field shows the app layer's query, not the draft of the picker that closed"
+    );
+    assert!(
+        element(&rt, "picker-row-fade").is_some() && element(&rt, "picker-row-round").is_some()
+    );
+}
