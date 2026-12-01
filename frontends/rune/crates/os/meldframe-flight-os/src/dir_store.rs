@@ -1,0 +1,181 @@
+//! `DirStore`: the runs of the flight recorder as directories of a few named files under one root.
+
+use std::fs::{self, DirBuilder, File, OpenOptions};
+use std::io::{self, Read, Write};
+use std::path::{Path, PathBuf};
+
+use meldframe_flight::limits::MAX_BUNDLE_FILE;
+use meldframe_flight::{
+    FileInfo, RunId, RunInfo, Store, StoreError, check_file_name, valid_file_name,
+};
+
+/// A [`Store`] over a directory: `<root>/<run>/<file>`. On Unix the directories are made `0700` and the files `0600`,
+/// because a report is the file a person may send and nobody else on the machine has a reason to read it.
+///
+/// Every name is checked before it reaches the file system ([`check_file_name`], [`RunId::parse`]), a link is never
+/// followed (a run or a file that is a link is refused or skipped, and a write replaces a file by renaming a new one
+/// over it), and an error names the operation and the kind of failure and never a path.
+#[derive(Debug, Clone)]
+pub struct DirStore {
+    root: PathBuf,
+}
+
+impl DirStore {
+    /// A store under `root`, which is created (with its parents) when it does not exist.
+    pub fn new(root: impl Into<PathBuf>) -> Result<Self, StoreError> {
+        let root = root.into();
+        builder()
+            .create(&root)
+            .map_err(|e| fail("create the directory", &e))?;
+        Ok(Self { root })
+    }
+
+    fn run_dir(&self, run: &RunId) -> Result<PathBuf, StoreError> {
+        // A `RunId` can only be made by `from_start` and `parse`, so its name is `run-` and 20 digits: no separator.
+        let dir = self.root.join(run.as_str());
+        match fs::symlink_metadata(&dir) {
+            Ok(m) if m.is_dir() => Ok(dir),
+            Ok(_) => Err(StoreError("run is not a directory".into())),
+            Err(e) => Err(fail("open the run", &e)),
+        }
+    }
+
+    fn file_path(&self, run: &RunId, name: &str) -> Result<PathBuf, StoreError> {
+        check_file_name(name)?;
+        Ok(self.run_dir(run)?.join(name))
+    }
+}
+
+fn fail(op: &str, e: &io::Error) -> StoreError {
+    StoreError(format!("{op} failed: {}", e.kind()))
+}
+
+fn builder() -> DirBuilder {
+    let mut b = DirBuilder::new();
+    b.recursive(true);
+    #[cfg(unix)]
+    std::os::unix::fs::DirBuilderExt::mode(&mut b, 0o700);
+    b
+}
+
+fn options() -> OpenOptions {
+    let mut o = OpenOptions::new();
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut o, 0o600);
+    o
+}
+
+/// True when `path` exists and is a link (to anything).
+fn is_link(path: &Path) -> bool {
+    fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_symlink())
+}
+
+impl Store for DirStore {
+    fn runs(&self) -> Result<Vec<RunInfo>, StoreError> {
+        let entries = fs::read_dir(&self.root).map_err(|e| fail("list the runs", &e))?;
+        let mut out = Vec::new();
+        for entry in entries.flatten() {
+            let Some(id) = entry.file_name().to_str().and_then(RunId::parse) else {
+                continue;
+            };
+            if !entry.file_type().is_ok_and(|t| t.is_dir()) {
+                continue;
+            }
+            let bytes = self
+                .files(&id)
+                .map_or(0, |f| f.iter().map(|i| i.bytes).sum());
+            out.push(RunInfo { id, bytes });
+        }
+        Ok(out)
+    }
+
+    fn create_run(&mut self, run: &RunId) -> Result<(), StoreError> {
+        let dir = self.root.join(run.as_str());
+        let mut b = builder();
+        b.recursive(false);
+        b.create(&dir).map_err(|e| match e.kind() {
+            io::ErrorKind::AlreadyExists => StoreError("run exists".into()),
+            _ => fail("create the run", &e),
+        })
+    }
+
+    fn write(&mut self, run: &RunId, name: &str, data: &[u8]) -> Result<(), StoreError> {
+        let path = self.file_path(run, name)?;
+        // A name with one dot more than a valid name can have, so it is never a file of the run: a write that stops
+        // half way leaves this and not a torn report, and `rename` replaces the target (a link is replaced, not followed).
+        let part = path.with_file_name(format!("{name}.part"));
+        let result = (|| {
+            let mut file = options()
+                .write(true)
+                .create(true)
+                .truncate(true)
+                .open(&part)?;
+            file.write_all(data)?;
+            file.sync_all()?;
+            fs::rename(&part, &path)
+        })();
+        result.map_err(|e| {
+            let _ = fs::remove_file(&part);
+            fail("write the file", &e)
+        })
+    }
+
+    fn append(&mut self, run: &RunId, name: &str, data: &[u8]) -> Result<(), StoreError> {
+        let path = self.file_path(run, name)?;
+        if is_link(&path) {
+            return Err(StoreError("file is a link".into()));
+        }
+        let mut file = options()
+            .append(true)
+            .create(true)
+            .open(&path)
+            .map_err(|e| fail("append to the file", &e))?;
+        file.write_all(data)
+            .map_err(|e| fail("append to the file", &e))
+    }
+
+    fn read(&self, run: &RunId, name: &str) -> Result<Vec<u8>, StoreError> {
+        let path = self.file_path(run, name)?;
+        let meta = fs::symlink_metadata(&path).map_err(|e| fail("read the file", &e))?;
+        if !meta.is_file() {
+            return Err(StoreError("file is not a regular file".into()));
+        }
+        let mut out = Vec::new();
+        let limit = MAX_BUNDLE_FILE as u64 + 1;
+        File::open(&path)
+            .and_then(|f| f.take(limit).read_to_end(&mut out))
+            .map_err(|e| fail("read the file", &e))?;
+        if out.len() as u64 >= limit {
+            return Err(StoreError("file is too large".into()));
+        }
+        Ok(out)
+    }
+
+    fn files(&self, run: &RunId) -> Result<Vec<FileInfo>, StoreError> {
+        let dir = self.run_dir(run)?;
+        let mut out = Vec::new();
+        for entry in fs::read_dir(dir)
+            .map_err(|e| fail("list the files", &e))?
+            .flatten()
+        {
+            let Some(name) = entry.file_name().to_str().map(str::to_owned) else {
+                continue;
+            };
+            let Ok(meta) = entry.metadata() else { continue };
+            // `DirEntry::metadata` does not follow a link, so a link is not a file here.
+            if meta.is_file() && valid_file_name(&name) {
+                out.push(FileInfo {
+                    name,
+                    bytes: meta.len(),
+                });
+            }
+        }
+        out.sort_by(|a, b| a.name.cmp(&b.name));
+        Ok(out)
+    }
+
+    fn delete_run(&mut self, run: &RunId) -> Result<(), StoreError> {
+        let dir = self.run_dir(run)?;
+        fs::remove_dir_all(dir).map_err(|e| fail("delete the run", &e))
+    }
+}
