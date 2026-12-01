@@ -188,12 +188,7 @@ fn known_gap_the_border_of_a_plain_box_is_under_its_children_where_the_web_canva
         return;
     }
     // A frame that cuts nothing (the child is inside it) with a blue border, 8 wide, inside; a green child over its corner.
-    let nodes = r##"[
-      {"id": "page", "type": "frame", "x": 0, "y": 0, "w": 400, "h": 300, "fill": "#ffffff", "clip": false},
-      {"id": "bf", "type": "frame", "parentId": "page", "x": 20, "y": 20, "w": 100, "h": 100, "fill": "#c8c8c8", "clip": true,
-       "border": {"width": 8, "color": "#0000ff", "position": "inside"}},
-      {"id": "bc", "type": "rect", "parentId": "bf", "x": 0, "y": 0, "w": 40, "h": 40, "fill": "#008000"}
-    ]"##;
+    let nodes = include_str!("scenes/border_order.json");
     let p = render(
         mini(nodes, Rc::new(LoadedAssets::default())),
         "border-order",
