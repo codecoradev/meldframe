@@ -6,6 +6,7 @@
 //! the forced states of the kit (`State`), so a scene needs no pointer; a state a control has no meaning for (a field is never
 //! selected) is not a scene.
 
+pub mod glossary;
 mod kind;
 mod run;
 mod scenes;
