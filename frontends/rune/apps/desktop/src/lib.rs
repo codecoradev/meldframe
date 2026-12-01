@@ -19,6 +19,7 @@
 
 #[cfg(not(target_arch = "wasm32"))]
 pub mod headless;
+pub mod keys;
 #[cfg(not(target_arch = "wasm32"))]
 mod link;
 #[cfg(target_arch = "wasm32")]
@@ -86,6 +87,8 @@ pub struct State {
     net: Option<Net>,
     notice: Option<Notice>,
     shape: SceneShape,
+    /// Whether the platform is a Mac: how a key is written for the person, and which modifier the primary one is (`keys`).
+    mac: bool,
 }
 
 impl State {
@@ -111,6 +114,7 @@ impl State {
             net: None,
             notice: None,
             shape: SceneShape::default(),
+            mac: cfg!(target_os = "macos"),
         }
     }
 
@@ -153,6 +157,21 @@ impl State {
     /// [`State::apply`] for a caller that does not ask whether the view changed.
     pub fn act(&mut self, action: Action) {
         self.apply(action);
+    }
+
+    /// Whether the platform is a Mac.
+    pub fn mac(&self) -> bool {
+        self.mac
+    }
+
+    /// Say which platform the keys are for (a test of the other one).
+    pub fn set_mac(&mut self, mac: bool) {
+        self.mac = mac;
+    }
+
+    /// Whether the element with this key is a field that takes text: it owns every key (`KeyFocus::TextField`). The shell has none yet.
+    pub(crate) fn is_field(&self, _key: &str) -> bool {
+        false
     }
 
     /// What is wrong with reaching the server, if anything.
@@ -242,7 +261,10 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
 /// `poll` (run on every frame and on every wake) hands what the network brought to the app layer. The hooks run on every
 /// host (the web runtime calls them like a window does), so one spec covers the desktop and the browser.
 pub fn spec(init: fn() -> State) -> AppSpec<State> {
-    let spec = AppSpec::new("Meldframe", WINDOW_SIZE, init, view);
+    let spec = AppSpec {
+        on_key: Some(keys::on_key),
+        ..AppSpec::new("Meldframe", WINDOW_SIZE, init, view)
+    };
     #[cfg(target_arch = "wasm32")]
     let spec = AppSpec {
         setup: Some(|state: &mut State, wake: rune::Waker| state.start_web(wake)),
