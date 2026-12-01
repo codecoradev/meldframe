@@ -99,8 +99,66 @@ fn no_word_of_a_table_of_words_is_a_term_the_glossary_avoids() {
             all.extend([w.text, w.confirm.to_owned()]);
         }
     }
+    // The Import variables dialog: what each status and each refusal says, the help, and what a file says.
+    {
+        use meldframe_app::{ImportAt, ImportReport, ImportStatus, VariablesImportResult};
+        let limits = ManageLimits::default();
+        let result = |status, code: Option<&str>, report| VariablesImportResult {
+            status,
+            code: code.map(str::to_owned),
+            at: Some(ImportAt {
+                entity: VariableEntity::Variable,
+                name: "brand".into(),
+            }),
+            bytes: 300_000,
+            limit: 262_144,
+            max_variables: 50,
+            report,
+        };
+        let report = ImportReport {
+            skipped: 2,
+            entries: vec![meldframe_app::ImportEntry {
+                kind: meldframe_app::ImportEntryKind::Skipped,
+                code: "import_skipped".into(),
+                name: "--font".into(),
+                message: "x".into(),
+            }],
+            ..ImportReport::default()
+        };
+        for r in [
+            result(ImportStatus::Imported, None, Some(report.clone())),
+            result(ImportStatus::Imported, None, None),
+            result(ImportStatus::Nothing, None, Some(report)),
+            result(ImportStatus::Nothing, None, None),
+        ] {
+            let w = variables_ui_rune::import_words(&r, &limits);
+            all.push(w.title.to_owned());
+            all.extend(w.lines);
+        }
+        for code in [
+            "empty_text",
+            "E_IMPORT_TOO_LARGE",
+            "E_DUPLICATE_ID",
+            "E_DUPLICATE_NAME",
+            "E_IMPORT_TOO_MANY",
+            "E_TOO_MANY_ENTRIES",
+            "outbox_full",
+            "E_SOMETHING_ELSE",
+        ] {
+            let w = variables_ui_rune::import_words(
+                &result(ImportStatus::Refused, Some(code), None),
+                &limits,
+            );
+            all.push(w.title.to_owned());
+            all.extend(w.lines);
+        }
+        all.extend(variables_ui_rune::import_help(50));
+        all.extend(variables_ui_rune::file_problem(5_000_000));
+        all.push(variables_ui_rune::file_read_note("colors.css", 2048));
+        all.extend(variables_ui_rune::omitted_text(3));
+    }
     all.push(variables_ui_rune::NAME_RULE_WORDS.to_owned());
     all.push(variables_ui_rune::summary(&panel.collections[0], &panel));
-    assert!(all.len() >= 52, "{all:?}");
+    assert!(all.len() >= 85, "{all:?}");
     assert_none_avoided(all.iter().map(String::as_str), &[]);
 }
