@@ -259,3 +259,125 @@ fn keys_are_made_from_the_ids_and_an_empty_label_is_named_for_what_it_is() {
     // `a` is second in the row and is found by its id, not by its place.
     assert!(element(&rt, "style-a").rect[0] > element(&rt, "style-b").rect[0]);
 }
+
+/// A segment's label may come from a file (a mode's name is up to 256 characters). `wrapping` is the form for those: the row goes on
+/// to a new line, no segment is under a hit area, and none passes the end of its line, whatever a label says.
+fn row_of(labels: &[(&str, &str)], chosen: &str, wrapping: bool, width: f32) -> Runtime<()> {
+    thread_local! {
+        static LABELS: std::cell::RefCell<Vec<(String, String)>> = const { std::cell::RefCell::new(Vec::new()) };
+        static WRAPPING: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+        static CHOSEN: std::cell::RefCell<String> = const { std::cell::RefCell::new(String::new()) };
+    }
+    fn page(_: &(), cx: &mut Cx<()>) -> El {
+        let k = meldframe_ui_rune::bound::shared_kit(Theme::Dark);
+        let segments = LABELS.with(|l| {
+            l.borrow()
+                .iter()
+                .map(|(id, shown)| Segment::new(id.clone(), shown.clone()))
+                .collect()
+        });
+        let chosen = CHOSEN.with(|c| c.borrow().clone());
+        let mut s = Segmented::new("modes", "Mode", segments, Some(&chosen));
+        if WRAPPING.get() {
+            s = s.wrapping();
+        }
+        mount(cx, &k, col().w_full().child(s.build(&k)), Vec::new())
+    }
+    LABELS.set(
+        labels
+            .iter()
+            .map(|(a, b)| ((*a).to_owned(), (*b).to_owned()))
+            .collect(),
+    );
+    WRAPPING.set(wrapping);
+    CHOSEN.set(chosen.to_owned());
+    rune::text::set_system_fonts(false);
+    let mut rt = Runtime::new((), page, (width, 400.0), Env::new(true, 1.0));
+    for _ in 0..4 {
+        rt.frame(0.0);
+    }
+    rt
+}
+
+/// The rect of the words of segment `id`.
+fn text_rect<S>(rt: &Runtime<S>, id: &str) -> [f32; 4] {
+    let key = format!("modes-{id}");
+    rt.elements()
+        .into_iter()
+        .find(|e| e.text.is_some() && e.path.contains(&key))
+        .unwrap_or_else(|| panic!("no words in {key}"))
+        .rect
+}
+
+fn rect_of<S>(rt: &Runtime<S>, id: &str) -> [f32; 4] {
+    element(rt, &format!("modes-{id}")).rect
+}
+
+#[test]
+fn a_collection_of_sixteen_modes_wraps_and_no_segment_is_narrower_or_shorter_than_24() {
+    // 16 segments on one line of 288 would each be under 18 wide. One letter each, so the label alone would make a segment about 23
+    // wide: the floor is what holds it at 24.
+    let ids: Vec<String> = ('a'..='p').map(String::from).collect();
+    let labels: Vec<(&str, &str)> = ids.iter().map(|i| (i.as_str(), i.as_str())).collect();
+    let rt = row_of(&labels, "a", true, 288.0);
+    let mut lines = std::collections::BTreeSet::new();
+    for id in &ids {
+        let [x, y, w, h] = rect_of(&rt, id);
+        assert!(
+            w >= size::CONTROL_SM && h >= size::CONTROL_SM,
+            "{id}: {w} x {h}"
+        );
+        assert!(x + w <= 288.0 + 0.5, "{id} is inside the line: {x} {w}");
+        lines.insert((y * 10.0) as i32);
+    }
+    assert!(lines.len() > 1, "the row wrapped: {lines:?}");
+    // The same sixteen without `wrapping` stay on one line and are narrower than a hit area: the form is why the control has it.
+    let rt = row_of(&labels, "a", false, 288.0);
+    assert!(rect_of(&rt, "p")[2] < size::CONTROL_SM);
+}
+
+#[test]
+fn a_label_of_256_characters_makes_no_segment_wider_than_the_line_in_either_form() {
+    let long = "w".repeat(256);
+    for wrapping in [false, true] {
+        let rt = row_of(
+            &[("a", "A"), ("b", &long), ("c", "C")],
+            "a",
+            wrapping,
+            288.0,
+        );
+        for id in ["a", "b", "c"] {
+            let [x, _, w, h] = rect_of(&rt, id);
+            assert!(
+                x + w <= 288.0 + 0.5,
+                "wrapping {wrapping}, {id}: {w} wide from {x}"
+            );
+            assert!(h >= size::CONTROL_SM, "wrapping {wrapping}, {id}: {h} high");
+            // The words are inside their segment: a label that is not cut is as wide as its text and is drawn over the others.
+            let [tx, _, tw, _] = text_rect(&rt, id);
+            assert!(
+                tx >= x - 0.5 && tx + tw <= x + w + 0.5,
+                "wrapping {wrapping}, {id}: the text {tx} {tw} is in the segment {x} {w}"
+            );
+            if wrapping {
+                assert!(w >= size::CONTROL_SM, "{id}: {w} wide");
+                if id == "b" {
+                    // The cut label is as wide as the segment allows: a step of space is left at each end.
+                    let step = meldframe_ui_rune::bound::space::S2;
+                    assert!(tw <= w - 2.0 * step + 0.5, "{tw} in {w}");
+                    assert!(tx >= x + step - 0.5, "{tx} from {x}");
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn a_segment_keeps_its_key_and_its_choice_when_another_is_added_before_it() {
+    let before = row_of(&[("b", "B"), ("c", "C")], "c", true, 288.0);
+    let after = row_of(&[("a", "A"), ("b", "B"), ("c", "C")], "c", true, 288.0);
+    let (b, a) = (element(&before, "modes-c"), element(&after, "modes-c"));
+    assert_eq!(a.key, b.key);
+    assert_eq!(a.fill.hex(), b.fill.hex(), "c is chosen in both");
+    assert_ne!(element(&after, "modes-a").fill.hex(), a.fill.hex());
+}
