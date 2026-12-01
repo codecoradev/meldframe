@@ -26,7 +26,7 @@ pub fn runtime(g: Gallery) -> Runtime<Gallery> {
 /// `description`, `text`, `rect` as x, y, width and height in points, `fill`, `border` and `ink` as hex or null, `radius`,
 /// `opacity`, `focusable`, `inert`, `parent`), the keys sorted and the numbers rounded to hundredths. The accessibility tree
 /// is the `a11y` list: role, name, description, whether it is disabled and its checked state.
-pub fn dump(rt: &Runtime<Gallery>) -> Value {
+pub fn dump<S: 'static>(rt: &Runtime<S>) -> Value {
     let round = |v: f32| (f64::from(v) * 100.0).round() / 100.0;
     let elements: Vec<Value> = rt
         .elements()

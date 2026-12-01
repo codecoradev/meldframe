@@ -139,3 +139,39 @@ pub fn tab_to(rt: &mut Rt, to: &str) {
     }
     panic!("Tab never reached {to}: {:?}", focused(rt));
 }
+
+/// The golden `name` of this crate's `tests/golden`: the tree of the window as `meldframe-kit/1` JSON, byte for byte.
+/// `MELDFRAME_UPDATE_GOLDEN=1` writes the file instead.
+#[track_caller]
+pub fn golden(name: &str, rt: &Rt) {
+    let mut text =
+        serde_json::to_string_pretty(&meldframe_ui_rune::gallery::dump(rt)).expect("json");
+    text.push('\n');
+    let file = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/golden")
+        .join(format!("{name}.json"));
+    if std::env::var_os("MELDFRAME_UPDATE_GOLDEN").is_some() {
+        std::fs::write(&file, &text).expect("the golden is written");
+        return;
+    }
+    let want = std::fs::read_to_string(&file).unwrap_or_else(|e| {
+        panic!(
+            "{}: {e}; MELDFRAME_UPDATE_GOLDEN=1 writes it",
+            file.display()
+        )
+    });
+    assert!(
+        want == text,
+        "{name} differs from its golden; MELDFRAME_UPDATE_GOLDEN=1 writes it, and the diff says what changed"
+    );
+}
+
+/// Every text, label and description of the window and of its accessibility tree, to ask whether a character is anywhere in them.
+pub fn all_text(rt: &Rt) -> Vec<String> {
+    let mut out = Vec::new();
+    for e in rt.elements() {
+        out.extend([e.text, e.label, e.description].into_iter().flatten());
+    }
+    out.push(rt.accessibility_json().to_string());
+    out
+}

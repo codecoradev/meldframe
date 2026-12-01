@@ -8,10 +8,10 @@
 //! enter the app layer (rule U9: the note by `meldframe-activity`'s `Note`, which refuses a hidden character, and the actor by the
 //! strict profile), so nothing here cleans a text and a row is drawn from the rows alone.
 //!
-//! This branch draws the lanes and their batches; the checkpoints, the question before a Revert or a Restore, and the status line come
-//! in the next ones.
+//! This branch adds the checkpoints; the question before a Revert or a Restore and the status line come in the next ones.
 
 mod batch;
+mod checkpoints;
 mod lane;
 mod ui;
 mod words;
@@ -22,6 +22,7 @@ pub use words::*;
 
 use meldframe_app_model::{Action, ActivityState, Checkpoint, CheckpointsStatus, Confirm};
 use meldframe_ui_rune::bound::{self, Colour, Theme, colour, space};
+use meldframe_ui_rune::controls::Badge;
 use rune::{El, col, row, text};
 use std::rc::Rc;
 
@@ -30,17 +31,34 @@ use std::rc::Rc;
 pub struct Props<'a> {
     pub theme: Theme,
     pub activity: &'a ActivityState,
-    /// The checkpoints, newest first, with `can_create` and `status`: drawn from the next branch on.
     pub checkpoints: &'a [Checkpoint],
     pub can_create: bool,
     pub status: CheckpointsStatus,
     /// The actor of this window: its lane is called You.
     pub own: &'a str,
-    /// The question being asked, or none: drawn from the branch after the next.
+    /// The question being asked, or none: drawn from the next branch on.
     pub confirm: Option<&'a Confirm>,
     pub ui: &'a PanelUi,
     /// The zone the clock is written in, minutes east of UTC.
     pub utc_offset_min: i32,
+}
+
+/// The count on the Activity tab of the right card: unknown (drawn `?`) while the app layer has not been told, never nothing or zero,
+/// else the number (zero draws nothing, as the tab does).
+pub fn tab_badge(unreviewed: Option<u32>) -> Badge {
+    match unreviewed {
+        None => Badge::Unknown,
+        Some(n) => Badge::Count(n),
+    }
+}
+
+/// What the badge counts, which follows the number in the tab's name for a reader who does not see its colour.
+pub fn tab_badge_label(unreviewed: Option<u32>) -> &'static str {
+    if unreviewed == Some(1) {
+        "batch to review"
+    } else {
+        "batches to review"
+    }
 }
 
 /// A heading of a section.
@@ -108,4 +126,6 @@ pub fn panel<S: 'static>(props: Props<'_>, send: impl Fn(&mut S, Out) + 'static)
         .gap(space::S2)
         .child(section(theme, "recent-title", "Recent work"))
         .child(recent)
+        .child(section(theme, "checkpoints-title", "Checkpoints"))
+        .child(checkpoints::list(theme, &k, &send, props.checkpoints))
 }
