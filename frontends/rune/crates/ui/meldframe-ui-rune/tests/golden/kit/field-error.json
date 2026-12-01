@@ -1,0 +1,2751 @@
+{
+  "control": "field-error",
+  "themes": {
+    "dark": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    80.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            40.0,
+                            236.0,
+                            32.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus",
+                                "set-value",
+                                "replace-selected-text",
+                                "set-text-selection"
+                              ],
+                              "bounds": [
+                                28.0,
+                                47.5,
+                                224.0,
+                                17.0
+                              ],
+                              "description": "Enter a number from 1 to 4096",
+                              "key": "input",
+                              "name": "Width",
+                              "role": "text-input",
+                              "selection": [
+                                1,
+                                3,
+                                1,
+                                3
+                              ],
+                              "states": [
+                                "invalid"
+                              ],
+                              "value": "240"
+                            }
+                          ],
+                          "key": "value",
+                          "role": "group"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        80.0,
+                        248.0,
+                        16.0
+                      ],
+                      "key": "error",
+                      "name": "Enter a number from 1 to 4096",
+                      "role": "label",
+                      "states": [
+                        "live-assertive"
+                      ]
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "Width",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              33.97,
+              16.0
+            ],
+            "role": "text",
+            "text": "Width"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2a1f1fff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              32.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "value",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/value",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              40.0,
+              236.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "Enter a number from 1 to 4096",
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#fca5a5ff",
+            "key": "input",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              47.5,
+              224.0,
+              17.0
+            ],
+            "role": "textbox",
+            "text": "240"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#fca5a5ff",
+            "key": "error",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/error",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              80.0,
+              248.0,
+              16.0
+            ],
+            "role": "text",
+            "text": "Enter a number from 1 to 4096"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    80.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            40.0,
+                            236.0,
+                            32.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                28.0,
+                                47.5,
+                                224.0,
+                                17.0
+                              ],
+                              "description": "Enter a number from 1 to 4096",
+                              "key": "input",
+                              "name": "Width",
+                              "role": "text-input",
+                              "selection": [
+                                1,
+                                3,
+                                1,
+                                3
+                              ],
+                              "states": [
+                                "disabled",
+                                "read-only",
+                                "invalid"
+                              ],
+                              "value": "240"
+                            }
+                          ],
+                          "key": "value",
+                          "role": "group"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        80.0,
+                        248.0,
+                        16.0
+                      ],
+                      "key": "error",
+                      "name": "Enter a number from 1 to 4096",
+                      "role": "label",
+                      "states": [
+                        "live-assertive"
+                      ]
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "Width",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              33.97,
+              16.0
+            ],
+            "role": "text",
+            "text": "Width"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2a1f1fff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              32.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "value",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/value",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              40.0,
+              236.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "Enter a number from 1 to 4096",
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "input",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              47.5,
+              224.0,
+              17.0
+            ],
+            "role": "textbox",
+            "text": "240"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#fca5a5ff",
+            "key": "error",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/error",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              80.0,
+              248.0,
+              16.0
+            ],
+            "role": "text",
+            "text": "Enter a number from 1 to 4096"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    80.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            40.0,
+                            236.0,
+                            32.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus",
+                                "set-value",
+                                "replace-selected-text",
+                                "set-text-selection"
+                              ],
+                              "bounds": [
+                                28.0,
+                                47.5,
+                                224.0,
+                                17.0
+                              ],
+                              "description": "Enter a number from 1 to 4096",
+                              "key": "input",
+                              "name": "Width",
+                              "role": "text-input",
+                              "selection": [
+                                1,
+                                3,
+                                1,
+                                3
+                              ],
+                              "states": [
+                                "invalid"
+                              ],
+                              "value": "240"
+                            }
+                          ],
+                          "key": "value",
+                          "role": "group"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        80.0,
+                        248.0,
+                        16.0
+                      ],
+                      "key": "error",
+                      "name": "Enter a number from 1 to 4096",
+                      "role": "label",
+                      "states": [
+                        "live-assertive"
+                      ]
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "Width",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              33.97,
+              16.0
+            ],
+            "role": "text",
+            "text": "Width"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2a1f1fff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              32.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "value",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/value",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              40.0,
+              236.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "Enter a number from 1 to 4096",
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#fca5a5ff",
+            "key": "input",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              47.5,
+              224.0,
+              17.0
+            ],
+            "role": "textbox",
+            "text": "240"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#fca5a5ff",
+            "key": "error",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/error",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              80.0,
+              248.0,
+              16.0
+            ],
+            "role": "text",
+            "text": "Enter a number from 1 to 4096"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    80.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            40.0,
+                            236.0,
+                            32.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus",
+                                "set-value",
+                                "replace-selected-text",
+                                "set-text-selection"
+                              ],
+                              "bounds": [
+                                28.0,
+                                47.5,
+                                224.0,
+                                17.0
+                              ],
+                              "description": "Enter a number from 1 to 4096",
+                              "key": "input",
+                              "name": "Width",
+                              "role": "text-input",
+                              "selection": [
+                                1,
+                                3,
+                                1,
+                                3
+                              ],
+                              "states": [
+                                "invalid"
+                              ],
+                              "value": "240"
+                            }
+                          ],
+                          "key": "value",
+                          "role": "group"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        80.0,
+                        248.0,
+                        16.0
+                      ],
+                      "key": "error",
+                      "name": "Enter a number from 1 to 4096",
+                      "role": "label",
+                      "states": [
+                        "live-assertive"
+                      ]
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "Width",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              33.97,
+              16.0
+            ],
+            "role": "text",
+            "text": "Width"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2a1f1fff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              32.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "value",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/value",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              40.0,
+              236.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "Enter a number from 1 to 4096",
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#fca5a5ff",
+            "key": "input",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              47.5,
+              224.0,
+              17.0
+            ],
+            "role": "textbox",
+            "text": "240"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#fca5a5ff",
+            "key": "error",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/error",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              80.0,
+              248.0,
+              16.0
+            ],
+            "role": "text",
+            "text": "Enter a number from 1 to 4096"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      }
+    },
+    "light": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    80.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            40.0,
+                            236.0,
+                            32.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus",
+                                "set-value",
+                                "replace-selected-text",
+                                "set-text-selection"
+                              ],
+                              "bounds": [
+                                28.0,
+                                47.5,
+                                224.0,
+                                17.0
+                              ],
+                              "description": "Enter a number from 1 to 4096",
+                              "key": "input",
+                              "name": "Width",
+                              "role": "text-input",
+                              "selection": [
+                                1,
+                                3,
+                                1,
+                                3
+                              ],
+                              "states": [
+                                "invalid"
+                              ],
+                              "value": "240"
+                            }
+                          ],
+                          "key": "value",
+                          "role": "group"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        80.0,
+                        248.0,
+                        16.0
+                      ],
+                      "key": "error",
+                      "name": "Enter a number from 1 to 4096",
+                      "role": "label",
+                      "states": [
+                        "live-assertive"
+                      ]
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "Width",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              33.97,
+              16.0
+            ],
+            "role": "text",
+            "text": "Width"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#fef2f2ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              32.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "value",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/value",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              40.0,
+              236.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "Enter a number from 1 to 4096",
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#991b1bff",
+            "key": "input",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              47.5,
+              224.0,
+              17.0
+            ],
+            "role": "textbox",
+            "text": "240"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#991b1bff",
+            "key": "error",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/error",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              80.0,
+              248.0,
+              16.0
+            ],
+            "role": "text",
+            "text": "Enter a number from 1 to 4096"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    80.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            40.0,
+                            236.0,
+                            32.0
+                          ],
+                          "children": [
+                            {
+                              "bounds": [
+                                28.0,
+                                47.5,
+                                224.0,
+                                17.0
+                              ],
+                              "description": "Enter a number from 1 to 4096",
+                              "key": "input",
+                              "name": "Width",
+                              "role": "text-input",
+                              "selection": [
+                                1,
+                                3,
+                                1,
+                                3
+                              ],
+                              "states": [
+                                "disabled",
+                                "read-only",
+                                "invalid"
+                              ],
+                              "value": "240"
+                            }
+                          ],
+                          "key": "value",
+                          "role": "group"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        80.0,
+                        248.0,
+                        16.0
+                      ],
+                      "key": "error",
+                      "name": "Enter a number from 1 to 4096",
+                      "role": "label",
+                      "states": [
+                        "live-assertive"
+                      ]
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "Width",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              33.97,
+              16.0
+            ],
+            "role": "text",
+            "text": "Width"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#fef2f2ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              32.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "value",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/value",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              40.0,
+              236.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "Enter a number from 1 to 4096",
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "input",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              47.5,
+              224.0,
+              17.0
+            ],
+            "role": "textbox",
+            "text": "240"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#991b1bff",
+            "key": "error",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/error",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              80.0,
+              248.0,
+              16.0
+            ],
+            "role": "text",
+            "text": "Enter a number from 1 to 4096"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    80.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            40.0,
+                            236.0,
+                            32.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus",
+                                "set-value",
+                                "replace-selected-text",
+                                "set-text-selection"
+                              ],
+                              "bounds": [
+                                28.0,
+                                47.5,
+                                224.0,
+                                17.0
+                              ],
+                              "description": "Enter a number from 1 to 4096",
+                              "key": "input",
+                              "name": "Width",
+                              "role": "text-input",
+                              "selection": [
+                                1,
+                                3,
+                                1,
+                                3
+                              ],
+                              "states": [
+                                "invalid"
+                              ],
+                              "value": "240"
+                            }
+                          ],
+                          "key": "value",
+                          "role": "group"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        80.0,
+                        248.0,
+                        16.0
+                      ],
+                      "key": "error",
+                      "name": "Enter a number from 1 to 4096",
+                      "role": "label",
+                      "states": [
+                        "live-assertive"
+                      ]
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "Width",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              33.97,
+              16.0
+            ],
+            "role": "text",
+            "text": "Width"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#fef2f2ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              32.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "value",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/value",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              40.0,
+              236.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "Enter a number from 1 to 4096",
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#991b1bff",
+            "key": "input",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              47.5,
+              224.0,
+              17.0
+            ],
+            "role": "textbox",
+            "text": "240"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#991b1bff",
+            "key": "error",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/error",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              80.0,
+              248.0,
+              16.0
+            ],
+            "role": "text",
+            "text": "Enter a number from 1 to 4096"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    80.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            16.0,
+                            40.0,
+                            236.0,
+                            32.0
+                          ],
+                          "children": [
+                            {
+                              "actions": [
+                                "click",
+                                "focus",
+                                "set-value",
+                                "replace-selected-text",
+                                "set-text-selection"
+                              ],
+                              "bounds": [
+                                28.0,
+                                47.5,
+                                224.0,
+                                17.0
+                              ],
+                              "description": "Enter a number from 1 to 4096",
+                              "key": "input",
+                              "name": "Width",
+                              "role": "text-input",
+                              "selection": [
+                                1,
+                                3,
+                                1,
+                                3
+                              ],
+                              "states": [
+                                "invalid"
+                              ],
+                              "value": "240"
+                            }
+                          ],
+                          "key": "value",
+                          "role": "group"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        80.0,
+                        248.0,
+                        16.0
+                      ],
+                      "key": "error",
+                      "name": "Enter a number from 1 to 4096",
+                      "role": "label",
+                      "states": [
+                        "live-assertive"
+                      ]
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "Width",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              80.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              33.97,
+              16.0
+            ],
+            "role": "text",
+            "text": "Width"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#fef2f2ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              32.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "value",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/value",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              40.0,
+              236.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              56.0,
+              6.0,
+              0.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": "Enter a number from 1 to 4096",
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#991b1bff",
+            "key": "input",
+            "label": "Width",
+            "opacity": 1.0,
+            "parent": 6,
+            "path": "page/#0/subject/box/value/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              47.5,
+              224.0,
+              17.0
+            ],
+            "role": "textbox",
+            "text": "240"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#991b1bff",
+            "key": "error",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/error",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              80.0,
+              248.0,
+              16.0
+            ],
+            "role": "text",
+            "text": "Enter a number from 1 to 4096"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      }
+    }
+  }
+}
