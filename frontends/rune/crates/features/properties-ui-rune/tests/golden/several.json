@@ -1,0 +1,451 @@
+{
+  "scene": "several",
+  "themes": {
+    "dark": {
+      "a11y": {
+        "bounds": [
+          0.0,
+          0.0,
+          288.0,
+          1400.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              288.0,
+              1400.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  0.0,
+                  0.0,
+                  288.0,
+                  72.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      0.0,
+                      0.0,
+                      288.0,
+                      72.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          16.0,
+                          16.0,
+                          256.0,
+                          19.0
+                        ],
+                        "key": "title",
+                        "name": "2 nodes selected",
+                        "role": "heading"
+                      },
+                      {
+                        "bounds": [
+                          16.0,
+                          39.0,
+                          256.0,
+                          17.0
+                        ],
+                        "key": "hint",
+                        "name": "Select one node to edit its properties.",
+                        "role": "label"
+                      }
+                    ],
+                    "key": "properties-empty",
+                    "role": "group"
+                  }
+                ],
+                "key": "properties",
+                "name": "Properties",
+                "role": "group"
+              }
+            ],
+            "key": "kit-root",
+            "role": "group"
+          },
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "role": "status",
+            "states": [
+              "live-polite"
+            ]
+          }
+        ],
+        "role": "window"
+      },
+      "elements": [
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "kit-root",
+          "label": null,
+          "opacity": 1.0,
+          "parent": null,
+          "path": "kit-root",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            1400.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#1e1e21ff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 0,
+          "path": "kit-root/#0",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            1400.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": "#2a2a2eff",
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "properties",
+          "label": "Properties",
+          "opacity": 1.0,
+          "parent": 1,
+          "path": "kit-root/#0/properties",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            72.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "properties-empty",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 2,
+          "path": "kit-root/#0/properties/properties-empty",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            72.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#f4f4f5ff",
+          "key": "title",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 3,
+          "path": "kit-root/#0/properties/properties-empty/title",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            16.0,
+            256.0,
+            19.0
+          ],
+          "role": "heading",
+          "text": "2 nodes selected"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#a1a1aaff",
+          "key": "hint",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 3,
+          "path": "kit-root/#0/properties/properties-empty/hint",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            39.0,
+            256.0,
+            17.0
+          ],
+          "role": "text",
+          "text": "Select one node to edit its properties."
+        }
+      ],
+      "format": "meldframe-properties/1",
+      "window": [
+        288.0,
+        1400.0
+      ]
+    },
+    "light": {
+      "a11y": {
+        "bounds": [
+          0.0,
+          0.0,
+          288.0,
+          1400.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              288.0,
+              1400.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  0.0,
+                  0.0,
+                  288.0,
+                  72.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      0.0,
+                      0.0,
+                      288.0,
+                      72.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          16.0,
+                          16.0,
+                          256.0,
+                          19.0
+                        ],
+                        "key": "title",
+                        "name": "2 nodes selected",
+                        "role": "heading"
+                      },
+                      {
+                        "bounds": [
+                          16.0,
+                          39.0,
+                          256.0,
+                          17.0
+                        ],
+                        "key": "hint",
+                        "name": "Select one node to edit its properties.",
+                        "role": "label"
+                      }
+                    ],
+                    "key": "properties-empty",
+                    "role": "group"
+                  }
+                ],
+                "key": "properties",
+                "name": "Properties",
+                "role": "group"
+              }
+            ],
+            "key": "kit-root",
+            "role": "group"
+          },
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "role": "status",
+            "states": [
+              "live-polite"
+            ]
+          }
+        ],
+        "role": "window"
+      },
+      "elements": [
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "kit-root",
+          "label": null,
+          "opacity": 1.0,
+          "parent": null,
+          "path": "kit-root",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            1400.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#ffffffff",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 0,
+          "path": "kit-root/#0",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            1400.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": "#ececefff",
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "properties",
+          "label": "Properties",
+          "opacity": 1.0,
+          "parent": 1,
+          "path": "kit-root/#0/properties",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            72.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "properties-empty",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 2,
+          "path": "kit-root/#0/properties/properties-empty",
+          "radius": 0.0,
+          "rect": [
+            0.0,
+            0.0,
+            288.0,
+            72.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#09090bff",
+          "key": "title",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 3,
+          "path": "kit-root/#0/properties/properties-empty/title",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            16.0,
+            256.0,
+            19.0
+          ],
+          "role": "heading",
+          "text": "2 nodes selected"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#52525bff",
+          "key": "hint",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 3,
+          "path": "kit-root/#0/properties/properties-empty/hint",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            39.0,
+            256.0,
+            17.0
+          ],
+          "role": "text",
+          "text": "Select one node to edit its properties."
+        }
+      ],
+      "format": "meldframe-properties/1",
+      "window": [
+        288.0,
+        1400.0
+      ]
+    }
+  }
+}
