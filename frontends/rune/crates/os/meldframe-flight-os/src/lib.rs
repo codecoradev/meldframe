@@ -16,14 +16,8 @@ mod gpu_lost;
 mod panic_hook;
 mod recorder;
 mod signal;
-#[cfg(not(unix))]
-#[path = "signal_other.rs"]
 mod signal_sys;
-// The one place with `unsafe`: calls of the C library, each with its reason (see the file).
-#[cfg(unix)]
-#[allow(unsafe_code)]
-#[path = "signal_unix.rs"]
-mod signal_sys;
+mod signal_types;
 
 pub use bundle::{
     Bundle, MAX_BUNDLE_BYTES, MAX_BUNDLE_LINES, MAX_BUNDLE_RUNS, build_bundle, build_bundle_with,

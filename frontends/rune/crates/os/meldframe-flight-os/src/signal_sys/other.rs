@@ -3,7 +3,7 @@
 use meldframe_flight::{BuildInfo, RunId};
 
 use crate::DirStore;
-use crate::signal::{SignalError, SignalGuard};
+use crate::signal_types::{SignalError, SignalGuard};
 
 pub(crate) fn install(
     _store: &DirStore,

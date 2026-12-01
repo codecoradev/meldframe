@@ -12,7 +12,7 @@ use meldframe_flight::{BuildInfo, RunId};
 use serde_json::json;
 
 use crate::DirStore;
-use crate::signal::{SIGNAL_REPORT, SignalError, SignalGuard, TICK};
+use crate::signal_types::{SIGNAL_REPORT, SignalError, SignalGuard, TICK};
 
 /// The signals that end a process for a fault of its own.
 const SIGNALS: [c_int; 5] = [
