@@ -19,13 +19,14 @@
 //!
 //! # Waits for the kit
 //!
-//! The controls are those of `meldframe-ui-rune` as they are on `develop` (a text button of 72 by 28 points). Not built here, and
-//! not copied: the 36 point icon buttons of the tool bar and their tooltips, the File menu in the Layers header (Export and Make a
-//! variant), the New frame menu of the tool bar, the tabs of the right card (the names of the two tabs are text, with the tab
-//! the app layer says is open drawn stronger, and nothing presses them, so `Action::Activity` `SetTab` has no sender yet), and
-//! the menu of the zoom readout. Each is named at its place. The help button and the shortcut sheet are E8.3.10, and the
-//! command palette too. The light theme draws the cards from the table, but the buttons in them are `develop`'s, which take
-//! the dark colours of Rune's theme.
+//! The buttons are the kit's `controls::Button` of `meldframe-ui-rune`, small (28 points), as a toggle where the control is on or
+//! off: its six states, its ring from the table, its name and role, and Space and Return both press it. Not built here, and not
+//! copied: the 36 point icon buttons of the tool bar and their tooltips (the kit has an `IconButton`, but no icon set to draw the
+//! tools with, and no tooltip yet), the File menu in the Layers header (Export and Make a variant), the New frame menu of the tool
+//! bar, the tabs of the right card (the names of the two tabs are text, with the tab the app layer says is open drawn stronger, and
+//! nothing presses them, so `Action::Activity` `SetTab` has no sender yet), and the menu of the zoom readout: the kit has no tabs
+//! and no menu yet. Each is named at its place. The help button and the shortcut sheet are E8.3.10, and the command palette too.
+//! The buttons take `Info::theme` through the kit, so the light theme draws them in its colours; no test draws it.
 
 mod card;
 mod controls;
