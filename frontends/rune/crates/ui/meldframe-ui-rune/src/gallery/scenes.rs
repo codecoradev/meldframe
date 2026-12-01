@@ -4,8 +4,8 @@
 use super::{Gallery, Kind, Six};
 use crate::bound::{self, Colour, colour, size, space};
 use crate::controls::{
-    self, Badge, Button, Dialog, Field, IconButton, Menu, MenuItem, Popover, State, Switch, Tab,
-    Tabs, Variant, tooltip,
+    self, Badge, Button, Dialog, Field, IconButton, Menu, MenuItem, Popover, Segment, Segmented,
+    State, Switch, Tab, Tabs, Variant, tooltip,
 };
 use rune::{Cx, El, col, el, row};
 
@@ -82,6 +82,39 @@ fn tabs(g: &Gallery, k: &rune_kit::Kit) -> El {
         .on_select(|g: &mut Gallery, id: &str| {
             g.tab = id.to_owned();
             g.log.push(format!("select:{id}"));
+        })
+        .build(k)
+}
+
+/// Five scales, `1x` chosen. The forced state is the `2x` segment's, which in the `Selected` scene is the chosen one, and the last
+/// segment is disabled in every scene.
+fn segmented(g: &Gallery, k: &rune_kit::Kit) -> El {
+    let chosen = if g.six == Six::Selected {
+        "2"
+    } else {
+        &g.segment
+    };
+    let segments = [
+        ("0.5", "0.5x"),
+        ("1", "1x"),
+        ("2", "2x"),
+        ("3", "3x"),
+        ("4", "4x"),
+    ]
+    .into_iter()
+    .map(|(id, shown)| {
+        let s = Segment::new(id, shown);
+        match id {
+            "2" => s.state(g.forced()),
+            "4" => s.disabled(true),
+            _ => s,
+        }
+    })
+    .collect();
+    Segmented::new("scale", "PNG scale", segments, Some(chosen))
+        .on_select(|g: &mut Gallery, id: &str| {
+            g.segment = id.to_owned();
+            g.log.push(format!("segment:{id}"));
         })
         .build(k)
 }
@@ -341,6 +374,7 @@ pub fn view(g: &Gallery, cx: &mut Cx<Gallery>) -> El {
             field(g, "subject", "Width", Some("Enter a number from 1 to 4096")).build(k)
         }
         Kind::Switch => switch("subject", g.on, state).build(k),
+        Kind::Segmented => segmented(g, k),
         Kind::Tabs => tabs(g, k),
         Kind::Tooltip => tooltips(g, k, &mut layer),
         Kind::Menu => menu(g, k, &mut layer),

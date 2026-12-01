@@ -43,3 +43,14 @@ macro_rules! description {
         }
     };
 }
+
+/// `on_select` of a builder with a `pick` field: called with the id of the item a click, a key or a move of the focus by key asks for,
+/// once for each.
+macro_rules! picks {
+    () => {
+        pub fn on_select<S: 'static>(mut self, f: impl Fn(&mut S, &str) + 'static) -> Self {
+            self.pick = Some(super::support::picker(f));
+            self
+        }
+    };
+}
