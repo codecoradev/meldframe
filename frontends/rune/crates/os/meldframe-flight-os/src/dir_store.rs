@@ -30,6 +30,12 @@ impl DirStore {
         Ok(Self { root })
     }
 
+    /// Where `run` is (or will be) on disk. For the signal handler, which has to open a file by path; it is not for
+    /// anything that could end up in a report or an error message.
+    pub fn run_path(&self, run: &RunId) -> PathBuf {
+        self.root.join(run.as_str())
+    }
+
     fn run_dir(&self, run: &RunId) -> Result<PathBuf, StoreError> {
         // A `RunId` can only be made by `from_start` and `parse`, so its name is `run-` and 20 digits: no separator.
         let dir = self.root.join(run.as_str());
