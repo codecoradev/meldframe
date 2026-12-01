@@ -1,6 +1,7 @@
-//! The tokens of `meldframe-ui` bound to Rune values (U4): the one place that turns a colour, a size, a type style or a
-//! duration of the token table into something a Rune element takes. A control reads from here and writes no value of its
-//! own; `tests/bound.rs` compares what is bound with the table.
+//! The one place that turns a colour, a size, a type style or a duration of the token table into a Rune value (U4).
+//!
+//! A control reads from here and writes no value of its own; `tests/bound.rs` compares what is bound with the table, and the
+//! kit of the controls is `kit` and `shared_kit`.
 
 mod colour;
 mod kit;

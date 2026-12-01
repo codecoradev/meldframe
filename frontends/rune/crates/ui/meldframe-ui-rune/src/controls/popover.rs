@@ -43,10 +43,7 @@ impl Popover {
         self.title = Some(name(&t.into(), "Popover"));
         self
     }
-    pub fn description(mut self, d: impl Into<String>) -> Self {
-        self.description = Some(d.into()).filter(|d| !d.trim().is_empty());
-        self
-    }
+    description!();
     pub fn child(mut self, c: El) -> Self {
         self.body.push(c);
         self

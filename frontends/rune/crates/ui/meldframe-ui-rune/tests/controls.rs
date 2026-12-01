@@ -84,6 +84,7 @@ fn pressable(kind: Kind, dump: &Value) -> &Value {
         Kind::Tooltip => "first",
         Kind::Menu => "duplicate",
         Kind::Popover => "copy",
+        Kind::Dialog => "delete",
         _ => "subject",
     };
     element(dump, key)

@@ -122,10 +122,15 @@ impl Menu {
 /// The kit of the surface of a menu or a popover: `surface-raised` and radius `lg` (the kit's `layer-01` and `md`), the row
 /// highlight `control`, the edge `menu-border` and the popover shadow.
 pub(super) fn surface_kit(k: &Kit) -> Kit {
+    surface_kit_with(k, C::SurfaceRaised)
+}
+
+/// [`surface_kit`] with another fill for the surface (a dialog's is `surface`).
+pub(super) fn surface_kit_with(k: &Kit, fill: C) -> Kit {
     let theme = theme_of(k);
     let c = |role| colour(theme, role);
     let mut kit = k.clone();
-    kit.c.layer_01 = c(C::SurfaceRaised);
+    kit.c.layer_01 = c(fill);
     kit.c.hover = c(C::Control);
     kit.c.pressed = c(C::ControlSelected);
     kit.c.std_border = c(C::MenuBorder);
