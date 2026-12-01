@@ -195,6 +195,61 @@ fn a_dialog_that_closes_or_moves_to_another_frame_starts_again_the_next_time() {
     assert_eq!(rt.state.ui.view_for("f1").tab, Tab::Html);
 }
 
+/// What the app layer does with the actions of a request and of another front end, with no call of `ExportUi::sync` between them: a
+/// host that forgot it. Each closing request is handed to `handle` as the dialog's controls make it.
+#[test]
+fn a_close_through_the_host_starts_the_next_dialog_of_the_same_frame_again_even_without_sync() {
+    for closing in [Out::Action(Action::CloseExport {}), Out::Review] {
+        let mut rt = opened();
+        send(&mut rt, Out::Tab(Tab::Png));
+        send(&mut rt, Out::Copy);
+        rt.update(|s, _| {
+            let dialog = s.app.state().export.dialog.clone();
+            let io = Io {
+                files: &NullFileSave,
+                clipboard: &NullClipboard,
+            };
+            for a in s.ui.handle(closing, dialog.as_ref(), io) {
+                s.app.dispatch(a);
+            }
+            // The same frame opens again, and `sync` is not called.
+            s.app.dispatch(Action::Select {
+                ids: vec!["f1".into()],
+            });
+            s.app.dispatch(Action::OpenExport {});
+        });
+        assert!(rt.state.app.state().export.dialog.is_some());
+        assert_eq!(rt.state.ui.view_for("f1"), Default::default());
+    }
+}
+
+/// The part that is the host's duty, pinned so the doc stays true: a close that does not go through `handle` (a palette command that
+/// dispatches `CloseExport` itself) is forgotten by a `sync` made while the dialog is closed, and by none that comes after the same
+/// frame opened again.
+#[test]
+fn a_close_that_does_not_go_through_handle_is_forgotten_by_a_sync_made_while_it_is_closed_only() {
+    let close_and_open = |sync_between: bool| {
+        let mut rt = opened();
+        send(&mut rt, Out::Tab(Tab::Png));
+        rt.update(|s, _| {
+            s.app.dispatch(Action::CloseExport {});
+            if sync_between {
+                s.ui.sync(s.app.state().export.dialog.as_ref());
+            }
+            s.app.dispatch(Action::OpenExport {});
+            s.ui.sync(s.app.state().export.dialog.as_ref());
+        });
+        assert!(rt.state.app.state().export.dialog.is_some());
+        rt.state.ui.view_for("f1").tab
+    };
+    assert_eq!(close_and_open(true), Tab::Html, "a sync saw the close");
+    assert_eq!(
+        close_and_open(false),
+        Tab::Png,
+        "no sync saw it: the same frame, so the view is the last one's"
+    );
+}
+
 #[test]
 fn a_copy_or_a_save_with_no_dialog_is_no_request_and_says_nothing() {
     let mut rt = live(Theme::Dark, file());

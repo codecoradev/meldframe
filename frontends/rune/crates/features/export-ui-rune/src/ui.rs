@@ -3,7 +3,9 @@
 //! The dialog's own contents are the app layer's (`ExportState::dialog`: the HTML, the stylesheet, the report, the limit and the
 //! names of the files, built while it is open and again when the file changes), and the PNG's plan is the app layer's too; this holds
 //! what is only the view's, which starts again for every dialog, as the web copy's `ui.ts` does: a dialog that opened, closed or
-//! moved to another frame starts on the HTML tab, shows the HTML file and says nothing.
+//! moved to another frame starts on the HTML tab, shows the HTML file and says nothing. The host tells `ExportUi` what the app layer holds
+//! by calling [`ExportUi::sync`] after every dispatch, whoever made it; a close that went through [`ExportUi::handle`] is forgotten
+//! at once, and one that did not (a palette command) only by a `sync` made while the dialog is closed.
 
 use crate::out::Out;
 use crate::state::{Said, Shown, View};
@@ -52,6 +54,18 @@ impl ExportUi {
         }
     }
 
+    /// A request that closes the dialog (the Close buttons, Escape, a press on the scrim, Review) starts the view again at once, so a
+    /// dialog opened again for the same frame is a new one even when the host has not called [`Self::sync`] between the close and the
+    /// open. A close that does not go through [`Self::handle`] (a palette command that dispatches `CloseExport` itself) is seen by
+    /// `sync` only, and only by one that runs while the dialog is closed: the host calls it after every dispatch, and if it does not,
+    /// a dialog that opens again for the same frame shows the last one's tab, file and line (a `sync` after the open cannot tell).
+    fn forget_if_closing(&mut self, actions: &[Action]) {
+        if actions.iter().any(|a| matches!(a, Action::CloseExport {})) {
+            self.frame = None;
+            self.view = View::default();
+        }
+    }
+
     /// The file a Copy or a Save is about: the one the view shows, of the dialog the app layer holds now. None when there is no dialog,
     /// when the dialog has an error (the app layer could not build the file: too large, or the frame is gone) or when the file text is
     /// empty. The disabled buttons are not the only guard: an agent's change can make the file too large between the last draw and the
@@ -66,7 +80,10 @@ impl ExportUi {
     pub fn handle(&mut self, out: Out, dialog: Option<&ExportDialog>, io: Io<'_>) -> Vec<Action> {
         self.sync(dialog);
         match out {
-            Out::Action(a) => vec![a],
+            Out::Action(a) => {
+                self.forget_if_closing(std::slice::from_ref(&a));
+                vec![a]
+            }
             Out::Tab(tab) => {
                 self.view.tab = tab;
                 Vec::new()
@@ -120,18 +137,22 @@ impl ExportUi {
                 Vec::new()
             }
             // The dialog closes and the right card shows the Activity tab.
-            Out::Review => vec![
-                Action::CloseExport {},
-                Action::SetPanel {
-                    panel: Panel::Properties,
-                    open: true,
-                },
-                Action::Activity {
-                    op: ActivityOp::SetTab {
-                        tab: RightTab::Activity,
+            Out::Review => {
+                let actions = vec![
+                    Action::CloseExport {},
+                    Action::SetPanel {
+                        panel: Panel::Properties,
+                        open: true,
                     },
-                },
-            ],
+                    Action::Activity {
+                        op: ActivityOp::SetTab {
+                            tab: RightTab::Activity,
+                        },
+                    },
+                ];
+                self.forget_if_closing(&actions);
+                actions
+            }
         }
     }
 }
