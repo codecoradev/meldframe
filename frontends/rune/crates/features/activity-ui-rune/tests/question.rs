@@ -128,6 +128,43 @@ fn escape_cancels_and_the_focus_goes_back_to_revert() {
     );
 }
 
+/// The keys of the lanes and rows are their places (`revert-{lane}-{batch}`), so a lane that moves while the question is open is a
+/// known limit of this panel: the question is the app layer's and stays on the batch it names (by actor and prefix), but the focus
+/// that Cancel gives back looks for the control by the place it had, and the control is somewhere else now. The test holds what really
+/// happens, so that a change of it (keys by actor and prefix, or a kit that remembers the element) is seen and the limit is dropped
+/// from the crate's docs.
+#[test]
+fn a_question_stays_while_the_lanes_move_but_the_focus_is_not_given_back() {
+    let mut rt = busy();
+    update(&mut rt, |s| {
+        // A row of the second lane that can be reverted too, and both lanes open (a lane is open by default only while it is first).
+        s.activity.rows[3].revertable = true;
+        s.ui.set_lane("agent:cursor", true);
+        s.ui.set_lane("agent:claude", true);
+    });
+    ask_revert(&mut rt);
+    assert_eq!(focused(&rt).as_deref(), Some("question-cancel"));
+    // A new batch of the cursor agent puts its lane above claude's.
+    update(&mut rt, |s| s.activity.lanes.swap(0, 1));
+    assert!(
+        all_text(&rt).iter().any(|t| t == "Revert Batch 3?"),
+        "the question still names claude's batch 3: the app layer holds it by actor and prefix"
+    );
+    assert!(
+        element(&rt, "revert-1-0").is_some(),
+        "claude's batch 3 is in the second lane now"
+    );
+    assert_eq!(focused(&rt).as_deref(), Some("question-cancel"));
+    key(&mut rt, Key::Escape);
+    rest(&mut rt);
+    assert!(rt.state.confirm.is_none(), "Escape cancelled the question");
+    assert_eq!(
+        focused(&rt),
+        None,
+        "the focus is given back to nothing: not to claude's Revert (now `revert-1-0`) and not to the other lane's Revert (`revert-0-0`)"
+    );
+}
+
 #[test]
 fn the_buttons_send_the_answer_for_that_batch_and_cancel_sends_cancel() {
     let mut rt = busy();

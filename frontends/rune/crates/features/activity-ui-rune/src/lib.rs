@@ -5,8 +5,19 @@
 //!
 //! The crate holds no state of the product and no rule (U2). The lanes, their order, the counts, which row may be reverted and the
 //! question being asked are the app layer's; the notes, the actors and the node names of a summary were made safe once where they
-//! enter the app layer (rule U9: the note by `meldframe-activity`'s `Note`, which refuses a hidden character, and the actor by the
-//! strict profile), so nothing here cleans a text and a row is drawn from the rows alone.
+//! enter the app layer (rule U9: the note by `Note::clean` of `meldframe-activity`, which cuts hidden characters and controls, the
+//! marks past a run, the line breaks past three and the length past 500 characters, where `Note::parse` would refuse; the node names
+//! by `meldframe_text::label` in the summary of a row; the actor by the strict profile, which drops a header whose actor holds a
+//! hidden character), so nothing here cleans a text and a row is drawn from the rows alone. `tests/app.rs` feeds a note, actors and node
+//! names with U+202E and U+200B through the real app layer and asks the trees for them.
+//!
+//! Known limit: the keys of the lanes, batches and checkpoints are their places (`lane-head-{i}`, `revert-{lane}-{batch}`,
+//! `restore-{i}`). A new batch that moves a lane or a row while the question is open leaves the question as it is (the app layer holds
+//! it, by actor and prefix or by checkpoint id), but the focus that went to Cancel is not given back to the control that opened it: it
+//! is given back to nothing (`tests/question.rs`, `a_question_stays_while_the_lanes_move_but_the_focus_is_not_given_back`). Keys by
+//! actor and prefix (and checkpoint id) on the lane, the row and the two buttons give it back; that was tried and not kept, because it
+//! renames every key the tests and the goldens use. A lane the person never opened or folded is open only while it is first, so a new
+//! lane above it folds it.
 //!
 //! The question before a Revert or a Restore is the kit's Dialog, put in the layer the host mounts over the page (`controls::mount`).
 
