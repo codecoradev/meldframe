@@ -1,0 +1,5627 @@
+{
+  "control": "popover",
+  "themes": {
+    "dark": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        65.3,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "collapse"
+                          ],
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            65.3,
+                            32.0
+                          ],
+                          "key": "share-button",
+                          "name": "Share",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "share-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    52.0,
+                    248.0,
+                    117.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        52.0,
+                        248.0,
+                        44.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            70.5,
+                            61.1,
+                            19.0
+                          ],
+                          "key": "title",
+                          "name": "Share link",
+                          "role": "label"
+                        },
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            220.0,
+                            64.0,
+                            32.0,
+                            32.0
+                          ],
+                          "key": "close",
+                          "name": "Close",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "header",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        96.0,
+                        248.0,
+                        17.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            96.0,
+                            213.7,
+                            17.0
+                          ],
+                          "name": "Anyone with the link can view the file.",
+                          "role": "label"
+                        }
+                      ],
+                      "key": "description",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        113.0,
+                        248.0,
+                        56.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            28.0,
+                            125.0,
+                            224.0,
+                            32.0
+                          ],
+                          "key": "copy",
+                          "name": "Copy link",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "body",
+                      "role": "group"
+                    }
+                  ],
+                  "description": "Anyone with the link can view the file.",
+                  "key": "share-content",
+                  "name": "Share link",
+                  "role": "dialog"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/share-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "share-button",
+            "label": "Share",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/share-trigger/share-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/share-trigger/share-button/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              33.25,
+              17.0
+            ],
+            "role": "text",
+            "text": "Share"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#3a3a4280",
+            "description": "Anyone with the link can view the file.",
+            "fill": "#26262bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-content",
+            "label": "Share link",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-content",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              117.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              44.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#f4f4f5ff",
+            "key": "title",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/title",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              70.5,
+              61.13,
+              19.0
+            ],
+            "role": "text",
+            "text": "Share link"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/close",
+            "radius": 8.0,
+            "rect": [
+              220.0,
+              64.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/share-content/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              228.0,
+              72.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "description",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/description",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              96.0,
+              248.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#d4d4d8ff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/share-content/description/#0",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              96.0,
+              213.64,
+              17.0
+            ],
+            "role": "text",
+            "text": "Anyone with the link can view the file."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              113.0,
+              248.0,
+              56.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2563ebff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "copy",
+            "label": "Copy link",
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/share-content/body/copy",
+            "radius": 8.0,
+            "rect": [
+              28.0,
+              125.0,
+              224.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/share-content/body/copy/label",
+            "radius": 0.0,
+            "rect": [
+              113.03,
+              132.5,
+              53.95,
+              17.0
+            ],
+            "role": "text",
+            "text": "Copy link"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        65.3,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "collapse"
+                          ],
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            65.3,
+                            32.0
+                          ],
+                          "key": "share-button",
+                          "name": "Share",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "share-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    52.0,
+                    248.0,
+                    117.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        52.0,
+                        248.0,
+                        44.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            70.5,
+                            61.1,
+                            19.0
+                          ],
+                          "key": "title",
+                          "name": "Share link",
+                          "role": "label"
+                        },
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            220.0,
+                            64.0,
+                            32.0,
+                            32.0
+                          ],
+                          "key": "close",
+                          "name": "Close",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "header",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        96.0,
+                        248.0,
+                        17.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            96.0,
+                            213.7,
+                            17.0
+                          ],
+                          "name": "Anyone with the link can view the file.",
+                          "role": "label"
+                        }
+                      ],
+                      "key": "description",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        113.0,
+                        248.0,
+                        56.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            125.0,
+                            224.0,
+                            32.0
+                          ],
+                          "key": "copy",
+                          "name": "Copy link",
+                          "role": "button",
+                          "states": [
+                            "disabled"
+                          ]
+                        }
+                      ],
+                      "key": "body",
+                      "role": "group"
+                    }
+                  ],
+                  "description": "Anyone with the link can view the file.",
+                  "key": "share-content",
+                  "name": "Share link",
+                  "role": "dialog"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/share-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "share-button",
+            "label": "Share",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/share-trigger/share-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/share-trigger/share-button/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              33.25,
+              17.0
+            ],
+            "role": "text",
+            "text": "Share"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#3a3a4280",
+            "description": "Anyone with the link can view the file.",
+            "fill": "#26262bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-content",
+            "label": "Share link",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-content",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              117.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              44.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#f4f4f5ff",
+            "key": "title",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/title",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              70.5,
+              61.13,
+              19.0
+            ],
+            "role": "text",
+            "text": "Share link"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/close",
+            "radius": 8.0,
+            "rect": [
+              220.0,
+              64.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/share-content/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              228.0,
+              72.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "description",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/description",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              96.0,
+              248.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#d4d4d8ff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/share-content/description/#0",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              96.0,
+              213.64,
+              17.0
+            ],
+            "role": "text",
+            "text": "Anyone with the link can view the file."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              113.0,
+              248.0,
+              56.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2563ebff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "copy",
+            "label": "Copy link",
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/share-content/body/copy",
+            "radius": 8.0,
+            "rect": [
+              28.0,
+              125.0,
+              224.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/share-content/body/copy/label",
+            "radius": 0.0,
+            "rect": [
+              113.03,
+              132.5,
+              53.95,
+              17.0
+            ],
+            "role": "text",
+            "text": "Copy link"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        65.3,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "collapse"
+                          ],
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            65.3,
+                            32.0
+                          ],
+                          "key": "share-button",
+                          "name": "Share",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "share-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    52.0,
+                    248.0,
+                    117.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        52.0,
+                        248.0,
+                        44.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            70.5,
+                            61.1,
+                            19.0
+                          ],
+                          "key": "title",
+                          "name": "Share link",
+                          "role": "label"
+                        },
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            220.0,
+                            64.0,
+                            32.0,
+                            32.0
+                          ],
+                          "key": "close",
+                          "name": "Close",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "header",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        96.0,
+                        248.0,
+                        17.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            96.0,
+                            213.7,
+                            17.0
+                          ],
+                          "name": "Anyone with the link can view the file.",
+                          "role": "label"
+                        }
+                      ],
+                      "key": "description",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        113.0,
+                        248.0,
+                        56.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            28.0,
+                            125.0,
+                            224.0,
+                            32.0
+                          ],
+                          "key": "copy",
+                          "name": "Copy link",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "body",
+                      "role": "group"
+                    }
+                  ],
+                  "description": "Anyone with the link can view the file.",
+                  "key": "share-content",
+                  "name": "Share link",
+                  "role": "dialog"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/share-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "share-button",
+            "label": "Share",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/share-trigger/share-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/share-trigger/share-button/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              33.25,
+              17.0
+            ],
+            "role": "text",
+            "text": "Share"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#3a3a4280",
+            "description": "Anyone with the link can view the file.",
+            "fill": "#26262bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-content",
+            "label": "Share link",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-content",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              117.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              44.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#f4f4f5ff",
+            "key": "title",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/title",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              70.5,
+              61.13,
+              19.0
+            ],
+            "role": "text",
+            "text": "Share link"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/close",
+            "radius": 8.0,
+            "rect": [
+              220.0,
+              64.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/share-content/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              228.0,
+              72.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "description",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/description",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              96.0,
+              248.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#d4d4d8ff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/share-content/description/#0",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              96.0,
+              213.64,
+              17.0
+            ],
+            "role": "text",
+            "text": "Anyone with the link can view the file."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              113.0,
+              248.0,
+              56.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2563ebff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "copy",
+            "label": "Copy link",
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/share-content/body/copy",
+            "radius": 8.0,
+            "rect": [
+              28.0,
+              125.0,
+              224.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/share-content/body/copy/label",
+            "radius": 0.0,
+            "rect": [
+              113.03,
+              132.5,
+              53.95,
+              17.0
+            ],
+            "role": "text",
+            "text": "Copy link"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        65.3,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "collapse"
+                          ],
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            65.3,
+                            32.0
+                          ],
+                          "key": "share-button",
+                          "name": "Share",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "share-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    52.0,
+                    248.0,
+                    117.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        52.0,
+                        248.0,
+                        44.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            70.5,
+                            61.1,
+                            19.0
+                          ],
+                          "key": "title",
+                          "name": "Share link",
+                          "role": "label"
+                        },
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            220.0,
+                            64.0,
+                            32.0,
+                            32.0
+                          ],
+                          "key": "close",
+                          "name": "Close",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "header",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        96.0,
+                        248.0,
+                        17.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            96.0,
+                            213.7,
+                            17.0
+                          ],
+                          "name": "Anyone with the link can view the file.",
+                          "role": "label"
+                        }
+                      ],
+                      "key": "description",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        113.0,
+                        248.0,
+                        56.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            28.0,
+                            125.0,
+                            224.0,
+                            32.0
+                          ],
+                          "key": "copy",
+                          "name": "Copy link",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "body",
+                      "role": "group"
+                    }
+                  ],
+                  "description": "Anyone with the link can view the file.",
+                  "key": "share-content",
+                  "name": "Share link",
+                  "role": "dialog"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/share-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "share-button",
+            "label": "Share",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/share-trigger/share-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/share-trigger/share-button/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              33.25,
+              17.0
+            ],
+            "role": "text",
+            "text": "Share"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#3a3a4280",
+            "description": "Anyone with the link can view the file.",
+            "fill": "#26262bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-content",
+            "label": "Share link",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-content",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              117.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              44.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#f4f4f5ff",
+            "key": "title",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/title",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              70.5,
+              61.13,
+              19.0
+            ],
+            "role": "text",
+            "text": "Share link"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/close",
+            "radius": 8.0,
+            "rect": [
+              220.0,
+              64.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/share-content/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              228.0,
+              72.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "description",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/description",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              96.0,
+              248.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#d4d4d8ff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/share-content/description/#0",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              96.0,
+              213.64,
+              17.0
+            ],
+            "role": "text",
+            "text": "Anyone with the link can view the file."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              113.0,
+              248.0,
+              56.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#1d4ed8ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "copy",
+            "label": "Copy link",
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/share-content/body/copy",
+            "radius": 8.0,
+            "rect": [
+              28.0,
+              125.0,
+              224.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/share-content/body/copy/label",
+            "radius": 0.0,
+            "rect": [
+              113.03,
+              132.5,
+              53.95,
+              17.0
+            ],
+            "role": "text",
+            "text": "Copy link"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "pressed": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        65.3,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "collapse"
+                          ],
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            65.3,
+                            32.0
+                          ],
+                          "key": "share-button",
+                          "name": "Share",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "share-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    52.0,
+                    248.0,
+                    117.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        52.0,
+                        248.0,
+                        44.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            70.5,
+                            61.1,
+                            19.0
+                          ],
+                          "key": "title",
+                          "name": "Share link",
+                          "role": "label"
+                        },
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            220.0,
+                            64.0,
+                            32.0,
+                            32.0
+                          ],
+                          "key": "close",
+                          "name": "Close",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "header",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        96.0,
+                        248.0,
+                        17.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            96.0,
+                            213.7,
+                            17.0
+                          ],
+                          "name": "Anyone with the link can view the file.",
+                          "role": "label"
+                        }
+                      ],
+                      "key": "description",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        113.0,
+                        248.0,
+                        56.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            28.0,
+                            125.0,
+                            224.0,
+                            32.0
+                          ],
+                          "key": "copy",
+                          "name": "Copy link",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "body",
+                      "role": "group"
+                    }
+                  ],
+                  "description": "Anyone with the link can view the file.",
+                  "key": "share-content",
+                  "name": "Share link",
+                  "role": "dialog"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/share-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "share-button",
+            "label": "Share",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/share-trigger/share-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/share-trigger/share-button/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              33.25,
+              17.0
+            ],
+            "role": "text",
+            "text": "Share"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#3a3a4280",
+            "description": "Anyone with the link can view the file.",
+            "fill": "#26262bff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-content",
+            "label": "Share link",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-content",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              117.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              44.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#f4f4f5ff",
+            "key": "title",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/title",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              70.5,
+              61.13,
+              19.0
+            ],
+            "role": "text",
+            "text": "Share link"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/close",
+            "radius": 8.0,
+            "rect": [
+              220.0,
+              64.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/share-content/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              228.0,
+              72.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "description",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/description",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              96.0,
+              248.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#d4d4d8ff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/share-content/description/#0",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              96.0,
+              213.64,
+              17.0
+            ],
+            "role": "text",
+            "text": "Anyone with the link can view the file."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              113.0,
+              248.0,
+              56.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#1e40afff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "copy",
+            "label": "Copy link",
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/share-content/body/copy",
+            "radius": 8.0,
+            "rect": [
+              28.0,
+              125.0,
+              224.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/share-content/body/copy/label",
+            "radius": 0.0,
+            "rect": [
+              113.03,
+              132.5,
+              53.95,
+              17.0
+            ],
+            "role": "text",
+            "text": "Copy link"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      }
+    },
+    "light": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        65.3,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "collapse"
+                          ],
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            65.3,
+                            32.0
+                          ],
+                          "key": "share-button",
+                          "name": "Share",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "share-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    52.0,
+                    248.0,
+                    117.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        52.0,
+                        248.0,
+                        44.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            70.5,
+                            61.1,
+                            19.0
+                          ],
+                          "key": "title",
+                          "name": "Share link",
+                          "role": "label"
+                        },
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            220.0,
+                            64.0,
+                            32.0,
+                            32.0
+                          ],
+                          "key": "close",
+                          "name": "Close",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "header",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        96.0,
+                        248.0,
+                        17.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            96.0,
+                            213.7,
+                            17.0
+                          ],
+                          "name": "Anyone with the link can view the file.",
+                          "role": "label"
+                        }
+                      ],
+                      "key": "description",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        113.0,
+                        248.0,
+                        56.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            28.0,
+                            125.0,
+                            224.0,
+                            32.0
+                          ],
+                          "key": "copy",
+                          "name": "Copy link",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "body",
+                      "role": "group"
+                    }
+                  ],
+                  "description": "Anyone with the link can view the file.",
+                  "key": "share-content",
+                  "name": "Share link",
+                  "role": "dialog"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/share-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "share-button",
+            "label": "Share",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/share-trigger/share-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/share-trigger/share-button/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              33.25,
+              17.0
+            ],
+            "role": "text",
+            "text": "Share"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#d4d4d880",
+            "description": "Anyone with the link can view the file.",
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-content",
+            "label": "Share link",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-content",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              117.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              44.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#09090bff",
+            "key": "title",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/title",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              70.5,
+              61.13,
+              19.0
+            ],
+            "role": "text",
+            "text": "Share link"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/close",
+            "radius": 8.0,
+            "rect": [
+              220.0,
+              64.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/share-content/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              228.0,
+              72.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "description",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/description",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              96.0,
+              248.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#27272aff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/share-content/description/#0",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              96.0,
+              213.64,
+              17.0
+            ],
+            "role": "text",
+            "text": "Anyone with the link can view the file."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              113.0,
+              248.0,
+              56.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2563ebff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "copy",
+            "label": "Copy link",
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/share-content/body/copy",
+            "radius": 8.0,
+            "rect": [
+              28.0,
+              125.0,
+              224.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/share-content/body/copy/label",
+            "radius": 0.0,
+            "rect": [
+              113.03,
+              132.5,
+              53.95,
+              17.0
+            ],
+            "role": "text",
+            "text": "Copy link"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        65.3,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "collapse"
+                          ],
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            65.3,
+                            32.0
+                          ],
+                          "key": "share-button",
+                          "name": "Share",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "share-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    52.0,
+                    248.0,
+                    117.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        52.0,
+                        248.0,
+                        44.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            70.5,
+                            61.1,
+                            19.0
+                          ],
+                          "key": "title",
+                          "name": "Share link",
+                          "role": "label"
+                        },
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            220.0,
+                            64.0,
+                            32.0,
+                            32.0
+                          ],
+                          "key": "close",
+                          "name": "Close",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "header",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        96.0,
+                        248.0,
+                        17.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            96.0,
+                            213.7,
+                            17.0
+                          ],
+                          "name": "Anyone with the link can view the file.",
+                          "role": "label"
+                        }
+                      ],
+                      "key": "description",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        113.0,
+                        248.0,
+                        56.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            125.0,
+                            224.0,
+                            32.0
+                          ],
+                          "key": "copy",
+                          "name": "Copy link",
+                          "role": "button",
+                          "states": [
+                            "disabled"
+                          ]
+                        }
+                      ],
+                      "key": "body",
+                      "role": "group"
+                    }
+                  ],
+                  "description": "Anyone with the link can view the file.",
+                  "key": "share-content",
+                  "name": "Share link",
+                  "role": "dialog"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/share-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "share-button",
+            "label": "Share",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/share-trigger/share-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/share-trigger/share-button/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              33.25,
+              17.0
+            ],
+            "role": "text",
+            "text": "Share"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#d4d4d880",
+            "description": "Anyone with the link can view the file.",
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-content",
+            "label": "Share link",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-content",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              117.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              44.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#09090bff",
+            "key": "title",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/title",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              70.5,
+              61.13,
+              19.0
+            ],
+            "role": "text",
+            "text": "Share link"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/close",
+            "radius": 8.0,
+            "rect": [
+              220.0,
+              64.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/share-content/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              228.0,
+              72.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "description",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/description",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              96.0,
+              248.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#27272aff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/share-content/description/#0",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              96.0,
+              213.64,
+              17.0
+            ],
+            "role": "text",
+            "text": "Anyone with the link can view the file."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              113.0,
+              248.0,
+              56.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2563ebff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "copy",
+            "label": "Copy link",
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/share-content/body/copy",
+            "radius": 8.0,
+            "rect": [
+              28.0,
+              125.0,
+              224.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/share-content/body/copy/label",
+            "radius": 0.0,
+            "rect": [
+              113.03,
+              132.5,
+              53.95,
+              17.0
+            ],
+            "role": "text",
+            "text": "Copy link"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        65.3,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "collapse"
+                          ],
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            65.3,
+                            32.0
+                          ],
+                          "key": "share-button",
+                          "name": "Share",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "share-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    52.0,
+                    248.0,
+                    117.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        52.0,
+                        248.0,
+                        44.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            70.5,
+                            61.1,
+                            19.0
+                          ],
+                          "key": "title",
+                          "name": "Share link",
+                          "role": "label"
+                        },
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            220.0,
+                            64.0,
+                            32.0,
+                            32.0
+                          ],
+                          "key": "close",
+                          "name": "Close",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "header",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        96.0,
+                        248.0,
+                        17.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            96.0,
+                            213.7,
+                            17.0
+                          ],
+                          "name": "Anyone with the link can view the file.",
+                          "role": "label"
+                        }
+                      ],
+                      "key": "description",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        113.0,
+                        248.0,
+                        56.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            28.0,
+                            125.0,
+                            224.0,
+                            32.0
+                          ],
+                          "key": "copy",
+                          "name": "Copy link",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "body",
+                      "role": "group"
+                    }
+                  ],
+                  "description": "Anyone with the link can view the file.",
+                  "key": "share-content",
+                  "name": "Share link",
+                  "role": "dialog"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/share-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "share-button",
+            "label": "Share",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/share-trigger/share-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/share-trigger/share-button/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              33.25,
+              17.0
+            ],
+            "role": "text",
+            "text": "Share"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#d4d4d880",
+            "description": "Anyone with the link can view the file.",
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-content",
+            "label": "Share link",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-content",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              117.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              44.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#09090bff",
+            "key": "title",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/title",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              70.5,
+              61.13,
+              19.0
+            ],
+            "role": "text",
+            "text": "Share link"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/close",
+            "radius": 8.0,
+            "rect": [
+              220.0,
+              64.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/share-content/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              228.0,
+              72.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "description",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/description",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              96.0,
+              248.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#27272aff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/share-content/description/#0",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              96.0,
+              213.64,
+              17.0
+            ],
+            "role": "text",
+            "text": "Anyone with the link can view the file."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              113.0,
+              248.0,
+              56.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2563ebff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "copy",
+            "label": "Copy link",
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/share-content/body/copy",
+            "radius": 8.0,
+            "rect": [
+              28.0,
+              125.0,
+              224.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/share-content/body/copy/label",
+            "radius": 0.0,
+            "rect": [
+              113.03,
+              132.5,
+              53.95,
+              17.0
+            ],
+            "role": "text",
+            "text": "Copy link"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        65.3,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "collapse"
+                          ],
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            65.3,
+                            32.0
+                          ],
+                          "key": "share-button",
+                          "name": "Share",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "share-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    52.0,
+                    248.0,
+                    117.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        52.0,
+                        248.0,
+                        44.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            70.5,
+                            61.1,
+                            19.0
+                          ],
+                          "key": "title",
+                          "name": "Share link",
+                          "role": "label"
+                        },
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            220.0,
+                            64.0,
+                            32.0,
+                            32.0
+                          ],
+                          "key": "close",
+                          "name": "Close",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "header",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        96.0,
+                        248.0,
+                        17.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            96.0,
+                            213.7,
+                            17.0
+                          ],
+                          "name": "Anyone with the link can view the file.",
+                          "role": "label"
+                        }
+                      ],
+                      "key": "description",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        113.0,
+                        248.0,
+                        56.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            28.0,
+                            125.0,
+                            224.0,
+                            32.0
+                          ],
+                          "key": "copy",
+                          "name": "Copy link",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "body",
+                      "role": "group"
+                    }
+                  ],
+                  "description": "Anyone with the link can view the file.",
+                  "key": "share-content",
+                  "name": "Share link",
+                  "role": "dialog"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/share-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "share-button",
+            "label": "Share",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/share-trigger/share-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/share-trigger/share-button/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              33.25,
+              17.0
+            ],
+            "role": "text",
+            "text": "Share"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#d4d4d880",
+            "description": "Anyone with the link can view the file.",
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-content",
+            "label": "Share link",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-content",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              117.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              44.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#09090bff",
+            "key": "title",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/title",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              70.5,
+              61.13,
+              19.0
+            ],
+            "role": "text",
+            "text": "Share link"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/close",
+            "radius": 8.0,
+            "rect": [
+              220.0,
+              64.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/share-content/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              228.0,
+              72.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "description",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/description",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              96.0,
+              248.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#27272aff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/share-content/description/#0",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              96.0,
+              213.64,
+              17.0
+            ],
+            "role": "text",
+            "text": "Anyone with the link can view the file."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              113.0,
+              248.0,
+              56.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#1d4ed8ff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "copy",
+            "label": "Copy link",
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/share-content/body/copy",
+            "radius": 8.0,
+            "rect": [
+              28.0,
+              125.0,
+              224.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/share-content/body/copy/label",
+            "radius": 0.0,
+            "rect": [
+              113.03,
+              132.5,
+              53.95,
+              17.0
+            ],
+            "role": "text",
+            "text": "Copy link"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      },
+      "pressed": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            280.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                280.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    0.0,
+                    0.0,
+                    360.0,
+                    280.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        16.0,
+                        65.3,
+                        32.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "collapse"
+                          ],
+                          "bounds": [
+                            16.0,
+                            16.0,
+                            65.3,
+                            32.0
+                          ],
+                          "key": "share-button",
+                          "name": "Share",
+                          "role": "button",
+                          "states": [
+                            "expanded"
+                          ]
+                        }
+                      ],
+                      "key": "share-trigger",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "page",
+                  "role": "group"
+                },
+                {
+                  "bounds": [
+                    16.0,
+                    52.0,
+                    248.0,
+                    117.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        52.0,
+                        248.0,
+                        44.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            70.5,
+                            61.1,
+                            19.0
+                          ],
+                          "key": "title",
+                          "name": "Share link",
+                          "role": "label"
+                        },
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            220.0,
+                            64.0,
+                            32.0,
+                            32.0
+                          ],
+                          "key": "close",
+                          "name": "Close",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "header",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        96.0,
+                        248.0,
+                        17.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            96.0,
+                            213.7,
+                            17.0
+                          ],
+                          "name": "Anyone with the link can view the file.",
+                          "role": "label"
+                        }
+                      ],
+                      "key": "description",
+                      "role": "group"
+                    },
+                    {
+                      "bounds": [
+                        16.0,
+                        113.0,
+                        248.0,
+                        56.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus"
+                          ],
+                          "bounds": [
+                            28.0,
+                            125.0,
+                            224.0,
+                            32.0
+                          ],
+                          "key": "copy",
+                          "name": "Copy link",
+                          "role": "button"
+                        }
+                      ],
+                      "key": "body",
+                      "role": "group"
+                    }
+                  ],
+                  "description": "Anyone with the link can view the file.",
+                  "key": "share-content",
+                  "name": "Share link",
+                  "role": "dialog"
+                }
+              ],
+              "key": "kit-root",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "kit-root",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "kit-root",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "kit-root/page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-trigger",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "kit-root/page/#0/share-trigger",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "share-button",
+            "label": "Share",
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "kit-root/page/#0/share-trigger/share-button",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              16.0,
+              65.25,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 4,
+            "path": "kit-root/page/#0/share-trigger/share-button/label",
+            "radius": 0.0,
+            "rect": [
+              32.0,
+              23.5,
+              33.25,
+              17.0
+            ],
+            "role": "text",
+            "text": "Share"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-scrim",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-scrim",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              280.0
+            ],
+            "role": "none",
+            "text": null
+          },
+          {
+            "border": "#d4d4d880",
+            "description": "Anyone with the link can view the file.",
+            "fill": "#ffffffff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "share-content",
+            "label": "Share link",
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "kit-root/share-content",
+            "radius": 12.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              117.0
+            ],
+            "role": "dialog",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "header",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/header",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              52.0,
+              248.0,
+              44.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#09090bff",
+            "key": "title",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/title",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              70.5,
+              61.13,
+              19.0
+            ],
+            "role": "text",
+            "text": "Share link"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "close",
+            "label": "Close",
+            "opacity": 1.0,
+            "parent": 8,
+            "path": "kit-root/share-content/header/close",
+            "radius": 8.0,
+            "rect": [
+              220.0,
+              64.0,
+              32.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "icon",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 10,
+            "path": "kit-root/share-content/header/close/icon",
+            "radius": 0.0,
+            "rect": [
+              228.0,
+              72.0,
+              16.0,
+              16.0
+            ],
+            "role": "icon",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "description",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/description",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              96.0,
+              248.0,
+              17.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#27272aff",
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 12,
+            "path": "kit-root/share-content/description/#0",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              96.0,
+              213.64,
+              17.0
+            ],
+            "role": "text",
+            "text": "Anyone with the link can view the file."
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "body",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 7,
+            "path": "kit-root/share-content/body",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              113.0,
+              248.0,
+              56.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#1e40afff",
+            "focusable": true,
+            "inert": false,
+            "ink": null,
+            "key": "copy",
+            "label": "Copy link",
+            "opacity": 1.0,
+            "parent": 14,
+            "path": "kit-root/share-content/body/copy",
+            "radius": 8.0,
+            "rect": [
+              28.0,
+              125.0,
+              224.0,
+              32.0
+            ],
+            "role": "button",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#ffffffff",
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 15,
+            "path": "kit-root/share-content/body/copy/label",
+            "radius": 0.0,
+            "rect": [
+              113.03,
+              132.5,
+              53.95,
+              17.0
+            ],
+            "role": "text",
+            "text": "Copy link"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          280.0
+        ]
+      }
+    }
+  }
+}

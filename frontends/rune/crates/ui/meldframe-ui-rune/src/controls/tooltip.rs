@@ -43,19 +43,20 @@ pub fn look(k: &Kit) -> HelpLook {
         .skip_delay(TOOLTIP_SKIP)
 }
 
-/// The words of a tooltip: the label, then the shortcut as a menu shows it (`cmd+k` is the Command key and K).
+/// A shortcut as a menu shows it: `cmd+k` is the platform's Command key and K; text that is not a shortcut is shown as it is.
+pub fn keys(shortcut: &str) -> String {
+    let s = shortcut.trim();
+    match s.parse::<Shortcut>() {
+        Ok(sc) => sc
+            .menu_keycaps()
+            .join(if cfg!(target_os = "macos") { "" } else { "+" }),
+        Err(_) => s.to_owned(),
+    }
+}
+
+/// The words of a tooltip: the label, then the shortcut.
 pub fn words(label: &str, shortcut: Option<&str>) -> String {
-    let keys =
-        shortcut
-            .map(str::trim)
-            .filter(|s| !s.is_empty())
-            .map(|s| match s.parse::<Shortcut>() {
-                Ok(sc) => sc
-                    .menu_keycaps()
-                    .join(if cfg!(target_os = "macos") { "" } else { "+" }),
-                Err(_) => s.to_owned(),
-            });
-    match keys {
+    match shortcut.map(keys).filter(|k| !k.is_empty()) {
         Some(keys) => format!("{label}  {keys}"),
         None => label.to_owned(),
     }
