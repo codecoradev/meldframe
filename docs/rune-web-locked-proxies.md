@@ -22,3 +22,7 @@ The routes exist: `GET /v1/files/{file}` returns the whole file with its number,
 ## Decision
 
 Not built in this slice. The box text stays unproven for this part. To build it, start with the connection state in the app layer and its tests, then a poll timer in `meldframe-net-web` that asks for the file while the socket is refused, then a check in `live-e2e.mjs`. Revisit when an owner names a network that blocks the WebSocket, or when the app layer gets a second transport.
+
+## What is and is not covered
+
+The browser half reads an answer as no answer, a lost connection that the app recovers from by sending its ops again, when it carries the development proxy's marker, and when it is a 502, 503 or 504 whose body is not a JSON error of the Meldframe server (a reverse proxy in front of a real server answers in HTML or in nothing; the server writes every error as `{"error": ...}`). A reverse proxy that answers its own error in JSON with an `error` field is still read as the server's word: the app layer retries such an op a few times and then drops the edit. That case, and a proxy that refuses the WebSocket, are what a deployment behind a gateway would meet first, and no deployment is decided.
