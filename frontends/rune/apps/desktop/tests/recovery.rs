@@ -174,3 +174,86 @@ fn an_edit_that_never_reached_the_server_is_lost_with_the_client_and_the_documen
     );
     assert_eq!(server_view(&server, "rec2", "r1").0, 10.0);
 }
+
+/// The client of the process-kill test, run as a child of this very test binary (`--exact`, with the variables below): it
+/// goes live, selects and moves a node, waits for the server to confirm, says READY and waits to be killed. Without the
+/// variables it does nothing.
+#[test]
+fn recovery_child_session() {
+    let (Ok(url), Ok(token), Ok(file)) = (
+        std::env::var("MELDFRAME_RECOVERY_URL"),
+        std::env::var("MELDFRAME_RECOVERY_TOKEN"),
+        std::env::var("MELDFRAME_RECOVERY_FILE"),
+    ) else {
+        return;
+    };
+    let config = Config::new(&url, &file, ACTOR, &token).expect("a config");
+    let mut rt = window(config);
+    pump(&mut rt, "the file and a live connection", |rt| {
+        rt.state.app().state().connection == Connection::Live && rt.state.app().nodes().len() == 2
+    });
+    click(&mut rt, 120.0, BAR_HEIGHT + 120.0);
+    click_key(&mut rt, "move");
+    pump(&mut rt, "the op to be confirmed", |rt| {
+        rt.state.app().state().pending.is_empty()
+    });
+    println!("READY");
+    std::thread::sleep(Duration::from_secs(120));
+}
+
+#[test]
+fn a_client_process_that_is_killed_leaves_the_document_to_the_server_and_a_new_process_loads_it() {
+    use std::io::{BufRead, BufReader};
+    use std::process::{Command, Stdio};
+    let Some(server) = Server::start() else {
+        return;
+    };
+    assert_eq!(server.apply("rec3", FILE).0, 200);
+    let mut child = Command::new(std::env::current_exe().expect("this test binary"))
+        .args([
+            "--exact",
+            "recovery_child_session",
+            "--nocapture",
+            "--test-threads=1",
+        ])
+        .env("MELDFRAME_RECOVERY_URL", server.url())
+        .env("MELDFRAME_RECOVERY_TOKEN", &server.token)
+        .env("MELDFRAME_RECOVERY_FILE", "rec3")
+        .stdout(Stdio::piped())
+        .spawn()
+        .expect("the client process");
+    let mut lines = BufReader::new(child.stdout.take().expect("stdout")).lines();
+    let start = Instant::now();
+    loop {
+        let line = lines
+            .next()
+            .expect("the client ended before it was ready")
+            .expect("a line");
+        if line.contains("READY") {
+            break;
+        }
+        assert!(
+            start.elapsed() < Duration::from_secs(20),
+            "the client was not ready"
+        );
+    }
+    assert_eq!(
+        server_view(&server, "rec3", "r1").0,
+        10.0 + NUDGE,
+        "the edit reached the server before the kill"
+    );
+    // A kill with no warning (SIGKILL on Unix): no destructor runs, nothing is flushed.
+    child.kill().expect("kill");
+    let status = child.wait().expect("wait");
+    assert!(
+        !status.success(),
+        "the client did not end by itself: {status:?}"
+    );
+    let reloaded = live(&server, "rec3", 2);
+    assert_eq!(
+        x_in_window(&reloaded, "r1"),
+        10.0 + NUDGE,
+        "a new process loads the document with the edit that was confirmed"
+    );
+    assert!(reloaded.state.app().state().pending.is_empty());
+}
