@@ -1,5 +1,6 @@
-//! The report of the export: the properties it left out or approximated, and what it warns about, each a bordered list with its
-//! count. The words are the export's own sentences; the app layer made every one safe to show (rule U9), so a row is drawn as it came.
+//! The report of the export: the properties it left out or approximated, and what it warns about, each a bordered list with its count.
+//!
+//! The words are the export's own sentences; the app layer made every one safe to show (rule U9), so a row is drawn as it came.
 
 use crate::section::caption;
 use crate::words::finding_rows;

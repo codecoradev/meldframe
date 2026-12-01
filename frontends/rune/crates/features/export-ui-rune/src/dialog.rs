@@ -1,7 +1,8 @@
 //! The Export dialog: the kit's Dialog over the page with the tabs, the HTML tab and the PNG tab.
 
 use crate::section::{export_button, plan_line};
-use crate::ui::{ExportUi, Tab as TabId};
+use crate::state::Tab as TabId;
+use crate::ui::ExportUi;
 use crate::words::png_text;
 use crate::{Out, Send, html, keys};
 use meldframe_app_model::{Action, AppLimits, ExportState, PngOp, PngPlan};

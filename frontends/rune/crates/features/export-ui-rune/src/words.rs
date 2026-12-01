@@ -1,8 +1,9 @@
 //! The words of the section and the dialog: what a scale is called, what a PNG would be or why there is none, a size, why there is no
-//! file, what waits for a review and what a failed copy or save says. The numbers come from the app layer (the plan, the scales and the
-//! limit, the dialog's sizes and report); this only words them.
+//! file, what waits for a review and what a failed copy or save says.
+//!
+//! The numbers come from the app layer (the plan, the scales and the limit, the dialog's sizes and report); this only words them.
 
-use crate::ui::Shown;
+use crate::state::Shown;
 use meldframe_app_model::{ExportDialog, ExportFinding, ExportFormat, PngPlan, RasterSize};
 use meldframe_io_core::IoError;
 
