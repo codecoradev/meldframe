@@ -12,8 +12,8 @@
 //! the field when it opens and back to the control that had it when it closes, by the rules of `tests/focus.rs` of
 //! `meldframe-ui-rune`. Control or Command and K is not read here: the field leaves it to the window, which asks the app layer.
 //!
-//! Where the web copy differs: the results line ("N results", N being the number of entries listed for the query, so it depends on the data) is drawn under the list and not only read by a screen reader, and the
-//! shortcut chip is the sheet's.
+//! Where the web copy differs: the results line ("N results", N being the number of entries listed for the query, so it depends on
+//! the data) is drawn under the list and not only read by a screen reader, and the shortcut chip is the sheet's.
 
 use crate::rows::{list, row_key};
 use meldframe_app::palette::{Entry, KeyResult, highlight_at, on_key, results_text};

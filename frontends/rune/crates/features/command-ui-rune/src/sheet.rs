@@ -7,9 +7,11 @@
 //! rules of `tests/focus.rs` of `meldframe-ui-rune`), which makes the page under it inert while it is open, and `?` closes it as
 //! Escape does.
 //!
-//! The `?` literal in the card's `on_key` is a deliberate exception to the crate's "no key table" rule (U2), not a key table: while
-//! the sheet has the focus its card is a region that owns the plain keys, so the window and the app layer never hear `?` (the app
-//! layer's rule opens the sheet from the page and cannot close it from inside), and the card is the one place that can answer it.
+//! The `?` literal in the card's `on_key` is a deliberate exception to the crate's "no key table" rule (U2), not a key table: the
+//! card is the one place that can answer `?` while the sheet is open. The app layer's rule opens the sheet from the page and cannot
+//! close it from inside: while the card has the focus its focus is `KeyFocus::Region`, which owns the plain keys, so the app layer
+//! ignores `?`. The window never sends it either, because the card's `on_key` consumes the key first (Rune offers a key to the
+//! focused element before the window's `on_key`).
 
 use crate::chip::chip;
 use meldframe_app::keys::sheet::SheetGroup;
