@@ -7,12 +7,14 @@ use rune::Runtime;
 
 /// Whether `words` holds `avoided`, or its plural, as a whole word, in any case (`steam` does not hold `team`, `Teams` does), and a
 /// term of several words (`view model`) as those words in a row. The glossary's own exceptions are not the avoided word: the agent tool
-/// `import_tokens` (where "token" names the source of an import) and the CSS at-rule `@theme`.
+/// `import_tokens` (where "token" names the source of an import), the CSS at-rule `@theme` and the CSS attribute `data-theme`, which
+/// are CSS that a text names and not a Mode.
 pub fn holds(words: &str, avoided: &str) -> bool {
     let lower = words
         .to_lowercase()
         .replace("import_tokens", " ")
-        .replace("@theme", " ");
+        .replace("@theme", " ")
+        .replace("data-theme", " ");
     let found: Vec<&str> = lower
         .split(|c: char| !c.is_alphabetic())
         .filter(|w| !w.is_empty())

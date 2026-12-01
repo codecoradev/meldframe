@@ -92,6 +92,9 @@ fn the_glossarys_own_exceptions_are_not_the_avoided_word() {
     ));
     assert!(!holds("a Tailwind v4 @theme block", "theme"));
     assert!(holds("a theme of colors", "theme"));
+    // The attribute a dark rule is written with is CSS and not a Mode.
+    assert!(!holds("a rule like [data-theme=dark]", "theme"));
+    assert!(holds("a data theme", "theme"));
     assert_none_avoided(
         [
             "Import variables",
