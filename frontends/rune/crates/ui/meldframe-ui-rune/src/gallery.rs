@@ -1,6 +1,6 @@
 //! The controls on a page of their own: one control of one kind in one state and one theme, for a headless run. The tests of
 //! the crate keep an element tree golden of every state of every control, and `meldframe-snap --kit <scene>` renders the same
-//! scene to a tree dump and a PNG (E8.3.11), so that an agent reads the same document the golden holds.
+//! scene to a tree dump and a PNG (E8.3.11), so that an agent reads the same dump the golden holds.
 //!
 //! A scene names a control, a theme and a state of the six of `/?states`: default, hover, pressed, focus, disabled and selected.
 //! Hover, pressed and focus are the forced states of the kit (`State`), so a scene needs no pointer; a state a control has no
@@ -100,6 +100,9 @@ impl Six {
     }
 }
 
+/// The text a field starts with, in the edit and as the app layer's value.
+const FIELD_TEXT: &str = "240";
+
 /// The state of a page of the gallery: the scene, the shell-side value a field shows, and what the controls did.
 #[derive(Debug)]
 pub struct Gallery {
@@ -108,9 +111,14 @@ pub struct Gallery {
     pub six: Six,
     /// The edit a field shows: it lives here, in the shell's state, and Rune writes the keystrokes into it.
     pub edit: TextEdit,
+    /// The text the app layer shows in the field. A commit sets it to the edit's text, as the app layer accepting it would;
+    /// with `refuse` set it stays, as when the app layer refuses the text.
+    pub value: String,
+    /// Whether the app layer refuses a committed text (the page keeps its `value`).
+    pub refuse: bool,
     /// Whether the switch is on (the app layer's answer, here the page's own).
     pub on: bool,
-    /// What the controls reported, in order: `press:<key>`, `toggle`, `commit:<text>`, `cancel`.
+    /// What the controls reported, in order: `press:<key>`, `toggle`, `commit:<text>` and `cancel`.
     pub log: Vec<String>,
 }
 
@@ -120,7 +128,9 @@ impl Gallery {
             kind,
             theme,
             six,
-            edit: TextEdit::new("240"),
+            edit: TextEdit::new(FIELD_TEXT),
+            value: FIELD_TEXT.to_owned(),
+            refuse: false,
             on: six == Six::Selected,
             log: Vec::new(),
         }
@@ -147,10 +157,15 @@ fn field(
     label: &'static str,
     error: Option<&'static str>,
 ) -> Field {
-    let f = Field::new(key, label, &g.edit)
+    let f = Field::new(key, label, g.value.clone(), &g.edit)
         .state(g.forced())
         .on_edit(|g: &mut Gallery| &mut g.edit)
-        .on_commit(|g: &mut Gallery, _| g.log.push(format!("commit:{}", g.edit.text)))
+        .on_commit(|g: &mut Gallery, _| {
+            g.log.push(format!("commit:{}", g.edit.text));
+            if !g.refuse {
+                g.value = g.edit.text.clone();
+            }
+        })
         .on_cancel(|g: &mut Gallery, _| g.log.push("cancel".into()));
     match error {
         Some(e) => f.error(e),

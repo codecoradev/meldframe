@@ -21,13 +21,13 @@ pub const THEME: Theme = Theme::Dark;
 pub const BAR_HEIGHT: f32 = size::CONTROL_LG + 2.0 * space::S1;
 
 /// The height of a button of the bar, in points.
-const BUTTON_HEIGHT: f32 = size::CONTROL_MD;
+pub const BUTTON_HEIGHT: f32 = size::CONTROL_MD;
 
 /// The width of a button of the bar, in points: two of the tallest control.
-const BUTTON_WIDTH: f32 = 2.0 * size::CONTROL_XL;
+pub const BUTTON_WIDTH: f32 = 2.0 * size::CONTROL_XL;
 
 /// The width of the status text, in points: five control heights, wide enough for the longest words of a connection state.
-const STATUS_WIDTH: f32 = 5.0 * size::CONTROL_LG;
+pub const STATUS_WIDTH: f32 = 5.0 * size::CONTROL_LG;
 
 /// The colour of a role in the theme of the chrome.
 pub fn colour(role: Colour) -> rune::Color {
