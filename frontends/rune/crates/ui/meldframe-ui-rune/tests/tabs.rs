@@ -169,3 +169,22 @@ fn the_selected_tab_is_filled_with_hairline_and_the_others_have_no_fill() {
     assert_eq!(fill("activity"), rune::Color::TRANSPARENT.hex());
     assert!(!tab(&rt, "archive").focusable && tab(&rt, "design").focusable);
 }
+
+#[test]
+fn a_count_of_zero_draws_no_badge_and_adds_nothing_to_the_name() {
+    let rt = tabs();
+    let has_badge = |id: &str| {
+        let tab = format!("tab-{id}");
+        rt.elements()
+            .iter()
+            .any(|e| e.key.as_deref() == Some("badge") && e.path.contains(&tab))
+    };
+    assert!(!has_badge("design"), "the Design tab counts 0");
+    assert!(
+        has_badge("activity") && has_badge("review"),
+        "a count and an unknown count are drawn"
+    );
+    let tree = rt.accessibility_json().to_string();
+    assert!(tree.contains("\"name\":\"Design\""), "{tree}");
+    assert!(!tree.contains("Design 0"), "{tree}");
+}

@@ -174,10 +174,16 @@ fn escape_the_close_button_and_a_press_outside_close_a_popover_and_the_focus_goe
     click(&mut rt, "close");
     assert_eq!(rt.state.log, ["close"]);
     assert_eq!(focused(&rt).as_deref(), Some("share-button"));
+    // A press outside, with the focus inside the popover: it asks for the close and the focus goes back to the trigger.
     let mut rt = popover();
+    for _ in 0..3 {
+        press(&mut rt, Key::Tab);
+    }
+    assert_eq!(focused(&rt).as_deref(), Some("copy"));
     let (w, h) = rt.window_viewport();
     click_at(&mut rt, w - 4.0, h - 4.0);
     assert_eq!(rt.state.log, ["close"]);
+    assert_eq!(focused(&rt).as_deref(), Some("share-button"));
 }
 
 /// An empty label (text that came from a file, U9) never stops the view: a row is "Menu item" and a popover "Popover".
@@ -203,6 +209,34 @@ fn an_empty_label_names_a_menu_row_and_a_popover_by_what_it_is() {
         assert!(
             tree.contains(&format!("\"name\":\"{name}\"")),
             "{name} in {tree}"
+        );
+    }
+}
+
+/// A row of the menu is a control high (32), as the web `Menu` row is (`h-(--mf-size-control-lg)`, DESIGN.md 5.1): the kit's own row
+/// is 28, so this fails when the menu does not set the height of its rows.
+#[test]
+fn a_menu_row_is_as_high_as_a_control_and_the_rows_follow_one_another() {
+    use meldframe_ui_rune::bound::size;
+    let rt = menu();
+    let rows: Vec<[f32; 4]> = ["rename", "duplicate", "export", "delete"]
+        .iter()
+        .map(|k| {
+            rt.elements()
+                .into_iter()
+                .find(|e| e.key.as_deref() == Some(*k))
+                .unwrap_or_else(|| panic!("no row {k}"))
+                .rect
+        })
+        .collect();
+    for (row, key) in rows.iter().zip(["rename", "duplicate", "export", "delete"]) {
+        assert_eq!(row[3], size::CONTROL_LG, "{key}");
+    }
+    for pair in rows.windows(2) {
+        assert_eq!(
+            pair[1][1],
+            pair[0][1] + size::CONTROL_LG,
+            "no gap between rows"
         );
     }
 }
