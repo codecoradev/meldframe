@@ -39,13 +39,14 @@ fn type_text(mime: &str) -> &str {
     }
 }
 
-/// A size for a person: bytes, then KB and MB (1,024 to the step) with one decimal for MB.
+/// A size for a person: bytes, then KB and MB (1,024 to the step) with one decimal for MB. A size that rounds to 1,024 KB is 1.0 MB.
 fn size_text(bytes: u64) -> String {
     const KB: u64 = 1024;
+    let kb = (bytes as f64 / KB as f64).round();
     if bytes < KB {
         format!("{bytes} B")
-    } else if bytes < KB * KB {
-        format!("{} KB", (bytes as f64 / KB as f64).round())
+    } else if kb < KB as f64 {
+        format!("{kb} KB")
     } else {
         format!(
             "{:.1} MB",

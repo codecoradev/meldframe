@@ -159,3 +159,35 @@ fn a_note_is_a_note_and_the_locked_position_is_explained_to_a_reader() {
     );
     assert!(must(&rt, "prop-position-note").text.is_some());
 }
+
+#[test]
+fn the_mini_remove_buttons_of_the_border_and_of_a_gradient_stop_are_named_and_reach_the_hit_area() {
+    use meldframe_app::{FillKind, Property};
+    for theme in Theme::ALL {
+        let border = window_styled("r1", theme);
+        let stops = window_set(
+            "r1",
+            theme,
+            vec![
+                Property::FillType(FillKind::Linear),
+                Property::AddGradientStop {},
+            ],
+        );
+        for (rt, key, name) in [
+            (&border, "prop-border-remove", "Remove border"),
+            (&stops, "prop-gradient-0-remove", "Remove stop 1"),
+            (&stops, "prop-gradient-2-remove", "Remove stop 3"),
+        ] {
+            let e = must(rt, key);
+            let what = format!("{key} {}", theme.name());
+            assert_eq!(e.label.as_deref(), Some(name), "{what}");
+            assert!(e.focusable && !e.inert, "{what}: enabled");
+            assert_eq!(e.role, "button", "{what}");
+            assert!(
+                e.rect[2] >= size::CONTROL_SM && e.rect[3] >= size::CONTROL_SM,
+                "{what}: {:?}",
+                e.rect
+            );
+        }
+    }
+}

@@ -439,3 +439,35 @@ fn the_keys_of_the_grid_scroll_the_tile_they_focus_into_view() {
     assert_eq!(focus_key(&rt).as_deref(), Some("image-tile-0"));
     assert!(whole_in_view(&must(&rt, "image-tile-0")));
 }
+
+#[test]
+fn a_size_that_rounds_to_1024_kb_is_1_mb_and_the_steps_around_it_are_where_they_were() {
+    let mut rt = window(nodes(FILE), &["r1"], Theme::Dark);
+    click(&mut rt, "prop-fill-type-image");
+    let request = rt.state.app.state().assets.request;
+    let sizes = [1023, 1024, 1_048_063, 1_048_064, 1_048_575, 1_048_576];
+    let mut page = assets(0, sizes.len());
+    for (a, bytes) in page.iter_mut().zip(sizes) {
+        a.bytes = bytes;
+        a.mime = "image/png".into();
+    }
+    act(
+        &mut rt,
+        Action::AssetsLoaded {
+            request,
+            after: None,
+            page: AssetPage {
+                assets: page,
+                next: None,
+            },
+        },
+    );
+    let said: Vec<_> = tiles(&rt)
+        .iter()
+        .map(|l| l.rsplit(", ").next().unwrap().to_owned())
+        .collect();
+    assert_eq!(
+        said,
+        ["1023 B", "1 KB", "1023 KB", "1.0 MB", "1.0 MB", "1.0 MB"]
+    );
+}
