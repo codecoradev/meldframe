@@ -18,15 +18,15 @@ fn the_revision_is_a_full_commit_id() {
     assert!(RUNE_REVISION.bytes().all(|b| b.is_ascii_hexdigit()));
 }
 
-/// The `rune` dependency and the eight patches, and every `rev` in the manifest is the constant.
+/// The `rune` and `rune-kit` dependencies and the eight patches, and every `rev` in the manifest is the constant.
 #[test]
-fn the_manifest_pins_rune_and_eight_patches_at_one_revision() {
+fn the_manifest_pins_rune_the_kit_and_eight_patches_at_one_revision() {
     let manifest = read("Cargo.toml");
     let revs: Vec<&str> = manifest
         .lines()
         .filter(|l| !l.trim_start().starts_with('#') && l.contains("rev = \""))
         .collect();
-    assert_eq!(revs.len(), 9, "rune and eight patches: {revs:?}");
+    assert_eq!(revs.len(), 10, "rune, rune-kit and eight patches: {revs:?}");
     let pin = format!("git = \"{RUNE_URL}\", rev = \"{RUNE_REVISION}\"");
     for line in revs {
         assert!(line.contains(&pin), "not at the pinned revision: {line}");
