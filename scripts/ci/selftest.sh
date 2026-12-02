@@ -210,6 +210,9 @@ rm -rf "$tmp"
 # The Cora review of cora-review.yml (its own file, to keep this one under 500 lines; it shares `here` and `fail`).
 . "$here/selftest-cora.sh"
 
+# The size count of a pull request (pr-size.sh).
+. "$here/selftest-pr-size.sh"
+
 # the shell scripts keep to what a stock Mac has (a scan, and the port function of tools/dev-smoke.sh)
 portable=$(mktemp)
 if bash "$here/../portable-shell-test.sh" >"$portable" 2>&1; then echo "pass  portable shell scripts"; else echo "FAIL  portable shell scripts"; sed 's/^/      /' "$portable"; fail=1; fi
