@@ -21,9 +21,9 @@ pub fn c7() -> Report {
         "C7",
         "needs macOS input methods (Japanese, Chinese, Korean, the emoji picker, dead keys) and a person to judge the candidate window",
         &[
-            "a text field wired to the app layer's text edit (state.textEdit, T12) in the desktop shell; the skeleton has none",
+            "a person on a Mac with the five input sources of section 10, following docs/rune-text-field-ime-manual.md (the field of E8.3.8 is built and mounted in the shell, and only the headless runtime has run it)",
             "a development server with a second credential for the node deleted by someone else (check K4)",
-            "a person on a Mac with the five input sources of section 10",
+            "a way to read the op count of the file and the undo depth that this command prints: it prints none, so the manual script counts by hand",
         ],
     )
 }
