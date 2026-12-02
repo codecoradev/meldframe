@@ -19,6 +19,7 @@ workspace = true
 [dependencies]
 rune = { workspace = true }
 meldframe-desktop = { path = "../desktop" }
+meldframe-browser-io = { path = "../../crates/os/meldframe-browser-io" }
 meldframe-net-web = { path = "../../crates/os/meldframe-net-web" }
 meldframe-protocol = { path = "../../../../crates/core/meldframe-protocol" }
 meldframe-text = { path = "../../../../crates/core/meldframe-text" }

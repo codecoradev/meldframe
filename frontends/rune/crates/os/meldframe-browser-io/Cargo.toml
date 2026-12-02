@@ -1,0 +1,19 @@
+[package]
+name = "meldframe-browser-io"
+description = "The browser's own I/O behind traits with null adapters (E8.4.2, L6): save a file through a Blob, put text or a PNG on the clipboard, and the rules that decide what may be saved. A few lines of JavaScript, counted, and the rest is Rust. No window, no toolkit, no editor rule."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "os"
+
+[lints]
+workspace = true
+
+[dependencies]
+meldframe-text = { path = "../../../../../crates/core/meldframe-text" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+js-sys = "0.3"

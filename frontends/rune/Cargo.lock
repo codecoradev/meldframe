@@ -1754,6 +1754,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-browser-io"
+version = "0.0.0"
+dependencies = [
+ "js-sys",
+ "meldframe-text",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "meldframe-camera"
 version = "0.0.0"
 dependencies = [
@@ -2036,6 +2045,7 @@ name = "meldframe-web-rune"
 version = "0.0.0"
 dependencies = [
  "js-sys",
+ "meldframe-browser-io",
  "meldframe-desktop",
  "meldframe-net-web",
  "meldframe-protocol",
