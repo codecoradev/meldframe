@@ -850,10 +850,8 @@ name = "editor-layout-rune"
 version = "0.0.0"
 dependencies = [
  "meldframe-app",
- "meldframe-protocol",
  "meldframe-ui-rune",
  "rune",
- "serde_json",
 ]
 
 [[package]]
@@ -1770,8 +1768,11 @@ name = "meldframe-browser-io"
 version = "0.0.0"
 dependencies = [
  "js-sys",
+ "meldframe-protocol",
  "meldframe-text",
+ "serde_json",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
 ]
 
 [[package]]
@@ -2067,6 +2068,7 @@ dependencies = [
  "serde",
  "serde_json",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
  "web-sys",
 ]
 

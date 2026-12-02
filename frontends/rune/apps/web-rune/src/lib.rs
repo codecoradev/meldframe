@@ -10,6 +10,8 @@
 //! checked before this crate's wasm is fetched (`web/support.js`, E8.4.3).
 
 #[cfg(target_arch = "wasm32")]
+mod intake;
+#[cfg(target_arch = "wasm32")]
 mod io;
 mod live;
 pub mod scene;

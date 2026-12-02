@@ -20,11 +20,17 @@
 pub mod editor;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod headless;
+mod incoming;
+pub mod keys;
 #[cfg(not(target_arch = "wasm32"))]
 mod link;
 #[cfg(target_arch = "wasm32")]
 mod link_web;
 pub mod tree;
+
+pub use incoming::Incoming;
+#[cfg(target_arch = "wasm32")]
+pub use link_web::{post, selected_nodes};
 
 use canvas_ui_rune::SceneShape;
 use meldframe_app::{Action, App, Connection, Direction, Effect, LoadError};
@@ -86,7 +92,11 @@ pub struct State {
     #[cfg(target_arch = "wasm32")]
     net: Option<Net>,
     notice: Option<Notice>,
+    /// What the last pasted or dropped file came to, when it was refused (`Incoming::Notice`); gone when the next one is taken.
+    intake: Option<String>,
     shape: SceneShape,
+    /// Whether the platform is a Mac: how a key is written for the person, and which modifier the primary one is (`keys`).
+    mac: bool,
     /// The name of the file the state was asked to open (the host's own setting, not text from the server), for the editor's
     /// header; none for a state that was handed its nodes.
     file: Option<String>,
@@ -116,7 +126,9 @@ impl State {
             web_config: None,
             net: None,
             notice: None,
+            intake: None,
             shape: SceneShape::default(),
+            mac: cfg!(target_os = "macos"),
             file: None,
             actor: ACTOR.to_owned(),
         }
@@ -163,6 +175,21 @@ impl State {
         self.apply(action);
     }
 
+    /// Whether the platform is a Mac.
+    pub fn mac(&self) -> bool {
+        self.mac
+    }
+
+    /// Say which platform the keys are for (a test of the other one).
+    pub fn set_mac(&mut self, mac: bool) {
+        self.mac = mac;
+    }
+
+    /// Whether the element with this key is a field that takes text: it owns every key (`KeyFocus::TextField`). The shell has none yet.
+    pub(crate) fn is_field(&self, _key: &str) -> bool {
+        false
+    }
+
     /// What is wrong with reaching the server, if anything.
     pub fn notice(&self) -> Option<&Notice> {
         self.notice.as_ref()
@@ -181,6 +208,11 @@ impl State {
     /// The effects the app asked the transport for, not carried out yet.
     pub fn outbox(&self) -> &[Effect] {
         &self.outbox
+    }
+
+    /// The words of the status line: the connection, and what is wrong with reaching the server or with the last file taken.
+    pub fn status_words(&self) -> String {
+        status_words(self)
     }
 
     /// The cached shape of the canvas, for its counters.
@@ -213,9 +245,16 @@ fn connection_words(connection: &Connection) -> String {
 /// The status line: the connection state, and what is wrong with reaching the server when something is.
 fn status_words(state: &State) -> String {
     let connection = connection_words(&state.app.state().connection);
-    match &state.notice {
-        Some(notice) => format!("{connection}: {}", notice.words()),
-        None => connection,
+    let words: Vec<String> = state
+        .notice
+        .iter()
+        .map(Notice::words)
+        .chain(state.intake.clone())
+        .collect();
+    if words.is_empty() {
+        connection
+    } else {
+        format!("{connection}: {}", words.join(" "))
     }
 }
 
@@ -268,7 +307,10 @@ pub(crate) fn spec_with(
     init: fn() -> State,
     root: fn(&State, &mut Cx<State>) -> El,
 ) -> AppSpec<State> {
-    let spec = AppSpec::new("Meldframe", WINDOW_SIZE, init, root);
+    let spec = AppSpec {
+        on_key: Some(keys::on_key),
+        ..AppSpec::new("Meldframe", WINDOW_SIZE, init, root)
+    };
     #[cfg(target_arch = "wasm32")]
     let spec = AppSpec {
         setup: Some(|state: &mut State, wake: rune::Waker| state.start_web(wake)),

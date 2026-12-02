@@ -14,6 +14,11 @@ pub fn valid_id(id: &str, max: usize) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | ':' | '.'))
 }
 
+/// The largest image an asset can be, in bytes: 10 MiB. The one authority: the asset store (`assets`) and the upload route read it
+/// from here to stop reading past it, and a shell that takes a pasted or dropped file reads it to refuse one that is plainly over
+/// the limit before it reads it.
+pub const MAX_ASSET_BYTES: usize = 10 * 1024 * 1024;
+
 /// The length of an asset id, in characters (and bytes): the lower-case hex of a SHA-256.
 pub const ASSET_ID_LEN: usize = 64;
 
