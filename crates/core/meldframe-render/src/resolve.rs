@@ -241,8 +241,9 @@ fn visit<'a>(
 }
 
 /// `#rgb`, `#rgba`, `#rrggbb` or `#rrggbbaa` as `(0xRRGGBB, alpha byte)`; a form with no alpha has 255. Anything else is no
-/// fill.
-fn parse_fill(css: &str) -> Option<(u32, u8)> {
+/// fill. The colour of a gradient stop is read the same way (every stop of a [`PaintedGradient`] is such a colour), so a painter
+/// that draws a gradient reads it here and not with a copy of the rule.
+pub fn parse_fill(css: &str) -> Option<(u32, u8)> {
     let hex = css.strip_prefix('#').filter(|_| is_hex(css))?;
     let v = u32::from_str_radix(hex, 16).ok()?;
     let short = |v: u32| {

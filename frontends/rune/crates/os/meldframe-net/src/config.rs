@@ -63,7 +63,8 @@ impl fmt::Display for ConfigError {
 
 impl std::error::Error for ConfigError {}
 
-/// A bearer token. Its `Debug` output is fixed text, and only this crate can read it back.
+/// A bearer token. Its `Debug` output is fixed text, and nothing returns it: this crate reads it to build the header, and
+/// [`Token::expose`] hands it to a closure, for a scrubber that must know it.
 #[derive(Clone, PartialEq, Eq)]
 pub struct Token(String);
 
@@ -75,6 +76,12 @@ impl Token {
             return Err(ConfigError::BadToken);
         }
         Ok(Token(t.to_string()))
+    }
+
+    /// Hands the token to `f`, once, for a scrubber that registers it as a literal so that no log line carries it. The
+    /// closure sees the text and nothing else of this type does: it is not returned, formatted or stored here.
+    pub fn expose(&self, f: &mut dyn FnMut(&str)) {
+        f(&self.0);
     }
 
     /// The value of the `Authorization` header.

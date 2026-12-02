@@ -7,7 +7,9 @@
 
 use crate::ctx::{Ctx, Opts};
 use crate::swatch::swatch;
-use meldframe_app::variables::variables_panel::field_name;
+use meldframe_app::variables::variables_panel::{
+    field_label as label, field_name, type_id as kind,
+};
 use meldframe_app_model::{Action, BindField, Picker, PickerRow};
 use meldframe_protocol::VarType;
 use meldframe_ui_rune::bound::{
@@ -15,22 +17,6 @@ use meldframe_ui_rune::bound::{
 };
 use meldframe_ui_rune::controls::{Button, Popover, Size, Variant};
 use rune::{El, ScrollSpec, Tx, col, row, text};
-
-/// What the field is called in the label of its button and in the note of its picker.
-fn label(field: BindField) -> &'static str {
-    match field {
-        BindField::Fill => "Fill",
-        BindField::Radius => "Radius",
-        BindField::Opacity => "Opacity",
-    }
-}
-
-fn kind(k: VarType) -> &'static str {
-    match k {
-        VarType::Color => "color",
-        VarType::Number => "number",
-    }
-}
 
 /// The bind button of `field` with its picker. The picker is mounted in the layer above the page while the app state says it is open.
 pub(crate) fn bind<S: 'static>(ctx: &Ctx<S>, field: BindField) -> El {

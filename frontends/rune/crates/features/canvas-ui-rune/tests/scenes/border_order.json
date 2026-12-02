@@ -1,0 +1,6 @@
+[
+  {"id": "page", "type": "frame", "x": 0, "y": 0, "w": 400, "h": 300, "fill": "#ffffff", "clip": false},
+  {"id": "bf", "type": "frame", "parentId": "page", "x": 20, "y": 20, "w": 100, "h": 100, "fill": "#c8c8c8", "clip": true,
+   "border": {"width": 8, "color": "#0000ff", "position": "inside"}},
+  {"id": "bc", "type": "rect", "parentId": "bf", "x": 0, "y": 0, "w": 40, "h": 40, "fill": "#008000"}
+]

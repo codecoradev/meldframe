@@ -1,0 +1,1467 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      960.0,
+      1100.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          960.0,
+          1100.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              960.0,
+              1100.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  120.0,
+                  259.5,
+                  720.0,
+                  581.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      120.0,
+                      259.5,
+                      720.0,
+                      99.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          136.0,
+                          275.5,
+                          670.0,
+                          23.0
+                        ],
+                        "name": "Import variables",
+                        "role": "label"
+                      },
+                      {
+                        "bounds": [
+                          136.0,
+                          302.5,
+                          670.0,
+                          40.0
+                        ],
+                        "name": "Add the variables of CSS text to this file. Your file changes only when you press Import, and one undo takes the import back.",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          806.0,
+                          273.5,
+                          20.0,
+                          20.0
+                        ],
+                        "key": "close",
+                        "name": "Close",
+                        "role": "button",
+                        "states": [
+                          "focused"
+                        ]
+                      }
+                    ],
+                    "key": "header",
+                    "role": "group"
+                  },
+                  {
+                    "bounds": [
+                      120.0,
+                      358.5,
+                      720.0,
+                      482.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          120.0,
+                          358.5,
+                          720.0,
+                          482.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              136.0,
+                              374.5,
+                              688.0,
+                              218.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  136.0,
+                                  398.5,
+                                  688.0,
+                                  194.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "set-value",
+                                      "replace-selected-text",
+                                      "set-text-selection"
+                                    ],
+                                    "bounds": [
+                                      148.0,
+                                      410.5,
+                                      664.0,
+                                      17.0
+                                    ],
+                                    "key": "input",
+                                    "name": "CSS to import",
+                                    "placeholder": "Paste CSS with a :root, .dark or @theme block",
+                                    "role": "multiline-text-input",
+                                    "value": ""
+                                  }
+                                ],
+                                "key": "box",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "import-text",
+                            "name": "CSS to import",
+                            "role": "group"
+                          },
+                          {
+                            "actions": [
+                              "click",
+                              "focus"
+                            ],
+                            "bounds": [
+                              136.0,
+                              604.5,
+                              117.9,
+                              32.0
+                            ],
+                            "key": "import-choose",
+                            "name": "Choose a file…",
+                            "role": "button"
+                          },
+                          {
+                            "bounds": [
+                              265.9,
+                              604.5,
+                              62.5,
+                              32.0
+                            ],
+                            "key": "import-clear",
+                            "name": "Clear",
+                            "role": "button",
+                            "states": [
+                              "disabled"
+                            ]
+                          },
+                          {
+                            "bounds": [
+                              340.3,
+                              612.0,
+                              483.7,
+                              17.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  340.3,
+                                  612.0,
+                                  483.7,
+                                  17.0
+                                ],
+                                "key": "text",
+                                "name": "This file is 2.0 MiB. A style sheet of more than 1.0 MiB is not read here: send it in parts.",
+                                "role": "label"
+                              }
+                            ],
+                            "key": "import-note",
+                            "name": "This file is 2.0 MiB. A style sheet of more than 1.0 MiB is not read here: send it in parts.",
+                            "role": "status",
+                            "states": [
+                              "live-polite"
+                            ]
+                          },
+                          {
+                            "bounds": [
+                              136.0,
+                              648.5,
+                              688.0,
+                              32.0
+                            ],
+                            "key": "import-help@0",
+                            "name": "Reads the custom properties of :root, of a dark rule (.dark, [data-theme=dark] or a prefers-color-scheme: dark query) and of a Tailwind v4 @theme block. Nothing in the text is run or fetched, and the file does not leave your computer.",
+                            "role": "label"
+                          },
+                          {
+                            "bounds": [
+                              136.0,
+                              692.5,
+                              688.0,
+                              32.0
+                            ],
+                            "key": "import-help@1",
+                            "name": "At most 50 variables at a time: for a longer style sheet, ask your agent to use the tool import_tokens, which reads the same CSS in parts.",
+                            "role": "label"
+                          },
+                          {
+                            "bounds": [
+                              136.0,
+                              736.5,
+                              688.0,
+                              32.0
+                            ],
+                            "key": "import-help@2",
+                            "name": "The import only adds, and one undo takes it all back. The names are read as written (--brand-500 is the variable brand-500), in a collection made for the block it came from.",
+                            "role": "label"
+                          },
+                          {
+                            "bounds": [
+                              136.0,
+                              780.5,
+                              688.0,
+                              0.0
+                            ],
+                            "key": "import-result",
+                            "role": "status",
+                            "states": [
+                              "live-polite"
+                            ]
+                          },
+                          {
+                            "actions": [
+                              "click",
+                              "focus"
+                            ],
+                            "bounds": [
+                              681.3,
+                              792.5,
+                              64.6,
+                              32.0
+                            ],
+                            "key": "import-close",
+                            "name": "Close",
+                            "role": "button"
+                          },
+                          {
+                            "bounds": [
+                              753.9,
+                              792.5,
+                              70.2,
+                              32.0
+                            ],
+                            "key": "import-run",
+                            "name": "Import",
+                            "role": "button",
+                            "states": [
+                              "disabled"
+                            ]
+                          }
+                        ],
+                        "key": "import",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "body",
+                    "role": "group"
+                  }
+                ],
+                "description": "Add the variables of CSS text to this file. Your file changes only when you press Import, and one undo takes the import back.",
+                "key": "import-dialog-dialog",
+                "name": "Import variables",
+                "role": "dialog",
+                "states": [
+                  "modal"
+                ]
+              }
+            ],
+            "key": "import-dialog-layer",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        960.0,
+        1100.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        960.0,
+        1100.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "variables",
+      "label": "Variables",
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/variables",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        928.0,
+        133.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "var-search",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-search",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        928.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/#0/variables/var-search/box",
+      "radius": 8.0,
+      "rect": [
+        16.0,
+        16.0,
+        928.0,
+        28.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "value",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/variables/var-search/box/value",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        916.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/#0/variables/var-search/box/value/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        30.0,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#18181bff",
+      "key": "input",
+      "label": "Search variables",
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/#0/variables/var-search/box/value/input",
+      "radius": 0.0,
+      "rect": [
+        28.0,
+        21.5,
+        904.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": ""
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "var-header",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-header",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        52.0,
+        928.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "var-manage",
+      "label": "Manage",
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/variables/var-header/var-manage",
+      "radius": 8.0,
+      "rect": [
+        16.0,
+        52.0,
+        70.3,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/#0/variables/var-header/var-manage/label",
+      "radius": 0.0,
+      "rect": [
+        28.0,
+        57.5,
+        46.3,
+        17.0
+      ],
+      "role": "text",
+      "text": "Manage"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/variables/var-header/#1",
+      "radius": 0.0,
+      "rect": [
+        94.3,
+        66.0,
+        810.97,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#52525bff",
+      "key": "var-count",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/variables/var-header/var-count",
+      "radius": 0.0,
+      "rect": [
+        913.27,
+        58.0,
+        30.73,
+        16.0
+      ],
+      "role": "text",
+      "text": "0 of 0"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "var-dialogs",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-dialogs",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        88.0,
+        928.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "var-import",
+      "label": "Import variables",
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/#0/variables/var-dialogs/var-import",
+      "radius": 8.0,
+      "rect": [
+        16.0,
+        88.0,
+        116.89,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "kit-root/#0/variables/var-dialogs/var-import/label",
+      "radius": 0.0,
+      "rect": [
+        28.0,
+        93.5,
+        92.89,
+        17.0
+      ],
+      "role": "text",
+      "text": "Import variables"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "var-export",
+      "label": "Export variables",
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/#0/variables/var-dialogs/var-export",
+      "radius": 8.0,
+      "rect": [
+        140.89,
+        88.0,
+        116.89,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 16,
+      "path": "kit-root/#0/variables/var-dialogs/var-export/label",
+      "radius": 0.0,
+      "rect": [
+        152.89,
+        93.5,
+        92.89,
+        17.0
+      ],
+      "role": "text",
+      "text": "Export variables"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "var-list",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-list",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        124.0,
+        928.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#52525bff",
+      "key": "var-empty",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-empty",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        132.0,
+        928.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "This file has no variables yet. An agent can import variables or add them."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000059",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "import-dialog-scrim",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/import-dialog-scrim",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        960.0,
+        1100.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "import-dialog-layer",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/import-dialog-layer",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        960.0,
+        1100.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": "Add the variables of CSS text to this file. Your file changes only when you press Import, and one undo takes the import back.",
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "import-dialog-dialog",
+      "label": "Import variables",
+      "opacity": 1.0,
+      "parent": 21,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog",
+      "radius": 12.0,
+      "rect": [
+        120.0,
+        259.5,
+        720.0,
+        581.0
+      ],
+      "role": "dialog",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "header",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 22,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/header",
+      "radius": 0.0,
+      "rect": [
+        120.0,
+        259.5,
+        720.0,
+        99.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 23,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/header/#0",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        275.5,
+        670.0,
+        67.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 24,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/header/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        275.5,
+        670.0,
+        23.0
+      ],
+      "role": "text",
+      "text": "Import variables"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 24,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/header/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        302.5,
+        670.0,
+        40.0
+      ],
+      "role": "text",
+      "text": "Add the variables of CSS text to this file. Your file changes only when you press Import, and one undo takes the import back."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "close",
+      "label": "Close",
+      "opacity": 1.0,
+      "parent": 23,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/header/close",
+      "radius": 8.0,
+      "rect": [
+        806.0,
+        273.5,
+        20.0,
+        20.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "icon",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/header/close/icon",
+      "radius": 0.0,
+      "rect": [
+        808.0,
+        275.5,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "body",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 22,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body",
+      "radius": 0.0,
+      "rect": [
+        120.0,
+        358.5,
+        720.0,
+        482.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "import",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 29,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import",
+      "radius": 0.0,
+      "rect": [
+        120.0,
+        358.5,
+        720.0,
+        482.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "import-text",
+      "label": "CSS to import",
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-text",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        374.5,
+        688.0,
+        218.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 31,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-text/label",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        374.5,
+        688.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 32,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-text/label/text",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        374.5,
+        79.2,
+        16.0
+      ],
+      "role": "text",
+      "text": "CSS to import"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 31,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-text/box",
+      "radius": 8.0,
+      "rect": [
+        136.0,
+        398.5,
+        688.0,
+        194.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "input",
+      "label": "CSS to import",
+      "opacity": 1.0,
+      "parent": 34,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-text/box/input",
+      "radius": 0.0,
+      "rect": [
+        148.0,
+        410.5,
+        664.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": ""
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        604.5,
+        688.0,
+        32.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "import-choose",
+      "label": "Choose a file…",
+      "opacity": 1.0,
+      "parent": 36,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1/import-choose",
+      "radius": 8.0,
+      "rect": [
+        136.0,
+        604.5,
+        117.86,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 37,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1/import-choose/label",
+      "radius": 0.0,
+      "rect": [
+        152.0,
+        612.0,
+        85.86,
+        17.0
+      ],
+      "role": "text",
+      "text": "Choose a file…"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "import-clear",
+      "label": "Clear",
+      "opacity": 1.0,
+      "parent": 36,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1/import-clear",
+      "radius": 8.0,
+      "rect": [
+        265.86,
+        604.5,
+        62.45,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 39,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1/import-clear/label",
+      "radius": 0.0,
+      "rect": [
+        281.86,
+        612.0,
+        30.45,
+        17.0
+      ],
+      "role": "text",
+      "text": "Clear"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "import-note",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 36,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1/import-note",
+      "radius": 0.0,
+      "rect": [
+        340.31,
+        612.0,
+        483.69,
+        17.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#b91c1cff",
+      "key": "text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 41,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#1/import-note/text",
+      "radius": 0.0,
+      "rect": [
+        340.31,
+        612.0,
+        483.69,
+        17.0
+      ],
+      "role": "text",
+      "text": "This file is 2.0 MiB. A style sheet of more than 1.0 MiB is not read here: send it in parts."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "import-help@0",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-help@0",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        648.5,
+        688.0,
+        32.0
+      ],
+      "role": "text",
+      "text": "Reads the custom properties of :root, of a dark rule (.dark, [data-theme=dark] or a prefers-color-scheme: dark query) and of a Tailwind v4 @theme block. Nothing in the text is run or fetched, and the file does not leave your computer."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "import-help@1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-help@1",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        692.5,
+        688.0,
+        32.0
+      ],
+      "role": "text",
+      "text": "At most 50 variables at a time: for a longer style sheet, ask your agent to use the tool import_tokens, which reads the same CSS in parts."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "import-help@2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-help@2",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        736.5,
+        688.0,
+        32.0
+      ],
+      "role": "text",
+      "text": "The import only adds, and one undo takes it all back. The names are read as written (--brand-500 is the variable brand-500), in a collection made for the block it came from."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "import-result",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/import-result",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        780.5,
+        688.0,
+        0.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#6",
+      "radius": 0.0,
+      "rect": [
+        136.0,
+        792.5,
+        688.0,
+        32.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "import-close",
+      "label": "Close",
+      "opacity": 1.0,
+      "parent": 47,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#6/import-close",
+      "radius": 8.0,
+      "rect": [
+        681.27,
+        792.5,
+        64.59,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 48,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#6/import-close/label",
+      "radius": 0.0,
+      "rect": [
+        697.27,
+        800.0,
+        32.59,
+        17.0
+      ],
+      "role": "text",
+      "text": "Close"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "import-run",
+      "label": "Import",
+      "opacity": 1.0,
+      "parent": 47,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#6/import-run",
+      "radius": 8.0,
+      "rect": [
+        753.86,
+        792.5,
+        70.14,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 50,
+      "path": "kit-root/import-dialog-layer/import-dialog-dialog/body/import/#6/import-run/label",
+      "radius": 0.0,
+      "rect": [
+        769.86,
+        800.0,
+        38.14,
+        17.0
+      ],
+      "role": "text",
+      "text": "Import"
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    960.0,
+    1100.0
+  ]
+}

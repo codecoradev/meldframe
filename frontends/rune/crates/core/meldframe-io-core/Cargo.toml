@@ -1,0 +1,12 @@
+[package]
+name = "meldframe-io-core"
+description = "What a shell does for a view outside its window, as traits with null adapters (E8.3.7, rule L6): save a file through the native file dialog, and put text on the clipboard. No platform code; the adapters of a platform are os crates."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "core"
+
+[lints]
+workspace = true

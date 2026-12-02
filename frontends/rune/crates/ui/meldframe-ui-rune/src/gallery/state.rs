@@ -8,6 +8,9 @@ use rune::TextEdit;
 /// The text a field starts with, in the edit and as the app layer's value.
 const FIELD_TEXT: &str = "240";
 
+/// The text a multi-line field starts with.
+const AREA_TEXT: &str = ":root {\n  --radius: 8px;\n}";
+
 /// The state of a page of the gallery: the scene, the shell-side value a field shows, and what the controls did.
 #[derive(Debug)]
 pub struct Gallery {
@@ -25,6 +28,8 @@ pub struct Gallery {
     pub on: bool,
     /// The id of the selected tab (the app layer's answer, here the page's own).
     pub tab: String,
+    /// The id of the chosen segment (the app layer's answer, here the page's own).
+    pub segment: String,
     /// Whether the menu and the popover of their scenes are open (the shell's answer, here the page's own).
     pub menu_open: bool,
     pub popover_open: bool,
@@ -32,21 +37,27 @@ pub struct Gallery {
     pub dialog: Option<&'static str>,
     /// Whether the button that opens the export dialog is left out of the page (the opener went away).
     pub hide_export: bool,
-    /// What the controls reported, in order: `press:<key>`, `toggle`, `select:<id>`, `commit:<text>`, `cancel`, `close` and `close:<dialog>`.
+    /// What the controls reported, in order: `press:<key>`, `toggle`, `select:<id>`, `segment:<id>`, `commit:<text>`, `cancel`, `close` and `close:<dialog>`.
     pub log: Vec<String>,
 }
 
 impl Gallery {
     pub fn new(kind: Kind, six: Six, theme: Theme) -> Gallery {
+        let text = if kind == Kind::TextArea {
+            AREA_TEXT
+        } else {
+            FIELD_TEXT
+        };
         Gallery {
             kind,
             theme,
             six,
-            edit: TextEdit::new(FIELD_TEXT),
-            value: FIELD_TEXT.to_owned(),
+            edit: TextEdit::new(text),
+            value: text.to_owned(),
             refuse: false,
             on: six == Six::Selected,
             tab: "design".to_owned(),
+            segment: "1".to_owned(),
             menu_open: kind == Kind::Menu,
             popover_open: kind == Kind::Popover,
             dialog: (kind == Kind::Dialog).then_some("confirm"),

@@ -14,6 +14,7 @@ use meldframe_ui_rune::bound::{
     Colour as C, Theme, colour, font_size, font_weight, space, text_style,
 };
 use meldframe_ui_rune::controls::{Field, FieldSize, Kit, Switch};
+use meldframe_ui_rune::drafts::HasDrafts;
 use rune::{El, TextEdit, Tx, el, row, text};
 use std::cell::RefCell;
 

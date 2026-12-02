@@ -22,11 +22,11 @@ pub fn runtime(g: Gallery) -> Runtime<Gallery> {
     rt
 }
 
-/// The page as stable JSON, format `meldframe-kit/1`: the window and one object for each element (`path`, `key`, `role`, `label`,
+/// The page of any headless runtime as stable JSON (the Activity panel's goldens use it too), format `meldframe-kit/1`: the window and one object for each element (`path`, `key`, `role`, `label`,
 /// `description`, `text`, `rect` as x, y, width and height in points, `fill`, `border` and `ink` as hex or null, `radius`,
 /// `opacity`, `focusable`, `inert`, `parent`), the keys sorted and the numbers rounded to hundredths. The accessibility tree
 /// is the `a11y` list: role, name, description, whether it is disabled and its checked state.
-pub fn dump<S: 'static>(rt: &Runtime<S>) -> Value {
+pub fn dump_of<S: 'static>(rt: &Runtime<S>) -> Value {
     let round = |v: f32| (f64::from(v) * 100.0).round() / 100.0;
     let elements: Vec<Value> = rt
         .elements()
@@ -47,6 +47,12 @@ pub fn dump<S: 'static>(rt: &Runtime<S>) -> Value {
         "elements": elements,
         "a11y": rt.accessibility_json(),
     })
+}
+
+/// [`dump_of`] under the name the tests of the panels call it by: it takes the runtime of any state, a page of the gallery or a
+/// panel's own.
+pub fn dump<S: 'static>(rt: &Runtime<S>) -> Value {
+    dump_of(rt)
 }
 
 /// A scene by name, `<control>:<state>:<theme>` (`button-primary:hover:dark`), as `meldframe-snap --kit` takes it. A state the
@@ -119,6 +125,25 @@ pub fn snap(g: &Gallery, out: &Path) -> Result<(), String> {
         "1".to_owned(),
     ];
     rune::App::new(AppSpec::new("Meldframe kit", g.kind.window(), init, view))
+        .args(argv)
+        .try_run()
+        .map_err(|e| format!("{e:?}"))
+}
+
+/// A page of another crate rendered to the PNG `out` as [`snap`] renders a scene: `spec` is its app spec (its first state comes
+/// from `spec.init`, a plain function, so the page to start from is handed over through a thread local of the caller's).
+pub fn snap_spec<S: 'static>(spec: AppSpec<S>, out: &Path) -> Result<(), String> {
+    rune::text::set_system_fonts(false);
+    let (w, h) = spec.size;
+    let argv = [
+        "--snap".to_owned(),
+        out.display().to_string(),
+        "--size".to_owned(),
+        format!("{}x{}", w as u32, h as u32),
+        "--scale".to_owned(),
+        "1".to_owned(),
+    ];
+    rune::App::new(spec)
         .args(argv)
         .try_run()
         .map_err(|e| format!("{e:?}"))
