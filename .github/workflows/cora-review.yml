@@ -74,7 +74,12 @@ jobs:
         run: |
           out=review=true
           # A renamed file is listed with both names: the old one may have been code.
-          if [ "$NO_SKIP" = "true" ]; then
+          # The value is compared in lower case; one that is set but is not `true` says so and does not engage.
+          switch=$(printf '%s' "$NO_SKIP" | tr 'A-Z' 'a-z')
+          if [ -n "$switch" ] && [ "$switch" != "true" ]; then
+            echo "::warning::CORA_NO_SKIP is set to '$(printf '%s' "$switch" | tr -cd 'a-z0-9')', which is not true: the skip stays on."
+          fi
+          if [ "$switch" = "true" ]; then
             echo "::notice::CORA_NO_SKIP is true; the review runs."
           elif [ -f scripts/ci/cora-scope.sh ] \
             && gh api "repos/$REPO/pulls/$NUMBER/files" --paginate --jq '.[] | [.filename, (.previous_filename // "")] | @tsv' > listing.tsv \
@@ -102,8 +107,8 @@ jobs:
     # cancelled (a newer push, cancel-in-progress) does not start a model run on a head nobody will read.
     if: ${{ !cancelled() && (needs.scope.result != 'success' || needs.scope.outputs.review != 'false') }}
     runs-on: ubuntu-latest
-    # Two attempts (20 and 10 minutes) and the steps around them.
-    timeout-minutes: 35
+    # Two attempts (20 and 10 minutes of steps), the checkouts and the cache steps.
+    timeout-minutes: 40
     env:
       # A pinned release of the Cora CLI: the token is in the environment while it runs. Part of the cache key.
       CORA_VERSION: v0.21.1
@@ -198,6 +203,12 @@ jobs:
           # A pull request can commit .cora.yaml as a symlink: remove it first so the base copy is a plain file.
           # The same for the files the review action writes: a result file that came with the checkout is not a result.
           rm -f .cora.yaml .cora-ci.yaml cora-results.sarif cora-stderr.log
+          # The base commit must be in the clone. If it is not, the ignore list would be dropped without a word and the
+          # review would run on a diff it is not meant to read, so the job fails here, before any model call.
+          if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            echo "::error::The base commit $BASE_SHA is not in the checkout, so the configuration of the base branch cannot be read. Re-run the job."
+            exit 1
+          fi
           if git cat-file -e "$BASE_SHA:.cora.yaml" 2>/dev/null; then
             git show "$BASE_SHA:.cora.yaml" > .cora.yaml
             echo "Using .cora.yaml from the base branch."
@@ -208,11 +219,11 @@ jobs:
 
       # The scripts and the workflow file below come from the base branch (git show), never from the checkout, which is
       # the pull request's: the steps that follow hold the job's credentials, so no pull request code may run in them.
-      # A missing file fails this step, which means no cache key; the end of the job needs cora-outcome.sh and fails
-      # without it, so that a broken copy is a red check and not a pass.
+      # A missing file fails this step, and so the job, before any model call: the end of the job needs cora-outcome.sh,
+      # so a job without the scripts could only end red after two model runs. The later steps are skipped (the findings
+      # step aside), `Cora verdict` included, and a red job is the right outcome: nothing was reviewed.
       - name: Take the check scripts and the workflow file from the base branch
         id: scripts
-        continue-on-error: true
         env:
           BASE_SHA: ${{ github.sha }}
         run: |
@@ -246,7 +257,11 @@ jobs:
           MODEL: ${{ env.ACCESS_TOKEN && (secrets.ANTHROPIC_MODEL || vars.ANTHROPIC_MODEL || 'claude-opus-5-5') || secrets.CORA_MODEL }}
         run: |
           dir="$RUNNER_TEMP/cora-ci"
-          if [ "$NO_CACHE" = "true" ]; then
+          switch=$(printf '%s' "$NO_CACHE" | tr 'A-Z' 'a-z')
+          if [ -n "$switch" ] && [ "$switch" != "true" ]; then
+            echo "::warning::CORA_NO_CACHE is set to '$(printf '%s' "$switch" | tr -cd 'a-z0-9')', which is not true: the cache stays on."
+          fi
+          if [ "$switch" = "true" ]; then
             echo "::notice::CORA_NO_CACHE is true; no cache key, the review runs."
           elif key=$(sh "$dir/cora-cache-key.sh" "origin/$BASE_REF" HEAD .cora.yaml "$dir/workflow.yml" "$CORA_VERSION" "$MODEL"); then
             echo "$key" >> "$GITHUB_OUTPUT"
@@ -272,7 +287,7 @@ jobs:
           HIT: ${{ steps.restore.outputs.cache-hit }}
         run: |
           marker="$RUNNER_TEMP/cora-verdict/marker"
-          if [ "$HIT" = "true" ] && [ -f "$marker" ] && [ ! -L "$marker" ] && grep -qx "key=$KEY" "$marker" && grep -qx 'verdict=pass' "$marker"; then
+          if [ "$HIT" = "true" ] && [ -f "$marker" ] && [ ! -L "$marker" ] && grep -Fqx "key=$KEY" "$marker" && grep -Fqx 'verdict=pass' "$marker"; then
             head=$(sed -n 's/^head=\([0-9a-f]\{40\}\)$/\1/p' "$marker" | head -n 1)
             pr=$(sed -n 's/^pr=\([0-9]\{1,9\}\)$/\1/p' "$marker" | head -n 1)
             echo "reuse=true" >> "$GITHUB_OUTPUT"
@@ -349,6 +364,7 @@ jobs:
           cora-model: ${{ env.ACCESS_TOKEN && (secrets.ANTHROPIC_MODEL || vars.ANTHROPIC_MODEL || 'claude-opus-5-5') || secrets.CORA_MODEL }}
           # One upload to Code Scanning per job: a second upload with the same category could be rejected after a
           # legitimate pass. The result file is still written, and the classes below read it.
+          # Attempt 1 may have uploaded its fallback result as a Code Scanning alert; this attempt does not upload.
           upload-sarif: false
 
       - name: Did the second attempt reach a verdict?

@@ -26,6 +26,8 @@ case "$cmd" in
     outcome="${2:-}"
     file="${3:-cora-results.sarif}"
     class=no-verdict
+    # A step that failed with a clean, complete result (a failed Code Scanning upload, say) is verdict-fail: red, never
+    # retried and never cached.
     if [ -f "$file" ] && [ ! -L "$file" ] && [ -s "$file" ]; then
       # -I: isolated mode, nothing in the working directory can be imported. A file that is not what it should be answers `bad`.
       shape=$(python3 -I - "$file" <<'PY' 2>/dev/null || echo bad
