@@ -332,17 +332,99 @@ fn a_commit_before_the_next_selection_keeps_each_text() {
     assert_eq!(l.app.state().history.undo_steps, 2);
 }
 
+/// A text over the file's limit of 20,000 characters (`max_text`): the file refuses it at the commit.
+fn too_long() -> String {
+    "x".repeat(20_001)
+}
+
 #[test]
-fn a_text_the_file_refuses_is_refused_and_the_edit_closes_all_the_same() {
+fn a_text_the_file_refuses_is_refused_and_the_edit_stays_open_on_the_same_node_and_text() {
     let mut l = live("hello");
     l.send(begin("t1"));
     l.events.clear();
-    let long = "x".repeat(20_001);
-    let fx = l.send(commit(&long));
+    let fx = l.send(commit(&too_long()));
     assert!(sent(&fx).is_empty());
-    assert_eq!(edit_of(&l), None);
     assert_eq!(get(&l.app, "t1").text, "hello");
     assert_eq!(refused(&mut l), vec!["limit".to_string()]);
+    assert_eq!(
+        edit_of(&l),
+        Some(("t1".into(), "hello".into())),
+        "the edit is open on what it began with, so the person keeps the draft"
+    );
+    assert_eq!(changed(&l.events), 0, "nothing about the edit changed");
+    assert!(!l.app.state().history.can_undo);
+    assert_eq!(l.app.state().pending.len(), 0);
+}
+
+#[test]
+fn the_same_refused_commit_again_is_refused_again() {
+    let mut l = live("hello");
+    l.send(begin("t1"));
+    l.send(commit(&too_long()));
+    assert_eq!(refused(&mut l), vec!["limit".to_string()]);
+    // The person pressed again: it is a new commit, and the file says no once more.
+    l.send(commit(&too_long()));
+    assert_eq!(refused(&mut l), vec!["limit".to_string()]);
+    assert_eq!(edit_of(&l), Some(("t1".into(), "hello".into())));
+}
+
+#[test]
+fn cancel_after_a_refused_commit_closes_the_edit_with_no_op_and_no_notice() {
+    let mut l = live("hello");
+    l.send(begin("t1"));
+    l.send(commit(&too_long()));
+    refused(&mut l);
+    l.events.clear();
+    let fx = l.send(op(TextEditOp::Cancel {}));
+    assert!(fx.is_empty());
+    assert_eq!(edit_of(&l), None);
+    assert_eq!(changed(&l.events), 1);
+    assert!(refused(&mut l).is_empty());
+    assert_eq!(get(&l.app, "t1").text, "hello");
+    assert!(!l.app.state().history.can_undo);
+    // The blur that follows an Escape reports the text once more: the edit is closed, so it is nothing.
+    let fx = l.send(commit(&too_long()));
+    assert!(sent(&fx).is_empty());
+    assert!(refused(&mut l).is_empty());
+}
+
+#[test]
+fn a_shorter_text_after_a_refused_commit_is_one_op_and_one_undo_step() {
+    let mut l = live("hello");
+    l.send(begin("t1"));
+    l.send(commit(&too_long()));
+    refused(&mut l);
+    l.events.clear();
+    let fx = l.send(commit("hello again"));
+    assert_eq!(edit_of(&l), None, "the edit is closed");
+    let ops: Vec<_> = sent(&fx).iter().map(|c| json!(c)).collect();
+    assert_eq!(ops, vec![json!(set_text("t1", "hello again"))]);
+    assert_eq!(get(&l.app, "t1").text, "hello again");
+    assert!(refused(&mut l).is_empty());
+    assert_eq!(l.app.state().history.undo_steps, 1);
+    l.send(Action::Undo {});
+    assert_eq!(get(&l.app, "t1").text, "hello", "one undo takes it back");
+    assert!(!l.app.state().history.can_undo);
+}
+
+#[test]
+fn a_node_deleted_after_a_refused_commit_closes_the_edit_and_says_so_once() {
+    let mut l = live("hello");
+    l.send(begin("t1"));
+    l.send(commit(&too_long()));
+    assert_eq!(refused(&mut l), vec!["limit".to_string()]);
+    remote(&mut l, Command::RemoveNode { id: "t1".into() });
+    assert_eq!(edit_of(&l), None);
+    assert_eq!(refused(&mut l), vec!["not_found".to_string()]);
+    let fx = l.send(commit(&too_long()));
+    assert!(
+        sent(&fx).is_empty(),
+        "nothing is written for a node that is gone"
+    );
+    assert!(
+        refused(&mut l).is_empty(),
+        "the blur that follows says nothing more"
+    );
 }
 
 #[test]
