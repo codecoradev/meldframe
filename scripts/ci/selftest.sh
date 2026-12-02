@@ -78,6 +78,8 @@ gate "the rules were skipped" bad success false skipped skipped skipped skipped
 gate "changes failed and everything was skipped" bad failure "" skipped skipped skipped skipped
 gate "changes printed nothing and everything was skipped" bad success "" success skipped skipped skipped
 gate "changes was cancelled" bad cancelled false success skipped skipped skipped
+gate "changes failed but said MAIN=false" bad failure false success skipped skipped skipped
+gate "changes was cancelled but said MAIN=false" bad cancelled false success skipped skipped skipped
 
 # body <label> <want: ok|bad> <text>
 body() {
