@@ -1,8 +1,10 @@
 //! The shortcut sheet: a card with every key and gesture the editor answers to, in groups, opened by `?` and closed by Escape.
 //!
 //! The groups are the app layer's (`meldframe_app::keys::sheet::sheet`, written for the platform, with Command in place of Control
-//! on a Mac), and the card draws them: the name of a row on the left, its keys as chips on the right, a long name cut at the card's
-//! edge so that the keys stay in view. It takes the focus when it opens (the close button) and gives it back when it closes. The web
+//! on a Mac), and the card draws them: the name of a row on the left, its keys as chips on the right. A name is
+//! never cut: when it does not fit beside its keys the row wraps, so the keys drop under the name, and a name wider than the card goes
+//! onto more lines (the web copy wraps its names too, and keeps its keys beside them), so that every name is read whole and every key
+//! is in view. It takes the focus when it opens (the close button) and gives it back when it closes. The web
 //! copy is not modal and leaves the page alive; this one is a card of Rune's modal stack (so that the focus goes in and back by the
 //! rules of `tests/focus.rs` of `meldframe-ui-rune`), which makes the page under it inert while it is open, and `?` closes it as
 //! Escape does.
@@ -77,7 +79,8 @@ impl<'a> Sheet<'a> {
                 section = section.child(
                     row()
                         .key(format!("row-{}", r.id))
-                        .gap(space::S3)
+                        .flex_wrap()
+                        .gaps(space::S1, space::S3)
                         .center_y()
                         .justify_between()
                         .child(
@@ -87,10 +90,9 @@ impl<'a> Sheet<'a> {
                                     bound::font_weight::REGULAR,
                                 ))
                                 .color(c(C::Text))
-                                .grow(1.0)
                                 .shrink()
                                 .min_w(0.0)
-                                .truncate(),
+                                .wrap_anywhere(),
                         )
                         .child(keys),
                 );
