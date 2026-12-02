@@ -17,7 +17,7 @@ Design canvas for humans and AI agents. Pre-alpha; docs first, no product code y
 
 Full contributor rules: `CONTRIBUTING.md`.
 
-- Branch from `develop` with a prefix (`feat/`, `fix/`, `docs/`, `chore/`); rebase onto `develop`; one logical change per pull request; squash merge with a clean message.
+- Branch from `develop` with a prefix (`feat/`, `fix/`, `docs/`, `chore/`); rebase onto `develop`; one logical change per pull request (not one issue: small related issues may share one, a large issue is split into standalone slices, `CONTRIBUTING.md` item 6); squash merge with a clean message.
 - Sign off commits (`git commit -s`). Write repository artifacts in English.
 - Test first for behaviour changes: a failing test at the agreed seam, then the minimal change.
 - Put no AI attribution in commits, pull requests, docs or comments.
