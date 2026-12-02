@@ -3,7 +3,6 @@
 
 use meldframe_app::{Action, KeyFocus, KeyInput};
 use meldframe_desktop::State;
-use meldframe_ui_rune::BAR_HEIGHT;
 use rune::Runtime;
 use serde::Deserialize;
 
@@ -60,6 +59,15 @@ pub fn parse(text: &str) -> Result<Vec<Step>, String> {
     serde_json::from_str(text).map_err(|e| format!("the script is not a list of steps: {e}"))
 }
 
+/// Where the canvas starts in the window: the top left corner of the element `canvas-host`. Under the bar it is below the bar;
+/// under the editor layout it is where the open cards leave room.
+fn canvas_origin(rt: &Runtime<State>) -> (f32, f32) {
+    rt.elements()
+        .into_iter()
+        .find(|e| e.key.as_deref() == Some("canvas-host"))
+        .map_or((0.0, 0.0), |e| (e.rect[0], e.rect[1]))
+}
+
 fn click(rt: &mut Runtime<State>, x: f32, y: f32) {
     rt.pointer_down(x, y);
     rt.pointer_up(x, y);
@@ -70,30 +78,44 @@ fn click(rt: &mut Runtime<State>, x: f32, y: f32) {
 pub fn replay(rt: &mut Runtime<State>, steps: &[Step]) -> Result<(), String> {
     for (i, step) in steps.iter().enumerate() {
         let n = i + 1;
-        match step.clone() {
-            Step::Click([x, y]) => click(rt, x, y),
-            Step::ClickCanvas([x, y]) => click(rt, x, y + BAR_HEIGHT),
-            Step::DownCanvas([x, y]) => {
-                rt.pointer_down(x, y + BAR_HEIGHT);
-                rt.frame(0.0);
-            }
-            Step::MoveCanvas([x, y]) => {
-                rt.pointer_move(x, y + BAR_HEIGHT);
-                rt.frame(0.0);
-            }
-            Step::UpCanvas([x, y]) => {
-                rt.pointer_up(x, y + BAR_HEIGHT);
-                rt.frame(0.0);
-            }
-            Step::Press(key) => {
-                let (x, y) = rt
-                    .find(&key)
-                    .ok_or_else(|| format!("step {n}: no element keyed {key:?} in the window"))?;
-                click(rt, x, y);
-            }
-            Step::Key(key) => send(rt, Action::Key { input: key.input() }),
-            Step::Action(action) => send(rt, *action),
+        run_step(rt, n, step.clone())?;
+        // A fill springs to its colour over a few frames: the dump is of the window at rest, not mid-spring.
+        rt.settle_all();
+        rt.frame(0.0);
+    }
+    Ok(())
+}
+
+fn run_step(rt: &mut Runtime<State>, n: usize, step: Step) -> Result<(), String> {
+    match step {
+        Step::Click([x, y]) => click(rt, x, y),
+        Step::ClickCanvas([x, y]) => {
+            let (ox, oy) = canvas_origin(rt);
+            click(rt, x + ox, y + oy)
         }
+        Step::DownCanvas([x, y]) => {
+            let (ox, oy) = canvas_origin(rt);
+            rt.pointer_down(x + ox, y + oy);
+            rt.frame(0.0);
+        }
+        Step::MoveCanvas([x, y]) => {
+            let (ox, oy) = canvas_origin(rt);
+            rt.pointer_move(x + ox, y + oy);
+            rt.frame(0.0);
+        }
+        Step::UpCanvas([x, y]) => {
+            let (ox, oy) = canvas_origin(rt);
+            rt.pointer_up(x + ox, y + oy);
+            rt.frame(0.0);
+        }
+        Step::Press(key) => {
+            let (x, y) = rt
+                .find(&key)
+                .ok_or_else(|| format!("step {n}: no element keyed {key:?} in the window"))?;
+            click(rt, x, y);
+        }
+        Step::Key(key) => send(rt, Action::Key { input: key.input() }),
+        Step::Action(action) => send(rt, *action),
     }
     Ok(())
 }

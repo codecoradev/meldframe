@@ -10,7 +10,7 @@ pub const FORMAT: &str = "meldframe-snap/1";
 /// The dump of the window `rt` for the state `name` after `steps` steps: the keys of `headless::tree` (`window`, `elements`),
 /// and `format`, `state`, `steps` and `app`. `serde_json` writes the keys in sorted order, so the text is the same for the
 /// same window.
-pub fn dump(name: &str, steps: usize, rt: &Runtime<State>) -> Value {
+pub fn dump(name: &str, steps: usize, window: (f32, f32), rt: &Runtime<State>) -> Value {
     let app = rt.state.app();
     let shown = app.state();
     let nodes: Vec<Value> = app
@@ -25,13 +25,15 @@ pub fn dump(name: &str, steps: usize, rt: &Runtime<State>) -> Value {
             })
         })
         .collect();
-    let mut value = headless::tree(rt);
+    let mut value = headless::tree_sized(rt, window);
     value["format"] = json!(FORMAT);
     value["state"] = json!(name);
     value["steps"] = json!(steps);
     value["app"] = json!({
         "selection": shown.selection,
         "tool": shown.tool,
+        "panels": shown.panels,
+        "rightTab": shown.right_tab,
         "camera": shown.camera,
         "viewport": shown.viewport,
         "pointer": shown.pointer,
