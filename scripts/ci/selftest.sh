@@ -39,6 +39,28 @@ for p in feat fix docs chore refactor perf test ci build release; do br "$p/some
 br develop ok; br main ok
 br "security/x" bad; br "feature/x" bad; br "feat/" bad; br "feat/Upper" bad; br "my-branch" bad; br "claude/foo" bad
 
+# paths <label> <want: "main=.. rune=.."> <files, one per line>   (which parts a pull request changed)
+paths() {
+  got=$(printf '%s\n' "$3" | sh "$here/changed-paths.sh" | tr '\n' ' ' | sed 's/ $//')
+  if [ "$got" = "$2" ]; then echo "pass  paths: $1"; else echo "FAIL  paths: $1 (wanted $2, got $got)"; fail=1; fi
+}
+paths "Rune workspace only" "main=false rune=true" "frontends/rune/crates/ui/a.rs
+frontends/rune/Cargo.lock"
+paths "Rune with the notes beside it" "main=false rune=true" "frontends/rune/x.rs
+docs/epics.md
+AGENTS.md
+docs/rune-parity.md"
+paths "Rune with a doc a test reads" "main=true rune=true" "frontends/rune/x.rs
+docs/error-codes.md"
+paths "Rune with a main crate" "main=true rune=true" "frontends/rune/x.rs
+crates/core/meldframe-render/src/lib.rs"
+paths "the CI file itself" "main=true rune=true" ".github/workflows/ci.yml"
+paths "another workflow" "main=true rune=false" ".github/workflows/rune-size.yml"
+paths "the web client" "main=true rune=false" "apps/web/src/a.ts"
+paths "a name that only looks like a note" "main=true rune=false" "docs/epics.md.bak"
+paths "a directory that only looks like Rune" "main=true rune=false" "frontends/runex/a.rs"
+paths "no file names (the diff could not be read)" "main=true rune=true" ""
+
 # body <label> <want: ok|bad> <text>
 body() {
   if printf '%s\n' "$3" | sh "$here/pr-body.sh" - >/dev/null 2>&1; then got=ok; else got=bad; fi
