@@ -1,10 +1,13 @@
 # CI for pull requests (docs/epics.md E0.2, docs/standards/modular-thin-ui.md section 5).
 #
-# This is the FAST set that every pull request must pass, in two jobs so that a runner with little
-# capacity is not flooded: `checks` (scripts self-test, then the cheap rules, format, layering,
-# size limits, the toolkit swap graph check (`toolkit-swap --graph-only`: no front end crate under the app layer), the modular monolith check, licences, UI literals and the protocol drift check, then the web client (npm ci,
-# typecheck, lint, tests, build, UI literals, licences), then the build-heavy lint and Rust tests, run one after
-# another on one toolchain and one cache; a broken rule fails the run in about a minute) and `migrations` (needs a Postgres service). The heaviest gates (build-matrix,
+# This is the FAST set that every pull request must pass. A `changes` job reads the files of the pull request
+# (scripts/ci/changed-paths.sh), and the work runs as parallel jobs so that a runner with little capacity is not
+# flooded for longer than it must be: `checks (rules)` (scripts self-test, format, layering, size limits, the toolkit
+# swap graph check, the modular monolith check, licences, UI literals; always), `checks (lint)` and `checks (test)`
+# (clippy, and the Rust tests with the protocol drift check) and `checks (web)` (typecheck, lint, tests, build, UI
+# literals, licences) when the main workspace changed, and `migrations` (needs a Postgres service); the required
+# `checks` gate aggregates them (scripts/ci/checks-gate.sh). A pull request that changes only the Rune workspace and
+# the notes beside it skips the jobs it cannot change. The heaviest gates (build-matrix,
 # portable-check, the full toolkit-swap) run nightly (nightly.yml), and locally with `just check`
 # before a pull request is opened.
 #
@@ -15,7 +18,7 @@
 # Contexts the `develop-protection` ruleset requires: `checks`, `migrations` and `pr checks` (the job of
 # pr-checks.yml). Keep the job names as they are. The compile caches are saved by ci-cache.yml on every push to
 # `develop` and only read here (a pull request's own cache is visible to that pull request alone). The Cora review in CI is disabled. The `oracle` and `rune` jobs are not
-# required yet (`rune` builds the Rune workspace under frontends/rune and does its work only when a pull request changes it).
+# required yet (`rune` builds the Rune workspace under frontends/rune and is skipped unless a pull request changes it).
 #
 # This is the GitHub Actions copy. The Gitea copy in .gitea/workflows/ is kept (Actions are off in the Gitea repository) for the day it is
 # hosted there again; the check scripts in scripts/ci/ are shared by both.
@@ -41,14 +44,50 @@ env:
   CARGO_PROFILE_TEST_DEBUG: "0"
 
 jobs:
-  # Split #176 (21 Nov run #44879715706: the sequential job took 7m20s while
-  # one runner idled through the other track's steps): the cheap Rust rules run
-  # in `checks-rust`, the web client runs in `checks-web`, in parallel. The
-  # `checks` gate job aggregates them and keeps the branch-protection context
-  # name exactly `checks`; a skipped sub-job fails the gate. Coverage is
-  # identical to the previous sequential job — every step runs exactly once.
-  checks-rust:
-    name: checks (rust)
+  # What did the pull request change? Read once and used by the jobs below, so that a pull request that
+  # touches only the Rune workspace (and the notes beside it) does not build and test the main workspace, the
+  # web client, the database and the oracle for nothing. A job cannot be filtered by path, and the required
+  # contexts (`checks`, `migrations`) must not go missing, so a skipped job is reported as a pass by GitHub and
+  # the `checks` gate below says which job had to run. The default is to check everything: when the diff cannot
+  # be read, or holds a file outside the list, `main` is true. The list is in scripts/ci/changed-paths.sh, with its
+  # tests in selftest.sh: only files that no test or rule of the main workspace reads. A stacked pull request holds the commits of its parents until they merge,
+  # so it is judged on all of them.
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      main: ${{ steps.paths.outputs.main }}
+      rune: ${{ steps.paths.outputs.rune }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # Two commits: the merge commit of the pull request and its first parent, the base.
+          fetch-depth: 2
+      - id: paths
+        name: Which parts did the pull request change?
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          # A merge commit has two parents; anything else cannot be judged by its last commit, so everything is checked.
+          # Renames are listed as a deletion and an addition (--no-renames), and a path is never quoted (quotePath), so a
+          # file moved out of the main workspace is still seen.
+          if git rev-parse --verify --quiet HEAD^2 >/dev/null; then
+            git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD | sh scripts/ci/changed-paths.sh "$BASE_REF" | tee -a "$GITHUB_OUTPUT"
+          else
+            printf '' | sh scripts/ci/changed-paths.sh "$BASE_REF" | tee -a "$GITHUB_OUTPUT"
+          fi
+
+  # Split #176 (21 Nov run #44879715706: the sequential job took 7m20s while one runner idled through the
+  # other track's steps), and split again: the cheap rules (`checks-rules`), the lint (`checks-lint`), the
+  # tests (`checks-test`) and the web client (`checks-web`) run in parallel, so the longest of them (the tests)
+  # sets the time of a pull request that changes the main workspace, and one that changes only the Rune
+  # workspace runs `checks-rules` and the `rune` job. The `checks` gate job aggregates them and keeps the
+  # branch-protection context name exactly `checks`; a sub-job that was skipped is a failure unless `changes`
+  # says it did not have to run. Coverage is identical to the previous sequential job for a pull request that
+  # touches the main workspace: every step runs exactly once.
+  checks-rules:
+    name: checks (rules)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -62,6 +101,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           cache-targets: false
+          shared-key: checks-registry
           save-if: ${{ github.ref == 'refs/heads/develop' }}
       - name: Install kache
         run: sh scripts/ci/install-kache.sh
@@ -75,7 +115,7 @@ jobs:
           restore-keys: kache-checks-
       - name: Check scripts (good and bad examples for the branch, message and description checks)
         run: sh scripts/ci/selftest.sh
-      # Cheap steps first, so a rule break fails the run in a minute instead of after the build and the tests.
+      # Cheap steps first: the rules do not hold up the lint and the tests (they run in parallel), so a rule break shows in a minute while those still run.
       - name: Format
         run: cargo fmt --all --check
       - name: Layering (kinds, groups, UI toolkit usage)
@@ -102,12 +142,80 @@ jobs:
         run: cargo xtask licences --check --main-only
       - name: UI literals (colours, fonts and sizes come from the tokens)
         run: cargo xtask ui-literals
+      # The daemon's control socket sits in the store and makes the cache save (tar) fail; stopping it removes it.
+      - name: Stop kache (so the store can be saved)
+        if: always()
+        run: command -v kache >/dev/null && kache daemon stop || true
+
+  checks-lint:
+    name: checks (lint)
+    needs: changes
+    if: ${{ needs.changes.outputs.main == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      # kache caches each compiled crate by content, so a change to Cargo.lock reuses every crate that
+      # did not change (rust-cache drops the whole target directory then). rust-cache stays for the
+      # registry only. See scripts/ci/install-kache.sh (pinned version, checked sha256).
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          cache-targets: false
+          shared-key: checks-registry
+          save-if: ${{ github.ref == 'refs/heads/develop' }}
+      - name: Install kache
+        run: sh scripts/ci/install-kache.sh
+      # Restore only: a pull request's cache is visible to that pull request alone, so saving one per pull
+      # request filled the repository's cache quota and no other run read it. ci-cache.yml saves the store
+      # on `develop`, where every pull request into it reads it (the key prefix finds the newest one).
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/kache-store
+          key: kache-checks-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: kache-checks-
+      - name: Lint
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      # The daemon's control socket sits in the store and makes the cache save (tar) fail; stopping it removes it.
+      - name: Stop kache (so the store can be saved)
+        if: always()
+        run: command -v kache >/dev/null && kache daemon stop || true
+
+  checks-test:
+    name: checks (test)
+    needs: changes
+    if: ${{ needs.changes.outputs.main == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      # kache caches each compiled crate by content, so a change to Cargo.lock reuses every crate that
+      # did not change (rust-cache drops the whole target directory then). rust-cache stays for the
+      # registry only. See scripts/ci/install-kache.sh (pinned version, checked sha256).
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          cache-targets: false
+          shared-key: checks-registry
+          save-if: ${{ github.ref == 'refs/heads/develop' }}
+      - name: Install kache
+        run: sh scripts/ci/install-kache.sh
+      # Restore only: a pull request's cache is visible to that pull request alone, so saving one per pull
+      # request filled the repository's cache quota and no other run read it. ci-cache.yml saves the store
+      # on `develop`, where every pull request into it reads it (the key prefix finds the newest one).
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/kache-store
+          key: kache-checks-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: kache-checks-
       # Regenerates the TypeScript types from Rust (runs the protocol crates' tests) and
       # compiles a sample consumer — needs only the Rust toolchain, so it lives here.
       - name: Protocol drift (generated TypeScript matches the committed files)
         run: bash tools/check-protocol.sh
-      - name: Lint
-        run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Tests
         run: cargo test --workspace
       # The daemon's control socket sits in the store and makes the cache save (tar) fail; stopping it removes it.
@@ -117,6 +225,8 @@ jobs:
 
   checks-web:
     name: checks (web)
+    needs: changes
+    if: ${{ needs.changes.outputs.main == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -158,21 +268,26 @@ jobs:
   checks:
     name: checks
     runs-on: ubuntu-latest
-    needs: [checks-rust, checks-web]
+    needs: [changes, checks-rules, checks-lint, checks-test, checks-web]
     if: ${{ !cancelled() }}
     steps:
-      - name: Both halves succeeded
-        run: |
-          failed=0
-          for r in "${{ needs.checks-rust.result }}" "${{ needs.checks-web.result }}"; do
-            if [ "$r" != "success" ]; then failed=1; echo "::error::sub-job finished with: $r"; fi
-          done
-          exit $failed
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Every sub-job that had to run succeeded
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          MAIN: ${{ needs.changes.outputs.main }}
+          RULES: ${{ needs.checks-rules.result }}
+          LINT: ${{ needs.checks-lint.result }}
+          TEST: ${{ needs.checks-test.result }}
+          WEB: ${{ needs.checks-web.result }}
+        run: sh scripts/ci/checks-gate.sh
 
   # Migrations apply from an empty database and keep the schema_version rules (tools/check-migrations.sh).
   # The job runs on the host, so the service publishes its port and is reached on localhost.
   migrations:
     name: migrations
+    needs: changes
+    if: ${{ needs.changes.outputs.main == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     services:
@@ -224,6 +339,8 @@ jobs:
   # contexts: the owner decides when it becomes one. Chromium comes with the pinned Playwright (tools/fidelity-oracle/package-lock.json).
   oracle:
     name: oracle
+    needs: changes
+    if: ${{ needs.changes.outputs.main == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -269,13 +386,15 @@ jobs:
 
   # The Rune workspace (E8.0.4, ADR-0027, decision 45): `frontends/rune/`, its own toolchain
   # (frontends/rune/rust-toolchain.toml), lock and deny.toml. A job of its own and not one of the required
-  # contexts: the owner decides when it becomes one, after E8.2 passes. The job starts on every pull request
-  # (a job cannot be filtered by path, and the required `checks` must not wait for it) and does the work only
-  # when the pull request changed `frontends/rune/` or this file; otherwise it ends in a few seconds. The
+  # contexts: the owner decides when it becomes one, after E8.2 passes. The job is skipped, with no runner,
+  # unless the `changes` job found a change under `frontends/rune/` or in this file (the step below repeats
+  # that test, so a run of the job on its own stays safe). The
   # compile cache is keyed on the Rune lock and the toolchain file and is saved by the nightly run on
   # `develop` (the `rune` job of nightly.yml under the same shared key). Rune links libxkbcommon on Linux.
   rune:
     name: rune
+    needs: changes
+    if: ${{ needs.changes.outputs.rune == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -285,9 +404,16 @@ jobs:
           fetch-depth: 2
       - id: changed
         name: Did the pull request change the Rune workspace?
+        env:
+          BASE_REF: ${{ github.base_ref }}
         run: |
-          if ! git rev-parse --verify --quiet HEAD^1 >/dev/null \
-            || git diff --name-only HEAD^1 HEAD | grep -qE '^(frontends/rune/|\.github/workflows/ci\.yml$)'; then
+          # The same test as the `changes` job (scripts/ci/changed-paths.sh), so the two cannot drift.
+          if git rev-parse --verify --quiet HEAD^2 >/dev/null; then
+            out=$(git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD | sh scripts/ci/changed-paths.sh "$BASE_REF")
+          else
+            out=$(printf '' | sh scripts/ci/changed-paths.sh "$BASE_REF")
+          fi
+          if printf '%s\n' "$out" | grep -qx 'rune=true'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
