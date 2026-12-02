@@ -1,12 +1,41 @@
+//! The network half of the browser shell, over fetch and the browser's WebSocket.
+//!
 //! The network half of the browser shell (E8.4.2, slice 3): the same shape as the native [`link`]
 //! (`link.rs`), over `meldframe-net-web`. The origin is the page's own, the file and the actor are
 //! given by the entry of the page (`open_live`), and the credential is the one the page has, so
 //! nothing here names a token. Rune's `setup` starts the half with its waker and `poll` hands what
 //! it brought to the app layer, as on a desktop window.
 
-use crate::{Notice, State};
+use crate::{Incoming, Notice, State};
 use meldframe_app::App;
 use meldframe_net_web::{Waker, WebConfig, WebNet};
+use std::cell::RefCell;
+use std::collections::VecDeque;
+
+thread_local! {
+    /// What the page's own events brought, until the next poll hands it to the app layer.
+    static INCOMING: RefCell<VecDeque<Incoming>> = const { RefCell::new(VecDeque::new()) };
+    /// The waker of the window, to ask for a frame when something is queued (set when the half starts).
+    static WAKE: RefCell<Option<Waker>> = const { RefCell::new(None) };
+    /// The ids selected in the app layer as of the last action: what a paste or a drop on the page fills.
+    static SELECTED: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Hand the shell something the page's events brought (a paste, a drop and the upload behind them). It is taken at the next poll;
+/// the window is woken for it.
+pub fn post(incoming: Incoming) {
+    INCOMING.with(|q| q.borrow_mut().push_back(incoming));
+    WAKE.with(|w| {
+        if let Some(wake) = &*w.borrow() {
+            wake();
+        }
+    });
+}
+
+/// The ids selected in the app layer, as of the last action it was given.
+pub fn selected_nodes() -> Vec<String> {
+    SELECTED.with(|s| s.borrow().clone())
+}
 
 /// The fresh random nonce `App::new` asks for: 64 bits from the browser's `crypto` (see
 /// `meldframe_net_web::session_seed`), one for each page load.
@@ -31,6 +60,7 @@ impl State {
     /// Start the browser half. Rune calls this once, with the waker the half uses to ask for a
     /// frame.
     pub(crate) fn start_web(&mut self, wake: Waker) {
+        WAKE.with(|w| *w.borrow_mut() = Some(wake.clone()));
         if let Some(config) = self.web_config.take() {
             self.net = Some(WebNet::start(config, wake));
         }
@@ -39,18 +69,29 @@ impl State {
     /// Take what the browser half has and give it to the app layer. True when something the view
     /// shows changed: an event of the app, or the notice. The tick every second is not one.
     pub(crate) fn drain_web(&mut self) -> bool {
-        let Some(net) = &self.net else { return false };
         let mut changed = false;
-        for output in net.poll() {
-            match output {
-                meldframe_net_core::Output::Action(action) => changed |= self.apply(action),
-                meldframe_net_core::Output::Problem(problem) => {
-                    let notice = problem.map(Notice::Net);
-                    changed |= notice != self.notice;
-                    self.notice = notice;
+        while let Some(incoming) = INCOMING.with(|q| q.borrow_mut().pop_front()) {
+            changed |= self.receive(incoming);
+        }
+        if let Some(net) = &self.net {
+            for output in net.poll() {
+                match output {
+                    meldframe_net_core::Output::Action(action) => changed |= self.apply(action),
+                    meldframe_net_core::Output::Problem(problem) => {
+                        let notice = problem.map(Notice::Net);
+                        changed |= notice != self.notice;
+                        self.notice = notice;
+                    }
                 }
             }
         }
+        // What a paste or a drop on the page fills is what is selected now.
+        let selection = &self.app.state().selection;
+        SELECTED.with(|s| {
+            if *s.borrow() != *selection {
+                *s.borrow_mut() = selection.clone();
+            }
+        });
         changed
     }
 }

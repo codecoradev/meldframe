@@ -27,8 +27,9 @@ use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::sync::Mutex;
 
-/// The largest upload: 10 MiB. The transport must stop reading past it.
-pub const MAX_ASSET_BYTES: usize = 10 * 1024 * 1024;
+/// The largest upload: 10 MiB (`meldframe_protocol::MAX_ASSET_BYTES`, so that a shell reads the same number). The transport must
+/// stop reading past it.
+pub use meldframe_protocol::MAX_ASSET_BYTES;
 
 /// The image types an asset can be.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

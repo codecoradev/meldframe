@@ -1,0 +1,673 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      288.0,
+      1400.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          288.0,
+          1400.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              16.0,
+              16.0,
+              256.0,
+              133.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  16.0,
+                  16.0,
+                  256.0,
+                  28.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      16.0,
+                      16.0,
+                      256.0,
+                      28.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          16.0,
+                          16.0,
+                          244.0,
+                          28.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "click",
+                              "focus",
+                              "set-value",
+                              "replace-selected-text",
+                              "set-text-selection"
+                            ],
+                            "bounds": [
+                              28.0,
+                              21.5,
+                              232.0,
+                              17.0
+                            ],
+                            "key": "input",
+                            "name": "Search variables",
+                            "placeholder": "Search variables",
+                            "role": "text-input",
+                            "selection": [
+                              1,
+                              3,
+                              1,
+                              3
+                            ],
+                            "value": "zzz"
+                          }
+                        ],
+                        "key": "value",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "box",
+                    "role": "group"
+                  }
+                ],
+                "key": "var-search",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  16.0,
+                  52.0,
+                  256.0,
+                  28.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      16.0,
+                      52.0,
+                      70.3,
+                      28.0
+                    ],
+                    "key": "var-manage",
+                    "name": "Manage",
+                    "role": "button"
+                  },
+                  {
+                    "bounds": [
+                      241.4,
+                      58.0,
+                      30.6,
+                      16.0
+                    ],
+                    "key": "var-count",
+                    "name": "0 of 6",
+                    "role": "label"
+                  }
+                ],
+                "key": "var-header",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  16.0,
+                  88.0,
+                  256.0,
+                  28.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      16.0,
+                      88.0,
+                      116.9,
+                      28.0
+                    ],
+                    "key": "var-import",
+                    "name": "Import variables",
+                    "role": "button"
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      140.9,
+                      88.0,
+                      116.9,
+                      28.0
+                    ],
+                    "key": "var-export",
+                    "name": "Export variables",
+                    "role": "button"
+                  }
+                ],
+                "key": "var-dialogs",
+                "role": "group"
+              },
+              {
+                "actions": [
+                  "scroll-up",
+                  "scroll-down",
+                  "set-scroll-offset"
+                ],
+                "bounds": [
+                  16.0,
+                  124.0,
+                  256.0,
+                  0.0
+                ],
+                "key": "var-list",
+                "role": "scroll-view",
+                "scroll": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "states": [
+                  "clips"
+                ]
+              },
+              {
+                "bounds": [
+                  16.0,
+                  132.0,
+                  256.0,
+                  17.0
+                ],
+                "key": "var-empty",
+                "name": "No variable matches the search.",
+                "role": "label"
+              }
+            ],
+            "key": "variables",
+            "name": "Variables",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        288.0,
+        1400.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        288.0,
+        1400.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "variables",
+      "label": "Variables",
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/variables",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        256.0,
+        133.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-search",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-search",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/#0/variables/var-search/box",
+      "radius": 8.0,
+      "rect": [
+        16.0,
+        16.0,
+        256.0,
+        28.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "value",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/variables/var-search/box/value",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        244.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/#0/variables/var-search/box/value/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        30.0,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "input",
+      "label": "Search variables",
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/#0/variables/var-search/box/value/input",
+      "radius": 0.0,
+      "rect": [
+        28.0,
+        21.5,
+        232.0,
+        17.0
+      ],
+      "role": "textbox",
+      "text": "zzz"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-header",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-header",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        52.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "var-manage",
+      "label": "Manage",
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/variables/var-header/var-manage",
+      "radius": 8.0,
+      "rect": [
+        16.0,
+        52.0,
+        70.3,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/#0/variables/var-header/var-manage/label",
+      "radius": 0.0,
+      "rect": [
+        28.0,
+        57.5,
+        46.3,
+        17.0
+      ],
+      "role": "text",
+      "text": "Manage"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/variables/var-header/#1",
+      "radius": 0.0,
+      "rect": [
+        94.3,
+        66.0,
+        139.08,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "var-count",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/variables/var-header/var-count",
+      "radius": 0.0,
+      "rect": [
+        241.38,
+        58.0,
+        30.63,
+        16.0
+      ],
+      "role": "text",
+      "text": "0 of 6"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-dialogs",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-dialogs",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        88.0,
+        256.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "var-import",
+      "label": "Import variables",
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/#0/variables/var-dialogs/var-import",
+      "radius": 8.0,
+      "rect": [
+        16.0,
+        88.0,
+        116.89,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "kit-root/#0/variables/var-dialogs/var-import/label",
+      "radius": 0.0,
+      "rect": [
+        28.0,
+        93.5,
+        92.89,
+        17.0
+      ],
+      "role": "text",
+      "text": "Import variables"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "var-export",
+      "label": "Export variables",
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/#0/variables/var-dialogs/var-export",
+      "radius": 8.0,
+      "rect": [
+        140.89,
+        88.0,
+        116.89,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 16,
+      "path": "kit-root/#0/variables/var-dialogs/var-export/label",
+      "radius": 0.0,
+      "rect": [
+        152.89,
+        93.5,
+        92.89,
+        17.0
+      ],
+      "role": "text",
+      "text": "Export variables"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "var-list",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-list",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        124.0,
+        256.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "var-empty",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/variables/var-empty",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        132.0,
+        256.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "No variable matches the search."
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    288.0,
+    1400.0
+  ]
+}

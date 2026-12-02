@@ -85,7 +85,9 @@ impl Value {
         }
     }
 
-    /// The JSON of the value; with `hide_text`, free text is replaced by a marker that holds its length only.
+    /// The JSON of the value. Free text is an object with the one key `text`, so that a reader can tell it from a word of
+    /// the program or an identifier, which are plain strings; with `hide_text` it is replaced by a marker that holds its
+    /// length only.
     fn json(&self, hide_text: bool) -> Json {
         match self {
             Value::Untrusted(s) | Value::Text(s) if hide_text => {
@@ -95,7 +97,8 @@ impl Value {
             Value::Int(n) => json!(n),
             Value::Count(n) => json!(n),
             Value::Code(s) => json!(s),
-            Value::Id(s) | Value::Untrusted(s) | Value::Text(s) => json!(s),
+            Value::Id(s) => json!(s),
+            Value::Untrusted(s) | Value::Text(s) => json!({"text": s}),
         }
     }
 }

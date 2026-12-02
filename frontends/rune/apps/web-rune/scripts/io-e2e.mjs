@@ -1,6 +1,6 @@
-// The browser I/O of the Rune web app in Chromium (E8.4.2): a Blob download, the clipboard from a person's click, and what is
-// refused. The page is the build of `build.sh` on the scene file, the calls are the wasm exports `io_save`, `io_copy_text` and
-// `io_copy_png` (the bridge, `meldframe-browser-io`), made from the click handler of a button that Playwright presses with the
+// The browser I/O of the Rune web app in Chromium (E8.4.2): a Blob download, the clipboard from a person's click, an external link
+// in another tab, and what is refused. The page is the build of `build.sh` on the scene file, the calls are the wasm exports `io_save`, `io_copy_text` and
+// `io_copy_png` and `io_open` (the bridge, `meldframe-browser-io`), made from the click handler of a button that Playwright presses with the
 // real mouse, so there is a person's input behind them.
 //
 //   bash apps/web-rune/build.sh && node apps/web-rune/scripts/io-e2e.mjs [--dir DIR]
@@ -77,6 +77,7 @@ async function open(context) {
         };
         run('save', (io, a) => io.io_save(a.name, a.mime, a.length ? new Uint8Array(a.length).fill(a.fill) : new Uint8Array(a.bytes)));
         run('copyText', (io, a) => io.io_copy_text(a.text));
+        run('open', (io, a) => io.io_open(a.url));
         run('copyPng', (io, a) => io.io_copy_png(new Uint8Array(a.bytes)));
         globalThis.__direct = async (fn, a) => {
             const io = await import('./app.js');
@@ -115,7 +116,7 @@ try {
     check(readFileSync(await bigDownload.path()).equals(big), 'a file of 3 MB comes out whole');
 
     // What is refused: nothing is saved, the call fails with fixed words, and the hostile name is not in them.
-    const hostile = ['../../etc/passwd', 'a\\b.png', 'c:evil.exe', 'a‮gnp.exe', 'a​b.png', '.htaccess', '..', 'name.', '', 'a'.repeat(300)];
+    const hostile = ['../../etc/passwd', 'a\\b.png', 'c:evil.exe', 'a\u202egnp.exe', 'a\u200bb.png', '.htaccess', '..', 'name.', '', 'a'.repeat(300)];
     let leaked = 0;
     let refusedAll = true;
     let saved = 0;
@@ -155,6 +156,41 @@ try {
     check(/^NotAllowedError/.test(direct), 'a copy made with no input and no permission is refused and the caller is told', direct);
     const clicked = await press(bare, 'copyText', { text: 'from a click' });
     console.log(`     (from a click, with no permission given: ${clicked})`);
+
+    // An external link: another tab, with no way back to this page and no word of where the person came from; an address that is
+    // not a plain https link is refused with fixed words and no tab is opened, whatever it would have done.
+    const seenRequests = [];
+    await granted.route('https://docs.example.org/**', (route) => {
+        seenRequests.push(route.request().headers());
+        return route.fulfill({ status: 200, contentType: 'text/html', body: '<title>docs</title>' });
+    });
+    const tabs = [];
+    granted.on('page', (p) => tabs.push(p));
+    const [tab] = await Promise.all([granted.waitForEvent('page', { timeout: 5_000 }), press(page, 'open', { url: 'https://docs.example.org/start?x=1#y' })]);
+    await tab.waitForLoadState('domcontentloaded').catch(() => {});
+    check(tab.url() === 'https://docs.example.org/start?x=1#y', 'a click opens a plain https link in another tab', tab.url());
+    // Playwright still names the page that opened a tab (`tab.opener()`), whatever the flags; what the tab itself can reach is `window.opener`.
+    const reach = await tab.evaluate(() => ({ opener: window.opener, name: window.name }));
+    check(reach.opener === null, 'the new tab has no way back to the page: its window.opener is null (noopener)', JSON.stringify(reach));
+    check(seenRequests.length >= 1 && seenRequests.every((h) => h.referer === undefined), 'and its request names no referrer (noreferrer)', JSON.stringify(seenRequests.map((h) => h.referer)));
+    check(page.url() === `${origin}/`, 'the page itself did not move');
+    const hostileLinks = [
+        'javascript:window.__pwned=1', 'JaVaScRiPt:window.__pwned=1', 'data:text/html,<script>window.__pwned=1</script>', 'blob:https://docs.example.org/x',
+        'file:///etc/passwd', '//evil.example/x', 'https:evil.example', 'http://docs.example.org/', 'https://good.example@evil.example/',
+        'https://docs.example.org\\@evil.example/', 'https://docs.example.org:8443/', 'https://127.0.0.1/', 'https://localhost/', 'https://intranet/', 'https://x.localhost/', 'https://printer.local/', 'https://a.internal/', 'https://a.test/',
+        'https://exa\u202emple.example/', 'https://exa\u200bmple.example/', 'https://b\u00fccher.example/', 'https://xn--bcher-kva.example/',
+        `https://docs.example.org/${'a'.repeat(3000)}`, '', ' https://docs.example.org/',
+    ];
+    let linksRefused = true;
+    let linkLeaked = 0;
+    for (const url of hostileLinks) {
+        const out = await press(page, 'open', { url });
+        linksRefused &&= out === 'threw:the address is not a link that may be opened';
+        if (url.length > 3 && out.includes(url.slice(0, 20))) linkLeaked += 1;
+    }
+    await page.waitForTimeout(500);
+    check(linksRefused, `${hostileLinks.length} hostile addresses (javascript:, data:, //host, a name in front of the host, a port, an address, a name set aside for local use, a hidden or non-ASCII character, 3,000 characters) are refused with fixed words`);
+    check(linkLeaked === 0 && tabs.length === 1 && (await page.evaluate(() => globalThis.__pwned)) === undefined, 'none of them is in the words, none opened a tab, and no code of theirs ran', `${tabs.length} tabs`);
 
     const problems = [...page.problems, ...bare.problems].filter((p) => !/clipboard|Permissions policy|NotAllowed/i.test(p));
     check(problems.length === 0, 'no page error or console error', problems.join(' | '));

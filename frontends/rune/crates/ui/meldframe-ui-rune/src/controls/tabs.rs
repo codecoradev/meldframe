@@ -4,10 +4,10 @@
 //! focus over the tabs that can be used, and press the tab the focus reaches, so the selection follows the focus as the web list's does. A click, Space
 //! and Return select the tab. A disabled tab is dimmed to the table's opacity, cannot be focused, and is skipped.
 
+use super::support::Pick;
 use super::{Kit, State, name, theme_of};
 use crate::bound::{self, Colour as C, colour, opacity, radius, size, space, stroke};
 use rune::{El, Orientation, el, row, text};
-use std::rc::Rc;
 
 /// The count on a tab.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
@@ -74,8 +74,6 @@ impl Tab {
     }
 }
 
-type Pick = Rc<dyn Fn(&str) -> Box<dyn FnOnce(El) -> El>>;
-
 /// A tab list named `label` with `selected` as the id of the selected tab.
 pub struct Tabs {
     key: &'static str,
@@ -83,6 +81,7 @@ pub struct Tabs {
     tabs: Vec<Tab>,
     selected: String,
     pick: Option<Pick>,
+    autofocus: bool,
 }
 
 impl Tabs {
@@ -98,19 +97,16 @@ impl Tabs {
             tabs,
             selected: selected.into(),
             pick: None,
+            autofocus: false,
         }
     }
-    /// Called with the id of the tab a click, a key or a move of the focus by key selects, once for each.
-    pub fn on_select<S: 'static>(mut self, f: impl Fn(&mut S, &str) + 'static) -> Self {
-        let f = Rc::new(f);
-        self.pick = Some(Rc::new(move |id: &str| {
-            let (press, id) = (f.clone(), id.to_owned());
-            // Rune's focus group presses a tab as the focus reaches it by an arrow, Home or End, so the selection follows the
-            // focus with no handler of the focus; Return and Space press it too.
-            Box::new(move |e: El| e.press_on_return().on_press(move |s: &mut S| press(s, &id)))
-        }));
+    /// The selected tab is what a modal that holds the tabs focuses when it opens (`El::autofocus`), where Rune would take the first
+    /// control of the modal, which is its close button.
+    pub fn autofocus_selected(mut self, on: bool) -> Self {
+        self.autofocus = on;
         self
     }
+    picks!();
 
     pub fn build(self, k: &Kit) -> El {
         let theme = theme_of(k);
@@ -164,6 +160,9 @@ impl Tabs {
                 Badge::Count(n) if n > 0 => e = e.child(badge(&c, n.to_string())),
                 Badge::Unknown => e = e.child(badge(&c, "?".to_owned())),
                 _ => {}
+            }
+            if on && self.autofocus {
+                e = e.autofocus();
             }
             e = e.focus_ring(stroke::FOCUS, stroke::FOCUS_OFFSET, ring);
             if tab.state == State::Focus {

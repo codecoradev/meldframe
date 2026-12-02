@@ -1,7 +1,7 @@
 //! The input method's composition in the field (C7, `docs/spikes/rune-desktop-spike.md` section 10), as far as a headless runtime can
 //! hold it: `Ime::Preedit` and `Ime::Commit` events sent to the focused field, what the draft holds, and what the app layer was sent.
 //! This proves how the field and the app layer are wired; it does not prove a real input method, which draws its own candidate window
-//! and decides for itself what it does with a Return or an Escape (the manual script is `docs/rune-text-field-ime-manual.md`).
+//! and decides for itself what it does with a Return or an Escape (a manual script for a real input method comes with the slice that mounts the field in the shell).
 
 mod common;
 
