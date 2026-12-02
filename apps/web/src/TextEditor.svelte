@@ -12,7 +12,7 @@
     id: string;
     text: string;
     box: TextBoxStyle;
-    onCommit: (id: string, text: string) => void;
+    onCommit: (id: string, text: string) => boolean | void;
     onCancel: (id: string) => void;
   }
   let { id, text, box, onCommit, onCancel }: Props = $props();
@@ -20,7 +20,7 @@
 
   let field: HTMLTextAreaElement;
   let draft = $state(untrack(() => text));
-  let done = false; // a commit or a cancel happens once: the blur that follows must not run a second time
+  let done = false; // a commit or a cancel happens once (the blur that follows must not run again), unless onCommit says true: the file refused the text and the edit is open
 
   // The field grows with its text (never under the node's own height), so a line that wraps is not hidden.
   function grow() {
@@ -41,7 +41,7 @@
   function finish(commit: boolean) {
     if (done) return;
     done = true;
-    if (commit) onCommit(editedId, draft);
+    if (commit) done = onCommit(editedId, draft) !== true;
     else onCancel(editedId);
   }
 

@@ -39,7 +39,11 @@ impl App {
         self.state.text_edit = Some(TextEdit { id, text });
     }
 
-    /// The field commits: the edit closes, and a text that differs from the one the edit began with is one change.
+    /// The field commits: the edit closes, and a text that differs from the one the edit began with is one change. A text the
+    /// file refuses (one over its limit, say) is refused once, as any change is (`Refused`, with the code of the refusal), and
+    /// the edit stays open on the same node and the text it began with: the person's draft is in the field, which keeps it, and
+    /// they can shorten it and commit again, or cancel. The refusal is not a close: pressing again is a new commit, and the file
+    /// says no again.
     pub(crate) fn text_edit_commit(&mut self, id: &str, text: String) -> Result<(), SubmitError> {
         if self.state.text_edit.as_ref().is_none_or(|e| e.id != id) {
             return Ok(());
@@ -47,10 +51,14 @@ impl App {
         let Some(edit) = self.state.text_edit.take() else {
             return Ok(());
         };
-        match commit_command(&edit, text) {
-            Some(command) => self.replica.apply(&command),
-            None => Ok(()),
+        let Some(command) = commit_command(&edit, text) else {
+            return Ok(());
+        };
+        let done = self.replica.apply(&command);
+        if done.is_err() {
+            self.state.text_edit = Some(edit);
         }
+        done
     }
 
     /// While the app is halted nothing is written: the edit closes and the text is dropped.

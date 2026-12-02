@@ -130,8 +130,7 @@
   });
   onDestroy(() => toaster.destroy());
 
-  // The text being edited is the app layer's (`state.textEdit`: the node, and the text it had when the field opened; it begins on a
-  // double click or Enter, and closes when the node goes). The field holds the draft, and reports it once, on a commit.
+  // The text being edited is the app layer's (`state.textEdit`: the node and the text it had when the field opened). The field holds the draft.
   const textEdit = $derived(snap.state.textEdit ?? null);
   // The box comes from the document (not from what the canvas drew last), so it follows a change of the node at once: the
   // box the node is drawn at (with the layout on the canvas, the laid-out one; else the stored one).
@@ -144,10 +143,11 @@
     return textBoxStyle(camera, { x: o.x + b.x, y: o.y + b.y, w: b.w, h: b.h }, n.fontSize, scene.nodes.find((x) => x.id === n.id));
   });
   const startEdit = (id: string) => dispatch({ type: 'textEdit', op: { type: 'begin', id } });
-  function endEdit(id: string, text: string | null) {
+  // A commit the file refuses leaves the edit open (the draft is kept): true then, and the field takes the next commit or cancel.
+  const endEdit = (id: string, text: string | null): boolean => {
     dispatch({ type: 'textEdit', op: text === null ? { type: 'cancel' } : { type: 'commit', id, text } });
-    canvas?.focus();
-  }
+    return (text !== null && engine.snapshot().state.textEdit?.id === id) || (canvas?.focus(), false);
+  };
 
   // `mount` runs this after the shell may have started: read what the engine holds now, then follow it.
   onMount(() => {
@@ -349,7 +349,7 @@
     />
     {#if textEdit && editBox}
       {#key textEdit.id}
-        <TextEditor id={textEdit.id} text={textEdit.text} box={editBox} onCommit={endEdit} onCancel={(id) => endEdit(id, null)} />
+        <TextEditor id={textEdit.id} text={textEdit.text} box={editBox} onCommit={endEdit} onCancel={(id) => void endEdit(id, null)} />
       {/key}
     {/if}
     {#if reactFeedback}
