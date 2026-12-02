@@ -1,0 +1,262 @@
+//! The field of a text edit in the desktop shell (E8.3.8): two quick clicks on a text node begin an edit through the app layer's own
+//! double click, the field is laid over the canvas at the node, and a commit, a cancel and a node deleted by someone else go through
+//! `State` as they would in a window. The field's own rules (what it sends, composition, paste) are `text-edit-ui-rune`'s tests; what
+//! this holds is that the shell begins an edit, mounts the field in both roots and keeps the draft and the app layer together.
+
+use meldframe_app::{Action, Effect, Frame, TextEditOp};
+use meldframe_camera::rect_to_screen;
+use meldframe_desktop::editor::Root;
+use meldframe_desktop::{State, headless};
+use meldframe_protocol::{Command, Node};
+use rune::{Ime, Key, KeyEvent, Mods, Runtime};
+use serde_json::json;
+
+#[allow(dead_code)]
+mod common;
+use common::golden;
+use common::rig::*;
+
+/// A page with a text node at 100, 100 (200 by 30) and a rectangle.
+fn text_state() -> State {
+    let size = 16;
+    let nodes: Vec<Node> = serde_json::from_value(json!([
+        {"id": "root", "type": "frame", "name": "Page", "x": 0, "y": 0, "w": 800, "h": 560},
+        {"id": "t1", "type": "text", "name": "Title", "parentId": "root", "x": 100, "y": 100, "w": 200, "h": 30,
+         "text": "Hello", "fontSize": size},
+        {"id": "r1", "type": "rect", "name": "Box", "parentId": "root", "x": 450, "y": 120, "w": 100, "h": 60}
+    ]))
+    .expect("the fixture parses");
+    State::with_nodes(nodes, true)
+}
+
+/// The middle of the text node, in points of the canvas.
+const AT: (f32, f32) = (200.0, 115.0);
+
+fn sent_ops(rt: &Runtime<State>) -> Vec<Command> {
+    rt.state
+        .outbox()
+        .iter()
+        .flat_map(|e| match e {
+            Effect::SendOps { ops } => ops.iter().map(|o| o.command.clone()).collect(),
+            _ => Vec::new(),
+        })
+        .collect()
+}
+
+fn text_of(rt: &Runtime<State>, id: &str) -> String {
+    app(rt)
+        .nodes()
+        .iter()
+        .find(|n| n.id == id)
+        .map(|n| n.text.clone())
+        .expect("the node")
+}
+
+fn key(rt: &mut Runtime<State>, key: Key, mods: Mods) {
+    rt.key(KeyEvent { key, mods });
+    rt.frame(0.0);
+}
+
+fn type_text(rt: &mut Runtime<State>, text: &str) {
+    key(rt, Key::Text(text.into()), Mods::default());
+}
+
+fn cmd() -> Mods {
+    Mods {
+        cmd: true,
+        ..Mods::default()
+    }
+}
+
+/// A runtime on the text page with an edit begun by two clicks on the node.
+fn editing() -> Runtime<State> {
+    let mut rt = runtime(text_state);
+    click(&mut rt, AT.0, AT.1);
+    click(&mut rt, AT.0, AT.1);
+    rt
+}
+
+fn editing_of(rt: &Runtime<State>) -> Option<String> {
+    app(rt).state().text_edit.as_ref().map(|e| e.id.clone())
+}
+
+#[test]
+fn two_quick_clicks_on_a_text_node_begin_an_edit_and_the_field_is_at_the_node() {
+    let mut rt = runtime(text_state);
+    click(&mut rt, AT.0, AT.1);
+    assert_eq!(
+        editing_of(&rt),
+        None,
+        "one click selects and begins nothing"
+    );
+    assert!(rect(&rt, "text-field").is_none());
+    click(&mut rt, AT.0, AT.1);
+    assert_eq!(editing_of(&rt).as_deref(), Some("t1"));
+    // The field is where the app layer's own functions put the node on the screen.
+    let world = app(&rt).world_rect("t1").expect("the node is in the scene");
+    assert_rect(
+        &rt,
+        "text-field",
+        &rect_to_screen(&app(&rt).state().camera, &world),
+    );
+}
+
+#[test]
+fn two_clicks_a_second_apart_are_not_a_double_click() {
+    let mut rt = runtime(text_state);
+    click(&mut rt, AT.0, AT.1);
+    rt.frame(1.0);
+    click(&mut rt, AT.0, AT.1);
+    assert_eq!(editing_of(&rt), None);
+}
+
+#[test]
+fn two_quick_clicks_on_a_rectangle_begin_nothing() {
+    let mut rt = runtime(text_state);
+    click(&mut rt, 500.0, 150.0);
+    click(&mut rt, 500.0, 150.0);
+    assert_eq!(editing_of(&rt), None);
+    assert!(rect(&rt, "text-field").is_none());
+}
+
+#[test]
+fn typing_and_command_return_make_one_op_and_the_undo_button_takes_it_back() {
+    let mut rt = editing();
+    type_text(&mut rt, "Bye");
+    assert!(sent_ops(&rt).is_empty(), "a keystroke writes no op");
+    key(&mut rt, Key::Enter, cmd());
+    assert_eq!(sent_ops(&rt).len(), 1);
+    assert!(
+        matches!(&sent_ops(&rt)[0], Command::UpdateNode { id, patch } if id == "t1" && patch.text.as_deref() == Some("Bye"))
+    );
+    assert_eq!(text_of(&rt, "t1"), "Bye");
+    assert_eq!(editing_of(&rt), None);
+    assert!(rect(&rt, "text-field").is_none());
+    let [x, y, w, h] = rect(&rt, "undo").expect("the Undo button");
+    click_at_window(&mut rt, x + w / 2.0, y + h / 2.0);
+    assert_eq!(
+        text_of(&rt, "t1"),
+        "Hello",
+        "one undo restores the text from before the edit"
+    );
+}
+
+fn click_at_window(rt: &mut Runtime<State>, x: f32, y: f32) {
+    rt.pointer_down(x, y);
+    rt.pointer_up(x, y);
+    rt.frame(0.0);
+}
+
+#[test]
+fn escape_closes_the_field_and_the_draft_is_not_in_the_file() {
+    let mut rt = editing();
+    type_text(&mut rt, "Never");
+    key(&mut rt, Key::Escape, Mods::default());
+    assert_eq!(editing_of(&rt), None);
+    assert!(rect(&rt, "text-field").is_none());
+    assert!(sent_ops(&rt).is_empty());
+    assert_eq!(text_of(&rt, "t1"), "Hello");
+}
+
+#[test]
+fn a_press_and_a_drag_inside_the_field_select_text_and_do_not_move_the_node() {
+    // The same gesture with no edit open moves the node: that is what the field takes the press away from.
+    let mut control = runtime(text_state);
+    press(&mut control, 150.0, 115.0);
+    drag_to(&mut control, 260.0, 160.0);
+    release(&mut control, 260.0, 160.0);
+    assert_eq!(
+        sent_ops(&control).len(),
+        1,
+        "a move: {:?}",
+        sent_ops(&control)
+    );
+    let mut rt = editing();
+    let before = app(&rt).world_rect("t1").expect("the node");
+    // The field is laid over the node: a press and a drag inside it are the field's, not a drag of the node on the canvas.
+    press(&mut rt, 150.0, 115.0);
+    drag_to(&mut rt, 260.0, 160.0);
+    release(&mut rt, 260.0, 160.0);
+    assert_eq!(
+        editing_of(&rt).as_deref(),
+        Some("t1"),
+        "the edit is still open"
+    );
+    assert!(sent_ops(&rt).is_empty(), "{:?}", sent_ops(&rt));
+    assert_eq!(app(&rt).world_rect("t1"), Some(before));
+}
+
+#[test]
+fn a_node_deleted_by_someone_else_closes_the_field_with_text_marked_and_no_op_is_sent() {
+    let mut rt = editing();
+    type_text(&mut rt, "Draft");
+    rt.ime(Ime::Preedit("x".into(), None, Vec::new()));
+    rt.frame(0.0);
+    act(
+        &mut rt,
+        vec![Action::Frame {
+            now_ms: 1,
+            frame: Frame::Event {
+                seq: 1,
+                actor: "agent:claude".into(),
+                key: Some("k".into()),
+                command: Command::RemoveNode { id: "t1".into() },
+            },
+        }],
+    );
+    assert_eq!(editing_of(&rt), None);
+    assert!(rect(&rt, "text-field").is_none());
+    assert!(sent_ops(&rt).is_empty(), "nothing is sent for the draft");
+}
+
+#[test]
+fn a_begin_from_anywhere_shows_the_field_in_the_editor_root_too() {
+    let size = (1440.0, 900.0);
+    let mut rt = headless::runtime_of(Root::Editor, size, text_state);
+    act(
+        &mut rt,
+        vec![Action::TextEdit {
+            op: TextEditOp::Begin { id: "t1".into() },
+        }],
+    );
+    let host = rect(&rt, "canvas-host").expect("the canvas");
+    let world = app(&rt).world_rect("t1").expect("the node");
+    let at = rect_to_screen(&app(&rt).state().camera, &world);
+    let field = rect(&rt, "text-field").expect("the field is in the editor root");
+    assert!(
+        near(
+            [field[0], field[1], field[2], field[3]],
+            [
+                host[0] + at.x as f32,
+                host[1] + at.y as f32,
+                at.w as f32,
+                field[3]
+            ]
+        ),
+        "{field:?} in a canvas at {host:?} for {at:?}"
+    );
+}
+
+#[test]
+fn the_window_with_the_field_open_is_its_golden_in_both_roots() {
+    let mut bar = runtime(text_state);
+    act(
+        &mut bar,
+        vec![Action::TextEdit {
+            op: TextEditOp::Begin { id: "t1".into() },
+        }],
+    );
+    golden("text_field_bar.json", headless::tree_text(&bar).as_bytes());
+    let size = (1440.0, 900.0);
+    let mut editor = headless::runtime_of(Root::Editor, size, text_state);
+    act(
+        &mut editor,
+        vec![Action::TextEdit {
+            op: TextEditOp::Begin { id: "t1".into() },
+        }],
+    );
+    let mut text =
+        serde_json::to_string_pretty(&headless::tree_sized(&editor, size)).expect("json");
+    text.push('\n');
+    golden("text_field_editor.json", text.as_bytes());
+}

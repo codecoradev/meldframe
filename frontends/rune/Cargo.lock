@@ -1836,6 +1836,7 @@ dependencies = [
  "meldframe-ui-rune",
  "rune",
  "serde_json",
+ "text-edit-ui-rune",
 ]
 
 [[package]]
