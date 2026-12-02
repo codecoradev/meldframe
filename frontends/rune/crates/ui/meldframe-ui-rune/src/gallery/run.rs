@@ -49,8 +49,9 @@ pub fn dump_of<S: 'static>(rt: &Runtime<S>) -> Value {
     })
 }
 
-/// [`dump_of`] of a page of the gallery.
-pub fn dump(rt: &Runtime<Gallery>) -> Value {
+/// [`dump_of`] under the name the tests of the panels call it by: it takes the runtime of any state, a page of the gallery or a
+/// panel's own.
+pub fn dump<S: 'static>(rt: &Runtime<S>) -> Value {
     dump_of(rt)
 }
 
