@@ -106,6 +106,8 @@ pub fn open_live() -> Result<(), JsError> {
         .unwrap_or_default();
     let (file, actor) = page_args_of(&query).map_err(JsError::new)?;
     let config = WebConfig::from_window(file, actor).map_err(|e| JsError::new(&e.to_string()))?;
+    // A file pasted or dropped on the page goes to the server of the page's own origin.
+    crate::intake::install(config.clone());
     START.with(|s| *s.borrow_mut() = Some(State::connect_web(config)));
     App::new(spec(init))
         .on_frame_drawn(publish)
