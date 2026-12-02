@@ -4,7 +4,8 @@
 # lines, ceiling 1,500) and prints one line, `pr-size: <files> files, <lines> changed lines (<ignored> files not counted)`.
 # What does not count is ONE list: the `ignore:` > `files:` globs of .cora.yaml (lockfiles, images, the goldens under
 # `tests/golden/`, the generated protocol types: what the Cora review does not read either) and `package-lock.json`. The
-# glob handling is the one of cora-cache-key.sh: a glob with a character outside letters, digits and _ . / * ? - is not used,
+# glob handling is that of cora-cache-key.sh, with one more rule (a glob without a slash also matches in a subdirectory, as the
+# Cora review reads it; there it only costs a cache hit, here it would inflate the count): a glob with a character outside letters, digits and _ . / * ? - is not used,
 # so its files stay counted (the safe side: more counted, never less). The base copy of .cora.yaml is the one to pass, so a
 # pull request cannot shorten its own count.
 # It warns (`::warning::`, exit 0) above the sizes and above the ceilings; it fails only when it cannot count (exit 1). A
@@ -28,7 +29,11 @@ if [ -n "$cfg" ] && [ -f "$cfg" ]; then
       '' | /* | *[!A-Za-z0-9_./*?-]*) continue ;;
     esac
     case "$g" in
-      '**/'*) g="*/**/${g#'**/'}" ;;
+      '**/'*) set -- "$@" ":(exclude,glob)${g#'**/'}"; g="*/**/${g#'**/'}" ;;
+      */*) ;;
+      # A glob with no slash (`*.lock`) is meant for a file in any directory (Cora reads it so), and git's `*` does not cross a
+      # slash: `**/` before it covers the root and every depth.
+      *) set -- "$@" ":(exclude,glob)**/$g" ;;
     esac
     set -- "$@" ":(exclude,glob)$g"
   done

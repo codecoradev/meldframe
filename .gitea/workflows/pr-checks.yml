@@ -62,3 +62,14 @@ jobs:
         env:
           BODY: ${{ github.event.pull_request.body }}
         run: printf '%s\n' "$BODY" | sh scripts/ci/pr-body.sh -
+      - name: Size of the pull request (a warning, not a gate)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # What does not count is the ignore list of .cora.yaml, read from the base branch so that a pull request cannot
+          # shorten its own count (scripts/ci/pr-size.sh).
+          git show "$BASE:.cora.yaml" > "$RUNNER_TEMP/cora.yaml" 2>/dev/null || : > "$RUNNER_TEMP/cora.yaml"
+          git show "$BASE:scripts/ci/pr-size.sh" > "$RUNNER_TEMP/pr-size.sh" 2>/dev/null || cp scripts/ci/pr-size.sh "$RUNNER_TEMP/pr-size.sh"
+          git show "$BASE:scripts/ci/cora-ignore-globs.sh" > "$RUNNER_TEMP/cora-ignore-globs.sh" 2>/dev/null || cp scripts/ci/cora-ignore-globs.sh "$RUNNER_TEMP/cora-ignore-globs.sh"
+          sh "$RUNNER_TEMP/pr-size.sh" "$BASE" "$HEAD" "$RUNNER_TEMP/cora.yaml"
