@@ -161,8 +161,9 @@ impl State {
     }
 
     /// Whether the element with this key is a field that takes text: it owns every key (`KeyFocus::TextField`). The editor of an open
-    /// text edit is the shell's one field so far. The app layer ends a text edit when an overlay opens, so the editor's field and the
-    /// palette's search field (keyed alike, `input`) are never open together (`tests/text_field.rs`).
+    /// text edit is the shell's one field so far. When the palette opens over an edit, the editor's field loses the focus and its blur
+    /// sends the draft as a commit, which ends the edit, so a palette field keyed alike (`input`) is not read as the editor's from the
+    /// next dispatch on (`tests/text_field.rs`); the app layer itself does not end an edit when an overlay opens.
     pub(crate) fn is_field(&self, key: &str) -> bool {
         self.text.owns_key(key)
     }

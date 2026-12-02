@@ -296,11 +296,14 @@ fn a_command_key_with_the_field_open_is_text_for_the_field_and_not_an_editor_com
 }
 
 #[test]
-fn opening_the_palette_ends_an_open_edit_so_its_field_never_shares_the_key_with_the_editor_s() {
-    // The palette's search field is keyed like the editor's (`input`). The app layer ends a text edit when an overlay opens, so the
-    // editor's field is gone by then and Control or Command and K from the palette's field reaches the app layer and closes it.
+fn opening_the_palette_over_an_edit_commits_the_draft_by_the_blur_and_the_palette_key_still_reaches_the_app_layer()
+ {
+    // The palette's search field is keyed like the editor's (`input`). The app layer does not end a text edit when an overlay opens:
+    // the editor's field loses the focus and its blur sends the draft as one commit, which ends the edit. After that the palette key
+    // typed in the palette's field reaches the app layer and closes it.
     let mut rt = editing();
     rt.state.set_mac(false);
+    type_text(&mut rt, "!");
     assert_eq!(editing_of(&rt).as_deref(), Some("t1"));
     act(
         &mut rt,
@@ -312,10 +315,16 @@ fn opening_the_palette_ends_an_open_edit_so_its_field_never_shares_the_key_with_
     );
     rt.frame(0.0);
     assert_eq!(app(&rt).state().overlay, Some(Overlay::Palette));
+    assert_eq!(editing_of(&rt), None, "the blur ended the edit");
+    let ops = sent_ops(&rt);
     assert_eq!(
-        editing_of(&rt),
-        None,
-        "the edit ended when the palette opened"
+        ops.len(),
+        1,
+        "the draft was committed once, not lost: {ops:?}"
+    );
+    assert!(
+        matches!(&ops[0], Command::UpdateNode { .. }),
+        "the commit is one update of the node: {ops:?}"
     );
     let ctrl = Mods {
         ctrl: true,
