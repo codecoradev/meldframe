@@ -1,3 +1,5 @@
+//! The shell on Rune's headless side, with no window and no socket, for the tests and the agent harness.
+//!
 //! The shell on Rune's headless side: no window, no socket. What the tests, the measurements and the agent harness
 //! (`tools/snap`, E8.3.11) share, so that none of them writes it again: a runtime with the first frame run, the element tree as
 //! stable JSON, and the shell rendered to a PNG by Rune's own headless renderer.

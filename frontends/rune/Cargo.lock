@@ -1857,6 +1857,9 @@ dependencies = [
  "layers-ui-rune",
  "meldframe-app",
  "meldframe-camera",
+ "meldframe-desktop",
+ "meldframe-flight",
+ "meldframe-flight-os",
  "meldframe-net",
  "meldframe-net-core",
  "meldframe-net-web",
@@ -1864,6 +1867,24 @@ dependencies = [
  "meldframe-text",
  "meldframe-ui-rune",
  "rune",
+ "serde_json",
+]
+
+[[package]]
+name = "meldframe-flight"
+version = "0.0.0"
+dependencies = [
+ "meldframe-protocol",
+ "meldframe-text",
+ "serde_json",
+]
+
+[[package]]
+name = "meldframe-flight-os"
+version = "0.0.0"
+dependencies = [
+ "libc",
+ "meldframe-flight",
  "serde_json",
 ]
 

@@ -1,3 +1,5 @@
+//! The network half of the browser shell, over fetch and the browser's WebSocket.
+//!
 //! The network half of the browser shell (E8.4.2, slice 3): the same shape as the native [`link`]
 //! (`link.rs`), over `meldframe-net-web`. The origin is the page's own, the file and the actor are
 //! given by the entry of the page (`open_live`), and the credential is the one the page has, so
