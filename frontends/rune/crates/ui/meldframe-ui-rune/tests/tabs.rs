@@ -188,3 +188,67 @@ fn a_count_of_zero_draws_no_badge_and_adds_nothing_to_the_name() {
     assert!(tree.contains("\"name\":\"Design\""), "{tree}");
     assert!(!tree.contains("Design 0"), "{tree}");
 }
+
+/// A dialog that holds a tab list whose second tab is the selected one.
+struct Modal {
+    autofocus: bool,
+}
+
+fn modal_view(s: &Modal, cx: &mut rune::Cx<Modal>) -> rune::El {
+    use meldframe_ui_rune::bound;
+    use meldframe_ui_rune::controls::{Dialog, Tab, Tabs, mount};
+    let k = bound::shared_kit(Theme::Dark);
+    let tabs = Tabs::new(
+        "tabs",
+        "Tabs",
+        vec![Tab::new("one", "One"), Tab::new("two", "Two")],
+        "two",
+    )
+    .autofocus_selected(s.autofocus)
+    .build(&k);
+    let mut layer = Vec::new();
+    Dialog::new("dialog", "Dialog")
+        .child(tabs)
+        .open(true)
+        .on_close(|_: &mut Modal| {})
+        .build(&k, &mut layer);
+    mount(cx, &k, rune::col(), layer)
+}
+
+fn modal(autofocus: bool) -> Runtime<Modal> {
+    rune::text::set_system_fonts(false);
+    let mut rt = Runtime::new(
+        Modal { autofocus },
+        modal_view,
+        (560.0, 400.0),
+        rune::Env::new(true, 1.0),
+    );
+    for _ in 0..4 {
+        rt.frame(0.0);
+    }
+    rt.settle_all();
+    rt.frame(0.0);
+    rt
+}
+
+#[test]
+fn autofocus_selected_opens_a_dialog_on_the_selected_tab_and_without_it_on_the_close_button() {
+    let on = modal(true);
+    let focus = |rt: &Runtime<Modal>| {
+        rt.elements()
+            .into_iter()
+            .find(|e| e.focused)
+            .and_then(|e| e.key)
+    };
+    assert_eq!(
+        focus(&on).as_deref(),
+        Some("tab-two"),
+        "the selected tab, which is not the first control of the dialog"
+    );
+    let off = modal(false);
+    assert_eq!(
+        focus(&off).as_deref(),
+        Some("close"),
+        "Rune's own choice: the first control of the modal"
+    );
+}

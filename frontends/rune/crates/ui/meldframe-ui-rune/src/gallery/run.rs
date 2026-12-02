@@ -22,7 +22,7 @@ pub fn runtime(g: Gallery) -> Runtime<Gallery> {
     rt
 }
 
-/// The page as stable JSON, format `meldframe-kit/1`: the window and one object for each element (`path`, `key`, `role`, `label`,
+/// The page of any headless runtime as stable JSON (the Activity panel's goldens use it too), format `meldframe-kit/1`: the window and one object for each element (`path`, `key`, `role`, `label`,
 /// `description`, `text`, `rect` as x, y, width and height in points, `fill`, `border` and `ink` as hex or null, `radius`,
 /// `opacity`, `focusable`, `inert`, `parent`), the keys sorted and the numbers rounded to hundredths. The accessibility tree
 /// is the `a11y` list: role, name, description, whether it is disabled and its checked state.

@@ -80,6 +80,7 @@ fn element<'a>(dump: &'a Value, key: &str) -> &'a Value {
 fn pressable(kind: Kind, dump: &Value) -> &Value {
     let key = match kind {
         Kind::Field | Kind::FieldError => "box",
+        Kind::Segmented => "scale-2",
         Kind::Tabs => "tab-activity",
         Kind::Tooltip => "first",
         Kind::Menu => "duplicate",

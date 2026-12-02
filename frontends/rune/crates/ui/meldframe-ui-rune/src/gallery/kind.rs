@@ -32,6 +32,7 @@ pub enum Kind {
     Field,
     FieldError,
     Switch,
+    Segmented,
     Tabs,
     Tooltip,
     Menu,
@@ -45,7 +46,7 @@ pub enum Kind {
 
 impl Kind {
     /// Every control of the goldens, in a stable order.
-    pub const ALL: [Kind; 14] = [
+    pub const ALL: [Kind; 15] = [
         Kind::Primary,
         Kind::Secondary,
         Kind::Destructive,
@@ -55,6 +56,7 @@ impl Kind {
         Kind::Field,
         Kind::FieldError,
         Kind::Switch,
+        Kind::Segmented,
         Kind::Tabs,
         Kind::Tooltip,
         Kind::Menu,
@@ -73,6 +75,7 @@ impl Kind {
             Kind::Field => "field",
             Kind::FieldError => "field-error",
             Kind::Switch => "switch",
+            Kind::Segmented => "segmented",
             Kind::Tabs => "tabs",
             Kind::Tooltip => "tooltip",
             Kind::Menu => "menu",
@@ -93,7 +96,7 @@ impl Kind {
             Kind::Toggle | Kind::Icon | Kind::Switch => {
                 &[Default, Hover, Pressed, Focus, Disabled, Selected]
             }
-            Kind::Tabs => &[Default, Hover, Pressed, Focus, Disabled, Selected],
+            Kind::Tabs | Kind::Segmented => &[Default, Hover, Pressed, Focus, Disabled, Selected],
             Kind::Tooltip => &[Default, Hover, Focus, Disabled],
             Kind::Menu => &[Default, Hover, Disabled],
             Kind::Popover | Kind::Dialog => &[Default, Hover, Pressed, Focus, Disabled],

@@ -10,6 +10,7 @@ mod kind;
 mod run;
 mod scenes;
 mod state;
+pub mod words;
 
 pub use kind::{Kind, Six, TALL, WINDOW};
 pub use run::{dump, dump_of, parse, runtime, snap, snap_spec};

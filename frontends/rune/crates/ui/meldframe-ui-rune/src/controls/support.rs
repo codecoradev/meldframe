@@ -4,6 +4,7 @@ use super::{Kit, tooltip};
 use crate::bound::{Colour, Theme, colour};
 use rune::El;
 use rune_kit::Palette;
+use std::rc::Rc;
 
 /// The kit of `theme` with the roles a variant changes: its fill, the fill under the pointer, the fill while held, and its ink.
 /// Every other role stays the shared one.
@@ -47,4 +48,17 @@ pub(crate) fn name(label: &str, what: &str) -> String {
 pub fn mount<S: 'static>(cx: &mut rune::Cx<S>, k: &Kit, page: El, layer: Vec<El>) -> El {
     cx.help_look(tooltip::look(k));
     rune_kit::root(page, layer)
+}
+
+/// What a list of choices (tabs, a segmented control) does with a request for the choice `id`: adds the handler that asks for it, on
+/// a click, Space and Return, and, because Rune's focus group presses an item as the focus reaches it by an arrow, Home or End, on a
+/// move of the focus by key, so the choice follows the focus with no handler of the focus.
+pub(crate) type Pick = Rc<dyn Fn(&str) -> Box<dyn FnOnce(El) -> El>>;
+
+pub(crate) fn picker<S: 'static>(f: impl Fn(&mut S, &str) + 'static) -> Pick {
+    let f = Rc::new(f);
+    Rc::new(move |id: &str| {
+        let (press, id) = (f.clone(), id.to_owned());
+        Box::new(move |e: El| e.press_on_return().on_press(move |s: &mut S| press(s, &id)))
+    })
 }
