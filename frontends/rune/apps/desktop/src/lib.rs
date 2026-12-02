@@ -26,6 +26,7 @@ pub mod keys;
 mod link;
 #[cfg(target_arch = "wasm32")]
 mod link_web;
+mod overlay;
 pub mod tree;
 
 pub use incoming::Incoming;
@@ -39,8 +40,9 @@ use meldframe_net::{Config, ConfigError, Net as NativeNet, Problem};
 #[cfg(target_arch = "wasm32")]
 use meldframe_net_web::{Problem, WebNet as Net};
 use meldframe_protocol::Node;
-use meldframe_ui_rune::bound::{Colour, space};
-use meldframe_ui_rune::{BAR_HEIGHT, button, colour, status_line};
+use meldframe_ui_rune::bound::{self, Colour, space};
+use meldframe_ui_rune::controls::mount;
+use meldframe_ui_rune::{BAR_HEIGHT, THEME, button, colour, status_line};
 use rune::{AppSpec, Cx, El, col, row};
 
 /// The size the window opens at, in points.
@@ -97,6 +99,8 @@ pub struct State {
     shape: SceneShape,
     /// Whether the platform is a Mac: how a key is written for the person, and which modifier the primary one is (`keys`).
     mac: bool,
+    /// The view state of the command palette (`overlay`).
+    palette: overlay::PaletteView,
     /// The name of the file the state was asked to open (the host's own setting, not text from the server), for the editor's
     /// header; none for a state that was handed its nodes.
     file: Option<String>,
@@ -129,6 +133,7 @@ impl State {
             intake: None,
             shape: SceneShape::default(),
             mac: cfg!(target_os = "macos"),
+            palette: overlay::PaletteView::default(),
             file: None,
             actor: ACTOR.to_owned(),
         }
@@ -156,9 +161,13 @@ impl State {
     /// `Event::Refused` (a refused op or request) and an `Event::Diverged` are not shown as such; the connection state shows
     /// the second one as Halted, and nothing offers to load the file again yet.
     pub fn apply(&mut self, action: Action) -> bool {
+        let before = self.app.state().overlay;
         let effects = self.app.dispatch(action);
-        let changed = !self.app.take_events().is_empty();
-        // The half of this target; a state with none keeps the effects in its outbox.
+        !self.settle(effects, before).is_empty()
+    }
+
+    /// Hand the effects of the app to the half of this target; a state with none keeps them in its outbox.
+    fn route(&mut self, effects: Vec<Effect>) {
         #[cfg(target_arch = "wasm32")]
         if let Some(net) = &mut self.net {
             net.sync(effects, &self.app.state().connection);
@@ -167,7 +176,6 @@ impl State {
         }
         #[cfg(not(target_arch = "wasm32"))]
         self.carry(effects);
-        changed
     }
 
     /// [`State::apply`] for a caller that does not ask whether the view changed.
@@ -185,7 +193,9 @@ impl State {
         self.mac = mac;
     }
 
-    /// Whether the element with this key is a field that takes text: it owns every key (`KeyFocus::TextField`). The shell has none yet.
+    /// Whether the element with this key is a field that takes text: it owns every key (`KeyFocus::TextField`). The shell has none of its
+    /// own: the palette's search field is under an open overlay, so it counts as a region of that card and Control or Command and K
+    /// still reaches the app layer from it (`keys::focus`).
     pub(crate) fn is_field(&self, _key: &str) -> bool {
         false
     }
@@ -258,8 +268,9 @@ fn status_words(state: &State) -> String {
     }
 }
 
-/// The window: a bar with Move, Undo and the connection state over the canvas.
-pub fn view(state: &State, _: &mut Cx<State>) -> El {
+/// The window: a bar with Move, Undo and the connection state over the canvas, and the card of the overlay that is open (the command
+/// palette or the shortcut sheet) over both.
+pub fn view(state: &State, cx: &mut Cx<State>) -> El {
     let shown = state.app.state();
     // What the app layer takes: a halted connection drops every change, and the app layer says whether the very press the
     // button sends (a coarse nudge to the right) would move something and be accepted.
@@ -292,7 +303,12 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
             s.act(action);
         }
     });
-    col().w_full().h_full().child(bar).child(canvas)
+    let page = col().w_full().h_full().child(bar).child(canvas);
+    // The page is always rooted, with an overlay open or not: Rune hands the focus back by the path of what had it.
+    let k = bound::shared_kit(THEME);
+    let mut layer = Vec::new();
+    overlay::build(state, &k, &mut layer);
+    mount(cx, &k, page, layer)
 }
 
 /// The app spec of the window, made from how its state is built. Rune's `setup` starts the network half with its waker, and

@@ -1,0 +1,806 @@
+{
+  "elements": [
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        900.0,
+        640.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        900.0,
+        640.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#1e1e21ff",
+      "focusable": false,
+      "key": "bar",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/bar",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        900.0,
+        40.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "key": "move",
+      "label": "Move",
+      "opacity": 0.5,
+      "parent": 2,
+      "path": "kit-root/#0/bar/move",
+      "radius": 6.0,
+      "rect": [
+        12.0,
+        6.0,
+        72.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.5,
+      "parent": 3,
+      "path": "kit-root/#0/bar/move/#0",
+      "radius": 0.0,
+      "rect": [
+        32.16,
+        11.5,
+        31.69,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Move"
+    },
+    {
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "key": "undo",
+      "label": "Undo",
+      "opacity": 0.5,
+      "parent": 2,
+      "path": "kit-root/#0/bar/undo",
+      "radius": 6.0,
+      "rect": [
+        92.0,
+        6.0,
+        72.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.5,
+      "parent": 5,
+      "path": "kit-root/#0/bar/undo/#0",
+      "radius": 0.0,
+      "rect": [
+        112.61,
+        11.5,
+        30.78,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Undo"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "status",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/bar/status",
+      "radius": 0.0,
+      "rect": [
+        172.0,
+        11.5,
+        160.0,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Connected"
+    },
+    {
+      "fill": "#161618ff",
+      "focusable": false,
+      "key": "canvas-host",
+      "label": "Canvas",
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/canvas-host",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        40.0,
+        900.0,
+        600.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "canvas",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/canvas-host/canvas",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        40.0,
+        900.0,
+        600.0
+      ],
+      "role": "image",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000080",
+      "focusable": false,
+      "key": "palette-scrim",
+      "label": null,
+      "opacity": 0.86,
+      "parent": 0,
+      "path": "kit-root/palette-scrim",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        900.0,
+        640.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "palette-layer",
+      "label": null,
+      "opacity": 0.86,
+      "parent": 0,
+      "path": "kit-root/palette-layer",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        900.0,
+        640.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#26262bff",
+      "focusable": false,
+      "key": "palette",
+      "label": "Command palette",
+      "opacity": 0.86,
+      "parent": 11,
+      "path": "kit-root/palette-layer/palette",
+      "radius": 12.0,
+      "rect": [
+        162.0,
+        96.0,
+        576.0,
+        195.0
+      ],
+      "role": "dialog",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "palette-input",
+      "label": null,
+      "opacity": 0.86,
+      "parent": 12,
+      "path": "kit-root/palette-layer/palette/palette-input",
+      "radius": 0.0,
+      "rect": [
+        162.0,
+        96.0,
+        576.0,
+        34.0
+      ],
+      "role": "textbox",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "value",
+      "label": null,
+      "opacity": 0.86,
+      "parent": 13,
+      "path": "kit-root/palette-layer/palette/palette-input/value",
+      "radius": 0.0,
+      "rect": [
+        170.0,
+        96.0,
+        560.0,
+        34.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 14,
+      "path": "kit-root/palette-layer/palette/palette-input/value/#0",
+      "radius": 0.0,
+      "rect": [
+        170.0,
+        113.0,
+        6.0,
+        0.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": true,
+      "key": "input",
+      "label": "Search commands",
+      "opacity": 0.86,
+      "parent": 14,
+      "path": "kit-root/palette-layer/palette/palette-input/value/input",
+      "radius": 0.0,
+      "rect": [
+        182.0,
+        103.5,
+        548.0,
+        19.0
+      ],
+      "role": "textbox",
+      "scale": 1.0,
+      "text": "zoom"
+    },
+    {
+      "fill": "#2a2a2eff",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 12,
+      "path": "kit-root/palette-layer/palette/#1",
+      "radius": 0.0,
+      "rect": [
+        162.0,
+        130.0,
+        576.0,
+        1.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "palette-list",
+      "label": "Commands",
+      "opacity": 0.86,
+      "parent": 12,
+      "path": "kit-root/palette-layer/palette/palette-list",
+      "radius": 0.0,
+      "rect": [
+        162.0,
+        131.0,
+        576.0,
+        136.0
+      ],
+      "role": "listbox",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "key": "option-zoom-in",
+      "label": "Zoom in",
+      "opacity": 0.86,
+      "parent": 18,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-in",
+      "radius": 6.0,
+      "rect": [
+        166.0,
+        135.0,
+        568.0,
+        32.0
+      ],
+      "role": "option",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 19,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-in/#0",
+      "radius": 0.0,
+      "rect": [
+        178.0,
+        142.5,
+        479.25,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Zoom in"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 19,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-in/#1",
+      "radius": 0.0,
+      "rect": [
+        673.25,
+        143.0,
+        48.75,
+        16.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 21,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-in/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        673.25,
+        143.0,
+        25.47,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "View"
+    },
+    {
+      "fill": "#26262aff",
+      "focusable": false,
+      "key": "key-+",
+      "label": null,
+      "opacity": 0.86,
+      "parent": 21,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-in/#1/key-+",
+      "radius": 4.0,
+      "rect": [
+        706.72,
+        143.0,
+        15.28,
+        16.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 23,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-in/#1/key-+/#0",
+      "radius": 0.0,
+      "rect": [
+        710.72,
+        143.0,
+        7.28,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "+"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "option-zoom-out",
+      "label": "Zoom out",
+      "opacity": 0.86,
+      "parent": 18,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-out",
+      "radius": 6.0,
+      "rect": [
+        166.0,
+        167.0,
+        568.0,
+        32.0
+      ],
+      "role": "option",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 25,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-out/#0",
+      "radius": 0.0,
+      "rect": [
+        178.0,
+        174.5,
+        481.47,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Zoom out"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 25,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-out/#1",
+      "radius": 0.0,
+      "rect": [
+        675.47,
+        175.0,
+        46.53,
+        16.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 27,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-out/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        675.47,
+        175.0,
+        25.47,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "View"
+    },
+    {
+      "fill": "#26262aff",
+      "focusable": false,
+      "key": "key--",
+      "label": null,
+      "opacity": 0.86,
+      "parent": 27,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-out/#1/key--",
+      "radius": 4.0,
+      "rect": [
+        708.94,
+        175.0,
+        13.06,
+        16.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 29,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-out/#1/key--/#0",
+      "radius": 0.0,
+      "rect": [
+        712.94,
+        175.0,
+        5.06,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "-"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "option-zoom-reset",
+      "label": "Zoom to 100%",
+      "opacity": 0.86,
+      "parent": 18,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-reset",
+      "radius": 6.0,
+      "rect": [
+        166.0,
+        199.0,
+        568.0,
+        32.0
+      ],
+      "role": "option",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 31,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-reset/#0",
+      "radius": 0.0,
+      "rect": [
+        178.0,
+        206.5,
+        502.53,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Zoom to 100%"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 31,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-reset/#1",
+      "radius": 0.0,
+      "rect": [
+        696.53,
+        207.0,
+        25.47,
+        16.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 33,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-reset/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        696.53,
+        207.0,
+        25.47,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "View"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "option-zoom-fit-selection",
+      "label": "Zoom to selection",
+      "opacity": 0.86,
+      "parent": 18,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-fit-selection",
+      "radius": 6.0,
+      "rect": [
+        166.0,
+        231.0,
+        568.0,
+        32.0
+      ],
+      "role": "option",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 35,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-fit-selection/#0",
+      "radius": 0.0,
+      "rect": [
+        178.0,
+        238.5,
+        449.61,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Zoom to selection"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 35,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-fit-selection/#1",
+      "radius": 0.0,
+      "rect": [
+        643.61,
+        239.0,
+        78.39,
+        16.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 37,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-fit-selection/#1/#0",
+      "radius": 0.0,
+      "rect": [
+        643.61,
+        239.0,
+        25.47,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "View"
+    },
+    {
+      "fill": "#26262aff",
+      "focusable": false,
+      "key": "key-Shift+2",
+      "label": null,
+      "opacity": 0.86,
+      "parent": 37,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-fit-selection/#1/key-Shift+2",
+      "radius": 4.0,
+      "rect": [
+        677.08,
+        239.0,
+        44.92,
+        16.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 0.86,
+      "parent": 39,
+      "path": "kit-root/palette-layer/palette/palette-list/option-zoom-fit-selection/#1/key-Shift+2/#0",
+      "radius": 0.0,
+      "rect": [
+        681.08,
+        239.0,
+        36.92,
+        16.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Shift+2"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "palette-status",
+      "label": null,
+      "opacity": 0.86,
+      "parent": 12,
+      "path": "kit-root/palette-layer/palette/palette-status",
+      "radius": 0.0,
+      "rect": [
+        162.0,
+        267.0,
+        576.0,
+        24.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "4 results"
+    }
+  ],
+  "window": [
+    900.0,
+    640.0
+  ]
+}

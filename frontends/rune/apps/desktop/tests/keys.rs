@@ -7,8 +7,9 @@
 use meldframe_app::keys::{Held, Makes, TABLE};
 use meldframe_app::{Action, App, Event, KeyFocus, KeyInput, Modifiers, Overlay, OverlayOp, Tool};
 use meldframe_desktop::State;
+use meldframe_desktop::keys::on_key;
 use meldframe_protocol::Node;
-use rune::{Key, KeyEvent, Mods, PhysicalKeyCode, Runtime};
+use rune::{Key, KeyEvent, Mods, PhysicalKeyCode, Runtime, Tx};
 use serde_json::json;
 
 #[allow(dead_code)]
@@ -405,4 +406,71 @@ fn the_focus_decides_which_keys_are_the_editors_a_control_keeps_enter_and_a_card
         Tool::Select,
         "a plain key stays with the card"
     );
+}
+
+#[test]
+fn the_window_consumes_a_key_only_when_the_app_layer_marked_it_as_the_editors() {
+    // `on_key` itself is called, the function Rune runs (`AppSpec::on_key`), with a `Tx` that has no focus and no physical key (the
+    // page has the focus). It consumes a key when the app layer raised `Event::KeyHandled`, not when it merely raised an event: an
+    // arrow that the file refuses (a step past the limit of a coordinate) raises `Event::Refused` and moves nothing, so it goes on to
+    // whatever else answers it, as an arrow that moves nothing does. What Rune does with an unconsumed key is Rune's, not tested here.
+    let edge: Vec<Node> = serde_json::from_value(json!([
+        {"id": "f1", "type": "frame", "x": 0, "y": 0, "w": 400, "h": 300},
+        {"id": "far", "type": "rect", "parentId": "f1", "x": 1000000, "y": 20, "w": 50, "h": 40},
+        {"id": "r1", "type": "rect", "parentId": "f1", "x": 20, "y": 20, "w": 50, "h": 40}
+    ]))
+    .expect("the nodes parse");
+    let press = |state: &mut State, selected: Option<&str>, key: Key| {
+        state.act(Action::Select {
+            ids: selected.map(str::to_owned).into_iter().collect(),
+        });
+        let dump = |s: &State| serde_json::to_value(s.app().nodes()).unwrap();
+        let before = dump(state);
+        let consumed = on_key(state, &KeyEvent::from(key), &mut Tx::default());
+        (consumed, dump(state) != before)
+    };
+    let mut state = State::with_nodes(edge, true);
+    assert_eq!(
+        press(&mut state, Some("r1"), Key::Right),
+        (true, true),
+        "an arrow that moves the selection is consumed"
+    );
+    assert_eq!(
+        press(&mut state, Some("far"), Key::Right),
+        (false, false),
+        "an arrow the file refuses moves nothing and is not consumed"
+    );
+    assert_eq!(
+        press(&mut state, Some("r1"), Key::Text("j".into())),
+        (false, false),
+        "a key with no row is not consumed"
+    );
+}
+
+#[test]
+fn the_primary_modifier_alone_is_command_on_a_mac_and_control_elsewhere() {
+    use meldframe_desktop::keys::modifiers;
+    // Rune reports the primary modifier as `cmd`, with `ctrl` or `logo` beside it where the platform sets them; the app layer must
+    // read `cmd` by itself too (a platform or a runtime that sets only that one).
+    let only = Mods {
+        cmd: true,
+        ..Mods::default()
+    };
+    let mac = modifiers(only, true);
+    assert_eq!(
+        (mac.meta, mac.ctrl),
+        (true, false),
+        "a Mac: Command is meta"
+    );
+    let other = modifiers(only, false);
+    assert_eq!(
+        (other.meta, other.ctrl),
+        (false, true),
+        "elsewhere: it is Control"
+    );
+    // And no modifier is not the command key on either.
+    for on_a_mac in [true, false] {
+        let none = modifiers(Mods::default(), on_a_mac);
+        assert_eq!((none.meta, none.ctrl), (false, false));
+    }
 }
