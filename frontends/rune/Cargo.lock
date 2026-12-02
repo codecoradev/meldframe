@@ -846,6 +846,17 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 
 [[package]]
+name = "editor-layout-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-protocol",
+ "meldframe-ui-rune",
+ "rune",
+ "serde_json",
+]
+
+[[package]]
 name = "encoding_rs"
 version = "0.8.42"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1743,6 +1754,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-browser-io"
+version = "0.0.0"
+dependencies = [
+ "js-sys",
+ "meldframe-text",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "meldframe-camera"
 version = "0.0.0"
 dependencies = [
@@ -2023,6 +2043,7 @@ name = "meldframe-web-rune"
 version = "0.0.0"
 dependencies = [
  "js-sys",
+ "meldframe-browser-io",
  "meldframe-desktop",
  "meldframe-net-web",
  "meldframe-protocol",

@@ -6,7 +6,7 @@
 # cache saved on `develop` is read by every pull request into it, so this workflow builds the same things
 # as ci.yml on each push to `develop` and saves them under the same keys. ci.yml only restores them.
 #
-# Jobs and steps mirror ci.yml (same job ids, so the rust-cache keys match, and the same kache key); they build
+# Jobs and steps mirror ci.yml (the registry cache of the checks jobs has one shared key, `checks-registry`, here and in ci.yml, and the same kache key); they build
 # and run nothing that could fail a push to `develop` that its pull request already passed, and a run that
 # fails saves no cache, which only costs the next pull request its speed. Not a required check.
 name: ci-cache
@@ -44,6 +44,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           cache-targets: false
+          shared-key: checks-registry
       - name: Install kache
         run: sh scripts/ci/install-kache.sh
       - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
