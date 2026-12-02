@@ -35,8 +35,9 @@ use meldframe_net::{Config, ConfigError, Net as NativeNet, Problem};
 use meldframe_net_web::{Problem, WebNet as Net};
 use meldframe_protocol::Node;
 use meldframe_ui_rune::bound::{Colour, space};
-use meldframe_ui_rune::{BAR_HEIGHT, button, colour, status_line};
+use meldframe_ui_rune::{BAR_HEIGHT, THEME, button, colour, status_line};
 use rune::{AppSpec, Cx, El, col, row};
+use text_edit_ui_rune::{TextUi, field};
 
 /// The size the window opens at, in points.
 pub const WINDOW_SIZE: (f32, f32) = (900.0, 640.0);
@@ -95,6 +96,9 @@ pub struct State {
     file: Option<String>,
     /// The actor this state edits as: its own changes carry no label in the Layers panel.
     actor: String,
+    /// The draft of the text being edited (the field's own state: keystrokes, caret and composition), which follows
+    /// `AppState::text_edit` after every dispatch.
+    text: TextUi,
 }
 
 impl State {
@@ -123,6 +127,7 @@ impl State {
             mac: cfg!(target_os = "macos"),
             file: None,
             actor: ACTOR.to_owned(),
+            text: TextUi::default(),
         }
     }
 
@@ -150,6 +155,7 @@ impl State {
     pub fn apply(&mut self, action: Action) -> bool {
         let effects = self.app.dispatch(action);
         let changed = !self.app.take_events().is_empty();
+        self.text.sync(self.app.state());
         // The half of this target; a state with none keeps the effects in its outbox.
         #[cfg(target_arch = "wasm32")]
         if let Some(net) = &mut self.net {
@@ -177,9 +183,10 @@ impl State {
         self.mac = mac;
     }
 
-    /// Whether the element with this key is a field that takes text: it owns every key (`KeyFocus::TextField`). The shell has none yet.
-    pub(crate) fn is_field(&self, _key: &str) -> bool {
-        false
+    /// Whether the element with this key is a field that takes text: it owns every key (`KeyFocus::TextField`). The editor of an
+    /// open text edit is the shell's one field so far.
+    pub(crate) fn is_field(&self, key: &str) -> bool {
+        self.text.owns_key(key)
     }
 
     /// What is wrong with reaching the server, if anything.
@@ -238,6 +245,28 @@ fn status_words(state: &State) -> String {
     }
 }
 
+/// The canvas with the field of a text edit laid over it when the app layer has one open (E8.3.8): what both roots draw as the
+/// canvas. The field is a child of the canvas, so it is placed in the canvas's own points.
+pub(crate) fn canvas(state: &State) -> El {
+    let field = field(
+        &state.text,
+        &state.app,
+        THEME,
+        |s: &mut State| s.text.edit_mut(),
+        |s: &mut State, action| s.act(action),
+    );
+    canvas_ui_rune::view_with(
+        &state.app,
+        &state.shape,
+        |s: &mut State, actions| {
+            for action in actions {
+                s.act(action);
+            }
+        },
+        field,
+    )
+}
+
 /// The window: a bar with Move, Undo and the connection state over the canvas.
 pub fn view(state: &State, _: &mut Cx<State>) -> El {
     let shown = state.app.state();
@@ -267,12 +296,7 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
             |s: &mut State| s.act(Action::Undo {}),
         ))
         .child(status_line("status", status_words(state)));
-    let canvas = canvas_ui_rune::view(&state.app, &state.shape, |s: &mut State, actions| {
-        for action in actions {
-            s.act(action);
-        }
-    });
-    col().w_full().h_full().child(bar).child(canvas)
+    col().w_full().h_full().child(bar).child(canvas(state))
 }
 
 /// The app spec of the window, made from how its state is built. Rune's `setup` starts the network half with its waker, and

@@ -6,7 +6,7 @@
 //! canvas and the other panels (a `ui` crate imports no feature crate, so the composition is the shell's) and words the
 //! connection.
 
-use crate::{State, connection_words, spec_with, status_words};
+use crate::{State, canvas, connection_words, spec_with, status_words};
 use editor_layout_rune::{Info, Parts, editor};
 use layers_ui_rune::layers_panel;
 use meldframe_text::{MAX_LABEL, label};
@@ -28,11 +28,6 @@ pub enum Root {
 
 /// The editor layout around the canvas of the app layer.
 pub fn view(state: &State, _: &mut Cx<State>) -> El {
-    let canvas = canvas_ui_rune::view(&state.app, &state.shape, |s: &mut State, actions| {
-        for action in actions {
-            s.act(action);
-        }
-    });
     let file = match state.file() {
         Some(name) => label(name, MAX_LABEL),
         None => UNNAMED.to_owned(),
@@ -51,7 +46,7 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
             connection: &connection,
         },
         Parts {
-            canvas,
+            canvas: canvas(state),
             layers: layers_panel(
                 Theme::Dark,
                 &state.app.state().layers,
