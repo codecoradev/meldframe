@@ -113,6 +113,14 @@ fn a_name_with_nothing_left_is_worded_and_a_long_one_is_cut_where_it_enters() {
         256,
         "the whole name, as the app layer gave it"
     );
-    // The row is one line: the name is cut by the style (truncate) and not by the text, and the row stays as high as any other.
-    assert_eq!(rect(&rt, "layer-long")[3], rect(&rt, "layer-blank")[3]);
+    // The row is one line: the text is cut by its style (truncate), so it ends inside its button, which ends inside the panel,
+    // however wide the 256 characters are on one line.
+    let (name, pick) = (rect(&rt, "name-long"), rect(&rt, "pick-long"));
+    assert!(name[2] > 0.0, "the name is drawn");
+    assert!(
+        name[0] + name[2] <= pick[0] + pick[2] + 0.01,
+        "the name {name:?} runs out of its button {pick:?}"
+    );
+    assert!(pick[0] + pick[2] <= 260.0, "the button is inside the panel");
+    assert_eq!(rect(&rt, "pick-long")[3], rect(&rt, "pick-blank")[3]);
 }

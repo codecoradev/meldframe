@@ -81,16 +81,12 @@ pub(crate) fn open_right(card: El, width: f32) -> El {
 /// The folded form: a card as high as a header, `FOLDED_INSET` from the top and from the side it belongs to, as wide as its
 /// items.
 pub(crate) fn folded(card: El, left: bool, items: Vec<El>) -> El {
-    let card = card.h(HEADER).child(
-        items.into_iter().fold(
-            row()
-                .h(HEADER - 2.0 * LINE)
-                .center_y()
-                .gap(space::S2)
-                .px(space::S2),
-            El::child,
-        ),
-    );
+    // The border is drawn inside the card and takes no room, so the strip is as high as the card and its items sit as far from
+    // the top as from the bottom.
+    let card = card.h(HEADER).child(items.into_iter().fold(
+        row().h(HEADER).center_y().gap(space::S2).px(space::S2),
+        El::child,
+    ));
     if left {
         card.pin(Some(FOLDED_INSET), Some(FOLDED_INSET), None, None)
     } else {
