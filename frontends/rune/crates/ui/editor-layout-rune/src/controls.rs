@@ -31,7 +31,9 @@ pub(crate) fn pressing<S: 'static>(
         .build(&kit(theme))
 }
 
-/// A button that is pressed in while `on`: told by the accessibility tree (`aria-pressed`) and by the chip colours.
+/// A button that is pressed in while `on`: told by the accessibility tree (`aria-pressed`) and by the chip colours. The kit's
+/// `Button` has a toggle (pressed) and no expanded state, so the toggle of a card, which says whether the card is shown, is a
+/// pressed toggle too, and a screen reader reads it as one, where `aria-expanded` would be closer; the kit has none to give.
 pub(crate) fn toggle<S: 'static>(
     send: &Send<S>,
     theme: Theme,

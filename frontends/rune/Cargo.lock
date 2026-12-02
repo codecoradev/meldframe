@@ -850,10 +850,8 @@ name = "editor-layout-rune"
 version = "0.0.0"
 dependencies = [
  "meldframe-app",
- "meldframe-protocol",
  "meldframe-ui-rune",
  "rune",
- "serde_json",
 ]
 
 [[package]]
