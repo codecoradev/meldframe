@@ -76,6 +76,21 @@ web-rune-live-e2e:
     cargo build -p meldframe-server
     node frontends/rune/apps/web-rune/scripts/live-e2e.mjs
 
+# Paste and drop of files on the live Rune page against the real server (E8.4.2): the upload, the fill, the limit of 10 MiB and what the page claims (same needs as web-rune-live-smoke)
+web-rune-intake-e2e:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    cargo build -p meldframe-server
+    node frontends/rune/apps/web-rune/scripts/intake-e2e.mjs
+
+# The browser I/O of the Rune web app in Chromium (E8.4.2): a Blob download, the clipboard from a click, what is refused (needs Playwright on NODE_PATH and a build, no server)
+web-rune-io-e2e:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    node frontends/rune/apps/web-rune/scripts/io-e2e.mjs
+
+# Count the lines of JavaScript glue of the browser I/O crate: under 40 (E8.4.2); `node --test scripts/glue-lines.test.mjs` holds the limit
+web-rune-glue-lines:
+    node frontends/rune/apps/web-rune/scripts/glue-lines.mjs
+
 # Open the built Rune web app in Chromium and assert its element tree (needs Playwright on NODE_PATH, see AGENTS.md)
 web-rune-smoke:
     node frontends/rune/apps/web-rune/scripts/smoke.mjs

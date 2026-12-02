@@ -39,6 +39,48 @@ for p in feat fix docs chore refactor perf test ci build release; do br "$p/some
 br develop ok; br main ok
 br "security/x" bad; br "feature/x" bad; br "feat/" bad; br "feat/Upper" bad; br "my-branch" bad; br "claude/foo" bad
 
+# paths <label> <want: "main=.. rune=.."> <files, one per line>   (which parts a pull request changed)
+paths() {
+  got=$(printf '%s\n' "$3" | sh "$here/changed-paths.sh" ${4:-} | tr '\n' ' ' | sed 's/ $//')
+  if [ "$got" = "$2" ]; then echo "pass  paths: $1"; else echo "FAIL  paths: $1 (wanted $2, got $got)"; fail=1; fi
+}
+paths "Rune workspace only" "main=false rune=true" "frontends/rune/crates/ui/a.rs
+frontends/rune/Cargo.lock"
+paths "Rune with the notes beside it" "main=false rune=true" "frontends/rune/x.rs
+docs/epics.md
+AGENTS.md
+docs/rune-parity.md"
+paths "Rune with a doc a test reads" "main=true rune=true" "frontends/rune/x.rs
+docs/error-codes.md"
+paths "Rune with a main crate" "main=true rune=true" "frontends/rune/x.rs
+crates/core/meldframe-render/src/lib.rs"
+paths "the CI file itself" "main=true rune=true" ".github/workflows/ci.yml"
+paths "another workflow" "main=true rune=false" ".github/workflows/rune-size.yml"
+paths "the web client" "main=true rune=false" "apps/web/src/a.ts"
+paths "a name that only looks like a note" "main=true rune=false" "docs/epics.md.bak"
+paths "a directory that only looks like Rune" "main=true rune=false" "frontends/runex/a.rs"
+paths "no file names (the diff could not be read)" "main=true rune=true" ""
+paths "a release into main is checked in full" "main=true rune=true" "frontends/rune/x.rs" main
+paths "a pull request into develop is judged by its files" "main=false rune=true" "frontends/rune/x.rs" develop
+
+# gate <label> <want: ok|bad> <CHANGES> <MAIN> <RULES> <LINT> <TEST> <WEB>   (the `checks` gate of ci.yml)
+gate() {
+  if CHANGES="$3" MAIN="$4" RULES="$5" LINT="$6" TEST="$7" WEB="$8" sh "$here/checks-gate.sh" >/dev/null 2>&1; then got=ok; else got=bad; fi
+  if [ "$got" = "$2" ]; then echo "pass  checks gate: $1"; else echo "FAIL  checks gate: $1 (wanted $2, got $got)"; fail=1; fi
+}
+gate "main changed, everything passed" ok success true success success success success
+gate "only Rune changed, the main jobs skipped" ok success false success skipped skipped skipped
+gate "main changed and a job was skipped" bad success true success skipped success success
+gate "main changed and the tests failed" bad success true success success failure success
+gate "main changed and the web job was cancelled" bad success true success success success cancelled
+gate "the rules failed" bad success false failure skipped skipped skipped
+gate "the rules were skipped" bad success false skipped skipped skipped skipped
+gate "changes failed and everything was skipped" bad failure "" skipped skipped skipped skipped
+gate "changes printed nothing and everything was skipped" bad success "" success skipped skipped skipped
+gate "changes was cancelled" bad cancelled false success skipped skipped skipped
+gate "changes failed but said MAIN=false" bad failure false success skipped skipped skipped
+gate "changes was cancelled but said MAIN=false" bad cancelled false success skipped skipped skipped
+
 # body <label> <want: ok|bad> <text>
 body() {
   if printf '%s\n' "$3" | sh "$here/pr-body.sh" - >/dev/null 2>&1; then got=ok; else got=bad; fi
@@ -88,6 +130,68 @@ c
 d"
 body "empty body" bad ""
 
+# bodycora <label> <want: warn|quiet> <text>   (the line `Cora (agent, local): <verdict>` is a warning, never an error)
+bodycora() {
+  out=$(printf '%s\n' "$3" | sh "$here/pr-body.sh" - 2>&1); rc=$?
+  case "$out" in *'::warning::'*'Cora (agent, local)'*) got=warn ;; *) got=quiet ;; esac
+  if [ "$got" = "$2" ] && [ "$rc" -eq 0 ]; then echo "pass  pr body cora line: $1"; else echo "FAIL  pr body cora line: $1 (wanted $2 and exit 0, got $got and exit $rc)"; fail=1; fi
+}
+cora_head="## What
+a
+## Why
+b
+## Changes
+c
+## Testing"
+bodycora "the line in Testing" quiet "$cora_head
+Cora (agent, local): clean at min_severity=major"
+bodycora "no line (a warning, still exit 0)" warn "$cora_head
+Ran it."
+bodycora "the line as a bullet" quiet "$cora_head
+- Cora (agent, local): clean"
+bodycora "the line as a starred, indented bullet" quiet "$cora_head
+  * Cora (agent, local): 1 minor, fixed"
+bodycora "the line in a code block still counts" quiet "$cora_head
+\`\`\`
+Cora (agent, local): clean
+\`\`\`"
+bodycora "the line in another section still counts" quiet "Cora (agent, local): clean
+$cora_head
+Ran it."
+bodycora "lower case does not match" warn "$cora_head
+cora (agent, local): clean"
+bodycora "the name in the middle of a sentence does not match" warn "$cora_head
+I ran Cora (agent, local): clean"
+bodycora "without the colon" warn "$cora_head
+Cora (agent, local) clean"
+bodycora "another label" warn "$cora_head
+Cora (agent): clean"
+bodycora "the hint of the template, in a one line comment" warn "$cora_head
+<!-- Cora (agent, local): <verdict> -->
+Ran it."
+bodycora "the hint in a comment of several lines" warn "$cora_head
+<!-- how you verified it:
+Cora (agent, local): <verdict>
+-->
+Ran it."
+bodycora "a line after a closed comment counts" quiet "$cora_head
+<!-- hint -->
+Cora (agent, local): clean"
+bodycora "the line after a comment on the same line closes it" quiet "$cora_head
+<!-- hint --> text
+Cora (agent, local): clean"
+bodycora "Windows line endings" quiet "$(printf '%s\r\n' '## What' a '## Why' b '## Changes' c '## Testing' 'Cora (agent, local): clean')"
+# The warning does not hide an error, and does not make one.
+if printf '%s\n' "## What
+a" | sh "$here/pr-body.sh" - 2>&1 | grep -q '::warning::'; then echo "pass  pr body cora line: a body with a missing section also gets the warning"; else echo "FAIL  pr body cora line: no warning on a body with a missing section"; fail=1; fi
+if printf '%s\n' "## What
+a" | sh "$here/pr-body.sh" - >/dev/null 2>&1; then echo "FAIL  pr body cora line: a missing section passed"; fail=1; else echo "pass  pr body cora line: a missing section is still an error"; fi
+tpl=$(sh "$here/pr-body.sh" "$here/../../.github/PULL_REQUEST_TEMPLATE.md" 2>&1 || true)
+case "$tpl" in
+  *'::warning::'*'Cora (agent, local)'*) echo "pass  pr body cora line: the template alone has no line (its hint is a comment)" ;;
+  *) echo "FAIL  pr body cora line: the unfilled template counts as having the line"; fail=1 ;;
+esac
+
 # gate <name> <want: pending|run>  (against a temporary pending list)
 tmp=$(mktemp -d); mkdir -p "$tmp/scripts/ci" "$tmp/.gitea"
 cp "$here/gate.sh" "$tmp/scripts/ci/gate.sh"
@@ -102,6 +206,9 @@ gt fmt pending; gt deps-check pending; gt clippy run; gt "fmt-extra" run
 printf '# c\nfmt\n' > "$tmp/.gitea/ci-pending.txt"; : > "$tmp/Cargo.toml"; : > "$tmp/out"
 if GITHUB_OUTPUT="$tmp/out" sh "$tmp/scripts/ci/gate.sh" fmt >/dev/null 2>&1; then echo "FAIL  gate: fmt pending with a workspace should error"; fail=1; else echo "pass  gate: fmt pending with a workspace errors"; fi
 rm -rf "$tmp"
+
+# The Cora review of cora-review.yml (its own file, to keep this one under 500 lines; it shares `here` and `fail`).
+. "$here/selftest-cora.sh"
 
 # the shell scripts keep to what a stock Mac has (a scan, and the port function of tools/dev-smoke.sh)
 portable=$(mktemp)
