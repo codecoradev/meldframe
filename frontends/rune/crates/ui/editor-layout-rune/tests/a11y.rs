@@ -7,7 +7,8 @@
 
 mod common;
 
-use common::{SIZES, Shown, element, option_digit, rect, settle, window};
+use common::{SIZES, Shown, act, element, option_digit, rect, settle, window};
+use meldframe_app::{Action, Tool};
 use meldframe_ui_rune::bound::size;
 use rune::edit::{Key, KeyEvent, Mods};
 use rune::{ElementInfo, Runtime};
@@ -155,4 +156,67 @@ fn the_strip_the_bar_stands_in_takes_no_pointer_so_the_canvas_under_it_does() {
         rt.state.canvas_presses, 1,
         "a press on the bar's own button does not reach the canvas"
     );
+}
+
+/// The buttons of the bar, by key.
+const BAR: [&str; 7] = [
+    "tool-select",
+    "tool-frame",
+    "tool-rectangle",
+    "tool-ellipse",
+    "tool-text",
+    "undo",
+    "redo",
+];
+
+#[test]
+fn every_label_of_the_bar_stays_inside_its_button_with_two_points_to_spare() {
+    // The longest word, `Rectangle`, is 57 points in a 64 point button, a little wider in the strong face of a selected tool: each
+    // tool is selected in turn so that both faces are judged.
+    let mut rt = window(SIZES[0]);
+    for tool in [
+        Tool::Select,
+        Tool::Frame,
+        Tool::Rectangle,
+        Tool::Ellipse,
+        Tool::Text,
+    ] {
+        act(&mut rt, Action::SetTool { tool });
+        for key in BAR {
+            let button = element(&rt, key).expect("a button of the bar");
+            let word = rt
+                .elements()
+                .into_iter()
+                .find(|e| e.path.starts_with(&format!("{}/", button.path)) && e.text.is_some())
+                .unwrap_or_else(|| panic!("{key} shows no text"));
+            let (b, w) = (button.rect, word.rect);
+            let (left, right) = (w[0] - b[0], b[0] + b[2] - (w[0] + w[2]));
+            assert!(
+                left >= 2.0 && right >= 2.0,
+                "{tool:?} selected: {key} has {left} and {right} points either side of {:?}",
+                word.text
+            );
+        }
+    }
+}
+
+#[test]
+fn return_and_space_both_press_a_button_of_the_layout_and_removing_that_would_be_seen_here() {
+    use common::{key, tab_to};
+    // A tool: Return, then Space, each from the keyboard focus, as the web client's native buttons answer both.
+    let mut rt = window(SIZES[0]);
+    tab_to(&mut rt, "tool-frame");
+    key(&mut rt, Key::Enter);
+    assert_eq!(rt.state.app.state().tool, Tool::Frame, "Return");
+    act(&mut rt, Action::SetTool { tool: Tool::Select });
+    tab_to(&mut rt, "tool-frame");
+    key(&mut rt, Key::Text(" ".into()));
+    assert_eq!(rt.state.app.state().tool, Tool::Frame, "Space");
+    // A card toggle: Return folds the Layers card, Space opens it again.
+    tab_to(&mut rt, "layers-toggle");
+    key(&mut rt, Key::Enter);
+    assert!(!rt.state.app.state().panels.layers, "Return");
+    tab_to(&mut rt, "layers-toggle");
+    key(&mut rt, Key::Text(" ".into()));
+    assert!(rt.state.app.state().panels.layers, "Space");
 }
