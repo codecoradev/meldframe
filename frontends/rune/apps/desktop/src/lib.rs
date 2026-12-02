@@ -21,6 +21,7 @@ pub mod editor;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod headless;
 mod incoming;
+pub mod keys;
 #[cfg(not(target_arch = "wasm32"))]
 mod link;
 #[cfg(target_arch = "wasm32")]
@@ -94,6 +95,8 @@ pub struct State {
     /// What the last pasted or dropped file came to, when it was refused (`Incoming::Notice`); gone when the next one is taken.
     intake: Option<String>,
     shape: SceneShape,
+    /// Whether the platform is a Mac: how a key is written for the person, and which modifier the primary one is (`keys`).
+    mac: bool,
     /// The name of the file the state was asked to open (the host's own setting, not text from the server), for the editor's
     /// header; none for a state that was handed its nodes.
     file: Option<String>,
@@ -125,6 +128,7 @@ impl State {
             notice: None,
             intake: None,
             shape: SceneShape::default(),
+            mac: cfg!(target_os = "macos"),
             file: None,
             actor: ACTOR.to_owned(),
         }
@@ -169,6 +173,21 @@ impl State {
     /// [`State::apply`] for a caller that does not ask whether the view changed.
     pub fn act(&mut self, action: Action) {
         self.apply(action);
+    }
+
+    /// Whether the platform is a Mac.
+    pub fn mac(&self) -> bool {
+        self.mac
+    }
+
+    /// Say which platform the keys are for (a test of the other one).
+    pub fn set_mac(&mut self, mac: bool) {
+        self.mac = mac;
+    }
+
+    /// Whether the element with this key is a field that takes text: it owns every key (`KeyFocus::TextField`). The shell has none yet.
+    pub(crate) fn is_field(&self, _key: &str) -> bool {
+        false
     }
 
     /// What is wrong with reaching the server, if anything.
@@ -288,7 +307,10 @@ pub(crate) fn spec_with(
     init: fn() -> State,
     root: fn(&State, &mut Cx<State>) -> El,
 ) -> AppSpec<State> {
-    let spec = AppSpec::new("Meldframe", WINDOW_SIZE, init, root);
+    let spec = AppSpec {
+        on_key: Some(keys::on_key),
+        ..AppSpec::new("Meldframe", WINDOW_SIZE, init, root)
+    };
     #[cfg(target_arch = "wasm32")]
     let spec = AppSpec {
         setup: Some(|state: &mut State, wake: rune::Waker| state.start_web(wake)),
