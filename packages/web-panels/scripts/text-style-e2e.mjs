@@ -190,7 +190,7 @@ const undo = async () => {
     await shot('right');
   });
 
-  await check('the keyboard works the controls: ArrowLeft on the checked radio chooses center, and ArrowDown on the select chooses the next weight', async () => {
+  await check('the keyboard works the controls: ArrowLeft on the checked radio chooses center, and ArrowDown on the select chooses the next weight (on a Mac the select is set with selectOption: SKIP)', async () => {
     await align('Align right').focus();
     await page.keyboard.press('ArrowLeft');
     await until('textAlign center on the server', async () => (await nodeOf(label))?.textAlign === 'center');
@@ -200,7 +200,7 @@ const undo = async () => {
     // change (issue 283); the check is skipped there with a printed SKIP and the same step (weight 800) is made with the pointer path, so the
     // undo check that follows does not depend on it.
     if (await page.evaluate(() => /^(mac|iphone|ipad|ipod)/i.test(navigator.platform))) {
-      console.log('SKIP  ArrowDown on the Font weight select: a native select menu opens on a Mac and cannot be driven from the page');
+      console.log('SKIP ArrowDown on the Font weight select: a native select menu opens on a Mac and cannot be driven from the page');
       await $('[data-testid=prop-fontWeight]').selectOption('800');
     } else {
       await page.keyboard.press('ArrowDown');

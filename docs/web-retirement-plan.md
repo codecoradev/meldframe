@@ -39,13 +39,13 @@ Issues 321 (limits, presets and enums copied from Rust) and 323 (validators of s
 
 | Copy that stays | Where | Rust home | Removed with | Step |
 |---|---|---|---|---|
-| `MAX_COLLECTIONS`, `MAX_MODES`, `MAX_VARIABLES` | `packages/web-variables/src/manage.ts` | `AppState.limits` and `state.manage.limits` (`state_limits.rs`) | `web-variables` | 2 |
-| `IMPORT_CAP` | `packages/web-variables-io/src/io.ts` | `AppState.limits` (the most variables an import takes) | `web-variables-io` | 2 |
-| `EXPORT_MAX_PIXELS` | `packages/web-document/src/export.ts` | the export limits of `AppState.export` | `web-document` | 3 |
-| `PRESETS` (frame sizes) | `packages/web-shell/src/presets.ts` | the palette entries of `meldframe_app::palette` | `web-shell` | 1 and 2 |
+| `MAX_COLLECTIONS`, `MAX_MODES`, `MAX_VARIABLES` | `packages/web-variables/src/manage.ts` | `AppState.manage.limits` (`ManageLimits`, `crates/core/meldframe-app-model/src/manage.rs`; asserted by `crates/app/meldframe-app/tests/state_limits.rs`) | `web-variables` | 2 |
+| `IMPORT_CAP` | `packages/web-variables-io/src/io.ts` | `AppState.limits` (`AppLimits`, `crates/core/meldframe-app-model/src/limits.rs`: the most variables an import takes) | `web-variables-io` | 2 |
+| `EXPORT_MAX_PIXELS` | `packages/web-document/src/export.ts` | `AppState.limits.export_max_pixels` (`AppLimits`; the constant is in `crates/core/meldframe-app-model/src/raster.rs`) | `web-document` | 3 |
+| `PRESETS` (frame sizes) | `packages/web-shell/src/presets.ts` | `AppState.limits.presets` (`FramePreset::table`, `crates/core/meldframe-app-model/src/preset.rs`) | `web-shell` | 2 |
 | the re-declared `Tool`, `RightTab` and `NodeKind` | `packages/web-shell/src/palette.ts`, `packages/web-canvas/src/scene.ts` | the generated protocol types (`tools/check-protocol.sh`) | `web-shell`, `web-canvas` | 2 and 3 |
-| `parseFrame` and the checks of a loaded snapshot | `packages/web-transport/src/shell.ts`, `packages/web-document/src/file.ts` | `Action::Wire` covers the batch, checkpoint and asset answers; frames and the snapshot were not moved | `web-transport`, `web-document` | 3 |
-| the tests that read Rust source text | `presets.test.ts`, `manage.test.ts`, `io.test.ts`, `notices.test.ts` and `view.test.ts` of `web-activity` | they keep the copies above in step | the packages above | with each |
+| `parseFrame` (its `event`, `resync` and `captureRequest` frames) and the checks of a loaded file | `packages/web-transport/src/shell.ts`, `packages/web-document/src/file.ts` | `Action::Wire` covers the batch, checkpoint and asset answers and the `batch`, `touch` and `checkpoint` frames (`crates/app/meldframe-app/src/answers/wire.rs`); the other frames and the file load were not moved | `web-transport`, `web-document` | 3 |
+| the tests that read Rust source text | `presets.test.ts` (`web-shell`), `manage.test.ts` (`web-variables`), `io.test.ts` (`web-variables-io`), `notices.test.ts` (`web-document`) and `view.test.ts` (`web-activity`) | they keep the copies above in step | each with its package | 2 and 3 |
 
 One difference from the text of issue 323 is a decision and not a gap: the Rust side of an answer **ignores a field it does not know** (test `a_field_the_app_does_not_know_is_ignored_in_a_page_a_row_a_review_and_a_frame`) where the issue asked for `unavailable`. A server that adds a field must not break a client that is older than it, and the shape that matters (types, bounds, the actor and code made safe) is still checked. The action is `Action::Wire`, not `BatchesAnswered`.
 
