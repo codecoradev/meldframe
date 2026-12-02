@@ -196,7 +196,15 @@ const undo = async () => {
     await until('textAlign center on the server', async () => (await nodeOf(label))?.textAlign === 'center');
     assert.equal(await align('Align center').evaluate((e) => document.activeElement === e), true, 'the focus follows the choice');
     await $('[data-testid=prop-fontWeight]').focus();
-    await page.keyboard.press('ArrowDown');
+    // On a Mac the arrow keys on a closed native select open its menu outside the page, where a script cannot see it, and the value does not
+    // change (issue 283); the check is skipped there with a printed SKIP and the same step (weight 800) is made with the pointer path, so the
+    // undo check that follows does not depend on it.
+    if (await page.evaluate(() => /^(mac|iphone|ipad|ipod)/i.test(navigator.platform))) {
+      console.log('SKIP  ArrowDown on the Font weight select: a native select menu opens on a Mac and cannot be driven from the page');
+      await $('[data-testid=prop-fontWeight]').selectOption('800');
+    } else {
+      await page.keyboard.press('ArrowDown');
+    }
     await until('fontWeight 800 on the server', async () => (await nodeOf(label))?.fontWeight === 800);
   });
 

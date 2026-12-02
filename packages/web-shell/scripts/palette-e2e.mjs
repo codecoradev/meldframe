@@ -18,6 +18,10 @@ const editor = process.argv[4];
 const react = process.env.MELDFRAME_UI === 'react';
 // Whether React drew the element: React puts a fibre on every DOM node it makes; a Svelte page has none.
 const drawnByReact = (page, sel) => page.evaluate((s) => Object.keys(document.querySelector(s) ?? {}).some((k) => k.startsWith('__reactFiber$')), sel);
+// The keys the page writes for this platform (`packages/web-shell/src/platform.ts`: symbols on a Mac, words elsewhere); the keys the script
+// presses are the same on both (Control+K is taken as the palette key on every platform), only the label it expects differs.
+const keyLabels = async (page) => ((await page.evaluate(() => /^(mac|iphone|ipad|ipod)/i.test(navigator.platform))) ? { undo: '⌘Z', layers: '⌥1', palette: '⌘K' } : { undo: 'Ctrl+Z', layers: 'Alt+1', palette: 'Ctrl+K' });
+const literal = (t) => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
 const browser = await chromium.launch();
 const errors = [];
 const sizes = { a4: [595, 842], mobile: [390, 844], desktopHd: [1920, 1080], letter: [612, 792] };
@@ -30,6 +34,7 @@ for (const theme of ['dark', 'light']) {
   await page.waitForSelector('[data-testid=toolbar]');
   await page.evaluate(() => document.fonts.ready);
   const at = theme;
+  const keys = await keyLabels(page);
   const palette = page.locator('[data-testid=palette]');
   const options = page.locator('[data-testid=palette-option]');
   const active = () => page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.tagName);
@@ -126,8 +131,8 @@ for (const theme of ['dark', 'light']) {
 
   // the key shown in the palette is the one the sheet lists, and Ctrl+K again closes
   await open();
-  assert.match(await page.locator('[data-id=undo]').innerText(), /Ctrl\+Z/, `${at}: the key of Undo`);
-  assert.match(await page.locator('[data-id=toggle-layers]').innerText(), /Hide layers panel[\s\S]*Alt\+1/, `${at}: a toggle says what it does`);
+  assert.match(await page.locator('[data-id=undo]').innerText(), literal(keys.undo), `${at}: the key of Undo`);
+  assert.match(await page.locator('[data-id=toggle-layers]').innerText(), new RegExp(`Hide layers panel[\\s\\S]*${literal(keys.layers).source}`), `${at}: a toggle says what it does`);
   if (shots && theme === 'dark') await page.screenshot({ path: `${shots}/palette-open.png` });
   await page.keyboard.press('Control+k');
   await palette.waitFor({ state: 'detached' });
@@ -139,7 +144,7 @@ for (const theme of ['dark', 'light']) {
   await page.keyboard.press('Enter');
   await page.locator('[data-testid=shortcut-hint]').waitFor();
   assert.equal(await drawnByReact(page, '[data-testid=shortcut-hint]'), react, `${at}: the sheet is drawn by ${react ? 'React (a fallback to Svelte?)' : 'Svelte'}`);
-  assert.match(await page.locator('[data-testid=shortcut-hint]').innerText(), /Command palette[\s\S]*Ctrl\+K/, `${at}: the sheet lists the palette key`);
+  assert.match(await page.locator('[data-testid=shortcut-hint]').innerText(), new RegExp(`Command palette[\\s\\S]*${literal(keys.palette).source}`), `${at}: the sheet lists the palette key`);
   await page.keyboard.press('Escape');
   await page.locator('[data-testid=shortcut-hint]').waitFor({ state: 'detached' });
   assert.equal(await active(), 'tool-text', `${at}: the focus returns from the sheet to where the palette was opened (${await active()})`);
