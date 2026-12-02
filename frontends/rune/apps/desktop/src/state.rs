@@ -7,6 +7,7 @@ use meldframe_net::{Config, ConfigError, Net as NativeNet, Problem};
 #[cfg(target_arch = "wasm32")]
 use meldframe_net_web::{Problem, WebNet as Net};
 use meldframe_protocol::Node;
+use text_edit_ui_rune::TextUi;
 
 use crate::overlay;
 
@@ -68,6 +69,9 @@ pub struct State {
     pub(crate) file: Option<String>,
     /// The actor this state edits as: its own changes carry no label in the Layers panel.
     pub(crate) actor: String,
+    /// The draft of the text being edited (the field's own state: keystrokes, caret and composition), which follows
+    /// `AppState::text_edit` after every dispatch.
+    pub(crate) text: TextUi,
 }
 
 impl State {
@@ -98,6 +102,7 @@ impl State {
             palette: overlay::PaletteView::default(),
             file: None,
             actor: ACTOR.to_owned(),
+            text: TextUi::default(),
         }
     }
 
@@ -155,11 +160,12 @@ impl State {
         self.mac = mac;
     }
 
-    /// Whether the element with this key is a field that takes text: it owns every key (`KeyFocus::TextField`). The shell has none of its
-    /// own: the palette's search field is under an open overlay, so it counts as a region of that card and Control or Command and K
-    /// still reaches the app layer from it (`keys::focus`).
-    pub(crate) fn is_field(&self, _key: &str) -> bool {
-        false
+    /// Whether the element with this key is a field that takes text: it owns every key (`KeyFocus::TextField`). The editor of an open
+    /// text edit is the shell's one field so far. When the palette opens over an edit, the editor's field loses the focus and its blur
+    /// sends the draft as a commit, which ends the edit, so a palette field keyed alike (`input`) is not read as the editor's from the
+    /// next dispatch on (`tests/text_field.rs`); the app layer itself does not end an edit when an overlay opens.
+    pub(crate) fn is_field(&self, key: &str) -> bool {
+        self.text.owns_key(key)
     }
 
     /// What is wrong with reaching the server, if anything.

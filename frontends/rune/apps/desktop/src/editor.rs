@@ -9,7 +9,7 @@
 //! connection.
 
 use crate::state::{connection_words, status_words};
-use crate::{State, spec_with};
+use crate::{State, canvas, spec_with};
 use editor_layout_rune::{Info, Parts, editor};
 use layers_ui_rune::layers_panel;
 use meldframe_text::{MAX_LABEL, label};
@@ -31,11 +31,6 @@ pub enum Root {
 
 /// The editor layout around the canvas of the app layer.
 pub fn view(state: &State, _: &mut Cx<State>) -> El {
-    let canvas = canvas_ui_rune::view(&state.app, &state.shape, |s: &mut State, actions| {
-        for action in actions {
-            s.act(action);
-        }
-    });
     let file = match state.file() {
         Some(name) => label(name, MAX_LABEL),
         None => UNNAMED.to_owned(),
@@ -54,7 +49,7 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
             connection: &connection,
         },
         Parts {
-            canvas,
+            canvas: canvas(state),
             layers: layers_panel(
                 Theme::Dark,
                 &state.app.state().layers,

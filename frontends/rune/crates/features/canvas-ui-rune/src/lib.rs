@@ -27,7 +27,8 @@
 //!
 //! The pointer (`pointer`) and the camera input (`camera`): a drag of the primary button is `Action::Pointer` with its phases, a
 //! move with no button is the hover, a leave abandons the gesture, a wheel or a two-finger scroll is `CameraOp::Wheel` and a pinch
-//! (or Ctrl and the wheel) is `CameraOp::ZoomAt`. Nothing else in the window answers a hit.
+//! (or Ctrl and the wheel) is `CameraOp::ZoomAt`. A drag carries the window's clock (`PointerInput::at_ms`), from which the pointer
+//! machine tells a double click, which begins a text edit. Nothing else in the window answers a hit.
 //!
 //! # Gradients, images, shadows and clip (E8.3.2, second slice)
 //!
@@ -77,7 +78,7 @@ pub use assets::{AssetState, Assets, LoadedAssets, NoAssets};
 pub use camera::{magnify, modifiers, place, viewport, wheel};
 pub use overlay::overlay;
 pub use paint::paint;
-pub use pointer::{click, drag, hover, leave};
+pub use pointer::{click, drag, hover, leave, now_ms};
 pub use scene::SceneShape;
 
 /// The canvas element: the held shape on the page colour, drawn through the camera of the app, with the overlay over it. `send`
@@ -88,6 +89,17 @@ pub fn view<S: 'static>(
     app: &App,
     shape: &SceneShape,
     send: impl Fn(&mut S, Vec<Action>) + 'static,
+) -> El {
+    view_with(app, shape, send, None)
+}
+
+/// [`view`] with `over`, an element the shell lays over the scene and the overlay inside the canvas (the field of a text edit,
+/// `text-edit-ui-rune`): it is a child of the canvas, so it is placed in the canvas's own points, and a press on it is its own.
+pub fn view_with<S: 'static>(
+    app: &App,
+    shape: &SceneShape,
+    send: impl Fn(&mut S, Vec<Action>) + 'static,
+    over: Option<El>,
 ) -> El {
     let (to, held) = (Rc::new(send), |tx: &Tx| tx.mods());
     let (drag_to, move_to, leave_to, wheel_to, pinch_to, size_to) = (
@@ -110,7 +122,7 @@ pub fn view<S: 'static>(
         .instant_changes()
         .on_layout(move |s: &mut S, [_, _, w, h]| size_to(s, vec![viewport(w, h)]))
         .on_drag(move |s: &mut S, d: &mut rune::Drag, tx: &mut Tx| {
-            drag_to(s, vec![pointer::drag(d, held(tx))])
+            drag_to(s, vec![pointer::drag(d, held(tx), now_ms(tx))])
         })
         .on_pointer_move_local(move |s: &mut S, e, tx: &mut Tx| {
             // A move with a button down is a phase of the drag, which `on_drag` sends.
@@ -132,7 +144,11 @@ pub fn view<S: 'static>(
             true
         })
         .child(place(shape.element(app), &app.state().camera));
-    match overlay(app) {
+    let host = match overlay(app) {
+        Some(parts) => host.child(parts),
+        None => host,
+    };
+    match over {
         Some(over) => host.child(over),
         None => host,
     }

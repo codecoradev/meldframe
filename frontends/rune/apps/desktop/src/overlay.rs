@@ -72,6 +72,7 @@ impl State {
     /// of a state with none), and the view state of the palette is forgotten when the overlay changed. The events it took are returned.
     pub(crate) fn settle(&mut self, effects: Vec<Effect>, before: Option<Overlay>) -> Vec<Event> {
         let events = self.app.take_events();
+        self.text.sync(self.app.state());
         self.route(effects);
         if self.app.state().overlay != before {
             self.palette = PaletteView::default();

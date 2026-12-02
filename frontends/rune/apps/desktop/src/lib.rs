@@ -37,5 +37,5 @@ pub use incoming::Incoming;
 #[cfg(target_arch = "wasm32")]
 pub use link_web::{post, selected_nodes};
 pub use state::{Notice, State};
-pub(crate) use window::spec_with;
 pub use window::{WINDOW_SIZE, spec, view};
+pub(crate) use window::{canvas, spec_with};

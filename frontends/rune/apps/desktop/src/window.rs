@@ -5,12 +5,35 @@ use meldframe_ui_rune::bound::{self, Colour, space};
 use meldframe_ui_rune::controls::mount;
 use meldframe_ui_rune::{BAR_HEIGHT, THEME, button, colour, status_line};
 use rune::{AppSpec, Cx, El, col, row};
+use text_edit_ui_rune::field;
 
 use crate::state::{State, status_words};
 use crate::{keys, overlay};
 
 /// The size the window opens at, in points.
 pub const WINDOW_SIZE: (f32, f32) = (900.0, 640.0);
+
+/// The canvas with the field of a text edit laid over it when the app layer has one open (E8.3.8): what both roots draw as the
+/// canvas. The field is a child of the canvas, so it is placed in the canvas's own points.
+pub(crate) fn canvas(state: &State) -> El {
+    let field = field(
+        &state.text,
+        &state.app,
+        THEME,
+        |s: &mut State| s.text.edit_mut(),
+        |s: &mut State, action| s.act(action),
+    );
+    canvas_ui_rune::view_with(
+        &state.app,
+        &state.shape,
+        |s: &mut State, actions| {
+            for action in actions {
+                s.act(action);
+            }
+        },
+        field,
+    )
+}
 
 /// The window: a bar with Move, Undo and the connection state over the canvas, and the card of the overlay that is open (the command
 /// palette or the shortcut sheet) over both.
@@ -42,12 +65,7 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
             |s: &mut State| s.act(Action::Undo {}),
         ))
         .child(status_line("status", status_words(state)));
-    let canvas = canvas_ui_rune::view(&state.app, &state.shape, |s: &mut State, actions| {
-        for action in actions {
-            s.act(action);
-        }
-    });
-    let page = col().w_full().h_full().child(bar).child(canvas);
+    let page = col().w_full().h_full().child(bar).child(canvas(state));
     // The page is always rooted, with an overlay open or not: Rune hands the focus back by the path of what had it.
     let k = bound::shared_kit(THEME);
     let mut layer = Vec::new();

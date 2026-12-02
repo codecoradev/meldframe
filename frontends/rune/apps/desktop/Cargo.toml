@@ -28,6 +28,7 @@ meldframe-ui-rune = { path = "../../crates/ui/meldframe-ui-rune" }
 canvas-ui-rune = { path = "../../crates/features/canvas-ui-rune" }
 command-ui-rune = { path = "../../crates/features/command-ui-rune" }
 editor-layout-rune = { path = "../../crates/ui/editor-layout-rune" }
+text-edit-ui-rune = { path = "../../crates/features/text-edit-ui-rune" }
 layers-ui-rune = { path = "../../crates/features/layers-ui-rune" }
 meldframe-text = { path = "../../../../crates/core/meldframe-text" }
 meldframe-camera = { path = "../../../../crates/core/meldframe-camera" }

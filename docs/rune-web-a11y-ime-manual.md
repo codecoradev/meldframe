@@ -75,6 +75,12 @@ the rest of the box in E8.4.5 and stay open until the panels exist.
 
 ## Part B: input methods on Chromium and Safari (not runnable today)
 
+**Update, 2 Dec 2026.** The field now exists in the code (`frontends/rune/crates/features/text-edit-ui-rune`, mounted by the shell, E8.3.8): two quick
+clicks on a text node, or Return on a selected one, open it, and the page links the same shell. The precondition below is how this part stood when it was
+written. Part B can be run on a page built with a scene that has a text node (`apps/web-rune/build.sh --scene FILE`: the default scene has none); the steps in
+the field's own terms, how to count the changes of the file and the desktop table are in `docs/rune-text-field-ime-manual.md`. This part has still been
+run by nobody.
+
 **Precondition, and why it is not met.** The text field of E8.3.8 does not exist: the desktop shell (and so the web build) has a bar
 with Move and Undo, a status line and the canvas, and nothing else that takes a key. The hidden `textarea` has never been
 given the focus in any run of `a11y.mjs`, and `a11y.mjs` shows no text box in Chromium's accessibility tree. A composition needs a
