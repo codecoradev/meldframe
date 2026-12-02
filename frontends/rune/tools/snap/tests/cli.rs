@@ -341,4 +341,27 @@ fn a_control_of_the_kit_is_dumped_twice_with_the_same_bytes_and_a_wrong_scene_is
             String::from_utf8_lossy(&o.stderr)
         );
     }
+    std::fs::remove_dir_all(&dir).ok();
+}
+
+/// How opaque the element keyed `key` is in a dump (a button that cannot be used is drawn faded).
+fn opacity(d: &Value, key: &str) -> f64 {
+    element(d, key)["opacity"].as_f64().expect("a number")
+}
+
+#[test]
+fn move_is_enabled_once_a_node_is_selected_and_faded_while_nothing_is() {
+    let dir = scratch("move");
+    // Nothing is selected: the app layer would refuse the nudge, so the button is faded.
+    let none = dump("fixture", &[], &dir.join("none.json"));
+    assert_eq!(
+        opacity(&none, "move"),
+        f64::from(meldframe_ui_rune::bound::opacity::DISABLED)
+    );
+    // A node is selected (the state `selected` clicks a box): Move can be used and is drawn whole. The dump is of the window at
+    // rest, so the fade has finished by then, which an earlier dump taken mid-spring did not show.
+    let some = dump("selected", &[], &dir.join("some.json"));
+    assert_eq!(selection(&some), ["r1"]);
+    assert_eq!(opacity(&some, "move"), 1.0);
+    std::fs::remove_dir_all(&dir).ok();
 }

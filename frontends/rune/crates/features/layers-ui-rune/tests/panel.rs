@@ -259,3 +259,71 @@ fn every_control_has_a_name_and_a_hit_area_of_24_points_or_more_and_the_keyboard
     }
     assert_eq!(seen, want);
 }
+
+/// Tab to the control keyed `key` from the start of the list, as a person does.
+fn tab_to(rt: &mut common::Rt, key: &str) {
+    for _ in 0..20 {
+        rt.key(rune::edit::KeyEvent {
+            key: rune::edit::Key::Tab,
+            mods: rune::edit::Mods::default(),
+        });
+        common::settle(rt);
+        if rt
+            .elements()
+            .iter()
+            .any(|e| e.focused && e.key.as_deref() == Some(key))
+        {
+            return;
+        }
+    }
+    panic!("Tab never reached {key}");
+}
+
+fn key(rt: &mut common::Rt, key: rune::edit::Key) {
+    rt.key(rune::edit::KeyEvent {
+        key,
+        mods: rune::edit::Mods::default(),
+    });
+    common::settle(rt);
+}
+
+#[test]
+fn space_on_a_focused_disclosure_folds_the_node_and_on_a_focused_row_selects_it() {
+    let mut rt = window(nodes(FILE));
+    tab_to(&mut rt, "fold-f1");
+    key(&mut rt, rune::edit::Key::Text(" ".into()));
+    assert!(rt.state.app.state().panels.collapsed.contains(&"f1".into()));
+    assert!(element(&rt, "layer-r1").is_none(), "the children are gone");
+    assert!(rt.state.app.state().selection.is_empty());
+    tab_to(&mut rt, "pick-t1");
+    key(&mut rt, rune::edit::Key::Text(" ".into()));
+    assert_eq!(rt.state.app.state().selection, ["t1"]);
+}
+
+#[test]
+fn enter_does_nothing_on_a_focused_row_which_is_rune_s_gap_and_not_a_choice_of_the_panel() {
+    // Rune presses a focused button with Space only (a11y.mjs asserts the same gap on the bar); when it closes, this fails and the
+    // note under E8.3.3 changes with it.
+    let mut rt = window(nodes(FILE));
+    tab_to(&mut rt, "pick-r1");
+    key(&mut rt, rune::edit::Key::Enter);
+    assert!(rt.state.app.state().selection.is_empty());
+    tab_to(&mut rt, "fold-f1");
+    key(&mut rt, rune::edit::Key::Enter);
+    assert!(rt.state.app.state().panels.collapsed.is_empty());
+}
+
+#[test]
+fn a_disclosure_says_whether_its_node_is_expanded_to_the_accessibility_tree() {
+    let mut rt = window(nodes(FILE));
+    let expanded = |rt: &common::Rt| {
+        let tree = rt.accessibility_tree();
+        tree.nodes
+            .iter()
+            .find(|(_, n)| n.author_id() == Some("fold-f1"))
+            .and_then(|(_, n)| n.is_expanded())
+    };
+    assert_eq!(expanded(&rt), Some(true));
+    press(&mut rt, "fold-f1");
+    assert_eq!(expanded(&rt), Some(false));
+}
