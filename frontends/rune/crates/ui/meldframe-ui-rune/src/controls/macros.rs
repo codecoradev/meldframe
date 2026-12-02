@@ -54,3 +54,14 @@ macro_rules! picks {
         }
     };
 }
+
+/// `placeholder` of a builder with a `placeholder` field: the text shown while the field is empty.
+macro_rules! placeholder {
+    () => {
+        /// Shown while the field is empty, such as `Mixed` for a value the parts of a whole do not share.
+        pub fn placeholder(mut self, p: impl Into<String>) -> Self {
+            self.placeholder = p.into();
+            self
+        }
+    };
+}

@@ -7,6 +7,11 @@
 //!
 //! (Rune reads the chosen segment's checked state from `focus_selected`, so the accessibility tree says checked for it alone.)
 //!
+//! A control that lists what a file holds (a collection's modes, up to 16, with names of up to 256 characters) is `wrapping`: its
+//! segments grow to fill a line, are never narrower than the table's `control-sm` (so none is under the 24 points of a hit area) and
+//! the row goes on to a new line when they do not fit. A label longer than its segment is cut with an ellipsis in either form (a text
+//! that is not cut is as wide as its words, 2,547 points for a name of 256 characters, and is drawn over its neighbours).
+//!
 //! A segment has an id (what the app layer is told, and what its key is made of: `<group key>-<id>`, never its place), the words it
 //! shows and, when they do not say it, a name for a reader. A disabled segment is dimmed to the table's opacity, takes no focus and is
 //! skipped.
@@ -60,6 +65,7 @@ pub struct Segmented {
     label: String,
     segments: Vec<Segment>,
     chosen: Option<String>,
+    wrapping: bool,
     pick: Option<Pick>,
 }
 
@@ -75,10 +81,16 @@ impl Segmented {
             label: name(&label.into(), "Options"),
             segments,
             chosen: chosen.map(str::to_owned),
+            wrapping: false,
             pick: None,
         }
     }
     picks!();
+    /// Let the segments go on to a new line instead of getting narrower than a hit area (see the module's words).
+    pub fn wrapping(mut self) -> Self {
+        self.wrapping = true;
+        self
+    }
 
     pub fn build(self, k: &Kit) -> El {
         let theme = theme_of(k);
@@ -95,6 +107,9 @@ impl Segmented {
             .fill(c(C::Field))
             .radius(radius::MD)
             .padding(space::S1);
+        if self.wrapping {
+            group = group.flex_wrap().gap(space::S1);
+        }
         for (i, segment) in self.segments.into_iter().enumerate() {
             let on = self.chosen.as_deref() == Some(segment.id.as_str());
             let usable = !segment.disabled && segment.state != State::Disabled;
@@ -108,6 +123,7 @@ impl Segmented {
                 .key("label")
                 .font(font)
                 .color(ink)
+                .truncate()
                 .a11y_hidden();
             if usable && !on && segment.state == State::Rest {
                 label = label.group_color(c(C::Text));
@@ -122,7 +138,7 @@ impl Segmented {
                 .position_in_set(i + 1, n)
                 .h(size::CONTROL_MD)
                 .grow(1.0)
-                .min_w(0.0)
+                .min_w(if self.wrapping { size::CONTROL_SM } else { 0.0 })
                 .center()
                 .radius(radius::SM)
                 .border(
@@ -135,6 +151,9 @@ impl Segmented {
                 )
                 .focus_ring(stroke::FOCUS, stroke::FOCUS_OFFSET, ring)
                 .child(label);
+            if self.wrapping {
+                e = e.px(space::S2);
+            }
             if on {
                 e = e.fill(c(C::ControlSelected));
             }

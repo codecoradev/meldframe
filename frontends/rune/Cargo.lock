@@ -2056,6 +2056,7 @@ name = "meldframe-ui-rune"
 version = "0.0.0"
 dependencies = [
  "meldframe-ui",
+ "meldframe-ui-rune",
  "png 0.17.16",
  "rune",
  "rune-kit",
@@ -4298,6 +4299,19 @@ dependencies = [
  "meldframe-protocol",
  "meldframe-text",
  "meldframe-variables",
+]
+
+[[package]]
+name = "variables-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-app-model",
+ "meldframe-protocol",
+ "meldframe-text",
+ "meldframe-ui-rune",
+ "rune",
+ "serde_json",
 ]
 
 [[package]]
