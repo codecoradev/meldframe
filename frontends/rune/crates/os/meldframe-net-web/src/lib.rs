@@ -40,6 +40,8 @@ mod timer;
 
 pub use config::{ConfigError, DEFAULT_ACTOR, DEFAULT_FILE, WebConfig};
 pub use driver::WebNet;
+#[cfg(target_arch = "wasm32")]
+pub use fetch::upload;
 pub use meldframe_net_core::{Loaded, Method, NoAnswer, Output, Problem};
 
 /// The waker the shell hands to [`WebNet::start`]: the same shape as Rune's `Waker`, so the shell

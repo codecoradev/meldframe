@@ -13,7 +13,9 @@ mod steps;
 
 pub use frames::{Heard, hear};
 pub use load::{LoadOutcome, Loaded, Problem, of_answer, of_load};
-pub use paths::{TOOL, live_path, op_body, ops_path, segment, snapshot_path};
+pub use paths::{
+    TOOL, UPLOAD_CONTENT_TYPE, live_path, op_body, ops_path, segment, snapshot_path, upload_path,
+};
 pub use request::{Answer, Method, NoAnswer};
 pub use routes::{Call, call};
 pub use steps::{TextSocket, Waits, resubscribe, send_on};

@@ -25,7 +25,7 @@
 //!
 //! The text of a node is content of the file, so the field neither cleans nor caps it (rule U9 is about text that comes from outside
 //! to be displayed). The file refuses a text of more than 20,000 characters at the commit and the app layer then closes the edit: the
-//! draft is lost. `tests/paste.rs` pins that, and what it should be instead is the owner's (`docs/epics.md`, E8.3.8).
+//! draft is lost. `tests/paste.rs` pins that, and what it should be instead (a cap in the field, or an edit that stays open) is not decided: it is a question for the owner.
 //!
 //! # What is proven, and what is not
 //!

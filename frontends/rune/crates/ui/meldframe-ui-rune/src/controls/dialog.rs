@@ -22,6 +22,7 @@ pub struct Dialog {
     description: Option<String>,
     body: Vec<El>,
     open: bool,
+    width: Option<f32>,
     close: Option<Box<dyn FnOnce(rune_kit::Dialog) -> rune_kit::Dialog>>,
 }
 
@@ -33,6 +34,7 @@ impl Dialog {
             description: None,
             body: Vec::new(),
             open: false,
+            width: None,
             close: None,
         }
     }
@@ -43,6 +45,11 @@ impl Dialog {
     }
     pub fn open(mut self, o: bool) -> Self {
         self.open = o;
+        self
+    }
+    /// The width of the panel in points, where the kit's own is 480: for a dialog whose body is wider, such as a table.
+    pub fn width(mut self, w: f32) -> Self {
+        self.width = Some(w);
         self
     }
     /// The close button, Escape and a press on the scrim ask for the close.
@@ -67,6 +74,9 @@ impl Dialog {
             .fit();
         if let Some(d) = self.description {
             dialog = dialog.description(d);
+        }
+        if let Some(w) = self.width {
+            dialog = dialog.width(w);
         }
         for child in self.body {
             dialog = dialog.child(child);

@@ -1,3 +1,5 @@
+//! The editor root: the window drawn as the editor layout, with the canvas under the cards.
+//!
 //! The editor root (E8.3.3): the window as the editor layout draws it, the canvas under the cards, the tool bar and the status
 //! strip, instead of the bar of Move and Undo. It is a second root beside [`crate::view`] and nothing uses it by default: the
 //! desktop binary and the browser build still open the bar, so the canvas tests, the web smoke and the size budget are those of
@@ -6,7 +8,8 @@
 //! canvas and the other panels (a `ui` crate imports no feature crate, so the composition is the shell's) and words the
 //! connection.
 
-use crate::{State, canvas, connection_words, spec_with, status_words};
+use crate::state::{connection_words, status_words};
+use crate::{State, canvas, spec_with};
 use editor_layout_rune::{Info, Parts, editor};
 use layers_ui_rune::layers_panel;
 use meldframe_text::{MAX_LABEL, label};

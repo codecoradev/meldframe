@@ -11,7 +11,7 @@
 //! sheet and the palette write the key for the platform (`State::mac`).
 
 use crate::State;
-use meldframe_app::{Action, KeyFocus, KeyInput, Modifiers};
+use meldframe_app::{Action, Event, KeyFocus, KeyInput, Modifiers};
 use rune::{Key, KeyEvent, Mods, PhysicalKeyCode, Tx};
 
 /// The name the platform gives a key (`KeyboardEvent.key`), for the keys the app layer can answer; none for the others.
@@ -74,6 +74,11 @@ fn focus(state: &State, focused: Option<&str>) -> KeyFocus {
 }
 
 /// The window's `on_key`: true when the app layer answered the key, which consumes it.
+///
+/// Answered is `Event::KeyHandled`, the app layer's own word for "the key was the editor's", and not "some event was raised": a
+/// key can make an action that raises another event and moves nothing (an arrow that the file refuses raises `Event::Refused`), and
+/// that key is left to whatever else answers it. `the_window_consumes_a_key_only_when_the_app_layer_marked_it_as_the_editors`
+/// (`tests/keys.rs`, which calls this function) holds that.
 pub fn on_key(state: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
     let focus = focus(state, tx.focused());
     match input(
@@ -83,7 +88,18 @@ pub fn on_key(state: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
         state.mac(),
         focus,
     ) {
-        Some(input) => state.apply(Action::Key { input }),
+        Some(input) => state.apply_key(input),
         None => false,
+    }
+}
+
+impl State {
+    /// Send a key to the app layer and say whether it answered: `Event::KeyHandled` was raised for it.
+    pub(crate) fn apply_key(&mut self, input: KeyInput) -> bool {
+        let before = self.app().state().overlay;
+        let effects = self.app.dispatch(Action::Key { input });
+        self.settle(effects, before)
+            .iter()
+            .any(|e| matches!(e, Event::KeyHandled {}))
     }
 }

@@ -1,0 +1,236 @@
+//! The state of the window: the app layer, the network half or what it has been asked to do, the notice about reaching the server and the cached shape of the canvas.
+
+use canvas_ui_rune::SceneShape;
+use meldframe_app::{Action, App, Connection, Effect, LoadError};
+#[cfg(not(target_arch = "wasm32"))]
+use meldframe_net::{Config, ConfigError, Net as NativeNet, Problem};
+#[cfg(target_arch = "wasm32")]
+use meldframe_net_web::{Problem, WebNet as Net};
+use meldframe_protocol::Node;
+use text_edit_ui_rune::TextUi;
+
+use crate::overlay;
+
+/// The actor of a state with no server: only the tests have one.
+pub(crate) const ACTOR: &str = "user:desktop";
+
+/// What is wrong with reaching the server, as the status line words it. The words are fixed: no text of the server is shown.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Notice {
+    /// No usable address, token or file name in the environment.
+    #[cfg(not(target_arch = "wasm32"))]
+    Config(ConfigError),
+    /// The network half could not load the file or open the socket (the words are the two halves').
+    Net(Problem),
+    /// The build has no way to reach a server: the browser build of E8.4.1 reads a file served beside the page.
+    Standalone,
+}
+
+impl Notice {
+    pub fn words(&self) -> String {
+        match self {
+            #[cfg(not(target_arch = "wasm32"))]
+            Notice::Config(e) => e.to_string(),
+            Notice::Net(Problem::Refused { status }) => {
+                format!("the server did not accept the token ({status})")
+            }
+            Notice::Net(Problem::Server { status: 0 }) => "the server did not answer".into(),
+            Notice::Net(Problem::Server { status }) => format!("the server answered {status}"),
+            Notice::Standalone => "this build has no server connection".into(),
+        }
+    }
+}
+
+/// The state of the window: the app layer, the network half or what it has been asked to do, and the cached shape of the canvas.
+#[derive(Debug)]
+pub struct State {
+    pub(crate) app: App,
+    /// The effects of the app when there is no network half.
+    pub(crate) outbox: Vec<Effect>,
+    /// What to connect to, until `setup` starts the network half (it is given the waker there).
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) config: Option<Config>,
+    #[cfg(target_arch = "wasm32")]
+    pub(crate) web_config: Option<meldframe_net_web::WebConfig>,
+    #[cfg(not(target_arch = "wasm32"))]
+    pub(crate) net: Option<NativeNet>,
+    #[cfg(target_arch = "wasm32")]
+    pub(crate) net: Option<Net>,
+    pub(crate) notice: Option<Notice>,
+    /// What the last pasted or dropped file came to, when it was refused (`Incoming::Notice`); gone when the next one is taken.
+    pub(crate) intake: Option<String>,
+    pub(crate) shape: SceneShape,
+    /// Whether the platform is a Mac: how a key is written for the person, and which modifier the primary one is (`keys`).
+    pub(crate) mac: bool,
+    /// The view state of the command palette (`overlay`).
+    pub(crate) palette: overlay::PaletteView,
+    /// The name of the file the state was asked to open (the host's own setting, not text from the server), for the editor's
+    /// header; none for a state that was handed its nodes.
+    pub(crate) file: Option<String>,
+    /// The actor this state edits as: its own changes carry no label in the Layers panel.
+    pub(crate) actor: String,
+    /// The draft of the text being edited (the field's own state: keystrokes, caret and composition), which follows
+    /// `AppState::text_edit` after every dispatch.
+    pub(crate) text: TextUi,
+}
+
+impl State {
+    /// An app on a file and the connection it would have after the socket opens. `connected` stands for the socket having
+    /// opened: this slice has none, so only a test sets it.
+    pub fn with_nodes(nodes: Vec<Node>, connected: bool) -> State {
+        let app = App::new(ACTOR, "desktop", 1, nodes, 0).expect("the nodes load");
+        let mut state = State::of(app);
+        if connected {
+            state.act(Action::Connected { now_ms: 0 });
+        }
+        state
+    }
+
+    pub(crate) fn of(app: App) -> State {
+        State {
+            app,
+            outbox: Vec::new(),
+            #[cfg(not(target_arch = "wasm32"))]
+            config: None,
+            #[cfg(target_arch = "wasm32")]
+            web_config: None,
+            net: None,
+            notice: None,
+            intake: None,
+            shape: SceneShape::default(),
+            mac: cfg!(target_os = "macos"),
+            palette: overlay::PaletteView::default(),
+            file: None,
+            actor: ACTOR.to_owned(),
+            text: TextUi::default(),
+        }
+    }
+
+    /// A file with the nodes it is given and no way to reach a server, which the status line says; the error is the app layer's
+    /// words for nodes it refuses to load. The browser build starts from this: the nodes are a scene file served beside the page.
+    pub fn standalone(nodes: Vec<Node>) -> Result<State, LoadError> {
+        let app = App::new(ACTOR, "web", 1, nodes, 0)?;
+        Ok(State {
+            notice: Some(Notice::Standalone),
+            ..State::of(app)
+        })
+    }
+
+    /// An empty file and no connection, and no way to make one.
+    pub fn offline() -> State {
+        State::with_nodes(Vec::new(), false)
+    }
+
+    /// Send an action to the app layer and hand its effects to the network half, or keep them when there is none. True when
+    /// the app raised an event, which is how it says something the view shows has changed (a tick or a heartbeat raises none).
+    ///
+    /// The events themselves are dropped: this shell draws from the state and would otherwise keep them all. So an
+    /// `Event::Refused` (a refused op or request) and an `Event::Diverged` are not shown as such; the connection state shows
+    /// the second one as Halted, and nothing offers to load the file again yet.
+    pub fn apply(&mut self, action: Action) -> bool {
+        let before = self.app.state().overlay;
+        let effects = self.app.dispatch(action);
+        !self.settle(effects, before).is_empty()
+    }
+
+    /// Hand the effects of the app to the half of this target; a state with none keeps them in its outbox.
+    pub(crate) fn route(&mut self, effects: Vec<Effect>) {
+        #[cfg(target_arch = "wasm32")]
+        if let Some(net) = &mut self.net {
+            net.sync(effects, &self.app.state().connection);
+        } else {
+            self.outbox.extend(effects);
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        self.carry(effects);
+    }
+
+    /// [`State::apply`] for a caller that does not ask whether the view changed.
+    pub fn act(&mut self, action: Action) {
+        self.apply(action);
+    }
+
+    /// Whether the platform is a Mac.
+    pub fn mac(&self) -> bool {
+        self.mac
+    }
+
+    /// Say which platform the keys are for (a test of the other one).
+    pub fn set_mac(&mut self, mac: bool) {
+        self.mac = mac;
+    }
+
+    /// Whether the element with this key is a field that takes text: it owns every key (`KeyFocus::TextField`). The editor of an open
+    /// text edit is the shell's one field so far. The app layer ends a text edit when an overlay opens, so the editor's field and the
+    /// palette's search field (keyed alike, `input`) are never open together (`tests/text_field.rs`).
+    pub(crate) fn is_field(&self, key: &str) -> bool {
+        self.text.owns_key(key)
+    }
+
+    /// What is wrong with reaching the server, if anything.
+    pub fn notice(&self) -> Option<&Notice> {
+        self.notice.as_ref()
+    }
+
+    /// Whether the canvas draws laid-out boxes (the host flag `layout_on_canvas` of the app layer).
+    pub fn set_layout_on_canvas(&mut self, on: bool) {
+        self.app.set_layout_on_canvas(on);
+    }
+
+    /// The app layer, for reading.
+    pub fn app(&self) -> &App {
+        &self.app
+    }
+
+    /// The effects the app asked the transport for, not carried out yet.
+    pub fn outbox(&self) -> &[Effect] {
+        &self.outbox
+    }
+
+    /// The words of the status line: the connection, and what is wrong with reaching the server or with the last file taken.
+    pub fn status_words(&self) -> String {
+        status_words(self)
+    }
+
+    /// The cached shape of the canvas, for its counters.
+    pub fn shape(&self) -> &SceneShape {
+        &self.shape
+    }
+
+    /// The actor this state edits as.
+    pub fn actor(&self) -> &str {
+        &self.actor
+    }
+
+    /// The name of the file this state opens, when it was made to open one.
+    pub fn file(&self) -> Option<&str> {
+        self.file.as_deref()
+    }
+}
+
+/// The words of a connection state, for the status line.
+pub(crate) fn connection_words(connection: &Connection) -> String {
+    match connection {
+        Connection::Connecting => "Connecting".into(),
+        Connection::Live => "Connected".into(),
+        Connection::Reconnecting { attempt } => format!("Reconnecting, attempt {attempt}"),
+        Connection::Offline => "Offline".into(),
+        Connection::Halted => "Stopped, reload the file".into(),
+    }
+}
+
+/// The status line: the connection state, and what is wrong with reaching the server when something is.
+pub(crate) fn status_words(state: &State) -> String {
+    let connection = connection_words(&state.app.state().connection);
+    let words: Vec<String> = state
+        .notice
+        .iter()
+        .map(Notice::words)
+        .chain(state.intake.clone())
+        .collect();
+    if words.is_empty() {
+        connection
+    } else {
+        format!("{connection}: {}", words.join(" "))
+    }
+}

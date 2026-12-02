@@ -3,12 +3,12 @@
 //! `State` as they would in a window. The field's own rules (what it sends, composition, paste) are `text-edit-ui-rune`'s tests; what
 //! this holds is that the shell begins an edit, mounts the field in both roots and keeps the draft and the app layer together.
 
-use meldframe_app::{Action, Effect, Frame, Overlay, TextEditOp};
+use meldframe_app::{Action, Effect, Frame, Overlay, OverlayOp, TextEditOp};
 use meldframe_camera::rect_to_screen;
 use meldframe_desktop::editor::Root;
 use meldframe_desktop::{State, headless};
 use meldframe_protocol::{Command, Node};
-use rune::{Ime, Key, KeyEvent, Mods, Runtime};
+use rune::{Ime, Key, KeyEvent, Mods, PhysicalKeyCode, Runtime};
 use serde_json::json;
 
 #[allow(dead_code)]
@@ -293,4 +293,43 @@ fn a_command_key_with_the_field_open_is_text_for_the_field_and_not_an_editor_com
         Some("t1"),
         "the edit is still open"
     );
+}
+
+#[test]
+fn opening_the_palette_ends_an_open_edit_so_its_field_never_shares_the_key_with_the_editor_s() {
+    // The palette's search field is keyed like the editor's (`input`). The app layer ends a text edit when an overlay opens, so the
+    // editor's field is gone by then and Control or Command and K from the palette's field reaches the app layer and closes it.
+    let mut rt = editing();
+    rt.state.set_mac(false);
+    assert_eq!(editing_of(&rt).as_deref(), Some("t1"));
+    act(
+        &mut rt,
+        vec![Action::Overlay {
+            op: OverlayOp::Open {
+                overlay: Overlay::Palette,
+            },
+        }],
+    );
+    rt.frame(0.0);
+    assert_eq!(app(&rt).state().overlay, Some(Overlay::Palette));
+    assert_eq!(
+        editing_of(&rt),
+        None,
+        "the edit ended when the palette opened"
+    );
+    let ctrl = Mods {
+        ctrl: true,
+        cmd: true,
+        ..Mods::default()
+    };
+    rt.key_with(
+        KeyEvent {
+            key: Key::Command('k'),
+            mods: ctrl,
+        },
+        PhysicalKeyCode::KeyK,
+        None,
+    );
+    rt.frame(0.0);
+    assert_eq!(app(&rt).state().overlay, None, "the palette key closed it");
 }

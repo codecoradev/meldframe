@@ -1,5 +1,6 @@
 //! The painter of the scene: the boxes of the app layer as one Rune shape, in world units (fills with their alpha and corner
-//! radius, borders, the opacity of a box and of the boxes above it).
+//! radius, borders, the opacity of a box and of the boxes above it). A shape holds flat colours only, so a gradient, an image, a
+//! shadow and a clip are not in it: they are elements (`tree`, `rich`), and the shape is what is left of the boxes without them.
 
 use meldframe_protocol::BorderPosition;
 use meldframe_render::{PaintedBox, world_rects};
@@ -9,48 +10,73 @@ use std::collections::HashMap;
 
 /// The boxes of a scene as one shape, back to front, in one pass. A box is drawn at its world rectangle
 /// (`meldframe_render::world_rects`) with the opacity of its own and of every box above it multiplied; a box whose id an
-/// earlier box has is not drawn, as the hit rule never finds it.
+/// earlier box has is not drawn, as the hit rule never finds it. Only the flat parts are in it: the fill and the border (the
+/// gradient, the image, the shadows and the clip of a box are elements, see [`crate::SceneShape`]).
 pub fn paint(boxes: &[PaintedBox]) -> Shape {
-    let mut faded: HashMap<&str, f64> = HashMap::with_capacity(boxes.len());
+    let rects = world_rects(boxes);
+    let faded = opacities(boxes, &rects);
     let mut shape = Shape::new();
-    for (b, placed) in boxes.iter().zip(world_rects(boxes)) {
+    for ((b, placed), opacity) in boxes.iter().zip(&rects).zip(faded) {
         let Some(r) = placed else { continue };
-        let above = b
-            .parent
-            .as_deref()
-            .and_then(|p| faded.get(p))
-            .copied()
-            .unwrap_or(1.0);
-        let opacity = above * b.opacity;
-        faded.insert(b.id.as_str(), opacity);
-        shape = paint_box(shape, b, (r.x, r.y), opacity);
+        shape = border(fill(shape, b, (r.x, r.y), opacity), b, (r.x, r.y), opacity);
     }
     shape
 }
 
-fn paint_box(mut shape: Shape, b: &PaintedBox, (bx, by): (f64, f64), opacity: f64) -> Shape {
-    if let Some((rgb, alpha)) = b.painted_fill() {
-        shape = shape.fill_path(
+/// The opacity each box is drawn at: its own multiplied by the boxes above it (its parent's already is). 1 for a box that is not
+/// drawn (a repeated id), which nothing reads.
+pub(crate) fn opacities(
+    boxes: &[PaintedBox],
+    rects: &[Option<meldframe_camera::Rect>],
+) -> Vec<f64> {
+    let mut faded: HashMap<&str, f64> = HashMap::with_capacity(boxes.len());
+    boxes
+        .iter()
+        .zip(rects)
+        .map(|(b, placed)| {
+            if placed.is_none() {
+                return 1.0;
+            }
+            let above = b
+                .parent
+                .as_deref()
+                .and_then(|p| faded.get(p))
+                .copied()
+                .unwrap_or(1.0);
+            let opacity = above * b.opacity;
+            faded.insert(b.id.as_str(), opacity);
+            opacity
+        })
+        .collect()
+}
+
+/// The fill of a box at `(bx, by)`, with its own alpha times `opacity`.
+pub(crate) fn fill(shape: Shape, b: &PaintedBox, (bx, by): (f64, f64), opacity: f64) -> Shape {
+    match b.painted_fill() {
+        Some((rgb, alpha)) => shape.fill_path(
             &rounded(bx, by, b.w, b.h, b.radius),
             colour(rgb, (opacity * alpha) as f32),
-        );
+        ),
+        None => shape,
     }
-    if let Some(border) = b.border {
-        let grow = match border.position {
-            BorderPosition::Inside => -border.width / 2.0,
-            BorderPosition::Center => 0.0,
-            BorderPosition::Outside => border.width / 2.0,
-        };
-        let (x, y, w, h) = (bx - grow, by - grow, b.w + 2.0 * grow, b.h + 2.0 * grow);
-        let ring = rounded(x, y, w, h, b.radius + grow);
-        let line = colour(border.color, (opacity * border.alpha) as f32);
-        shape = shape.stroke_path(&ring, border.width as f32, rune::shape::LineCap::Butt, line);
-    }
-    shape
+}
+
+/// The border of a box at `(bx, by)`, none for a box with none.
+pub(crate) fn border(shape: Shape, b: &PaintedBox, (bx, by): (f64, f64), opacity: f64) -> Shape {
+    let Some(border) = b.border else { return shape };
+    let grow = match border.position {
+        BorderPosition::Inside => -border.width / 2.0,
+        BorderPosition::Center => 0.0,
+        BorderPosition::Outside => border.width / 2.0,
+    };
+    let (x, y, w, h) = (bx - grow, by - grow, b.w + 2.0 * grow, b.h + 2.0 * grow);
+    let ring = rounded(x, y, w, h, b.radius + grow);
+    let line = colour(border.color, (opacity * border.alpha) as f32);
+    shape.stroke_path(&ring, border.width as f32, rune::shape::LineCap::Butt, line)
 }
 
 /// `0xRRGGBB` and an alpha as a Rune colour (linear light, straight alpha).
-fn colour(rgb: u32, alpha: f32) -> Color {
+pub(crate) fn colour(rgb: u32, alpha: f32) -> Color {
     let channel = |shift: u32| srgb_decode(((rgb >> shift) & 0xff) as f32 / 255.0);
     Color {
         r: channel(16),
