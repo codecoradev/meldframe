@@ -4007,6 +4007,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "text-edit-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-camera",
+ "meldframe-layout",
+ "meldframe-protocol",
+ "meldframe-text-rune",
+ "meldframe-ui-rune",
+ "rune",
+ "rune-kit",
+ "serde_json",
+]
+
+[[package]]
 name = "thiserror"
 version = "1.0.69"
 source = "registry+https://github.com/rust-lang/crates.io-index"

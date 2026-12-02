@@ -1,0 +1,276 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      600.0,
+      400.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          600.0,
+          400.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              600.0,
+              400.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  40.0,
+                  60.0,
+                  80.0,
+                  100.0
+                ],
+                "children": [
+                  {
+                    "actions": [
+                      "scroll-up",
+                      "scroll-down",
+                      "set-scroll-offset"
+                    ],
+                    "bounds": [
+                      40.0,
+                      60.0,
+                      80.0,
+                      100.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "click",
+                          "focus",
+                          "set-value",
+                          "replace-selected-text",
+                          "set-text-selection",
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          40.0,
+                          60.0,
+                          80.0,
+                          100.0
+                        ],
+                        "key": "input",
+                        "name": "Edit text",
+                        "role": "multiline-text-input",
+                        "selection": [
+                          1,
+                          0,
+                          5,
+                          5
+                        ],
+                        "states": [
+                          "focused"
+                        ],
+                        "value": "A text that wraps onto several lines"
+                      }
+                    ],
+                    "key": "scroll",
+                    "role": "scroll-view",
+                    "scroll": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "states": [
+                      "clips"
+                    ]
+                  }
+                ],
+                "key": "text-field",
+                "role": "group"
+              }
+            ],
+            "key": "text-layer",
+            "role": "group"
+          }
+        ],
+        "key": "canvas",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        600.0,
+        400.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "canvas",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "#0/canvas",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        600.0,
+        400.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "text-layer",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "#0/canvas/text-layer",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        600.0,
+        400.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "text-field",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "#0/canvas/text-layer/text-field",
+      "radius": 0.0,
+      "rect": [
+        40.0,
+        60.0,
+        80.0,
+        100.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#1e1e21ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "#0/canvas/text-layer/text-field/#0",
+      "radius": 8.0,
+      "rect": [
+        40.0,
+        60.0,
+        80.0,
+        100.0
+      ],
+      "role": "textbox",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "scroll",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "#0/canvas/text-layer/text-field/#0/scroll",
+      "radius": 0.0,
+      "rect": [
+        40.0,
+        60.0,
+        80.0,
+        100.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "input",
+      "label": "Edit text",
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "#0/canvas/text-layer/text-field/#0/scroll/input",
+      "radius": 0.0,
+      "rect": [
+        40.0,
+        60.0,
+        80.0,
+        100.0
+      ],
+      "role": "textbox",
+      "text": "A text that wraps onto several lines"
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    600.0,
+    400.0
+  ]
+}
