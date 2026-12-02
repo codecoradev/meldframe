@@ -1,0 +1,750 @@
+{
+  "app": {
+    "camera": {
+      "x": 0.0,
+      "y": 0.0,
+      "zoom": 1.0
+    },
+    "connection": {
+      "type": "live"
+    },
+    "history": {
+      "canRedo": false,
+      "canUndo": false,
+      "undoSteps": 0
+    },
+    "nodes": [
+      {
+        "h": 560.0,
+        "id": "root",
+        "parentId": null,
+        "type": "frame",
+        "w": 800.0,
+        "x": 0.0,
+        "y": 0.0
+      },
+      {
+        "h": 200.0,
+        "id": "f1",
+        "parentId": "root",
+        "type": "frame",
+        "w": 300.0,
+        "x": 100.0,
+        "y": 100.0
+      },
+      {
+        "h": 40.0,
+        "id": "r1",
+        "parentId": "f1",
+        "type": "rect",
+        "w": 50.0,
+        "x": 10.0,
+        "y": 10.0
+      },
+      {
+        "h": 80.0,
+        "id": "r2",
+        "parentId": "root",
+        "type": "rect",
+        "w": 200.0,
+        "x": 450.0,
+        "y": 120.0
+      }
+    ],
+    "outbox": 2,
+    "panels": {
+      "collapsed": [],
+      "layers": false,
+      "properties": false,
+      "variables": true
+    },
+    "pending": 0,
+    "pointer": {
+      "cursor": "default",
+      "gesture": {
+        "type": "idle"
+      }
+    },
+    "rightTab": "design",
+    "selection": [],
+    "tool": "select",
+    "viewport": {
+      "h": 900.0,
+      "w": 1440.0
+    }
+  },
+  "elements": [
+    {
+      "fill": "#161618ff",
+      "focusable": false,
+      "key": "editor",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "editor",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1440.0,
+        900.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "canvas-region",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "editor/canvas-region",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1440.0,
+        900.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#161618ff",
+      "focusable": false,
+      "key": "canvas-host",
+      "label": "Canvas",
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "editor/canvas-region/canvas-host",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1440.0,
+        900.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "canvas",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "editor/canvas-region/canvas-host/canvas",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1440.0,
+        900.0
+      ],
+      "role": "image",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#1e1e21ff",
+      "focusable": false,
+      "key": "top-left-card",
+      "label": "Left panel",
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "editor/top-left-card",
+      "radius": 12.0,
+      "rect": [
+        16.0,
+        16.0,
+        86.25,
+        52.0
+      ],
+      "role": "complementary",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "editor/top-left-card/#0",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        86.25,
+        50.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "file-name",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "editor/top-left-card/#0/file-name",
+      "radius": 0.0,
+      "rect": [
+        24.0,
+        32.5,
+        0.0,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Untitled"
+    },
+    {
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "key": "layers-toggle",
+      "label": "Layers",
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "editor/top-left-card/#0/layers-toggle",
+      "radius": 8.0,
+      "rect": [
+        32.0,
+        27.0,
+        62.25,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "editor/top-left-card/#0/layers-toggle/label",
+      "radius": 0.0,
+      "rect": [
+        44.0,
+        32.5,
+        38.25,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Layers"
+    },
+    {
+      "fill": "#1e1e21ff",
+      "focusable": false,
+      "key": "top-right-card",
+      "label": "Right panel",
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "editor/top-right-card",
+      "radius": 12.0,
+      "rect": [
+        1319.61,
+        16.0,
+        104.39,
+        52.0
+      ],
+      "role": "complementary",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "editor/top-right-card/#0",
+      "radius": 0.0,
+      "rect": [
+        1319.61,
+        16.0,
+        104.39,
+        50.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "key": "right-toggle",
+      "label": "Right panel",
+      "opacity": 1.0,
+      "parent": 10,
+      "path": "editor/top-right-card/#0/right-toggle",
+      "radius": 8.0,
+      "rect": [
+        1327.61,
+        27.0,
+        88.39,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "editor/top-right-card/#0/right-toggle/label",
+      "radius": 0.0,
+      "rect": [
+        1339.61,
+        32.5,
+        64.39,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Right panel"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "toolbar-strip",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "editor/toolbar-strip",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        836.0,
+        1440.0,
+        44.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#1e1e21ff",
+      "focusable": false,
+      "key": "toolbar",
+      "label": "Tools",
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "editor/toolbar-strip/toolbar",
+      "radius": 12.0,
+      "rect": [
+        473.5,
+        836.0,
+        493.0,
+        44.0
+      ],
+      "role": "toolbar",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#1f2540ff",
+      "focusable": true,
+      "key": "tool-select",
+      "label": "Select",
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "editor/toolbar-strip/toolbar/tool-select",
+      "radius": 8.0,
+      "rect": [
+        481.5,
+        844.0,
+        64.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 15,
+      "path": "editor/toolbar-strip/toolbar/tool-select/label",
+      "radius": 0.0,
+      "rect": [
+        495.31,
+        849.5,
+        36.38,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Select"
+    },
+    {
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "key": "tool-frame",
+      "label": "Frame",
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "editor/toolbar-strip/toolbar/tool-frame",
+      "radius": 8.0,
+      "rect": [
+        549.5,
+        844.0,
+        64.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 17,
+      "path": "editor/toolbar-strip/toolbar/tool-frame/label",
+      "radius": 0.0,
+      "rect": [
+        563.56,
+        849.5,
+        35.88,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Frame"
+    },
+    {
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "key": "tool-rectangle",
+      "label": "Rectangle",
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "editor/toolbar-strip/toolbar/tool-rectangle",
+      "radius": 8.0,
+      "rect": [
+        617.5,
+        844.0,
+        64.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 19,
+      "path": "editor/toolbar-strip/toolbar/tool-rectangle/label",
+      "radius": 0.0,
+      "rect": [
+        620.86,
+        849.5,
+        57.28,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Rectangle"
+    },
+    {
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "key": "tool-ellipse",
+      "label": "Ellipse",
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "editor/toolbar-strip/toolbar/tool-ellipse",
+      "radius": 8.0,
+      "rect": [
+        685.5,
+        844.0,
+        64.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 21,
+      "path": "editor/toolbar-strip/toolbar/tool-ellipse/label",
+      "radius": 0.0,
+      "rect": [
+        698.88,
+        849.5,
+        37.25,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Ellipse"
+    },
+    {
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "key": "tool-text",
+      "label": "Text",
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "editor/toolbar-strip/toolbar/tool-text",
+      "radius": 8.0,
+      "rect": [
+        753.5,
+        844.0,
+        64.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 23,
+      "path": "editor/toolbar-strip/toolbar/tool-text/label",
+      "radius": 0.0,
+      "rect": [
+        773.17,
+        849.5,
+        24.67,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Text"
+    },
+    {
+      "fill": "#34343aff",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "editor/toolbar-strip/toolbar/#5",
+      "radius": 0.0,
+      "rect": [
+        821.5,
+        844.0,
+        1.0,
+        28.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "key": "undo",
+      "label": "Undo",
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "editor/toolbar-strip/toolbar/undo",
+      "radius": 8.0,
+      "rect": [
+        826.5,
+        844.0,
+        64.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 26,
+      "path": "editor/toolbar-strip/toolbar/undo/label",
+      "radius": 0.0,
+      "rect": [
+        843.11,
+        849.5,
+        30.78,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Undo"
+    },
+    {
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "key": "redo",
+      "label": "Redo",
+      "opacity": 1.0,
+      "parent": 14,
+      "path": "editor/toolbar-strip/toolbar/redo",
+      "radius": 8.0,
+      "rect": [
+        894.5,
+        844.0,
+        64.0,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 28,
+      "path": "editor/toolbar-strip/toolbar/redo/label",
+      "radius": 0.0,
+      "rect": [
+        911.84,
+        849.5,
+        29.33,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Redo"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "status-strip",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "editor/status-strip",
+      "radius": 0.0,
+      "rect": [
+        1337.09,
+        788.0,
+        78.91,
+        38.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "connection",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "editor/status-strip/connection",
+      "radius": 0.0,
+      "rect": [
+        1337.09,
+        788.0,
+        78.91,
+        17.0
+      ],
+      "role": "status",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#4ade80ff",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 31,
+      "path": "editor/status-strip/connection/#0",
+      "radius": 999.0,
+      "rect": [
+        1337.09,
+        792.5,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 31,
+      "path": "editor/status-strip/connection/#1",
+      "radius": 0.0,
+      "rect": [
+        1353.09,
+        788.0,
+        62.91,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Connected"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "zoom",
+      "label": "Zoom 100%",
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "editor/status-strip/zoom",
+      "radius": 0.0,
+      "rect": [
+        1383.61,
+        809.0,
+        32.39,
+        17.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "100%"
+    }
+  ],
+  "format": "meldframe-snap/1",
+  "state": "editor_folded",
+  "steps": 2,
+  "window": [
+    1440.0,
+    900.0
+  ]
+}
