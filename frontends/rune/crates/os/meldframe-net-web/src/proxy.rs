@@ -12,6 +12,17 @@ fn is_server_error(text: &str) -> bool {
     serde_json::from_str::<serde_json::Value>(text).is_ok_and(|v| v.get("error").is_some())
 }
 
+/// How long an upload of `len` bytes may take, in milliseconds: the 20 s of any request and 12 s more for each mebibyte (a link
+/// of about 0.7 Mbit/s), up to the largest asset the server takes. The abort of a request that the server never answers is the
+/// same bound for a small one.
+pub(crate) fn upload_timeout_ms(len: usize) -> u32 {
+    const MEBIBYTE: usize = 1024 * 1024;
+    let mebibytes = len
+        .min(meldframe_protocol::MAX_ASSET_BYTES)
+        .div_ceil(MEBIBYTE);
+    20_000 + 12_000 * mebibytes as u32
+}
+
 /// What an answer is, from its status, the proxy's marker header and its text: an answer the proxy made up is no answer, and
 /// neither is a 502, 503 or 504 that the server did not write (a reverse proxy in front of it). The app layer then sees a lost
 /// connection and sends the op again, where a refusal would have made it retry a few times and give the edit up.
@@ -98,5 +109,18 @@ mod tests {
             answer_of(401, None, String::new()),
             Ok((401, String::new()))
         );
+    }
+
+    #[test]
+    fn an_upload_may_take_longer_the_more_it_carries_and_never_less_than_a_request() {
+        assert_eq!(upload_timeout_ms(0), 20_000);
+        assert_eq!(upload_timeout_ms(1), 32_000, "a started mebibyte counts");
+        assert_eq!(upload_timeout_ms(1024 * 1024), 32_000);
+        assert_eq!(upload_timeout_ms(1024 * 1024 + 1), 44_000);
+        // The most an asset can be, on a link of about 0.7 Mbit/s: over two minutes.
+        assert_eq!(upload_timeout_ms(10 * 1024 * 1024), 140_000);
+        assert!(upload_timeout_ms(10 * 1024 * 1024) > 120_000);
+        // Past the limit the server refuses, and the wait does not grow with a size nobody sends.
+        assert_eq!(upload_timeout_ms(usize::MAX), 140_000);
     }
 }

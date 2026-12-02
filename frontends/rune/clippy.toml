@@ -1,0 +1,8 @@
+# The clippy configuration of the Rune workspace. `leak` is the one way to make a text of the run `'static`, and a `Link` of
+# `meldframe-browser-io` is made from a `&'static str` so that a text that came from a model or a server is kept out of it by its
+# type: forbidding the call keeps that true (the rule of the link runs on every link in any case).
+disallowed-methods = [
+    { path = "std::string::String::leak", reason = "a text of the run made 'static can become a Link; use a literal" },
+    { path = "std::boxed::Box::leak", reason = "a text of the run made 'static can become a Link; use a literal" },
+    { path = "std::vec::Vec::leak", reason = "a buffer of the run made 'static can become a Link; use a literal" },
+]

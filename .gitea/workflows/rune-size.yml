@@ -21,9 +21,23 @@ on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
     branches: [develop, main]
+    # What the wasm links: the shell (apps/), the kit and the canvas, the os and core crates and the pin, and the
+    # manifests. The feature crates that no app links yet (the panels) and the tests, goldens and notes do not move
+    # the size. When an app starts to link a crate, add its path here.
     paths:
-      - "frontends/rune/**"
       - ".github/workflows/rune-size.yml"
+      - "frontends/rune/apps/**"
+      - "frontends/rune/crates/ui/**"
+      - "frontends/rune/crates/features/canvas-ui-rune/**"
+      - "frontends/rune/crates/os/**"
+      - "frontends/rune/crates/core/**"
+      - "frontends/rune/crates/rune-pin/**"
+      - "frontends/rune/Cargo.toml"
+      - "frontends/rune/Cargo.lock"
+      - "frontends/rune/rust-toolchain.toml"
+      - "!frontends/rune/**/tests/**"
+      - "!frontends/rune/**/golden/**"
+      - "!frontends/rune/**/*.md"
 
 permissions:
   contents: read

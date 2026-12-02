@@ -1,0 +1,1995 @@
+{
+  "control": "textarea",
+  "themes": {
+    "dark": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    116.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        92.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "set-value",
+                            "replace-selected-text",
+                            "set-text-selection"
+                          ],
+                          "bounds": [
+                            28.0,
+                            52.0,
+                            224.0,
+                            51.0
+                          ],
+                          "key": "input",
+                          "name": "CSS to import",
+                          "placeholder": "Paste CSS with a :root block",
+                          "role": "multiline-text-input",
+                          "selection": [
+                            3,
+                            1,
+                            3,
+                            1
+                          ],
+                          "value": ":root {\n  --radius: 8px;\n}"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "CSS to import",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              79.2,
+              16.0
+            ],
+            "role": "text",
+            "text": "CSS to import"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#26262aff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              92.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "input",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              52.0,
+              224.0,
+              51.0
+            ],
+            "role": "textbox",
+            "text": ":root {\n  --radius: 8px;\n}"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    116.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        92.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            52.0,
+                            224.0,
+                            51.0
+                          ],
+                          "key": "input",
+                          "name": "CSS to import",
+                          "placeholder": "Paste CSS with a :root block",
+                          "role": "multiline-text-input",
+                          "selection": [
+                            3,
+                            1,
+                            3,
+                            1
+                          ],
+                          "states": [
+                            "disabled",
+                            "read-only"
+                          ],
+                          "value": ":root {\n  --radius: 8px;\n}"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "CSS to import",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              79.2,
+              16.0
+            ],
+            "role": "text",
+            "text": "CSS to import"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#26262aff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              92.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "input",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              52.0,
+              224.0,
+              51.0
+            ],
+            "role": "textbox",
+            "text": ":root {\n  --radius: 8px;\n}"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    116.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        92.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "set-value",
+                            "replace-selected-text",
+                            "set-text-selection"
+                          ],
+                          "bounds": [
+                            28.0,
+                            52.0,
+                            224.0,
+                            51.0
+                          ],
+                          "key": "input",
+                          "name": "CSS to import",
+                          "placeholder": "Paste CSS with a :root block",
+                          "role": "multiline-text-input",
+                          "selection": [
+                            3,
+                            1,
+                            3,
+                            1
+                          ],
+                          "value": ":root {\n  --radius: 8px;\n}"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "CSS to import",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              79.2,
+              16.0
+            ],
+            "role": "text",
+            "text": "CSS to import"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#26262aff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              92.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "input",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              52.0,
+              224.0,
+              51.0
+            ],
+            "role": "textbox",
+            "text": ":root {\n  --radius: 8px;\n}"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    116.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        92.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "set-value",
+                            "replace-selected-text",
+                            "set-text-selection"
+                          ],
+                          "bounds": [
+                            28.0,
+                            52.0,
+                            224.0,
+                            51.0
+                          ],
+                          "key": "input",
+                          "name": "CSS to import",
+                          "placeholder": "Paste CSS with a :root block",
+                          "role": "multiline-text-input",
+                          "selection": [
+                            3,
+                            1,
+                            3,
+                            1
+                          ],
+                          "value": ":root {\n  --radius: 8px;\n}"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "CSS to import",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#161618ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              79.2,
+              16.0
+            ],
+            "role": "text",
+            "text": "CSS to import"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#2e2e34ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              92.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#e4e4e7ff",
+            "key": "input",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              52.0,
+              224.0,
+              51.0
+            ],
+            "role": "textbox",
+            "text": ":root {\n  --radius: 8px;\n}"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      }
+    },
+    "light": {
+      "default": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    116.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        92.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "set-value",
+                            "replace-selected-text",
+                            "set-text-selection"
+                          ],
+                          "bounds": [
+                            28.0,
+                            52.0,
+                            224.0,
+                            51.0
+                          ],
+                          "key": "input",
+                          "name": "CSS to import",
+                          "placeholder": "Paste CSS with a :root block",
+                          "role": "multiline-text-input",
+                          "selection": [
+                            3,
+                            1,
+                            3,
+                            1
+                          ],
+                          "value": ":root {\n  --radius: 8px;\n}"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "CSS to import",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              79.2,
+              16.0
+            ],
+            "role": "text",
+            "text": "CSS to import"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#f4f4f5ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              92.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "input",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              52.0,
+              224.0,
+              51.0
+            ],
+            "role": "textbox",
+            "text": ":root {\n  --radius: 8px;\n}"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "disabled": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    116.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        92.0
+                      ],
+                      "children": [
+                        {
+                          "bounds": [
+                            28.0,
+                            52.0,
+                            224.0,
+                            51.0
+                          ],
+                          "key": "input",
+                          "name": "CSS to import",
+                          "placeholder": "Paste CSS with a :root block",
+                          "role": "multiline-text-input",
+                          "selection": [
+                            3,
+                            1,
+                            3,
+                            1
+                          ],
+                          "states": [
+                            "disabled",
+                            "read-only"
+                          ],
+                          "value": ":root {\n  --radius: 8px;\n}"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "CSS to import",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              79.2,
+              16.0
+            ],
+            "role": "text",
+            "text": "CSS to import"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#f4f4f5ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              92.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "input",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              52.0,
+              224.0,
+              51.0
+            ],
+            "role": "textbox",
+            "text": ":root {\n  --radius: 8px;\n}"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "focus": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    116.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        92.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "set-value",
+                            "replace-selected-text",
+                            "set-text-selection"
+                          ],
+                          "bounds": [
+                            28.0,
+                            52.0,
+                            224.0,
+                            51.0
+                          ],
+                          "key": "input",
+                          "name": "CSS to import",
+                          "placeholder": "Paste CSS with a :root block",
+                          "role": "multiline-text-input",
+                          "selection": [
+                            3,
+                            1,
+                            3,
+                            1
+                          ],
+                          "value": ":root {\n  --radius: 8px;\n}"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "CSS to import",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              79.2,
+              16.0
+            ],
+            "role": "text",
+            "text": "CSS to import"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#f4f4f5ff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              92.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "input",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              52.0,
+              224.0,
+              51.0
+            ],
+            "role": "textbox",
+            "text": ":root {\n  --radius: 8px;\n}"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      },
+      "hover": {
+        "a11y": {
+          "bounds": [
+            0.0,
+            0.0,
+            360.0,
+            150.0
+          ],
+          "children": [
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                360.0,
+                150.0
+              ],
+              "children": [
+                {
+                  "bounds": [
+                    16.0,
+                    16.0,
+                    248.0,
+                    116.0
+                  ],
+                  "children": [
+                    {
+                      "bounds": [
+                        16.0,
+                        40.0,
+                        248.0,
+                        92.0
+                      ],
+                      "children": [
+                        {
+                          "actions": [
+                            "click",
+                            "focus",
+                            "set-value",
+                            "replace-selected-text",
+                            "set-text-selection"
+                          ],
+                          "bounds": [
+                            28.0,
+                            52.0,
+                            224.0,
+                            51.0
+                          ],
+                          "key": "input",
+                          "name": "CSS to import",
+                          "placeholder": "Paste CSS with a :root block",
+                          "role": "multiline-text-input",
+                          "selection": [
+                            3,
+                            1,
+                            3,
+                            1
+                          ],
+                          "value": ":root {\n  --radius: 8px;\n}"
+                        }
+                      ],
+                      "key": "box",
+                      "role": "group"
+                    }
+                  ],
+                  "key": "subject",
+                  "name": "CSS to import",
+                  "role": "group"
+                }
+              ],
+              "key": "page",
+              "role": "group"
+            },
+            {
+              "bounds": [
+                0.0,
+                0.0,
+                1.0,
+                1.0
+              ],
+              "role": "status",
+              "states": [
+                "live-polite"
+              ]
+            }
+          ],
+          "role": "window"
+        },
+        "elements": [
+          {
+            "border": null,
+            "description": null,
+            "fill": "#e9e9ecff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "page",
+            "label": null,
+            "opacity": 1.0,
+            "parent": null,
+            "path": "page",
+            "radius": 0.0,
+            "rect": [
+              0.0,
+              0.0,
+              360.0,
+              150.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": null,
+            "label": null,
+            "opacity": 1.0,
+            "parent": 0,
+            "path": "page/#0",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "subject",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 1,
+            "path": "page/#0/subject",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              116.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "label",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/label",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              248.0,
+              16.0
+            ],
+            "role": "group",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": false,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "text",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 3,
+            "path": "page/#0/subject/label/text",
+            "radius": 0.0,
+            "rect": [
+              16.0,
+              16.0,
+              79.2,
+              16.0
+            ],
+            "role": "text",
+            "text": "CSS to import"
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#ececefff",
+            "focusable": false,
+            "inert": false,
+            "ink": null,
+            "key": "box",
+            "label": null,
+            "opacity": 1.0,
+            "parent": 2,
+            "path": "page/#0/subject/box",
+            "radius": 8.0,
+            "rect": [
+              16.0,
+              40.0,
+              248.0,
+              92.0
+            ],
+            "role": "textbox",
+            "text": null
+          },
+          {
+            "border": null,
+            "description": null,
+            "fill": "#00000000",
+            "focusable": true,
+            "inert": false,
+            "ink": "#18181bff",
+            "key": "input",
+            "label": "CSS to import",
+            "opacity": 1.0,
+            "parent": 5,
+            "path": "page/#0/subject/box/input",
+            "radius": 0.0,
+            "rect": [
+              28.0,
+              52.0,
+              224.0,
+              51.0
+            ],
+            "role": "textbox",
+            "text": ":root {\n  --radius: 8px;\n}"
+          }
+        ],
+        "format": "meldframe-kit/1",
+        "window": [
+          360.0,
+          150.0
+        ]
+      }
+    }
+  }
+}

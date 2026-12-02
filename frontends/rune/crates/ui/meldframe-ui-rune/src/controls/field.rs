@@ -1,9 +1,11 @@
 //! A labelled text field with an error state. The field shows the text the shell hands it (a `TextEdit` of the shell's state, which
 //! Rune edits: keystrokes, caret and the input method's composition stay in it, E8.3.8) next to the text the app layer shows
-//! (`value`), and reports a commit and a cancel; nothing is sent for a keystroke, and no composition is handled here. The shell
+//! (`value`), and reports a commit and a cancel; nothing is sent for a keystroke unless `on_change` asks for it, and no composition is handled here. The shell
 //! turns a commit into `Action::Typed`.
 //!
 //! The contract, with the field keeping no state of its own:
+//! - `on_change` is opt-in and reports each change of the text (a keystroke, a paste, a cut), for a field whose text the app layer
+//!   follows as it is typed (a search, a name that has a check); it changes nothing of the contract below.
 //! - A commit is reported when Return is pressed or the field is left, and only when the text in the edit is not `value`: an edit
 //!   is committed once (once the app layer shows the committed text, the next Return or leaving finds no difference), passing
 //!   through an untouched field commits nothing, and Return in one commits nothing (the web field's `change` does not fire either).
@@ -34,6 +36,7 @@ type Access<S> = Rc<dyn for<'a> Fn(&'a mut S) -> &'a mut TextEdit>;
 pub struct Field {
     key: &'static str,
     label: String,
+    label_shown: bool,
     value: String,
     edit: TextEdit,
     placeholder: String,
@@ -57,6 +60,7 @@ impl Field {
         Field {
             key,
             label: name(&label.into(), "Field"),
+            label_shown: true,
             value: value.into(),
             edit: edit.clone(),
             placeholder: String::new(),
@@ -68,9 +72,11 @@ impl Field {
             access: None,
         }
     }
-    /// Shown while the field is empty, such as `Mixed` for a value the parts of a whole do not share.
-    pub fn placeholder(mut self, p: impl Into<String>) -> Self {
-        self.placeholder = p.into();
+    placeholder!();
+    /// Leave the label off the screen and keep it as the field's accessible name: for a field in a dense row that says what it is by
+    /// where it stands (a search, a value beside the name of its variable).
+    pub fn label_hidden(mut self) -> Self {
+        self.label_shown = false;
         self
     }
     /// A line of help under the field, read as its description.
@@ -111,6 +117,11 @@ impl Field {
             .and_then(|a| a.downcast_ref::<Access<S>>())
             .expect("Field::on_edit with the same state comes before on_commit and on_cancel")
             .clone()
+    }
+    /// Called after each change of the text in the edit (a keystroke, a paste, a cut), before any commit. Call it after `on_edit`.
+    pub fn on_change<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
+        self.wire.push(Box::new(move |i| i.on_change(f)));
+        self
     }
     /// Called when the person presses Return or leaves the field with text in the edit that is not `value`.
     pub fn on_commit<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
@@ -184,9 +195,10 @@ impl Field {
         for wire in self.wire {
             input = wire(input);
         }
-        let mut root = rune_kit::Field::new()
-            .label(self.label)
-            .control(input.build(&kit).key("box"));
+        let mut root = rune_kit::Field::new().control(input.build(&kit).key("box"));
+        if self.label_shown {
+            root = root.label(self.label);
+        }
         if let Some(h) = self.help {
             root = root.suffix(h);
         }

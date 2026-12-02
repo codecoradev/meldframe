@@ -2,6 +2,8 @@
 # runner and made the other checks of the same pull request wait. Every pull request is reviewed locally with
 # Cora as an agent reviewer before it is opened, and the verdict goes in its description (CONTRIBUTING.md).
 # A manual dispatch is skipped (the job reads the pull request payload). To enable it again, restore the `pull_request` trigger below. Configuration: .cora.yaml.
+# The `scope` job, the verdict cache and the second attempt of the GitHub copy (.github/workflows/cora-review.yml) are not ported: this copy
+# is disabled, runs its own Cora binary, avoids actions/cache (see below) and reports through a comment, not a required check.
 #
 # The verdict is the pull request COMMENT (marker `<!-- cora-review -->`, updated in place), not
 # this check: a green check next to "Review could not complete" is a merge blocker. The job fails

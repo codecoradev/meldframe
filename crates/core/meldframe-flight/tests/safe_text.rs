@@ -73,6 +73,6 @@ fn a_split_key_and_a_split_prefix_are_found() {
 fn the_kept_text_is_still_cut_and_clean() {
     let line = kept(&format!("{}{ZWSP}", "ab ".repeat(500)));
     let v: serde_json::Value = serde_json::from_str(&line).expect("json");
-    let m = v["fields"]["m"].as_str().expect("text");
+    let m = v["fields"]["m"]["text"].as_str().expect("text");
     assert!(m.chars().count() <= 120 && !m.contains(ZWSP), "{m}");
 }

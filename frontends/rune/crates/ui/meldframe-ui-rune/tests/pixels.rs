@@ -322,3 +322,31 @@ fn the_dialog_panel_and_the_scrim_over_the_page_are_the_tokens_in_both_themes() 
         );
     }
 }
+
+#[test]
+fn the_focus_ring_of_a_segment_is_the_ring_of_the_tokens_over_the_track_in_both_themes() {
+    if !software() {
+        return;
+    }
+    // A segment has no gap to the next, so the band of its ring is over the neighbour on its left, which in the scene is the chosen
+    // segment (`control-selected`); it is drawn from the same numbers as the other controls' (2 out, 2 wide).
+    let (offset, width) = (stroke::FOCUS_OFFSET, stroke::FOCUS);
+    for theme in Theme::ALL {
+        let [x, y, _, h] = rect(Kind::Segmented, theme, "scale-2");
+        let mid = y + h / 2.0;
+        let band = x - (offset + width / 2.0);
+        near(
+            shot(Kind::Segmented, Six::Focus, theme).at(band, mid),
+            srgb8(theme, Colour::Selection),
+            &format!("the ring of a segment {}", theme.name()),
+        );
+        near(
+            shot(Kind::Segmented, Six::Default, theme).at(band, mid),
+            srgb8(theme, Colour::ControlSelected),
+            &format!(
+                "no ring at rest, the chosen neighbour shows {}",
+                theme.name()
+            ),
+        );
+    }
+}

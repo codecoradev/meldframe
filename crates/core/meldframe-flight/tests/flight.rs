@@ -71,8 +71,8 @@ fn text_fields_are_made_safe_scrubbed_and_capped() {
     )
     .expect("event");
     let line = &lines(&f)[1]["fields"];
-    assert_eq!(line["name"], "Payment frame");
-    assert!(line["body"].as_str().expect("text").chars().count() <= MAX_TEXT);
+    assert_eq!(line["name"]["text"], "Payment frame");
+    assert!(line["body"]["text"].as_str().expect("text").chars().count() <= MAX_TEXT);
     let all = log(&f);
     for secret in ["abcdefgh12345", "zzz99999", "456789abcdef0123456789abcdef"] {
         assert!(!all.contains(secret), "{secret} in {all}");

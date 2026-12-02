@@ -1,0 +1,28 @@
+[package]
+name = "meldframe-flight-os"
+description = "The operating-system half of the local flight recorder (E8.5.4, rule D5): the run directories on disk, behind the Store trait of meldframe-flight. Native only; it sends nothing anywhere (rule D3)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "os"
+
+[lints]
+workspace = true
+
+[dependencies]
+meldframe-flight = { path = "../../../../../crates/core/meldframe-flight" }
+serde_json = "1"
+
+# The fatal-signal handler (Unix only): sigaction, sigaltstack, open, write and raise.
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[[bin]]
+name = "meldframe-flight-probe"
+path = "src/bin/probe.rs"
+# A helper of the tests: it installs the hooks and then crashes on purpose. It is not part of the product.
+test = false
+doc = false
+

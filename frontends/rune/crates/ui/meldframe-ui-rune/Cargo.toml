@@ -11,6 +11,11 @@ kind = "ui"
 [lints]
 workspace = true
 
+[features]
+# The scan of the glossary's avoided words (`gallery::glossary`), for the tests of the view crates. It embeds `GLOSSARY.md` from the root of
+# the repository, a path outside this crate, so it is off unless a test asks for it.
+glossary-scan = []
+
 [dependencies]
 rune = { workspace = true }
 rune-kit = { workspace = true }
@@ -21,5 +26,7 @@ meldframe-ui = { path = "../../../../../crates/ui/meldframe-ui" }
 serde_json = "1"
 
 [dev-dependencies]
+# The tests of this crate that read the glossary (`tests/glossary_scan.rs`) are integration tests, which build the library without `cfg(test)`.
+meldframe-ui-rune = { path = ".", features = ["glossary-scan"] }
 # Reads the pixels of the headless render (the same version Rune's own image crate resolves to).
 png = "0.17"
