@@ -2,17 +2,49 @@
 //! its scripted input.
 
 use crate::script::Step;
+use meldframe_desktop::WINDOW_SIZE;
+use meldframe_desktop::editor::Root;
 use meldframe_protocol::Node;
 use serde::Deserialize;
 use std::path::Path;
 
-/// A state: the nodes the app is loaded with, and the steps replayed on it.
+/// Which root view a state opens: the bar of Move and Undo (the default), or the editor layout (E8.3.3).
+#[derive(Debug, Clone, Copy, Default, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RootName {
+    #[default]
+    Bar,
+    Editor,
+}
+
+impl From<RootName> for Root {
+    fn from(name: RootName) -> Root {
+        match name {
+            RootName::Bar => Root::Bar,
+            RootName::Editor => Root::Editor,
+        }
+    }
+}
+
+/// A state: the nodes the app is loaded with, the steps replayed on it, the root view and the size of the window it opens at
+/// (the desktop's own size when a state names none).
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Scene {
     pub nodes: Vec<Node>,
     #[serde(default)]
     pub steps: Vec<Step>,
+    #[serde(default)]
+    pub root: RootName,
+    #[serde(default)]
+    pub window: Option<[f32; 2]>,
+}
+
+impl Scene {
+    /// The window size in points.
+    pub fn size(&self) -> (f32, f32) {
+        self.window.map_or(WINDOW_SIZE, |[w, h]| (w, h))
+    }
 }
 
 /// The names of the states in `dir`, sorted.
