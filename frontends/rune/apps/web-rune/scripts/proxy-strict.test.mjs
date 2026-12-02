@@ -113,6 +113,37 @@ describe('a write must be JSON', () => {
     });
 });
 
+describe('the upload of an image', () => {
+    test('POST /v1/assets takes the raw bytes of an image: octet-stream or an image type, and no other write does', async () => {
+        seen.length = 0;
+        for (const type of ['application/octet-stream', 'image/png', 'image/jpeg', 'image/webp', 'image/gif', 'IMAGE/PNG', 'application/octet-stream; x=1']) {
+            assert.equal((await call('/v1/assets', { method: 'POST', headers: { 'content-type': type }, body: 'x' })).status, 200, type);
+        }
+        assert.equal((await call('/v1/assets?x=1', { method: 'POST', headers: { 'content-type': 'image/png' }, body: 'x' })).status, 200);
+        assert.equal(seen.length, 8);
+        seen.length = 0;
+        const refused = [
+            ['POST', '/v1/assets', 'text/plain'],
+            ['POST', '/v1/assets', 'application/x-www-form-urlencoded'],
+            ['POST', '/v1/assets', 'multipart/form-data; boundary=x'],
+            ['POST', '/v1/assets', 'image/svg+xml'],
+            ['POST', '/v1/assets', undefined],
+            ['PUT', '/v1/assets', 'image/png'],
+            ['DELETE', '/v1/assets', 'image/png'],
+            ['POST', '/v1/assets/', 'image/png'],
+            ['POST', '/v1/assets/' + 'a'.repeat(64), 'image/png'],
+            ['POST', '/v1/assetsx', 'image/png'],
+            ['POST', '/v1/files/f1/tools/apply_commands', 'application/octet-stream'],
+            ['POST', '/v1/files/f1/tools/apply_commands', 'image/png'],
+        ];
+        for (const [method, path, type] of refused) {
+            const headers = type ? { 'content-type': type } : {};
+            assert.equal((await call(path, { method, headers, body: 'x' })).status, 415, `${method} ${path} ${type}`);
+        }
+        assert.equal(seen.length, 0);
+    });
+});
+
 describe('a server that does not answer in time', () => {
     test('is a 504 that says so, not a request that hangs; the answer holds no token', async () => {
         // A server that accepts the connection and reads the request and then says nothing.
