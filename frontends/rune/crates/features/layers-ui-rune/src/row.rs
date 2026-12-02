@@ -92,6 +92,8 @@ pub(crate) fn tree_row<S: 'static>(theme: Theme, r: &LayerRow, own: &str, send: 
         .description(words)
         .focus_selected(r.selected)
         .focusable(true)
+        // The ring of the kit's controls (`bound::kit`: `focus_width`, `focus_offset`, `border_focus`) from the same three tokens: a row
+        // is not a kit control, so it sets the ring itself.
         .focus_ring(
             stroke::FOCUS,
             stroke::FOCUS_OFFSET,

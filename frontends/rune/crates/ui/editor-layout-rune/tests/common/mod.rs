@@ -16,6 +16,8 @@ pub struct Shown {
     pub app: App,
     /// Presses the stub canvas received: a press that reaches the canvas through the chrome.
     pub canvas_presses: u32,
+    /// The name of the file the header shows.
+    pub file: String,
 }
 
 fn view(s: &Shown, _: &mut Cx<Shown>) -> El {
@@ -23,7 +25,7 @@ fn view(s: &Shown, _: &mut Cx<Shown>) -> El {
         s.app.state(),
         Info {
             theme: Theme::Dark,
-            file_name: "Page",
+            file_name: &s.file,
             connection: "Connected",
         },
         Parts {
@@ -44,6 +46,11 @@ fn view(s: &Shown, _: &mut Cx<Shown>) -> El {
 
 /// A window of `size` over an app with no nodes whose connection is live and whose undo and redo have nothing to do.
 pub fn window(size: (f32, f32)) -> Runtime<Shown> {
+    window_named(size, "Page")
+}
+
+/// [`window`] over a file called `file`.
+pub fn window_named(size: (f32, f32), file: &str) -> Runtime<Shown> {
     rune::text::set_system_fonts(false);
     let mut app = App::new("user:test", "test", 1, Vec::new(), 0).expect("an empty file loads");
     app.dispatch(Action::Connected { now_ms: 0 });
@@ -51,6 +58,7 @@ pub fn window(size: (f32, f32)) -> Runtime<Shown> {
         Shown {
             app,
             canvas_presses: 0,
+            file: file.to_owned(),
         },
         view,
         size,
@@ -136,4 +144,34 @@ pub fn toggled(rt: &Runtime<Shown>, key: &str) -> Option<bool> {
         .iter()
         .find(|(_, n)| n.author_id() == Some(key))?;
     node.toggled().map(|t| t == rune::accesskit::Toggled::True)
+}
+
+/// The text of the element keyed `key`.
+pub fn text(rt: &Runtime<Shown>, key: &str) -> Option<String> {
+    element(rt, key).and_then(|e| e.text)
+}
+
+/// A key press and a frame.
+pub fn key(rt: &mut Runtime<Shown>, key: rune::edit::Key) {
+    rt.key(rune::edit::KeyEvent {
+        key,
+        mods: rune::edit::Mods::default(),
+    });
+    settle(rt);
+}
+
+/// Tab until the control keyed `key` has the focus, as a person does.
+#[track_caller]
+pub fn tab_to(rt: &mut Runtime<Shown>, to: &str) {
+    for _ in 0..20 {
+        key(rt, rune::edit::Key::Tab);
+        if rt
+            .elements()
+            .iter()
+            .any(|e| e.focused && e.key.as_deref() == Some(to))
+        {
+            return;
+        }
+    }
+    panic!("Tab never reached {to}");
 }

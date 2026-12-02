@@ -27,7 +27,7 @@ jobs:
   cora-review:
     name: Cora Review
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     env:
       # Anthropic workload identity federation (organization secrets or variables).
       # When all four are set, the job exchanges its GitHub OIDC token for a
@@ -127,6 +127,7 @@ jobs:
           fi
 
       - name: Run Cora AI Code Review
+        timeout-minutes: 20
         uses: codecoradev/cora-review-action@f4804f361593078b84aa8d5a82fad084969fd381 # v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -138,9 +139,11 @@ jobs:
           cora-api-key: ${{ env.ACCESS_TOKEN || secrets.CORA_API_KEY }}
           cora-base-url: ${{ env.ACCESS_TOKEN && 'https://api.anthropic.com/v1' || secrets.CORA_BASE_URL }}
           cora-model: ${{ env.ACCESS_TOKEN && (secrets.ANTHROPIC_MODEL || vars.ANTHROPIC_MODEL || 'claude-opus-5-5') || secrets.CORA_MODEL }}
-
-          review-timeout-seconds: ${{ vars.CORA_REVIEW_TIMEOUT_SECONDS || secrets.CORA_REVIEW_TIMEOUT_SECONDS || '900' }}
-          max-attempts: ${{ vars.CORA_MAX_ATTEMPTS || secrets.CORA_MAX_ATTEMPTS || '2' }}
+          # `review-timeout-seconds` and `max-attempts` used to be passed here, and the pinned action has no such
+          # inputs (its log says "Unexpected input(s)"), so the 900 seconds and the second attempt never existed. The
+          # time is bounded by the timeout of this step and of the job. Add them back only with a pinned release of the
+          # action that lists them among its inputs.
+          # `.cora.yaml` ignores the goldens and the generated types, so a pull request of tests and goldens is small.
       # The review action only prints how many findings blocked the job; the
       # findings themselves go to Code Scanning. Print them here, also when the
       # action failed, so the log, the annotations and the job summary show what
