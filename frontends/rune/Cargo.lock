@@ -1612,6 +1612,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "layers-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-app-model",
+ "meldframe-protocol",
+ "meldframe-ui-rune",
+ "rune",
+ "serde_json",
+]
+
+[[package]]
 name = "lazy_static"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1816,6 +1828,7 @@ version = "0.0.0"
 dependencies = [
  "canvas-ui-rune",
  "editor-layout-rune",
+ "layers-ui-rune",
  "meldframe-app",
  "meldframe-camera",
  "meldframe-net",
