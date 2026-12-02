@@ -4,6 +4,7 @@
 use crate::ui::{Access, Host, PanelUi, Send};
 use meldframe_app_model::Action;
 use meldframe_ui_rune::controls::{Field, FieldSize, Kit};
+use meldframe_ui_rune::drafts::HasDrafts;
 use rune::{El, TextEdit, Tx};
 use std::rc::Rc;
 

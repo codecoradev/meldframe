@@ -29,6 +29,23 @@ pub fn field_name(field: BindField) -> &'static str {
     }
 }
 
+/// The word for a field a variable can be bound to, in the label of its button and the note of its picker.
+pub fn field_label(field: BindField) -> &'static str {
+    match field {
+        BindField::Fill => "Fill",
+        BindField::Radius => "Radius",
+        BindField::Opacity => "Opacity",
+    }
+}
+
+/// The name of a variable type: the id of its segment in the manage view, and the word in a note ("no color variables").
+pub fn type_id(kind: VarType) -> &'static str {
+    match kind {
+        VarType::Color => "color",
+        VarType::Number => "number",
+    }
+}
+
 fn number_text(v: f64) -> String {
     format!("{v}")
 }

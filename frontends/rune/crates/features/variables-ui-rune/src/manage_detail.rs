@@ -6,6 +6,7 @@ use crate::manage_form::{Form, name_form};
 use crate::manage_rename::{is_editing, remove_button, rename_button, rename_field};
 use crate::manage_words::summary;
 use crate::ui::{Host, PanelUi};
+use meldframe_app::variables::variables_panel::type_id;
 use meldframe_app_model::{
     Action, CollectionRow, ManageState, ManageTarget, VariableEntity, VariablesPanel,
 };
@@ -294,13 +295,6 @@ fn variables<S: 'static>(
         ));
     }
     out
-}
-
-fn type_id(k: VarType) -> &'static str {
-    match k {
-        VarType::Color => "color",
-        VarType::Number => "number",
-    }
 }
 
 /// The title of a collection (or the field that renames it), its summary, and its Rename and Remove buttons.
