@@ -39,6 +39,48 @@ for p in feat fix docs chore refactor perf test ci build release; do br "$p/some
 br develop ok; br main ok
 br "security/x" bad; br "feature/x" bad; br "feat/" bad; br "feat/Upper" bad; br "my-branch" bad; br "claude/foo" bad
 
+# paths <label> <want: "main=.. rune=.."> <files, one per line>   (which parts a pull request changed)
+paths() {
+  got=$(printf '%s\n' "$3" | sh "$here/changed-paths.sh" ${4:-} | tr '\n' ' ' | sed 's/ $//')
+  if [ "$got" = "$2" ]; then echo "pass  paths: $1"; else echo "FAIL  paths: $1 (wanted $2, got $got)"; fail=1; fi
+}
+paths "Rune workspace only" "main=false rune=true" "frontends/rune/crates/ui/a.rs
+frontends/rune/Cargo.lock"
+paths "Rune with the notes beside it" "main=false rune=true" "frontends/rune/x.rs
+docs/epics.md
+AGENTS.md
+docs/rune-parity.md"
+paths "Rune with a doc a test reads" "main=true rune=true" "frontends/rune/x.rs
+docs/error-codes.md"
+paths "Rune with a main crate" "main=true rune=true" "frontends/rune/x.rs
+crates/core/meldframe-render/src/lib.rs"
+paths "the CI file itself" "main=true rune=true" ".github/workflows/ci.yml"
+paths "another workflow" "main=true rune=false" ".github/workflows/rune-size.yml"
+paths "the web client" "main=true rune=false" "apps/web/src/a.ts"
+paths "a name that only looks like a note" "main=true rune=false" "docs/epics.md.bak"
+paths "a directory that only looks like Rune" "main=true rune=false" "frontends/runex/a.rs"
+paths "no file names (the diff could not be read)" "main=true rune=true" ""
+paths "a release into main is checked in full" "main=true rune=true" "frontends/rune/x.rs" main
+paths "a pull request into develop is judged by its files" "main=false rune=true" "frontends/rune/x.rs" develop
+
+# gate <label> <want: ok|bad> <CHANGES> <MAIN> <RULES> <LINT> <TEST> <WEB>   (the `checks` gate of ci.yml)
+gate() {
+  if CHANGES="$3" MAIN="$4" RULES="$5" LINT="$6" TEST="$7" WEB="$8" sh "$here/checks-gate.sh" >/dev/null 2>&1; then got=ok; else got=bad; fi
+  if [ "$got" = "$2" ]; then echo "pass  checks gate: $1"; else echo "FAIL  checks gate: $1 (wanted $2, got $got)"; fail=1; fi
+}
+gate "main changed, everything passed" ok success true success success success success
+gate "only Rune changed, the main jobs skipped" ok success false success skipped skipped skipped
+gate "main changed and a job was skipped" bad success true success skipped success success
+gate "main changed and the tests failed" bad success true success success failure success
+gate "main changed and the web job was cancelled" bad success true success success success cancelled
+gate "the rules failed" bad success false failure skipped skipped skipped
+gate "the rules were skipped" bad success false skipped skipped skipped skipped
+gate "changes failed and everything was skipped" bad failure "" skipped skipped skipped skipped
+gate "changes printed nothing and everything was skipped" bad success "" success skipped skipped skipped
+gate "changes was cancelled" bad cancelled false success skipped skipped skipped
+gate "changes failed but said MAIN=false" bad failure false success skipped skipped skipped
+gate "changes was cancelled but said MAIN=false" bad cancelled false success skipped skipped skipped
+
 # body <label> <want: ok|bad> <text>
 body() {
   if printf '%s\n' "$3" | sh "$here/pr-body.sh" - >/dev/null 2>&1; then got=ok; else got=bad; fi
