@@ -34,6 +34,15 @@ pub fn ops_path(file: &str) -> String {
     format!("/v1/files/{}/tools/{TOOL}", segment(file))
 }
 
+/// `POST`: the route that takes the raw bytes of one image. The server tells the type from the bytes, so the request says
+/// [`UPLOAD_CONTENT_TYPE`] and nothing the page claims about the file.
+pub fn upload_path() -> &'static str {
+    "/v1/assets"
+}
+
+/// The type an upload says it has: bytes, whatever the page thinks they are.
+pub const UPLOAD_CONTENT_TYPE: &str = "application/octet-stream";
+
 /// The body of the request for one op: its key (the server applies a key once), the command and what it depends on.
 pub fn op_body(op: &OutOp) -> String {
     serde_json::json!({
@@ -57,5 +66,7 @@ mod tests {
         assert_eq!(snapshot_path("a b"), "/v1/files/a%20b");
         assert_eq!(live_path("a b", 12), "/v1/live/a%20b?after=12");
         assert_eq!(ops_path("a b"), "/v1/files/a%20b/tools/apply_commands");
+        assert_eq!(upload_path(), "/v1/assets");
+        assert_eq!(UPLOAD_CONTENT_TYPE, "application/octet-stream");
     }
 }

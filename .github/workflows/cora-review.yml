@@ -6,6 +6,19 @@
 # .cora.yaml that reviews it (both come from the base branch), and the pull request that first adds this file
 # is not reviewed by it. The action also uploads its findings to Code Scanning. The Gitea copy in
 # .gitea/workflows/ stays disabled and uses the CORA_* secrets. Configuration: .cora.yaml.
+#
+# `Cora Review` is a required context of the `develop-protection` ruleset, and a model does not give the same
+# verdict twice on the same diff, while "branches must be up to date" gives every update of a branch a new head and
+# a new run on the same diff. Three things here keep that from failing a pull request by chance. Each one fails
+# towards running the review, never towards a pass without one (a job skipped by its `if` is reported as a pass for
+# the required context, so every `if` below is written so that anything unexpected runs the review):
+#   1. `scope` (a job of its own, from the base branch, no pull request code) skips the review only when every file of
+#      the pull request is a note under docs/, a golden, a lock file or a generated type (scripts/ci/cora-scope.sh).
+#   2. A verdict cache: a pull request whose diff, .cora.yaml, workflow and model are the same as one that passed
+#      reuses that verdict and the model is not called (scripts/ci/cora-cache-key.sh).
+#   3. One more attempt when the first reached no verdict (the model could not be reached, the action died, a timeout);
+#      a verdict that blocks is never run again (scripts/ci/cora-outcome.sh). The end of the job fails unless a review
+#      reached a pass or an identical diff did.
 name: Cora AI Code Review
 
 on:
@@ -24,11 +37,90 @@ permissions:
   id-token: write # workload identity federation with Anthropic (no stored API key)
 
 jobs:
+  # Does the pull request hold anything for the review to read? The job reads the list of files through the API and
+  # checks out the base branch for the script alone, so no pull request code runs here. Any doubt is `review=true`: the
+  # script, the list, its length against the pull request's own count (the API lists at most 3,000 files) and the job
+  # itself. The `Cora Review` job below is skipped only when this job succeeded and said `false`.
+  scope:
+    name: Cora scope
+    # Paused by the repository variable `CORA_PAUSE=true` (see the review job): no runner is used at all, except for a pull
+    # request into `main`, which is always reviewed (a release).
+    if: ${{ vars.CORA_PAUSE != 'true' || github.base_ref == 'main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      review: ${{ steps.scope.outputs.review }}
+    steps:
+      - name: Check out the base branch (the scripts only)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          # github.sha is the tip of the base branch for pull_request_target, the commit of the workflow that is running.
+          # pull_request.base.sha is the base at the time the pull request was opened or updated, and can be older than the
+          # commit that added the scripts below.
+          ref: ${{ github.sha }}
+          sparse-checkout: scripts/ci
+          persist-credentials: false
+      - name: Does the pull request hold anything to review?
+        id: scope
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          CHANGED: ${{ github.event.pull_request.changed_files }}
+          BASE_REF: ${{ github.base_ref }}
+          # An admin turns the skip off with the repository variable CORA_NO_SKIP=true (no code change).
+          NO_SKIP: ${{ vars.CORA_NO_SKIP }}
+        run: |
+          out=review=true
+          # A renamed file is listed with both names: the old one may have been code.
+          # The value is compared in lower case; one that is set but is not `true` says so and does not engage.
+          switch=$(printf '%s' "$NO_SKIP" | tr 'A-Z' 'a-z')
+          if [ -n "$switch" ] && [ "$switch" != "true" ]; then
+            echo "::warning::CORA_NO_SKIP is set to '$(printf '%s' "$switch" | tr -cd 'a-z0-9')', which is not true: the skip stays on."
+          fi
+          if [ "$switch" = "true" ]; then
+            echo "::notice::CORA_NO_SKIP is true; the review runs."
+          elif [ -f scripts/ci/cora-scope.sh ] \
+            && gh api "repos/$REPO/pulls/$NUMBER/files" --paginate --jq '.[] | [.filename, (.previous_filename // "")] | @tsv' > listing.tsv \
+            && [ -s listing.tsv ] \
+            && [ "$(wc -l < listing.tsv | tr -d ' ')" = "$CHANGED" ]; then
+            { cut -f1 listing.tsv; cut -f2 listing.tsv | grep -v '^$' || true; } > names.txt
+            out=$(sh scripts/ci/cora-scope.sh "$BASE_REF" < names.txt) || out=review=true
+          else
+            echo "::notice::The list of files could not be read in full; the review runs."
+          fi
+          case "$out" in
+            review=false) ;;
+            *) out=review=true ;;
+          esac
+          echo "$out" >> "$GITHUB_OUTPUT"
+          echo "Cora scope: $out" | tee -a "$GITHUB_STEP_SUMMARY"
+
   cora-review:
     name: Cora Review
+    needs: scope
+    # Skipped only when `scope` succeeded and answered exactly `false`; a failed, cancelled or skipped `scope`, or an
+    # answer that is empty or anything else, runs the review. A condition with a status function replaces the implicit
+    # `success()`, which is what lets the job start after a failed `scope` (without it a failed `needs` job makes this one
+    # skipped, and a skipped job is a pass for the required context). `!cancelled()` and not `always()`: a run that was
+    # cancelled (a newer push, cancel-in-progress) does not start a model run on a head nobody will read.
+    # PAUSE: the repository variable `CORA_PAUSE=true` (Settings, Secrets and variables, Actions, Variables; not a secret, and
+    # a pull request cannot set it: `vars` comes from the repository in a `pull_request_target` run) skips this job, and `scope`
+    # with it. A skipped job is reported to the ruleset as a pass for the required context `Cora Review`, so nothing waits
+    # and no runner is used; an empty variable or any other value than `true` (in any case) leaves the review on, and a pull request into `main` (a
+    # release) is reviewed whatever the variable says. The review
+    # that remains is the local agent review the pull request records in Testing (CONTRIBUTING.md).
+    if: ${{ (vars.CORA_PAUSE != 'true' || github.base_ref == 'main') && !cancelled() && (needs.scope.result != 'success' || needs.scope.outputs.review != 'false') }}
     runs-on: ubuntu-latest
+    # Two attempts (20 and 10 minutes of steps), the checkouts and the cache steps.
     timeout-minutes: 40
     env:
+      # A pinned release of the Cora CLI: the token is in the environment while it runs. Part of the cache key.
+      CORA_VERSION: v0.21.1
       # Anthropic workload identity federation (organization secrets or variables).
       # When all four are set, the job exchanges its GitHub OIDC token for a
       # short-lived Anthropic access token instead of using CORA_API_KEY.
@@ -114,10 +206,18 @@ jobs:
       # .cora.yaml on the base branch, the review runs with the defaults.
       - name: Use the base branch config
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          # The tip of the base branch, the commit of the running workflow (see the scope job), not pull_request.base.sha.
+          BASE_SHA: ${{ github.sha }}
         run: |
           # A pull request can commit .cora.yaml as a symlink: remove it first so the base copy is a plain file.
-          rm -f .cora.yaml
+          # The same for the files the review action writes: a result file that came with the checkout is not a result.
+          rm -f .cora.yaml .cora-ci.yaml cora-results.sarif cora-stderr.log
+          # The base commit must be in the clone. If it is not, the ignore list would be dropped without a word and the
+          # review would run on a diff it is not meant to read, so the job fails here, before any model call.
+          if ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            echo "::error::The base commit $BASE_SHA is not in the checkout, so the configuration of the base branch cannot be read. Re-run the job."
+            exit 1
+          fi
           if git cat-file -e "$BASE_SHA:.cora.yaml" 2>/dev/null; then
             git show "$BASE_SHA:.cora.yaml" > .cora.yaml
             echo "Using .cora.yaml from the base branch."
@@ -126,21 +226,166 @@ jobs:
             echo "No .cora.yaml on the base branch; using the defaults."
           fi
 
+      # The scripts and the workflow file below come from the base branch (git show), never from the checkout, which is
+      # the pull request's: the steps that follow hold the job's credentials, so no pull request code may run in them.
+      # A missing file fails this step, and so the job, before any model call: the end of the job needs cora-outcome.sh,
+      # so a job without the scripts could only end red after two model runs. The later steps are skipped (the findings
+      # step aside), `Cora verdict` included, and a red job is the right outcome: nothing was reviewed.
+      - name: Take the check scripts and the workflow file from the base branch
+        id: scripts
+        env:
+          BASE_SHA: ${{ github.sha }}
+        run: |
+          dir="$RUNNER_TEMP/cora-ci"
+          rm -rf "$dir"
+          mkdir -p "$dir"
+          for f in cora-ignore-globs.sh cora-cache-key.sh cora-outcome.sh; do
+            git show "$BASE_SHA:scripts/ci/$f" > "$dir/$f"
+          done
+          git show "$BASE_SHA:.github/workflows/cora-review.yml" > "$dir/workflow.yml"
+
+      # Verdict cache. Why it is safe to read and write from a job that holds secrets: the job runs on
+      # pull_request_target, so its cache is scoped to the base branch and shared by every pull request; only this
+      # workflow, from the base branch, writes it, and only after the review passed (or an identical diff did). The key
+      # is the content of the pull request's own diff (the paths .cora.yaml ignores left out), of the base copy of
+      # .cora.yaml, of the base copy of this file, the Cora version and the model, so an entry is a statement that a
+      # review of exactly this diff with exactly this configuration passed once; nothing in it comes from a name or from a
+      # label. The marker inside is checked against the key before it counts. What a hit does not prove: that the model
+      # would pass this diff today (it is not called), or that the base the diff meets is the base it passed on (the base
+      # commit is not in the key, on purpose, so that updating a branch does not cost a review), or that Code Scanning has
+      # results for this head (the action does not run, so it uploads nothing). A step that fails here means no hit, and
+      # the review runs.
+      - name: Make the key of the verdict cache
+        id: key
+        if: steps.scripts.outcome == 'success'
+        continue-on-error: true
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          # An admin turns the cache off with the repository variable CORA_NO_CACHE=true: no key, so the review always runs.
+          NO_CACHE: ${{ vars.CORA_NO_CACHE }}
+          MODEL: ${{ env.ACCESS_TOKEN && (secrets.ANTHROPIC_MODEL || vars.ANTHROPIC_MODEL || 'claude-opus-5-5') || secrets.CORA_MODEL }}
+        run: |
+          dir="$RUNNER_TEMP/cora-ci"
+          switch=$(printf '%s' "$NO_CACHE" | tr 'A-Z' 'a-z')
+          if [ -n "$switch" ] && [ "$switch" != "true" ]; then
+            echo "::warning::CORA_NO_CACHE is set to '$(printf '%s' "$switch" | tr -cd 'a-z0-9')', which is not true: the cache stays on."
+          fi
+          if [ "$switch" = "true" ]; then
+            echo "::notice::CORA_NO_CACHE is true; no cache key, the review runs."
+          elif key=$(sh "$dir/cora-cache-key.sh" "origin/$BASE_REF" HEAD .cora.yaml "$dir/workflow.yml" "$CORA_VERSION" "$MODEL"); then
+            echo "$key" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No cache key for this diff; the review runs."
+          fi
+
+      - name: Look for the verdict of an identical diff
+        id: restore
+        if: steps.key.outputs.key != ''
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/cora-verdict
+          key: ${{ steps.key.outputs.key }}
+
+      - name: Reuse the verdict, or review
+        id: reuse
+        if: steps.key.outputs.key != ''
+        continue-on-error: true
+        env:
+          KEY: ${{ steps.key.outputs.key }}
+          HIT: ${{ steps.restore.outputs.cache-hit }}
+        run: |
+          marker="$RUNNER_TEMP/cora-verdict/marker"
+          if [ "$HIT" = "true" ] && [ -f "$marker" ] && [ ! -L "$marker" ] && grep -Fqx "key=$KEY" "$marker" && grep -Fqx 'verdict=pass' "$marker"; then
+            head=$(sed -n 's/^head=\([0-9a-f]\{40\}\)$/\1/p' "$marker" | head -n 1)
+            pr=$(sed -n 's/^pr=\([0-9]\{1,9\}\)$/\1/p' "$marker" | head -n 1)
+            echo "reuse=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::The verdict of an identical diff was reused; Cora was not called."
+            {
+              echo "### Cora Review: the verdict of an identical diff was reused"
+              echo
+              echo "The diff of this pull request, the configuration, the workflow and the model are the same as in a review that passed (first saved for head \`${head:-unknown}\` of pull request #${pr:-unknown}). The model was not called."
+              echo
+              echo "Cache key: \`$KEY\`"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "No verdict to reuse for key $KEY; the review runs."
+          fi
+
       - name: Run Cora AI Code Review
+        id: review1
+        if: steps.reuse.outputs.reuse != 'true'
+        # An attempt that fails is classified below, not trusted: the job is failed or retried from what the result file says.
+        continue-on-error: true
+        timeout-minutes: 20
         uses: codecoradev/cora-review-action@f4804f361593078b84aa8d5a82fad084969fd381 # v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           base-branch: origin/${{ github.base_ref }}
-          # A pinned release of the Cora CLI: the token is in the environment while it runs.
-          cora-version: v0.21.1
+          cora-version: ${{ env.CORA_VERSION }}
           # With a federation token, key, base URL and model switch together so the
           # token is only ever sent to api.anthropic.com.
           cora-api-key: ${{ env.ACCESS_TOKEN || secrets.CORA_API_KEY }}
           cora-base-url: ${{ env.ACCESS_TOKEN && 'https://api.anthropic.com/v1' || secrets.CORA_BASE_URL }}
           cora-model: ${{ env.ACCESS_TOKEN && (secrets.ANTHROPIC_MODEL || vars.ANTHROPIC_MODEL || 'claude-opus-5-5') || secrets.CORA_MODEL }}
+          # `review-timeout-seconds` and `max-attempts` used to be passed here, and the pinned action has no such
+          # inputs (its log says "Unexpected input(s)"). The action does run the model again, up to three times, when
+          # the model answers with an error and exits 0 (it then writes a result with one warning, "Cora AI review could not
+          # complete", and passes); it does not when the review exits non-zero, which is how a blocking verdict ends. The
+          # time is bounded by the timeout of this step and of the job. Add the inputs back only with a pinned release of
+          # the action that lists them.
+          # `.cora.yaml` ignores the goldens and the generated types, so a pull request of tests and goldens is small.
 
-          review-timeout-seconds: ${{ vars.CORA_REVIEW_TIMEOUT_SECONDS || secrets.CORA_REVIEW_TIMEOUT_SECONDS || '900' }}
-          max-attempts: ${{ vars.CORA_MAX_ATTEMPTS || secrets.CORA_MAX_ATTEMPTS || '2' }}
+      # The class of an attempt, from the result file and the outcome of the step, in scripts/ci/cora-outcome.sh:
+      #   pass         a complete result with no blocking finding and a step that succeeded;
+      #   verdict-fail a complete result that blocks (or a failed step after a complete result): never run again, because a
+      #                second run of a verdict would let a finding pass by chance in one of two runs;
+      #   no-verdict   no file, an empty or unreadable one, or the fallback result: the review did not happen.
+      # An empty answer (this step failed) is read as no-verdict.
+      - name: Did the first attempt reach a verdict?
+        id: class1
+        if: steps.reuse.outputs.reuse != 'true'
+        continue-on-error: true
+        env:
+          OUTCOME: ${{ steps.review1.outcome }}
+        run: |
+          out=$(sh "$RUNNER_TEMP/cora-ci/cora-outcome.sh" classify "$OUTCOME")
+          echo "$out" | tee -a "$GITHUB_OUTPUT"
+
+      - name: Clear the result of the first attempt
+        id: clear
+        if: steps.reuse.outputs.reuse != 'true' && steps.class1.outputs.class != 'pass' && steps.class1.outputs.class != 'verdict-fail'
+        continue-on-error: true
+        run: rm -f cora-results.sarif cora-stderr.log .cora-ci.yaml
+
+      - name: Run Cora AI Code Review (second attempt, only when the first reached no verdict)
+        id: review2
+        if: steps.reuse.outputs.reuse != 'true' && steps.class1.outputs.class != 'pass' && steps.class1.outputs.class != 'verdict-fail'
+        continue-on-error: true
+        timeout-minutes: 10
+        uses: codecoradev/cora-review-action@f4804f361593078b84aa8d5a82fad084969fd381 # v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          base-branch: origin/${{ github.base_ref }}
+          cora-version: ${{ env.CORA_VERSION }}
+          cora-api-key: ${{ env.ACCESS_TOKEN || secrets.CORA_API_KEY }}
+          cora-base-url: ${{ env.ACCESS_TOKEN && 'https://api.anthropic.com/v1' || secrets.CORA_BASE_URL }}
+          cora-model: ${{ env.ACCESS_TOKEN && (secrets.ANTHROPIC_MODEL || vars.ANTHROPIC_MODEL || 'claude-opus-5-5') || secrets.CORA_MODEL }}
+          # One upload to Code Scanning per job: a second upload with the same category could be rejected after a
+          # legitimate pass. The result file is still written, and the classes below read it.
+          # Attempt 1 may have uploaded its fallback result as a Code Scanning alert; this attempt does not upload.
+          upload-sarif: false
+
+      - name: Did the second attempt reach a verdict?
+        id: class2
+        if: steps.review2.outcome != 'skipped'
+        continue-on-error: true
+        env:
+          OUTCOME: ${{ steps.review2.outcome }}
+        run: |
+          out=$(sh "$RUNNER_TEMP/cora-ci/cora-outcome.sh" classify "$OUTCOME")
+          echo "$out" | tee -a "$GITHUB_OUTPUT"
+
       # The review action only prints how many findings blocked the job; the
       # findings themselves go to Code Scanning. Print them here, also when the
       # action failed, so the log, the annotations and the job summary show what
@@ -201,3 +446,37 @@ jobs:
                   if len(results) > MAX:
                       f.write(f"\n{len(results) - MAX} more not shown.\n")
           PY
+
+      # The end of the job. Fails unless the verdict was reused, or an attempt reached a pass; a verdict that blocks fails it
+      # (the findings are printed above), and so do two attempts with no verdict (the action's fallback result counts as no
+      # verdict: a review that did not happen is not a pass).
+      - name: Cora verdict
+        env:
+          REUSE: ${{ steps.reuse.outputs.reuse }}
+          CLASS1: ${{ steps.class1.outputs.class }}
+          CLASS2: ${{ steps.class2.outputs.class }}
+        run: sh "$RUNNER_TEMP/cora-ci/cora-outcome.sh" final "$REUSE" "$CLASS1" "$CLASS2"
+
+      # Only a pass is saved, and only after the step above, so `success()` here means the job passed on a review of its own
+      # (a step that failed with `continue-on-error` is not a failure of the job, which is why the step above decides).
+      - name: Write the marker of a passed review
+        id: marker
+        if: success() && steps.key.outputs.key != '' && steps.reuse.outputs.reuse != 'true'
+        continue-on-error: true
+        env:
+          KEY: ${{ steps.key.outputs.key }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          dir="$RUNNER_TEMP/cora-verdict"
+          rm -rf "$dir"
+          mkdir -p "$dir"
+          printf 'key=%s\nverdict=pass\nhead=%s\npr=%s\n' "$KEY" "$HEAD_SHA" "$NUMBER" > "$dir/marker"
+
+      - name: Save the verdict of the passed review
+        if: success() && steps.marker.outcome == 'success' && steps.key.outputs.key != '' && steps.reuse.outputs.reuse != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ${{ runner.temp }}/cora-verdict
+          key: ${{ steps.key.outputs.key }}

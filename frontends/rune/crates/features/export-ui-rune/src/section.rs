@@ -88,8 +88,21 @@ pub fn section<S: 'static>(props: Props<'_>, send: impl Fn(&mut S, Out) + 'stati
     )
 }
 
-/// The primary button that exports the frame `target` as a PNG at the chosen scale. It is disabled unless the plan is ready.
+/// The primary button that exports the frame `target` as a PNG at the chosen scale, as wide as its column (the section's). It is
+/// disabled unless the plan is ready.
 pub(crate) fn export_button<S: 'static>(
+    k: &meldframe_ui_rune::controls::Kit,
+    key: &'static str,
+    label: &str,
+    ready: bool,
+    id: &str,
+    send: Send<S>,
+) -> El {
+    png_button(k, key, label, ready, id, send).w_full()
+}
+
+/// The same at the width of its label, for a row that has another button beside it (the dialog's footer: Close and Export as PNG).
+pub(crate) fn png_button<S: 'static>(
     k: &meldframe_ui_rune::controls::Kit,
     key: &'static str,
     label: &str,
@@ -109,7 +122,6 @@ pub(crate) fn export_button<S: 'static>(
             send(s, Out::Action(Action::Png { op }));
         })
         .build(k)
-        .w_full()
 }
 
 /// The line under the button: the plan, or why there is none. It is a status region that is always on the page, so a change of

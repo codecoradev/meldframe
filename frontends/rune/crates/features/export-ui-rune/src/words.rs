@@ -6,8 +6,6 @@
 use crate::state::Shown;
 use meldframe_app_model::{ExportDialog, ExportFinding, ExportFormat, PngPlan, RasterSize};
 use meldframe_io_core::IoError;
-// The words for a size are the kit's, as the Import and Export variables dialogs say them too.
-pub use meldframe_ui_rune::words::size_text;
 use std::collections::HashMap;
 
 /// What a person is shown for a scale: `0.5x`, `1x`, `3x`.
@@ -135,6 +133,25 @@ pub fn file_of(d: &ExportDialog, shown: Shown) -> File<'_> {
             mime: "text/html",
             bytes: d.html_bytes,
         }
+    }
+}
+
+/// A size in words, to a tenth of a KiB or MiB (a size that rounds to 1,024.0 KiB reads 1.0 MiB). `None`, which the app layer says when
+/// there is no file, is said and never drawn as 0 bytes.
+pub fn size_text(bytes: Option<usize>) -> String {
+    let Some(b) = bytes else {
+        return "Unknown size".to_owned();
+    };
+    let tenths = |unit: usize| (b * 10 + unit / 2) / unit;
+    let (kib, mib) = (tenths(1024), tenths(1024 * 1024));
+    if b >= 1024 * 1024 || kib >= 10_240 {
+        format!("{}.{} MiB", mib / 10, mib % 10)
+    } else if b >= 1024 {
+        format!("{}.{} KiB", kib / 10, kib % 10)
+    } else if b == 1 {
+        "1 byte".to_owned()
+    } else {
+        format!("{b} bytes")
     }
 }
 

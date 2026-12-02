@@ -182,7 +182,8 @@ pub(crate) fn html_tab<S: 'static>(
     let close = Rc::clone(send);
     let copy = Rc::clone(send);
     let save = Rc::clone(send);
-    let ok = problem.is_none();
+    // The same test as the host's gate (`ExportUi::file`): no error and a file text that is not empty.
+    let ok = problem.is_none() && !file.text.is_empty();
     footer = footer.child(line).child(
         row()
             .w_full()

@@ -45,12 +45,18 @@ impl ExportUi {
     }
 
     /// The host calls this after each dispatch with the dialog the app layer holds now: a dialog that closed, or moved to another
-    /// frame, starts again the next time (so the next one does not show the last one's tab or its "copied").
+    /// frame, starts again the next time (so the next one does not show the last one's tab or its "copied"), and one that has an error
+    /// says nothing of the last copy or save.
     pub fn sync(&mut self, dialog: Option<&ExportDialog>) {
         let frame = dialog.map(|d| d.frame.as_str());
         if self.frame.as_deref() != frame {
             self.frame = frame.map(str::to_owned);
             self.view = View::default();
+        }
+        // A dialog that gained an error (an agent's change made the file too large) has no file: what the last copy or save said was
+        // about a file that is gone.
+        if dialog.is_some_and(|d| d.error.is_some()) {
+            self.view.said = None;
         }
     }
 

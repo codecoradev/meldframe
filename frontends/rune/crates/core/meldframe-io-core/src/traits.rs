@@ -55,7 +55,7 @@ impl FileSave for NullFileSave {
 pub struct NullClipboard;
 
 impl Clipboard for NullClipboard {
-    fn copy_text(&self, _: &str) -> Result<(), IoError> {
+    fn copy_text(&self, _text: &str) -> Result<(), IoError> {
         Err(IoError::Unavailable)
     }
 }
