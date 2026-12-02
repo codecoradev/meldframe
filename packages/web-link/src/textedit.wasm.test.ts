@@ -70,4 +70,18 @@ describe.skipIf(!built)('the text being edited, over the real app layer (WASM)',
     e.dispatch({ type: 'delete', ids: ['hi'] });
     expect(e.snapshot().state.textEdit).toBeUndefined();
   });
+
+  it('a text the file refuses leaves the edit open on the same node and text, once refused, and a cancel closes it with no op', () => {
+    const e = make();
+    e.dispatch({ type: 'connected', nowMs: 0 });
+    e.dispatch({ type: 'textEdit', op: { type: 'begin', id: 'hi' } });
+    const fx = e.dispatch({ type: 'textEdit', op: { type: 'commit', id: 'hi', text: 'x'.repeat(20001) } });
+    expect(fx.filter((f) => f.type === 'sendOps')).toEqual([]);
+    expect(e.snapshot().state.textEdit).toEqual({ id: 'hi', text: 'Hello' });
+    expect(e.snapshot().events.filter((x) => x.type === 'refused')).toHaveLength(1);
+    expect(e.snapshot().nodes.find((n) => n.id === 'hi')?.text).toBe('Hello');
+    e.dispatch({ type: 'textEdit', op: { type: 'cancel' } });
+    expect(e.snapshot().state.textEdit).toBeUndefined();
+    expect(e.snapshot().state.history.undoSteps).toBe(0);
+  });
 });
