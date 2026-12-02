@@ -30,6 +30,8 @@ command-ui-rune = { path = "../../crates/features/command-ui-rune" }
 editor-layout-rune = { path = "../../crates/ui/editor-layout-rune" }
 text-edit-ui-rune = { path = "../../crates/features/text-edit-ui-rune" }
 layers-ui-rune = { path = "../../crates/features/layers-ui-rune" }
+properties-ui-rune = { path = "../../crates/features/properties-ui-rune" }
+variables-ui-rune = { path = "../../crates/features/variables-ui-rune" }
 meldframe-text = { path = "../../../../crates/core/meldframe-text" }
 meldframe-camera = { path = "../../../../crates/core/meldframe-camera" }
 serde_json = "1"

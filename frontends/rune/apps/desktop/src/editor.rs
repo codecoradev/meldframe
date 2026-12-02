@@ -6,14 +6,19 @@
 //! the bar. [`Root::Editor`] is what `meldframe-snap` opens with `"root": "editor"` in a state file, and what the shells adopt
 //! in the next slice. The layout is `editor-layout-rune`, the Layers panel is `layers-ui-rune`; this file composes them with the
 //! canvas and the other panels (a `ui` crate imports no feature crate, so the composition is the shell's) and words the
-//! connection.
+//! connection. The Design side of the right card is the Variables section and the Properties panel (`panels`), and the page is
+//! rooted with `controls::mount` as the bar's is, with the dialogs of the Variables section and the card of the palette or the
+//! shortcut sheet above it. The Activity tab and the Export section are not drawn yet.
 
 use crate::state::{connection_words, status_words};
-use crate::{State, canvas, spec_with};
+use crate::{State, canvas, overlay, panels, spec_with};
 use editor_layout_rune::{Info, Parts, editor};
 use layers_ui_rune::layers_panel;
+use meldframe_app::RightTab;
 use meldframe_text::{MAX_LABEL, label};
-use meldframe_ui_rune::bound::Theme;
+use meldframe_ui_rune::THEME;
+use meldframe_ui_rune::bound::{Theme, shared_kit};
+use meldframe_ui_rune::controls::mount;
 use rune::{AppSpec, Cx, El, el};
 
 /// The name a state shows for its file when it was not asked to open one.
@@ -30,7 +35,7 @@ pub enum Root {
 }
 
 /// The editor layout around the canvas of the app layer.
-pub fn view(state: &State, _: &mut Cx<State>) -> El {
+pub fn view(state: &State, cx: &mut Cx<State>) -> El {
     let file = match state.file() {
         Some(name) => label(name, MAX_LABEL),
         None => UNNAMED.to_owned(),
@@ -41,7 +46,20 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
     } else {
         connection_words(&state.app.state().connection)
     };
-    editor(
+    // The panels leave their menus and pickers in `layer`, and the dialogs of the Variables section go there whether the card shows
+    // or not; the card of the palette is the last, so it is above them. A card that is folded, or on the Activity tab, draws no body
+    // for the Design side, so none is built.
+    let k = shared_kit(THEME);
+    let mut layer = Vec::new();
+    let shown = state.app.state();
+    let design = if shown.panels.properties && shown.right_tab == RightTab::Design {
+        panels::design(state, &k, &mut layer)
+    } else {
+        el().key("design-panel")
+    };
+    panels::dialogs(state, &k, &mut layer);
+    overlay::build(state, &k, &mut layer);
+    let page = editor(
         state.app.state(),
         Info {
             theme: Theme::Dark,
@@ -56,11 +74,12 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
                 state.actor(),
                 |s: &mut State, action| s.act(action),
             ),
-            design: el().key("design-panel"),
+            design,
             activity: el().key("activity-panel"),
         },
         |s: &mut State, action| s.act(action),
-    )
+    );
+    mount(cx, &k, page, layer)
 }
 
 /// The app spec of a root.

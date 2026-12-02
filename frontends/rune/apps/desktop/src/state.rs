@@ -9,7 +9,7 @@ use meldframe_net_web::{Problem, WebNet as Net};
 use meldframe_protocol::Node;
 use text_edit_ui_rune::TextUi;
 
-use crate::overlay;
+use crate::{overlay, panels};
 
 /// The actor of a state with no server: only the tests have one.
 pub(crate) const ACTOR: &str = "user:desktop";
@@ -72,6 +72,8 @@ pub struct State {
     /// The draft of the text being edited (the field's own state: keystrokes, caret and composition), which follows
     /// `AppState::text_edit` after every dispatch.
     pub(crate) text: TextUi,
+    /// The text of the fields of the Properties and the Variables panels, which follows the app layer after every dispatch.
+    pub(crate) panels: panels::PanelsUi,
 }
 
 impl State {
@@ -87,6 +89,8 @@ impl State {
     }
 
     pub(crate) fn of(app: App) -> State {
+        let mut panels = panels::PanelsUi::default();
+        panels.sync(app.state());
         State {
             app,
             outbox: Vec::new(),
@@ -103,6 +107,7 @@ impl State {
             file: None,
             actor: ACTOR.to_owned(),
             text: TextUi::default(),
+            panels,
         }
     }
 
