@@ -43,6 +43,8 @@ jobs:
   # itself. The `Cora Review` job below is skipped only when this job succeeded and said `false`.
   scope:
     name: Cora scope
+    # Paused by the repository variable `CORA_PAUSE=true` (see the review job): no runner is used at all.
+    if: ${{ vars.CORA_PAUSE != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -105,7 +107,12 @@ jobs:
     # `success()`, which is what lets the job start after a failed `scope` (without it a failed `needs` job makes this one
     # skipped, and a skipped job is a pass for the required context). `!cancelled()` and not `always()`: a run that was
     # cancelled (a newer push, cancel-in-progress) does not start a model run on a head nobody will read.
-    if: ${{ !cancelled() && (needs.scope.result != 'success' || needs.scope.outputs.review != 'false') }}
+    # PAUSE: the repository variable `CORA_PAUSE=true` (Settings, Secrets and variables, Actions, Variables; not a secret, and
+    # a pull request cannot set it: `vars` comes from the repository in a `pull_request_target` run) skips this job, and `scope`
+    # with it. A skipped job is reported to the ruleset as a pass for the required context `Cora Review`, so nothing waits
+    # and no runner is used; an empty variable or any other value than `true` (in any case) leaves the review on. The review
+    # that remains is the local agent review the pull request records in Testing (CONTRIBUTING.md).
+    if: ${{ vars.CORA_PAUSE != 'true' && !cancelled() && (needs.scope.result != 'success' || needs.scope.outputs.review != 'false') }}
     runs-on: ubuntu-latest
     # Two attempts (20 and 10 minutes of steps), the checkouts and the cache steps.
     timeout-minutes: 40
