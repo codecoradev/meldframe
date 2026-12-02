@@ -20,7 +20,8 @@ pub const MAX_ANSWER: u32 = 32 * 1024 * 1024;
 /// How long one request may take, from the first byte sent to the last byte read. The loop of the half waits for each request in
 /// turn, and nothing else of it runs meanwhile (the app's timer for a stuck attempt included), so a server that accepts the
 /// connection and never answers would leave the page at Connecting for ever: the request gives itself up (no answer), and the app
-/// backs off and tries again. A load of the largest answer the half reads takes well under this on a loopback or a good link.
+/// backs off and tries again. A load of the largest answer the half reads takes well under this on a loopback or a good link; an
+/// upload has more, by its size (`upload_timeout_ms`).
 #[cfg(target_arch = "wasm32")]
 const TIMEOUT_MS: u32 = 20_000;
 
@@ -42,48 +43,94 @@ pub async fn call(
     }
     #[cfg(target_arch = "wasm32")]
     {
-        let init = RequestInit::new();
-        init.set_method(match method {
-            Method::Get => "GET",
-            Method::Put => "PUT",
-            Method::Post => "POST",
-        });
-        init.set_signal(Some(&web_sys::AbortSignal::timeout_with_u32(TIMEOUT_MS)));
-        if let Some(text) = body {
-            init.set_body(&JsValue::from_str(text));
-        }
-        if let Some(kind) = crate::proxy::content_type(method) {
-            let headers = js_sys::Object::new();
-            js_sys::Reflect::set(&headers, &"content-type".into(), &kind.into())
-                .map_err(|_| NoAnswer)?;
-            init.set_headers(&headers);
-        }
-        let url = format!("{}{path}", config.server);
-        let window = web_sys::window().ok_or(NoAnswer)?;
-        let promise = window.fetch_with_str_and_init(&url, &init);
-        let response: Response = JsFuture::from(promise)
-            .await
-            .map_err(|_| NoAnswer)?
-            .unchecked_into();
-        let status: u16 = response.status();
-        // The page's server says the Meldframe server did not answer (it made this answer up): that is no answer.
-        let marker = response
-            .headers()
-            .get(crate::proxy::PROXY_FAILURE_HEADER)
-            .ok()
-            .flatten();
-        if marker.is_some() {
-            return crate::proxy::answer_of(status, marker.as_deref(), String::new());
-        }
-        let text_promise = response.text().map_err(|_| NoAnswer)?;
-        let text: String = JsFuture::from(text_promise)
-            .await
-            .ok()
-            .and_then(|v| v.as_string())
-            .ok_or(NoAnswer)?;
-        if text.len() as u64 > u64::from(MAX_ANSWER) {
-            return Err(NoAnswer);
-        }
-        crate::proxy::answer_of(status, None, text)
+        let kind = crate::proxy::content_type(method);
+        send(
+            config,
+            method,
+            path,
+            kind,
+            body.map(JsValue::from_str),
+            TIMEOUT_MS,
+        )
+        .await
     }
+}
+
+/// `POST /v1/assets` with the raw bytes of one image, the type of an upload and nothing the page claims about the file (the
+/// server tells the type from the bytes). The answer is read as any other: a made-up one is no answer.
+pub async fn upload(config: &WebConfig, bytes: &[u8]) -> Result<Answer, NoAnswer> {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let _ = (config, bytes);
+        Err(NoAnswer)
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        let body: JsValue = js_sys::Uint8Array::from(bytes).into();
+        let kind = Some(meldframe_net_core::UPLOAD_CONTENT_TYPE);
+        let timeout = crate::proxy::upload_timeout_ms(bytes.len());
+        send(
+            config,
+            Method::Post,
+            meldframe_net_core::upload_path(),
+            kind,
+            Some(body),
+            timeout,
+        )
+        .await
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+async fn send(
+    config: &WebConfig,
+    method: Method,
+    path: &str,
+    content_type: Option<&str>,
+    body: Option<JsValue>,
+    timeout_ms: u32,
+) -> Result<Answer, NoAnswer> {
+    let init = RequestInit::new();
+    init.set_method(match method {
+        Method::Get => "GET",
+        Method::Put => "PUT",
+        Method::Post => "POST",
+    });
+    init.set_signal(Some(&web_sys::AbortSignal::timeout_with_u32(timeout_ms)));
+    if let Some(body) = body {
+        init.set_body(&body);
+    }
+    if let Some(kind) = content_type {
+        let headers = js_sys::Object::new();
+        js_sys::Reflect::set(&headers, &"content-type".into(), &kind.into())
+            .map_err(|_| NoAnswer)?;
+        init.set_headers(&headers);
+    }
+    let url = format!("{}{path}", config.server);
+    let window = web_sys::window().ok_or(NoAnswer)?;
+    let promise = window.fetch_with_str_and_init(&url, &init);
+    let response: Response = JsFuture::from(promise)
+        .await
+        .map_err(|_| NoAnswer)?
+        .unchecked_into();
+    let status: u16 = response.status();
+    // The page's server says the Meldframe server did not answer (it made this answer up): that is no answer.
+    let marker = response
+        .headers()
+        .get(crate::proxy::PROXY_FAILURE_HEADER)
+        .ok()
+        .flatten();
+    if marker.is_some() {
+        return crate::proxy::answer_of(status, marker.as_deref(), String::new());
+    }
+    let text_promise = response.text().map_err(|_| NoAnswer)?;
+    let text: String = JsFuture::from(text_promise)
+        .await
+        .ok()
+        .and_then(|v| v.as_string())
+        .ok_or(NoAnswer)?;
+    if text.len() as u64 > u64::from(MAX_ANSWER) {
+        return Err(NoAnswer);
+    }
+    crate::proxy::answer_of(status, None, text)
 }

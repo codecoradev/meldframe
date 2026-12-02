@@ -644,6 +644,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "command-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-protocol",
+ "meldframe-ui-rune",
+ "png 0.17.16",
+ "rune",
+ "rune-kit",
+ "serde_json",
+]
+
+[[package]]
 name = "concurrent-queue"
 version = "2.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -846,6 +859,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
 
 [[package]]
+name = "editor-layout-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-ui-rune",
+ "rune",
+]
+
+[[package]]
 name = "encoding_rs"
 version = "0.8.42"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -946,6 +968,20 @@ dependencies = [
  "meldframe-module",
  "meldframe-protocol",
  "meldframe-render",
+]
+
+[[package]]
+name = "export-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-app-model",
+ "meldframe-io-core",
+ "meldframe-protocol",
+ "meldframe-ui-rune",
+ "rune",
+ "rune-kit",
+ "serde_json",
 ]
 
 [[package]]
@@ -1601,6 +1637,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "layers-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-app-model",
+ "meldframe-protocol",
+ "meldframe-ui-rune",
+ "rune",
+ "serde_json",
+]
+
+[[package]]
 name = "lazy_static"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1743,6 +1791,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-browser-io"
+version = "0.0.0"
+dependencies = [
+ "js-sys",
+ "meldframe-protocol",
+ "meldframe-text",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+]
+
+[[package]]
 name = "meldframe-camera"
 version = "0.0.0"
 dependencies = [
@@ -1792,6 +1852,9 @@ name = "meldframe-desktop"
 version = "0.0.0"
 dependencies = [
  "canvas-ui-rune",
+ "command-ui-rune",
+ "editor-layout-rune",
+ "layers-ui-rune",
  "meldframe-app",
  "meldframe-camera",
  "meldframe-desktop",
@@ -1801,6 +1864,7 @@ dependencies = [
  "meldframe-net-core",
  "meldframe-net-web",
  "meldframe-protocol",
+ "meldframe-text",
  "meldframe-ui-rune",
  "rune",
  "serde_json",
@@ -1833,6 +1897,10 @@ dependencies = [
  "meldframe-protocol",
  "meldframe-undo",
 ]
+
+[[package]]
+name = "meldframe-io-core"
+version = "0.0.0"
 
 [[package]]
 name = "meldframe-layout"
@@ -2009,6 +2077,7 @@ name = "meldframe-ui-rune"
 version = "0.0.0"
 dependencies = [
  "meldframe-ui",
+ "meldframe-ui-rune",
  "png 0.17.16",
  "rune",
  "rune-kit",
@@ -2044,6 +2113,7 @@ name = "meldframe-web-rune"
 version = "0.0.0"
 dependencies = [
  "js-sys",
+ "meldframe-browser-io",
  "meldframe-desktop",
  "meldframe-net-web",
  "meldframe-protocol",
@@ -2052,6 +2122,7 @@ dependencies = [
  "serde",
  "serde_json",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
  "web-sys",
 ]
 
@@ -4249,6 +4320,19 @@ dependencies = [
  "meldframe-protocol",
  "meldframe-text",
  "meldframe-variables",
+]
+
+[[package]]
+name = "variables-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-app-model",
+ "meldframe-protocol",
+ "meldframe-text",
+ "meldframe-ui-rune",
+ "rune",
+ "serde_json",
 ]
 
 [[package]]

@@ -94,7 +94,9 @@ fn set_up() -> Result<(), SignalError> {
         return Err(SignalError::Os("sigaltstack"));
     }
     if old.ss_flags & libc::SS_DISABLE != 0 {
-        // The stack lives as long as the process: the handler may run at any time after this.
+        // The stack lives as long as the process: the handler may run at any time after this. `leak` is forbidden in this workspace
+        // so that a text of the run cannot become a `Link`; this is a buffer of bytes for the kernel, never read as text.
+        #[allow(clippy::disallowed_methods)]
         let stack = Box::leak(vec![0u8; STACK_BYTES].into_boxed_slice());
         let new = libc::stack_t {
             ss_sp: stack.as_mut_ptr().cast::<c_void>(),

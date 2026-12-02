@@ -1,3 +1,5 @@
+//! The network half of the native shell, which connects to a development server and hands its answers to the app layer.
+//!
 //! The network half of the native shell: connecting to a development server, starting its threads and handing what they bring to
 //! the app layer. It is native only (`meldframe-net` uses blocking sockets and threads); the browser's counterpart is
 //! `link_web.rs`, over `meldframe-net-web`.
@@ -21,6 +23,8 @@ impl State {
         let app = App::new(&config.actor, "desktop", session(), Vec::new(), 0)
             .expect("an empty file loads");
         State {
+            file: Some(config.file.clone()),
+            actor: config.actor.clone(),
             config: Some(config),
             ..State::of(app)
         }

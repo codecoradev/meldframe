@@ -1,4 +1,4 @@
-//! The controls the Rune views share, on `rune-kit` (E8.3.1): a button, an icon button, a field, a switch, tabs, a tooltip, a menu, a popover and a dialog.
+//! The controls the Rune views share, on `rune-kit` (E8.3.1): a button, an icon button, a field, a multi-line field, a switch, a segmented control, tabs, a tooltip, a menu, a popover and a dialog.
 //!
 //! Each is a builder that ends in `build(&kit) -> El` with the kit of `bound::kit(theme)`; none reads a colour, size or duration of
 //! its own, and none holds state of the product (U2): a control is given what it shows and what a press or a commit does.
@@ -17,9 +17,12 @@ mod field;
 mod icon_button;
 mod menu;
 mod popover;
+mod segmented;
 mod support;
+mod swatch;
 mod switch;
 mod tabs;
+mod textarea;
 pub mod tooltip;
 
 pub use button::{Button, Size, Variant};
@@ -29,7 +32,10 @@ pub use icon_button::IconButton;
 pub use menu::{Item as MenuItem, Menu};
 pub use popover::Popover;
 pub use rune_kit::{Kit, State};
+pub use segmented::{Segment, Segmented};
 pub use support::mount;
 pub(crate) use support::{name, theme_of, tinted};
+pub use swatch::{drawable, swatch};
 pub use switch::Switch;
 pub use tabs::{Badge, Tab, Tabs};
+pub use textarea::TextArea;

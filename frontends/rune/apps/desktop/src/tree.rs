@@ -1,3 +1,5 @@
+//! The element tree of the shell as stable JSON, read from a runtime and nothing else.
+//!
 //! The element tree of the shell as stable JSON. It reads a [`Runtime`] and nothing else, so the native tests and the
 //! browser build (`apps/web-rune`, E8.4.1) dump the tree with the same function; a headless run and a page differ only in who
 //! owns the runtime.

@@ -1,3 +1,5 @@
+//! The flight recorder of the native shell: started before the window and asked for its support bundle by a command.
+//!
 //! The flight recorder of the native shell (E8.5.4, rule D5): started before the window, asked for its support bundle by a
 //! command, watched for a lost GPU, and forced to crash on purpose by the tests. Native only, and nothing here sends anything
 //! anywhere (rule D3): the bundle is a file at a path the person gave.

@@ -1,0 +1,1857 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      560.0,
+      900.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          560.0,
+          900.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              560.0,
+              900.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  40.0,
+                  248.0,
+                  480.0,
+                  404.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      40.0,
+                      248.0,
+                      480.0,
+                      99.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          56.0,
+                          264.0,
+                          430.0,
+                          23.0
+                        ],
+                        "name": "Export Huge",
+                        "role": "label"
+                      },
+                      {
+                        "bounds": [
+                          56.0,
+                          291.0,
+                          430.0,
+                          40.0
+                        ],
+                        "name": "Export the frame Huge as HTML or as a PNG image. Your file is not changed.",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          486.0,
+                          262.0,
+                          20.0,
+                          20.0
+                        ],
+                        "key": "close",
+                        "name": "Close",
+                        "role": "button"
+                      }
+                    ],
+                    "key": "header",
+                    "role": "group"
+                  },
+                  {
+                    "bounds": [
+                      40.0,
+                      347.0,
+                      480.0,
+                      305.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          56.0,
+                          363.0,
+                          448.0,
+                          28.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "click",
+                              "focus"
+                            ],
+                            "bounds": [
+                              56.0,
+                              363.0,
+                              121.1,
+                              28.0
+                            ],
+                            "key": "tab-html",
+                            "name": "HTML + Tailwind",
+                            "position": 1,
+                            "role": "tab",
+                            "states": [
+                              "focused",
+                              "selected"
+                            ]
+                          },
+                          {
+                            "actions": [
+                              "click",
+                              "focus"
+                            ],
+                            "bounds": [
+                              181.1,
+                              363.0,
+                              49.8,
+                              28.0
+                            ],
+                            "key": "tab-png",
+                            "name": "PNG",
+                            "position": 2,
+                            "role": "tab",
+                            "states": [
+                              "unselected"
+                            ]
+                          }
+                        ],
+                        "key": "export-tabs",
+                        "name": "Export format",
+                        "orientation": "horizontal",
+                        "role": "tab-list",
+                        "setSize": 2
+                      },
+                      {
+                        "actions": [
+                          "scroll-up",
+                          "scroll-down",
+                          "set-scroll-offset"
+                        ],
+                        "bounds": [
+                          56.0,
+                          403.0,
+                          448.0,
+                          98.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              56.0,
+                              403.0,
+                              448.0,
+                              98.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  56.0,
+                                  403.0,
+                                  448.0,
+                                  36.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      60.0,
+                                      407.0,
+                                      220.0,
+                                      28.0
+                                    ],
+                                    "key": "export-style-tailwind",
+                                    "name": "Tailwind",
+                                    "position": 1,
+                                    "role": "radio-button",
+                                    "states": [
+                                      "checked"
+                                    ]
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      280.0,
+                                      407.0,
+                                      220.0,
+                                      28.0
+                                    ],
+                                    "key": "export-style-css",
+                                    "name": "Plain CSS",
+                                    "position": 2,
+                                    "role": "radio-button",
+                                    "states": [
+                                      "unchecked"
+                                    ]
+                                  }
+                                ],
+                                "key": "export-style",
+                                "name": "Style",
+                                "orientation": "horizontal",
+                                "role": "radio-group",
+                                "setSize": 2
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  56.0,
+                                  451.0,
+                                  448.0,
+                                  50.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      68.0,
+                                      459.0,
+                                      424.0,
+                                      34.0
+                                    ],
+                                    "key": "text",
+                                    "name": "This frame is too large to export as HTML: the output would be 274.0 KiB and the limit is 256.0 KiB. Select a smaller frame.",
+                                    "role": "label"
+                                  }
+                                ],
+                                "key": "export-error",
+                                "name": "This frame is too large to export as HTML: the output would be 274.0 KiB and the limit is 256.0 KiB. Select a smaller frame.",
+                                "role": "alert",
+                                "states": [
+                                  "live-assertive"
+                                ]
+                              }
+                            ],
+                            "key": "export-html-tab",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "export-body",
+                        "role": "scroll-view",
+                        "scroll": [
+                          0.0,
+                          0.0,
+                          0.0
+                        ],
+                        "states": [
+                          "clips"
+                        ]
+                      },
+                      {
+                        "bounds": [
+                          56.0,
+                          513.0,
+                          448.0,
+                          123.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              56.0,
+                              513.0,
+                              448.0,
+                              67.0
+                            ],
+                            "children": [
+                              {
+                                "bounds": [
+                                  88.0,
+                                  521.0,
+                                  326.8,
+                                  51.0
+                                ],
+                                "key": "text",
+                                "name": "It is not known whether agent work is waiting for a review: the list of batches has not loaded. Export anyway or review first.",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "click",
+                                  "focus"
+                                ],
+                                "bounds": [
+                                  426.8,
+                                  532.5,
+                                  65.2,
+                                  28.0
+                                ],
+                                "key": "export-review-open",
+                                "name": "Review",
+                                "role": "button"
+                              }
+                            ],
+                            "key": "export-review",
+                            "name": "It is not known whether agent work is waiting for a review: the list of batches has not loaded. Export anyway or review first. Review",
+                            "role": "status",
+                            "states": [
+                              "live-polite"
+                            ]
+                          },
+                          {
+                            "bounds": [
+                              56.0,
+                              592.0,
+                              448.0,
+                              0.0
+                            ],
+                            "key": "export-said",
+                            "role": "status",
+                            "states": [
+                              "live-polite"
+                            ]
+                          },
+                          {
+                            "actions": [
+                              "click",
+                              "focus"
+                            ],
+                            "bounds": [
+                              289.4,
+                              604.0,
+                              64.6,
+                              32.0
+                            ],
+                            "key": "export-close",
+                            "name": "Close",
+                            "role": "button"
+                          },
+                          {
+                            "bounds": [
+                              362.0,
+                              604.0,
+                              62.2,
+                              32.0
+                            ],
+                            "key": "export-copy",
+                            "name": "Copy",
+                            "role": "button",
+                            "states": [
+                              "disabled"
+                            ]
+                          },
+                          {
+                            "bounds": [
+                              432.1,
+                              604.0,
+                              71.9,
+                              32.0
+                            ],
+                            "key": "export-save",
+                            "name": "Save…",
+                            "role": "button",
+                            "states": [
+                              "disabled"
+                            ]
+                          }
+                        ],
+                        "key": "export-footer",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "body",
+                    "role": "group"
+                  }
+                ],
+                "description": "Export the frame Huge as HTML or as a PNG image. Your file is not changed.",
+                "key": "export-dialog",
+                "name": "Export Huge",
+                "role": "dialog",
+                "states": [
+                  "modal"
+                ]
+              }
+            ],
+            "key": "export-layer",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        560.0,
+        900.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        560.0,
+        900.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        560.0,
+        32.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "file-trigger",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/#0/file-trigger",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "file-menu-button",
+      "label": "File menu",
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/#0/#0/file-trigger/file-menu-button",
+      "radius": 8.0,
+      "rect": [
+        0.0,
+        0.0,
+        32.0,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#a1a1aaff",
+      "key": "icon",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/#0/file-trigger/file-menu-button/icon",
+      "radius": 0.0,
+      "rect": [
+        8.0,
+        8.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-section",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/export-section",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        32.0,
+        560.0,
+        205.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#f4f4f5ff",
+      "key": "export-heading",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 6,
+      "path": "kit-root/#0/export-section/export-heading",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        32.0,
+        560.0,
+        33.0
+      ],
+      "role": "heading",
+      "text": "Export"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-scale",
+      "label": "PNG scale",
+      "opacity": 1.0,
+      "parent": 6,
+      "path": "kit-root/#0/export-section/export-scale",
+      "radius": 8.0,
+      "rect": [
+        0.0,
+        73.0,
+        560.0,
+        36.0
+      ],
+      "role": "radiogroup",
+      "text": null
+    },
+    {
+      "border": "#00000000",
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-scale-0.5",
+      "label": "0.5x",
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/export-section/export-scale/export-scale-0.5",
+      "radius": 6.0,
+      "rect": [
+        4.0,
+        77.0,
+        110.41,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#a1a1aaff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/#0/export-section/export-scale/export-scale-0.5/label",
+      "radius": 0.0,
+      "rect": [
+        46.78,
+        82.5,
+        24.84,
+        17.0
+      ],
+      "role": "text",
+      "text": "0.5x"
+    },
+    {
+      "border": "#4a4a52ff",
+      "description": null,
+      "fill": "#3a3a40ff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-scale-1",
+      "label": "1x",
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/export-section/export-scale/export-scale-1",
+      "radius": 6.0,
+      "rect": [
+        114.41,
+        77.0,
+        110.41,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#f4f4f5ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/#0/export-section/export-scale/export-scale-1/label",
+      "radius": 0.0,
+      "rect": [
+        163.64,
+        82.5,
+        11.91,
+        17.0
+      ],
+      "role": "text",
+      "text": "1x"
+    },
+    {
+      "border": "#00000000",
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-scale-2",
+      "label": "2x",
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/export-section/export-scale/export-scale-2",
+      "radius": 6.0,
+      "rect": [
+        224.8,
+        77.0,
+        110.41,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#a1a1aaff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/#0/export-section/export-scale/export-scale-2/label",
+      "radius": 0.0,
+      "rect": [
+        272.95,
+        82.5,
+        14.09,
+        17.0
+      ],
+      "role": "text",
+      "text": "2x"
+    },
+    {
+      "border": "#00000000",
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-scale-3",
+      "label": "3x",
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/export-section/export-scale/export-scale-3",
+      "radius": 6.0,
+      "rect": [
+        335.2,
+        77.0,
+        110.41,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#a1a1aaff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 15,
+      "path": "kit-root/#0/export-section/export-scale/export-scale-3/label",
+      "radius": 0.0,
+      "rect": [
+        383.3,
+        82.5,
+        14.22,
+        17.0
+      ],
+      "role": "text",
+      "text": "3x"
+    },
+    {
+      "border": "#00000000",
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-scale-4",
+      "label": "4x",
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/export-section/export-scale/export-scale-4",
+      "radius": 6.0,
+      "rect": [
+        445.59,
+        77.0,
+        110.41,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#a1a1aaff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 17,
+      "path": "kit-root/#0/export-section/export-scale/export-scale-4/label",
+      "radius": 0.0,
+      "rect": [
+        493.52,
+        82.5,
+        14.56,
+        17.0
+      ],
+      "role": "text",
+      "text": "4x"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-png",
+      "label": "Export as PNG",
+      "opacity": 1.0,
+      "parent": 6,
+      "path": "kit-root/#0/export-section/export-png",
+      "radius": 8.0,
+      "rect": [
+        0.0,
+        117.0,
+        560.0,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 19,
+      "path": "kit-root/#0/export-section/export-png/label",
+      "radius": 0.0,
+      "rect": [
+        238.27,
+        124.5,
+        83.48,
+        17.0
+      ],
+      "role": "text",
+      "text": "Export as PNG"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-plan",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 6,
+      "path": "kit-root/#0/export-section/export-plan",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        157.0,
+        560.0,
+        16.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#a1a1aaff",
+      "key": "text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 21,
+      "path": "kit-root/#0/export-section/export-plan/text",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        157.0,
+        560.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Huge.png · 600 × 400 px"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-html",
+      "label": "HTML + Tailwind…",
+      "opacity": 1.0,
+      "parent": 6,
+      "path": "kit-root/#0/export-section/export-html",
+      "radius": 8.0,
+      "rect": [
+        0.0,
+        181.0,
+        560.0,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 23,
+      "path": "kit-root/#0/export-section/export-html/label",
+      "radius": 0.0,
+      "rect": [
+        226.38,
+        188.5,
+        107.27,
+        17.0
+      ],
+      "role": "text",
+      "text": "HTML + Tailwind…"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#a1a1aaff",
+      "key": "export-help",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 6,
+      "path": "kit-root/#0/export-section/export-help",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        221.0,
+        560.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Exports the selected frame. An agent can export the same way through MCP."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000080",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-scrim",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/export-scrim",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        560.0,
+        900.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "export-layer",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/export-layer",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        560.0,
+        900.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": "Export the frame Huge as HTML or as a PNG image. Your file is not changed.",
+      "fill": "#1e1e21ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "export-dialog",
+      "label": "Export Huge",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/export-layer/export-dialog",
+      "radius": 12.0,
+      "rect": [
+        40.0,
+        248.0,
+        480.0,
+        404.0
+      ],
+      "role": "dialog",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "header",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 28,
+      "path": "kit-root/export-layer/export-dialog/header",
+      "radius": 0.0,
+      "rect": [
+        40.0,
+        248.0,
+        480.0,
+        99.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 29,
+      "path": "kit-root/export-layer/export-dialog/header/#0",
+      "radius": 0.0,
+      "rect": [
+        56.0,
+        264.0,
+        430.0,
+        67.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "kit-root/export-layer/export-dialog/header/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        56.0,
+        264.0,
+        430.0,
+        23.0
+      ],
+      "role": "text",
+      "text": "Export Huge"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "kit-root/export-layer/export-dialog/header/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        56.0,
+        291.0,
+        430.0,
+        40.0
+      ],
+      "role": "text",
+      "text": "Export the frame Huge as HTML or as a PNG image. Your file is not changed."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "close",
+      "label": "Close",
+      "opacity": 1.0,
+      "parent": 29,
+      "path": "kit-root/export-layer/export-dialog/header/close",
+      "radius": 8.0,
+      "rect": [
+        486.0,
+        262.0,
+        20.0,
+        20.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "icon",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 33,
+      "path": "kit-root/export-layer/export-dialog/header/close/icon",
+      "radius": 0.0,
+      "rect": [
+        488.0,
+        264.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "body",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 28,
+      "path": "kit-root/export-layer/export-dialog/body",
+      "radius": 0.0,
+      "rect": [
+        40.0,
+        347.0,
+        480.0,
+        305.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 35,
+      "path": "kit-root/export-layer/export-dialog/body/#0",
+      "radius": 0.0,
+      "rect": [
+        40.0,
+        347.0,
+        480.0,
+        305.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "export-tabs",
+      "label": "Export format",
+      "opacity": 1.0,
+      "parent": 36,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-tabs",
+      "radius": 0.0,
+      "rect": [
+        56.0,
+        363.0,
+        448.0,
+        28.0
+      ],
+      "role": "tablist",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2a2a2eff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "tab-html",
+      "label": "HTML + Tailwind",
+      "opacity": 1.0,
+      "parent": 37,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-tabs/tab-html",
+      "radius": 8.0,
+      "rect": [
+        56.0,
+        363.0,
+        121.11,
+        28.0
+      ],
+      "role": "tab",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 38,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-tabs/tab-html/label",
+      "radius": 0.0,
+      "rect": [
+        68.0,
+        368.5,
+        97.11,
+        17.0
+      ],
+      "role": "text",
+      "text": "HTML + Tailwind"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "tab-png",
+      "label": "PNG",
+      "opacity": 1.0,
+      "parent": 37,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-tabs/tab-png",
+      "radius": 8.0,
+      "rect": [
+        181.11,
+        363.0,
+        49.75,
+        28.0
+      ],
+      "role": "tab",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 40,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-tabs/tab-png/label",
+      "radius": 0.0,
+      "rect": [
+        193.11,
+        368.5,
+        25.75,
+        17.0
+      ],
+      "role": "text",
+      "text": "PNG"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "export-body",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 36,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-body",
+      "radius": 0.0,
+      "rect": [
+        56.0,
+        403.0,
+        448.0,
+        98.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "export-html-tab",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 42,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab",
+      "radius": 0.0,
+      "rect": [
+        56.0,
+        403.0,
+        448.0,
+        98.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "export-style",
+      "label": "Style",
+      "opacity": 1.0,
+      "parent": 43,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-style",
+      "radius": 8.0,
+      "rect": [
+        56.0,
+        403.0,
+        448.0,
+        36.0
+      ],
+      "role": "radiogroup",
+      "text": null
+    },
+    {
+      "border": "#4a4a52ff",
+      "description": null,
+      "fill": "#3a3a40ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "export-style-tailwind",
+      "label": "Tailwind",
+      "opacity": 1.0,
+      "parent": 44,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-style/export-style-tailwind",
+      "radius": 6.0,
+      "rect": [
+        60.0,
+        407.0,
+        220.0,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 45,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-style/export-style-tailwind/label",
+      "radius": 0.0,
+      "rect": [
+        145.88,
+        412.5,
+        48.27,
+        17.0
+      ],
+      "role": "text",
+      "text": "Tailwind"
+    },
+    {
+      "border": "#00000000",
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "export-style-css",
+      "label": "Plain CSS",
+      "opacity": 1.0,
+      "parent": 44,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-style/export-style-css",
+      "radius": 6.0,
+      "rect": [
+        280.0,
+        407.0,
+        220.0,
+        28.0
+      ],
+      "role": "radio",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 47,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-style/export-style-css/label",
+      "radius": 0.0,
+      "rect": [
+        362.36,
+        412.5,
+        55.3,
+        17.0
+      ],
+      "role": "text",
+      "text": "Plain CSS"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2a1f1fff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "export-error",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 43,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-error",
+      "radius": 8.0,
+      "rect": [
+        56.0,
+        451.0,
+        448.0,
+        50.0
+      ],
+      "role": "alert",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#fca5a5ff",
+      "key": "text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 49,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-error/text",
+      "radius": 0.0,
+      "rect": [
+        68.0,
+        459.0,
+        424.0,
+        34.0
+      ],
+      "role": "text",
+      "text": "This frame is too large to export as HTML: the output would be 274.0 KiB and the limit is 256.0 KiB. Select a smaller frame."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "export-footer",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 36,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer",
+      "radius": 0.0,
+      "rect": [
+        56.0,
+        513.0,
+        448.0,
+        123.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2b2118ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "export-review",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 51,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-review",
+      "radius": 8.0,
+      "rect": [
+        56.0,
+        513.0,
+        448.0,
+        67.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#fb923cff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "dot",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 52,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-review/dot",
+      "radius": 999.0,
+      "rect": [
+        68.0,
+        542.5,
+        8.0,
+        8.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#fdba74ff",
+      "key": "text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 52,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-review/text",
+      "radius": 0.0,
+      "rect": [
+        88.0,
+        521.0,
+        326.84,
+        51.0
+      ],
+      "role": "text",
+      "text": "It is not known whether agent work is waiting for a review: the list of batches has not loaded. Export anyway or review first."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "export-review-open",
+      "label": "Review",
+      "opacity": 1.0,
+      "parent": 52,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-review/export-review-open",
+      "radius": 8.0,
+      "rect": [
+        426.84,
+        532.5,
+        65.16,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 55,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-review/export-review-open/label",
+      "radius": 0.0,
+      "rect": [
+        438.84,
+        538.0,
+        41.16,
+        17.0
+      ],
+      "role": "text",
+      "text": "Review"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "export-said",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 51,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-said",
+      "radius": 0.0,
+      "rect": [
+        56.0,
+        592.0,
+        448.0,
+        0.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 51,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2",
+      "radius": 0.0,
+      "rect": [
+        56.0,
+        604.0,
+        448.0,
+        32.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "export-close",
+      "label": "Close",
+      "opacity": 1.0,
+      "parent": 58,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-close",
+      "radius": 8.0,
+      "rect": [
+        289.38,
+        604.0,
+        64.59,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 59,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-close/label",
+      "radius": 0.0,
+      "rect": [
+        305.38,
+        611.5,
+        32.59,
+        17.0
+      ],
+      "role": "text",
+      "text": "Close"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "export-copy",
+      "label": "Copy",
+      "opacity": 1.0,
+      "parent": 58,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-copy",
+      "radius": 8.0,
+      "rect": [
+        361.97,
+        604.0,
+        62.14,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 61,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-copy/label",
+      "radius": 0.0,
+      "rect": [
+        377.97,
+        611.5,
+        30.14,
+        17.0
+      ],
+      "role": "text",
+      "text": "Copy"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "export-save",
+      "label": "Save…",
+      "opacity": 1.0,
+      "parent": 58,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-save",
+      "radius": 8.0,
+      "rect": [
+        432.11,
+        604.0,
+        71.89,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 63,
+      "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-save/label",
+      "radius": 0.0,
+      "rect": [
+        448.11,
+        611.5,
+        39.89,
+        17.0
+      ],
+      "role": "text",
+      "text": "Save…"
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    560.0,
+    900.0
+  ]
+}
