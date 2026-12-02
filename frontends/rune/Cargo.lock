@@ -1781,8 +1781,11 @@ name = "meldframe-browser-io"
 version = "0.0.0"
 dependencies = [
  "js-sys",
+ "meldframe-protocol",
  "meldframe-text",
+ "serde_json",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
 ]
 
 [[package]]
@@ -2079,6 +2082,7 @@ dependencies = [
  "serde",
  "serde_json",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
  "web-sys",
 ]
 

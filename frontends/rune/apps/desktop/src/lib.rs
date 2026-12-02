@@ -20,6 +20,7 @@
 pub mod editor;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod headless;
+mod incoming;
 pub mod keys;
 #[cfg(not(target_arch = "wasm32"))]
 mod link;
@@ -27,6 +28,10 @@ mod link;
 mod link_web;
 mod overlay;
 pub mod tree;
+
+pub use incoming::Incoming;
+#[cfg(target_arch = "wasm32")]
+pub use link_web::{post, selected_nodes};
 
 use canvas_ui_rune::SceneShape;
 use meldframe_app::{Action, App, Connection, Direction, Effect, LoadError};
@@ -89,6 +94,8 @@ pub struct State {
     #[cfg(target_arch = "wasm32")]
     net: Option<Net>,
     notice: Option<Notice>,
+    /// What the last pasted or dropped file came to, when it was refused (`Incoming::Notice`); gone when the next one is taken.
+    intake: Option<String>,
     shape: SceneShape,
     /// Whether the platform is a Mac: how a key is written for the person, and which modifier the primary one is (`keys`).
     mac: bool,
@@ -123,6 +130,7 @@ impl State {
             web_config: None,
             net: None,
             notice: None,
+            intake: None,
             shape: SceneShape::default(),
             mac: cfg!(target_os = "macos"),
             palette: overlay::PaletteView::default(),
@@ -212,6 +220,11 @@ impl State {
         &self.outbox
     }
 
+    /// The words of the status line: the connection, and what is wrong with reaching the server or with the last file taken.
+    pub fn status_words(&self) -> String {
+        status_words(self)
+    }
+
     /// The cached shape of the canvas, for its counters.
     pub fn shape(&self) -> &SceneShape {
         &self.shape
@@ -242,9 +255,16 @@ fn connection_words(connection: &Connection) -> String {
 /// The status line: the connection state, and what is wrong with reaching the server when something is.
 fn status_words(state: &State) -> String {
     let connection = connection_words(&state.app.state().connection);
-    match &state.notice {
-        Some(notice) => format!("{connection}: {}", notice.words()),
-        None => connection,
+    let words: Vec<String> = state
+        .notice
+        .iter()
+        .map(Notice::words)
+        .chain(state.intake.clone())
+        .collect();
+    if words.is_empty() {
+        connection
+    } else {
+        format!("{connection}: {}", words.join(" "))
     }
 }
 
