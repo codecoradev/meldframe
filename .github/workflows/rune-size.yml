@@ -6,7 +6,8 @@
 # - It has to build: the release build with Rune's size profile (thin LTO, one codegen unit) shares no artifacts with the `rune`
 #   job of ci.yml, which lints and tests in the dev profile and takes 1.5 to 2.5 minutes with a warm cache. A new job of its own keeps
 #   that job and the required `checks` as fast as they are.
-# - It runs only when a pull request changes `frontends/rune/` (29 of the 219 commits on develop at 9f0de52b dated 26 Nov or later touch it)
+# - It runs only when a pull request changes what the wasm links under `frontends/rune/` (see `paths`: the panels that no app links, the
+#   tests, the goldens and the notes are left out, because a stack of panel pull requests held the queue for an hour and a half) (29 of the 219 commits on develop at 9f0de52b dated 26 Nov or later touch `frontends/rune/`)
 #   and not for `crates/` (137 of those 219 touch it): a change to a core crate that Rune links is caught by the `rune-size` job of nightly.yml, a day later, against
 #   the committed baseline. Add a path here when a pull request moves the size through a crate outside frontends/rune.
 # - The reason line has to be read from the description, so `edited` is in the trigger list (ci.yml has no `edited`: an edit would
@@ -21,9 +22,23 @@ on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
     branches: [develop, main]
+    # What the wasm links: the shell (apps/), the kit and the canvas, the os and core crates and the pin, and the
+    # manifests. The feature crates that no app links yet (the panels) and the tests, goldens and notes do not move
+    # the size. When an app starts to link a crate, add its path here.
     paths:
-      - "frontends/rune/**"
       - ".github/workflows/rune-size.yml"
+      - "frontends/rune/apps/**"
+      - "frontends/rune/crates/ui/**"
+      - "frontends/rune/crates/features/canvas-ui-rune/**"
+      - "frontends/rune/crates/os/**"
+      - "frontends/rune/crates/core/**"
+      - "frontends/rune/crates/rune-pin/**"
+      - "frontends/rune/Cargo.toml"
+      - "frontends/rune/Cargo.lock"
+      - "frontends/rune/rust-toolchain.toml"
+      - "!frontends/rune/**/tests/**"
+      - "!frontends/rune/**/golden/**"
+      - "!frontends/rune/**/*.md"
 
 permissions:
   contents: read
