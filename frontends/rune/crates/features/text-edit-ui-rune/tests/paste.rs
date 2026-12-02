@@ -5,6 +5,7 @@
 mod common;
 
 use common::*;
+use meldframe_app::{Action, TextEditOp};
 use meldframe_ui_rune::bound::Theme;
 use rune::{ClipboardContent, ClipboardImage, Key};
 use std::path::PathBuf;
@@ -13,6 +14,15 @@ fn open() -> Rt {
     let mut rt = window(Theme::Dark);
     begin(&mut rt, "t1");
     rt
+}
+
+fn commit_text(a: &Action) -> Option<(&str, &str)> {
+    match a {
+        Action::TextEdit {
+            op: TextEditOp::Commit { id, text },
+        } => Some((id, text)),
+        _ => None,
+    }
 }
 
 /// A PNG of one pixel as far as the clipboard checks it (the header and a size); the bytes are never decoded here.
@@ -81,4 +91,18 @@ fn a_text_of_the_files_cap_commits_as_one_op() {
     assert_eq!(rt.state.ops.len(), 1);
     assert_eq!(rt.state.node_text("t1").chars().count(), 20_000);
     assert!(rt.state.refused.is_empty());
+}
+
+#[test]
+fn the_text_of_a_node_is_content_and_reaches_the_file_as_it_was_typed() {
+    // A bidirectional override and a zero width space in a pasted text. The text of a node is what the file holds and is drawn as
+    // written, so the field does not clean it (rule U9 is for text that comes from outside to be displayed); this pins that.
+    let mut rt = open();
+    let pasted = "a\u{202e}b\u{200b}c";
+    rt.paste(pasted.to_string());
+    settle(&mut rt);
+    assert_eq!(rt.state.ui.text(), pasted);
+    press(&mut rt, Key::Enter, cmd());
+    assert_eq!(commit_text(&rt.state.sent[0]).map(|c| c.1), Some(pasted));
+    assert_eq!(rt.state.node_text("t1"), pasted);
 }
