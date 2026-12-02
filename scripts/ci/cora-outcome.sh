@@ -73,7 +73,7 @@ PY
       pass) echo "Cora reviewed the diff on the second attempt: no blocking finding."; exit 0 ;;
       verdict-fail) echo "::error::Cora found blocking findings on the second attempt (see the findings above)."; exit 1 ;;
     esac
-    echo "::error::Cora Review reached no verdict in two attempts (the model or the action failed, or only the fallback result came back). A review that did not happen is not a pass: run the job again."
+    echo "::error::Cora Review reached no verdict in two attempts (the model or the action failed, or only the fallback result came back). Model unavailable: re-run the job or ask an admin to merge through the bypass. A review that did not happen is not a pass."
     exit 1
     ;;
   *)

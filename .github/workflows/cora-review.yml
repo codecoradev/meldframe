@@ -54,7 +54,10 @@ jobs:
       - name: Check out the base branch (the scripts only)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          # github.sha is the tip of the base branch for pull_request_target, the commit of the workflow that is running.
+          # pull_request.base.sha is the base at the time the pull request was opened or updated, and can be older than the
+          # commit that added the scripts below.
+          ref: ${{ github.sha }}
           sparse-checkout: scripts/ci
           persist-credentials: false
       - name: Does the pull request hold anything to review?
@@ -66,10 +69,14 @@ jobs:
           NUMBER: ${{ github.event.pull_request.number }}
           CHANGED: ${{ github.event.pull_request.changed_files }}
           BASE_REF: ${{ github.base_ref }}
+          # An admin turns the skip off with the repository variable CORA_NO_SKIP=true (no code change).
+          NO_SKIP: ${{ vars.CORA_NO_SKIP }}
         run: |
           out=review=true
           # A renamed file is listed with both names: the old one may have been code.
-          if [ -f scripts/ci/cora-scope.sh ] \
+          if [ "$NO_SKIP" = "true" ]; then
+            echo "::notice::CORA_NO_SKIP is true; the review runs."
+          elif [ -f scripts/ci/cora-scope.sh ] \
             && gh api "repos/$REPO/pulls/$NUMBER/files" --paginate --jq '.[] | [.filename, (.previous_filename // "")] | @tsv' > listing.tsv \
             && [ -s listing.tsv ] \
             && [ "$(wc -l < listing.tsv | tr -d ' ')" = "$CHANGED" ]; then
@@ -89,8 +96,11 @@ jobs:
     name: Cora Review
     needs: scope
     # Skipped only when `scope` succeeded and answered exactly `false`; a failed, cancelled or skipped `scope`, or an
-    # answer that is empty or anything else, runs the review. `always()` is what lets the job start after a failed `scope`.
-    if: ${{ always() && (needs.scope.result != 'success' || needs.scope.outputs.review != 'false') }}
+    # answer that is empty or anything else, runs the review. A condition with a status function replaces the implicit
+    # `success()`, which is what lets the job start after a failed `scope` (without it a failed `needs` job makes this one
+    # skipped, and a skipped job is a pass for the required context). `!cancelled()` and not `always()`: a run that was
+    # cancelled (a newer push, cancel-in-progress) does not start a model run on a head nobody will read.
+    if: ${{ !cancelled() && (needs.scope.result != 'success' || needs.scope.outputs.review != 'false') }}
     runs-on: ubuntu-latest
     # Two attempts (20 and 10 minutes) and the steps around them.
     timeout-minutes: 35
@@ -182,7 +192,8 @@ jobs:
       # .cora.yaml on the base branch, the review runs with the defaults.
       - name: Use the base branch config
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          # The tip of the base branch, the commit of the running workflow (see the scope job), not pull_request.base.sha.
+          BASE_SHA: ${{ github.sha }}
         run: |
           # A pull request can commit .cora.yaml as a symlink: remove it first so the base copy is a plain file.
           # The same for the files the review action writes: a result file that came with the checkout is not a result.
@@ -203,7 +214,7 @@ jobs:
         id: scripts
         continue-on-error: true
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.sha }}
         run: |
           dir="$RUNNER_TEMP/cora-ci"
           rm -rf "$dir"
@@ -230,10 +241,14 @@ jobs:
         continue-on-error: true
         env:
           BASE_REF: ${{ github.base_ref }}
+          # An admin turns the cache off with the repository variable CORA_NO_CACHE=true: no key, so the review always runs.
+          NO_CACHE: ${{ vars.CORA_NO_CACHE }}
           MODEL: ${{ env.ACCESS_TOKEN && (secrets.ANTHROPIC_MODEL || vars.ANTHROPIC_MODEL || 'claude-opus-5-5') || secrets.CORA_MODEL }}
         run: |
           dir="$RUNNER_TEMP/cora-ci"
-          if key=$(sh "$dir/cora-cache-key.sh" "origin/$BASE_REF" HEAD .cora.yaml "$dir/workflow.yml" "$CORA_VERSION" "$MODEL"); then
+          if [ "$NO_CACHE" = "true" ]; then
+            echo "::notice::CORA_NO_CACHE is true; no cache key, the review runs."
+          elif key=$(sh "$dir/cora-cache-key.sh" "origin/$BASE_REF" HEAD .cora.yaml "$dir/workflow.yml" "$CORA_VERSION" "$MODEL"); then
             echo "$key" >> "$GITHUB_OUTPUT"
           else
             echo "::notice::No cache key for this diff; the review runs."
@@ -332,6 +347,9 @@ jobs:
           cora-api-key: ${{ env.ACCESS_TOKEN || secrets.CORA_API_KEY }}
           cora-base-url: ${{ env.ACCESS_TOKEN && 'https://api.anthropic.com/v1' || secrets.CORA_BASE_URL }}
           cora-model: ${{ env.ACCESS_TOKEN && (secrets.ANTHROPIC_MODEL || vars.ANTHROPIC_MODEL || 'claude-opus-5-5') || secrets.CORA_MODEL }}
+          # One upload to Code Scanning per job: a second upload with the same category could be rejected after a
+          # legitimate pass. The result file is still written, and the classes below read it.
+          upload-sarif: false
 
       - name: Did the second attempt reach a verdict?
         id: class2

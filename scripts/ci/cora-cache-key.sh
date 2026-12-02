@@ -4,7 +4,8 @@
 # nothing and exits 1 (with a reason on standard error) when it cannot make a key, which the workflow reads as "no
 # cache, run the review".
 #
-# The key is the sha256 of: the sha256 of the pull request's own diff (`git diff <base>...<head>`, the three-dot form
+# The key is the sha256 of: the name of the base ref (a pass for `develop` is never a pass for `main`), the sha256 of the
+# pull request's own diff (`git diff --full-index <base>...<head>`, the three-dot form
 # the review reads, with the paths that .cora.yaml ignores left out, so a change of a golden does not change it), the
 # sha256 of the base copy of .cora.yaml (`none` when there is none), the sha256 of the base copy of the workflow file,
 # the Cora version and the sha256 of the model name. Two pull requests, or two heads of one, with the same key
@@ -21,7 +22,7 @@
 # verdict for a diff that was not reviewed. A leading `**/` needs one directory before it for the same reason.
 # Tested by selftest.sh.
 set -eu
-# No pathname expansion: the globs below are words in a list, and `**/golden/**` must stay a glob and not become the
+# No pathname expansion: the globs below are words in a list, and `**/tests/golden/**` must stay a glob and not become the
 # names of the files that happen to match it in the working directory.
 set -f
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -60,7 +61,7 @@ names=$(git -c core.quotePath=false diff --no-ext-diff --no-textconv --no-rename
 # To a file first: a failure of git inside a pipe would not stop a POSIX shell, and the hash of half a diff is a key.
 tmp=$(mktemp) || { echo "no temporary file" >&2; exit 1; }
 trap 'rm -f "$tmp"' EXIT
-git diff --no-ext-diff --no-textconv --no-renames --binary "$base...$head" -- . "$@" > "$tmp" \
+git diff --no-ext-diff --no-textconv --no-renames --full-index --binary "$base...$head" -- . "$@" > "$tmp" \
   || { echo "git diff failed" >&2; exit 1; }
 [ -s "$tmp" ] || { echo "the diff is empty" >&2; exit 1; }
 diffsha=$(sha < "$tmp")
@@ -70,6 +71,6 @@ if [ -f "$cfg" ]; then cfgsha=$(sha < "$cfg"); else cfgsha=none; fi
 wfsha=$(sha < "$wf")
 modelsha=$(printf '%s' "$model" | sha)
 [ -n "$cfgsha" ] && [ -n "$wfsha" ] && [ -n "$modelsha" ] || { echo "no hash" >&2; exit 1; }
-key=$(printf 'v1\ndiff %s\nconfig %s\nworkflow %s\ncora %s\nmodel %s\n' "$diffsha" "$cfgsha" "$wfsha" "$ver" "$modelsha" | sha)
+key=$(printf 'v1\nbase %s\ndiff %s\nconfig %s\nworkflow %s\ncora %s\nmodel %s\n' "$base" "$diffsha" "$cfgsha" "$wfsha" "$ver" "$modelsha" | sha)
 [ -n "$key" ] || { echo "no hash" >&2; exit 1; }
 echo "key=cora-verdict-v1-$key"
