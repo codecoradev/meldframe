@@ -17,6 +17,7 @@
 //! What is not done: no window was opened on macOS, the token is not in the system keychain, and a file that diverged from the
 //! server's events halts the app and is not loaded again.
 
+pub mod editor;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod headless;
 pub mod keys;
@@ -89,6 +90,11 @@ pub struct State {
     shape: SceneShape,
     /// Whether the platform is a Mac: how a key is written for the person, and which modifier the primary one is (`keys`).
     mac: bool,
+    /// The name of the file the state was asked to open (the host's own setting, not text from the server), for the editor's
+    /// header; none for a state that was handed its nodes.
+    file: Option<String>,
+    /// The actor this state edits as: its own changes carry no label in the Layers panel.
+    actor: String,
 }
 
 impl State {
@@ -115,6 +121,8 @@ impl State {
             notice: None,
             shape: SceneShape::default(),
             mac: cfg!(target_os = "macos"),
+            file: None,
+            actor: ACTOR.to_owned(),
         }
     }
 
@@ -198,6 +206,16 @@ impl State {
     pub fn shape(&self) -> &SceneShape {
         &self.shape
     }
+
+    /// The actor this state edits as.
+    pub fn actor(&self) -> &str {
+        &self.actor
+    }
+
+    /// The name of the file this state opens, when it was made to open one.
+    pub fn file(&self) -> Option<&str> {
+        self.file.as_deref()
+    }
 }
 
 /// The words of a connection state, for the status line.
@@ -261,9 +279,17 @@ pub fn view(state: &State, _: &mut Cx<State>) -> El {
 /// `poll` (run on every frame and on every wake) hands what the network brought to the app layer. The hooks run on every
 /// host (the web runtime calls them like a window does), so one spec covers the desktop and the browser.
 pub fn spec(init: fn() -> State) -> AppSpec<State> {
+    spec_with(init, view)
+}
+
+/// [`spec`] for another root view: the hooks are the same, so the root is the one thing that differs (`editor::Root`).
+pub(crate) fn spec_with(
+    init: fn() -> State,
+    root: fn(&State, &mut Cx<State>) -> El,
+) -> AppSpec<State> {
     let spec = AppSpec {
         on_key: Some(keys::on_key),
-        ..AppSpec::new("Meldframe", WINDOW_SIZE, init, view)
+        ..AppSpec::new("Meldframe", WINDOW_SIZE, init, root)
     };
     #[cfg(target_arch = "wasm32")]
     let spec = AppSpec {
