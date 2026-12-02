@@ -24,8 +24,10 @@
 //! # What the cap is
 //!
 //! The text of a node is content of the file, so the field neither cleans nor caps it (rule U9 is about text that comes from outside
-//! to be displayed). The file refuses a text of more than 20,000 characters at the commit and the app layer then closes the edit: the
-//! draft is lost. `tests/paste.rs` pins that, and what it should be instead (a cap in the field, or an edit that stays open) is not decided: it is a question for the owner.
+//! to be displayed). The file refuses a text of more than 20,000 characters at the commit; the app layer raises the refusal once
+//! (`Event::Refused`, `limit`) and leaves the edit open on the same node and text, so the draft is not lost: the person can shorten it
+//! and commit again, press again (the file says no again) or cancel with Escape. [`TextUi::sync`] keeps the draft while the edit stays
+//! open on the same node. `tests/refused.rs` pins that. The desktop shell shows no event, so it shows no notice of the refusal.
 //!
 //! # What is proven, and what is not
 //!
