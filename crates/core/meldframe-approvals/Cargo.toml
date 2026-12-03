@@ -15,6 +15,7 @@ meldframe-module = { path = "../meldframe-module" }
 meldframe-rooms = { path = "../meldframe-rooms" }
 
 [dev-dependencies]
+meldframe-principal = { path = "../meldframe-principal", features = ["test-support"] }
 meldframe-protocol = { path = "../meldframe-protocol" }
 serde_json = "1"
 

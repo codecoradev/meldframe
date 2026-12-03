@@ -1195,6 +1195,7 @@ version = "0.0.0"
 dependencies = [
  "meldframe-host",
  "meldframe-module",
+ "meldframe-principal",
  "meldframe-protocol",
  "meldframe-rooms",
  "serde_json",
@@ -1331,6 +1332,7 @@ dependencies = [
  "meldframe-check",
  "meldframe-core",
  "meldframe-module",
+ "meldframe-principal",
  "meldframe-protocol",
  "meldframe-variables",
  "serde_json",
@@ -1437,6 +1439,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-principal"
+version = "0.0.0"
+dependencies = [
+ "meldframe-module",
+ "meldframe-principal",
+ "trybuild",
+]
+
+[[package]]
 name = "meldframe-protocol"
 version = "0.0.0"
 dependencies = [
@@ -1516,6 +1527,7 @@ dependencies = [
  "meldframe-host",
  "meldframe-http",
  "meldframe-module",
+ "meldframe-principal",
  "meldframe-protocol",
  "meldframe-render",
  "meldframe-revert",

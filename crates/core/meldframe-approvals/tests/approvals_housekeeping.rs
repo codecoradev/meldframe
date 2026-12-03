@@ -5,6 +5,11 @@ use meldframe_approvals::{ApprovalState, Approvals, Verdict};
 
 mod common;
 
+/// A signed-in person, the only kind that answers an approval.
+fn person(workspace: &str, actor: &str) -> meldframe_host::Principal {
+    meldframe_host::Principal::person(workspace, actor)
+}
+
 #[test]
 fn pending_lists_only_the_open_approvals_of_one_workspace() {
     let (room, mut approvals) = (room(), Approvals::new(TTL));
@@ -62,19 +67,41 @@ fn the_decision_log_keeps_only_the_newest_entries() {
 #[test]
 fn an_answer_comes_from_another_actor_of_the_same_workspace() {
     use meldframe_approvals::{AnswerError, DecideError};
-    use meldframe_host::Principal;
     let (room, mut approvals) = (room(), Approvals::new(TTL));
     let id = ask(&mut approvals, &room, "k1", "f", 10);
-    let own = approvals.answer(&who(), &id, true, 20).unwrap_err();
+    // The requester's own actor, even as a person: its own answer does not count.
+    let own = approvals
+        .answer(&person("ws_1", &who().actor), &id, true, 20)
+        .unwrap_err();
     assert_eq!(own, AnswerError::OwnRequest { id: id.clone() });
-    let foreign = Principal::new("ws_other", "owner:x");
-    let unknown = approvals.answer(&foreign, &id, true, 20).unwrap_err();
+    let unknown = approvals
+        .answer(&person("ws_other", "owner:x"), &id, true, 20)
+        .unwrap_err();
     assert_eq!(
         unknown,
         AnswerError::Decide(DecideError::Unknown { id: id.clone() })
     );
-    let owner = Principal::new("ws_1", "owner:o");
-    let done = approvals.answer(&owner, &id, false, 20).unwrap();
+    let done = approvals
+        .answer(&person("ws_1", "owner:o"), &id, false, 20)
+        .unwrap();
     assert_eq!(done.state, ApprovalState::Denied);
     assert_eq!(approvals.decisions()[0].by.as_deref(), Some("owner:o"));
+}
+
+#[test]
+fn only_a_person_answers_whatever_the_actor_is_called() {
+    use meldframe_approvals::AnswerError;
+    use meldframe_host::Principal;
+    let (room, mut approvals) = (room(), Approvals::new(TTL));
+    let id = ask(&mut approvals, &room, "k1", "f", 10);
+    for actor in ["agent:b", "owner:o", "person:per_abc"] {
+        let agent = Principal::new("ws_1", actor);
+        let err = approvals.answer(&agent, &id, true, 20).unwrap_err();
+        assert_eq!(err, AnswerError::NotPerson, "{actor}");
+    }
+    // The requesting agent is no exception, and nothing was decided.
+    let own = approvals.answer(&who(), &id, true, 20).unwrap_err();
+    assert_eq!(own, AnswerError::NotPerson);
+    assert_eq!(approvals.pending("ws_1").len(), 1);
+    assert!(approvals.decisions().is_empty());
 }

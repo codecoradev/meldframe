@@ -1017,6 +1017,7 @@ dependencies = [
  "meldframe-text",
  "meldframe-ui-rune",
  "rune",
+ "rune-kit",
  "serde_json",
 ]
 

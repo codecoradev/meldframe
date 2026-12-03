@@ -23,9 +23,10 @@ mod refusal;
 mod room;
 mod store;
 
-pub use client::{AcceptedKinds, ClientKind};
+pub use client::AcceptedKinds;
 pub use client_version::{ClientVersion, MinVersions, VersionRefusal};
-pub use gate::{Admission, Gate, NodeFacts, Permit, Principal, Report};
+pub use gate::{Admission, Gate, NodeFacts, Permit, Report};
+pub use meldframe_principal::{ClientKind, Principal};
 pub use op::Op;
 pub use refusal::Refusal;
 pub use room::{Accepted, REPLAY_PAGE, Room, RoomError, SnapshotWarning, touches};
