@@ -34,6 +34,8 @@ pub struct Shown {
     pub events: Vec<Event>,
     /// How many times the person pressed Choose a file in the Import variables dialog.
     pub chose_file: usize,
+    /// Whether the host draws no Export variables dialog (`Host::without_export`).
+    pub no_export: bool,
     /// The ticket of the latest press on Choose a file: what a host keeps until its chooser answers.
     pub ticket: Option<variables_ui_rune::Ticket>,
 }
@@ -62,6 +64,11 @@ fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
             }
         },
     );
+    let host = if s.no_export {
+        host.without_export()
+    } else {
+        host
+    };
     // The card the panel is in: the colour its fields are drawn against, and its padding.
     let mut layer = Vec::new();
     let view = View {
@@ -177,6 +184,7 @@ pub fn window_with(file: Vec<Node>, commands: Vec<Command>, select: &[&str], the
         sent: Vec::new(),
         events: Vec::new(),
         chose_file: 0,
+        no_export: false,
         ticket: None,
     };
     let mut rt = Runtime::new(

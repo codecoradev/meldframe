@@ -1,0 +1,1921 @@
+[
+  {
+    "fill": "#1e1e21ff",
+    "focusable": false,
+    "key": "export-dialog",
+    "label": "Export Page",
+    "opacity": 1.0,
+    "parent": 325,
+    "path": "kit-root/export-layer/export-dialog",
+    "radius": 12.0,
+    "rect": [
+      480.0,
+      947.0,
+      480.0,
+      706.0
+    ],
+    "role": "dialog",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "header",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 326,
+    "path": "kit-root/export-layer/export-dialog/header",
+    "radius": 0.0,
+    "rect": [
+      480.0,
+      947.0,
+      480.0,
+      99.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 327,
+    "path": "kit-root/export-layer/export-dialog/header/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      963.0,
+      430.0,
+      67.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 328,
+    "path": "kit-root/export-layer/export-dialog/header/#0/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      963.0,
+      430.0,
+      23.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Export Page"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 328,
+    "path": "kit-root/export-layer/export-dialog/header/#0/#1",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      990.0,
+      430.0,
+      40.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Export the frame Page as HTML or as a PNG image. Your file is not changed."
+  },
+  {
+    "fill": "#00000000",
+    "focusable": true,
+    "key": "close",
+    "label": "Close",
+    "opacity": 1.0,
+    "parent": 327,
+    "path": "kit-root/export-layer/export-dialog/header/close",
+    "radius": 8.0,
+    "rect": [
+      926.0,
+      961.0,
+      20.0,
+      20.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "icon",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 331,
+    "path": "kit-root/export-layer/export-dialog/header/close/icon",
+    "radius": 0.0,
+    "rect": [
+      928.0,
+      963.0,
+      16.0,
+      16.0
+    ],
+    "role": "icon",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "body",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 326,
+    "path": "kit-root/export-layer/export-dialog/body",
+    "radius": 0.0,
+    "rect": [
+      480.0,
+      1046.0,
+      480.0,
+      607.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 333,
+    "path": "kit-root/export-layer/export-dialog/body/#0",
+    "radius": 0.0,
+    "rect": [
+      480.0,
+      1046.0,
+      480.0,
+      607.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "export-tabs",
+    "label": "Export format",
+    "opacity": 1.0,
+    "parent": 334,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-tabs",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1062.0,
+      448.0,
+      28.0
+    ],
+    "role": "tablist",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#2a2a2eff",
+    "focusable": true,
+    "key": "tab-html",
+    "label": "HTML + Tailwind",
+    "opacity": 1.0,
+    "parent": 335,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-tabs/tab-html",
+    "radius": 8.0,
+    "rect": [
+      496.0,
+      1062.0,
+      121.11,
+      28.0
+    ],
+    "role": "tab",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 336,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-tabs/tab-html/label",
+    "radius": 0.0,
+    "rect": [
+      508.0,
+      1067.5,
+      97.11,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "HTML + Tailwind"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": true,
+    "key": "tab-png",
+    "label": "PNG",
+    "opacity": 1.0,
+    "parent": 335,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-tabs/tab-png",
+    "radius": 8.0,
+    "rect": [
+      621.11,
+      1062.0,
+      49.75,
+      28.0
+    ],
+    "role": "tab",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 338,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-tabs/tab-png/label",
+    "radius": 0.0,
+    "rect": [
+      633.11,
+      1067.5,
+      25.75,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "PNG"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "export-body",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 334,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1102.0,
+      448.0,
+      400.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "export-html-tab",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 340,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1102.0,
+      448.0,
+      521.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#26262aff",
+    "focusable": false,
+    "key": "export-style",
+    "label": "Style",
+    "opacity": 1.0,
+    "parent": 341,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-style",
+    "radius": 8.0,
+    "rect": [
+      496.0,
+      1102.0,
+      448.0,
+      36.0
+    ],
+    "role": "radiogroup",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#3a3a40ff",
+    "focusable": true,
+    "key": "export-style-tailwind",
+    "label": "Tailwind",
+    "opacity": 1.0,
+    "parent": 342,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-style/export-style-tailwind",
+    "radius": 6.0,
+    "rect": [
+      500.0,
+      1106.0,
+      220.0,
+      28.0
+    ],
+    "role": "radio",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 343,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-style/export-style-tailwind/label",
+    "radius": 0.0,
+    "rect": [
+      585.88,
+      1111.5,
+      48.27,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Tailwind"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": true,
+    "key": "export-style-css",
+    "label": "Plain CSS",
+    "opacity": 1.0,
+    "parent": 342,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-style/export-style-css",
+    "radius": 6.0,
+    "rect": [
+      720.0,
+      1106.0,
+      220.0,
+      28.0
+    ],
+    "role": "radio",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 345,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-style/export-style-css/label",
+    "radius": 0.0,
+    "rect": [
+      802.36,
+      1111.5,
+      55.3,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Plain CSS"
+  },
+  {
+    "fill": "#26262aff",
+    "focusable": false,
+    "key": "export-file",
+    "label": "File",
+    "opacity": 1.0,
+    "parent": 341,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-file",
+    "radius": 8.0,
+    "rect": [
+      496.0,
+      1150.0,
+      448.0,
+      36.0
+    ],
+    "role": "radiogroup",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#3a3a40ff",
+    "focusable": true,
+    "key": "export-file-html",
+    "label": "HTML",
+    "opacity": 1.0,
+    "parent": 347,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-file/export-file-html",
+    "radius": 6.0,
+    "rect": [
+      500.0,
+      1154.0,
+      220.0,
+      28.0
+    ],
+    "role": "radio",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 348,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-file/export-file-html/label",
+    "radius": 0.0,
+    "rect": [
+      592.64,
+      1159.5,
+      34.73,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "HTML"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": true,
+    "key": "export-file-css",
+    "label": "meldframe.css",
+    "opacity": 1.0,
+    "parent": 347,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-file/export-file-css",
+    "radius": 6.0,
+    "rect": [
+      720.0,
+      1154.0,
+      220.0,
+      28.0
+    ],
+    "role": "radio",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 350,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-file/export-file-css/label",
+    "radius": 0.0,
+    "rect": [
+      787.34,
+      1159.5,
+      85.31,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "meldframe.css"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "export-size",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 341,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-size",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1198.0,
+      448.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "1.1 KiB"
+  },
+  {
+    "fill": "#1b1b1eff",
+    "focusable": true,
+    "key": "export-code",
+    "label": "Page.html preview",
+    "opacity": 1.0,
+    "parent": 341,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code",
+    "radius": 8.0,
+    "rect": [
+      496.0,
+      1227.0,
+      448.0,
+      288.0
+    ],
+    "role": "region",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 353,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1235.0,
+      1318.0,
+      323.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1235.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 355,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#0/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1235.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "1"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 355,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#0/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1235.0,
+      109.8,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "<!doctype html>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#1",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1252.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 358,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#1/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1252.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "2"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 358,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#1/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1252.0,
+      116.83,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "<html lang=\"en\">"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#2",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1269.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 361,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#2/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1269.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "3"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 361,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#2/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1269.0,
+      60.19,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "<head>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#3",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1286.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 364,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#3/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1286.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "4"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 364,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#3/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1286.0,
+      152.84,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "<meta charset=\"utf-8\">"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#4",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1303.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 367,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#4/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1303.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "5"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 367,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#4/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1303.0,
+      426.94,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#5",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1320.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 370,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#5/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1320.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "6"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 370,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#5/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1320.0,
+      122.17,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "<title>Page</title>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#6",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1337.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 373,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#6/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1337.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "7"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 373,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#6/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1337.0,
+      275.92,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "<link rel=\"stylesheet\" href=\"meldframe.css\">"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#7",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1354.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 376,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#7/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1354.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "8"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 376,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#7/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1354.0,
+      64.5,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "</head>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#8",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1371.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 379,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#8/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1371.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "9"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 379,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#8/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1371.0,
+      60.58,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "<body>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#9",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1388.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 382,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#9/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1388.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "10"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 382,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#9/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1388.0,
+      824.22,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "    <div data-node=\"root\" data-name=\"Page\" class=\"absolute left-[0px] top-[0px] w-[800px] h-[560px] overflow-hidden bg-[color:#3f3f46]\">"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#10",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1405.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 385,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#10/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1405.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "11"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 385,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#10/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1405.0,
+      763.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "      <div data-node=\"r1\" data-name=\"Box\" class=\"absolute left-[10.5px] top-[20px] w-[100px] h-[50px] bg-[color:#3f3f46]\"></div>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#11",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1422.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 388,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#11/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1422.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "12"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 388,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#11/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1422.0,
+      770.83,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "      <div data-node=\"r2\" data-name=\"Twin\" class=\"absolute left-[200px] top-[20px] w-[100px] h-[50px] bg-[color:#3f3f46]\"></div>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#12",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1439.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 391,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#12/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1439.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "13"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 391,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#12/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1439.0,
+      1149.8,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "      <div data-node=\"row\" data-name=\"Row\" class=\"absolute left-[0px] top-[100px] w-[300px] h-[120px] flex flex-row gap-[8px] p-[4px] items-start justify-start overflow-hidden bg-[color:#3f3f46]\">"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#13",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1456.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 394,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#13/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1456.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "14"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 394,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#13/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1456.0,
+      633.11,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "        <div data-node=\"kid\" data-name=\"Kid\" class=\"w-[40px] h-[40px] shrink-0 bg-[color:#3f3f46]\"></div>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#14",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1473.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 397,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#14/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1473.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "15"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 397,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#14/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1473.0,
+      73.45,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "      </div>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#15",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1490.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 400,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#15/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1490.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "16"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 400,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#15/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1490.0,
+      1270.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "      <p data-node=\"t1\" data-name=\"Title\" class=\"absolute left-[400px] top-[10px] w-[100px] h-[30px] text-[length:16px] font-[400] leading-[20px] whitespace-pre-wrap [word-break:keep-all] text-[color:#3f3f46]\">Hi</p>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#16",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1507.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 403,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#16/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1507.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "17"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 403,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#16/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1507.0,
+      66.7,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "    </div>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#17",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1524.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 406,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#17/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1524.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "18"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 406,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#17/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1524.0,
+      64.91,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "</body>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 354,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#18",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1541.0,
+      1318.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 409,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#18/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1541.0,
+      48.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "19"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 409,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-code/#0/#18/#1",
+    "radius": 0.0,
+    "rect": [
+      544.0,
+      1541.0,
+      60.66,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "</html>"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "export-note",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 341,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-body/export-html-tab/export-note",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1527.0,
+      448.0,
+      96.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "The HTML uses the Inter font file inter.woff2 beside it, and links meldframe.css, the input of the Tailwind v4 compiler. Text sizes are measured with the font the canvas draws, so they are the sizes the canvas lays text out with. The exported page is laid out by the browser that opens it: a text with a tab, a link or CJK characters can break differently there (Warnings names the ones it detects), and any text can if the Inter file is missing."
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "export-footer",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 334,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1514.0,
+      448.0,
+      123.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#2b2118ff",
+    "focusable": false,
+    "key": "export-review",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 413,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-review",
+    "radius": 8.0,
+    "rect": [
+      496.0,
+      1514.0,
+      448.0,
+      67.0
+    ],
+    "role": "status",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#fb923cff",
+    "focusable": false,
+    "key": "dot",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 414,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-review/dot",
+    "radius": 999.0,
+    "rect": [
+      508.0,
+      1543.5,
+      8.0,
+      8.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "text",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 414,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-review/text",
+    "radius": 0.0,
+    "rect": [
+      528.0,
+      1522.0,
+      326.84,
+      51.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "It is not known whether agent work is waiting for a review: the list of batches has not loaded. Export anyway or review first."
+  },
+  {
+    "fill": "#2e2e34ff",
+    "focusable": true,
+    "key": "export-review-open",
+    "label": "Review",
+    "opacity": 1.0,
+    "parent": 414,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-review/export-review-open",
+    "radius": 8.0,
+    "rect": [
+      866.84,
+      1533.5,
+      65.16,
+      28.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 417,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-review/export-review-open/label",
+    "radius": 0.0,
+    "rect": [
+      878.84,
+      1539.0,
+      41.16,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Review"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "export-said",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 413,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/export-said",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1593.0,
+      448.0,
+      0.0
+    ],
+    "role": "status",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 413,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1605.0,
+      448.0,
+      32.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#2e2e34ff",
+    "focusable": true,
+    "key": "export-close",
+    "label": "Close",
+    "opacity": 1.0,
+    "parent": 420,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-close",
+    "radius": 8.0,
+    "rect": [
+      729.38,
+      1605.0,
+      64.59,
+      32.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 421,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-close/label",
+    "radius": 0.0,
+    "rect": [
+      745.38,
+      1612.5,
+      32.59,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Close"
+  },
+  {
+    "fill": "#2e2e34ff",
+    "focusable": true,
+    "key": "export-copy",
+    "label": "Copy",
+    "opacity": 1.0,
+    "parent": 420,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-copy",
+    "radius": 8.0,
+    "rect": [
+      801.97,
+      1605.0,
+      62.14,
+      32.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 423,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-copy/label",
+    "radius": 0.0,
+    "rect": [
+      817.97,
+      1612.5,
+      30.14,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Copy"
+  },
+  {
+    "fill": "#2563ebff",
+    "focusable": true,
+    "key": "export-save",
+    "label": "Save…",
+    "opacity": 1.0,
+    "parent": 420,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-save",
+    "radius": 8.0,
+    "rect": [
+      872.11,
+      1605.0,
+      71.89,
+      32.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 425,
+    "path": "kit-root/export-layer/export-dialog/body/#0/export-footer/#2/export-save/label",
+    "radius": 0.0,
+    "rect": [
+      888.11,
+      1612.5,
+      39.89,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Save…"
+  }
+]

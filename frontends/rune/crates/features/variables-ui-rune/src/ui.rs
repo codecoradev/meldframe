@@ -37,6 +37,8 @@ pub(crate) type Send<S> = Rc<dyn Fn(&mut S, Out)>;
 pub struct Host<S> {
     pub(crate) ui: Access<S>,
     pub(crate) send: Send<S>,
+    /// Whether the Export variables button can be pressed (see [`Host::without_export`]).
+    pub(crate) export: bool,
 }
 
 impl<S: 'static> Host<S> {
@@ -47,7 +49,17 @@ impl<S: 'static> Host<S> {
         Host {
             ui: Rc::new(ui),
             send: Rc::new(send),
+            export: true,
         }
+    }
+
+    /// For a host that draws no Export variables dialog: the button is drawn disabled, so it is not a button that does nothing. The
+    /// app layer holds an open Export variables dialog as a dialog (the plain keys and the palette are shut), so a host with no view
+    /// for it must not be able to open it.
+    #[must_use]
+    pub fn without_export(mut self) -> Self {
+        self.export = false;
+        self
     }
 }
 

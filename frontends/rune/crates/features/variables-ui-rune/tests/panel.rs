@@ -100,3 +100,25 @@ fn the_search_is_a_dense_field_named_for_what_it_does_with_its_words_as_the_plac
     assert_eq!(drawn, 0);
     assert_eq!(must(&rt, "var-search").rect[3], size::CONTROL_MD);
 }
+
+#[test]
+fn the_export_button_is_disabled_for_a_host_with_no_dialog_for_it_and_a_press_sends_nothing() {
+    let mut rt = window(Theme::Dark);
+    for key in ["var-manage", "var-import", "var-export"] {
+        assert!(must(&rt, key).focusable, "{key} can be pressed by default");
+    }
+    rt.update(|s, _| s.no_export = true);
+    settle(&mut rt);
+    assert!(
+        !must(&rt, "var-export").focusable,
+        "Export variables is disabled"
+    );
+    for key in ["var-manage", "var-import"] {
+        assert!(must(&rt, key).focusable, "{key} still can be pressed");
+    }
+    assert_eq!(a11y(&rt, "var-export")["name"], "Export variables");
+    let before = rt.state.sent.len();
+    click(&mut rt, "var-export");
+    assert_eq!(rt.state.sent.len(), before, "a press sends nothing");
+    assert!(rt.state.app.state().variables_io.export.is_none());
+}

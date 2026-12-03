@@ -27,6 +27,16 @@ fn button<S: 'static>(
         .build(kit)
 }
 
+/// The Export variables button: disabled when the host has no dialog to show for it.
+fn export_button<S: 'static>(kit: &Kit, host: &Host<S>) -> El {
+    let send = host.send.clone();
+    Button::new("var-export", "Export variables")
+        .size(Size::Small)
+        .disabled(!host.export)
+        .on_press(move |s: &mut S| send(s, Out::Action(Action::OpenVariablesExport {})))
+        .build(kit)
+}
+
 /// The search field.
 fn search<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi, p: &VariablesPanel) -> El {
     let change: Rc<dyn Fn(String) -> Action> = Rc::new(|query| Action::SetVariablesQuery { query });
@@ -96,13 +106,7 @@ pub fn variables_panel<S: 'static>(kit: &Kit, host: &Host<S>, ui: &PanelUi, view
                     "Import variables",
                     Action::OpenVariablesImport {},
                 ))
-                .child(button(
-                    kit,
-                    host,
-                    "var-export",
-                    "Export variables",
-                    Action::OpenVariablesExport {},
-                )),
+                .child(export_button(kit, host)),
         );
     for m in crate::modes::switches(kit, host, p, &ink) {
         out = out.child(m);

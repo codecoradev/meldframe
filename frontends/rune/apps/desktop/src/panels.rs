@@ -1,22 +1,24 @@
-//! The Design side of the right card: the Variables section and the Properties panel, and the dialogs they open (E8.3.3).
+//! The Design side of the right card: the Variables section, the Properties panel and the Export section, and the dialogs they open
+//! (E8.3.3).
 //!
 //! The order is the web copy's (`apps/web/src/Editor.svelte`): the Variables section, folded by its own button (`Action::TogglePanel`),
-//! then the Properties panel; the Export section comes after them in the web and is not drawn here yet (the Activity tab is
-//! `activity`). Each panel is a feature-ui crate that holds no state and no rule (U2): it draws `AppState` and sends what a person
-//! does. The shell keeps what the crates ask the host to keep, one view state for each panel (the text of its fields, the lanes of the
-//! Activity panel), brings them in step after every dispatch (`State::settle` calls [`PanelsUi::sync`]), and turns a request into an
-//! action for the app layer.
+//! then the Properties panel, then the Export section (`export`; the Activity tab is `activity`). Each panel is a feature-ui crate
+//! that holds no state and no rule (U2): it draws `AppState` and sends what a person does. The shell keeps what the crates ask the host
+//! to keep, one view state for each panel (the text of its fields, the lanes of the Activity panel, the tab of the Export dialog),
+//! brings them in step after every dispatch (`State::settle` calls [`PanelsUi::sync`]), and turns a request into an action for the
+//! app layer.
 //!
 //! The dialogs and the pickers are mounted in the layer above the page whatever the card is doing: the manage view and Import variables
-//! are the app layer's state (`manage.open`, `variables_io`), and so is the question of the Activity panel (`confirm`); they stay when
-//! the right card folds or the tab changes while one is open (a tab change closes the question: the app layer's rule). The weight menu
-//! and the bind picker are drawn by the Properties panel and so go with it.
+//! are the app layer's state (`manage.open`, `variables_io`), the Export dialog is (`export.dialog`), and so is the question of the
+//! Activity panel (`confirm`); they stay when the right card folds or the tab changes while one is open (a tab change closes the
+//! question: the app layer's rule). The weight menu and the bind picker are drawn by the Properties panel and so go with it.
 //!
 //! Not done here: a file read for Import variables (`Out::ChooseImportFile`: `meldframe-io-core` has no trait for a file to read and no
-//! os adapter exists, so the button does nothing visible), and the Export variables dialog, which no crate draws yet (its button opens
-//! the app layer's state and nothing is shown).
+//! os adapter exists, so the button does nothing visible), and the Export variables dialog, which no crate draws yet. Its button is
+//! drawn disabled (`Host::without_export`): an open Export variables dialog that nothing draws holds the plain keys
+//! (`App::dialog_open`), stops the palette and cannot be closed by anything on screen, so the shell must not be able to open it.
 
-use crate::{State, activity};
+use crate::{State, activity, export};
 use meldframe_app::{Action, AppState, Event, Panel, Picker, Properties, RightTab};
 use meldframe_ui_rune::bound::space;
 use meldframe_ui_rune::controls::{Button, Kit, Size};
@@ -38,6 +40,7 @@ pub(crate) struct PanelsUi {
     properties: properties::PanelUi,
     variables: variables::PanelUi,
     pub(crate) activity: activity_ui_rune::PanelUi,
+    pub(crate) export: export_ui_rune::ExportUi,
     /// What the Properties panel was last synced with, none while its body is not drawn.
     last: Option<Synced>,
     /// How many syncs each panel really ran, for the tests (`State::panel_syncs`).
@@ -62,6 +65,8 @@ impl PanelsUi {
     /// panel of at most 200 variables) and the import dialog's keeps flags that follow the app layer's state and its own edits, so the
     /// same state is not a promise of the same flags.
     pub(crate) fn sync(&mut self, app: &AppState) {
+        // The Export dialog's view starts again whenever the dialog closes or moves to another frame, whoever dispatched it.
+        self.export.sync(app.export.dialog.as_ref());
         self.variables.sync(app);
         self.runs.1 += 1;
         if !design_shown(app) {
@@ -120,6 +125,8 @@ fn variables_host() -> variables::Host<State> {
             variables::Out::ChooseImportFile(_) => {}
         },
     )
+    // The Export variables dialog has no view yet, and an open one that nothing draws would hold the keys: its button is disabled.
+    .without_export()
 }
 
 /// The Variables section: a button with its name that folds it, and the panel while it is open.
@@ -155,8 +162,8 @@ fn variables_section(state: &State, k: &Kit) -> El {
     }
 }
 
-/// The body of the Design side: the Variables section and the Properties panel. The menu and the picker the Properties panel opens are
-/// left in `layer`.
+/// The body of the Design side: the Variables section, the Properties panel and, for a selected frame, the Export section. The menu and
+/// the picker the Properties panel opens are left in `layer`.
 pub(crate) fn design(state: &State, k: &Kit, layer: &mut Vec<El>) -> El {
     let properties = properties::properties_panel(
         k,
@@ -165,17 +172,23 @@ pub(crate) fn design(state: &State, k: &Kit, layer: &mut Vec<El>) -> El {
         properties::View::of(state.app.state()),
         layer,
     );
-    col()
+    let design = col()
         .key("design-panel")
         .w_full()
         .child(variables_section(state, k))
-        .child(properties)
+        .child(properties);
+    match export::section_of(state) {
+        Some(section) => design.child(section),
+        None => design,
+    }
 }
 
-/// The dialogs of the Variables section, in `layer` while the app layer says each is open, whether the card shows or not.
+/// The dialogs of the Variables section and the Export dialog, in `layer` while the app layer says each is open, whether the card
+/// shows or not.
 pub(crate) fn dialogs(state: &State, k: &Kit, layer: &mut Vec<El>) {
     let host = variables_host();
     let view = variables::View::of(state.app.state());
     variables::manage_dialog(k, &host, &state.panels.variables, view, layer);
     variables::import_dialog(k, &host, &state.panels.variables, view, layer);
+    export::dialog_of(state, layer);
 }

@@ -1598,7 +1598,7 @@
     },
     {
       "fill": "#2e2e34ff",
-      "focusable": true,
+      "focusable": false,
       "key": "var-export",
       "label": "Export variables",
       "opacity": 1.0,
