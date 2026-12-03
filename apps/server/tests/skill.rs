@@ -69,8 +69,8 @@ fn every_tool_and_code_the_skill_names_exists() {
             );
         }
     }
-    // Every tool of the catalogue is explained, so a new tool with no skill text fails here.
-    assert!(!known.is_empty(), "the catalogue lists tools");
+    // Every tool of `docs/mcp-tools.json` is explained, so a new tool with no skill text fails here.
+    assert!(!known.is_empty(), "`docs/mcp-tools.json` lists tools");
     for t in &known {
         assert!(
             SKILL.contains(&format!("`{t}`")),
