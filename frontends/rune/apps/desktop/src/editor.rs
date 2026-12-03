@@ -6,10 +6,10 @@
 //! the bar. [`Root::Editor`] is what `meldframe-snap` opens with `"root": "editor"` in a state file, and what the shells adopt
 //! in the next slice. The layout is `editor-layout-rune`, the Layers panel is `layers-ui-rune`; this file composes them with the
 //! canvas and the other panels (a `ui` crate imports no feature crate, so the composition is the shell's) and words the
-//! connection. The Design side of the right card is the Variables section and the Properties panel (`panels`), the Activity tab is the
-//! Activity panel (`activity`), and the page is rooted with `controls::mount` as the bar's is, with the dialogs (the Variables
-//! section's, the question of the Activity panel) and the card of the palette or the shortcut sheet above it. The Export section is
-//! not drawn yet.
+//! connection. The Design side of the right card is the Variables section, the Properties panel and the Export section (`panels`,
+//! `export`), the Activity tab is the Activity panel (`activity`), and the page is rooted with `controls::mount` as the bar's is, with
+//! the dialogs (the Variables section's, the Export dialog, the question of the Activity panel) and the card of the palette or the
+//! shortcut sheet above it.
 
 use crate::state::{connection_words, status_words};
 use crate::{State, activity, canvas, overlay, panels, spec_with};

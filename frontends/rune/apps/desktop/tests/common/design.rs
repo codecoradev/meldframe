@@ -68,10 +68,23 @@ pub fn window(select: &[&str]) -> Rt {
     window_on(select, false)
 }
 
+/// Taller still: the Export section is under the Properties panel of a frame, which is under the Variables section, and the card
+/// scrolls in a real window, so a test that presses its buttons gives the card the room instead of scrolling it.
+pub const TALL: (f32, f32) = (1440.0, 2600.0);
+
+/// [`window`] tall enough for the Export section.
+pub fn window_tall(select: &[&str]) -> Rt {
+    window_sized(select, false, TALL)
+}
+
 /// [`window`] on a Mac (Command is the primary modifier) or elsewhere (Control is).
 pub fn window_on(select: &[&str], mac: bool) -> Rt {
+    window_sized(select, mac, WINDOW)
+}
+
+fn window_sized(select: &[&str], mac: bool, size: (f32, f32)) -> Rt {
     let ids: Vec<String> = select.iter().map(|s| (*s).to_owned()).collect();
-    let mut rt = headless::runtime_of(Root::Editor, WINDOW, move || {
+    let mut rt = headless::runtime_of(Root::Editor, size, move || {
         let mut s = state(ids.clone());
         s.set_mac(mac);
         s
@@ -305,4 +318,13 @@ pub fn golden_subtree(name: &str, key: &str, make: impl Fn() -> Rt) {
     let first = subtree_text(&make(), key);
     assert_eq!(first, subtree_text(&make(), key), "{name} is not stable");
     super::golden(name, first.as_bytes());
+}
+
+/// The text of the element keyed `text` below the element keyed `key` (a region that holds a line only while it has one).
+pub fn text_under(rt: &Rt, key: &str) -> Option<String> {
+    let root = element(rt, key)?.path;
+    rt.elements()
+        .into_iter()
+        .find(|e| e.key.as_deref() == Some("text") && e.path.starts_with(&format!("{root}/")))
+        .and_then(|e| e.text)
 }

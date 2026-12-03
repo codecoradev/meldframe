@@ -254,16 +254,26 @@ fn the_dialogs_stay_when_the_card_folds_or_the_tab_changes() {
 }
 
 #[test]
-fn export_variables_reaches_the_app_layer_and_no_dialog_is_drawn_for_it_yet() {
-    let mut rt = window(&[]);
+fn the_export_variables_button_is_disabled_because_no_view_draws_its_dialog() {
+    let mut rt = window(&["row"]);
     assert!(rt.state.app().state().variables_io.export.is_none());
+    // Known gap (E8.3.5): no crate draws the dialog. An open one that nothing draws would hold the plain keys (`App::dialog_open`),
+    // stop the palette and have nothing on screen to close it, so the button is drawn disabled: it keeps its name and role, and
+    // the keyboard does not reach it.
+    let button = must(&rt, "var-export");
+    assert!(!button.focusable, "disabled");
+    assert_eq!(button.label.as_deref(), Some("Export variables"));
+    let before = rt.state.outbox().len();
     click(&mut rt, "var-export");
     assert!(
-        rt.state.app().state().variables_io.export.is_some(),
-        "the app layer holds the export"
+        rt.state.app().state().variables_io.export.is_none(),
+        "the app layer was not asked"
     );
-    // Known gap (E8.3.5): no crate draws the dialog, so the press changes nothing the person can see.
+    assert_eq!(rt.state.outbox().len(), before);
     assert!(element(&rt, "export").is_none());
+    // The editor still answers: Delete takes the selected frame out of the file.
+    press(&mut rt, Key::Delete);
+    assert!(rt.state.app().nodes().iter().all(|n| n.id != "row"));
 }
 
 /// Tab until a button inside the dialog keyed `dialog` has the focus (the dialog traps it), and say which.

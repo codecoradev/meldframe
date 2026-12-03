@@ -1,0 +1,382 @@
+[
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "export-section",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 72,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section",
+    "radius": 0.0,
+    "rect": [
+      1140.0,
+      1597.0,
+      288.0,
+      205.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "export-heading",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 282,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-heading",
+    "radius": 0.0,
+    "rect": [
+      1140.0,
+      1597.0,
+      288.0,
+      33.0
+    ],
+    "role": "heading",
+    "scale": 1.0,
+    "text": "Export"
+  },
+  {
+    "fill": "#26262aff",
+    "focusable": false,
+    "key": "export-scale",
+    "label": "PNG scale",
+    "opacity": 1.0,
+    "parent": 282,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-scale",
+    "radius": 8.0,
+    "rect": [
+      1140.0,
+      1638.0,
+      288.0,
+      36.0
+    ],
+    "role": "radiogroup",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": true,
+    "key": "export-scale-0.5",
+    "label": "0.5x",
+    "opacity": 1.0,
+    "parent": 284,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-scale/export-scale-0.5",
+    "radius": 6.0,
+    "rect": [
+      1144.0,
+      1642.0,
+      56.0,
+      28.0
+    ],
+    "role": "radio",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 285,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-scale/export-scale-0.5/label",
+    "radius": 0.0,
+    "rect": [
+      1159.58,
+      1647.5,
+      24.84,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "0.5x"
+  },
+  {
+    "fill": "#3a3a40ff",
+    "focusable": true,
+    "key": "export-scale-1",
+    "label": "1x",
+    "opacity": 1.0,
+    "parent": 284,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-scale/export-scale-1",
+    "radius": 6.0,
+    "rect": [
+      1200.0,
+      1642.0,
+      56.0,
+      28.0
+    ],
+    "role": "radio",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 287,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-scale/export-scale-1/label",
+    "radius": 0.0,
+    "rect": [
+      1222.05,
+      1647.5,
+      11.91,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "1x"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": true,
+    "key": "export-scale-2",
+    "label": "2x",
+    "opacity": 1.0,
+    "parent": 284,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-scale/export-scale-2",
+    "radius": 6.0,
+    "rect": [
+      1256.0,
+      1642.0,
+      56.0,
+      28.0
+    ],
+    "role": "radio",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 289,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-scale/export-scale-2/label",
+    "radius": 0.0,
+    "rect": [
+      1276.95,
+      1647.5,
+      14.09,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "2x"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": true,
+    "key": "export-scale-3",
+    "label": "3x",
+    "opacity": 1.0,
+    "parent": 284,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-scale/export-scale-3",
+    "radius": 6.0,
+    "rect": [
+      1312.0,
+      1642.0,
+      56.0,
+      28.0
+    ],
+    "role": "radio",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 291,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-scale/export-scale-3/label",
+    "radius": 0.0,
+    "rect": [
+      1332.89,
+      1647.5,
+      14.22,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "3x"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": true,
+    "key": "export-scale-4",
+    "label": "4x",
+    "opacity": 1.0,
+    "parent": 284,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-scale/export-scale-4",
+    "radius": 6.0,
+    "rect": [
+      1368.0,
+      1642.0,
+      56.0,
+      28.0
+    ],
+    "role": "radio",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 293,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-scale/export-scale-4/label",
+    "radius": 0.0,
+    "rect": [
+      1388.72,
+      1647.5,
+      14.56,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "4x"
+  },
+  {
+    "fill": "#2563ebff",
+    "focusable": true,
+    "key": "export-png",
+    "label": "Export as PNG",
+    "opacity": 1.0,
+    "parent": 282,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-png",
+    "radius": 8.0,
+    "rect": [
+      1140.0,
+      1682.0,
+      288.0,
+      32.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 295,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-png/label",
+    "radius": 0.0,
+    "rect": [
+      1242.27,
+      1689.5,
+      83.48,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Export as PNG"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "export-plan",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 282,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-plan",
+    "radius": 0.0,
+    "rect": [
+      1140.0,
+      1722.0,
+      288.0,
+      16.0
+    ],
+    "role": "status",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "text",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 297,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-plan/text",
+    "radius": 0.0,
+    "rect": [
+      1140.0,
+      1722.0,
+      288.0,
+      16.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Page.png · 800 × 560 px"
+  },
+  {
+    "fill": "#2e2e34ff",
+    "focusable": true,
+    "key": "export-html",
+    "label": "HTML + Tailwind…",
+    "opacity": 1.0,
+    "parent": 282,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-html",
+    "radius": 8.0,
+    "rect": [
+      1140.0,
+      1746.0,
+      288.0,
+      32.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 299,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-html/label",
+    "radius": 0.0,
+    "rect": [
+      1230.38,
+      1753.5,
+      107.27,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "HTML + Tailwind…"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "export-help",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 282,
+    "path": "kit-root/editor/right-card/design-body/design-panel/export-section/export-help",
+    "radius": 0.0,
+    "rect": [
+      1140.0,
+      1786.0,
+      288.0,
+      16.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Exports the selected frame. An agent can export the same way through MCP."
+  }
+]
