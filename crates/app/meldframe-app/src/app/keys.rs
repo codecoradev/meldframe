@@ -8,7 +8,7 @@ use crate::document::text_edit::selected_text;
 use crate::effect::Effect;
 use crate::event::Event;
 use crate::keys::{Makes, decide};
-use meldframe_app_model::{Action, KeyInput, OverlayOp, PointerInput, TextEditOp};
+use meldframe_app_model::{Action, KeyFocus, KeyInput, OverlayOp, PointerInput, TextEditOp};
 
 /// When a key that made an action was the editor's.
 enum Used {
@@ -20,7 +20,14 @@ enum Used {
 
 impl App {
     /// Take a key press: decide what it makes, do it, and say it was used when it was an editor key that had something to act on.
-    pub(crate) fn key(&mut self, input: KeyInput) -> Vec<Effect> {
+    pub(crate) fn key(&mut self, mut input: KeyInput) -> Vec<Effect> {
+        // A front end can say that a control has the focus, not that the control is inside a dialog: with a dialog or an overlay open
+        // the app layer knows it, and the plain keys are then the dialog's (a card keeps them, as `KeyFocus::Region` says), so
+        // Delete, an arrow or a tool letter pressed on a button of the dialog does nothing to the selection behind it.
+        if input.focus == KeyFocus::Control && (self.dialog_open() || self.state.overlay.is_some())
+        {
+            input.focus = KeyFocus::Region;
+        }
         let Some((action, used)) = decide(&input).and_then(|makes| self.key_action(makes)) else {
             return Vec::new();
         };
