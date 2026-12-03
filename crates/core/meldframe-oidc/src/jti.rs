@@ -3,7 +3,7 @@
 //! 1 to 255 bytes of visible ASCII (`!` to `~`): no space, control, line break or hidden character, and nothing outside
 //! ASCII, so a `jti` can be used as a key and compared byte for byte without a case where two different strings look
 //! alike. Visible ASCII still holds a quote and a backslash, so a `jti` is not text to write into a log line as it is.
-//! The access token and the logout token read it by this rule.
+//! The access token and the logout token read it by this rule, and so does the replay set.
 
 use crate::Claims;
 use crate::code::text_of_code;

@@ -4,7 +4,7 @@
 use super::id::EVENT;
 use super::login::CLIENT;
 use super::*;
-use meldframe_oidc::{LogoutError as E, LogoutRules, LogoutToken};
+use meldframe_oidc::{AcceptedLogout, LogoutError as E, LogoutRules, LogoutToken, ReplaySet};
 use serde_json::{Value, json};
 
 /// The clock of the logout tests.
@@ -60,6 +60,14 @@ pub fn check_at(payload: &Value, now: u64) -> Result<LogoutToken, E> {
 
 pub fn read(payload: &Value) -> Result<LogoutToken, E> {
     check_at(payload, LOGOUT_NOW)
+}
+
+/// The logout of a good token: what a fresh replay set makes of it, which is the one place its subject and session id
+/// can be read.
+pub fn accepted(payload: &Value) -> AcceptedLogout {
+    ReplaySet::new()
+        .accept(read(payload).unwrap(), LOGOUT_NOW)
+        .unwrap()
 }
 
 /// The outcome of a payload, the token dropped.

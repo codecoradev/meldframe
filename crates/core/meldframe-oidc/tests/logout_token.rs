@@ -26,18 +26,21 @@ fn token_refused(e: V) -> Result<(), E> {
 #[test]
 fn the_good_logout_token_is_read() {
     let t = read(&logout_claims()).unwrap();
-    assert_eq!(
-        (t.subject(), t.sid(), t.jti(), t.kid()),
-        (Some("gh_subject"), Some("sid-1"), "j-logout-1", "kid-a")
-    );
+    assert_eq!((t.jti(), t.kid()), ("j-logout-1", "kid-a"));
     assert_eq!(
         (t.issued_at(), t.expires_at()),
         (LOGOUT_NOW - 10, LOGOUT_NOW + 90)
     );
+    // The subject and the session id are readable on the logout the replay set makes of the token, and nowhere else.
+    let a = accepted(&logout_claims());
+    assert_eq!(
+        (a.subject(), a.sid(), a.jti()),
+        (Some("gh_subject"), Some("sid-1"), "j-logout-1")
+    );
     // Either of `sub` and `sid` is enough, and the other is None.
-    let only_sid = read(&without("sub")).unwrap();
+    let only_sid = accepted(&without("sub"));
     assert_eq!((only_sid.subject(), only_sid.sid()), (None, Some("sid-1")));
-    let only_sub = read(&without("sid")).unwrap();
+    let only_sub = accepted(&without("sid"));
     assert_eq!(
         (only_sub.subject(), only_sub.sid()),
         (Some("gh_subject"), None)
