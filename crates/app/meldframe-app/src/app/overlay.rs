@@ -23,13 +23,19 @@ impl App {
 
     /// Whether a dialog is open: Export, Export variables, Import variables, the manage view, or the bind picker (a popover
     /// whose open state the app holds, and that a page draws as a dialog).
-    fn dialog_open(&self) -> bool {
+    pub(crate) fn dialog_open(&self) -> bool {
         let s = &self.state;
         s.export.dialog.is_some()
             || s.variables_io.export.is_some()
             || s.variables_io.import_open
             || s.manage.open
             || s.picker.is_some()
+    }
+
+    /// Whether something modal is open that holds the plain keys: a dialog (see [`App::dialog_open`]) or the question before a
+    /// revert or a restore (`confirm`), which the Activity panel draws as a dialog.
+    pub(crate) fn modal_open(&self) -> bool {
+        self.dialog_open() || self.state.confirm.is_some()
     }
 
     /// The palette is never open with a dialog: one that opens over it (from an action of another front end, or an agent; the
