@@ -132,3 +132,70 @@ How to read it: the wait from an event to the frame the app draws is short (8 to
 - **Box 1** needs the CI check to exist and to have run on a real pull request diff. The check, its rules, its tests and the two workflows exist; the workflows were never run on a runner, so the box stays open.
 - **Box 2** asks for the times to the first Rune frame and to an interactive editor, cold and warm, throttled and not, recorded next to the React client's on the same machine. The numbers above are recorded next to the legacy client (the Svelte page that `apps/web` serves by default), **not the React client**: the React web client is the frozen S1 to S11 copies of E7.3 inside the same page, behind switches (`/?react=...`), and there is no whole React page to load. The comparison the box names does not exist, so the box stays open and the owner decides whether the Svelte page, which is what a user gets, is the right comparison.
 - **Box 3** needs Chromium and WebKit and the C4 numbers on them. WebKit is not available here, the runs are software GL, and the first wheel decision is the owner's, so the box stays open.
+
+## 5. The same measurements on the editor root (3 Dec 2026)
+
+Everything above was measured on the bar (`?root=bar`: two buttons, a status line and the canvas). The editor has been the default root since #751, so a person who opens the page gets the editor. `load-times.mjs` and `wheel-and-frames.mjs` now take `--root editor|bar` (default `editor`; `--root bar` reproduces the old measurement). This section re-takes the numbers on both roots, one after the other on the same machine in one session, so that the two columns below are comparable with each other. **Nothing here decides a budget.**
+
+**Machine.** The one named at the top (4 cores, Intel Xeon at 2.30 GHz, 16 GiB, Chromium 158.0.8127.36 headless from Playwright, ANGLE over Vulkan with SwiftShader: software GL, **not a real GPU**, Node 22.23.5), 1280 by 800, load times at 2x and frames at 1x as before. The machine was shared, so the spread is in the min and max. The build is the release build of this branch on `develop` at d83643a4 (`app_bg.wasm` 14,120,103 bytes raw; 4,991,519 bytes as gzip level 9 by `size-budget.mjs`, the measure of the budget, against the recorded baseline of 4,991,747: 228 bytes smaller, and 8,481 bytes under the budget of 5,000,000. The 4,949,916 that `build.sh` prints is Python's gzip, not the budget's measure). It is larger than the build the numbers of 2 to 4 above were taken on (12.6 MB raw, 4.53 MB gzip on 30 Nov). The bar's numbers below were taken again today, and they differ a little from the old ones (the bar's unthrottled cold `interactive` median is 782 ms against 765, its 4G cold 6391 against 6541, its warm medians 774 and 786 against 877 and 1143): that is a difference between sessions on a shared machine, and its cause was not established, so the old tables above and the bar's rows below are not to be read as one series.
+
+**What is not the same measurement.** The editor and the bar differ in what the page draws, so a difference below is a difference of the roots and nothing else changed:
+
+- The bar draws two buttons, a status line and a canvas of 1280 by 760 points. The editor draws the Layers panel (a row for every node), the Properties and Variables panels, the Activity tab, the tools, the feedback layer and a canvas of 708 by 800 points, which is what its panels leave at 1280 by 800.
+- **First** is the first frame the app draws, on both. In a probe that is not committed the first clicks, up to about half a second after the first frame, did not select on either root, so the first frame appears to come before the scene has loaded; that was not checked any further. **Interactive** is the first frame with the selection overlay after clicks 100 ms apart. The same probe, also not committed, showed the click point selects the same box (50 by 40) on both roots.
+- Neither root has a server: the page reads the scene file served beside it, as in section 2. The live editor, with its socket, is `smoke-live-editor.mjs`; its load is not a load time and was not measured here.
+- The frames grid is laid out over the canvas the page has: 708 by 800 for the editor (read from its tree). The bar's grid is still laid out 1280 by 800 as before, but its canvas is 1280 by 760, so the reason for laying the grid over the canvas applies to the bar by 40 points too: the bottom 40 points of its grid (five per cent of the rows) lie outside its canvas. It was left as it was so that the bar's numbers stay the old measurement. The node density per point is therefore not the same on the two roots, and the number of nodes is.
+- The legacy client was **not** run (no build of `apps/web` exists on this machine), so there is no new ratio against it.
+
+### 5.1 Load times, Rune only, 7 runs per cell
+
+Milliseconds, min / median / max; 7 runs per cell, no failures, no page error. The transfer is the same on both roots (5,521,828 B unthrottled cold, 5,073,994 B on 4G cold, 0 B warm).
+
+| Root | Network | Cache | first | interactive |
+|---|---|---|---|---|
+| Editor | unthrottled | cold | 814 / 893 / 1564 | 999 / 1070 / 1741 |
+| Bar | unthrottled | cold | 669 / 687 / 1130 | 765 / 782 / 1239 |
+| Editor | unthrottled | warm | 591 / 610 / 645 | 754 / 765 / 802 |
+| Bar | unthrottled | warm | 658 / 684 / 711 | 746 / 774 / 804 |
+| Editor | 4G | cold | 6456 / 6502 / 6553 | 6590 / 6648 / 6690 |
+| Bar | 4G | cold | 6296 / 6316 / 6324 | 6367 / 6391 / 6405 |
+| Editor | 4G | warm | 607 / 630 / 721 | 777 / 805 / 899 |
+| Bar | 4G | warm | 661 / 701 / 736 | 741 / 786 / 835 |
+
+How the editor differs from the bar, in medians of `interactive`: 288 ms more unthrottled cold (1070 against 782, 1.37 times), 9 ms less unthrottled warm, 257 ms more on 4G cold (6648 against 6391, 1.04 times) and 19 ms more on 4G warm. On a cold start the editor is slower by about a quarter of a second, which is probably the time to build its larger tree for the first frame and to lay out its panels (not isolated); with a warm cache the two are the same within the spread. The warm `first` is earlier on the editor (610 against 684) and the cause was not looked into. The cold runs have one slow first run in each root (1564 and 1130 ms), in the max column.
+
+For the owner's reading of the proposed bar (1.5 times the legacy client's time to interactive), the arithmetic with the legacy medians of 30 Nov (section 2: 421, 316, 2390 and 549 ms), which are **from another session, not a comparison made on this day**: editor 1070 / 421 = 2.54, 765 / 316 = 2.42, 6648 / 2390 = 2.78, 805 / 549 = 1.47; bar today 782 / 421 = 1.86, 774 / 316 = 2.45, 6391 / 2390 = 2.67, 786 / 549 = 1.43. They are printed for the arithmetic and not as a result: the legacy client was not measured again.
+
+### 5.2 The first wheel and frames at rest
+
+Fresh page for each cycle, the 50 by 40 box selected first, as in 3.1; the small scene (4 nodes), no heartbeat. The same weaker run than the spike asks for (3 cycles for each of 5, 30 and 60 s for pan and 2 for zoom, where the spike asks 10 on the 5,000-node file). Latency is to the app's draw hook, not to presentation.
+
+| Gesture | Root | Cycles | First wheel (ms) | Second wheel (ms) | Defect rule (C9) |
+|---|---|---|---|---|---|
+| pan | Editor | 9 | min 9.5, median 23.2, max 32.8 | median 22.3, max 26.5 | not met |
+| pan | Bar | 9 | min 11.0, median 15.5, max 25.4 | median 10.6, max 14.8 | not met |
+| zoom | Editor | 6 | min 30.9, median 35.6, max 44.0 | median 40.0, max 74.8 | not met |
+| zoom | Bar | 6 | min 22.0, median 26.4, max 33.3 | median 27.7, max 30.6 | not met |
+
+The editor's first wheel is about 8 ms (pan) and 9 ms (zoom) slower at the median than the bar's, and its second wheel 12 ms (pan) slower and 12 ms (zoom) slower; the first wheel after rest was never slower than the second by the factor the rule asks for, on either root. The defect of anomalyco/rune#2549 was not seen on the editor either, which, as in 3.1, does not show that it is absent. At rest each cycle drew 1 frame in its window on both roots (as in 3.2). A 60 s window with no heartbeat drew 1 frame on the editor (at 347 ms into the window, 24 frames before it) and 1 on the bar (at 167 ms, 33 before); a 180 s window drew 1 on each (at 581 ms and at 1132 ms). The cause of that frame is still not known, and it is not 0, so the strict C6 line is not met on either root. The heartbeat runs of 3.2 were not repeated.
+
+### 5.3 Pan and zoom frame times
+
+Same pump as 3.3, 300 ticks per cell, no CPU throttle, over a grid of 5,000 and 20,000 nodes. Gap times in ms (the time between two calls of the draw hook); event to frame is the wait from an event to the hook.
+
+| Nodes | Gesture | Root | Gap p50 / p95 / max | Event to frame p50 / p95 | Frames drawn for 300 ticks |
+|---|---|---|---|---|---|
+| 5,000 | pan | Editor | 630.7 / 724.1 / 788.9 | 562.9 / 635.8 | 300 |
+| 5,000 | pan | Bar | 102.7 / 126.6 / 156.6 | 9.4 / 16.5 | 300 |
+| 5,000 | zoom | Editor | 634.8 / 726.8 / 1277.7 | 566.6 / 653.2 | 324 |
+| 5,000 | zoom | Bar | 96.8 / 115.0 / 142.0 | 7.6 / 11.6 | 301 |
+| 20,000 | pan | Editor | 2690.2 / 3349.2 / 3923.1 | 2404.9 / 2915.7 | 300 |
+| 20,000 | pan | Bar | 165.4 / 198.3 / 241.4 | 24.5 / 36.6 | 300 |
+| 20,000 | zoom | Editor | 2415.7 / 2884.6 / 3391.8 | 2450.4 / 2915.9 | 592 |
+| 20,000 | zoom | Bar | 164.6 / 190.5 / 204.1 | 23.9 / 35.5 | 301 |
+
+No cell is stuck, the overlay moved in every one, and there was no page error. Software GL, not a real GPU: these numbers do not say that C4 passed or failed. **What they do say: on this machine a frame of the editor over a large file costs about six times (5,000 nodes) to sixteen times (20,000 nodes) what a frame of the bar costs, and the cost is in the app before the draw hook runs** (the wait from an event to the hook is 560 ms and 2,400 ms on the editor against 8 and 24 ms on the bar; on the bar the gap is almost all a stall after the hook, as in 3.3). The editor draws more frames than ticks in two cells (324 for the 5,000-node zoom and 592 for the 20,000-node zoom, against 300 ticks; the bar's are 301 in all four): something other than the wheel drew frames during those runs, and what was not looked into.
+
+Where the editor's cost comes from, from one probe that is not committed (5,000 nodes, pan, 60 ticks, one run each, the same pump): with the Layers panel open the tree held 25,084 elements, five for each of 5,000 rows, and the gap p50 was 624 ms; with the Layers panel closed (Option+1) the tree held 78 elements and the gap p50 was 103 ms (p95 138); with the right card closed as well (Option+2) 42 elements and 100 ms (p95 117), which is the bar's 97 to 103 ms. So the Layers panel, which draws a row for every node and does not window its list, accounts for the whole difference at this size; the canvas itself costs what it cost on the bar. That is one run on software GL and says nothing about a real GPU, where the cost of the tree may weigh differently from the cost of the draw. What the owner might weigh (not decided here): a Layers list that draws only the rows in view would be the change that answers it; `docs/epics.md` E8.3.3 is where the layout lives.
+
+**Not run:** the 4x CPU throttle runs of 3.3 on the editor, the heartbeat runs of 3.2, the first wheel on the 5,000-node file (the spike's condition), the legacy client, a real GPU, a headed browser, WebKit and Firefox, and the editor with a live server (a load time over the socket).

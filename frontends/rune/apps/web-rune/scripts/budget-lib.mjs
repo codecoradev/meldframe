@@ -8,6 +8,26 @@ import { cpus, totalmem } from 'node:os';
 import { extname, join, normalize, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
+/**
+ * The two roots the Rune page can open: the editor (the default since #751, no query) and the bar of Move and Undo (`?root=bar`,
+ * what these scripts measured before the editor was the default). `rootOption` checks the word of `--root`; `rootUrl` is the page.
+ */
+export const ROOT_QUERIES = { editor: '', bar: '?root=bar' };
+export function rootOption(value) {
+    if (!Object.hasOwn(ROOT_QUERIES, value)) throw new Error(`--root is ${Object.keys(ROOT_QUERIES).join(' or ')}, not ${value}`);
+    return value;
+}
+/** `rootOption` for a command line: a bad word is a message on the error stream and exit code 2, not a stack trace. */
+export function rootOrExit(value) {
+    try {
+        return rootOption(value);
+    } catch (e) {
+        console.error(e.message);
+        process.exit(2);
+    }
+}
+export const rootUrl = (base, root) => `${base}/${ROOT_QUERIES[rootOption(root)]}`;
+
 /** Count, minimum, median and maximum of a list of numbers; the median of an even count is the mean of the two in the middle. */
 export function summarize(values) {
     const v = values.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
