@@ -50,6 +50,25 @@ pub fn key<S>(rt: &mut Runtime<S>, key: rune::Key) {
     settle(rt);
 }
 
+pub fn focused<S>(rt: &Runtime<S>) -> Option<String> {
+    rt.elements()
+        .into_iter()
+        .find(|e| e.focused)
+        .and_then(|e| e.key)
+}
+
+/// Tab until the control keyed `to` has the focus.
+#[track_caller]
+pub fn tab_to<S>(rt: &mut Runtime<S>, to: &str) {
+    for _ in 0..40 {
+        key(rt, rune::Key::Tab);
+        if focused(rt).as_deref() == Some(to) {
+            return;
+        }
+    }
+    panic!("Tab never reached {to}: {:?}", focused(rt));
+}
+
 /// The accessibility node keyed `key`, as JSON.
 pub fn node<S>(rt: &Runtime<S>, key: &str) -> serde_json::Value {
     fn find(v: &serde_json::Value, key: &str) -> Option<serde_json::Value> {
@@ -85,4 +104,14 @@ pub fn golden<S>(name: &str, rt: &Runtime<S>) {
         want == text,
         "{name} differs from its golden; MELDFRAME_UPDATE_GOLDEN=1 writes it, and the diff says what changed"
     );
+}
+
+/// Every text, label and description of the window and of its accessibility tree, to ask whether a character is anywhere in them.
+pub fn all_text<S>(rt: &Runtime<S>) -> Vec<String> {
+    let mut out = Vec::new();
+    for e in rt.elements() {
+        out.extend([e.text, e.label, e.description].into_iter().flatten());
+    }
+    out.push(rt.accessibility_json().to_string());
+    out
 }

@@ -26,6 +26,19 @@
               {
                 "bounds": [
                   0.0,
+                  704.0,
+                  1280.0,
+                  0.0
+                ],
+                "key": "toast-region",
+                "role": "status",
+                "states": [
+                  "live-polite"
+                ]
+              },
+              {
+                "bounds": [
+                  0.0,
                   16.0,
                   1280.0,
                   0.0
@@ -158,6 +171,28 @@
       "focusable": false,
       "inert": false,
       "ink": null,
+      "key": "toast-region",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/feedback/toast-region",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        704.0,
+        1280.0,
+        0.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
       "key": "banners",
       "label": null,
       "opacity": 1.0,
@@ -183,7 +218,7 @@
       "key": "banner-region-alert",
       "label": null,
       "opacity": 1.0,
-      "parent": 3,
+      "parent": 4,
       "path": "kit-root/#0/feedback/banners/banner-region-alert",
       "radius": 0.0,
       "rect": [
@@ -205,7 +240,7 @@
       "key": "banner-region-status",
       "label": null,
       "opacity": 1.0,
-      "parent": 3,
+      "parent": 4,
       "path": "kit-root/#0/feedback/banners/banner-region-status",
       "radius": 0.0,
       "rect": [
