@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-oidc"
-description = "Offline verification of the JWTs Gatehouse issues (ADR-0022, slice 5a): JWKS parsing, RS256 for RSA keys of 2,048 to 4,096 bits, the header rules, the signature and the claims every token carries. No I/O, no clock (the caller says what time it is), no async runtime."
+description = "Offline verification of the JWTs Gatehouse issues and the pure half of the login flow (ADR-0022, slices 5a and 5b): JWKS parsing, RS256 for RSA keys of 2,048 to 4,096 bits, the header rules, the signature, the claims every token carries, PKCE, the pending login and the authorization URL, and the ID token. No I/O, no clock (the caller says what time it is), no randomness (the caller hands over the bytes), no async runtime."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,6 +15,11 @@ base64 = { version = "0.22", default-features = false, features = ["alloc"] }
 # operations, "Marvin"): nothing here holds or uses a private key, see `deny.toml`. Pinned without `std` and `pem`.
 rsa = { version = "0.9", default-features = false, features = ["sha2"] }
 serde = { version = "1", default-features = false }
+# The S256 challenge of PKCE (RFC 7636): a hash of public text, and nothing else of `sha2` is used. Already in the lock
+# through `rsa`; `std` stays off.
+sha2 = { version = "0.10", default-features = false }
+# A comparison of two secrets that does not stop at the first difference (the state and the nonce of a login).
+subtle = { version = "2", default-features = false }
 # The strict reader (`src/json.rs`) relies on the default features of `serde_json`: `arbitrary_precision` OFF (a number
 # is read as a u64, an i64 or an f64, so a time written with a fraction or an exponent is refused) and `unbounded_depth`
 # OFF (the 128-level recursion bound that keeps a token of arrow brackets from overflowing the stack). Feature
