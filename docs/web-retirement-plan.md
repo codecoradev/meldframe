@@ -33,6 +33,22 @@ Each row is a rule that now lives in the Rust app layer with its tests at the ap
 
 Two rules keep a TypeScript piece on purpose and are not removals: the text measurer (E8.1.7) is a host seam, so `apps/web/src/canvas/pixitext.ts` goes with the page and the Rune measurer takes its place in `meldframe-text-rune`; and the tokens (`packages/web-tokens`) are read by the web styles only, so they go with the page, while the Rust tokens (`crates/ui/meldframe-ui/src/tokens.rs`) stay.
 
+### The copies that #321 and #323 left in TypeScript
+
+Issues 321 (limits, presets and enums copied from Rust) and 323 (validators of server answers) moved the rule into the app layer with tests first, and did not rewire the frozen web clients, so a few TypeScript copies stay until the step that removes their package. Each is a legacy copy and not a bug; none may grow (`npm run frozen`), and none is to be rewritten to read the Rust value, because the client that would read it goes away.
+
+| Copy that stays | Where | Rust home | Removed with | Step |
+|---|---|---|---|---|
+| `MAX_COLLECTIONS`, `MAX_MODES`, `MAX_VARIABLES` | `packages/web-variables/src/manage.ts` | `AppState.manage.limits` (`ManageLimits`, `crates/core/meldframe-app-model/src/manage.rs`; asserted by `crates/app/meldframe-app/tests/state_limits.rs`) | `web-variables` | 2 |
+| `IMPORT_CAP` | `packages/web-variables-io/src/io.ts` | `AppState.limits` (`AppLimits`, `crates/core/meldframe-app-model/src/limits.rs`: the most variables an import takes) | `web-variables-io` | 2 |
+| `EXPORT_MAX_PIXELS` | `packages/web-document/src/export.ts` | `AppState.limits.export_max_pixels` (`AppLimits`; the constant is in `crates/core/meldframe-app-model/src/raster.rs`) | `web-document` | 3 |
+| `PRESETS` (frame sizes) | `packages/web-shell/src/presets.ts` | `AppState.limits.presets` (`FramePreset::table`, `crates/core/meldframe-app-model/src/preset.rs`) | `web-shell` | 2 |
+| the re-declared `Tool`, `RightTab` and `NodeKind` | `packages/web-shell/src/palette.ts`, `packages/web-canvas/src/scene.ts` | the generated protocol types (`tools/check-protocol.sh`) | `web-shell`, `web-canvas` | 2 and 3 |
+| `parseFrame` (its `event`, `resync` and `captureRequest` frames) and the checks of a loaded file | `packages/web-transport/src/shell.ts`, `packages/web-document/src/file.ts` | `Action::Wire` covers the batch, checkpoint and asset answers and the `batch`, `touch` and `checkpoint` frames (`crates/app/meldframe-app/src/answers/wire.rs`); the other frames and the file load were not moved | `web-transport`, `web-document` | 3 |
+| the tests that read Rust source text | `presets.test.ts` (`web-shell`), `manage.test.ts` (`web-variables`), `io.test.ts` (`web-variables-io`), `notices.test.ts` (`web-document`) and `view.test.ts` (`web-activity`) | they keep the copies above in step | each with its package | 2 and 3 |
+
+One difference from the text of issue 323 is a decision and not a gap: the Rust side of an answer **ignores a field it does not know** (test `a_field_the_app_does_not_know_is_ignored_in_a_page_a_row_a_review_and_a_frame`) where the issue asked for `unavailable`. A server that adds a field must not break a client that is older than it, and the shape that matters (types, bounds, the actor and code made safe) is still checked. The action is `Action::Wire`, not `BatchesAnswered`.
+
 ## Packages
 
 | Package | Kind | `.svelte` files | `.tsx` files | Goes in step |
