@@ -23,15 +23,17 @@
 
 use crate::State;
 use activity_ui_rune::{About, Tone as ActivityTone, message_for};
-use feedback_ui_rune::{Out, Props, layer};
+use feedback_ui_rune::{Failure, Out, Props, error_page, layer, page_for};
 use meldframe_app::{Action, Event};
 use meldframe_ui_rune::THEME;
-use rune::{El, Tx};
+use meldframe_ui_rune::bound::shared_kit;
+use meldframe_ui_rune::controls::mount;
+use rune::{Cx, El, Tx};
 
 #[cfg(not(target_arch = "wasm32"))]
-use meldframe_net::{Config, Waker};
+use meldframe_net::{Config, Problem, Waker};
 #[cfg(target_arch = "wasm32")]
-use meldframe_net_web::{Waker, WebConfig as Config};
+use meldframe_net_web::{Problem, Waker, WebConfig as Config};
 
 /// What a restart of the network half needs: the configuration it was started with and the waker it was given (`State::reload`, one
 /// for each target, in `link.rs` and `link_web.rs`).
@@ -87,6 +89,19 @@ pub(crate) fn over_canvas(state: &State) -> El {
     )
 }
 
+/// The error page in place of the editor, while the file has not loaded and the network half says why. It is rooted with `mount` as
+/// every page is, so that the focus rules of the kit hold. None when there is nothing to say.
+pub(crate) fn failed(state: &State, cx: &mut Cx<State>) -> Option<El> {
+    let failure = state.failure()?;
+    let page = page_for(&failure, cfg!(debug_assertions));
+    Some(mount(
+        cx,
+        &shared_kit(THEME),
+        error_page(THEME, &page, answer),
+        Vec::new(),
+    ))
+}
+
 /// What a press of the layer comes to.
 fn answer(s: &mut State, out: Out) {
     match out {
@@ -103,6 +118,25 @@ fn answer(s: &mut State, out: Out) {
 }
 
 impl State {
+    /// Why the file did not open, when it has not: the status the network half got for the load, or no answer (status 0). A problem
+    /// after the first load is a banner over the editor and not a page, and a state with no network half has none. The server's text
+    /// is never kept (`Problem` is a status), so the page has no body of the answer to show.
+    pub(crate) fn failure(&self) -> Option<Failure> {
+        use crate::Notice;
+        if self.loaded {
+            return None;
+        }
+        match self.notice {
+            Some(Notice::Net(Problem::Refused { status } | Problem::Server { status })) => {
+                Some(Failure::Load {
+                    status,
+                    body: String::new(),
+                })
+            }
+            _ => None,
+        }
+    }
+
     /// Make a frame of the Desktop preset in the middle of the view, as the palette's entry does (the empty state's button; a test
     /// calls it to skip a network half that may take the connection away between two frames).
     #[doc(hidden)]

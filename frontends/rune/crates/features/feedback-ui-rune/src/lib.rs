@@ -6,8 +6,8 @@
 //! The crate holds no state of the product and no rule (U2). The state of the connection, the number of changes that wait and the reason
 //! the server turned the client away are the app layer's; the words of a refusal ([`notice_for`]) are copied from the web until E8.6. The
 //! view state is [`ToastUi`], which the host holds (the message that is up and when it came; it reads no clock, the time is a payload).
-//! Not wired into the editor root of the desktop shell: a later slice mounts [`layer`] over the canvas and [`error_page`] in place of
-//! the editor.
+//! The editor root of `meldframe-desktop` mounts [`layer`] over its canvas and [`error_page`] in place of the editor while the file
+//! has not loaded (`apps/desktop/src/feedback.rs`).
 //!
 //! Text from the file, a model or the server was made safe once where it entered the app layer (rule U9: the actor, the node names, the
 //! refusal codes and the server's message for a refused client), so nothing here cleans it. The two screens that have no app layer
