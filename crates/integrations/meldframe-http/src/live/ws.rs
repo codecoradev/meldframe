@@ -55,7 +55,11 @@ pub(crate) async fn upgrade(
     req: Request<Body>,
 ) -> Response {
     let hub = s.hub.clone();
-    let who = match s.shared.caller(&peer(&req), req.headers()).await {
+    let who = match s
+        .shared
+        .page_caller(&peer(&req), req.method(), req.headers())
+        .await
+    {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };
