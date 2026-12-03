@@ -149,7 +149,7 @@ for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(130)
 const clients = [];
 const rune = await staticServer(runeDir, { encoding });
 stops.push(() => rune.close());
-if (only !== 'legacy') clients.push({ kind: 'rune', url: `${rune.url}/` });
+if (only !== 'legacy') clients.push({ kind: 'rune', url: `${rune.url}/?root=bar` });
 
 if (only !== 'rune') {
     for (const [what, path] of [['the server binary (cargo build -p meldframe-server)', serverBin], ['the legacy build (apps/web: MELDFRAME_WEB_FILE=file_loadtimes npx vite build)', join(legacyDir, 'index.html')]]) {

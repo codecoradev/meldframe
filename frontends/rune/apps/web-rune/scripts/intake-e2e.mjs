@@ -121,7 +121,7 @@ try {
             // a body that is gone with its page is not one the page could read
         }
     });
-    await page.goto(`http://127.0.0.1:${proxy.address().port}/?live=1&file=${file}&actor=${ACTOR}`);
+    await page.goto(`http://127.0.0.1:${proxy.address().port}/?root=bar&live=1&file=${file}&actor=${ACTOR}`);
     await page.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
     const tree = async () => JSON.parse(await page.evaluate(() => globalThis.__meldframeTree));
     const element = async (key) => (await tree()).elements.find((e) => e.key === key);

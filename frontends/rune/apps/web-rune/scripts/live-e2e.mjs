@@ -157,7 +157,7 @@ try {
         sockets.push(ws);
     });
 
-    await page.goto(`${origin}/?live=1&file=${file}&actor=${encodeURIComponent(PAGE_ACTOR)}`);
+    await page.goto(`${origin}/?root=bar&live=1&file=${file}&actor=${encodeURIComponent(PAGE_ACTOR)}`);
     await page.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
     const tree = async () => JSON.parse(await page.evaluate(() => globalThis.__meldframeTree));
     const by = (t, key) => t.elements.find((e) => e.key === key);
@@ -285,7 +285,7 @@ try {
     bad = await startProxy({ dir, port: 0, server: viaRelay, token: wrongToken });
     const wrong = await context.newPage();
     watch(wrong, false);
-    await wrong.goto(`http://127.0.0.1:${bad.address().port}/?live=1&file=${file}`);
+    await wrong.goto(`http://127.0.0.1:${bad.address().port}/?root=bar&live=1&file=${file}`);
     await wrong.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
     const refused = await until('the refusal', async () => {
         const text = by(JSON.parse(await wrong.evaluate(() => globalThis.__meldframeTree)), 'status')?.text;
@@ -310,7 +310,7 @@ try {
     relay.mode = 'hold';
     const stuck = await context.newPage();
     const began = Date.now();
-    await stuck.goto(`http://127.0.0.1:${slow.address().port}/?live=1&file=${file}`);
+    await stuck.goto(`http://127.0.0.1:${slow.address().port}/?root=bar&live=1&file=${file}`);
     await stuck.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
     const left = await until('the page leaves Connecting', async () => {
         const text = by(JSON.parse(await stuck.evaluate(() => globalThis.__meldframeTree)), 'status')?.text;
