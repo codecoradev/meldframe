@@ -1,6 +1,6 @@
 //! The authentication seam: a credential in, an identity or the reason there is none out.
 
-use crate::{AuthError, Credential, Identity};
+use crate::{AuthError, Credential, Identity, RevocationBus, SessionRef};
 use std::future::Future;
 use std::pin::Pin;
 
@@ -19,4 +19,23 @@ pub trait Authenticator: Send + Sync {
     /// The identity behind `credential`, or why there is none: a credential that is not valid is
     /// [`AuthError::Unauthenticated`], a provider that cannot answer is [`AuthError::Unavailable`].
     fn authenticate<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a>;
+
+    /// Whether the sign-in session of an identity this authenticator made is still current: it has not been revoked
+    /// and is inside its limits. A socket asks it for every frame it receives and from time to time between frames,
+    /// so the answer must cost no I/O. The default is **no**: an authenticator that makes an identity with a session
+    /// and does not say whether it still lives ends the sockets that hold it.
+    fn is_current(&self, _session: &SessionRef) -> bool {
+        false
+    }
+
+    /// A frame of the client's own (an op or a request, never a ping, and never anything the server sent) arrived on
+    /// a socket bound to `session`: the session was used, which is what restarts its idle limit. Does nothing by
+    /// default.
+    fn active(&self, _session: &SessionRef) {}
+
+    /// The bus the authenticator announces revoked sessions on, when it has one: sockets read its epoch on their own
+    /// tick and ask [`Authenticator::is_current`] when it moves. None by default, and then they ask on a slower tick.
+    fn revocations(&self) -> Option<&RevocationBus> {
+        None
+    }
 }
