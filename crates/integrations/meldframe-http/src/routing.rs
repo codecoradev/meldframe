@@ -1,7 +1,7 @@
 //! The router: REST and WebSocket over one submitter, one authenticator and one set of limits, and MCP when
 //! its feature is on.
 
-use crate::auth::Authenticator;
+use crate::auth::AsyncAuthenticator;
 use crate::config::Config;
 use crate::shared::{Shared, shared};
 use crate::submitter::Submitter;
@@ -22,7 +22,7 @@ pub fn routes(shared: Arc<Shared>) -> Router {
 
 /// The router: REST and WebSocket over one submitter, one authenticator and one set of limits.
 pub fn router(
-    auth: Arc<dyn Authenticator>,
+    auth: Arc<dyn AsyncAuthenticator>,
     submitter: Arc<dyn Submitter>,
     config: Config,
 ) -> Router {
@@ -32,7 +32,7 @@ pub fn router(
 /// The router with MCP (`/mcp`) added: all three transports share one authenticator, limits and submitter.
 #[cfg(feature = "mcp")]
 pub fn router_with_mcp_config(
-    auth: Arc<dyn Authenticator>,
+    auth: Arc<dyn AsyncAuthenticator>,
     submitter: Arc<dyn Submitter>,
     reader: Arc<dyn crate::mcp::Reader>,
     config: Config,

@@ -20,6 +20,9 @@ pub trait Authenticator: Send + Sync {
 /// Turns a credential into an identity, and may say it cannot ([`AuthError::Unavailable`]). The interim name keeps
 /// two traits called `Authenticator` from coexisting; once the HTTP crate has moved to this one (slice 2c) it takes
 /// the final name, and so does its method.
+///
+/// The future must be safe to drop: a route that cannot wait (until slice 2c, the satellites) polls it once and drops
+/// it if it is not ready, so a first poll must not spend a budget or use up a one-shot credential.
 pub trait AsyncAuthenticator: Send + Sync {
     /// The identity behind `credential`, or why there is none. The method has its own name for the interim, so a
     /// type that is both (every synchronous authenticator is) can be called without a qualified path.
