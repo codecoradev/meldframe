@@ -51,7 +51,9 @@ fn open_palette(l: &mut Loopback) {
 }
 
 /// What each way to open something that takes the keys does to a control that has the focus.
-const OPENERS: [(&str, fn(&mut Loopback)); 4] = [
+type Opener = (&'static str, fn(&mut Loopback));
+
+const OPENERS: [Opener; 4] = [
     ("the manage view", open_manage),
     ("the Import variables dialog", open_import),
     ("the bind picker", open_picker),
