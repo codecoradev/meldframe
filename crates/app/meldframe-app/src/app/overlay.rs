@@ -32,6 +32,12 @@ impl App {
             || s.picker.is_some()
     }
 
+    /// Whether something modal is open that holds the plain keys: a dialog (see [`App::dialog_open`]) or the question before a
+    /// revert or a restore (`confirm`), which the Activity panel draws as a dialog.
+    pub(crate) fn modal_open(&self) -> bool {
+        self.dialog_open() || self.state.confirm.is_some()
+    }
+
     /// The palette is never open with a dialog: one that opens over it (from an action of another front end, or an agent; the
     /// palette closes itself first when a command of its own opens a dialog) closes it. The sheet may stay beside a dialog.
     /// Run once per dispatch, so it holds whichever action opened the dialog.

@@ -21,11 +21,11 @@ enum Used {
 impl App {
     /// Take a key press: decide what it makes, do it, and say it was used when it was an editor key that had something to act on.
     pub(crate) fn key(&mut self, mut input: KeyInput) -> Vec<Effect> {
-        // A front end can say that a control has the focus, not that the control is inside a dialog: with a dialog or an overlay open
-        // the app layer knows it, and the plain keys are then the dialog's (a card keeps them, as `KeyFocus::Region` says), so
-        // Delete, an arrow or a tool letter pressed on a button of the dialog does nothing to the selection behind it.
-        if input.focus == KeyFocus::Control && (self.dialog_open() || self.state.overlay.is_some())
-        {
+        // A front end can say that a control has the focus, not that the control is inside a dialog: with a dialog, the question
+        // before a revert or a restore, or an overlay open the app layer knows it, and the plain keys are then the dialog's (a card
+        // keeps them, as `KeyFocus::Region` says), so Delete, an arrow or a tool letter pressed on a button of the dialog does
+        // nothing to the selection behind it. A field keeps every key, and Ctrl and Command combinations stay the editor's.
+        if input.focus == KeyFocus::Control && (self.modal_open() || self.state.overlay.is_some()) {
             input.focus = KeyFocus::Region;
         }
         let Some((action, used)) = decide(&input).and_then(|makes| self.key_action(makes)) else {
