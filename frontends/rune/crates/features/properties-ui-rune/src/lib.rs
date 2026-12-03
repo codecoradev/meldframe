@@ -14,8 +14,8 @@
 //! The text of a field lives in [`PanelUi`], the part of the view state the host keeps for the panel (the shell's `TextEdit` of
 //! the kit's `Field`): the host calls [`PanelUi::sync`] with `AppState::properties` after every change of the app layer, so a
 //! value that changed elsewhere (another actor, an undo, a refused text) shows in the field, and gives the panel a [`Host`] that
-//! says where the [`PanelUi`] lives in its state and how an action is sent. The wiring into the editor root is a later slice (the editor
-//! layout, E8.3.3, is not in this stack).
+//! says where the [`PanelUi`] lives in its state and how an action is sent. The desktop shell's editor root does this
+//! (`meldframe-desktop`, `panels.rs`, E8.3.3).
 //!
 //! # Where it differs from the web copy
 //!

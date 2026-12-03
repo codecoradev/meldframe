@@ -6,6 +6,9 @@ use std::path::PathBuf;
 // Only the canvas tests drive a window through it.
 #[allow(dead_code)]
 pub mod rig;
+// Only the tests of the Design side of the right card.
+#[allow(dead_code)]
+pub mod design;
 
 /// A page with a card and a rectangle in it, and a second rectangle beside the card with a rounded corner and a border.
 pub fn fixture_nodes() -> Vec<Node> {

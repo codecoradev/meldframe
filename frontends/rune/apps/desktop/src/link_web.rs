@@ -74,9 +74,10 @@ impl State {
             changed |= self.receive(incoming);
         }
         if let Some(net) = &self.net {
+            let mut actions = Vec::new();
             for output in net.poll() {
                 match output {
-                    meldframe_net_core::Output::Action(action) => changed |= self.apply(action),
+                    meldframe_net_core::Output::Action(action) => actions.push(action),
                     meldframe_net_core::Output::Problem(problem) => {
                         let notice = problem.map(Notice::Net);
                         changed |= notice != self.notice;
@@ -84,6 +85,7 @@ impl State {
                     }
                 }
             }
+            changed |= self.apply_all(actions);
         }
         // What a paste or a drop on the page fills is what is selected now.
         let selection = &self.app.state().selection;

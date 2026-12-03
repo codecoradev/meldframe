@@ -9,7 +9,7 @@ use meldframe_net_web::{Problem, WebNet as Net};
 use meldframe_protocol::Node;
 use text_edit_ui_rune::TextUi;
 
-use crate::overlay;
+use crate::{overlay, panels};
 
 /// The actor of a state with no server: only the tests have one.
 pub(crate) const ACTOR: &str = "user:desktop";
@@ -72,6 +72,10 @@ pub struct State {
     /// The draft of the text being edited (the field's own state: keystrokes, caret and composition), which follows
     /// `AppState::text_edit` after every dispatch.
     pub(crate) text: TextUi,
+    /// The text of the fields of the Properties and the Variables panels, which follows the app layer after every dispatch.
+    pub(crate) panels: panels::PanelsUi,
+    /// Whether the actions of a burst are being applied (`apply_all`): the panels are synced once when it ends, not after each one.
+    pub(crate) batching: bool,
 }
 
 impl State {
@@ -103,6 +107,8 @@ impl State {
             file: None,
             actor: ACTOR.to_owned(),
             text: TextUi::default(),
+            panels: panels::PanelsUi::default(),
+            batching: false,
         }
     }
 
@@ -131,6 +137,30 @@ impl State {
         let before = self.app.state().overlay;
         let effects = self.app.dispatch(action);
         !self.settle(effects, before).is_empty()
+    }
+
+    /// [`State::apply`] for each of `actions` in order, with the fields of the panels brought in step once, after the last (what a burst
+    /// of events from the server comes to: nothing draws between two of them, and the Properties sync builds the panel again). True when
+    /// the app raised an event for any of them.
+    pub fn apply_all(&mut self, actions: Vec<Action>) -> bool {
+        if actions.is_empty() {
+            return false;
+        }
+        self.batching = true;
+        let mut changed = false;
+        for action in actions {
+            changed |= self.apply(action);
+        }
+        self.batching = false;
+        self.panels.sync(self.app.state());
+        changed
+    }
+
+    /// How many times the Properties panel and the Variables panel were really synced with the app layer (a test hook: the Properties
+    /// sync is skipped while what it reads is unchanged).
+    #[doc(hidden)]
+    pub fn panel_syncs(&self) -> (usize, usize) {
+        self.panels.runs()
     }
 
     /// Hand the effects of the app to the half of this target; a state with none keeps them in its outbox.
@@ -176,6 +206,8 @@ impl State {
     /// Whether the canvas draws laid-out boxes (the host flag `layout_on_canvas` of the app layer).
     pub fn set_layout_on_canvas(&mut self, on: bool) {
         self.app.set_layout_on_canvas(on);
+        // The flag decides what the Properties panel says of a node's place, so its fields follow it.
+        self.panels.sync(self.app.state());
     }
 
     /// The app layer, for reading.
