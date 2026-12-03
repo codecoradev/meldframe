@@ -5,42 +5,11 @@ mod permit;
 
 pub use permit::Permit;
 
-use crate::{ClientKind, Op, Refusal};
+use crate::{Op, Refusal};
 use meldframe_module::{Policy, RiskTier, default_policy, fallback_policy};
+use meldframe_principal::Principal;
 use meldframe_protocol::MAX_OP_DEPS;
 use std::collections::{HashMap, HashSet};
-
-/// Who submits: the actor and the workspace it acts in. Workspace identity comes from here, never from
-/// the op (ADR-0006).
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Principal {
-    pub workspace: String,
-    pub actor: String,
-    client: ClientKind,
-}
-
-impl Principal {
-    /// A principal of kind [`ClientKind::Agent`]: anything not marked otherwise by the credential fails closed.
-    pub fn new(workspace: impl Into<String>, actor: impl Into<String>) -> Self {
-        Principal {
-            workspace: workspace.into(),
-            actor: actor.into(),
-            client: ClientKind::Agent,
-        }
-    }
-
-    /// The same principal with the kind of its credential. Only an authenticator calls this: the kind is never
-    /// read from the request.
-    pub fn with_client_kind(mut self, kind: ClientKind) -> Self {
-        self.client = kind;
-        self
-    }
-
-    /// The kind of client the credential belongs to.
-    pub fn client_kind(&self) -> ClientKind {
-        self.client
-    }
-}
 
 /// One admitted op sealed with its permit. Only the gate builds one and the fields are private, so an
 /// op cannot be paired with another op's permit, and the room takes the whole value.
