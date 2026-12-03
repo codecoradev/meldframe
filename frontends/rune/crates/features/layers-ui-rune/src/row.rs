@@ -2,6 +2,7 @@
 //! marker of its kind, its name, and who changed it last. The row is a list item that carries the fill (selected, hovered) and the
 //! indent; the two buttons are its controls, in the order a person meets them, as in the web copy.
 
+use crate::follow::row_key;
 use crate::marker;
 use meldframe_app::Action;
 use meldframe_app_model::LayerRow;
@@ -155,7 +156,7 @@ pub(crate) fn tree_row<S: 'static>(theme: Theme, r: &LayerRow, own: &str, send: 
         spacer()
     };
     let line = row()
-        .key(format!("layer-{}", r.id))
+        .key(row_key(&r.id))
         .role("listitem")
         .w_full()
         .h(size::CONTROL_MD)

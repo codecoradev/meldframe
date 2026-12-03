@@ -30,6 +30,7 @@ import { counters, liveRegions, mirrorItems, named, pageTools, repeats, unnamed 
 import { walk } from './a11y-editor-walk.mjs';
 import { keysSection } from './a11y-editor-keys.mjs';
 import { statesSection } from './a11y-editor-states.mjs';
+import { windowedSection } from './a11y-editor-windowed.mjs';
 import { serve } from './serve.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -240,6 +241,7 @@ try {
     check(ctx.problems.length === 0, 'no console error, page error or failed request', ctx.problems.join(' | '));
 
     await statesSection({ open, check, gap });
+    await windowedSection({ open, check, gap });
 
     console.log('not present:');
     for (const what of [

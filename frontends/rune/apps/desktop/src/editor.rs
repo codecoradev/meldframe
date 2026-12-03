@@ -84,10 +84,12 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
             // The feedback layer is a child of the canvas, as the text field is: it fills the room the cards leave, and only what it
             // draws takes the pointer.
             canvas: canvas(state).child(feedback::over_canvas(state)),
+            // The list reads the rows it draws from the state when it is laid out, so it gets the way to read them and not the rows.
             layers: layers_panel(
                 Theme::Dark,
-                &state.app.state().layers,
-                state.actor(),
+                state,
+                |s: &State| s.app.state().layers.as_slice(),
+                State::actor,
                 |s: &mut State, action| s.act(action),
             ),
             design,

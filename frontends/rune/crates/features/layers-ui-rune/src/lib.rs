@@ -9,6 +9,18 @@
 //! test that proves it hands the app layer the hostile names of `hostile-names-e2e.mjs`. A press is an [`Action`]: `Select` (Shift:
 //! `ToggleSelect`) on a row and `ToggleCollapsed` on its disclosure.
 //!
+//! # The rows in view
+//!
+//! The list is a toolkit virtual list (`El::virtual_rows`): only the rows in the scroll viewport and a margin of it are built and
+//! laid out, so the tree, and the cost of a frame, are the window's and not the file's (E8.3.3: 78 elements and 103 ms against 25,084
+//! and 624 ms at 5,000 nodes). The rule of which rows are in view, the clamp of the offset when the file shrinks and the scroll to a
+//! row by its key are the toolkit's, and the app layer has no scroll offset to own; what the panel adds is the one rule of
+//! [`Follow`]: the row of a node selected elsewhere is revealed. Rows that are not drawn are in no accessibility tree: the
+//! native one says how long the list is and where each drawn row sits (set size and position), and the web mirror of the pinned Rune
+//! does not (it writes `aria-setsize` and `aria-posinset` only for an item with a control role, and a row is a list item), a gap that
+//! `a11y-editor.mjs` asserts. A focused row that the wheel scrolls out of the window loses the focus (the toolkit keeps a focused text
+//! field built and nothing for a focused button; `tests/window.rs` pins it).
+//!
 //! # Waits for the kit, and for the model
 //!
 //! - Rename: the field. The app layer takes `SetProperty` with `Property::Name`; a text field is a kit control that
@@ -20,45 +32,72 @@
 //!   the row, drawn from `LayerRow`, and the room rule of the ADR (a hidden node keeps its room) is the layout core's.
 //! - The disclosure is a text glyph (`>` and `v`) and the markers are shapes of the token table: the icon set of the kit does not
 //!   exist yet.
-//! - Rows are all built on every frame the panel changes: `El::virtual_rows` needs the rows to be reachable from the host's state,
-//!   which this generic panel does not have. A file of thousands of nodes needs that, and the budget of C4 has not been measured
-//!   for this panel.
 
+mod follow;
 mod marker;
 mod row;
 
+pub use follow::{Follow, row_key};
 pub use row::{NO_NAME, Send, shown_name};
 
 use meldframe_app::Action;
 use meldframe_app_model::LayerRow;
-use meldframe_ui_rune::bound::{Colour, Theme, colour, label, label_strong, space};
-use rune::{El, col, text};
+use meldframe_ui_rune::bound::{Colour, Theme, colour, label, label_strong, size, space};
+use rune::{El, GrowthSpec, col, text};
+use std::borrow::Cow;
 use std::rc::Rc;
 
-/// The panel: a title and the tree of rows. `own` is the actor of this window (its own changes carry no label), `send` hands the
-/// host an action.
+/// The height a row is taken to have before it is measured: every row is this high (the list adds the gap between rows to it), so the
+/// length of the list is right before its rows are drawn once, and a scroll bar and a jump to a row far away are right with it.
+const ROW_HEIGHT: f32 = size::CONTROL_MD;
+
+/// How far the list keeps rows drawn beyond the viewport, and how near the viewport may come to the end of them before the window moves,
+/// both in viewports (the toolkit's defaults are 2 and 1.75).
+const OVERSCAN: f32 = 0.5;
+const OVERSCAN_EDGE: f32 = 0.25;
+
+/// The space the list leaves between two rows.
+const ROW_GAP: f32 = 1.0;
+
+/// The panel: a title and the list of rows. `rows` reads the rows of the app layer from the host's state and `own` the actor of this
+/// window (its own changes carry no label); the list draws the ones in view, asking for them when the toolkit lays it out, so both
+/// are read from the state and not copied. `send` hands the host an action. The panel goes in a scroll viewport, as the card body of the
+/// editor layout is.
 pub fn layers_panel<S: 'static>(
     theme: Theme,
-    rows: &[LayerRow],
-    own: &str,
+    state: &S,
+    rows: fn(&S) -> &[LayerRow],
+    own: fn(&S) -> &str,
     send: impl Fn(&mut S, Action) + 'static,
 ) -> El {
     let send: Send<S> = Rc::new(send);
+    let count = rows(state).len();
     let title = text("Layers")
         .key("layers-title")
         .role("heading")
         .font(label_strong())
         .color(colour(theme, Colour::TextStrong))
         .py(space::S2);
-    let list = rows.iter().fold(
-        col()
-            .key("layer-list")
-            .role("list")
-            .label("Layers")
-            .w_full()
-            .gap(1.0),
-        |list, r| list.child(row::tree_row(theme, r, own, &send)),
-    );
+    let list = col()
+        .key("layer-list")
+        .role("list")
+        .label("Layers")
+        .w_full()
+        .gap(ROW_GAP)
+        .growth(GrowthSpec::default())
+        .virtual_rows(
+            count,
+            ROW_HEIGHT,
+            move |s: &S, i| match rows(s).get(i) {
+                Some(r) => Cow::Owned(row_key(&r.id)),
+                None => Cow::Owned(format!("layer-gone-{i}")),
+            },
+            move |s: &S, i| match rows(s).get(i) {
+                Some(r) => row::tree_row(theme, r, own(s), &send),
+                None => rune::el(),
+            },
+        )
+        .virtual_overscan(OVERSCAN, OVERSCAN_EDGE);
     let panel = col()
         .key("layers")
         // A selection, a fold and a row that comes or goes land on the frame the state changed in: no spring to wait for.
@@ -68,7 +107,7 @@ pub fn layers_panel<S: 'static>(
         .pb(space::S3)
         .child(title)
         .child(list);
-    if rows.is_empty() {
+    if count == 0 {
         panel.child(
             text("Nothing here yet.")
                 .key("layers-empty")
