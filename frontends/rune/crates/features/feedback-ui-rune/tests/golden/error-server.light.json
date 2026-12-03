@@ -1,0 +1,403 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      1280.0,
+      800.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1280.0,
+          800.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1280.0,
+              800.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  416.0,
+                  296.0,
+                  448.0,
+                  208.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      440.0,
+                      320.0,
+                      400.0,
+                      63.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          440.0,
+                          320.0,
+                          400.0,
+                          32.0
+                        ],
+                        "key": "error-title",
+                        "level": 1,
+                        "name": "The server could not open the file",
+                        "role": "heading"
+                      },
+                      {
+                        "bounds": [
+                          440.0,
+                          364.0,
+                          400.0,
+                          19.0
+                        ],
+                        "key": "error-text",
+                        "name": "Nothing was changed. Try again in a moment.",
+                        "role": "label"
+                      }
+                    ],
+                    "key": "error-alert",
+                    "name": "The server could not open the file Nothing was changed. Try again in a moment.",
+                    "role": "alert",
+                    "states": [
+                      "live-assertive"
+                    ]
+                  },
+                  {
+                    "actions": [
+                      "scroll-up",
+                      "scroll-down",
+                      "set-scroll-offset"
+                    ],
+                    "bounds": [
+                      440.0,
+                      395.0,
+                      400.0,
+                      41.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          452.0,
+                          407.0,
+                          376.0,
+                          17.0
+                        ],
+                        "key": "detail-text",
+                        "name": "The server answered 503: try later",
+                        "role": "label"
+                      }
+                    ],
+                    "key": "error-detail",
+                    "role": "scroll-view",
+                    "scroll": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "states": [
+                      "clips"
+                    ]
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      754.0,
+                      448.0,
+                      86.1,
+                      32.0
+                    ],
+                    "key": "error-again",
+                    "name": "Try again",
+                    "role": "button"
+                  }
+                ],
+                "key": "error-card",
+                "role": "group"
+              }
+            ],
+            "key": "error-page",
+            "role": "main"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#e9e9ecff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "error-page",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/error-page",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "role": "main",
+      "text": null
+    },
+    {
+      "border": "#e4e4e7ff",
+      "description": null,
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "error-card",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/error-page/error-card",
+      "radius": 12.0,
+      "rect": [
+        416.0,
+        296.0,
+        448.0,
+        208.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "error-alert",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/error-page/error-card/error-alert",
+      "radius": 0.0,
+      "rect": [
+        440.0,
+        320.0,
+        400.0,
+        63.0
+      ],
+      "role": "alert",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "error-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/error-page/error-card/error-alert/error-title",
+      "radius": 0.0,
+      "rect": [
+        440.0,
+        320.0,
+        400.0,
+        32.0
+      ],
+      "role": "heading",
+      "text": "The server could not open the file"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#27272aff",
+      "key": "error-text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/error-page/error-card/error-alert/error-text",
+      "radius": 0.0,
+      "rect": [
+        440.0,
+        364.0,
+        400.0,
+        19.0
+      ],
+      "role": "text",
+      "text": "Nothing was changed. Try again in a moment."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "error-detail",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/error-page/error-card/error-detail",
+      "radius": 8.0,
+      "rect": [
+        440.0,
+        395.0,
+        400.0,
+        41.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "detail-text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 6,
+      "path": "kit-root/error-page/error-card/error-detail/detail-text",
+      "radius": 0.0,
+      "rect": [
+        452.0,
+        407.0,
+        376.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "The server answered 503: try later"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/error-page/error-card/#2",
+      "radius": 0.0,
+      "rect": [
+        440.0,
+        448.0,
+        400.0,
+        32.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "error-again",
+      "label": "Try again",
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/error-page/error-card/#2/error-again",
+      "radius": 8.0,
+      "rect": [
+        753.95,
+        448.0,
+        86.05,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/error-page/error-card/#2/error-again/label",
+      "radius": 0.0,
+      "rect": [
+        769.95,
+        455.5,
+        54.05,
+        17.0
+      ],
+      "role": "text",
+      "text": "Try again"
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    1280.0,
+    800.0
+  ]
+}

@@ -1,7 +1,9 @@
 //! The rig of the tests that go through the real app layer: the layer over the canvas in a window of the editor's size, with the view
 //! state the host holds (`ToastUi`) and a record of what the controls asked for.
 
-use feedback_ui_rune::{Out, Props, ToastUi, Tone, layer};
+use feedback_ui_rune::{
+    ErrorPage, Failure, Out, Props, ToastUi, Tone, error_page, layer, page_for,
+};
 use meldframe_app::{Action, App, Event, Frame};
 use meldframe_ui_rune::bound::{self, Theme};
 use meldframe_ui_rune::controls::mount;
@@ -18,6 +20,7 @@ pub struct Live {
     pub theme: Theme,
     pub app: App,
     pub toast: ToastUi,
+    pub ready: bool,
     pub canvas_error: Option<String>,
     /// What the controls asked for, in order.
     pub sent: Vec<Out>,
@@ -51,6 +54,8 @@ fn view(s: &Live, cx: &mut Cx<Live>) -> El {
     let props = Props {
         theme: s.theme,
         state: s.app.state(),
+        nodes: s.app.nodes(),
+        ready: s.ready,
         canvas_error: s.canvas_error.as_deref(),
         toast: &s.toast,
     };
@@ -75,6 +80,11 @@ pub fn with_frame() -> Vec<meldframe_protocol::Node> {
     ]
 }
 
+/// A file with a loose rectangle and a text and no frame.
+pub fn loose() -> Vec<meldframe_protocol::Node> {
+    vec![node_of("r1", "rect", None), node_of("t1", "text", None)]
+}
+
 /// A connected app over `nodes`.
 pub fn app_over(nodes: Vec<meldframe_protocol::Node>) -> App {
     let mut app = App::new(OWN, "test", 1, nodes, 0).expect("the file loads");
@@ -90,6 +100,7 @@ pub fn window(theme: Theme, app: App) -> LiveRt {
         theme,
         app,
         toast: ToastUi::default(),
+        ready: true,
         canvas_error: None,
         sent: Vec::new(),
         now: 1_000,
@@ -266,4 +277,89 @@ pub fn sent_key(rt: &mut LiveRt) -> String {
             _ => None,
         })
         .expect("sent")
+}
+
+/// The error page alone, in a window of the editor's size.
+pub struct Page {
+    pub theme: Theme,
+    pub page: ErrorPage,
+    pub sent: Vec<Out>,
+}
+
+pub type PageRt = Runtime<Page>;
+
+fn page_view(s: &Page, cx: &mut Cx<Page>) -> El {
+    let k = bound::shared_kit(s.theme);
+    mount(
+        cx,
+        &k,
+        error_page(s.theme, &s.page, |s: &mut Page, out| s.sent.push(out)),
+        Vec::new(),
+    )
+}
+
+pub fn error_window(theme: Theme, page: ErrorPage) -> PageRt {
+    rune::text::set_system_fonts(false);
+    let state = Page {
+        theme,
+        page,
+        sent: Vec::new(),
+    };
+    let mut rt = Runtime::new(state, page_view, SIZE, Env::new(theme == Theme::Dark, 1.0));
+    super::settle(&mut rt);
+    rt
+}
+
+/// The empty state of a file with no frame, and the layer of a canvas that is not ready.
+pub fn empty_states(theme: Theme) -> Vec<(String, LiveRt)> {
+    let name = |n: &str| format!("empty-{n}.{}", theme.name());
+    let mut not_ready = live(theme, loose());
+    update(&mut not_ready, |s| s.ready = false);
+    vec![
+        (name("no-frame"), live(theme, loose())),
+        (name("halted"), window(theme, diverged(loose()))),
+        (name("not-ready"), not_ready),
+    ]
+}
+
+/// The error page for each kind of failure.
+pub fn page_states(theme: Theme) -> Vec<(String, PageRt)> {
+    let name = |n: &str| format!("error-{n}.{}", theme.name());
+    let load = |status: u16, body: &str| Failure::Load {
+        status,
+        body: body.into(),
+    };
+    vec![
+        (
+            name("no-access"),
+            error_window(
+                theme,
+                page_for(&load(403, "{\"error\":{\"code\":\"forbidden\"}}"), false),
+            ),
+        ),
+        (
+            name("not-accepted-dev"),
+            error_window(theme, page_for(&load(401, "unauthenticated"), true)),
+        ),
+        (
+            name("unreachable"),
+            error_window(theme, page_for(&load(0, ""), false)),
+        ),
+        (
+            name("server"),
+            error_window(theme, page_for(&load(503, "try later"), false)),
+        ),
+        (
+            name("start"),
+            error_window(
+                theme,
+                page_for(
+                    &Failure::Start {
+                        message: "no GPU adapter was found".into(),
+                    },
+                    false,
+                ),
+            ),
+        ),
+    ]
 }

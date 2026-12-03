@@ -1,0 +1,455 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      1280.0,
+      800.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1280.0,
+          800.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1280.0,
+              800.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  0.0,
+                  0.0,
+                  1280.0,
+                  800.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      480.0,
+                      317.5,
+                      320.0,
+                      165.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          585.8,
+                          341.5,
+                          108.5,
+                          23.0
+                        ],
+                        "key": "title",
+                        "name": "No frames yet",
+                        "role": "heading"
+                      },
+                      {
+                        "bounds": [
+                          505.9,
+                          376.5,
+                          268.3,
+                          38.0
+                        ],
+                        "key": "text",
+                        "name": "Press F and drag to draw a frame, or ask an agent connected over MCP to make one.",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          588.7,
+                          426.5,
+                          102.6,
+                          32.0
+                        ],
+                        "key": "add-frame",
+                        "name": "Add a frame",
+                        "role": "button"
+                      }
+                    ],
+                    "key": "empty-state",
+                    "name": "No frames yet",
+                    "role": "region"
+                  }
+                ],
+                "key": "empty",
+                "role": "group"
+              },
+              {
+                "bounds": [
+                  0.0,
+                  704.0,
+                  1280.0,
+                  0.0
+                ],
+                "key": "toast-region",
+                "role": "status",
+                "states": [
+                  "live-polite"
+                ]
+              },
+              {
+                "bounds": [
+                  0.0,
+                  16.0,
+                  1280.0,
+                  0.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      16.0,
+                      16.0,
+                      1248.0,
+                      0.0
+                    ],
+                    "key": "banner-region-alert",
+                    "role": "alert",
+                    "states": [
+                      "live-assertive"
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      16.0,
+                      16.0,
+                      1248.0,
+                      0.0
+                    ],
+                    "key": "banner-region-status",
+                    "role": "status",
+                    "states": [
+                      "live-polite"
+                    ]
+                  }
+                ],
+                "key": "banners",
+                "role": "group"
+              }
+            ],
+            "key": "feedback",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "feedback",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/feedback",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "empty",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/feedback/empty",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": "#e4e4e7ff",
+      "description": null,
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "empty-state",
+      "label": "No frames yet",
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/#0/feedback/empty/empty-state",
+      "radius": 12.0,
+      "rect": [
+        480.0,
+        317.5,
+        320.0,
+        165.0
+      ],
+      "role": "region",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/feedback/empty/empty-state/title",
+      "radius": 0.0,
+      "rect": [
+        585.78,
+        341.5,
+        108.45,
+        23.0
+      ],
+      "role": "heading",
+      "text": "No frames yet"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#27272aff",
+      "key": "text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/feedback/empty/empty-state/text",
+      "radius": 0.0,
+      "rect": [
+        505.86,
+        376.5,
+        268.3,
+        38.0
+      ],
+      "role": "text",
+      "text": "Press F and drag to draw a frame, or ask an agent connected over MCP to make one."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "add-frame",
+      "label": "Add a frame",
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/feedback/empty/empty-state/add-frame",
+      "radius": 8.0,
+      "rect": [
+        588.72,
+        426.5,
+        102.58,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "kit-root/#0/feedback/empty/empty-state/add-frame/label",
+      "radius": 0.0,
+      "rect": [
+        604.72,
+        434.0,
+        70.58,
+        17.0
+      ],
+      "role": "text",
+      "text": "Add a frame"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "toast-region",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/feedback/toast-region",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        704.0,
+        1280.0,
+        0.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "banners",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/feedback/banners",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        16.0,
+        1280.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "banner-region-alert",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 10,
+      "path": "kit-root/#0/feedback/banners/banner-region-alert",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        1248.0,
+        0.0
+      ],
+      "role": "alert",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "banner-region-status",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 10,
+      "path": "kit-root/#0/feedback/banners/banner-region-status",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        1248.0,
+        0.0
+      ],
+      "role": "status",
+      "text": null
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    1280.0,
+    800.0
+  ]
+}
