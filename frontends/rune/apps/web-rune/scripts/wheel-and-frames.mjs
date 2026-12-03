@@ -30,12 +30,12 @@
 //   canvas, a wheel event with no delta: these three draw no frame in the build, measured; and pan1, one pixel of pan, right and
 //   then left, which does). That is an experiment of the page and not a change to the app: what it costs is the frames per
 //   minute that `rest` counts with the same options. Common: --dir DIR (the build), --dpr N (device scale factor, default 1),
-//   --out FILE (the results as JSON). Chromium only: no result for Firefox or WebKit exists, and none is printed.
+//   --out FILE (the results as JSON), --root editor|bar (the root the page opens: the editor, the default, or the bar of Move and Undo at `?root=bar`, which is what this script measured before the editor was the default; the numbers of the two are not the same measurement, see docs/rune-web-budgets.md). Chromium only: no result for Firefox or WebKit exists, and none is printed.
 import { createRequire } from 'node:module';
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { machineInfo, percentile, staticServer, summarize } from './budget-lib.mjs';
+import { machineInfo, percentile, rootOrExit, rootUrl, staticServer, summarize } from './budget-lib.mjs';
 import { defectOccurs, framesIn, frameStats, gridScene, latencies } from './frames-lib.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -48,6 +48,7 @@ const dpr = Number(arg('--dpr', 1));
 const heartbeat = Number(arg('--heartbeat', 0));
 const beat = arg('--beat', 'resize');
 const outFile = arg('--out', null);
+const root = rootOrExit(arg('--root', 'editor'));
 const VIEWPORT = { width: 1280, height: 800 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 if (!['wheel', 'rest', 'frames'].includes(mode)) {
@@ -225,18 +226,30 @@ const PUMP = ({ ticks, gesture, x, y }) => new Promise((resolve) => {
     fire();
 });
 
+/** The size of the canvas at the home camera, read from the tree of a page on the default scene: the editor's is not the window's. */
+async function canvasSize(browser, url) {
+    const { ctx, page } = await openPage(browser, url);
+    const [, , w, h] = await canvasOrigin(page);
+    await ctx.close();
+    return [w, h];
+}
+
 async function framesMode(browser) {
     const sizes = arg('--sizes', '5000,20000').split(',').map(Number);
     const ticks = Number(arg('--ticks', 300));
     const throttle = Number(arg('--cpu-throttle', 1));
     const out = {};
+    // The bar's canvas is the window (the grid was always laid out 1280 by 800); the editor's is what its panels leave, and a grid of
+    // the window's size would lie partly outside it: the grid is laid out over the canvas the page actually has.
+    const [cw, ch] = root === 'bar' ? [VIEWPORT.width, VIEWPORT.height] : await canvasSize(browser, rootUrl(served.url, root));
+    console.log(`root ${root}: the grid fills the canvas, ${cw} by ${ch} points at the home camera`);
     for (const size of sizes) {
-        const nodes = gridScene(size);
+        const nodes = gridScene(size, cw, ch);
         const body = Buffer.from(JSON.stringify({ nodes }));
         const served = await staticServer(dir, { overrides: { '/scene.json': { body, type: 'application/json' } }, cache: false });
         try {
             for (const gesture of ['pan', 'zoom']) {
-                const { ctx, page, problems } = await openPage(browser, `${served.url}/?root=bar`);
+                const { ctx, page, problems } = await openPage(browser, rootUrl(served.url, root));
                 if (throttle > 1) await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: throttle });
                 const c = await canvasOrigin(page);
                 const box = nodes[1];
@@ -269,8 +282,8 @@ try {
     const probe = await browser.newPage();
     const machine = await machineInfo(browser, probe);
     await probe.close();
-    console.log(`machine: ${machine.cpu}; ${machine.memoryGiB} GiB; Chromium ${machine.chromium} (headless); GL: ${machine.glRenderer}${machine.softwareGl ? ' (software, NOT a real GPU)' : ''}; viewport ${VIEWPORT.width}x${VIEWPORT.height} at ${dpr}x`);
-    result = { mode, machine, dir, data: mode === 'wheel' ? await wheelMode(browser, `${served.url}/?root=bar`) : mode === 'rest' ? await restMode(browser, `${served.url}/?root=bar`) : await framesMode(browser) };
+    console.log(`root: ${root}; machine: ${machine.cpu}; ${machine.memoryGiB} GiB; Chromium ${machine.chromium} (headless); GL: ${machine.glRenderer}${machine.softwareGl ? ' (software, NOT a real GPU)' : ''}; viewport ${VIEWPORT.width}x${VIEWPORT.height} at ${dpr}x`);
+    result = { mode, root, machine, dir, data: mode === 'wheel' ? await wheelMode(browser, rootUrl(served.url, root)) : mode === 'rest' ? await restMode(browser, rootUrl(served.url, root)) : await framesMode(browser) };
 } finally {
     await browser.close();
     served.close();

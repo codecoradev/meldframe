@@ -1,7 +1,12 @@
 // Load times of the Rune web app next to the legacy web client (E8.4.4, second box).
 //
 //   node apps/web-rune/scripts/load-times.mjs [--runs N] [--only rune|legacy] [--networks unthrottled,4g] [--out FILE]
-//        [--rune-dir DIR] [--legacy-dir DIR] [--server-bin FILE] [--encoding gzip|identity]
+//        [--rune-dir DIR] [--legacy-dir DIR] [--server-bin FILE] [--encoding gzip|identity] [--root editor|bar]
+//
+// --root is the root the Rune page opens: the editor (the default, the page as a person gets it) or the bar of Move and Undo
+// (`?root=bar`, what this script measured before the editor was the default, for the old numbers). Neither opens a server: the page
+// reads the scene file served beside it. The editor draws the Layers panel, the Properties panel and the rest of its layout from the
+// same four nodes, so its first frame and its time to a click answered are not the bar's: docs/rune-web-budgets.md says by how much.
 //
 // What it measures, for each client, on a cold and a warm cache, unthrottled and on throttled 4G, N runs each, in one process on
 // one machine (so the two clients see the same CPU, the same Chromium and the same software GL):
@@ -42,7 +47,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { NETWORKS, PROPOSED_BAR, machineInfo, ratioAgainstBar, staticServer, summarize } from './budget-lib.mjs';
+import { NETWORKS, PROPOSED_BAR, machineInfo, ratioAgainstBar, rootOrExit, rootUrl, staticServer, summarize } from './budget-lib.mjs';
 import { findBox, seedLegacy } from './load-times-legacy.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -59,6 +64,7 @@ const legacyDir = arg('--legacy-dir', join(repo, 'apps/web/dist'));
 const targetDir = process.env.CARGO_TARGET_DIR ?? join(repo, 'target');
 const serverBin = arg('--server-bin', join(targetDir, 'debug', 'meldframe-server'));
 const outFile = arg('--out', null);
+const root = rootOrExit(arg('--root', 'editor'));
 const VIEWPORT = { width: 1280, height: 800 };
 const RUN_TIMEOUT_MS = 120_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -149,7 +155,7 @@ for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(130)
 const clients = [];
 const rune = await staticServer(runeDir, { encoding });
 stops.push(() => rune.close());
-if (only !== 'legacy') clients.push({ kind: 'rune', url: `${rune.url}/?root=bar` });
+if (only !== 'legacy') clients.push({ kind: 'rune', url: rootUrl(rune.url, root) });
 
 if (only !== 'rune') {
     for (const [what, path] of [['the server binary (cargo build -p meldframe-server)', serverBin], ['the legacy build (apps/web: MELDFRAME_WEB_FILE=file_loadtimes npx vite build)', join(legacyDir, 'index.html')]]) {
@@ -187,7 +193,7 @@ if (legacyClient) {
 await browser.close();
 
 console.log(`machine: ${machine.cpu}; ${machine.memoryGiB} GiB; Chromium ${machine.chromium} (headless, Playwright); GL: ${machine.glRenderer}${machine.softwareGl ? ' (software, not a real GPU)' : ''}; node ${machine.node}`);
-console.log(`runs: ${runs} per cell; viewport ${VIEWPORT.width}x${VIEWPORT.height} at 2x; served with ${encoding}; legacy click point ${legacyPoint ? `${Math.round(legacyPoint.x)},${Math.round(legacyPoint.y)}` : 'none'}`);
+console.log(`root: ${root}; runs: ${runs} per cell; viewport ${VIEWPORT.width}x${VIEWPORT.height} at 2x; served with ${encoding}; legacy click point ${legacyPoint ? `${Math.round(legacyPoint.x)},${Math.round(legacyPoint.y)}` : 'none'}`);
 
 const results = {};
 for (const client of clients) {
