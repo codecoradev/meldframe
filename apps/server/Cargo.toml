@@ -126,6 +126,10 @@ name = "auth_satellites"
 required-features = ["mcp", "capture", "assets", "activity", "checkpoints"]
 
 [[test]]
+name = "auth_origin"
+required-features = ["mcp"]
+
+[[test]]
 name = "routes"
 required-features = ["assets"]
 

@@ -5,7 +5,7 @@ use axum::{Router, body::Body, http::Request};
 use meldframe_host::{Accepted, Op, Principal};
 use meldframe_http::{
     AuthError, AuthFuture, Authenticator, Config, Credential, DevTokens, Failure, Guard, Identity,
-    Rate, Submitter, router,
+    PublicOrigin, Rate, Submitter, router,
 };
 use meldframe_protocol::Command;
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
@@ -62,6 +62,55 @@ impl Authenticator for Later {
                 _ => Err(AuthError::Unauthenticated),
             }
         })
+    }
+}
+
+/// The origin of the page the tests serve, and the value of the session cookie [`Jar`] knows.
+pub const APP: &str = "https://app.example.com";
+pub const SID: &str = "sid-alpha-0123456789";
+/// The cookie header of a person whose session [`Jar`] knows, and the origin of another site.
+pub const COOKIE: &str = "__Host-mf_sid=sid-alpha-0123456789";
+pub const EVIL: &str = "https://evil.example";
+
+/// Takes [`TOKEN`] as a bearer token and [`SID`] as a session cookie, both as the principal of `agent:alpha`, and
+/// keeps which kind of credential it was asked about, in order: what a route handed it, and nothing when a route
+/// refused the request before asking.
+#[derive(Default)]
+pub struct Jar {
+    asked: Mutex<Vec<&'static str>>,
+}
+
+impl Jar {
+    pub fn new() -> Arc<Jar> {
+        Arc::default()
+    }
+
+    /// The kinds asked about since the last call, `"bearer"` or `"cookie"`.
+    pub fn asked(&self) -> Vec<&'static str> {
+        std::mem::take(&mut *self.asked.lock().unwrap())
+    }
+}
+
+impl Authenticator for Jar {
+    fn authenticate<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
+        let (kind, good) = match (credential.as_bearer(), credential.as_cookie()) {
+            (Some(token), _) => ("bearer", token == TOKEN),
+            (_, Some(value)) => ("cookie", value == SID),
+            _ => ("other", false),
+        };
+        self.asked.lock().unwrap().push(kind);
+        let answer = good
+            .then(|| Identity::new(Principal::new("ws_1", "agent:alpha")))
+            .ok_or(AuthError::Unauthenticated);
+        Box::pin(std::future::ready(answer))
+    }
+}
+
+/// `config()` for a server whose page is [`APP`], so a session cookie is accepted at all.
+pub fn with_page() -> Config {
+    Config {
+        public_origin: Some(PublicOrigin::parse(APP).unwrap()),
+        ..config()
     }
 }
 

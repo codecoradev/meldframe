@@ -1,7 +1,13 @@
 //! WebSocket: `GET /v1/ws`; each text frame is `{"id", "tool", "file", "ops"}` and is answered by one
 //! frame `{"id", "status", "accepted" | "error"}`, the body of the REST reply plus the status.
 
-use crate::{auth::Identity, reply::Reply, rest::peer, shared::Shared, wire::WireOp};
+use crate::{
+    auth::{Identity, Via},
+    reply::Reply,
+    rest::peer,
+    shared::Shared,
+    wire::WireOp,
+};
 use axum::{
     body::Body,
     extract::{
@@ -28,7 +34,10 @@ struct Frame {
 pub(crate) async fn upgrade(State(s): State<Arc<Shared>>, req: Request<Body>) -> Response {
     let headers: HeaderMap = req.headers().clone();
     let who = match s.client_ok(&peer(&req)) {
-        Ok(()) => s.identify(&headers).await.map(Identity::into_principal),
+        Ok(()) => s
+            .identify(Via::Any(req.method()), &headers)
+            .await
+            .map(Identity::into_principal),
         Err(refused) => Err(refused),
     };
     let who = match who {

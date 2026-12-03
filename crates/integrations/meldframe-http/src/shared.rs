@@ -2,14 +2,14 @@
 //! of limits.
 
 use crate::auth::{
-    AuthError, Authenticator, Credential, Identity, bearer, client_version, refusal,
+    AuthError, Authenticator, Identity, PublicOrigin, Via, client_version, credential, refusal,
 };
 use crate::config::Config;
 use crate::reply::{Failure, Reply};
 use crate::shutdown::Shutdown;
 use crate::slots::Slots;
 use crate::submitter::Submitter;
-use axum::http::HeaderMap;
+use axum::http::{HeaderMap, Method};
 use meldframe_activity::BatchSink;
 use meldframe_checkpoints::RunSink;
 use meldframe_host::{AcceptedKinds, MinVersions, Principal};
@@ -45,6 +45,7 @@ pub struct Shared {
     principals: RateLimiter,
     kinds: AcceptedKinds,
     min_versions: MinVersions,
+    public_origin: Option<PublicOrigin>,
     /// The per-principal budget as configured, for `whoami`.
     #[cfg_attr(not(feature = "mcp"), allow(dead_code))]
     pub(crate) principal_rate: Rate,
@@ -61,18 +62,25 @@ impl Shared {
         self.clients.check(ip).map_err(Reply::rate_limited)
     }
 
-    /// The identity behind the bearer token of the request, without spending its budget (a connection is charged per
+    /// The identity behind the credential of the request, without spending its budget (a connection is charged per
     /// frame): what the `/v1/ws` upgrade resolves a caller with, and what [`Shared::principal`] is made of (slice 3b
     /// reads more of the [`Identity`] than the principal). Every route resolves it here, so the client policy of the
-    /// server is enforced once. The authenticator is waited for, wherever it is, for at most [`Shared::timeout`] (the
-    /// call's time limit): one that has not answered by then is `unavailable` like one that says it cannot. A token
-    /// that is not valid is `unauthenticated`; an authenticator that cannot answer is `unavailable`, see [`refusal`]; after that, in this
-    /// order, a credential of a kind the server does not accept is `client_kind_refused`, and a kind with a minimum
-    /// version whose request states no readable version, or one below it, is `client_too_old`. The kind is the
-    /// credential's; the version is the request's claim.
-    pub(crate) async fn identify(&self, headers: &HeaderMap) -> Result<Identity, Reply> {
-        let token = bearer(headers).ok_or_else(Reply::unauthenticated)?;
-        let asked = self.auth.authenticate(Credential::bearer(token));
+    /// server is enforced once. The credential is read by [`credential`]: the bearer token of an `Authorization`
+    /// header, or, where `via` allows it, the session cookie, which a request that is not a GET or a HEAD, or that
+    /// asks to upgrade, must bring from the page of the server (`origin_not_allowed`, 403, before the authenticator is
+    /// asked). The authenticator is waited for, wherever it is, for at most [`Shared::timeout`] (the call's time
+    /// limit): one that has not answered by then is `unavailable` like one that says it cannot. A credential that is
+    /// not valid, or not there, is `unauthenticated`; an authenticator that cannot answer is `unavailable`, see
+    /// [`refusal`]; after that, in this order, a credential of a kind the server does not accept is
+    /// `client_kind_refused`, and a kind with a minimum version whose request states no readable version, or one
+    /// below it, is `client_too_old`. The kind is the credential's; the version is the request's claim.
+    pub(crate) async fn identify(
+        &self,
+        via: Via<'_>,
+        headers: &HeaderMap,
+    ) -> Result<Identity, Reply> {
+        let credential = credential(self.public_origin.as_ref(), via, headers)?;
+        let asked = self.auth.authenticate(credential);
         let answer = match tokio::time::timeout(self.timeout, asked).await {
             Ok(answer) => answer,
             // The future is dropped here, which the seam asks every authenticator to survive.
@@ -98,21 +106,36 @@ impl Shared {
     }
 
     /// The principal behind the request, with one call charged to its budget. Private on purpose: a route asks
-    /// [`Shared::caller`], so the per-address check always comes first. See [`Shared::identify`] for what it answers
-    /// when there is no principal.
-    async fn principal(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
-        let who = self.identify(headers).await?.into_principal();
+    /// [`Shared::caller`] or [`Shared::page_caller`], so the per-address check always comes first. See
+    /// [`Shared::identify`] for what it answers when there is no principal.
+    async fn principal(&self, via: Via<'_>, headers: &HeaderMap) -> Result<Principal, Reply> {
+        let who = self.identify(via, headers).await?.into_principal();
         self.principal_ok(&who)?;
         Ok(who)
     }
 
     /// What a route does first with a request in hand, and the one way for it to get a principal: the per-address
-    /// check of `ip` (see [`crate::peer`]), then the token, then one call charged to the principal's budget. A refusal
-    /// by the address bucket spends no budget of the principal. A route that spends none on the caller, the `/v1/ws`
-    /// upgrade, asks `identify` instead.
+    /// check of `ip` (see [`crate::peer`]), then the bearer token of the `Authorization` header, then one call charged
+    /// to the principal's budget. A refusal by the address bucket spends no budget of the principal. A session cookie
+    /// is no credential here, from any page, and is never handed to the authenticator: a route that takes one asks
+    /// [`Shared::page_caller`], so a route that does not (`/mcp`) refuses a cookie by default. A route that spends no
+    /// budget on the caller, the `/v1/ws` upgrade, asks `identify` instead.
     pub async fn caller(&self, ip: &str, headers: &HeaderMap) -> Result<Principal, Reply> {
         self.client_ok(ip)?;
-        self.principal(headers).await
+        self.principal(Via::BearerOnly, headers).await
+    }
+
+    /// [`Shared::caller`] for a route a page of the server may call: the credential is the bearer token or, with no
+    /// `Authorization` header and a configured [`PublicOrigin`], the session cookie, which `method` decides whether to
+    /// hold to the `Origin` rule.
+    pub async fn page_caller(
+        &self,
+        ip: &str,
+        method: &Method,
+        headers: &HeaderMap,
+    ) -> Result<Principal, Reply> {
+        self.client_ok(ip)?;
+        self.principal(Via::Any(method), headers).await
     }
 
     /// Spend one call of the principal's budget.
@@ -175,6 +198,7 @@ pub fn shared(
         principals: RateLimiter::new(config.per_principal, config.clock),
         kinds: config.client_kinds,
         min_versions: config.min_client_versions,
+        public_origin: config.public_origin,
         principal_rate: config.per_principal,
     })
 }
