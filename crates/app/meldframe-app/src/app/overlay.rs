@@ -23,7 +23,7 @@ impl App {
 
     /// Whether a dialog is open: Export, Export variables, Import variables, the manage view, or the bind picker (a popover
     /// whose open state the app holds, and that a page draws as a dialog).
-    fn dialog_open(&self) -> bool {
+    pub(crate) fn dialog_open(&self) -> bool {
         let s = &self.state;
         s.export.dialog.is_some()
             || s.variables_io.export.is_some()
