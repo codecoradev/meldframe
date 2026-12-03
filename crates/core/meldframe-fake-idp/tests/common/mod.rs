@@ -2,6 +2,8 @@
 //! `meldframe-oidc` applied) and the steps of a login.
 #![allow(dead_code)]
 
+pub mod receiver;
+
 use base64::Engine as _;
 use meldframe_fake_idp::{Client, Clock, FakeIdp, Reply, Settings, request};
 use meldframe_oidc::{
@@ -20,11 +22,27 @@ pub const WEB_REDIRECT: &str = "https://meldframe.example/v1/auth/callback";
 pub const AGENT: &str = "agent_client";
 pub const AGENT_REDIRECT: &str = "http://127.0.0.1:33418/callback";
 pub const RESOURCE: &str = "http://127.0.0.1:8080/mcp";
+/// A second confidential client, and the address the web client may be sent to after a sign-out.
+pub const OTHER: &str = "mf_other_client";
+pub const OTHER_SECRET: &str = "a-secret-of-the-other-client";
+pub const SIGNED_OUT: &str = "https://meldframe.example/signed-out";
 const WAIT: Duration = Duration::from_secs(5);
 
 pub async fn start() -> FakeIdp {
+    start_with(None).await
+}
+
+/// The fake with the web client's back-channel logout address set to `logout_uri`, when there is one.
+pub async fn start_with(logout_uri: Option<&str>) -> FakeIdp {
+    let mut web = Client::confidential(WEB, SECRET)
+        .redirect(WEB_REDIRECT)
+        .post_logout_redirect(SIGNED_OUT);
+    if let Some(uri) = logout_uri {
+        web = web.backchannel_logout(uri);
+    }
     let mut settings = Settings::new(vec![
-        Client::confidential(WEB, SECRET).redirect(WEB_REDIRECT),
+        web,
+        Client::confidential(OTHER, OTHER_SECRET).redirect(WEB_REDIRECT),
         Client::public(AGENT).redirect(AGENT_REDIRECT),
     ]);
     settings.clock = Clock::fixed(NOW);
@@ -218,4 +236,22 @@ pub fn check_id(
 ) -> Result<IdToken, meldframe_oidc::IdTokenError> {
     let rules = IdTokenRules::new(idp.issuer(), WEB, now, 3600).unwrap();
     verify_id_token(token, jwks, redeemed, &rules)
+}
+
+/// The claims of a token, read without any check (a test reads what the fake wrote).
+pub fn payload(token: &str) -> Value {
+    let part = token.split('.').nth(1).expect("a JWT has a payload");
+    let bytes = base64::engine::general_purpose::URL_SAFE_NO_PAD
+        .decode(part)
+        .unwrap();
+    serde_json::from_slice(&bytes).unwrap()
+}
+
+/// The header of a token, read without any check.
+pub fn header(token: &str) -> Value {
+    let part = token.split('.').next().unwrap();
+    let bytes = base64::engine::general_purpose::URL_SAFE_NO_PAD
+        .decode(part)
+        .unwrap();
+    serde_json::from_slice(&bytes).unwrap()
 }

@@ -1,9 +1,9 @@
-//! The router: discovery, the key set, authorize and token, with the layer that carries out the slow and the
-//! empty `500` switches before any endpoint runs.
+//! The router: discovery, the key set, authorize, token and end-session, with the layer that carries out the slow and
+//! the empty `500` switches before any endpoint runs.
 
-use crate::flow;
 use crate::keys::jwks;
 use crate::state::{Fault, Shared};
+use crate::{endsession, flow};
 use axum::Router;
 use axum::body::Body;
 use axum::extract::{DefaultBodyLimit, Request, State};
@@ -18,6 +18,7 @@ pub(crate) const DISCOVERY: &str = "/.well-known/openid-configuration";
 pub(crate) const JWKS: &str = "/jwks.json";
 pub(crate) const AUTHORIZE: &str = "/authorize";
 pub(crate) const TOKEN: &str = "/token";
+pub(crate) const END_SESSION: &str = "/end-session";
 
 /// The most a request body may hold: a token request is a few hundred bytes.
 const MAX_BODY: usize = 16 * 1024;
@@ -28,6 +29,7 @@ pub(crate) fn router(shared: Arc<Shared>) -> Router {
         .route(JWKS, get(key_set))
         .route(AUTHORIZE, get(flow::authorize))
         .route(TOKEN, post(flow::token))
+        .route(END_SESSION, get(endsession::end_session))
         .layer(DefaultBodyLimit::max(MAX_BODY))
         .layer(from_fn_with_state(shared.clone(), faults))
         .with_state(shared)
@@ -71,6 +73,7 @@ async fn discovery(State(shared): State<Arc<Shared>>) -> Response {
         "issuer": shared.issuer,
         "authorization_endpoint": at(AUTHORIZE),
         "token_endpoint": at(TOKEN),
+        "end_session_endpoint": at(END_SESSION),
         "jwks_uri": at(JWKS),
         "response_types_supported": ["code"],
         "grant_types_supported": ["authorization_code", "refresh_token"],
@@ -80,6 +83,8 @@ async fn discovery(State(shared): State<Arc<Shared>>) -> Response {
         "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post", "none"],
         "code_challenge_methods_supported": ["S256"],
         "authorization_response_iss_parameter_supported": true,
+        "backchannel_logout_supported": true,
+        "backchannel_logout_session_supported": true,
     });
     json_reply(StatusCode::OK, &document)
 }

@@ -15,6 +15,10 @@ pub struct Client {
     /// `None` is a public client (no secret, the `none` method of the token endpoint).
     pub secret: Option<String>,
     pub redirect_uris: Vec<String>,
+    /// Where the fake delivers a back-channel logout token for this client; `None`: it delivers none.
+    pub backchannel_logout_uri: Option<String>,
+    /// The addresses an end-session request of this client may send the browser to, compared as strings.
+    pub post_logout_redirect_uris: Vec<String>,
 }
 
 impl Client {
@@ -29,10 +33,20 @@ impl Client {
             id: id.to_owned(),
             secret: None,
             redirect_uris: Vec::new(),
+            backchannel_logout_uri: None,
+            post_logout_redirect_uris: Vec::new(),
         }
     }
     pub fn redirect(mut self, uri: &str) -> Client {
         self.redirect_uris.push(uri.to_owned());
+        self
+    }
+    pub fn backchannel_logout(mut self, uri: &str) -> Client {
+        self.backchannel_logout_uri = Some(uri.to_owned());
+        self
+    }
+    pub fn post_logout_redirect(mut self, uri: &str) -> Client {
+        self.post_logout_redirect_uris.push(uri.to_owned());
         self
     }
 }
@@ -130,6 +144,9 @@ pub enum Fault {
     BadSignature,
     /// Every token's header names the `typ` of another kind of token.
     WrongType,
+    /// Every logout token has the same `jti`, so the second one delivered is a replay (the other tokens have no replay
+    /// rule to break: an access token is a bearer credential and an ID token is read once).
+    ReplayedJti,
 }
 
 #[derive(Debug)]
@@ -154,6 +171,24 @@ pub(crate) struct Refresh {
     pub resource: Option<String>,
 }
 
+/// A sign-in: a code the fake redeemed for a client, which an end-session ends.
+#[derive(Debug, Clone)]
+pub(crate) struct SignIn {
+    pub sid: String,
+    pub sub: String,
+    pub client_id: String,
+}
+
+/// A back-channel logout delivery the fake made (or tried to make).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Delivery {
+    pub client_id: String,
+    pub sid: Option<String>,
+    /// The status the address answered; `None`: it was not reached (nobody listened, the time ran out, or the address
+    /// is not `http` on loopback, which the fake never calls).
+    pub status: Option<u16>,
+}
+
 #[derive(Debug)]
 pub(crate) struct Inner {
     pub faults: Vec<Fault>,
@@ -165,6 +200,8 @@ pub(crate) struct Inner {
     pub counter: u64,
     pub codes: HashMap<String, Code>,
     pub refresh: HashMap<String, Refresh>,
+    pub signins: Vec<SignIn>,
+    pub deliveries: Vec<Delivery>,
 }
 
 impl Inner {
@@ -205,6 +242,8 @@ impl Shared {
                 counter: 0,
                 codes: HashMap::new(),
                 refresh: HashMap::new(),
+                signins: Vec::new(),
+                deliveries: Vec::new(),
             }),
         }
     }
