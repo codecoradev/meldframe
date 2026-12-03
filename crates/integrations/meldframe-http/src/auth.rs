@@ -4,9 +4,8 @@ use crate::reply::{Failure, Reply};
 use axum::http::{HeaderMap, header};
 
 pub use meldframe_auth::{
-    AsyncAuthenticator, AuthError, AuthFuture, Authenticator, Credential, DevTokens,
-    DevTokensRefused, Identity, MIN_TOKEN_LEN, SpecError, check_dev_listen,
-    check_dev_tokens_allowed, dev_tokens_warning,
+    AuthError, AuthFuture, Authenticator, Credential, DevTokens, DevTokensRefused, Identity,
+    MIN_TOKEN_LEN, SpecError, check_dev_listen, check_dev_tokens_allowed, dev_tokens_warning,
 };
 
 /// The token of exactly one `Authorization: Bearer <token>` header; the scheme is case-insensitive.

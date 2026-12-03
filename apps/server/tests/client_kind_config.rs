@@ -2,13 +2,20 @@
 //! development token (`MELDFRAME_DEV_TOKEN_KINDS`). A bad value is an error that names the variable and never repeats a
 //! token; an unset one changes nothing.
 
+use futures_util::FutureExt;
 use meldframe_host::{AcceptedKinds, ClientKind, Principal};
-use meldframe_http::{Authenticator, DevTokens};
+use meldframe_http::{Authenticator, Credential, DevTokens, Identity};
 use meldframe_server::settings::{CLIENT_KINDS, Settings};
 use std::collections::HashMap;
 
 const A: &str = "agent-token-aaaaaaaa-1";
 const D: &str = "desktop-token-cccccc-3";
+
+/// The principal behind `token`: a table of development tokens answers at once, so the future is ready.
+fn principal_of(t: &DevTokens, token: &str) -> Option<Principal> {
+    let answer = t.authenticate(Credential::bearer(token)).now_or_never();
+    answer.expect("ready").ok().map(Identity::into_principal)
+}
 
 fn settings(value: Option<&str>) -> Result<Settings, String> {
     let map: HashMap<&str, String> = value
@@ -73,7 +80,7 @@ fn a_dev_token_is_an_agent_unless_the_configuration_gives_it_a_kind() {
     let spec = format!("{A}:ws_1:agent:a,{D}:ws_1:user:d");
     let plain = DevTokens::parse(&spec).unwrap();
     assert_eq!(
-        plain.authenticate(D).unwrap().client_kind(),
+        principal_of(&plain, D).unwrap().client_kind(),
         ClientKind::Agent
     );
     let set = DevTokens::parse(&spec)
@@ -81,15 +88,15 @@ fn a_dev_token_is_an_agent_unless_the_configuration_gives_it_a_kind() {
         .with_kinds(&format!("{D}=desktop"))
         .unwrap();
     assert_eq!(
-        set.authenticate(D).unwrap().client_kind(),
+        principal_of(&set, D).unwrap().client_kind(),
         ClientKind::Desktop
     );
     assert_eq!(
-        set.authenticate(A).unwrap().client_kind(),
+        principal_of(&set, A).unwrap().client_kind(),
         ClientKind::Agent
     );
     // The kind is not part of who the principal is: the workspace and the actor are as they were.
-    let who = set.authenticate(D).unwrap();
+    let who = principal_of(&set, D).unwrap();
     assert_eq!(
         (who.workspace.as_str(), who.actor.as_str()),
         ("ws_1", "user:d")

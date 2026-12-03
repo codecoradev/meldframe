@@ -1,24 +1,32 @@
 //! Development tokens: read from configuration, never from argv; refused in release unless allowed.
 
+use futures_util::FutureExt;
 use meldframe_host::Principal;
 use meldframe_http::{
-    Authenticator, DevTokens, check_dev_listen, check_dev_tokens_allowed, dev_tokens_warning,
+    Authenticator, Credential, DevTokens, Identity, check_dev_listen, check_dev_tokens_allowed,
+    dev_tokens_warning,
 };
+
+/// The principal behind `token`: a table of development tokens answers at once, so the future is ready.
+fn who(t: &DevTokens, token: &str) -> Option<Principal> {
+    let answer = t.authenticate(Credential::bearer(token)).now_or_never();
+    answer.expect("ready").ok().map(Identity::into_principal)
+}
 
 #[test]
 fn tokens_map_to_a_workspace_and_an_actor() {
     let t = DevTokens::parse("tok-one-1-abcdefgh:ws_1:agent:a, tok-two-2-abcdefgh:ws_2:human:b")
         .unwrap();
     assert_eq!(
-        t.authenticate("tok-one-1-abcdefgh"),
+        who(&t, "tok-one-1-abcdefgh"),
         Some(Principal::new("ws_1", "agent:a"))
     );
     assert_eq!(
-        t.authenticate("tok-two-2-abcdefgh"),
+        who(&t, "tok-two-2-abcdefgh"),
         Some(Principal::new("ws_2", "human:b"))
     );
-    assert_eq!(t.authenticate("tok-one-1-abcdefg"), None);
-    assert_eq!(t.authenticate(""), None);
+    assert_eq!(who(&t, "tok-one-1-abcdefg"), None);
+    assert_eq!(who(&t, ""), None);
 }
 
 #[test]

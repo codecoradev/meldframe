@@ -9,7 +9,7 @@ use meldframe_host::{
 use meldframe_http::snapshot::{
     AttributionCache, MAX_CACHED_FILES, Read, Snapshots, snapshot_cached,
 };
-use meldframe_http::{AsyncAuthenticator, Config, DevTokens, Failure, Rate};
+use meldframe_http::{Authenticator, Config, DevTokens, Failure, Rate};
 use meldframe_protocol::{Command, FileSnapshot, NodePatch};
 use serde_json::json;
 use std::sync::Arc;
@@ -177,7 +177,7 @@ fn read(scanned: bool) -> Read {
 const TOKEN: &str = "tok-user-alice-001";
 
 fn router(fake: Fake, burst: u32) -> Router {
-    let auth: Arc<dyn AsyncAuthenticator> =
+    let auth: Arc<dyn Authenticator> =
         Arc::new(DevTokens::parse(&format!("{TOKEN}:ws_1:user:alice")).unwrap());
     let rate = Rate {
         burst,

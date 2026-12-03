@@ -10,13 +10,13 @@ use http_common::{
     Fake, Flaky, Later, Silent, TOKEN, add, body, config, json, post, quick, within,
 };
 use meldframe_http::mcp::McpConfig;
-use meldframe_http::{AsyncAuthenticator, router, router_with_mcp_config};
+use meldframe_http::{Authenticator, router, router_with_mcp_config};
 use meldframe_server::{Server, SharedServer};
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use tower::ServiceExt;
 
-fn mcp_app(auth: Arc<dyn AsyncAuthenticator>) -> Router {
+fn mcp_app(auth: Arc<dyn Authenticator>) -> Router {
     let reader = Arc::new(SharedServer::new(Server::assemble()));
     router_with_mcp_config(auth, Fake::ok(), reader, config(), McpConfig::default())
 }
