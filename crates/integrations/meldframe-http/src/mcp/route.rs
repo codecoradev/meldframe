@@ -27,9 +27,10 @@ pub struct McpConfig {
 /// Authenticate before MCP sees the request, with the same checks and budgets as REST: the client's rate, the
 /// token, the principal's rate. The principal goes into the request for the tool call.
 async fn gate(State(s): State<Arc<Shared>>, mut req: Request, next: Next) -> Response {
-    let who = s
-        .client_ok(&rest::peer(&req))
-        .and_then(|()| s.principal(req.headers()));
+    let who = match s.client_ok(&rest::peer(&req)) {
+        Ok(()) => s.principal_async(req.headers()).await,
+        Err(refused) => Err(refused),
+    };
     match who {
         Ok(who) => {
             req.extensions_mut().insert(who);

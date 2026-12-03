@@ -22,6 +22,16 @@ unused-allowed-license = "allow"
 # Workspace crates are `publish = false`, so they carry no licence field.
 private = { ignore = true }
 
+[advisories]
+ignore = [
+    # `rsa` (pulled in by `meldframe-oidc`, ADR-0022 slice 5a): a timing side channel in private-key operations, with
+    # no fixed release. The crate is used to verify a signature with a public key only: no private key is held, loaded
+    # or used by any non-test code, so there is no secret operation to time. Dev-dependencies sign test tokens with
+    # fixed fixture keys that secure nothing. Revisit when `rsa` 0.10 is released or when the verifier moves to
+    # another RSA crate; re-review if any non-test code signs or decrypts with rsa.
+    { id = "RUSTSEC-2023-0071", reason = "rsa is used for public-key verification only (meldframe-oidc); no private-key operation exists in the product; re-review if any non-test code signs or decrypts with rsa" },
+]
+
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"
