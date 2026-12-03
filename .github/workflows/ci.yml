@@ -2,7 +2,8 @@
 #
 # This is the FAST set that every pull request must pass. A `changes` job reads the files of the pull request
 # (scripts/ci/changed-paths.sh), and the work runs as parallel jobs so that a runner with little capacity is not
-# flooded for longer than it must be: `checks (rules)` (scripts self-test, format, layering, size limits, the toolkit
+# flooded for longer than it must be: `checks (rules)` (scripts self-test, format, layering, who may build a person
+# (`principal-mint.sh`), size limits, the toolkit
 # swap graph check, the modular monolith check, licences, UI literals; always), `checks (lint)` and `checks (test)`
 # (clippy, and the Rust tests with the protocol drift check) and `checks (web)` (typecheck, lint, tests, build, UI
 # literals, licences) when the main workspace changed, and `migrations` (needs a Postgres service); the required
@@ -120,6 +121,8 @@ jobs:
         run: cargo fmt --all --check
       - name: Layering (kinds, groups, UI toolkit usage)
         run: cargo xtask deps-check
+      - name: Principal minting (who may build a person, and which manifests enable the feature that does)
+        run: sh scripts/ci/principal-mint.sh
       - name: Toolkit swap (no front end crate under the app layer and the core; the headless harness on them only)
         run: cargo xtask toolkit-swap --graph-only
       - name: Size limits (500 lines per file, 50,000 per crate, tests included)

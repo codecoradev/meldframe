@@ -120,8 +120,9 @@ impl Principal {
     }
 
     /// A [`Kind::Person`] with every tier. Only the code that has verified a sign-in cookie calls this
-    /// (`meldframe-auth`); the name is meant to be found by a search. A CI check that fails the build when it appears
-    /// elsewhere (`scripts/ci/principal-mint.sh`, ADR-0022 slice 1) is a follow-up pull request and does not exist yet.
+    /// (`meldframe-auth`); the name is meant to be found by a search. `scripts/ci/principal-mint.sh` fails the build
+    /// when it appears anywhere but this crate, a test file and `meldframe-auth`, and when a manifest enables `mint`
+    /// outside `meldframe-auth`; it is a check, not a seal (ADR-0022).
     #[cfg(feature = "mint")]
     #[doc(hidden)]
     pub fn __mint_person(workspace: impl Into<String>, actor: impl Into<String>) -> Self {
