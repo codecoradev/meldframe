@@ -1,0 +1,390 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      1280.0,
+      800.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1280.0,
+          800.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1280.0,
+              800.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  0.0,
+                  671.0,
+                  1280.0,
+                  33.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      448.5,
+                      671.0,
+                      383.0,
+                      33.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          464.5,
+                          675.0,
+                          331.0,
+                          25.0
+                        ],
+                        "key": "text",
+                        "name": "This delete needs the owner's approval and was not done.",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          803.5,
+                          675.5,
+                          24.0,
+                          24.0
+                        ],
+                        "key": "toast-close",
+                        "name": "Dismiss",
+                        "role": "button"
+                      }
+                    ],
+                    "key": "notice-1",
+                    "role": "group"
+                  }
+                ],
+                "key": "toast-region",
+                "name": "This delete needs the owner's approval and was not done. Dismiss",
+                "role": "status",
+                "states": [
+                  "live-polite"
+                ]
+              },
+              {
+                "bounds": [
+                  0.0,
+                  16.0,
+                  1280.0,
+                  0.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      16.0,
+                      16.0,
+                      1248.0,
+                      0.0
+                    ],
+                    "key": "banner-region-alert",
+                    "role": "alert",
+                    "states": [
+                      "live-assertive"
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      16.0,
+                      16.0,
+                      1248.0,
+                      0.0
+                    ],
+                    "key": "banner-region-status",
+                    "role": "status",
+                    "states": [
+                      "live-polite"
+                    ]
+                  }
+                ],
+                "key": "banners",
+                "role": "group"
+              }
+            ],
+            "key": "feedback",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/#0",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "feedback",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/#0/feedback",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "toast-region",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/feedback/toast-region",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        671.0,
+        1280.0,
+        33.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2a1f1fff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "notice-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/#0/feedback/toast-region/notice-1",
+      "radius": 8.0,
+      "rect": [
+        448.48,
+        671.0,
+        383.03,
+        33.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#fca5a5ff",
+      "key": "text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/feedback/toast-region/notice-1/text",
+      "radius": 0.0,
+      "rect": [
+        464.48,
+        675.0,
+        331.03,
+        25.0
+      ],
+      "role": "text",
+      "text": "This delete needs the owner's approval and was not done."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "toast-close",
+      "label": "Dismiss",
+      "opacity": 1.0,
+      "parent": 4,
+      "path": "kit-root/#0/feedback/toast-region/notice-1/toast-close",
+      "radius": 8.0,
+      "rect": [
+        803.52,
+        675.5,
+        24.0,
+        24.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "icon",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 6,
+      "path": "kit-root/#0/feedback/toast-region/notice-1/toast-close/icon",
+      "radius": 0.0,
+      "rect": [
+        807.52,
+        679.5,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "banners",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/#0/feedback/banners",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        16.0,
+        1280.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "banner-region-alert",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/feedback/banners/banner-region-alert",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        1248.0,
+        0.0
+      ],
+      "role": "alert",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "banner-region-status",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/#0/feedback/banners/banner-region-status",
+      "radius": 0.0,
+      "rect": [
+        16.0,
+        16.0,
+        1248.0,
+        0.0
+      ],
+      "role": "status",
+      "text": null
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    1280.0,
+    800.0
+  ]
+}
