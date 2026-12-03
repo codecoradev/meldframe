@@ -1,11 +1,11 @@
 //! The limits of the adapter: [`Config`], the sizes, times, counts and budgets a call is held to.
 
 use crate::Shutdown;
-use crate::auth::PublicOrigin;
+use crate::auth::{PublicOrigin, WallClock};
 use meldframe_host::{AcceptedKinds, MinVersions};
 use meldframe_ratelimit::{Clock, Rate};
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 /// Limits of the adapter; a request over one is refused with its own code.
 #[derive(Clone)]
@@ -44,6 +44,16 @@ pub struct Config {
     /// request that authenticates by cookie must come from. The default is none, and then no cookie is a credential
     /// on any route: nothing is accepted that cannot be checked.
     pub public_origin: Option<PublicOrigin>,
+    /// The wall clock, in milliseconds since the Unix epoch (the rate limiter's `clock` is monotonic and is not this one):
+    /// a socket opened with a bearer token ends when it says the token's expiry has come.
+    pub wall_clock: WallClock,
+    /// How often a socket of the submit transport looks at the credential it was opened with: its token's expiry, and
+    /// whether its session was revoked (the live socket looks at its own poll). The look costs an atomic load.
+    pub session_poll: Duration,
+    /// How long a socket goes without asking whether its session is still current when nothing has said that it might
+    /// not be (a revocation reaches it much sooner through the bus; this is what ends a socket whose session reached a
+    /// limit, or whose message was lost, while it is silent).
+    pub session_recheck: Duration,
 }
 
 impl std::fmt::Debug for Config {
@@ -82,6 +92,12 @@ impl Default for Config {
             client_kinds: AcceptedKinds::all(),
             min_client_versions: MinVersions::default(),
             public_origin: None,
+            wall_clock: Arc::new(|| {
+                let since = SystemTime::now().duration_since(UNIX_EPOCH);
+                since.map_or(0, |d| u64::try_from(d.as_millis()).unwrap_or(u64::MAX))
+            }),
+            session_poll: Duration::from_millis(250),
+            session_recheck: Duration::from_secs(60),
         }
     }
 }

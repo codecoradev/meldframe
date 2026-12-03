@@ -161,6 +161,21 @@ The review setter, `PUT /v1/files/{file}/batches/{n}/review` with `{"state": "un
 A browser cannot set `Authorization` on a WebSocket, so there is no browser client on this path until Gatehouse; an
 `Origin` check belongs with it.
 
+A credential that ends ends the sockets it opened (ADR-0022, slice 3b), on `/v1/ws` and on `/v1/live/{file}` alike. The
+server sends a close frame with code 4401 (in the range the protocol leaves to applications) and one of two reasons:
+`session_ended`, when the sign-in session of the cookie that opened the socket was revoked (logout, sign out everywhere,
+a back-channel logout), reached its idle or its absolute limit, or has no one to vouch for it any more; and
+`token_expired`, when the bearer token that opened the socket reached its expiry. A revocation that the bus carries
+closes the sockets of that session at their next look between frames (`Config::session_poll`, 250 ms by default, on
+`/v1/ws`; the live poll, `LiveConfig::live_poll`, 250 ms by default, on `/v1/live`); a socket that is inside a call (up
+to `Config::timeout`) looks again when the call returns. A revocation whose message is lost, and a session that reached
+its idle or absolute limit while its socket was silent, are found at the next frame the client sends, which is not
+carried out, or with none at the recheck (`Config::session_recheck`, 60 s by default), so up to a minute later. The close is final for that credential: a client with a bearer token connects again with a fresh
+token, and a page signs in again. A close with this code is not retryable with the same credential. Only a frame that
+the client sent as its own work (an op or a request that the server could read, and that the budget let through)
+restarts the idle limit of a session; pings (of the protocol, or the JSON `ping` of the live socket), text that is no
+message and anything the server sends do not.
+
 ## Server limits
 
 `Server` (`apps/server`) checks these before it opens a room, so a refused call costs no store read. A name the server refuses is `RegistryError::InvalidName`; a
