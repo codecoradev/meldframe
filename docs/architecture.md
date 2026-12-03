@@ -104,6 +104,7 @@ crates/
     meldframe-variables-props  (tool) property tests of the variable commands (renames among them): random runs of replicas against the host gate and room; no library code
     meldframe-module      Module trait, registry (`Registrar::agent_tool`, and `change_tool` for a tool that writes), risk tiers
     meldframe-host        room, store, admission gate; jobs later
+    meldframe-principal   who a call is for (ADR-0022, slice 1): `Principal` (workspace, actor, kind `Person` or `Agent`, risk tiers, client kind), `Principal::may`, `PersonRef` (only `as_person` makes one) and the person constructor `__mint_person` behind the feature `mint` (`person` under `test-support`); re-exported by `meldframe-host`, depends on `meldframe-module` only, portable
     meldframe-rooms       activity log of accepted ops and the room registry (open, close, a bound, idle close by a caller-supplied clock); split from host, which is near its 2,000-line ceiling
     meldframe-ratelimit   a token bucket per key with a caller-supplied clock (std only), the rate limits of the transports; split from meldframe-http, which is at its ceiling
     meldframe-mcp-defs    the MCP tool definitions (name, text, risk tier, input schema) and the JSON the read tools answer with, split from meldframe-http, which is at its ceiling
@@ -113,7 +114,7 @@ crates/
     meldframe-variant     the commands of a variant of a frame (E5.4): its subtree copied with new ids beside the original; the editor and an agent tool apply them as one step
     meldframe-calls       the call log: one entry for every call to a tool, written or refused, with the policy's decision and the outcome code, and no content (E2.4); the server keeps one and `Server::calls` reads it; on Postgres it is `PgCallLog` (table `calls`, written on the store's runtime through a queue of 10,000, so a call never waits for the database; entries past a full queue are counted and dropped)
     meldframe-stream      live event stream logic (ADR-0009), pure and transport-free: a `Hub` per file with a bounded window of durable frames, replay from a sequence number, bounded per-client queues with a resync marker, ephemeral frames, the coalescer of touch hints (`Touches`), a stream cap and a heartbeat schedule driven by a caller-supplied clock
-    meldframe-approvals   approval path for a call with policy Ask (pending, approved, denied, expired; log of decisions); depends on host and rooms
+    meldframe-approvals   approval path for a call with policy Ask (pending, approved, denied, expired; log of decisions); depends on host and rooms; `Approvals::answer` refuses an agent (`AnswerError::NotPerson`)
   engines/                text measurer, rasteriser (traits and adapters)
   integrations/           the adapters, all kind `bin` (decision 47): the HTTP transport and its tool crates (MCP over rmcp) and `meldframe-store-pg`; later Gatehouse OIDC/OAuth, Uteke memory
   features/<name>/        <name> (domain) and <name>-ui (view): variables, export, review, capture, assets, import-tokens

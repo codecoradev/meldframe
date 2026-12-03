@@ -4,7 +4,7 @@
 //! credential (`client.rs`). A server sets a minimum for the kinds it wants kept up to date (a desktop build is
 //! distributed, so it can be old); a kind with no minimum is never asked for a version.
 
-use crate::client::ClientKind;
+use crate::ClientKind;
 use std::fmt;
 
 /// A version as `major.minor.patch`: three decimal numbers, nothing else (no prefix, pre-release or build part).
@@ -79,7 +79,7 @@ impl MinVersions {
             let (kind, version) = entry.split_once('=').ok_or_else(bad)?;
             let kind = ClientKind::parse(kind.trim()).ok_or_else(bad)?;
             let version = ClientVersion::parse(version.trim()).ok_or_else(bad)?;
-            let slot = &mut min.0[kind.index()];
+            let slot = &mut min.0[kind as usize];
             if slot.replace(version).is_some() {
                 return Err(format!("{kind} has two minimum versions"));
             }
@@ -89,7 +89,7 @@ impl MinVersions {
 
     /// The minimum for `kind`, if the server sets one.
     pub fn get(&self, kind: ClientKind) -> Option<ClientVersion> {
-        self.0[kind.index()]
+        self.0[kind as usize]
     }
 
     /// True when no kind has a minimum.
