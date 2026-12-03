@@ -182,8 +182,8 @@ The single step that decides whether a change from any transport is allowed.
 _Avoid_: Middleware, guard
 
 **Risk tier**:
-How much a call can change user data: Read, Change or Delete. Policy is set per tier and may be overridden per agent.
-_Avoid_: Permission level, scope
+How much a call can change user data: Read, Change or Delete. Policy is set per tier and may be overridden per agent. The word "scope" is kept only where a protocol names it, as the OAuth `scope` parameter of a sign-in request (and the wire strings that carry a tier, ADR-0022); screens, tool text and the rest of the code say tier.
+_Avoid_: Permission level, scope (except as the OAuth parameter named above)
 
 **Policy**:
 What the gate does with a call of a given risk tier: Auto (let it through), Ask (the owner must confirm) or Deny (refuse). The defaults are Read Auto, Change Auto and Delete Ask.

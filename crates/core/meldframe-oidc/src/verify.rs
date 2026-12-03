@@ -5,6 +5,7 @@
 //! token teaches a caller nothing about which of its claims would have been refused.
 
 use crate::claims::{Claims, Expect, read_claims};
+use crate::code::text_of_code;
 use crate::header;
 use crate::jwks::{Jwks, Lookup};
 use base64::Engine as _;
@@ -154,13 +155,7 @@ impl VerifyError {
     }
 }
 
-impl fmt::Display for VerifyError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(self.code())
-    }
-}
-
-impl std::error::Error for VerifyError {}
+text_of_code!(VerifyError);
 
 /// Checks a compact JWT against a key set: its shape, its header, its key and its signature.
 pub fn verify_signature(

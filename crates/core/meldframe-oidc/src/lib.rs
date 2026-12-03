@@ -14,19 +14,32 @@
 //! [`Claims::get`]. `typ` absent or `JWT` is accepted, so a token of one kind is told from another by `aud` and by those
 //! claims and not by `typ`.
 //!
-//! Portable: no I/O, no clock (the caller says what time it is), no async runtime, no randomness. Only public keys are
-//! used. The `rsa` crate carries RUSTSEC-2023-0071 (a timing side channel of private-key operations); verifying with a
-//! public key does no such operation, and the entry of `deny.toml` says so. The tests sign with fixed test keys made by
-//! `scripts/make-oidc-test-keys.sh`; they are fixtures and secure nothing.
+//! The login flow (ADR-0022, slice 5b) is the other half: [`Attempt`] (state, nonce and PKCE verifier made from 96 bytes
+//! the caller drew, and checked when the person comes back: the state, the issuer when the response names one, the age),
+//! [`authorize_url`] (the URL the browser is sent to, every value percent-encoded and both addresses held to a plain
+//! shape) and the [`Verifier`] and its S256 challenge.
+//!
+//! Portable: no I/O, no clock (the caller says what time it is), no async runtime, no randomness (the caller hands over
+//! the bytes of an attempt). Only public keys are used. The `rsa` crate carries RUSTSEC-2023-0071 (a timing side channel
+//! of private-key operations); verifying with a public key does no such operation, and the entry of `deny.toml` says so.
+//! The tests sign with fixed test keys made by `scripts/make-oidc-test-keys.sh`; they are fixtures and secure nothing.
 
+mod authorize;
 mod claims;
+mod code;
 mod header;
 mod json;
 mod jwks;
+mod login;
+mod pkce;
 mod verify;
+
+pub use authorize::{AuthorizeError, AuthorizeRequest, authorize_url};
 
 pub use claims::{Claims, ConfigError, Expect, LEEWAY_SECS, MAX_LIFETIME_SECS};
 pub use jwks::{Jwks, JwksError, Lookup, MAX_JWKS_BYTES, MAX_KEYS, PublicKey};
+pub use login::{ATTEMPT_LIFETIME_SECS, Attempt, AttemptError, CallbackError, Redeemed, Returned};
+pub use pkce::{PKCE_METHOD, PkceError, Verifier};
 pub use verify::{
     Accept, MAX_ACCESS_TOKEN, MAX_ID_TOKEN, Signed, Verified, VerifyError, verify, verify_signature,
 };
