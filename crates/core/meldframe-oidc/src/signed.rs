@@ -8,7 +8,8 @@ use std::fmt;
 /// `Signed::new`, which a test scans for), so holding a `Signed` is the proof of a good signature
 /// and the claim checks can ask for nothing less. The payload must only be read through the strict JSON reader of this
 /// crate (no repeated member name); a plain `serde_json::from_slice` keeps the last of two members with one name.
-/// `verify_signature` drops the header: a rule on `typ` stricter than [`crate::Accept`] has to be carried here.
+/// `verify_signature` judges the header, its `typ` included (by the [`crate::Accept`] it is given: a logout token's `typ`
+/// is required), and then drops it.
 pub struct Signed {
     kid: String,
     payload: Vec<u8>,

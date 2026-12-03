@@ -11,9 +11,10 @@
 //! read. Times are whole seconds that name a moment no later than the end of year 9999; a fraction, a string, a
 //! negative number or a number beyond that is refused, so no sum of a time and the leeway can overflow.
 //!
-//! Token type: `Accept` takes a header with no `typ` and one with `JWT`, whatever kind the caller asks for. Confusion
-//! of one kind of token for another is therefore defended here by `aud` and by the claims of slices 5b and 6, never by
-//! `typ` alone.
+//! Token type: for an access token and an ID token `Accept` takes a header with no `typ` and one with `JWT`, so
+//! confusion of one kind of token for another is defended there by `aud` and by the claims of slices 5b and 6, never by
+//! `typ` alone. A logout token is the exception: its `typ` is required and is `logout+jwt` (`Accept::logout_token`),
+//! beside the claims that tell it from the other two.
 
 use crate::VerifyError;
 use crate::json;
