@@ -1,0 +1,226 @@
+//! The rig of the tests of the Design side of the right card: the editor root over the real app layer in a headless Rune window,
+//! with the keys and presses a person makes, and the ops the shell kept for the transport.
+
+use meldframe_app::{Action, Effect, Frame};
+use meldframe_desktop::State;
+use meldframe_desktop::editor::Root;
+use meldframe_desktop::headless;
+use meldframe_protocol::{Command, Node, NodePatch, Variables};
+use rune::{ElementInfo, Key, KeyEvent, Mods, Runtime};
+use serde_json::{Value, json};
+
+pub type Rt = Runtime<State>;
+
+/// Tall enough that the right card shows both panels with no scroll: a press is at the place the tree reports.
+pub const WINDOW: (f32, f32) = (1440.0, 2000.0);
+
+/// A page with a rectangle, a twin, a text and a row frame.
+pub fn file() -> Vec<Node> {
+    serde_json::from_value(json!([
+        {"id": "root", "type": "frame", "name": "Page", "x": 0, "y": 0, "w": 800, "h": 560},
+        {"id": "r1", "type": "rect", "name": "Box", "parentId": "root", "x": 10.5, "y": 20, "w": 100, "h": 50},
+        {"id": "r2", "type": "rect", "name": "Twin", "parentId": "root", "x": 200, "y": 20, "w": 100, "h": 50},
+        {"id": "row", "type": "frame", "name": "Row", "parentId": "root", "x": 0, "y": 100, "w": 300, "h": 120,
+         "layout": "row", "gap": 8, "padding": 4},
+        {"id": "kid", "type": "rect", "name": "Kid", "parentId": "row", "w": 40, "h": 40},
+        {"id": "t1", "type": "text", "name": "Title", "parentId": "root", "x": 400, "y": 10, "w": 100, "h": 30, "text": "Hi"}
+    ]))
+    .expect("the nodes parse")
+}
+
+fn command(v: Value) -> Command {
+    serde_json::from_value(v).expect("a command")
+}
+
+/// A collection `look` of two modes, `light` and `dark`, with the colour `bg` and the number `round`, as the server holds them: the
+/// file is loaded with them, so an op of another actor on them is one the server could have taken.
+pub fn variables() -> Variables {
+    serde_json::from_value(json!({
+        "collections": [{"id": "c1", "name": "look",
+            "modes": [{"id": "light", "name": "Light"}, {"id": "dark", "name": "Dark"}]}],
+        "variables": [
+            {"id": "bg", "collection": "c1", "name": "bg", "type": "color",
+             "values": {"light": "#ffffff", "dark": "#101010"}},
+            {"id": "round", "collection": "c1", "name": "round", "type": "number",
+             "values": {"light": 4, "dark": 12}}
+        ]
+    }))
+    .expect("the variables parse")
+}
+
+/// The state every window starts from: the file and the variables as loaded, a live connection and `select` selected.
+pub fn state(select: Vec<String>) -> State {
+    let mut state = State::with_nodes(Vec::new(), false);
+    state.act(Action::Reload {
+        now_ms: 0,
+        nodes: file(),
+        variables: variables(),
+        seq: 0,
+        applied: Vec::new(),
+    });
+    state.act(Action::Connected { now_ms: 0 });
+    state.act(Action::Select { ids: select });
+    state
+}
+
+/// The editor root over [`state`] with `select` selected.
+pub fn window(select: &[&str]) -> Rt {
+    window_on(select, false)
+}
+
+/// [`window`] on a Mac (Command is the primary modifier) or elsewhere (Control is).
+pub fn window_on(select: &[&str], mac: bool) -> Rt {
+    let ids: Vec<String> = select.iter().map(|s| (*s).to_owned()).collect();
+    let mut rt = headless::runtime_of(Root::Editor, WINDOW, move || {
+        let mut s = state(ids.clone());
+        s.set_mac(mac);
+        s
+    });
+    settle(&mut rt);
+    rt
+}
+
+/// Whether the accessibility tree says the control keyed `key` is pressed in (a toggle that is on).
+pub fn pressed(rt: &Rt, key: &str) -> Option<bool> {
+    let tree = rt.accessibility_tree();
+    let (_, node) = tree
+        .nodes
+        .iter()
+        .find(|(_, n)| n.author_id() == Some(key))?;
+    node.toggled().map(|t| t == rune::accesskit::Toggled::True)
+}
+
+pub fn settle(rt: &mut Rt) {
+    for _ in 0..4 {
+        rt.frame(0.0);
+    }
+    rt.settle_all();
+    rt.frame(0.0);
+}
+
+/// Send actions the way the shell does, then draw.
+pub fn act(rt: &mut Rt, actions: Vec<Action>) {
+    rt.update(|s, _| actions.into_iter().for_each(|a| s.act(a)));
+    settle(rt);
+}
+
+pub fn element(rt: &Rt, key: &str) -> Option<ElementInfo> {
+    rt.elements()
+        .into_iter()
+        .find(|e| e.key.as_deref() == Some(key) && !e.exiting)
+}
+
+#[track_caller]
+pub fn must(rt: &Rt, key: &str) -> ElementInfo {
+    element(rt, key).unwrap_or_else(|| panic!("no element keyed {key}"))
+}
+
+pub fn all_keys(rt: &Rt) -> Vec<String> {
+    rt.elements().into_iter().filter_map(|e| e.key).collect()
+}
+
+pub fn focused(rt: &Rt) -> Option<String> {
+    rt.elements()
+        .into_iter()
+        .find(|e| e.focused)
+        .and_then(|e| e.key)
+}
+
+/// Whether the element `inner` lies inside the element `outer`.
+pub fn inside(inner: &ElementInfo, outer: &ElementInfo) -> bool {
+    inner.rect[0] >= outer.rect[0]
+        && inner.rect[1] >= outer.rect[1]
+        && inner.rect[0] + inner.rect[2] <= outer.rect[0] + outer.rect[2] + 0.01
+        && inner.rect[1] + inner.rect[3] <= outer.rect[1] + outer.rect[3] + 0.01
+}
+
+/// The editor of the field whose root is keyed `field`: the element keyed `input` below it.
+#[track_caller]
+pub fn input(rt: &Rt, field: &str) -> ElementInfo {
+    let root = must(rt, field);
+    rt.elements()
+        .into_iter()
+        .find(|e| {
+            e.key.as_deref() == Some("input") && e.path.starts_with(&format!("{}/", root.path))
+        })
+        .unwrap_or_else(|| panic!("no input in {field}"))
+}
+
+/// The text a field shows.
+pub fn shown(rt: &Rt, field: &str) -> String {
+    input(rt, field).text.unwrap_or_default()
+}
+
+/// A press and a release on the element keyed `key`.
+#[track_caller]
+pub fn click(rt: &mut Rt, key: &str) {
+    let (x, y) = rt
+        .find(key)
+        .unwrap_or_else(|| panic!("no element keyed {key}"));
+    rt.pointer_down(x, y);
+    rt.pointer_up(x, y);
+    settle(rt);
+}
+
+pub fn press(rt: &mut Rt, key: Key) {
+    rt.key(KeyEvent {
+        key,
+        mods: Mods::default(),
+    });
+    settle(rt);
+}
+
+/// Click the editor of `field`, select what it holds and type `text` over it. Nothing is committed.
+pub fn enter(rt: &mut Rt, field: &str, text: &str) {
+    let editor = input(rt, field);
+    let (x, y) = (editor.rect[0] + 2.0, editor.rect[1] + editor.rect[3] / 2.0);
+    rt.pointer_down(x, y);
+    rt.pointer_up(x, y);
+    settle(rt);
+    rt.key(KeyEvent {
+        key: Key::Command('a'),
+        mods: Mods {
+            cmd: true,
+            ..Mods::default()
+        },
+    });
+    settle(rt);
+    press(rt, Key::Text(text.into()));
+}
+
+/// The commands of the ops the shell has for the transport, in order.
+pub fn ops(rt: &Rt) -> Vec<Command> {
+    ops_of(&rt.state)
+}
+
+/// [`ops`] of a state that has no window.
+pub fn ops_of(state: &State) -> Vec<Command> {
+    state
+        .outbox()
+        .iter()
+        .flat_map(|e| match e {
+            Effect::SendOps { ops } => ops.iter().map(|o| o.command.clone()).collect(),
+            _ => Vec::new(),
+        })
+        .collect()
+}
+
+/// An op of another actor, as the server brings it: the app layer works it into the file.
+pub fn from_another_actor(seq: u64, command: Command) -> Action {
+    Action::Frame {
+        now_ms: seq,
+        frame: Frame::Event {
+            seq,
+            actor: "agent:claude".into(),
+            key: Some(format!("other:{seq}")),
+            command,
+        },
+    }
+}
+
+pub fn patch(id: &str, patch: NodePatch) -> Command {
+    Command::UpdateNode {
+        id: id.into(),
+        patch,
+    }
+}

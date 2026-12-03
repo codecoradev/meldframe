@@ -29,6 +29,7 @@ mod link;
 #[cfg(target_arch = "wasm32")]
 mod link_web;
 mod overlay;
+mod panels;
 mod state;
 pub mod tree;
 mod window;

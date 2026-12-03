@@ -63,10 +63,12 @@ impl State {
     /// the app, or the notice. The tick every second is not one.
     pub(crate) fn drain(&mut self) -> bool {
         let Some(net) = &self.net else { return false };
+        let outputs = net.poll();
         let mut changed = false;
-        for output in net.poll() {
+        let mut actions = Vec::new();
+        for output in outputs {
             match output {
-                Output::Action(action) => changed |= self.apply(action),
+                Output::Action(action) => actions.push(action),
                 Output::Problem(problem) => {
                     let notice = problem.map(Notice::Net);
                     changed |= notice != self.notice;
@@ -74,6 +76,8 @@ impl State {
                 }
             }
         }
+        // One burst: the panels' fields are brought in step once, after the last of its actions.
+        changed |= self.apply_all(actions);
         changed
     }
 }

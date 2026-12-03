@@ -1868,9 +1868,11 @@ dependencies = [
  "meldframe-protocol",
  "meldframe-text",
  "meldframe-ui-rune",
+ "properties-ui-rune",
  "rune",
  "serde_json",
  "text-edit-ui-rune",
+ "variables-ui-rune",
 ]
 
 [[package]]

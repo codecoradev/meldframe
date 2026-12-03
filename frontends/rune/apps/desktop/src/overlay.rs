@@ -68,11 +68,16 @@ impl State {
         }
     }
 
-    /// What follows an action or an entry of the palette: the events are taken, the effects go to the transport (or wait in the outbox
-    /// of a state with none), and the view state of the palette is forgotten when the overlay changed. The events it took are returned.
+    /// What follows an action or an entry of the palette: the events are taken, the drafts of the text edit and of the fields of the
+    /// Properties and Variables panels are brought in step with the app layer (a value another actor or an undo changed shows in its
+    /// field, a refused text is put back), the effects go to the transport (or wait in the outbox of a state with none), and the view
+    /// state of the palette is forgotten when the overlay changed. The events it took are returned.
     pub(crate) fn settle(&mut self, effects: Vec<Effect>, before: Option<Overlay>) -> Vec<Event> {
         let events = self.app.take_events();
         self.text.sync(self.app.state());
+        if !self.batching {
+            self.panels.sync(self.app.state());
+        }
         self.route(effects);
         if self.app.state().overlay != before {
             self.palette = PaletteView::default();
