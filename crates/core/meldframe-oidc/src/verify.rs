@@ -1,22 +1,25 @@
-//! The order of the checks, which is part of the contract: the size, the shape, the header, the key, the signature, and
-//! only then the claims. [`verify_signature`] does not read the payload at all; [`verify`], the one entry a caller of
-//! tokens uses, reads it only from the [`Signed`] that a good signature made (no caller can make one, and the claim
-//! reader is private to the crate), so a claim of a token whose signature is not good is never read and an unsigned
-//! token teaches a caller nothing about which of its claims would have been refused.
+//! Checking a token: the shape, the header, the key and the signature, and then the claims.
+//!
+//! The order of the checks is part of the contract: the size, the shape, the header, the key, the signature, and only
+//! then the claims. [`verify_signature`] does not read the payload at all; [`verify`], the one entry a caller of tokens
+//! uses, reads it only from the [`Signed`] that a good signature made (outside the crate no caller can make one, and the claim reader is
+//! private to the crate), so a claim of a token whose signature is not good is never read and an unsigned token teaches
+//! a caller nothing about which of its claims would have been refused.
 
 use crate::claims::{Claims, Expect, read_claims};
 use crate::code::text_of_code;
 use crate::header;
 use crate::jwks::{Jwks, Lookup};
+use crate::signed::Signed;
 use base64::Engine as _;
 use base64::engine::general_purpose::URL_SAFE_NO_PAD as B64;
-use std::fmt;
 
 /// The most bytes of an access token (ADR-0022).
 pub const MAX_ACCESS_TOKEN: usize = 4096;
 /// The most bytes of an ID token or a logout token, and the most any caller may ask for.
 pub const MAX_ID_TOKEN: usize = 8192;
 const ACCESS_TYP: &[&str] = &["at+jwt", "JWT"];
+const ID_TYP: &[&str] = &["JWT"];
 
 /// What the caller accepts of the token itself: its size and the `typ` of its header.
 ///
@@ -38,6 +41,14 @@ impl<'a> Accept<'a> {
         }
     }
 
+    /// An ID token: `typ` absent or `JWT` (`at+jwt` and `logout+jwt` are refused), at most [`MAX_ID_TOKEN`] bytes.
+    pub fn id_token() -> Self {
+        Accept {
+            typ: ID_TYP,
+            max_len: MAX_ID_TOKEN,
+        }
+    }
+
     /// The `typ` values taken when the header has one (a header with none is taken).
     pub fn typ(mut self, typ: &'a [&'a str]) -> Self {
         self.typ = typ;
@@ -48,38 +59,6 @@ impl<'a> Accept<'a> {
     pub fn max_len(mut self, bytes: usize) -> Self {
         self.max_len = bytes.min(MAX_ID_TOKEN);
         self
-    }
-}
-
-/// A token whose signature is good: the `kid` of the key that verified it and its payload, still unread bytes.
-///
-/// Only [`verify_signature`] makes one (the fields are private), so holding a `Signed` is the proof of a good signature
-/// and the claim checks can ask for nothing less. The payload must only be read through the strict JSON reader of this
-/// crate (no repeated member name); a plain `serde_json::from_slice` keeps the last of two members with one name.
-/// `verify_signature` drops the header: a rule on `typ` stricter than [`Accept`] has to be carried here.
-pub struct Signed {
-    kid: String,
-    payload: Vec<u8>,
-}
-
-impl Signed {
-    /// The `kid` of the key that verified the token.
-    pub fn kid(&self) -> &str {
-        &self.kid
-    }
-    /// The payload bytes as signed, unread.
-    pub fn payload(&self) -> &[u8] {
-        &self.payload
-    }
-}
-
-impl fmt::Debug for Signed {
-    /// The `kid` and the size of the payload: no claim value reaches a log line through `{:?}`.
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.debug_struct("Signed")
-            .field("kid", &self.kid)
-            .field("payload_len", &self.payload.len())
-            .finish()
     }
 }
 
@@ -155,8 +134,6 @@ impl VerifyError {
     }
 }
 
-text_of_code!(VerifyError);
-
 /// Checks a compact JWT against a key set: its shape, its header, its key and its signature.
 pub fn verify_signature(
     token: &str,
@@ -185,10 +162,7 @@ pub fn verify_signature(
     if !key.verify(signed.as_bytes(), &decode(sig)?) {
         return Err(VerifyError::BadSignature);
     }
-    Ok(Signed {
-        kid,
-        payload: decode(body)?,
-    })
+    Ok(Signed::new(kid, decode(body)?))
 }
 
 /// A token that passed every check: the `kid` of the key that verified it and its claims.
@@ -209,7 +183,7 @@ pub fn verify(
     let signed = verify_signature(token, jwks, accept)?;
     let claims = read_claims(&signed, expect)?;
     Ok(Verified {
-        kid: signed.kid,
+        kid: signed.kid().to_owned(),
         claims,
     })
 }
@@ -218,3 +192,5 @@ pub fn verify(
 fn decode(segment: &str) -> Result<Vec<u8>, VerifyError> {
     B64.decode(segment).map_err(|_| VerifyError::Malformed)
 }
+
+text_of_code!(VerifyError);
