@@ -144,39 +144,13 @@ fn host_and_port(authority: &str, secure: bool) -> bool {
             None => (authority, None),
         }
     };
-    let port_ok = port.is_none_or(|p| {
-        !p.is_empty()
-            && p.len() <= 5
-            && p.bytes().all(|b| b.is_ascii_digit())
-            && !p.starts_with('0')
-            && p.parse::<u32>().is_ok_and(|n| n <= 65535)
-    });
+    let port_ok = port.is_none_or(|p| meldframe_text::port_number(p, None));
     let host_ok = if secure {
-        dns_name(host)
+        meldframe_text::dns_name(host, 2)
     } else {
         matches!(host, "localhost" | "127.0.0.1" | "[::1]")
     };
     host_ok && port_ok
-}
-
-/// A host as the module's doc says: two labels or more, a last label that is not a number, and the length caps.
-fn dns_name(host: &str) -> bool {
-    let label = |l: &&str| {
-        !l.is_empty()
-            && l.len() <= 63
-            && !l.starts_with('-')
-            && !l.ends_with('-')
-            && l.bytes()
-                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
-    };
-    let labels: Vec<&str> = host.split('.').collect();
-    let last = labels[labels.len() - 1];
-    // The last label is what a URL parser reads to decide that a host is an IPv4 address in decimal, octal or hex.
-    let number = last.bytes().all(|b| b.is_ascii_digit())
-        || last
-            .strip_prefix("0x")
-            .is_some_and(|h| h.bytes().all(|b| b.is_ascii_hexdigit()));
-    host.len() <= 253 && labels.len() >= 2 && !number && labels.iter().all(label)
 }
 
 /// Empty, or `/` and segments of `A-Z a-z 0-9 . _ ~ -` with none empty (a last one may be, for a trailing slash) and

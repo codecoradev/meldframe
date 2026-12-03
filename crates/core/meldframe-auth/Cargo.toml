@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-auth"
-description = "Who is calling (E2.1, E2.2, ADR-0022): the asynchronous authentication seam, the credential and the identity it answers with, and the development-token adapter. No I/O, no clock, no async runtime."
+description = "Who is calling (E2.1, E2.2, ADR-0022): the asynchronous authentication seam, the credential and the identity it answers with, the development-token adapter, and the pure rules for reading a session cookie and judging an Origin. No I/O, no clock, no async runtime."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

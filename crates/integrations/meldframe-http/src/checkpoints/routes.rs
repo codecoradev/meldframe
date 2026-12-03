@@ -104,7 +104,11 @@ async fn list(
     Path(file): Path<String>,
     req: Request<Body>,
 ) -> axum::response::Response {
-    let who = match s.shared.caller(&peer(&req), req.headers()).await {
+    let who = match s
+        .shared
+        .page_caller(&peer(&req), req.method(), req.headers())
+        .await
+    {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };
@@ -247,7 +251,11 @@ async fn create(
     Path(file): Path<String>,
     req: Request<Body>,
 ) -> axum::response::Response {
-    let who = match s.shared.caller(&peer(&req), req.headers()).await {
+    let who = match s
+        .shared
+        .page_caller(&peer(&req), req.method(), req.headers())
+        .await
+    {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };

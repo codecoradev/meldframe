@@ -128,6 +128,38 @@ fn the_identity_keeps_the_kind_and_the_client_of_the_credential() {
     assert_eq!(b.principal().client_kind(), ClientKind::Web);
 }
 
+/// The table of development tokens knows bearer tokens only: a session cookie, even one whose text is a listed token,
+/// is a wrong credential for it and never an outage.
+#[test]
+fn the_dev_tokens_refuse_a_session_cookie() {
+    let t = dev();
+    for value in [TOKEN, OTHER, "nope"] {
+        let err = now(t.authenticate(Credential::cookie(value))).unwrap_err();
+        assert_eq!(err, AuthError::Unauthenticated, "{value:?}");
+    }
+}
+
+/// A cookie credential is a cookie and not a bearer token, and the two accessors say so.
+#[test]
+fn a_credential_is_one_kind_or_the_other() {
+    let b = Credential::bearer("tok");
+    let c = Credential::cookie("sid");
+    assert_eq!((b.as_bearer(), b.as_cookie()), (Some("tok"), None));
+    assert_eq!((c.as_bearer(), c.as_cookie()), (None, Some("sid")));
+}
+
+#[test]
+fn a_cookie_credential_never_prints_its_text_either() {
+    let secret = "secret-session-0123456789";
+    let c = Credential::cookie(secret);
+    for shown in [format!("{c:?}"), format!("{c:#?}")] {
+        assert!(
+            !shown.contains("secret") && shown.contains("Cookie"),
+            "{shown}"
+        );
+    }
+}
+
 #[test]
 fn a_credential_never_prints_its_text() {
     let secret = "secret-bearer-0123456789";

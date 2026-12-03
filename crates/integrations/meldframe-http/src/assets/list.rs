@@ -62,7 +62,11 @@ fn parse(query: Option<&str>) -> Result<(usize, Option<String>), AssetError> {
 }
 
 pub(crate) async fn list(State(s): State<Arc<State_>>, req: Request<Body>) -> Response {
-    let who = match s.shared.caller(&peer(&req), req.headers()).await {
+    let who = match s
+        .shared
+        .page_caller(&peer(&req), req.method(), req.headers())
+        .await
+    {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };

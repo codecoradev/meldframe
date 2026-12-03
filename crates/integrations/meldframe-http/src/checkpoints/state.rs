@@ -255,7 +255,11 @@ pub(crate) async fn state(
     Path((file, n)): Path<(String, String)>,
     req: Request<Body>,
 ) -> axum::response::Response {
-    let who = match s.shared.caller(&peer(&req), req.headers()).await {
+    let who = match s
+        .shared
+        .page_caller(&peer(&req), req.method(), req.headers())
+        .await
+    {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };

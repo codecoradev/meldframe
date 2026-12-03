@@ -144,6 +144,11 @@ home = "crates/core/meldframe-css"
 use = "read the number with meldframe-css (one reader; D5 of docs/audits/2026-11-25-rust-modular-monolith.md)"
 ban = ["b'.' | b'-' | b'+'", "b'.' | b'+' | b'-'"]
 
+[shared.host_name]
+home = "crates/core/meldframe-text/src/host.rs"
+use = "use meldframe_text::{dns_name, port_number} (one reader of a host name; the last label that reads as an IPv4 number, `0x` and hex digits included, is refused there). This pattern is a tripwire against copying that one spelling, not a guarantee: another way to write the rule passes it, so review a new host reader by hand"
+ban = ["strip_prefix(\"0x\")"]
+
 # MM3: groups of copies that exist today (the first run). Each entry goes when its copies are one.
 
 [[allow_copy]]
