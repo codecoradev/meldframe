@@ -1,0 +1,30 @@
+[package]
+name = "meldframe-identity"
+description = "People, workspaces and memberships (E2.1, ADR-0022): the identity of a subject, the sign-up allow-list, the actor of a person, the synchronous IdentityStore seam, its memory adapter and the contract every adapter passes. No I/O, no clock, no randomness."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "core"
+
+[features]
+# The contract suite and `store_contract!`, which every adapter of `IdentityStore` runs. Off by default: a product
+# build, WASM included, does not carry it.
+contract = []
+
+[dependencies]
+meldframe-text = { path = "../meldframe-text" }
+
+[dev-dependencies]
+# The tests of this crate run the contract on the memory adapter.
+meldframe-identity = { path = ".", features = ["contract"] }
+
+# See meldframe-text/Cargo.toml: the tests run under WASM through wasm-bindgen-test (`just wasm-test`); each test
+# file imports it as `test` on wasm32 only.
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "=0.3.80"
+
+[lints]
+workspace = true
