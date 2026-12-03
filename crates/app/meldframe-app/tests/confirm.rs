@@ -8,10 +8,11 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 
 mod common;
 mod scripted;
+use common::keys::{exists, focused, key, nothing};
 use common::*;
 use meldframe_app::{
     Action, ActivityOp, BatchRef, CheckpointKind as Kind, Confirm, Connection, Effect, Event,
-    RightTab,
+    KeyFocus, RightTab,
 };
 use scripted::*;
 
@@ -394,5 +395,30 @@ fn a_manual_row_with_the_same_name_by_someone_else_is_not_my_request() {
             .iter()
             .any(|e| matches!(e, Event::CheckpointMade { .. })),
         "the old rule guessed by the label"
+    );
+}
+
+#[test]
+fn the_plain_keys_of_a_control_in_the_question_are_the_questions_not_the_editors() {
+    // The Activity panel draws the question before a revert or a restore as a dialog with the focus on Cancel, so Delete, an arrow or a
+    // tool letter pressed on one of its buttons must not delete or move what is selected behind it (a front end can only say that a
+    // control has the focus: `KeyFocus::Control`).
+    let mut c = two_batches();
+    c.l.send(Action::Select { ids: ids(&["r1"]) });
+    c.send(op(ActivityOp::AskRestore { id: "1".into() }));
+    assert_eq!(confirm(&c), Some(Confirm::Restore { id: "1".into() }));
+    c.l.events.clear();
+    let at = x(&c, "r1");
+    for k in ["Delete", "Backspace", "ArrowRight", "ArrowDown", "r", "t"] {
+        nothing(&mut c.l, focused(key(k), KeyFocus::Control));
+    }
+    assert_eq!(x(&c, "r1"), at, "the node did not move");
+    assert_eq!(c.l.app.state().selection, ids(&["r1"]));
+    c.send(op(ActivityOp::Cancel {}));
+    assert_eq!(confirm(&c), None);
+    c.l.send(focused(key("Delete"), KeyFocus::Control));
+    assert!(
+        !exists(&c.l, "r1"),
+        "with the question gone Delete is the editor's"
     );
 }

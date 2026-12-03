@@ -1,5 +1,6 @@
-//! A control inside an open dialog is not the editor's page (`KeyFocus::Control` while the manage view, the Import variables dialog
-//! or an overlay is open): a front end can only say that a control has the focus, so the app layer decides, from its own state,
+//! A control inside an open dialog is not the editor's page (`KeyFocus::Control` while the manage view, the Import variables dialog,
+//! the Export variables dialog, the bind picker or an overlay is open; the question before a revert is in `confirm.rs`, and the
+//! Export dialog opens only for a selected frame, so it is not one of the openers here): a front end can only say that a control has the focus, so the app layer decides, from its own state,
 //! that the plain keys belong to the dialog and are not the editor's. Delete, the arrows and the tool letters then do nothing to the
 //! selection behind the dialog; the same keys with the dialogs closed still do, and a combination with Ctrl or Command (undo) is the
 //! editor's either way, as it is for a card of the layout.
@@ -53,9 +54,14 @@ fn open_palette(l: &mut Loopback) {
 /// What each way to open something that takes the keys does to a control that has the focus.
 type Opener = (&'static str, fn(&mut Loopback));
 
-const OPENERS: [Opener; 4] = [
+fn open_variables_export(l: &mut Loopback) {
+    l.send(Action::OpenVariablesExport {});
+}
+
+const OPENERS: [Opener; 5] = [
     ("the manage view", open_manage),
     ("the Import variables dialog", open_import),
+    ("the Export variables dialog", open_variables_export),
     ("the bind picker", open_picker),
     ("the palette", open_palette),
 ];
@@ -116,6 +122,7 @@ fn a_dialog_closed_again_gives_the_keys_back() {
             op: ManageOp::Close {},
         });
         l.send(Action::CloseVariablesImport {});
+        l.send(Action::CloseVariablesExport {});
         l.send(Action::ClosePicker {});
         l.send(Action::Overlay {
             op: OverlayOp::Close {
@@ -151,4 +158,18 @@ fn a_text_field_keeps_every_key_whether_or_not_a_dialog_is_open() {
     drain(&mut l);
     nothing(&mut l, focused(key("Delete"), KeyFocus::TextField));
     assert!(exists(&l, "r1"));
+    // A field owns the combinations too (its own text undo), where a card lets them through: widening the rule from `Control` to
+    // any focus other than the page would turn this into an undo of the document.
+    l.send(Action::Move {
+        id: "r1".into(),
+        x: 40.0,
+        y: 0.0,
+    });
+    drain(&mut l);
+    nothing(&mut l, focused(ctrl("z"), KeyFocus::TextField));
+    assert_eq!(
+        get(&l.app, "r1").x,
+        40.0,
+        "Ctrl+Z in a field is the field's"
+    );
 }

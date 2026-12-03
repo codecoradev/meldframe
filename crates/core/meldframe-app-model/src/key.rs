@@ -16,7 +16,8 @@ pub use meldframe_camera::Modifiers;
 pub enum KeyFocus {
     /// Nothing owns the keys: the canvas, or no element in particular.
     Page,
-    /// A button, a link or another control that Enter activates: Enter is the control's, the other keys are the editor's.
+    /// A button, a link or another control that Enter activates: Enter is the control's, the other keys are the editor's, unless a
+    /// dialog, the question before a revert or a restore, or an overlay is open: the app layer then takes the focus as `Region`.
     Control,
     /// A card of the layout, a menu or a dialog: it keeps the plain keys for what is inside it (Delete and the tool letters must
     /// not reach the canvas). Combinations with Ctrl, Command or Option, such as undo and Option+1, still go to the editor.
