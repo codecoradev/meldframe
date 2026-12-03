@@ -2,5 +2,5 @@
   "file": "app_bg.wasm",
   "unit": "bytes of gzip level 9 (node zlib, as scripts/smoke.mjs prints it)",
   "budgetBytes": 5000000,
-  "baselineBytes": 4526972
+  "baselineBytes": 4832581
 }
