@@ -1,0 +1,211 @@
+[
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "feedback",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 3,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback",
+    "radius": 0.0,
+    "rect": [
+      272.0,
+      0.0,
+      868.0,
+      2000.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "empty",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 5,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/empty",
+    "radius": 0.0,
+    "rect": [
+      272.0,
+      0.0,
+      868.0,
+      2000.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#1e1e21ff",
+    "focusable": false,
+    "key": "empty-state",
+    "label": "No frames yet",
+    "opacity": 1.0,
+    "parent": 6,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/empty/empty-state",
+    "radius": 12.0,
+    "rect": [
+      546.0,
+      917.5,
+      320.0,
+      165.0
+    ],
+    "role": "region",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "title",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 7,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/empty/empty-state/title",
+    "radius": 0.0,
+    "rect": [
+      651.78,
+      941.5,
+      108.45,
+      23.0
+    ],
+    "role": "heading",
+    "scale": 1.0,
+    "text": "No frames yet"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "text",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 7,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/empty/empty-state/text",
+    "radius": 0.0,
+    "rect": [
+      571.86,
+      976.5,
+      268.3,
+      38.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Press F and drag to draw a frame, or ask an agent connected over MCP to make one."
+  },
+  {
+    "fill": "#2563ebff",
+    "focusable": true,
+    "key": "add-frame",
+    "label": "Add a frame",
+    "opacity": 1.0,
+    "parent": 7,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/empty/empty-state/add-frame",
+    "radius": 8.0,
+    "rect": [
+      654.72,
+      1026.5,
+      102.58,
+      32.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 10,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/empty/empty-state/add-frame/label",
+    "radius": 0.0,
+    "rect": [
+      670.72,
+      1034.0,
+      70.58,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Add a frame"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "toast-region",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 5,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/toast-region",
+    "radius": 0.0,
+    "rect": [
+      272.0,
+      1904.0,
+      868.0,
+      0.0
+    ],
+    "role": "status",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "banners",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 5,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners",
+    "radius": 0.0,
+    "rect": [
+      272.0,
+      16.0,
+      868.0,
+      0.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "banner-region-alert",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 13,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-alert",
+    "radius": 0.0,
+    "rect": [
+      288.0,
+      16.0,
+      836.0,
+      0.0
+    ],
+    "role": "alert",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "banner-region-status",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 13,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status",
+    "radius": 0.0,
+    "rect": [
+      288.0,
+      16.0,
+      836.0,
+      0.0
+    ],
+    "role": "status",
+    "scale": 1.0,
+    "text": null
+  }
+]

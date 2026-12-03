@@ -1,7 +1,8 @@
 //! The state of the window: the app layer, the network half or what it has been asked to do, the notice about reaching the server and the cached shape of the canvas.
 
 use canvas_ui_rune::SceneShape;
-use meldframe_app::{Action, App, Connection, Effect, LoadError};
+use feedback_ui_rune::ToastUi;
+use meldframe_app::{Action, App, CameraOp, Connection, Effect, LoadError};
 #[cfg(not(target_arch = "wasm32"))]
 use meldframe_net::{Config, ConfigError, Net as NativeNet, Problem};
 #[cfg(target_arch = "wasm32")]
@@ -79,6 +80,12 @@ pub struct State {
     pub(crate) utc_offset_min: i32,
     /// Whether the actions of a burst are being applied (`apply_all`): the panels are synced once when it ends, not after each one.
     pub(crate) batching: bool,
+    /// The toast of the feedback layer: the message that is up and when it came (`feedback`).
+    pub(crate) toast: ToastUi,
+    /// The clock the toast and the Retry button read, in milliseconds on the wall clock the network half stamps with.
+    pub(crate) clock: fn() -> u64,
+    /// What a restart of the network half needs, kept once it has started (`feedback::reload`); none for a state with no network.
+    pub(crate) restart: Option<crate::feedback::Restart>,
 }
 
 impl State {
@@ -113,7 +120,36 @@ impl State {
             panels: panels::PanelsUi::default(),
             utc_offset_min: 0,
             batching: false,
+            toast: ToastUi::default(),
+            clock: crate::feedback::wall_ms,
+            restart: None,
         }
+    }
+
+    /// Make this state the one of the fresh app `app`, keeping what belongs to the person and the host and not to the file: the
+    /// platform, the zone, the name of the file and the actor, the toast, the clock and what a restart needs. The panels, the drafts,
+    /// the cached shape and the notice start again, because they were made for the file that was dropped.
+    pub(crate) fn renew(&mut self, app: App) {
+        // The canvas is laid out once and tells the app its size then; it is the same element after the new app, so it would not say
+        // so again, and a fresh app that does not know the size cannot centre a frame or fit the view.
+        let viewport = self.app.state().viewport;
+        let kept = State {
+            mac: self.mac,
+            utc_offset_min: self.utc_offset_min,
+            file: self.file.take(),
+            actor: std::mem::take(&mut self.actor),
+            toast: std::mem::take(&mut self.toast),
+            clock: self.clock,
+            restart: self.restart.take(),
+            ..State::of(app)
+        };
+        *self = kept;
+        self.apply(Action::Camera {
+            op: CameraOp::SetViewport {
+                w: viewport.w,
+                h: viewport.h,
+            },
+        });
     }
 
     /// A file with the nodes it is given and no way to reach a server, which the status line says; the error is the app layer's

@@ -4,6 +4,7 @@
 //! the app layer. It is native only (`meldframe-net` uses blocking sockets and threads); the browser's counterpart is
 //! `link_web.rs`, over `meldframe-net-web`.
 
+use crate::feedback::Restart;
 use crate::{Notice, State};
 use meldframe_app::{App, Effect};
 use meldframe_net::{Config, Net, Output, Waker};
@@ -55,8 +56,26 @@ impl State {
     /// Start the network half. Rune calls this once, with the waker the network threads use to ask for a frame.
     pub(crate) fn start(&mut self, wake: Waker) {
         if let Some(config) = self.config.take() {
+            self.restart = Some(Restart {
+                config: config.clone(),
+                wake: wake.clone(),
+            });
             self.net = Some(Net::start(config, wake));
         }
+    }
+
+    /// Load the file again: the network half is dropped and started anew on a fresh app, which takes the file as its first reload.
+    /// What a halted app holds (the drafts, the queued changes, the history) goes with it. A state with no network half has nothing
+    /// to start, and nothing happens.
+    pub(crate) fn reload(&mut self) {
+        let Some(Restart { config, wake }) = self.restart.clone() else {
+            return;
+        };
+        self.net = None;
+        let app = App::new(&config.actor, "desktop", session(), Vec::new(), 0)
+            .expect("an empty file loads");
+        self.renew(app);
+        self.net = Some(Net::start(config, wake));
     }
 
     /// Take what the network half has and give it to the app layer. True when something the view shows changed: an event of

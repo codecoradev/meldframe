@@ -1,0 +1,173 @@
+[
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "feedback",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 3,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback",
+    "radius": 0.0,
+    "rect": [
+      272.0,
+      0.0,
+      868.0,
+      2000.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "toast-region",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 5,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/toast-region",
+    "radius": 0.0,
+    "rect": [
+      272.0,
+      1904.0,
+      868.0,
+      0.0
+    ],
+    "role": "status",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "banners",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 5,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners",
+    "radius": 0.0,
+    "rect": [
+      272.0,
+      16.0,
+      868.0,
+      52.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "banner-region-alert",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 7,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-alert",
+    "radius": 0.0,
+    "rect": [
+      288.0,
+      16.0,
+      836.0,
+      0.0
+    ],
+    "role": "alert",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "banner-region-status",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 7,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status",
+    "radius": 0.0,
+    "rect": [
+      288.0,
+      16.0,
+      836.0,
+      52.0
+    ],
+    "role": "status",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#26221aff",
+    "focusable": false,
+    "key": "banner-connection",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 9,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status/banner-connection",
+    "radius": 8.0,
+    "rect": [
+      418.0,
+      16.0,
+      576.0,
+      44.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "text",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 10,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status/banner-connection/text",
+    "radius": 0.0,
+    "rect": [
+      434.0,
+      29.5,
+      458.11,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Offline. Can't reach the server."
+  },
+  {
+    "fill": "#2e2e34ff",
+    "focusable": true,
+    "key": "banner-retry",
+    "label": "Retry now",
+    "opacity": 1.0,
+    "parent": 10,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status/banner-connection/banner-retry",
+    "radius": 8.0,
+    "rect": [
+      904.11,
+      24.0,
+      81.89,
+      28.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 12,
+    "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status/banner-connection/banner-retry/label",
+    "radius": 0.0,
+    "rect": [
+      916.11,
+      29.5,
+      57.89,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Retry now"
+  }
+]

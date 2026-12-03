@@ -20,6 +20,7 @@
 mod activity;
 pub mod editor;
 mod export;
+mod feedback;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod flight;
 #[cfg(not(target_arch = "wasm32"))]
@@ -36,6 +37,8 @@ mod state;
 pub mod tree;
 mod window;
 
+#[doc(hidden)]
+pub use feedback::ADD_FRAME as ADD_FRAME_ENTRY;
 pub use incoming::Incoming;
 #[cfg(target_arch = "wasm32")]
 pub use link_web::{post, selected_nodes};

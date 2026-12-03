@@ -6,6 +6,7 @@
 //! nothing here names a token. Rune's `setup` starts the half with its waker and `poll` hands what
 //! it brought to the app layer, as on a desktop window.
 
+use crate::feedback::Restart;
 use crate::{Incoming, Notice, State};
 use meldframe_app::App;
 use meldframe_net_web::{Waker, WebConfig, WebNet};
@@ -62,8 +63,25 @@ impl State {
     pub(crate) fn start_web(&mut self, wake: Waker) {
         WAKE.with(|w| *w.borrow_mut() = Some(wake.clone()));
         if let Some(config) = self.web_config.take() {
+            self.restart = Some(Restart {
+                config: config.clone(),
+                wake: wake.clone(),
+            });
             self.net = Some(WebNet::start(config, wake));
         }
+    }
+
+    /// Load the file again: the browser half is dropped and started anew on a fresh app, which takes the file as its first reload.
+    /// A state with no browser half (the scene page) has nothing to start, and nothing happens.
+    pub(crate) fn reload(&mut self) {
+        let Some(Restart { config, wake }) = self.restart.clone() else {
+            return;
+        };
+        self.net = None;
+        let app =
+            App::new(&config.actor, "web", session(), Vec::new(), 0).expect("an empty file loads");
+        self.renew(app);
+        self.net = Some(WebNet::start(config, wake));
     }
 
     /// Take what the browser half has and give it to the app layer. True when something the view
