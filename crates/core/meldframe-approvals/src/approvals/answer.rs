@@ -7,6 +7,8 @@ use std::fmt;
 /// Why [`Approvals::answer`] did nothing.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum AnswerError {
+    /// The answer came from an agent: only a person answers, whatever the actor is called.
+    NotPerson,
     /// An actor cannot answer its own request: the owner is somebody else.
     OwnRequest { id: String },
     /// Unknown (to this workspace), already decided, or expired.
@@ -16,6 +18,7 @@ pub enum AnswerError {
 impl fmt::Display for AnswerError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            AnswerError::NotPerson => write!(f, "only a person answers an approval"),
             AnswerError::OwnRequest { id } => {
                 write!(
                     f,
@@ -30,9 +33,10 @@ impl fmt::Display for AnswerError {
 impl std::error::Error for AnswerError {}
 
 impl Approvals {
-    /// `decide` for a principal: the approval must be of the principal's workspace (another workspace's is
-    /// `Unknown`) and not its own request (`OwnRequest`). `who.actor` is recorded as the one who decided. This checks
-    /// who may not answer; who may is the caller's call (sign-in, M2).
+    /// `decide` for a principal: it must be a person (`NotPerson`, and nothing is said of the approval), the approval
+    /// must be of the person's workspace (another workspace's is `Unknown`) and not the person's own request
+    /// (`OwnRequest`). `who.actor` is recorded as the one who decided. The kind comes from the credential
+    /// (`meldframe-principal`), so an agent cannot answer, its own request or another's.
     pub fn answer(
         &mut self,
         who: &Principal,
@@ -40,11 +44,14 @@ impl Approvals {
         approved: bool,
         at: u64,
     ) -> Result<&Approval, AnswerError> {
+        let Some(who) = who.as_person() else {
+            return Err(AnswerError::NotPerson);
+        };
         match self.get(id) {
-            Some(a) if a.workspace == who.workspace && a.actor == who.actor => {
+            Some(a) if a.workspace == who.workspace() && a.actor == who.actor() => {
                 return Err(AnswerError::OwnRequest { id: id.into() });
             }
-            Some(a) if a.workspace == who.workspace => {}
+            Some(a) if a.workspace == who.workspace() => {}
             _ => return Err(AnswerError::Decide(DecideError::Unknown { id: id.into() })),
         }
         let verdict = if approved {
@@ -52,7 +59,7 @@ impl Approvals {
         } else {
             Verdict::Deny
         };
-        self.decide(id, verdict, &who.actor, at)
+        self.decide(id, verdict, who.actor(), at)
             .map_err(AnswerError::Decide)
     }
 }

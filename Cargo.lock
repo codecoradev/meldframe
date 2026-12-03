@@ -1195,6 +1195,7 @@ version = "0.0.0"
 dependencies = [
  "meldframe-host",
  "meldframe-module",
+ "meldframe-principal",
  "meldframe-protocol",
  "meldframe-rooms",
  "serde_json",
@@ -1526,6 +1527,7 @@ dependencies = [
  "meldframe-host",
  "meldframe-http",
  "meldframe-module",
+ "meldframe-principal",
  "meldframe-protocol",
  "meldframe-render",
  "meldframe-revert",
