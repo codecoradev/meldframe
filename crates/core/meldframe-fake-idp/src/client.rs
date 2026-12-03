@@ -1,7 +1,9 @@
-//! A small HTTP/1.1 client for loopback `http` and nothing else: the way the tests of the fake talk to it (and what the
-//! fake calls out with, when it calls out at all). One request on one connection (`Connection: close`),
-//! no redirect followed, a reply read to a limit, a time limit on the whole exchange. It speaks no TLS: a target that
-//! is not `http` on loopback is refused before any connection, so the fake can never be made to call elsewhere.
+//! A small HTTP/1.1 client for loopback `http` and nothing else.
+//!
+//! It is the way the tests of the fake talk to it, and what the fake calls out with when it calls out at all. One
+//! request on one connection (`Connection: close`), no redirect followed, a reply read to a limit, a time limit on the
+//! whole exchange. It speaks no TLS: a target that is not `http` on loopback is refused before any connection, so the
+//! fake can never be made to call elsewhere.
 
 use std::fmt;
 use std::net::{Ipv4Addr, Ipv6Addr, SocketAddr};

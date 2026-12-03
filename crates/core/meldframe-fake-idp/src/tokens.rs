@@ -1,5 +1,7 @@
-//! The tokens the fake signs, and where each failure switch changes them. One function writes every token, so a
-//! switch that is on touches all of them the same way and a token has no other route to the wire.
+//! The tokens the fake signs, and where each failure switch changes them.
+//!
+//! One function writes every token, so a switch that is on touches all of them the same way and a token has no other
+//! route to the wire.
 
 use crate::state::{Fault, Shared};
 use base64::Engine as _;
