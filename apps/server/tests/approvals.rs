@@ -23,7 +23,7 @@ fn agent() -> Principal {
 }
 
 fn owner() -> Principal {
-    Principal::new("ws_1", "owner:o")
+    Principal::person("ws_1", "owner:o")
 }
 
 fn frame(key: &str, id: &str) -> Op {
@@ -114,12 +114,26 @@ fn an_approval_that_ran_out_stays_refused_with_its_code() {
 }
 
 #[test]
-fn an_agent_cannot_answer_its_own_request_and_another_workspace_cannot_see_it() {
+fn an_agent_cannot_answer_an_approval_not_even_its_own() {
     let mut s = server();
     let id = ask(&mut s, "k1");
-    let own = s.decide_approval(&agent(), &id, true).unwrap_err();
+    for who in [agent(), Principal::new("ws_1", "owner:o")] {
+        let err = s.decide_approval(&who, &id, true).unwrap_err();
+        assert_eq!(err, AnswerError::NotPerson);
+    }
+    // Nothing was decided or logged as an answer: the delete still asks.
+    assert_eq!(ask(&mut s, "k1"), id);
+    assert!(s.calls(50).iter().all(|c| c.tool != "decide_approval"));
+}
+
+#[test]
+fn a_person_cannot_answer_its_own_request_and_another_workspace_cannot_see_it() {
+    let mut s = server();
+    let id = ask(&mut s, "k1");
+    let own = Principal::person("ws_1", "agent:a");
+    let own = s.decide_approval(&own, &id, true).unwrap_err();
     assert_eq!(own, AnswerError::OwnRequest { id: id.clone() });
-    let other = Principal::new("ws_2", "owner:x");
+    let other = Principal::person("ws_2", "owner:x");
     let unknown = s.decide_approval(&other, &id, true).unwrap_err();
     assert_eq!(
         unknown,

@@ -148,7 +148,7 @@ async fn a_frame_that_deletes_a_frame_is_answered_approval_required_with_an_appr
     let nodes = || server.with_server(|s| s.with_room("ws_1", "file_a", |r| r.nodes().len()));
     assert_eq!(nodes(), Some(1), "nothing was deleted while it waits");
     // The owner says yes; the same frame is then admitted once.
-    let owner = meldframe_host::Principal::new("ws_1", "owner:o");
+    let owner = meldframe_principal::Principal::person("ws_1", "owner:o");
     server.decide_approval(&owner, id, true).unwrap();
     ws.send(delete()).await.unwrap();
     let v = reply(&mut ws).await;

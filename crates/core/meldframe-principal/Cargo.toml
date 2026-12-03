@@ -1,0 +1,27 @@
+[package]
+name = "meldframe-principal"
+description = "Who a call is for: the workspace, the actor, the kind of credential (person or agent) and the risk tiers it may reach."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "core"
+
+[features]
+# Lets `meldframe-auth` build a person once it has verified a sign-in cookie (ADR-0022). A convention, not a seal:
+# A check of who calls it (`scripts/ci/principal-mint.sh`) is a follow-up pull request and does not exist yet.
+mint = []
+# `Principal::person`, for test crates only (a `[dev-dependencies]` entry).
+test-support = ["mint"]
+
+[dependencies]
+meldframe-module = { path = "../meldframe-module" }
+
+[dev-dependencies]
+meldframe-principal = { path = ".", features = ["test-support"] }
+trybuild = "1.0.123"
+
+[lints]
+workspace = true

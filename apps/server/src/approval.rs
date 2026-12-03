@@ -34,8 +34,9 @@ impl Server {
     }
 
     /// The owner's answer to an approval of the principal's workspace: `approved` lets the same call through once,
-    /// else it stays refused (rules of `Approvals::answer`). No route or tool calls this yet: the server cannot tell an
-    /// owner from an agent before sign-in (M2), and an MCP tool would let an agent answer itself. One call-log entry.
+    /// else it stays refused (rules of `Approvals::answer`: only a person answers, `NotPerson` otherwise). No route or
+    /// tool calls this yet: a person is made only after sign-in (M2), and an MCP tool would let an agent try. One
+    /// call-log entry.
     pub fn decide_approval(
         &mut self,
         who: &Principal,
