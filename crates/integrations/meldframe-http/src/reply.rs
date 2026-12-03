@@ -178,6 +178,18 @@ impl Reply {
         )
     }
 
+    /// A request that authenticates by cookie, and is not a GET or a HEAD or asks to upgrade, did not come from the
+    /// page of this server (ADR-0022). Not retryable as it is: only a request from the page changes the answer. What
+    /// the request said of its origin is never repeated.
+    pub(crate) fn origin_not_allowed() -> Self {
+        Self::error(
+            403,
+            "origin_not_allowed",
+            "a request that authenticates with a sign-in cookie must come from the page this server serves, and this one did not",
+            false,
+        )
+    }
+
     /// The credential is valid, but this server does not accept its kind of client (U12).
     pub(crate) fn client_kind_refused(kind: ClientKind, accepted: AcceptedKinds) -> Self {
         Self::error(

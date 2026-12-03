@@ -1,11 +1,13 @@
 //! What a request says of its caller (the bearer token and the client version), with the seam of `meldframe-auth` re-exported beside it.
 
 use crate::reply::{Failure, Reply};
-use axum::http::{HeaderMap, header};
+use axum::http::{HeaderMap, Method, header};
+use meldframe_auth::{cookie_value, origin_ok, origin_required};
 
 pub use meldframe_auth::{
     AuthError, AuthFuture, Authenticator, Credential, DevTokens, DevTokensRefused, Identity,
-    MIN_TOKEN_LEN, SpecError, check_dev_listen, check_dev_tokens_allowed, dev_tokens_warning,
+    MIN_TOKEN_LEN, OriginError, PublicOrigin, SpecError, check_dev_listen,
+    check_dev_tokens_allowed, dev_tokens_warning,
 };
 
 /// The token of exactly one `Authorization: Bearer <token>` header; the scheme is case-insensitive.
@@ -17,6 +19,55 @@ pub fn bearer(h: &HeaderMap) -> Option<&str> {
     let (scheme, token) = v.to_str().ok()?.split_once(' ')?;
     let token = token.trim();
     (scheme.eq_ignore_ascii_case("bearer") && !token.is_empty()).then_some(token)
+}
+
+/// Which credentials a route takes. `/mcp` takes an agent's bearer token only; every other route takes a bearer
+/// token or the session cookie of a person, and then needs the method of the request to hold a cookie to the
+/// `Origin` rule.
+#[derive(Clone, Copy)]
+pub(crate) enum Via<'m> {
+    Any(&'m Method),
+    BearerOnly,
+}
+
+/// The credential a request carries, read once for every route (ADR-0022).
+///
+/// A request with an `Authorization` header is judged by that header alone, and the cookie is never looked at:
+/// the header is a bearer token, or it is no credential (a repeated, empty or other scheme is refused, and a good
+/// cookie beside it is no second chance), and an agent's request needs no `Origin`. Without one, the session
+/// cookie is read under the rules of `meldframe-auth` where a public origin is configured (with none there is no
+/// name to look for, so no cookie is a credential), a cookie header that breaks a rule is no credential, and a
+/// request that is not a GET or a HEAD, or that asks to upgrade the connection, must come from the page of the
+/// server: an `Origin` equal to the public origin, or none and `Sec-Fetch-Site: same-origin`, else `403
+/// origin_not_allowed` before the authenticator is asked and before any body is read.
+pub(crate) fn credential<'h>(
+    public: Option<&PublicOrigin>,
+    via: Via<'_>,
+    headers: &'h HeaderMap,
+) -> Result<Credential<'h>, Reply> {
+    if headers.contains_key(header::AUTHORIZATION) {
+        return bearer(headers)
+            .map(Credential::bearer)
+            .ok_or_else(Reply::unauthenticated);
+    }
+    let (Some(public), Via::Any(method)) = (public, via) else {
+        return Err(Reply::unauthenticated());
+    };
+    let lines = headers.get_all(header::COOKIE).iter().map(|v| v.as_bytes());
+    let Ok(Some(value)) = cookie_value(public.session_cookie(), lines) else {
+        return Err(Reply::unauthenticated());
+    };
+    if origin_required(method.as_str(), headers.contains_key(header::UPGRADE)) {
+        let origin = headers.get_all(header::ORIGIN).iter().map(|v| v.as_bytes());
+        let site = headers
+            .get_all("sec-fetch-site")
+            .iter()
+            .map(|v| v.as_bytes());
+        if !origin_ok(public, origin, site) {
+            return Err(Reply::origin_not_allowed());
+        }
+    }
+    Ok(Credential::cookie(value))
 }
 
 /// The request header in which a client states its version, as `major.minor.patch` (E8.1.8). It is only what the client

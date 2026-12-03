@@ -1,6 +1,7 @@
 //! The limits of the adapter: [`Config`], the sizes, times, counts and budgets a call is held to.
 
 use crate::Shutdown;
+use crate::auth::PublicOrigin;
 use meldframe_host::{AcceptedKinds, MinVersions};
 use meldframe_ratelimit::{Clock, Rate};
 use std::sync::Arc;
@@ -39,6 +40,10 @@ pub struct Config {
     /// [`crate::CLIENT_VERSION_HEADER`] header, and a call that states none, an unreadable one or an older one is refused
     /// `client_too_old`. The default sets none.
     pub min_client_versions: MinVersions,
+    /// The origin the editor and the API are served from (ADR-0022), which names the session cookie and which a
+    /// request that authenticates by cookie must come from. The default is none, and then no cookie is a credential
+    /// on any route: nothing is accepted that cannot be checked.
+    pub public_origin: Option<PublicOrigin>,
 }
 
 impl std::fmt::Debug for Config {
@@ -76,6 +81,7 @@ impl Default for Config {
             shutdown: Shutdown::new(),
             client_kinds: AcceptedKinds::all(),
             min_client_versions: MinVersions::default(),
+            public_origin: None,
         }
     }
 }

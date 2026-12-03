@@ -28,7 +28,10 @@ pub(crate) async fn submit(
     Path((file, tool)): Path<(String, String)>,
     req: Request<Body>,
 ) -> Response {
-    let who = match s.caller(&peer(&req), req.headers()).await {
+    let who = match s
+        .page_caller(&peer(&req), req.method(), req.headers())
+        .await
+    {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };
