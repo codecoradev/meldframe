@@ -1,0 +1,320 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      1280.0,
+      800.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1280.0,
+          800.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1280.0,
+              800.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  416.0,
+                  313.0,
+                  448.0,
+                  174.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      440.0,
+                      337.0,
+                      400.0,
+                      82.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          440.0,
+                          337.0,
+                          400.0,
+                          32.0
+                        ],
+                        "key": "error-title",
+                        "level": 1,
+                        "name": "Can't reach the server",
+                        "role": "heading"
+                      },
+                      {
+                        "bounds": [
+                          440.0,
+                          381.0,
+                          400.0,
+                          38.0
+                        ],
+                        "key": "error-text",
+                        "name": "This app could not open the file, so nothing was changed. Check the connection and try again.",
+                        "role": "label"
+                      }
+                    ],
+                    "key": "error-alert",
+                    "name": "Can't reach the server This app could not open the file, so nothing was changed. Check the connection and try again.",
+                    "role": "alert",
+                    "states": [
+                      "live-assertive"
+                    ]
+                  },
+                  {
+                    "actions": [
+                      "click",
+                      "focus"
+                    ],
+                    "bounds": [
+                      754.0,
+                      431.0,
+                      86.1,
+                      32.0
+                    ],
+                    "key": "error-again",
+                    "name": "Try again",
+                    "role": "button"
+                  }
+                ],
+                "key": "error-card",
+                "role": "group"
+              }
+            ],
+            "key": "error-page",
+            "role": "main"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#e9e9ecff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "error-page",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/error-page",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1280.0,
+        800.0
+      ],
+      "role": "main",
+      "text": null
+    },
+    {
+      "border": "#e4e4e7ff",
+      "description": null,
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "error-card",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/error-page/error-card",
+      "radius": 12.0,
+      "rect": [
+        416.0,
+        313.0,
+        448.0,
+        174.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "error-alert",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/error-page/error-card/error-alert",
+      "radius": 0.0,
+      "rect": [
+        440.0,
+        337.0,
+        400.0,
+        82.0
+      ],
+      "role": "alert",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "error-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/error-page/error-card/error-alert/error-title",
+      "radius": 0.0,
+      "rect": [
+        440.0,
+        337.0,
+        400.0,
+        32.0
+      ],
+      "role": "heading",
+      "text": "Can't reach the server"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#27272aff",
+      "key": "error-text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/error-page/error-card/error-alert/error-text",
+      "radius": 0.0,
+      "rect": [
+        440.0,
+        381.0,
+        400.0,
+        38.0
+      ],
+      "role": "text",
+      "text": "This app could not open the file, so nothing was changed. Check the connection and try again."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/error-page/error-card/#1",
+      "radius": 0.0,
+      "rect": [
+        440.0,
+        431.0,
+        400.0,
+        32.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "error-again",
+      "label": "Try again",
+      "opacity": 1.0,
+      "parent": 6,
+      "path": "kit-root/error-page/error-card/#1/error-again",
+      "radius": 8.0,
+      "rect": [
+        753.95,
+        431.0,
+        86.05,
+        32.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "kit-root/error-page/error-card/#1/error-again/label",
+      "radius": 0.0,
+      "rect": [
+        769.95,
+        438.5,
+        54.05,
+        17.0
+      ],
+      "role": "text",
+      "text": "Try again"
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    1280.0,
+    800.0
+  ]
+}

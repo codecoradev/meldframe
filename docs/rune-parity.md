@@ -117,7 +117,7 @@ menus those scripts ask about, and no web script asks them. The scripts named ar
 | canvas-e2e | partly | `smoke.mjs` (a click on a box selects it; the overlay appears in the tree); `wheel-and-frames.mjs wheel` (a wheel moves or scales the selection overlay) | Drag, resize, hover, pinch, zoom limits, device pixel ratio and a start without WebGL are asked by no script; Chromium only |
 | canvas-perf | partly | `wheel-and-frames.mjs frames` (frame gaps for 5,000 and 20,000 nodes, pan and zoom) | Prints, judges nothing; software GL; Chromium only |
 | editor-e2e | partly | `smoke-live.mjs` (load, Connected, Move as one POST, a second page shows it, the socket killed and replayed, an unknown file opens empty), `live-e2e.mjs` (the cursor, a server that stays down, an op in flight, a refused token, no token in the page), `intake-e2e.mjs` (paste and drop of a file fills the selected shape, one undo) | The bar only: no drag, resize, draw, Delete, panels, text edit, capture, presets; needs the server binary |
-| feedback-e2e | partly | `smoke-live.mjs` and `live-e2e.mjs` read the status words (Connected, leaving Connected, the app's refusal) | No banner, toast, empty state or error page in the web build |
+| feedback-e2e | partly | `smoke-live.mjs` and `live-e2e.mjs` read the status words (Connected, leaving Connected, the app's refusal) | `feedback-ui-rune` draws them headless (behaviour, goldens, a11y, glossary, hostile text; E8.3.3) and nothing mounts it: no banner, toast, empty state or error page in the web or the desktop build |
 | image-fill-e2e | partly | `intake-e2e.mjs` (an uploaded image fills the node on the server, one undo, the 10 MiB limit, a refused file) | The picker, its tiles, the fit and Retry are not in the web build |
 | export-e2e | not covered | related: `io-e2e.mjs` (the Blob download, the clipboard from a click, an external link, what is refused) is the browser half of copy and download | The Export section and dialog are not in the web build |
 | states-e2e | not covered | related: `a11y.mjs` reads the ring, the names and the disabled state of the two bar buttons | No `/?states` page; two buttons only |
@@ -182,7 +182,7 @@ Ordered by how many dagger rows (box 1 of E8.3.12) each item holds back, then by
    legacy editor, and E8.3.12 box 3 is the owner's demo.
 6. Chrome outside the kit: menus of the shell, popup placement, the light theme, the 36 px tool buttons (overlays-e2e,
    states-e2e, layout-e2e, palette-e2e).
-7. Messages: banners, toast, empty state, error page, canvas-cannot-start (feedback-e2e, and the error page of hostile-names-e2e).
+7. Messages: banners, toast, empty state, error page, canvas-cannot-start (feedback-e2e, and the error page of hostile-names-e2e). The view exists as `feedback-ui-rune` and is not mounted in any shell yet.
 8. Performance and fonts: canvas-perf, shadow-perf, measurer-e2e (the layout again after the fonts load).
 9. The web target: WebKit has not run on any check; the web build opens the bar only, so every web row waits on the shells adopting
    the editor root and on E8.4.2 to E8.4.5 closing.
