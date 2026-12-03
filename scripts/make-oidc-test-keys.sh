@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Makes the fixed RSA test keys of crates/core/meldframe-oidc/tests/fixtures (ADR-0022, slice 5a). Run once and commit the
 # result; a test never generates a key (an RSA key in a debug build takes seconds). The keys are TEST FIXTURES: they
-# secure nothing, no server or provider has them, and they are never used outside tests. Each file starts with a
+# secure nothing, no server or provider has them, and they are never used outside the tests of `meldframe-oidc` and the
+# tool crate `meldframe-fake-idp` (key-a and key-b, which it signs with). Each file starts with a
 # banner that says so, for a person and for a secret scanner that reads the file.
 #   key-a.pem  2048 bits   the key the tests sign with
 #   key-b.pem  2048 bits   a second key (another signer; a rotation)
@@ -17,7 +18,8 @@ for spec in a:2048 b:2048 c:4096; do
   file="$out/key-$name.pem"
   {
     echo "TEST FIXTURE ONLY. NOT A SECRET. This ${bits}-bit RSA key was made by scripts/make-oidc-test-keys.sh for the"
-    echo "tests of meldframe-oidc. It protects nothing, no deployment uses it and it must never be used outside tests."
+    echo "tests of meldframe-oidc and for the fake identity provider meldframe-fake-idp (a tool crate that signs with key-a and key-b)."
+    echo "It protects nothing, no deployment uses it and it must never be used outside those tests and that fake."
     openssl genpkey -algorithm RSA -pkeyopt "rsa_keygen_bits:${bits}" 2>/dev/null
   } > "$file"
   echo "wrote $file"
