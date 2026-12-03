@@ -21,13 +21,15 @@
 //! shape), the [`Verifier`] and its S256 challenge, and [`verify_id_token`] (the ID token the code exchange returns:
 //! no `events`, the nonce of the attempt, `azp`, `sub`, `sid` and an `iat` not before the attempt).
 //!
-//! The agent side (ADR-0022, slice 6) is built in steps. So far: [`scope_words`] (the `scope` text of an access token, in
+//! The agent side (ADR-0022, slice 6): [`scope_words`] (the `scope` text of an access token, in
 //! the grammar of RFC 6749), [`TierSet`] (the three risk tiers and the wire words that carry them) and [`Resource`]
 //! (the resource identifier an access token's `aud` must hold), and [`verify_access_token`] (the credential of an agent:
 //! the checks of [`verify`] and then the claims only an access token carries, in a fixed order, with the tiers the token
 //! names narrowed to the cap of its grant), [`metadata_document`] (the RFC 9728 document that tells a client which
 //! authorization server to ask), [`Challenge`] (the `WWW-Authenticate` value of a refused call, from fixed texts) and
-//! [`verify_logout_token`] (the back-channel logout token: its `typ`, `events`, `aud` and the rest, in a fixed order).
+//! [`verify_logout_token`] (the back-channel logout token: its `typ`, `events`, `aud` and the rest, in a fixed order) and
+//! [`ReplaySet`] (a bounded set of the `jti` values taken, which makes a [`LogoutToken`] into the [`AcceptedLogout`] that
+//! says whose sessions to end, once).
 //!
 //! Portable: no I/O, no clock (the caller says what time it is), no async runtime, no randomness (the caller hands over
 //! the bytes of an attempt). Only public keys are used. The `rsa` crate carries RUSTSEC-2023-0071 (a timing side channel
@@ -48,6 +50,9 @@ mod login;
 mod logout;
 mod metadata;
 mod pkce;
+mod replay;
+#[cfg(test)]
+mod replay_tests;
 mod resource;
 mod scope;
 mod signed;
@@ -72,6 +77,9 @@ pub use logout::{
 };
 pub use metadata::{MetadataError, metadata_document};
 pub use pkce::{PKCE_METHOD, PkceError, Verifier};
+pub use replay::{
+    AcceptedLogout, MAX_REPLAY_ENTRIES, MAX_REPLAY_KEEP_SECS, Refused, ReplayError, ReplaySet,
+};
 pub use resource::{METADATA_ROOT_PATH, Resource, ResourceError};
 pub use scope::{
     MAX_SCOPE_BYTES, MAX_SCOPES, SCOPE_CHANGE, SCOPE_DELETE, SCOPE_READ, ScopeError, TierSet,

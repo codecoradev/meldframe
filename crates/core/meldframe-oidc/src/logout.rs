@@ -53,7 +53,9 @@ impl<'a> LogoutRules<'a> {
     }
 }
 
-/// A logout token that passed every check. Holding one is the proof; the replay set takes it.
+/// A logout token that passed every check. Holding one is the proof that it is the provider's and is well formed; it is
+/// not yet a logout: [`crate::ReplaySet::accept`] takes it, once, and only the [`crate::AcceptedLogout`] that comes of
+/// it says whose session to end.
 pub struct LogoutToken {
     verified: Verified,
     subject: Option<String>,
@@ -62,13 +64,12 @@ pub struct LogoutToken {
 }
 
 impl LogoutToken {
-    /// The subject, when the token has one: a non-empty string of at most 255 bytes.
-    pub fn subject(&self) -> Option<&str> {
-        self.subject.as_deref()
-    }
-    /// The provider's session id, when the token has one: a non-empty string of at most 255 bytes.
-    pub fn sid(&self) -> Option<&str> {
-        self.sid.as_deref()
+    /// What the token says and the replay set takes: the subject, the session id, the `jti` and `exp`. The subject and the
+    /// session id are readable only from the [`crate::AcceptedLogout`] that [`crate::ReplaySet::accept`] makes of the
+    /// token, so no caller ends a session on a token whose `jti` nothing has remembered.
+    pub(crate) fn into_parts(self) -> (Option<String>, Option<String>, String, u64) {
+        let expires_at = self.expires_at();
+        (self.subject, self.sid, self.jti, expires_at)
     }
     /// The `jti`: 1 to 255 bytes of visible ASCII.
     pub fn jti(&self) -> &str {
