@@ -29,7 +29,8 @@ ignore = [
     # loaded or used by any product code, so there is no secret operation to time. Outside the product, dev-dependencies
     # sign test tokens with fixed fixture keys that secure nothing, and so does one tool crate, `meldframe-fake-idp`
     # (ADR-0022, slice 9), a stand-in for the identity provider: it listens on loopback only, has no binary and is no
-    # dependency of any product crate (a rule of `deps-check` that fails a crate that depends on it comes in a later slice of the series.) Any other tool crate that signs needs its own mention here.
+    # dependency of any product crate (`cargo xtask deps-check` fails a crate that depends on it outside its
+    # dev-dependencies). Any other tool crate that signs needs its own mention here.
     # Revisit when `rsa` 0.10 is released or when the verifier moves to another RSA crate; re-review if any product code
     # signs or decrypts with rsa.
     { id = "RUSTSEC-2023-0071", reason = "rsa verifies with public keys in the product (meldframe-oidc); outside tests the only signer is the tool crate meldframe-fake-idp, with fixed fixture keys that secure nothing, and any other crate that signs needs its own entry here; re-review if any product code signs or decrypts with rsa" },

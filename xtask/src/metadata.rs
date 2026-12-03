@@ -172,6 +172,22 @@ mod tests {
     }
 
     #[test]
+    fn a_renamed_dependency_is_read_under_its_package_name() {
+        // `idp = { package = "meldframe-fake-idp", ... }` shows in `cargo metadata` as `name` (the package) and `rename`
+        // (the alias): the rules that name a crate must see the package, not the alias.
+        let json = r#"{"workspace_root":"/w","packages":[
+          {"name":"p","manifest_path":"/w/crates/p/Cargo.toml","metadata":null,
+           "dependencies":[
+             {"name":"meldframe-fake-idp","rename":"idp","kind":null},
+             {"name":"meldframe-fake-idp","rename":"fake","kind":"dev"},
+             {"name":"meldframe-fake-idp","rename":"built","kind":"build"}]}]}"#;
+        let p = &parse(json).unwrap()[0];
+        assert_eq!(p.dependencies, ["meldframe-fake-idp", "meldframe-fake-idp"]);
+        assert_eq!(p.dev_dependencies, ["meldframe-fake-idp"]);
+        assert!(!p.dependencies.iter().any(|d| d == "idp" || d == "built"));
+    }
+
+    #[test]
     fn rejects_bad_input() {
         assert!(parse("not json").is_err());
         assert!(parse("{}").is_err());
