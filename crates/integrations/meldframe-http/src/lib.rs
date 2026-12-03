@@ -47,8 +47,9 @@ mod wire;
 mod ws;
 
 pub use auth::{
-    Authenticator, CLIENT_VERSION_HEADER, DevTokens, DevTokensRefused, MIN_TOKEN_LEN, SpecError,
-    bearer, check_dev_listen, check_dev_tokens_allowed, dev_tokens_warning,
+    AsyncAuthenticator, AuthError, AuthFuture, Authenticator, CLIENT_VERSION_HEADER, Credential,
+    DevTokens, DevTokensRefused, Identity, MIN_TOKEN_LEN, SpecError, bearer, check_dev_listen,
+    check_dev_tokens_allowed, dev_tokens_warning,
 };
 pub use config::Config;
 pub use conn::{CappedListener, real_client, serve, serve_with_shutdown};

@@ -1202,6 +1202,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-auth"
+version = "0.0.0"
+dependencies = [
+ "meldframe-principal",
+ "meldframe-text",
+ "wasm-bindgen-test",
+]
+
+[[package]]
 name = "meldframe-batch"
 version = "0.0.0"
 dependencies = [
@@ -1356,6 +1365,7 @@ dependencies = [
  "hyper",
  "hyper-util",
  "meldframe-activity",
+ "meldframe-auth",
  "meldframe-batch",
  "meldframe-check",
  "meldframe-checkpoints",
