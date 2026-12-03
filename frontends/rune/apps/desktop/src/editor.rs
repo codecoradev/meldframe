@@ -37,6 +37,10 @@ pub enum Root {
 
 /// The editor layout around the canvas of the app layer.
 pub fn view(state: &State, cx: &mut Cx<State>) -> El {
+    // A file that did not open has no editor to show: the page says why, and Try again starts the load once more.
+    if let Some(page) = feedback::failed(state, cx) {
+        return page;
+    }
     let file = match state.file() {
         Some(name) => label(name, MAX_LABEL),
         None => UNNAMED.to_owned(),

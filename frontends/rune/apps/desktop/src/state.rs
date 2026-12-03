@@ -2,7 +2,7 @@
 
 use canvas_ui_rune::SceneShape;
 use feedback_ui_rune::ToastUi;
-use meldframe_app::{Action, App, CameraOp, Connection, Effect, LoadError};
+use meldframe_app::{Action, App, CameraOp, Connection, Effect, Event, LoadError};
 #[cfg(not(target_arch = "wasm32"))]
 use meldframe_net::{Config, ConfigError, Net as NativeNet, Problem};
 #[cfg(target_arch = "wasm32")]
@@ -86,6 +86,9 @@ pub struct State {
     pub(crate) clock: fn() -> u64,
     /// What a restart of the network half needs, kept once it has started (`feedback::reload`); none for a state with no network.
     pub(crate) restart: Option<crate::feedback::Restart>,
+    /// Whether the file has been loaded since this app was made: the app layer says nothing of it (`Action::Reload` is the load, so the
+    /// shell notes it in `apply`). Until it has, a problem of the network half is a failed load, which the error page says.
+    pub(crate) loaded: bool,
 }
 
 impl State {
@@ -123,6 +126,7 @@ impl State {
             toast: ToastUi::default(),
             clock: crate::feedback::wall_ms,
             restart: None,
+            loaded: false,
         }
     }
 
@@ -174,9 +178,13 @@ impl State {
     /// `Event::Refused` (a refused op or request) and an `Event::Diverged` are not shown as such; the connection state shows
     /// the second one as Halted, and nothing offers to load the file again yet.
     pub fn apply(&mut self, action: Action) -> bool {
+        let reload = matches!(action, Action::Reload { .. });
         let before = self.app.state().overlay;
         let effects = self.app.dispatch(action);
-        !self.settle(effects, before).is_empty()
+        let events = self.settle(effects, before);
+        // The file is loaded when the app took the load: a reload it refused (nodes it cannot hold) leaves it as it was.
+        self.loaded |= reload && !events.iter().any(|e| matches!(e, Event::Refused { .. }));
+        !events.is_empty()
     }
 
     /// [`State::apply`] for each of `actions` in order, with the fields of the panels brought in step once, after the last (what a burst
