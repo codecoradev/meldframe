@@ -2,7 +2,7 @@
 //! of limits.
 
 use crate::auth::{
-    AsyncAuthenticator, Authenticator, Credential, Identity, bearer, client_version, refusal,
+    AsyncAuthenticator, AuthError, Credential, Identity, bearer, client_version, refusal,
 };
 use crate::config::Config;
 use crate::reply::{Failure, Reply};
@@ -15,6 +15,7 @@ use meldframe_checkpoints::RunSink;
 use meldframe_host::{AcceptedKinds, MinVersions, Principal};
 use meldframe_ratelimit::{Rate, RateLimiter};
 use std::sync::{Arc, OnceLock};
+use std::task::{Context, Poll, Waker};
 use std::time::Duration;
 
 /// Called with the principal and the file after a call wrote at least one op (the live transport wakes its
@@ -24,7 +25,7 @@ pub type WriteHook = Box<dyn Fn(&Principal, &str) + Send + Sync>;
 /// State of one router: every transport shares it, so there is one path to the submitter. Another crate (the
 /// live WebSocket) builds on its checks and limits: `client_ok`, `principal`, `principal_ok`, `blocking`.
 pub struct Shared {
-    auth: Arc<dyn Authenticator>,
+    auth: Arc<dyn AsyncAuthenticator>,
     pub(crate) submitter: Arc<dyn Submitter>,
     pub max_body: usize,
     pub body_timeout: Duration,
@@ -62,23 +63,33 @@ impl Shared {
     }
 
     /// The principal behind the bearer token of the request, without spending its budget (a connection is charged per
-    /// frame). Every route resolves its principal here, so the client policy of the server is enforced once. A token
-    /// that is not valid is `unauthenticated`; after that, in this order, a credential of a kind the server does not
-    /// accept is `client_kind_refused`, and a kind with a minimum version whose request states no readable version,
-    /// or one below it, is `client_too_old`. The kind is the credential's; the version is the request's claim.
+    /// frame), for a route that has not moved to the asynchronous seam (slice 2c): [`Shared::identify`] for a caller
+    /// that can wait. The authenticator is asked once and not waited for: an answer that is ready is used as
+    /// [`Shared::identify`] would, and no answer yet is `unavailable` (503), never a hang. Every authenticator of
+    /// today answers at once, so until slice 2c a provider that really waits makes only those routes unavailable. The
+    /// future is dropped when it is not ready, which is why [`AsyncAuthenticator`] asks for one that is safe to drop.
     pub(crate) fn authenticate(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
-        let who = bearer(headers)
-            .and_then(|t| self.auth.authenticate(t))
-            .ok_or_else(Reply::unauthenticated)?;
+        let token = bearer(headers).ok_or_else(Reply::unauthenticated)?;
+        let mut asked = self.auth.authenticate_async(Credential::bearer(token));
+        let answer = match asked.as_mut().poll(&mut Context::from_waker(Waker::noop())) {
+            Poll::Ready(answer) => answer,
+            Poll::Pending => Err(AuthError::Unavailable(
+                "the authenticator did not answer at once, and this route cannot wait for it"
+                    .into(),
+            )),
+        };
+        let who = answer.map_err(refusal)?.into_principal();
         self.admit(&who, headers)?;
         Ok(who)
     }
 
-    /// [`Shared::authenticate`] through the asynchronous seam, answering the whole [`Identity`] (slice 3b reads
-    /// more of it than the principal). The same checks, in the same order; what an authenticator that cannot answer
-    /// becomes is [`refusal`]. Nothing reaches it yet: `Shared` holds a synchronous authenticator, and the mapping
-    /// is only unit tested until slice 2b changes the type of that field and of the helpers of the tests that build
-    /// one.
+    /// The identity behind the bearer token of the request, without spending its budget: what REST, `/v1/ws` and
+    /// `/mcp` resolve a caller with (slice 3b reads more of the [`Identity`] than the principal). Every route
+    /// resolves it here, so the client policy of the server is enforced once. A token that is not valid is
+    /// `unauthenticated`; an authenticator that cannot answer is `unavailable`, see [`refusal`]; after that, in this
+    /// order, a credential of a kind the server does not accept is `client_kind_refused`, and a kind with a minimum
+    /// version whose request states no readable version, or one below it, is `client_too_old`. The kind is the
+    /// credential's; the version is the request's claim.
     pub(crate) async fn identify(&self, headers: &HeaderMap) -> Result<Identity, Reply> {
         let token = bearer(headers).ok_or_else(Reply::unauthenticated)?;
         let identity = self
@@ -102,14 +113,15 @@ impl Shared {
             .map_err(|why| Reply::client_too_old(kind, why))
     }
 
-    /// The principal behind the request, with one call charged to its budget.
+    /// The principal behind the request, with one call charged to its budget, for a route that has not moved to
+    /// [`Shared::principal_async`] (slice 2c); see [`Shared::authenticate`] for what it does not wait for.
     pub fn principal(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
         let who = self.authenticate(headers)?;
         self.principal_ok(&who)?;
         Ok(who)
     }
 
-    /// [`Shared::principal`] through the asynchronous seam, beside it until the routes have moved (slice 2b).
+    /// The principal behind the request, with one call charged to its budget: what REST, `/v1/ws` and `/mcp` use.
     pub async fn principal_async(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
         let who = self.identify(headers).await?.into_principal();
         self.principal_ok(&who)?;
@@ -154,7 +166,7 @@ impl Shared {
 
 /// The state of a router: build it once, then give it to [`crate::routes`] and to any other transport's routes.
 pub fn shared(
-    auth: Arc<dyn Authenticator>,
+    auth: Arc<dyn AsyncAuthenticator>,
     submitter: Arc<dyn Submitter>,
     config: Config,
 ) -> Arc<Shared> {
