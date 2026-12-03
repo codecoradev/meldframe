@@ -92,13 +92,19 @@ pub(crate) fn spec_with(
     #[cfg(target_arch = "wasm32")]
     let spec = AppSpec {
         setup: Some(|state: &mut State, wake: rune::Waker| state.start_web(wake)),
-        poll: Some(|state: &mut State, _: f64, _: &mut rune::Tx| state.drain_web()),
+        poll: Some(|state: &mut State, t: f64, tx: &mut rune::Tx| {
+            let drained = state.drain_web();
+            state.poll_toast(t, tx) || drained
+        }),
         ..spec
     };
     #[cfg(not(target_arch = "wasm32"))]
     let spec = AppSpec {
         setup: Some(|state: &mut State, wake: meldframe_net::Waker| state.start(wake)),
-        poll: Some(|state: &mut State, _: f64, _: &mut rune::Tx| state.drain()),
+        poll: Some(|state: &mut State, t: f64, tx: &mut rune::Tx| {
+            let drained = state.drain();
+            state.poll_toast(t, tx) || drained
+        }),
         ..spec
     };
     spec

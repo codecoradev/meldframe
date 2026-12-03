@@ -15,7 +15,7 @@ use std::process::Command;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// Every state of the editor root, in the order of the golden files.
-const STATES: [&str; 12] = [
+const STATES: [&str; 13] = [
     "editor",
     "editor_1280",
     "editor_activity",
@@ -28,6 +28,7 @@ const STATES: [&str; 12] = [
     "editor_layers_actors",
     "editor_layers_empty",
     "editor_layers_hostile",
+    "editor_offline",
 ];
 
 /// A directory of this call's own: the tests of a file run in parallel and may dump the same state at the same time.

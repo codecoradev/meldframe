@@ -12,7 +12,7 @@
 //! shortcut sheet above it.
 
 use crate::state::{connection_words, status_words};
-use crate::{State, activity, canvas, overlay, panels, spec_with};
+use crate::{State, activity, canvas, feedback, overlay, panels, spec_with};
 use activity_ui_rune::{tab_badge, tab_badge_label};
 use editor_layout_rune::{Info, Parts, editor};
 use layers_ui_rune::layers_panel;
@@ -71,7 +71,9 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
             activity_badge_label: tab_badge_label(unreviewed),
         },
         Parts {
-            canvas: canvas(state),
+            // The feedback layer is a child of the canvas, as the text field is: it fills the room the cards leave, and only what it
+            // draws takes the pointer.
+            canvas: canvas(state).child(feedback::over_canvas(state)),
             layers: layers_panel(
                 Theme::Dark,
                 &state.app.state().layers,

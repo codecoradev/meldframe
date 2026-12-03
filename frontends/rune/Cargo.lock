@@ -1872,6 +1872,7 @@ dependencies = [
  "command-ui-rune",
  "editor-layout-rune",
  "export-ui-rune",
+ "feedback-ui-rune",
  "layers-ui-rune",
  "meldframe-app",
  "meldframe-camera",
