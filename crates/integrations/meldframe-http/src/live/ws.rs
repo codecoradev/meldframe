@@ -16,8 +16,9 @@
 //! it. A call with no free slot is retried at the next look; a poll that fails or times out closes the socket.
 
 use super::LiveState;
+use super::frames::{error, retry_error, text, wire};
 use super::held::Held;
-use super::hub::{Conn, LiveHub, Opened, Out};
+use super::hub::{Conn, LiveHub, Opened};
 use crate::{Reply, Slot, peer, valid_file};
 use axum::{
     body::Body,
@@ -88,59 +89,6 @@ pub(crate) async fn upgrade(
     ws.max_message_size(max)
         .max_frame_size(max)
         .on_upgrade(move |socket| serve(socket, s, hub, who, file, opened))
-}
-
-fn text(msg: &ServerMsg) -> Message {
-    Message::text(serde_json::to_string(msg).unwrap_or_default())
-}
-
-fn wire(room: &str, f: Out) -> ServerMsg {
-    match f {
-        Frame::Durable { seq, data } => ServerMsg::Event {
-            room: room.to_owned(),
-            seq,
-            actor: data.actor,
-            key: Some(data.key),
-            command: data.command,
-        },
-        Frame::Ephemeral(m) => m,
-        Frame::Resync {
-            after_seq,
-            latest_seq,
-        } => ServerMsg::Resync {
-            room: room.to_owned(),
-            after_seq,
-            latest_seq,
-        },
-        Frame::Heartbeat => ServerMsg::Heartbeat {},
-    }
-}
-
-fn error(id: Option<String>, code: &str, message: &str, retryable: bool) -> ServerMsg {
-    ServerMsg::Error {
-        id,
-        message: message.to_owned(),
-        retryable,
-        code: Some(code.to_owned()),
-        retry_after_ms: None,
-    }
-}
-
-/// A retryable error that says how long to wait.
-fn retry_error(
-    id: Option<String>,
-    code: &str,
-    message: &str,
-    wait: std::time::Duration,
-) -> ServerMsg {
-    let ms = u64::try_from(wait.as_millis()).unwrap_or(u64::MAX).max(1);
-    ServerMsg::Error {
-        id,
-        message: message.to_owned(),
-        retryable: true,
-        code: Some(code.to_owned()),
-        retry_after_ms: Some(ms),
-    }
 }
 
 struct Session {
