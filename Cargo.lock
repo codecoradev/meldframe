@@ -1303,6 +1303,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-fake-idp"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "base64 0.22.1",
+ "getrandom 0.3.4",
+ "meldframe-oidc",
+ "rsa",
+ "serde_json",
+ "tokio",
+]
+
+[[package]]
 name = "meldframe-flight"
 version = "0.0.0"
 dependencies = [
