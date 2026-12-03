@@ -72,8 +72,11 @@ pub struct State {
     /// The draft of the text being edited (the field's own state: keystrokes, caret and composition), which follows
     /// `AppState::text_edit` after every dispatch.
     pub(crate) text: TextUi,
-    /// The text of the fields of the Properties and the Variables panels, which follows the app layer after every dispatch.
+    /// The view state of the panels (the text of the fields of the Properties and the Variables panels, the lanes of the Activity
+    /// panel), which follows the app layer after every dispatch.
     pub(crate) panels: panels::PanelsUi,
+    /// The zone the Activity panel writes the time of a batch in, minutes east of UTC: 0 until the host sets it.
+    pub(crate) utc_offset_min: i32,
     /// Whether the actions of a burst are being applied (`apply_all`): the panels are synced once when it ends, not after each one.
     pub(crate) batching: bool,
 }
@@ -108,6 +111,7 @@ impl State {
             actor: ACTOR.to_owned(),
             text: TextUi::default(),
             panels: panels::PanelsUi::default(),
+            utc_offset_min: 0,
             batching: false,
         }
     }
@@ -178,6 +182,12 @@ impl State {
     /// [`State::apply`] for a caller that does not ask whether the view changed.
     pub fn act(&mut self, action: Action) {
         self.apply(action);
+    }
+
+    /// Say which zone the times of the Activity panel are written in, in minutes east of UTC. Nothing reads the system's zone yet, so
+    /// a window shows UTC until a host calls this.
+    pub fn set_utc_offset_min(&mut self, minutes: i32) {
+        self.utc_offset_min = minutes;
     }
 
     /// Whether the platform is a Mac.

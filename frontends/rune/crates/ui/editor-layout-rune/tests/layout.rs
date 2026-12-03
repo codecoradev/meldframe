@@ -264,12 +264,80 @@ fn a_long_file_name_is_cut_in_the_folded_card_at_the_width_of_the_design() {
 }
 
 #[test]
-fn the_status_strip_stands_eight_points_above_the_bar_and_the_names_of_the_tabs_are_a_group() {
+fn the_status_strip_stands_eight_points_above_the_bar_and_the_tabs_are_a_named_tab_list() {
     let rt = window(SIZES[0]);
     let (strip, bar) = (rect(&rt, "status-strip"), rect(&rt, "toolbar"));
     assert_eq!(bar[1] - bottom_of(strip), 8.0, "the gap above the bar");
     assert_eq!(
         element(&rt, "right-tabs").map(|e| (e.role, e.label)),
-        Some(("group", Some("Panel sections".into())))
+        Some(("tablist", Some("Panel sections".into())))
     );
+}
+
+/// The selected tab of the right card, from the accessibility tree: the one whose `selected` state is on.
+fn selected_tab(rt: &common::Rt) -> Option<String> {
+    let tree = rt.accessibility_tree();
+    tree.nodes
+        .iter()
+        .filter(|(_, n)| n.is_selected() == Some(true))
+        .find_map(|(_, n)| n.author_id().map(str::to_owned))
+}
+
+#[test]
+fn a_press_on_a_tab_is_set_tab_and_the_card_follows_the_app_layers_tab() {
+    for (w, h) in SIZES {
+        let mut rt = common::window((w, h));
+        assert_eq!(selected_tab(&rt).as_deref(), Some("tab-design"));
+        press(&mut rt, "tab-activity");
+        assert_eq!(rt.state.app.state().right_tab, RightTab::Activity);
+        assert_eq!(selected_tab(&rt).as_deref(), Some("tab-activity"));
+        assert_eq!(rect(&rt, "right-card")[2], 360.0, "{w}x{h}: it widens");
+        assert!(element(&rt, "activity-body").is_some());
+        press(&mut rt, "tab-design");
+        assert_eq!(rt.state.app.state().right_tab, RightTab::Design);
+        assert_eq!(selected_tab(&rt).as_deref(), Some("tab-design"));
+        // A tab set by the app layer's own action (a palette entry) is the one drawn selected.
+        tab(&mut rt, RightTab::Activity);
+        assert_eq!(selected_tab(&rt).as_deref(), Some("tab-activity"));
+    }
+}
+
+#[test]
+fn the_tabs_and_the_toggle_fit_the_header_of_both_widths_and_the_count_is_in_the_name_of_the_tab() {
+    for (w, h) in SIZES {
+        let mut rt = common::window((w, h));
+        for t in [RightTab::Design, RightTab::Activity] {
+            tab(&mut rt, t);
+            let (head, tabs, toggle) = (
+                rect(&rt, "right-header"),
+                rect(&rt, "right-tabs"),
+                rect(&rt, "right-toggle"),
+            );
+            let inside = |r: [f32; 4]| r[0] >= head[0] && right_of(r) <= right_of(head) + 0.01;
+            assert!(
+                inside(tabs) && inside(toggle),
+                "{w}x{h} {t:?}: {head:?} {tabs:?}"
+            );
+            assert!(
+                !overlap(tabs, toggle),
+                "{w}x{h} {t:?}: the tabs clear the toggle"
+            );
+        }
+        // The rig hands the unknown count: the tab says so in words for a reader and draws `?`.
+        let label = element(&rt, "tab-activity").and_then(|e| e.label);
+        assert_eq!(
+            label.as_deref(),
+            Some("Activity batches to review: unknown")
+        );
+    }
+}
+
+#[test]
+fn the_arrow_keys_move_between_the_tabs_and_select_the_one_they_reach() {
+    let mut rt = common::window(SIZES[0]);
+    common::tab_to(&mut rt, "tab-design");
+    common::key(&mut rt, rune::edit::Key::Right);
+    assert_eq!(rt.state.app.state().right_tab, RightTab::Activity);
+    common::key(&mut rt, rune::edit::Key::Left);
+    assert_eq!(rt.state.app.state().right_tab, RightTab::Design);
 }

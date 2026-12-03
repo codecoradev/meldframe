@@ -1,0 +1,1123 @@
+[
+  {
+    "fill": "#1e1e21ff",
+    "focusable": false,
+    "key": "right-card",
+    "label": "Right panel",
+    "opacity": 1.0,
+    "parent": 1,
+    "path": "kit-root/editor/right-card",
+    "radius": 12.0,
+    "rect": [
+      1068.0,
+      12.0,
+      360.0,
+      1976.0
+    ],
+    "role": "complementary",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "right-header",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 56,
+    "path": "kit-root/editor/right-card/right-header",
+    "radius": 0.0,
+    "rect": [
+      1068.0,
+      12.0,
+      360.0,
+      52.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 57,
+    "path": "kit-root/editor/right-card/right-header/#0",
+    "radius": 0.0,
+    "rect": [
+      1068.0,
+      12.0,
+      360.0,
+      51.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#1f2540ff",
+    "focusable": true,
+    "key": "right-toggle",
+    "label": "Right panel",
+    "opacity": 1.0,
+    "parent": 58,
+    "path": "kit-root/editor/right-card/right-header/#0/right-toggle",
+    "radius": 8.0,
+    "rect": [
+      1076.0,
+      23.5,
+      89.16,
+      28.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 59,
+    "path": "kit-root/editor/right-card/right-header/#0/right-toggle/label",
+    "radius": 0.0,
+    "rect": [
+      1088.0,
+      29.0,
+      65.16,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Right panel"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "right-tabs",
+    "label": "Panel sections",
+    "opacity": 1.0,
+    "parent": 58,
+    "path": "kit-root/editor/right-card/right-header/#0/right-tabs",
+    "radius": 0.0,
+    "rect": [
+      1173.16,
+      23.5,
+      165.17,
+      28.0
+    ],
+    "role": "tablist",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": true,
+    "key": "tab-design",
+    "label": "Design",
+    "opacity": 1.0,
+    "parent": 61,
+    "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design",
+    "radius": 8.0,
+    "rect": [
+      1173.16,
+      23.5,
+      63.86,
+      28.0
+    ],
+    "role": "tab",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 62,
+    "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design/label",
+    "radius": 0.0,
+    "rect": [
+      1185.16,
+      29.0,
+      39.86,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Design"
+  },
+  {
+    "fill": "#2a2a2eff",
+    "focusable": true,
+    "key": "tab-activity",
+    "label": "Activity 1 batch to review",
+    "opacity": 1.0,
+    "parent": 61,
+    "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity",
+    "radius": 8.0,
+    "rect": [
+      1241.02,
+      23.5,
+      97.31,
+      28.0
+    ],
+    "role": "tab",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 64,
+    "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/label",
+    "radius": 0.0,
+    "rect": [
+      1253.02,
+      29.0,
+      44.66,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Activity"
+  },
+  {
+    "fill": "#2563ebff",
+    "focusable": false,
+    "key": "badge",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 64,
+    "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge",
+    "radius": 999.0,
+    "rect": [
+      1305.67,
+      29.5,
+      20.66,
+      16.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 66,
+    "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge/#0",
+    "radius": 0.0,
+    "rect": [
+      1313.67,
+      29.5,
+      4.66,
+      16.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "1"
+  },
+  {
+    "fill": "#2a2a2eff",
+    "focusable": false,
+    "key": "right-header-line",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 57,
+    "path": "kit-root/editor/right-card/right-header/right-header-line",
+    "radius": 0.0,
+    "rect": [
+      1068.0,
+      63.0,
+      360.0,
+      1.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "activity-body",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 56,
+    "path": "kit-root/editor/right-card/activity-body",
+    "radius": 0.0,
+    "rect": [
+      1068.0,
+      64.0,
+      360.0,
+      1924.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "activity",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 69,
+    "path": "kit-root/editor/right-card/activity-body/activity",
+    "radius": 0.0,
+    "rect": [
+      1068.0,
+      64.0,
+      360.0,
+      505.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "activity-message",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 70,
+    "path": "kit-root/editor/right-card/activity-body/activity/activity-message",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      64.0,
+      336.0,
+      0.0
+    ],
+    "role": "status",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "recent-title",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 70,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-title",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      72.0,
+      336.0,
+      33.0
+    ],
+    "role": "heading",
+    "scale": 1.0,
+    "text": "Recent work"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "recent-work",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 70,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      113.0,
+      336.0,
+      266.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "review-count",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 73,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/review-count",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      113.0,
+      336.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "1 batch to review"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "lane@agent:claude",
+    "label": "claude lane",
+    "opacity": 1.0,
+    "parent": 73,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      138.0,
+      336.0,
+      241.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": true,
+    "key": "lane-head@agent:claude",
+    "label": "Fold claude, Agent, working, 1 change, 1 batch",
+    "opacity": 1.0,
+    "parent": 75,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude",
+    "radius": 8.0,
+    "rect": [
+      1080.0,
+      138.0,
+      336.0,
+      45.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 76,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      142.0,
+      336.0,
+      37.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 77,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      142.0,
+      336.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 78,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0/#0",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      142.5,
+      24.0,
+      16.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "v"
+  },
+  {
+    "fill": "#2dd4bfff",
+    "focusable": false,
+    "key": "lane-dot@agent:claude",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 78,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0/lane-dot@agent:claude",
+    "radius": 999.0,
+    "rect": [
+      1112.0,
+      146.5,
+      8.0,
+      8.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "lane-name@agent:claude",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 78,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0/lane-name@agent:claude",
+    "radius": 0.0,
+    "rect": [
+      1128.0,
+      142.0,
+      288.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "claude"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "lane-summary@agent:claude",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 77,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/lane-summary@agent:claude",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      163.0,
+      336.0,
+      16.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Agent, working, 1 change, 1 batch"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "lane-body@agent:claude",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 75,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      191.0,
+      336.0,
+      188.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#26262aff",
+    "focusable": false,
+    "key": "batch@12.agent:claude.b1",
+    "label": "Batch 1",
+    "opacity": 1.0,
+    "parent": 83,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1",
+    "radius": 8.0,
+    "rect": [
+      1080.0,
+      191.0,
+      336.0,
+      188.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 84,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#0",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      199.0,
+      312.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "heading@12.agent:claude.b1",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 85,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#0/heading@12.agent:claude.b1",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      199.0,
+      41.36,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Batch 1"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "clock@12.agent:claude.b1",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 85,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#0/clock@12.agent:claude.b1",
+    "radius": 0.0,
+    "rect": [
+      1357.52,
+      199.0,
+      46.48,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "22:13:20"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "status@12.agent:claude.b1",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 84,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/status@12.agent:claude.b1",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      224.0,
+      312.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Applied"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 84,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#2",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      249.0,
+      312.0,
+      16.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#2e2e34ff",
+    "focusable": false,
+    "key": "review@12.agent:claude.b1",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 89,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#2/review@12.agent:claude.b1",
+    "radius": 999.0,
+    "rect": [
+      1092.0,
+      249.0,
+      86.25,
+      16.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 90,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#2/review@12.agent:claude.b1/#0",
+    "radius": 0.0,
+    "rect": [
+      1100.0,
+      249.0,
+      70.25,
+      16.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Not reviewed"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "summary@12.agent:claude.b1",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 84,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/summary@12.agent:claude.b1",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      273.0,
+      312.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "1 added: Hero"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "note@12.agent:claude.b1",
+    "label": "Agent note from agent:claude",
+    "opacity": 1.0,
+    "parent": 84,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/note@12.agent:claude.b1",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      298.0,
+      312.0,
+      37.0
+    ],
+    "role": "figure",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "note-from@12.agent:claude.b1",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 93,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/note@12.agent:claude.b1/note-from@12.agent:claude.b1",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      298.0,
+      312.0,
+      16.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Agent note from agent:claude"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "note-text@12.agent:claude.b1",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 93,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/note@12.agent:claude.b1/note-text@12.agent:claude.b1",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      318.0,
+      312.0,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "“Added a hero.”"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 84,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#5",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      343.0,
+      312.0,
+      28.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#2e2e34ff",
+    "focusable": true,
+    "key": "show@12.agent:claude.b1",
+    "label": "Show",
+    "opacity": 1.0,
+    "parent": 96,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#5/show@12.agent:claude.b1",
+    "radius": 8.0,
+    "rect": [
+      1092.0,
+      343.0,
+      55.97,
+      28.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 97,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#5/show@12.agent:claude.b1/label",
+    "radius": 0.0,
+    "rect": [
+      1104.0,
+      348.5,
+      31.97,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Show"
+  },
+  {
+    "fill": "#2e2e34ff",
+    "focusable": true,
+    "key": "revert@12.agent:claude.b1",
+    "label": "Revert",
+    "opacity": 1.0,
+    "parent": 96,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#5/revert@12.agent:claude.b1",
+    "radius": 8.0,
+    "rect": [
+      1155.97,
+      343.0,
+      61.08,
+      28.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 99,
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#5/revert@12.agent:claude.b1/label",
+    "radius": 0.0,
+    "rect": [
+      1167.97,
+      348.5,
+      37.08,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Revert"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "checkpoints-title",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 70,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoints-title",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      387.0,
+      336.0,
+      33.0
+    ],
+    "role": "heading",
+    "scale": 1.0,
+    "text": "Checkpoints"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "checkpoint-new",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 70,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoint-new",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      428.0,
+      336.0,
+      28.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 102,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoint-new/#0",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      428.0,
+      336.0,
+      28.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#2e2e34ff",
+    "focusable": true,
+    "key": "checkpoint-create",
+    "label": "Create checkpoint",
+    "opacity": 1.0,
+    "parent": 103,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoint-new/#0/checkpoint-create",
+    "radius": 8.0,
+    "rect": [
+      1080.0,
+      428.0,
+      129.23,
+      28.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 104,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoint-new/#0/checkpoint-create/label",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      433.5,
+      105.23,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Create checkpoint"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "checkpoints",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 70,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoints",
+    "radius": 0.0,
+    "rect": [
+      1080.0,
+      464.0,
+      336.0,
+      93.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#26262aff",
+    "focusable": false,
+    "key": "checkpoint@1",
+    "label": "Before the hero",
+    "opacity": 1.0,
+    "parent": 106,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1",
+    "radius": 8.0,
+    "rect": [
+      1080.0,
+      464.0,
+      336.0,
+      93.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 107,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#0",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      472.0,
+      312.0,
+      17.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "checkpoint-name@1",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 108,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#0/checkpoint-name@1",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      472.0,
+      220.52,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Before the hero"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "checkpoint-seq@1",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 108,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#0/checkpoint-seq@1",
+    "radius": 0.0,
+    "rect": [
+      1320.52,
+      472.0,
+      83.48,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "After change 10"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "checkpoint-by@1",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 107,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/checkpoint-by@1",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      497.0,
+      312.0,
+      16.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Made by ada"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 107,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#2",
+    "radius": 0.0,
+    "rect": [
+      1092.0,
+      521.0,
+      312.0,
+      28.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#2e2e34ff",
+    "focusable": true,
+    "key": "restore@1",
+    "label": "Restore",
+    "opacity": 1.0,
+    "parent": 112,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#2/restore@1",
+    "radius": 8.0,
+    "rect": [
+      1092.0,
+      521.0,
+      67.81,
+      28.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 113,
+    "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#2/restore@1/label",
+    "radius": 0.0,
+    "rect": [
+      1104.0,
+      526.5,
+      43.81,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Restore"
+  }
+]

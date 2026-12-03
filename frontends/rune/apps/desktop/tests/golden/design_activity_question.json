@@ -1,0 +1,268 @@
+[
+  {
+    "fill": "#1e1e21ff",
+    "focusable": false,
+    "key": "question-dialog",
+    "label": "Revert Batch 1?",
+    "opacity": 1.0,
+    "parent": 148,
+    "path": "kit-root/question-layer/question-dialog",
+    "radius": 12.0,
+    "rect": [
+      480.0,
+      920.5,
+      480.0,
+      159.0
+    ],
+    "role": "dialog",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "header",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 149,
+    "path": "kit-root/question-layer/question-dialog/header",
+    "radius": 0.0,
+    "rect": [
+      480.0,
+      920.5,
+      480.0,
+      99.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 150,
+    "path": "kit-root/question-layer/question-dialog/header/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      936.5,
+      430.0,
+      67.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 151,
+    "path": "kit-root/question-layer/question-dialog/header/#0/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      936.5,
+      430.0,
+      23.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Revert Batch 1?"
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 151,
+    "path": "kit-root/question-layer/question-dialog/header/#0/#1",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      963.5,
+      430.0,
+      40.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "What its agent wrote last goes back, as a new batch of yours. What others wrote since stays."
+  },
+  {
+    "fill": "#00000000",
+    "focusable": true,
+    "key": "close",
+    "label": "Close",
+    "opacity": 1.0,
+    "parent": 150,
+    "path": "kit-root/question-layer/question-dialog/header/close",
+    "radius": 8.0,
+    "rect": [
+      926.0,
+      934.5,
+      20.0,
+      20.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "icon",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 154,
+    "path": "kit-root/question-layer/question-dialog/header/close/icon",
+    "radius": 0.0,
+    "rect": [
+      928.0,
+      936.5,
+      16.0,
+      16.0
+    ],
+    "role": "icon",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "body",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 149,
+    "path": "kit-root/question-layer/question-dialog/body",
+    "radius": 0.0,
+    "rect": [
+      480.0,
+      1019.5,
+      480.0,
+      60.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 156,
+    "path": "kit-root/question-layer/question-dialog/body/#0",
+    "radius": 0.0,
+    "rect": [
+      480.0,
+      1019.5,
+      480.0,
+      60.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": null,
+    "label": null,
+    "opacity": 1.0,
+    "parent": 157,
+    "path": "kit-root/question-layer/question-dialog/body/#0/#0",
+    "radius": 0.0,
+    "rect": [
+      496.0,
+      1035.5,
+      448.0,
+      28.0
+    ],
+    "role": "group",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#b91c1cff",
+    "focusable": true,
+    "key": "question-yes",
+    "label": "Revert",
+    "opacity": 1.0,
+    "parent": 158,
+    "path": "kit-root/question-layer/question-dialog/body/#0/#0/question-yes",
+    "radius": 8.0,
+    "rect": [
+      496.0,
+      1035.5,
+      61.69,
+      28.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 159,
+    "path": "kit-root/question-layer/question-dialog/body/#0/#0/question-yes/label",
+    "radius": 0.0,
+    "rect": [
+      508.0,
+      1041.0,
+      37.69,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Revert"
+  },
+  {
+    "fill": "#2e2e34ff",
+    "focusable": true,
+    "key": "question-cancel",
+    "label": "Cancel",
+    "opacity": 1.0,
+    "parent": 158,
+    "path": "kit-root/question-layer/question-dialog/body/#0/#0/question-cancel",
+    "radius": 8.0,
+    "rect": [
+      565.69,
+      1035.5,
+      63.84,
+      28.0
+    ],
+    "role": "button",
+    "scale": 1.0,
+    "text": null
+  },
+  {
+    "fill": "#00000000",
+    "focusable": false,
+    "key": "label",
+    "label": null,
+    "opacity": 1.0,
+    "parent": 161,
+    "path": "kit-root/question-layer/question-dialog/body/#0/#0/question-cancel/label",
+    "radius": 0.0,
+    "rect": [
+      577.69,
+      1041.0,
+      39.84,
+      17.0
+    ],
+    "role": "text",
+    "scale": 1.0,
+    "text": "Cancel"
+  }
+]

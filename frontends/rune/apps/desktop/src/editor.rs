@@ -6,12 +6,14 @@
 //! the bar. [`Root::Editor`] is what `meldframe-snap` opens with `"root": "editor"` in a state file, and what the shells adopt
 //! in the next slice. The layout is `editor-layout-rune`, the Layers panel is `layers-ui-rune`; this file composes them with the
 //! canvas and the other panels (a `ui` crate imports no feature crate, so the composition is the shell's) and words the
-//! connection. The Design side of the right card is the Variables section and the Properties panel (`panels`), and the page is
-//! rooted with `controls::mount` as the bar's is, with the dialogs of the Variables section and the card of the palette or the
-//! shortcut sheet above it. The Activity tab and the Export section are not drawn yet.
+//! connection. The Design side of the right card is the Variables section and the Properties panel (`panels`), the Activity tab is the
+//! Activity panel (`activity`), and the page is rooted with `controls::mount` as the bar's is, with the dialogs (the Variables
+//! section's, the question of the Activity panel) and the card of the palette or the shortcut sheet above it. The Export section is
+//! not drawn yet.
 
 use crate::state::{connection_words, status_words};
-use crate::{State, canvas, overlay, panels, spec_with};
+use crate::{State, activity, canvas, overlay, panels, spec_with};
+use activity_ui_rune::{tab_badge, tab_badge_label};
 use editor_layout_rune::{Info, Parts, editor};
 use layers_ui_rune::layers_panel;
 use meldframe_text::{MAX_LABEL, label};
@@ -56,13 +58,17 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
         el().key("design-panel")
     };
     panels::dialogs(state, &k, &mut layer);
+    let activity = activity::body(state, &mut layer);
     overlay::build(state, &k, &mut layer);
+    let unreviewed = state.app.state().activity.unreviewed_count;
     let page = editor(
         state.app.state(),
         Info {
             theme: Theme::Dark,
             file_name: &file,
             connection: &connection,
+            activity_badge: tab_badge(unreviewed),
+            activity_badge_label: tab_badge_label(unreviewed),
         },
         Parts {
             canvas: canvas(state),
@@ -73,7 +79,7 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
                 |s: &mut State, action| s.act(action),
             ),
             design,
-            activity: el().key("activity-panel"),
+            activity,
         },
         |s: &mut State, action| s.act(action),
     );

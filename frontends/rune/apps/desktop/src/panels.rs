@@ -1,21 +1,23 @@
 //! The Design side of the right card: the Variables section and the Properties panel, and the dialogs they open (E8.3.3).
 //!
 //! The order is the web copy's (`apps/web/src/Editor.svelte`): the Variables section, folded by its own button (`Action::TogglePanel`),
-//! then the Properties panel; the Export section comes after them in the web and is not drawn here yet. Each panel is a feature-ui crate
-//! that holds no state and no rule (U2): it draws `AppState` and sends what a person does. The shell keeps what the crates ask the host
-//! to keep, one `PanelUi` for each panel (the text of its fields), brings them in step after every dispatch (`State::settle` calls
-//! [`PanelsUi::sync`]), and turns a request into an action for the app layer.
+//! then the Properties panel; the Export section comes after them in the web and is not drawn here yet (the Activity tab is
+//! `activity`). Each panel is a feature-ui crate that holds no state and no rule (U2): it draws `AppState` and sends what a person
+//! does. The shell keeps what the crates ask the host to keep, one view state for each panel (the text of its fields, the lanes of the
+//! Activity panel), brings them in step after every dispatch (`State::settle` calls [`PanelsUi::sync`]), and turns a request into an
+//! action for the app layer.
 //!
 //! The dialogs and the pickers are mounted in the layer above the page whatever the card is doing: the manage view and Import variables
-//! are the app layer's state (`manage.open`, `variables_io`), and stay when the right card folds or the tab changes while one is open.
-//! The weight menu and the bind picker are drawn by the Properties panel and so go with it.
+//! are the app layer's state (`manage.open`, `variables_io`), and so is the question of the Activity panel (`confirm`); they stay when
+//! the right card folds or the tab changes while one is open (a tab change closes the question: the app layer's rule). The weight menu
+//! and the bind picker are drawn by the Properties panel and so go with it.
 //!
 //! Not done here: a file read for Import variables (`Out::ChooseImportFile`: `meldframe-io-core` has no trait for a file to read and no
 //! os adapter exists, so the button does nothing visible), and the Export variables dialog, which no crate draws yet (its button opens
 //! the app layer's state and nothing is shown).
 
-use crate::State;
-use meldframe_app::{Action, AppState, Panel, Picker, Properties, RightTab};
+use crate::{State, activity};
+use meldframe_app::{Action, AppState, Event, Panel, Picker, Properties, RightTab};
 use meldframe_ui_rune::bound::space;
 use meldframe_ui_rune::controls::{Button, Kit, Size};
 use properties_ui_rune as properties;
@@ -29,11 +31,13 @@ struct Synced {
     picker: Option<Picker>,
 }
 
-/// The view state the two panels keep between frames: the text of each of their fields.
+/// The view state the panels keep between frames: the text of each of their fields, the lanes the person opened in the Activity panel
+/// and the line that panel says.
 #[derive(Debug, Default)]
 pub(crate) struct PanelsUi {
     properties: properties::PanelUi,
     variables: variables::PanelUi,
+    pub(crate) activity: activity_ui_rune::PanelUi,
     /// What the Properties panel was last synced with, none while its body is not drawn.
     last: Option<Synced>,
     /// How many syncs each panel really ran, for the tests (`State::panel_syncs`).
@@ -82,6 +86,16 @@ impl PanelsUi {
             properties: app.properties.clone(),
             picker: app.picker.clone(),
         });
+    }
+
+    /// What the events of one dispatch say to the Activity panel's status line (a refusal, a revert, a restore, a checkpoint made):
+    /// only while the panel is on screen, and the line goes when the tab is left.
+    pub(crate) fn saw(&mut self, app: &AppState, events: &[Event]) {
+        if activity::shown(app) {
+            self.activity.saw(events);
+        } else {
+            self.activity.message = None;
+        }
     }
 
     /// How many times the Properties panel and the Variables panel were really synced.
