@@ -23,8 +23,8 @@
 //! A state is the file `<name>.json` of the scenes directory (`tools/snap/scenes`, or `--scenes`): `{"nodes": [...], "steps":
 //! [...], "root": "bar", "window": [900, 640]}`, the nodes as the protocol reads them and the rest optional. The window opens on
 //! those nodes as a connected file; the steps run, then `--script`'s steps (a JSON list in a file), then the dump is taken.
-//! `root` is the root view: `"bar"` (the default: the bar of Move and Undo over the canvas, which the desktop binary and the browser
-//! build draw) or `"editor"` (the editor layout of E8.3.3: the cards, the tool bar and the status over the canvas). `window` is the
+//! `root` is the root view: `"bar"` (the default of a state file: the bar of Move and Undo over the canvas, which the canvas tests and
+//! the measurements draw) or `"editor"` (the editor layout of E8.3.3: the cards, the tool bar and the status over the canvas). `window` is the
 //! size in points the window opens at; the editor states are at 1440 by 900 and 1280 by 800.
 //!
 //! # A script

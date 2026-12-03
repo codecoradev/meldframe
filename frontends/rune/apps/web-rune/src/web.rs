@@ -5,7 +5,7 @@
 //! other way to say what Rune drew into its canvas, and the accessibility mirror of the page is the toolkit's.
 
 use crate::scene::state_from_scene;
-use meldframe_desktop::{State, spec, tree::tree_sized};
+use meldframe_desktop::{State, entry_spec, tree::tree_sized};
 use rune::{App, Runtime};
 use std::cell::RefCell;
 use wasm_bindgen::prelude::*;
@@ -21,12 +21,13 @@ fn init() -> State {
         .expect("open made the state before the app started")
 }
 
-/// Start the shell on the scene `scene` holds (the text of a scene file). Fails, with the reason, when the text is not a scene.
+/// Start the shell on the scene `scene` holds (the text of a scene file), on the editor root or, with `bar`, on the bar. Fails, with
+/// the reason, when the text is not a scene.
 #[wasm_bindgen]
-pub fn open(scene: &str) -> Result<(), JsError> {
+pub fn open(scene: &str, bar: bool) -> Result<(), JsError> {
     let state = state_from_scene(scene).map_err(|e| JsError::new(&e))?;
     START.with(|s| *s.borrow_mut() = Some(state));
-    App::new(spec(init))
+    App::new(entry_spec(bar, init))
         .on_frame_drawn(publish)
         .try_run()
         .map_err(|e| JsError::new(&format!("{e:?}")))

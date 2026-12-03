@@ -236,7 +236,7 @@ async function framesMode(browser) {
         const served = await staticServer(dir, { overrides: { '/scene.json': { body, type: 'application/json' } }, cache: false });
         try {
             for (const gesture of ['pan', 'zoom']) {
-                const { ctx, page, problems } = await openPage(browser, `${served.url}/`);
+                const { ctx, page, problems } = await openPage(browser, `${served.url}/?root=bar`);
                 if (throttle > 1) await (await ctx.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: throttle });
                 const c = await canvasOrigin(page);
                 const box = nodes[1];
@@ -270,7 +270,7 @@ try {
     const machine = await machineInfo(browser, probe);
     await probe.close();
     console.log(`machine: ${machine.cpu}; ${machine.memoryGiB} GiB; Chromium ${machine.chromium} (headless); GL: ${machine.glRenderer}${machine.softwareGl ? ' (software, NOT a real GPU)' : ''}; viewport ${VIEWPORT.width}x${VIEWPORT.height} at ${dpr}x`);
-    result = { mode, machine, dir, data: mode === 'wheel' ? await wheelMode(browser, `${served.url}/`) : mode === 'rest' ? await restMode(browser, `${served.url}/`) : await framesMode(browser) };
+    result = { mode, machine, dir, data: mode === 'wheel' ? await wheelMode(browser, `${served.url}/?root=bar`) : mode === 'rest' ? await restMode(browser, `${served.url}/?root=bar`) : await framesMode(browser) };
 } finally {
     await browser.close();
     served.close();

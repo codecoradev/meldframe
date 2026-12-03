@@ -1,20 +1,32 @@
-//! Offline verification of the JWTs Gatehouse issues (ADR-0022, slice 5a-1): the key set, RS256 for RSA keys of 2,048 to
-//! 4,096 bits, the header rules and the signature. The claim checks are slice 5a-2.
+//! Offline verification of the JWTs Gatehouse issues (ADR-0022, slice 5a): the key set, RS256 for RSA keys of 2,048 to
+//! 4,096 bits, the header rules, the signature and the claims every token of the issuer carries.
 //!
-//! The one entry is [`verify_signature`]: a token, a [`Jwks`] and an [`Accept`] (the size and `typ` the caller takes) in,
-//! a [`Signed`] (the `kid` and the payload bytes, unread) out or a [`VerifyError`] that names the rule. The key comes
-//! only from the key set, by `kid`; the algorithm is `RS256` and nothing else; a header that carries or points to a key
-//! is refused; a repeated member name is refused at any depth; and the payload is not read before the signature is good.
+//! The entry is [`verify`]: a token, a [`Jwks`], an [`Accept`] (the size and `typ` the caller takes) and an [`Expect`]
+//! (the issuer, the audience, the clock and the longest life) in, a [`Verified`] (the `kid` and the [`Claims`]) out or a
+//! [`VerifyError`] that names the rule and repeats nothing the token said. It is [`verify_signature`] (a [`Signed`]: the
+//! `kid` and the payload bytes, unread, which only that function can make) and then the claim checks, which are private
+//! to the crate so that no claim is read from a token whose signature was not checked. [`verify_signature`] stays
+//! public for a caller that needs the signature alone. The key comes only from the key set, by `kid`; the algorithm is
+//! `RS256` and nothing else; a header that carries or points to a key is refused; a repeated member name is refused at
+//! any depth; and the payload is not read before the signature is good. `iss`, `aud`, `exp` and `iat` are required,
+//! `nbf` and `sub` are checked when present, times are whole seconds with a leeway of 60, and the claims of one kind of
+//! token alone (`scope`, `client_id`, `azp`, `nonce`, `events`, `jti`) are read by the slices of that kind from
+//! [`Claims::get`]. `typ` absent or `JWT` is accepted, so a token of one kind is told from another by `aud` and by those
+//! claims and not by `typ`.
 //!
-//! Portable: no I/O, no clock, no async runtime, no randomness. Only public keys are used. The `rsa` crate carries
-//! RUSTSEC-2023-0071 (a timing side channel of private-key operations); verifying with a public key does no such
-//! operation, and the entry of `deny.toml` says so. The tests sign with fixed test keys made by
+//! Portable: no I/O, no clock (the caller says what time it is), no async runtime, no randomness. Only public keys are
+//! used. The `rsa` crate carries RUSTSEC-2023-0071 (a timing side channel of private-key operations); verifying with a
+//! public key does no such operation, and the entry of `deny.toml` says so. The tests sign with fixed test keys made by
 //! `scripts/make-oidc-test-keys.sh`; they are fixtures and secure nothing.
 
+mod claims;
 mod header;
 mod json;
 mod jwks;
 mod verify;
 
+pub use claims::{Claims, ConfigError, Expect, LEEWAY_SECS, MAX_LIFETIME_SECS};
 pub use jwks::{Jwks, JwksError, Lookup, MAX_JWKS_BYTES, MAX_KEYS, PublicKey};
-pub use verify::{Accept, MAX_ACCESS_TOKEN, MAX_ID_TOKEN, Signed, VerifyError, verify_signature};
+pub use verify::{
+    Accept, MAX_ACCESS_TOKEN, MAX_ID_TOKEN, Signed, Verified, VerifyError, verify, verify_signature,
+};

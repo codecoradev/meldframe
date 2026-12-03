@@ -1,7 +1,10 @@
-//! The order of the checks, which is part of the contract: the size, the shape, the header, the key and the signature.
-//! The payload is not read at all here; the claim checks come after, in the next slice, so that a claim of a token whose
-//! signature is not good is never read and an unsigned token teaches a caller nothing about its claims.
+//! The order of the checks, which is part of the contract: the size, the shape, the header, the key, the signature, and
+//! only then the claims. [`verify_signature`] does not read the payload at all; [`verify`], the one entry a caller of
+//! tokens uses, reads it only from the [`Signed`] that a good signature made (no caller can make one, and the claim
+//! reader is private to the crate), so a claim of a token whose signature is not good is never read and an unsigned
+//! token teaches a caller nothing about which of its claims would have been refused.
 
+use crate::claims::{Claims, Expect, read_claims};
 use crate::header;
 use crate::jwks::{Jwks, Lookup};
 use base64::Engine as _;
@@ -17,8 +20,8 @@ const ACCESS_TYP: &[&str] = &["at+jwt", "JWT"];
 /// What the caller accepts of the token itself: its size and the `typ` of its header.
 ///
 /// A header with no `typ`, and one with `JWT`, is accepted whatever the caller asks for, so a token of one kind (an ID
-/// token, a logout token) is told from another by the claim checks (`aud`, `events`, `nonce`) of 5a-2 and slice 6, not
-/// by `typ` alone.
+/// token, a logout token) is told from another by the claim checks (`aud`, then the `events` and `nonce` of slices 5b
+/// and 6), not by `typ` alone.
 #[derive(Debug, Clone)]
 pub struct Accept<'a> {
     typ: &'a [&'a str],
@@ -49,11 +52,24 @@ impl<'a> Accept<'a> {
 
 /// A token whose signature is good: the `kid` of the key that verified it and its payload, still unread bytes.
 ///
-/// The payload must only be read through the strict JSON reader of this crate (no repeated member name); a plain
-/// `serde_json::from_slice` keeps the last of two members with one name.
+/// Only [`verify_signature`] makes one (the fields are private), so holding a `Signed` is the proof of a good signature
+/// and the claim checks can ask for nothing less. The payload must only be read through the strict JSON reader of this
+/// crate (no repeated member name); a plain `serde_json::from_slice` keeps the last of two members with one name.
+/// `verify_signature` drops the header: a rule on `typ` stricter than [`Accept`] has to be carried here.
 pub struct Signed {
-    pub kid: String,
-    pub payload: Vec<u8>,
+    kid: String,
+    payload: Vec<u8>,
+}
+
+impl Signed {
+    /// The `kid` of the key that verified the token.
+    pub fn kid(&self) -> &str {
+        &self.kid
+    }
+    /// The payload bytes as signed, unread.
+    pub fn payload(&self) -> &[u8] {
+        &self.payload
+    }
 }
 
 impl fmt::Debug for Signed {
@@ -71,8 +87,9 @@ impl fmt::Debug for Signed {
 pub enum VerifyError {
     /// Over the size bound of its kind; refused before any work.
     TooLong,
-    /// Not three plain base64url segments, or a header that is not one JSON object (a member name twice, text that is
-    /// not UTF-8, nesting too deep). The payload is not parsed here: its claims are checked in 5a-2.
+    /// Not three plain base64url segments, or a header or a payload that is not one JSON object (a member name twice
+    /// at any depth, text that is not UTF-8, data after the object, nesting too deep). [`verify_signature`] does not
+    /// parse the payload; [`verify`] does, after the signature.
     Malformed,
     /// `alg` is not `RS256`.
     BadAlg,
@@ -88,6 +105,26 @@ pub enum VerifyError {
     KeyRefused,
     /// The signature is not the key's signature over the token.
     BadSignature,
+    /// `iss` is missing, is not a string or is not the issuer expected.
+    BadIssuer,
+    /// `aud` is missing, is not a string or an array of strings, or is not the audience expected or does not contain it.
+    BadAudience,
+    /// `sub` is present and is not a string of at most 255 bytes.
+    BadSubject,
+    /// `exp` is missing, or is not a whole number of seconds no later than the end of year 9999, or is not after `iat`.
+    BadExp,
+    /// `iat` is missing, or is not a whole number of seconds no later than the end of year 9999.
+    BadIat,
+    /// `nbf` is present and is not a whole number of seconds no later than the end of year 9999, or is not before `exp`.
+    BadNbf,
+    /// `exp` and the leeway have passed.
+    Expired,
+    /// `nbf` is further ahead of the clock than the leeway.
+    NotYetValid,
+    /// `iat` is further ahead of the clock than the leeway.
+    IssuedInFuture,
+    /// `exp - iat` is over the cap the caller set.
+    LifetimeTooLong,
 }
 
 impl VerifyError {
@@ -103,6 +140,16 @@ impl VerifyError {
             VerifyError::UnknownKid => "kid_unknown",
             VerifyError::KeyRefused => "key_not_allowed",
             VerifyError::BadSignature => "signature_invalid",
+            VerifyError::BadIssuer => "issuer_mismatch",
+            VerifyError::BadAudience => "audience_mismatch",
+            VerifyError::BadSubject => "sub_invalid",
+            VerifyError::BadExp => "exp_invalid",
+            VerifyError::BadIat => "iat_invalid",
+            VerifyError::BadNbf => "nbf_invalid",
+            VerifyError::Expired => "token_expired",
+            VerifyError::NotYetValid => "token_not_yet_valid",
+            VerifyError::IssuedInFuture => "token_issued_in_future",
+            VerifyError::LifetimeTooLong => "lifetime_too_long",
         }
     }
 }
@@ -146,6 +193,29 @@ pub fn verify_signature(
     Ok(Signed {
         kid,
         payload: decode(body)?,
+    })
+}
+
+/// A token that passed every check: the `kid` of the key that verified it and its claims.
+#[derive(Debug)]
+pub struct Verified {
+    pub kid: String,
+    pub claims: Claims,
+}
+
+/// Checks a compact JWT against a key set and then its claims: [`verify_signature`], and only if the signature is good,
+/// [`read_claims`].
+pub fn verify(
+    token: &str,
+    jwks: &Jwks,
+    accept: &Accept<'_>,
+    expect: &Expect<'_>,
+) -> Result<Verified, VerifyError> {
+    let signed = verify_signature(token, jwks, accept)?;
+    let claims = read_claims(&signed, expect)?;
+    Ok(Verified {
+        kid: signed.kid,
+        claims,
     })
 }
 

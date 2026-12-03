@@ -28,7 +28,8 @@ fn main() {
     if let (Some(recorder), Some((kind, text))) = (&recorder, forced) {
         flight::force(recorder, kind, &text);
     }
-    let app = rune::App::new(meldframe_desktop::spec(
+    let app = rune::App::new(meldframe_desktop::entry_spec(
+        false,
         meldframe_desktop::State::from_environment,
     ));
     if let Some(recorder) = &recorder {

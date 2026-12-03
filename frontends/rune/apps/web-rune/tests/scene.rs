@@ -72,3 +72,44 @@ fn a_steps_list_of_the_harness_is_left_unread() {
     let text = r##"{"nodes": [], "steps": [{"press": "move"}]}"##;
     assert!(state_from_scene(text).is_ok());
 }
+
+// The wiring of the page's entry points (E8.3.3): `open` and `open_live` build their window from `meldframe_desktop::entry_spec` with the
+// flag the page gave (`?root=bar`) and nothing else, and the page passes that flag from its query and from nothing else. They are
+// wasm-only code and cannot be called natively, so this reads their source (code only, comments and spaces left out): a change that
+// fixes the root to the bar, or picks one another way, fails here. The behaviour of `entry_spec` is `meldframe-desktop`'s
+// `default_root.rs`, and the page itself is `scripts/smoke.mjs`.
+
+fn code_of(path: &str) -> String {
+    let path = format!("{}/{path}", env!("CARGO_MANIFEST_DIR"));
+    let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path}: {e}"));
+    text.lines()
+        .filter(|l| !l.trim_start().starts_with("//"))
+        .collect::<String>()
+        .split_whitespace()
+        .collect()
+}
+
+#[test]
+fn both_entry_points_take_the_root_from_entry_spec_and_the_flag() {
+    for file in ["src/web.rs", "src/live.rs"] {
+        let code = code_of(file);
+        assert!(code.contains("App::new(entry_spec(bar,init))"), "{file}");
+        for other in [
+            "Root::",
+            "editor::spec",
+            "meldframe_desktop::spec",
+            "entry_spec(true",
+            "entry_spec(false",
+        ] {
+            assert!(!code.contains(other), "{file} picks a root itself: {other}");
+        }
+    }
+}
+
+#[test]
+fn the_page_asks_for_the_bar_only_by_its_query() {
+    let page = code_of("web/index.html");
+    assert!(page.contains("constbar=params.get('root')==='bar';"));
+    assert!(page.contains("open_live(bar);"));
+    assert!(page.contains("open(awaitscene.text(),bar);"));
+}

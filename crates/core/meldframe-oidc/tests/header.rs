@@ -21,8 +21,8 @@ fn header_with(key: &TestKey, change: impl FnOnce(&mut serde_json::Map<String, V
 fn the_good_token_of_each_size_is_taken() {
     for key in [key_a(), key_b(), key_c()] {
         let signed = verify(&good(key), &jwks_of(&[key])).expect("a good token");
-        assert_eq!(signed.kid, key.kid);
-        assert_eq!(signed.payload, claims().to_string().into_bytes());
+        assert_eq!(signed.kid(), key.kid);
+        assert_eq!(signed.payload(), claims().to_string().as_bytes());
     }
 }
 
@@ -30,8 +30,8 @@ fn the_good_token_of_each_size_is_taken() {
 fn the_key_comes_from_the_kid_among_several() {
     let (a, b) = (key_a(), key_b());
     let jwks = jwks_of(&[a, b]);
-    assert_eq!(verify(&good(b), &jwks).unwrap().kid, "kid-b");
-    assert_eq!(verify(&good(a), &jwks).unwrap().kid, "kid-a");
+    assert_eq!(verify(&good(b), &jwks).unwrap().kid(), "kid-b");
+    assert_eq!(verify(&good(a), &jwks).unwrap().kid(), "kid-a");
 }
 
 #[test]

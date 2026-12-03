@@ -8,7 +8,7 @@ use meldframe_protocol::Node;
 use serde::Deserialize;
 use std::path::Path;
 
-/// Which root view a state opens: the bar of Move and Undo (the default), or the editor layout (E8.3.3).
+/// Which root view a state opens: the bar of Move and Undo (the default of a state file), or the editor layout (E8.3.3).
 #[derive(Debug, Clone, Copy, Default, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum RootName {
