@@ -1379,6 +1379,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-identity"
+version = "0.0.0"
+dependencies = [
+ "meldframe-identity",
+ "meldframe-text",
+ "wasm-bindgen-test",
+]
+
+[[package]]
 name = "meldframe-layout"
 version = "0.0.0"
 dependencies = [
