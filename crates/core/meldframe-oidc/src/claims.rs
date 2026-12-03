@@ -17,7 +17,7 @@
 
 use crate::VerifyError;
 use crate::json;
-use crate::verify::Signed;
+use crate::signed::Signed;
 use serde_json::{Map, Value};
 use std::fmt;
 

@@ -4,7 +4,7 @@
 //! The entry is [`verify`]: a token, a [`Jwks`], an [`Accept`] (the size and `typ` the caller takes) and an [`Expect`]
 //! (the issuer, the audience, the clock and the longest life) in, a [`Verified`] (the `kid` and the [`Claims`]) out or a
 //! [`VerifyError`] that names the rule and repeats nothing the token said. It is [`verify_signature`] (a [`Signed`]: the
-//! `kid` and the payload bytes, unread, which only that function can make) and then the claim checks, which are private
+//! `kid` and the payload bytes, unread, which outside the crate only that function can make) and then the claim checks, which are private
 //! to the crate so that no claim is read from a token whose signature was not checked. [`verify_signature`] stays
 //! public for a caller that needs the signature alone. The key comes only from the key set, by `kid`; the algorithm is
 //! `RS256` and nothing else; a header that carries or points to a key is refused; a repeated member name is refused at
@@ -17,7 +17,8 @@
 //! The login flow (ADR-0022, slice 5b) is the other half: [`Attempt`] (state, nonce and PKCE verifier made from 96 bytes
 //! the caller drew, and checked when the person comes back: the state, the issuer when the response names one, the age),
 //! [`authorize_url`] (the URL the browser is sent to, every value percent-encoded and both addresses held to a plain
-//! shape) and the [`Verifier`] and its S256 challenge.
+//! shape), the [`Verifier`] and its S256 challenge, and [`verify_id_token`] (the ID token the code exchange returns:
+//! no `events`, the nonce of the attempt, `azp`, `sub`, `sid` and an `iat` not before the attempt).
 //!
 //! Portable: no I/O, no clock (the caller says what time it is), no async runtime, no randomness (the caller hands over
 //! the bytes of an attempt). Only public keys are used. The `rsa` crate carries RUSTSEC-2023-0071 (a timing side channel
@@ -28,18 +29,24 @@ mod authorize;
 mod claims;
 mod code;
 mod header;
+mod id_token;
 mod json;
 mod jwks;
 mod login;
 mod pkce;
+mod signed;
 mod verify;
 
 pub use authorize::{AuthorizeError, AuthorizeRequest, authorize_url};
 
 pub use claims::{Claims, ConfigError, Expect, LEEWAY_SECS, MAX_LIFETIME_SECS};
+pub use id_token::{
+    IdToken, IdTokenError, IdTokenRules, MAX_ID_TOKEN_LIFETIME_SECS, verify_id_token,
+};
 pub use jwks::{Jwks, JwksError, Lookup, MAX_JWKS_BYTES, MAX_KEYS, PublicKey};
 pub use login::{ATTEMPT_LIFETIME_SECS, Attempt, AttemptError, CallbackError, Redeemed, Returned};
 pub use pkce::{PKCE_METHOD, PkceError, Verifier};
+pub use signed::Signed;
 pub use verify::{
-    Accept, MAX_ACCESS_TOKEN, MAX_ID_TOKEN, Signed, Verified, VerifyError, verify, verify_signature,
+    Accept, MAX_ACCESS_TOKEN, MAX_ID_TOKEN, Verified, VerifyError, verify, verify_signature,
 };
