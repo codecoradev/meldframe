@@ -1008,6 +1008,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "feedback-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-app-model",
+ "meldframe-protocol",
+ "meldframe-text",
+ "meldframe-ui-rune",
+ "rune",
+ "serde_json",
+]
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
