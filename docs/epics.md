@@ -124,6 +124,8 @@ Carried from the spike (S13); headless capture waits for a real need (decision 1
 
 Goal: real users, tenants and agents (decisions 10 to 12; ADR-0006, ADR-0010).
 
+Status, 3 Dec 2026 (no box is ticked and nothing named in this note is built): ADR-0022 is accepted (decision 53) and is the design of E2.1, E2.2 and the grant, approval and revocation parts of E2.4. Work starts in the order of its Plan from slice 1, on the fake identity provider; a real Gatehouse is needed only for M2 S0 and slice 21, and the Gatehouse sign-in no longer waits for the first usable web build (decision 52, part 2, changed by decision 53). A person's delete of a frame is Auto, an agent's is Ask, and only a person answers an approval (decision 54); the policy reads the principal's kind from slice 15a, so until then a delete of a frame sent alone is still answered `approval_required` and nobody can answer it, as the third box of E2.4 says.
+
 ### E2.1 Gatehouse login (M)
 - [ ] People sign in with Gatehouse (OIDC); the principal carries user and workspace.
 - [ ] Sessions are revocable; logout ends the WebSocket.
