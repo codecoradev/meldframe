@@ -177,10 +177,12 @@ fn what_another_actor_changed_shows_in_the_field_even_while_a_text_is_being_type
 }
 
 #[test]
-fn a_field_that_has_the_focus_keeps_the_keys_a_person_types_in_it_from_the_editor() {
+fn a_field_that_has_the_focus_takes_the_keys_typed_in_it_and_the_editor_gets_none() {
+    // What this proves is Rune's: a focused text field takes Delete, Backspace, the arrows and the letters before the window's
+    // `on_key` hears them, so none reaches the app layer. The shell does not tell the app layer that such a field has the focus (it
+    // says `Control`), so were one to arrive, Delete would be the editor's: the control below shows the key is one the editor answers.
     let mut rt = window(&["r1"]);
     enter(&mut rt, "prop-name", "v");
-    // The tool letters, Delete and Backspace are text in a field and the editor's elsewhere.
     for key in [
         Key::Text("r".into()),
         Key::Backspace,
@@ -188,6 +190,8 @@ fn a_field_that_has_the_focus_keeps_the_keys_a_person_types_in_it_from_the_edito
         Key::Delete,
         Key::Left,
         Key::Right,
+        Key::Up,
+        Key::Down,
     ] {
         press(&mut rt, key);
     }
@@ -202,6 +206,14 @@ fn a_field_that_has_the_focus_keeps_the_keys_a_person_types_in_it_from_the_edito
         meldframe_app::Tool::Select,
         "a letter in a field chose no tool"
     );
+    let x = rt
+        .state
+        .app()
+        .nodes()
+        .iter()
+        .find(|n| n.id == "r1")
+        .map(|n| n.x);
+    assert_eq!(x, Some(10.5), "an arrow in a field moved no node");
     // The control: the same Delete with the focus on the page is the editor's and removes the node, so the test can tell.
     let mut page = window(&["r1"]);
     press(&mut page, Key::Delete);

@@ -15,26 +15,78 @@
 //! the app layer's state and nothing is shown).
 
 use crate::State;
-use meldframe_app::{Action, AppState, Panel};
+use meldframe_app::{Action, AppState, Panel, Picker, Properties, RightTab};
 use meldframe_ui_rune::bound::space;
 use meldframe_ui_rune::controls::{Button, Kit, Size};
 use properties_ui_rune as properties;
 use rune::{El, col};
 use variables_ui_rune as variables;
 
+/// What the Properties panel was last brought in step with: the two things its fields are made from.
+#[derive(Debug)]
+struct Synced {
+    properties: Option<Properties>,
+    picker: Option<Picker>,
+}
+
 /// The view state the two panels keep between frames: the text of each of their fields.
 #[derive(Debug, Default)]
 pub(crate) struct PanelsUi {
     properties: properties::PanelUi,
     variables: variables::PanelUi,
+    /// What the Properties panel was last synced with, none while its body is not drawn.
+    last: Option<Synced>,
+    /// How many syncs each panel really ran, for the tests (`State::panel_syncs`).
+    runs: (usize, usize),
+}
+
+/// Whether the right card draws the Design body: the card is open and on the Design tab. The editor root builds the Properties panel
+/// then and only then, and the shell syncs its fields then and only then.
+pub(crate) fn design_shown(app: &AppState) -> bool {
+    app.panels.properties && app.right_tab == RightTab::Design
 }
 
 impl PanelsUi {
     /// The fields in step with the app layer, as a panel asks of its host after every change: a value another actor or an undo
     /// changed shows in its field, and a text the app layer refused or found to be no change goes back to what the app layer shows.
+    ///
+    /// The Properties panel's sync builds every section once more (with the 200 tiles of the image picker open about 8 ms in a release
+    /// build, by the crate's own doc), and the fields are made from `AppState::properties` and `picker` alone, so it runs only when
+    /// either differs from what it last ran with: a pointer move, a tick or a change of something else does not pay for it. It does
+    /// not run while the Design body is not drawn, and the first time the body is drawn again it runs afresh (the panel forgets the
+    /// open weight menu and its drafts when the body goes). The Variables side runs every time: its sync is cheap (the rows of a
+    /// panel of at most 200 variables) and the import dialog's keeps flags that follow the app layer's state and its own edits, so the
+    /// same state is not a promise of the same flags.
     pub(crate) fn sync(&mut self, app: &AppState) {
-        self.properties.sync(&properties::View::of(app));
         self.variables.sync(app);
+        self.runs.1 += 1;
+        if !design_shown(app) {
+            if self.last.take().is_some() {
+                self.properties.sync(&properties::View {
+                    properties: None,
+                    ..properties::View::of(app)
+                });
+            }
+            return;
+        }
+        let same = self
+            .last
+            .as_ref()
+            .is_some_and(|l| l.properties == app.properties && l.picker == app.picker);
+        if same {
+            return;
+        }
+        self.properties.sync(&properties::View::of(app));
+        self.runs.0 += 1;
+        self.last = Some(Synced {
+            properties: app.properties.clone(),
+            picker: app.picker.clone(),
+        });
+    }
+
+    /// How many times the Properties panel and the Variables panel were really synced.
+    pub(crate) fn runs(&self) -> (usize, usize) {
+        self.runs
     }
 }
 

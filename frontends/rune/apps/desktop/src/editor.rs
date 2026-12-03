@@ -14,7 +14,6 @@ use crate::state::{connection_words, status_words};
 use crate::{State, canvas, overlay, panels, spec_with};
 use editor_layout_rune::{Info, Parts, editor};
 use layers_ui_rune::layers_panel;
-use meldframe_app::RightTab;
 use meldframe_text::{MAX_LABEL, label};
 use meldframe_ui_rune::THEME;
 use meldframe_ui_rune::bound::{Theme, shared_kit};
@@ -51,8 +50,7 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
     // for the Design side, so none is built.
     let k = shared_kit(THEME);
     let mut layer = Vec::new();
-    let shown = state.app.state();
-    let design = if shown.panels.properties && shown.right_tab == RightTab::Design {
+    let design = if panels::design_shown(state.app.state()) {
         panels::design(state, &k, &mut layer)
     } else {
         el().key("design-panel")

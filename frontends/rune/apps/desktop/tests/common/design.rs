@@ -22,6 +22,7 @@ pub fn file() -> Vec<Node> {
         {"id": "r2", "type": "rect", "name": "Twin", "parentId": "root", "x": 200, "y": 20, "w": 100, "h": 50},
         {"id": "row", "type": "frame", "name": "Row", "parentId": "root", "x": 0, "y": 100, "w": 300, "h": 120,
          "layout": "row", "gap": 8, "padding": 4},
+        {"id": "kid", "type": "rect", "name": "Kid", "parentId": "row", "w": 40, "h": 40},
         {"id": "t1", "type": "text", "name": "Title", "parentId": "root", "x": 400, "y": 10, "w": 100, "h": 30, "text": "Hi"}
     ]))
     .expect("the nodes parse")
@@ -64,10 +65,29 @@ pub fn state(select: Vec<String>) -> State {
 
 /// The editor root over [`state`] with `select` selected.
 pub fn window(select: &[&str]) -> Rt {
+    window_on(select, false)
+}
+
+/// [`window`] on a Mac (Command is the primary modifier) or elsewhere (Control is).
+pub fn window_on(select: &[&str], mac: bool) -> Rt {
     let ids: Vec<String> = select.iter().map(|s| (*s).to_owned()).collect();
-    let mut rt = headless::runtime_of(Root::Editor, WINDOW, move || state(ids.clone()));
+    let mut rt = headless::runtime_of(Root::Editor, WINDOW, move || {
+        let mut s = state(ids.clone());
+        s.set_mac(mac);
+        s
+    });
     settle(&mut rt);
     rt
+}
+
+/// Whether the accessibility tree says the control keyed `key` is pressed in (a toggle that is on).
+pub fn pressed(rt: &Rt, key: &str) -> Option<bool> {
+    let tree = rt.accessibility_tree();
+    let (_, node) = tree
+        .nodes
+        .iter()
+        .find(|(_, n)| n.author_id() == Some(key))?;
+    node.toggled().map(|t| t == rune::accesskit::Toggled::True)
 }
 
 pub fn settle(rt: &mut Rt) {

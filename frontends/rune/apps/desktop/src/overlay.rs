@@ -75,7 +75,9 @@ impl State {
     pub(crate) fn settle(&mut self, effects: Vec<Effect>, before: Option<Overlay>) -> Vec<Event> {
         let events = self.app.take_events();
         self.text.sync(self.app.state());
-        self.panels.sync(self.app.state());
+        if !self.batching {
+            self.panels.sync(self.app.state());
+        }
         self.route(effects);
         if self.app.state().overlay != before {
             self.palette = PaletteView::default();

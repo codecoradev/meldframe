@@ -60,8 +60,14 @@ fn the_section_is_in_the_right_card_above_the_properties_panel_with_or_without_a
 fn the_toggle_folds_the_section_and_opens_it_again_through_the_app_layer() {
     let mut rt = window(&["r1"]);
     assert!(rt.state.app().state().panels.variables);
+    assert_eq!(
+        pressed(&rt, "toggle-variables"),
+        Some(true),
+        "on while open"
+    );
     click(&mut rt, "toggle-variables");
     assert!(!rt.state.app().state().panels.variables);
+    assert_eq!(pressed(&rt, "toggle-variables"), Some(false), "off folded");
     assert!(element(&rt, "variables").is_none(), "the panel is folded");
     assert!(
         element(&rt, "toggle-variables").is_some() && element(&rt, "properties").is_some(),
@@ -69,6 +75,7 @@ fn the_toggle_folds_the_section_and_opens_it_again_through_the_app_layer() {
     );
     click(&mut rt, "toggle-variables");
     assert!(rt.state.app().state().panels.variables);
+    assert_eq!(pressed(&rt, "toggle-variables"), Some(true));
     assert!(element(&rt, "variables").is_some());
     // The same action from elsewhere (the app layer's key table makes it) is followed too.
     act(
@@ -257,4 +264,55 @@ fn export_variables_reaches_the_app_layer_and_no_dialog_is_drawn_for_it_yet() {
     );
     // Known gap (E8.3.5): no crate draws the dialog, so the press changes nothing the person can see.
     assert!(element(&rt, "export").is_none());
+}
+
+/// Tab until a button inside the dialog keyed `dialog` has the focus (the dialog traps it), and say which.
+fn tab_to_a_button(rt: &mut Rt, dialog: &str) -> String {
+    let root = must(rt, dialog).path;
+    for _ in 0..16 {
+        press(rt, Key::Tab);
+        if let Some(e) = rt.elements().into_iter().find(|e| e.focused)
+            && e.role == "button"
+            && e.path.starts_with(&format!("{root}/"))
+        {
+            return e.key.expect("a button has a key");
+        }
+    }
+    panic!("Tab did not reach a button inside {dialog}");
+}
+
+#[test]
+fn delete_and_an_arrow_pressed_on_a_button_inside_a_dialog_do_nothing_to_the_selection_behind_it() {
+    for (open, dialog) in [
+        (
+            Action::Manage {
+                op: meldframe_app::ManageOp::Open {},
+            },
+            "manage",
+        ),
+        (Action::OpenVariablesImport {}, "import"),
+    ] {
+        let mut rt = window(&["r1"]);
+        act(&mut rt, vec![open]);
+        let button = tab_to_a_button(&mut rt, dialog);
+        let before = ops(&rt).len();
+        for key in [Key::Delete, Key::Backspace, Key::Right, Key::Down] {
+            press(&mut rt, key);
+        }
+        let node = rt
+            .state
+            .app()
+            .nodes()
+            .iter()
+            .find(|n| n.id == "r1")
+            .cloned();
+        let node = node.unwrap_or_else(|| panic!("{dialog}: Delete on {button} deleted the node"));
+        assert_eq!(
+            (node.x, node.y),
+            (10.5, 20.0),
+            "{dialog}: an arrow on {button} moved it"
+        );
+        assert_eq!(ops(&rt).len(), before, "{dialog}: nothing was sent");
+        assert_eq!(rt.state.app().state().selection, ["r1"]);
+    }
 }
