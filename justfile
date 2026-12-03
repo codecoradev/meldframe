@@ -70,6 +70,12 @@ web-rune-live-smoke:
     cargo build -p meldframe-server
     node frontends/rune/apps/web-rune/scripts/smoke-live.mjs
 
+# The editor root of the Rune web app against the real server (E8.4.2, E8.4.5): the Layers panel, an edit through the controls, a second page, the reconnect banner, the empty state and the error page; about a minute (same needs as web-rune-live-smoke)
+web-rune-live-editor:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    cargo build -p meldframe-server
+    node frontends/rune/apps/web-rune/scripts/smoke-live-editor.mjs
+
 # The reconnect proof of the Rune web app (E8.4.2): the cursor of the socket, a server that stays down, an op in flight when it dies, no token in the page; takes about two minutes (same needs as web-rune-live-smoke)
 web-rune-live-e2e:
     @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh

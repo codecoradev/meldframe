@@ -18,7 +18,11 @@
 //
 //   cargo build -p meldframe-server            (main workspace; its own CARGO_TARGET_DIR)
 //   bash frontends/rune/apps/web-rune/build.sh
-//   MELDFRAME_SERVER_BIN=<target>/debug/meldframe-server node frontends/rune/apps/web-rune/scripts/live-e2e.mjs [--dir DIR] [--shot FILE]
+//   MELDFRAME_SERVER_BIN=<target>/debug/meldframe-server node frontends/rune/apps/web-rune/scripts/live-e2e.mjs [--root editor|bar] [--dir DIR] [--shot FILE]
+//
+// `--root` is the root the page opens: the editor (the default) or the bar of Move and Undo (`?root=bar`, what this script asked of
+// before the editor was the default). The proof is the same on both: only where the connection words are and what an edit through the
+// real controls is (`live-lib.mjs`) differ.
 //
 // Playwright comes from NODE_PATH. The server runs in memory on a free port with two throwaway tokens (the page's actor and
 // another), the page through `proxy.mjs`, so the token is the proxy's. It takes about two minutes.
@@ -31,6 +35,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { repoRoot, start as startProxy } from './proxy.mjs';
+import { connectionWords, gaveUpWords, refusalWords, ROOTS } from './live-lib.mjs';
 import { relayTo } from './relay.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -38,7 +43,12 @@ const args = process.argv.slice(2);
 const arg = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const dir = arg('--dir', join(here, '..', '.web'));
 const shot = arg('--shot', null);
-const bin = process.env.MELDFRAME_SERVER_BIN ?? join(repoRoot(here), 'target', 'debug', 'meldframe-server');
+const root = arg('--root', 'editor');
+if (!Object.hasOwn(ROOTS, root)) {
+    console.error(`--root is editor or bar, not ${root}`);
+    process.exit(2);
+}
+const bin = process.env.MELDFRAME_SERVER_BIN ?? join(process.env.CARGO_TARGET_DIR ?? join(repoRoot(here), 'target'), 'debug', 'meldframe-server');
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 let failed = 0;
@@ -157,15 +167,16 @@ try {
         sockets.push(ws);
     });
 
-    await page.goto(`${origin}/?root=bar&live=1&file=${file}&actor=${encodeURIComponent(PAGE_ACTOR)}`);
+    await page.goto(`${origin}/?${ROOTS[root].query}live=1&file=${file}&actor=${encodeURIComponent(PAGE_ACTOR)}`);
     await page.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
     const tree = async () => JSON.parse(await page.evaluate(() => globalThis.__meldframeTree));
     const by = (t, key) => t.elements.find((e) => e.key === key);
-    const status = async () => by(await tree(), 'status')?.text;
-    // A button of the bar is a box of the canvas: click its centre (the accessibility mirror sits under the canvas).
-    const press = async (key) => {
-        const [x, y, w, h] = by(await tree(), key).rect;
-        await page.mouse.click(x + w / 2, y + h / 2);
+    const status = async () => connectionWords(await tree(), root);
+    // The edit of the root through its real controls: the bar's Move button (a box of the canvas, whose centre is clicked: the
+    // accessibility mirror sits under the canvas), or the editor's Shift and right arrow, the same nudge of a selected node.
+    const press = (what) => {
+        if (what !== 'move') throw new Error(`no press named ${what}`);
+        return ROOTS[root].move(page);
     };
     const selection = async () => by(await tree(), 'selection')?.rect;
 
@@ -285,13 +296,15 @@ try {
     bad = await startProxy({ dir, port: 0, server: viaRelay, token: wrongToken });
     const wrong = await context.newPage();
     watch(wrong, false);
-    await wrong.goto(`http://127.0.0.1:${bad.address().port}/?root=bar&live=1&file=${file}`);
+    await wrong.goto(`http://127.0.0.1:${bad.address().port}/?${ROOTS[root].query}live=1&file=${file}`);
     await wrong.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
     const refused = await until('the refusal', async () => {
-        const text = by(JSON.parse(await wrong.evaluate(() => globalThis.__meldframeTree)), 'status')?.text;
-        return /did not accept the token/.test(text ?? '') ? text : null;
+        const text = refusalWords(JSON.parse(await wrong.evaluate(() => globalThis.__meldframeTree)), root);
+        return /did not accept the token|answered 401/.test(text ?? '') ? text : null;
     }, 30_000);
-    check(/^(Offline|Reconnecting|Connecting).*the server did not accept the token \(401\)$/.test(refused), 'a wrong token shows the app\'s own refusal', refused);
+    // The bar has no page to give up to: its status carries the refusal. The editor's load is refused before there is a file, so the
+    // error page says what the server answered (its words do not say the token, and its Try again cannot help: a gap, in the notes).
+    check(root === 'bar' ? /^(Offline|Reconnecting|Connecting).*the server did not accept the token \(401\)$/.test(refused) : /^The server answered 401\.$/.test(refused), 'a wrong token shows the app\'s own refusal', refused);
     const wrongPage = await wrong.evaluate(() => document.documentElement.outerHTML + JSON.stringify({ ...localStorage }) + document.cookie);
     // 8. Neither page ever held a token, nor any token the proxies had: the first page and the one with the wrong token are searched.
     const html = await page.evaluate(() => document.documentElement.outerHTML + JSON.stringify({ ...localStorage }) + document.cookie);
@@ -310,14 +323,13 @@ try {
     relay.mode = 'hold';
     const stuck = await context.newPage();
     const began = Date.now();
-    await stuck.goto(`http://127.0.0.1:${slow.address().port}/?root=bar&live=1&file=${file}`);
+    await stuck.goto(`http://127.0.0.1:${slow.address().port}/?${ROOTS[root].query}live=1&file=${file}`);
     await stuck.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
     const left = await until('the page leaves Connecting', async () => {
-        const text = by(JSON.parse(await stuck.evaluate(() => globalThis.__meldframeTree)), 'status')?.text;
-        return /^(Offline|Reconnecting)/.test(text ?? '') ? text : null;
+        return gaveUpWords(JSON.parse(await stuck.evaluate(() => globalThis.__meldframeTree)), root) || null;
     }, 40_000).catch(() => null);
     const waited = Date.now() - began;
-    check(left !== null && waited < 35_000, 'a server that never answers the first load leaves the page Offline or Reconnecting within 35 s, not Connecting for ever', `${left} after ${waited} ms`);
+    check(left !== null && waited < 35_000, 'a server that never answers the first load leaves the page Offline or Reconnecting (the error page, on the editor) within 35 s, not Connecting for ever', `${left} after ${waited} ms`);
     relay.mode = 'pass';
 
 } catch (error) {
