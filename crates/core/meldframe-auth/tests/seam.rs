@@ -1,13 +1,11 @@
-//! The asynchronous authentication seam (ADR-0022, slice 2a): an authenticator that is unavailable, the adapter that
-//! makes every synchronous one asynchronous, and the shapes of a credential and an identity.
+//! The authentication seam (ADR-0022): an authenticator that is unavailable, the development tokens that are always
+//! ready, and the shapes of a credential and an identity.
 
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_auth::{
-    AsyncAuthenticator, AuthError, AuthFuture, Authenticator, Credential, DevTokens, Identity,
-};
+use meldframe_auth::{AuthError, AuthFuture, Authenticator, Credential, DevTokens, Identity};
 use meldframe_principal::{ClientKind, Kind, Principal};
 use std::future::Future;
 use std::sync::Arc;
@@ -25,11 +23,11 @@ fn now<F: Future>(f: F) -> F::Output {
     }
 }
 
-/// An identity provider that cannot be reached: the only answer that the old seam could not give.
+/// An identity provider that cannot be reached.
 struct Down;
 
-impl AsyncAuthenticator for Down {
-    fn authenticate_async<'a>(&'a self, _: Credential<'a>) -> AuthFuture<'a> {
+impl Authenticator for Down {
+    fn authenticate<'a>(&'a self, _: Credential<'a>) -> AuthFuture<'a> {
         Box::pin(async {
             Err(AuthError::Unavailable(
                 "the key set is not reachable".into(),
@@ -44,8 +42,8 @@ fn dev() -> DevTokens {
 
 #[test]
 fn an_authenticator_can_say_it_is_unavailable() {
-    let auth: Arc<dyn AsyncAuthenticator> = Arc::new(Down);
-    let answer = now(auth.authenticate_async(Credential::bearer(TOKEN)));
+    let auth: Arc<dyn Authenticator> = Arc::new(Down);
+    let answer = now(auth.authenticate(Credential::bearer(TOKEN)));
     assert_eq!(
         answer.unwrap_err(),
         AuthError::Unavailable("the key set is not reachable".into())
@@ -70,72 +68,62 @@ fn unavailable_and_unauthenticated_differ_and_only_the_outage_has_a_reason() {
 fn the_future_of_the_seam_is_send() {
     fn is_send<T: Send>(_: &T) {}
     let t = dev();
-    is_send(&t.authenticate_async(Credential::bearer(TOKEN)));
-    is_send(&Down.authenticate_async(Credential::bearer(TOKEN)));
+    is_send(&t.authenticate(Credential::bearer(TOKEN)));
+    is_send(&Down.authenticate(Credential::bearer(TOKEN)));
     let boxed: AuthFuture<'_> = Box::pin(async { Err(AuthError::Unauthenticated) });
     is_send(&boxed);
 }
 
 #[test]
-fn a_synchronous_authenticator_is_an_asynchronous_one() {
+fn a_dev_token_is_an_identity_that_is_ready_at_once() {
     let t = dev();
-    let who = now(t.authenticate_async(Credential::bearer(TOKEN))).unwrap();
+    let who = now(t.authenticate(Credential::bearer(TOKEN))).unwrap();
     assert_eq!(who.principal(), &Principal::new("ws_1", "agent:a"));
-    let who = now(t.authenticate_async(Credential::bearer(OTHER))).unwrap();
+    let who = now(t.authenticate(Credential::bearer(OTHER))).unwrap();
     assert_eq!(who.into_principal(), Principal::new("ws_2", "agent:b"));
 }
 
-#[test]
-fn the_adapter_answers_what_the_synchronous_one_answers() {
-    let t = dev();
-    for token in [TOKEN, OTHER, "tok-one-1-abcdefg", "", " "] {
-        let old = t.authenticate(token);
-        let new = now(t.authenticate_async(Credential::bearer(token)));
-        match old {
-            Some(p) => assert_eq!(new.unwrap().into_principal(), p, "{token:?}"),
-            None => assert_eq!(new.unwrap_err(), AuthError::Unauthenticated, "{token:?}"),
-        }
-    }
-}
-
+/// Anything the table does not hold is a wrong credential, never an outage, so a client is told to fix it and not to
+/// retry: a near miss, an empty token, a blank one and a token that is only a prefix of a good one.
 #[test]
 fn an_unknown_token_is_unauthenticated_and_never_unavailable() {
     let t = dev();
-    let err = now(t.authenticate_async(Credential::bearer("nope"))).unwrap_err();
-    assert_eq!(err, AuthError::Unauthenticated);
+    for token in ["nope", "tok-one-1-abcdefg", "tok-one-1-abcdefghi", "", " "] {
+        let err = now(t.authenticate(Credential::bearer(token))).unwrap_err();
+        assert_eq!(err, AuthError::Unauthenticated, "{token:?}");
+    }
 }
 
 #[test]
-fn the_adapter_reaches_a_boxed_synchronous_authenticator() {
-    let boxed: Arc<dyn Authenticator> = Arc::new(dev());
-    let who = now(boxed.authenticate_async(Credential::bearer(TOKEN))).unwrap();
-    assert_eq!(who.principal().workspace, "ws_1");
-    let by_ref: &dyn Authenticator = &*boxed;
-    assert!(now(by_ref.authenticate_async(Credential::bearer("nope"))).is_err());
-}
-
-#[test]
-fn any_type_with_the_synchronous_trait_gets_the_adapter() {
+fn the_seam_is_reached_through_a_box_a_reference_and_a_fixture() {
     struct Fixed(Principal);
     impl Authenticator for Fixed {
-        fn authenticate(&self, token: &str) -> Option<Principal> {
-            (token == "fixed").then(|| self.0.clone())
+        fn authenticate<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
+            let answer = (credential.as_bearer() == Some("fixed"))
+                .then(|| Identity::new(self.0.clone()))
+                .ok_or(AuthError::Unauthenticated);
+            Box::pin(std::future::ready(answer))
         }
     }
+    let boxed: Arc<dyn Authenticator> = Arc::new(dev());
+    let who = now(boxed.authenticate(Credential::bearer(TOKEN))).unwrap();
+    assert_eq!(who.principal().workspace, "ws_1");
+    let by_ref: &dyn Authenticator = &*boxed;
+    assert!(now(by_ref.authenticate(Credential::bearer("nope"))).is_err());
     let f = Fixed(Principal::new("ws_9", "agent:f"));
-    assert!(now(f.authenticate_async(Credential::bearer("fixed"))).is_ok());
-    assert!(now(f.authenticate_async(Credential::bearer("other"))).is_err());
+    assert!(now(f.authenticate(Credential::bearer("fixed"))).is_ok());
+    assert!(now(f.authenticate(Credential::bearer("other"))).is_err());
 }
 
-/// The adapter changes nothing about the kind: a token is an agent unless the table says what client it is, and the
+/// A token is an agent unless the table says what client it is, and the
 /// client kind of the table reaches the identity. Nothing here builds a person.
 #[test]
 fn the_identity_keeps_the_kind_and_the_client_of_the_credential() {
     let t = dev().with_kinds(&format!("{OTHER}=web")).unwrap();
-    let a = now(t.authenticate_async(Credential::bearer(TOKEN))).unwrap();
+    let a = now(t.authenticate(Credential::bearer(TOKEN))).unwrap();
     assert_eq!(a.principal().kind(), Kind::Agent);
     assert_eq!(a.principal().client_kind(), ClientKind::Agent);
-    let b = now(t.authenticate_async(Credential::bearer(OTHER))).unwrap();
+    let b = now(t.authenticate(Credential::bearer(OTHER))).unwrap();
     assert_eq!(b.principal().kind(), Kind::Agent);
     assert_eq!(b.principal().client_kind(), ClientKind::Web);
 }
@@ -160,8 +148,8 @@ fn a_credential_never_prints_its_text() {
 #[test]
 fn nothing_an_answer_prints_holds_the_token() {
     let t = dev();
-    let ok = now(t.authenticate_async(Credential::bearer(TOKEN)));
-    let bad = now(t.authenticate_async(Credential::bearer("secret-unknown-token")));
+    let ok = now(t.authenticate(Credential::bearer(TOKEN)));
+    let bad = now(t.authenticate(Credential::bearer("secret-unknown-token")));
     for shown in [format!("{ok:?}"), format!("{bad:?}"), format!("{t:?}")] {
         assert!(
             !shown.contains(TOKEN) && !shown.contains("secret-unknown-token"),

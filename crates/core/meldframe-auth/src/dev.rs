@@ -1,6 +1,6 @@
 //! The development-token adapter and the start-up checks that keep it out of a release build.
 
-use crate::Authenticator;
+use crate::{AuthError, AuthFuture, Authenticator, Credential, Identity};
 use meldframe_principal::{ClientKind, Principal};
 use std::collections::HashMap;
 use std::fmt;
@@ -93,9 +93,17 @@ impl DevTokens {
     }
 }
 
+/// A known bearer token is an identity, ready at once; anything else (an unknown token, a credential of a kind the
+/// table does not know) is unauthenticated, never unavailable.
 impl Authenticator for DevTokens {
-    fn authenticate(&self, token: &str) -> Option<Principal> {
-        self.0.get(token).cloned()
+    fn authenticate<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
+        let answer = credential
+            .as_bearer()
+            .and_then(|token| self.0.get(token))
+            .cloned()
+            .map(Identity::new)
+            .ok_or(AuthError::Unauthenticated);
+        Box::pin(std::future::ready(answer))
     }
 }
 

@@ -4,8 +4,8 @@
 use axum::{Router, body::Body, http::Request};
 use meldframe_host::{Accepted, Op, Principal};
 use meldframe_http::{
-    AsyncAuthenticator, AuthError, AuthFuture, Config, Credential, DevTokens, Failure, Guard,
-    Identity, Rate, Submitter, router,
+    AuthError, AuthFuture, Authenticator, Config, Credential, DevTokens, Failure, Guard, Identity,
+    Rate, Submitter, router,
 };
 use meldframe_protocol::Command;
 use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
@@ -15,7 +15,7 @@ use std::time::Duration;
 pub const TOKEN: &str = "dev-token-alpha-1";
 pub const OTHER: &str = "dev-token-beta-02";
 
-pub fn tokens() -> Arc<dyn AsyncAuthenticator> {
+pub fn tokens() -> Arc<dyn Authenticator> {
     Arc::new(
         DevTokens::parse(&format!("{TOKEN}:ws_1:agent:alpha,{OTHER}:ws_2:agent:beta")).unwrap(),
     )
@@ -37,8 +37,8 @@ impl Flaky {
     }
 }
 
-impl AsyncAuthenticator for Flaky {
-    fn authenticate_async<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
+impl Authenticator for Flaky {
+    fn authenticate<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
         let answer = if self.down.load(Ordering::SeqCst) {
             Err(AuthError::Unavailable(WHY.into()))
         } else if credential.as_bearer() == Some(TOKEN) {
@@ -53,8 +53,8 @@ impl AsyncAuthenticator for Flaky {
 /// Answers [`TOKEN`] after it has given the executor a turn, as a provider over the network does.
 pub struct Later;
 
-impl AsyncAuthenticator for Later {
-    fn authenticate_async<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
+impl Authenticator for Later {
+    fn authenticate<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
         Box::pin(async move {
             tokio::task::yield_now().await;
             match credential.as_bearer() {
@@ -68,8 +68,8 @@ impl AsyncAuthenticator for Later {
 /// Never answers: the provider accepted the call and went quiet.
 pub struct Silent;
 
-impl AsyncAuthenticator for Silent {
-    fn authenticate_async<'a>(&'a self, _: Credential<'a>) -> AuthFuture<'a> {
+impl Authenticator for Silent {
+    fn authenticate<'a>(&'a self, _: Credential<'a>) -> AuthFuture<'a> {
         Box::pin(std::future::pending())
     }
 }

@@ -6,7 +6,7 @@
 use axum::{Router, body::Body, http::Request};
 use meldframe_host::{Op, Principal};
 use meldframe_http::snapshot::snapshot_of;
-use meldframe_http::{AsyncAuthenticator, Config, DevTokens, Rate};
+use meldframe_http::{Authenticator, Config, DevTokens, Rate};
 use meldframe_module::{Module, Registrar, RiskTier};
 use meldframe_protocol::{Command, NodePatch};
 use meldframe_server::{Server, SharedServer};
@@ -28,7 +28,7 @@ impl Module for Painter {
     }
 }
 
-fn tokens() -> Arc<dyn AsyncAuthenticator> {
+fn tokens() -> Arc<dyn Authenticator> {
     Arc::new(
         DevTokens::parse(&format!(
             "{ALICE}:ws_1:user:alice,{BOB}:ws_1:user:bob,{CAROL}:ws_2:user:carol"

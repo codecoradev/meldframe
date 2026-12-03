@@ -2,7 +2,7 @@
 //! of limits.
 
 use crate::auth::{
-    AsyncAuthenticator, AuthError, Credential, Identity, bearer, client_version, refusal,
+    AuthError, Authenticator, Credential, Identity, bearer, client_version, refusal,
 };
 use crate::config::Config;
 use crate::reply::{Failure, Reply};
@@ -24,7 +24,7 @@ pub type WriteHook = Box<dyn Fn(&Principal, &str) + Send + Sync>;
 /// State of one router: every transport shares it, so there is one path to the submitter. Another crate (the
 /// live WebSocket) builds on its checks and limits: `client_ok`, `caller`, `principal_ok`, `blocking`.
 pub struct Shared {
-    auth: Arc<dyn AsyncAuthenticator>,
+    auth: Arc<dyn Authenticator>,
     pub(crate) submitter: Arc<dyn Submitter>,
     pub max_body: usize,
     pub body_timeout: Duration,
@@ -72,7 +72,7 @@ impl Shared {
     /// credential's; the version is the request's claim.
     pub(crate) async fn identify(&self, headers: &HeaderMap) -> Result<Identity, Reply> {
         let token = bearer(headers).ok_or_else(Reply::unauthenticated)?;
-        let asked = self.auth.authenticate_async(Credential::bearer(token));
+        let asked = self.auth.authenticate(Credential::bearer(token));
         let answer = match tokio::time::timeout(self.timeout, asked).await {
             Ok(answer) => answer,
             // The future is dropped here, which the seam asks every authenticator to survive.
@@ -153,7 +153,7 @@ impl Shared {
 
 /// The state of a router: build it once, then give it to [`crate::routes`] and to any other transport's routes.
 pub fn shared(
-    auth: Arc<dyn AsyncAuthenticator>,
+    auth: Arc<dyn Authenticator>,
     submitter: Arc<dyn Submitter>,
     config: Config,
 ) -> Arc<Shared> {

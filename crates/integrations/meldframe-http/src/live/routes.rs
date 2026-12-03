@@ -1,4 +1,4 @@
-use crate::{AsyncAuthenticator, Clock, Config, Shared, Slots, Submitter};
+use crate::{Authenticator, Clock, Config, Shared, Slots, Submitter};
 use axum::{Router, routing::get};
 use std::sync::Arc;
 use std::time::Duration;
@@ -55,7 +55,7 @@ pub fn routes(
 /// REST and `/v1/ws` of `meldframe-http` plus the live route, over one submitter, one authenticator and one
 /// set of limits. Spawn the returned [`Timer`] on the runtime that serves the router.
 pub fn live_router(
-    auth: Arc<dyn AsyncAuthenticator>,
+    auth: Arc<dyn Authenticator>,
     submitter: Arc<dyn Submitter>,
     source: Arc<dyn LiveSource>,
     config: Config,

@@ -14,9 +14,7 @@ use checkpoint_store::MemoryCheckpoints;
 use http_common::{Flaky, Later, Silent, TOKEN, config, json, quick, within};
 use meldframe_http::checkpoints::Gate;
 use meldframe_http::live::LiveConfig;
-use meldframe_http::{
-    AsyncAuthenticator, CLIENT_VERSION_HEADER, Config, Rate, shared as shared_state,
-};
+use meldframe_http::{Authenticator, CLIENT_VERSION_HEADER, Config, Rate, shared as shared_state};
 use meldframe_server::{Server, SharedServer};
 use std::sync::Arc;
 use tower::ServiceExt;
@@ -129,7 +127,7 @@ const ROUTES: &[Route] = &[
 ];
 
 /// Every satellite route over one state, in memory, with `auth` as the authenticator.
-fn app(auth: Arc<dyn AsyncAuthenticator>, config: Config) -> Router {
+fn app(auth: Arc<dyn Authenticator>, config: Config) -> Router {
     let server = Arc::new(SharedServer::new(Server::assemble()));
     let clock = config.clock.clone();
     let state = shared_state(auth, server.clone(), config);

@@ -9,7 +9,9 @@ use axum::response::IntoResponse;
 use http_common::{add, body, config, json};
 use meldframe_host::{Op, Principal, Refusal};
 use meldframe_http::mcp::Reader;
-use meldframe_http::{Authenticator, Failure, Reply, Submitter, router};
+use meldframe_http::{
+    AuthError, AuthFuture, Authenticator, Credential, Failure, Identity, Reply, Submitter, router,
+};
 use meldframe_module::{Module, Registrar, RiskTier};
 use meldframe_protocol::Command;
 use meldframe_server::{Server, SharedServer};
@@ -68,8 +70,10 @@ fn bad_names() -> Vec<String> {
 
 struct Fixed(Principal);
 impl Authenticator for Fixed {
-    fn authenticate(&self, _: &str) -> Option<Principal> {
-        Some(self.0.clone())
+    fn authenticate<'a>(&'a self, _: Credential<'a>) -> AuthFuture<'a> {
+        Box::pin(std::future::ready(Ok::<_, AuthError>(Identity::new(
+            self.0.clone(),
+        ))))
     }
 }
 
