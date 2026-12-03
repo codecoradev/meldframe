@@ -99,6 +99,15 @@ web-rune-smoke:
 web-rune-a11y:
     node frontends/rune/apps/web-rune/scripts/a11y.mjs
 
+# The same for the editor root the page opens by default: the tree, the Tab walk and the focus ring, the keys, the empty state, the reconnect banner and the error page (E8.4.5; needs Playwright on NODE_PATH and a build, about 80 seconds)
+web-rune-a11y-editor:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    node frontends/rune/apps/web-rune/scripts/a11y-editor.mjs
+
+# Sensitivity of the editor accessibility script (E8.4.5): it must fail when an expectation is changed on purpose; about 2.5 minutes
+web-rune-a11y-editor-sensitivity:
+    node frontends/rune/apps/web-rune/scripts/a11y-editor-sensitivity.mjs
+
 # Unit tests of the browser support check of the Rune web app (E8.4.3): the pure function in web/support.js, no browser, no build
 web-rune-support-test:
     node --test frontends/rune/apps/web-rune/scripts/support.test.mjs

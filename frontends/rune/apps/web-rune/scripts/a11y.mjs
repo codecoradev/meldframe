@@ -1,7 +1,7 @@
 // The accessibility check of the Rune web app (E8.4.5, first slice): serves the build, opens it in Chromium, and asks what a
 // screen reader and the keyboard meet. It asserts what the app publishes today and prints what it does not have yet. It opens the
-// bar of Move and Undo (`?root=bar`), not the editor root; the editor's own tree, tab order and names are not asserted here, and
-// `smoke.mjs` reads only its element tree and its accessibility mirror.
+// bar of Move and Undo (`?root=bar`), not the editor root; the editor's own tree, tab order, names, keys and states are
+// `a11y-editor.mjs`, and `smoke.mjs` reads only its element tree and its accessibility mirror.
 //
 //   bash apps/web-rune/build.sh && node apps/web-rune/scripts/a11y.mjs [--dir DIR]
 //
@@ -61,7 +61,7 @@ const gap = (holds, what, detail = '') => {
 const CHANGED = 'the accessibility mirror changed, lost an item or gained one: if it is intended, assert the new tree by name here and remove what it replaces from the not-present list; if Playwright changed its text format, update the expected text';
 
 const server = await serve(dir);
-// The bar of Move and Undo (`?root=bar`): the accessibility of the editor root is not asserted here yet.
+// The bar of Move and Undo (`?root=bar`): the editor root is `a11y-editor.mjs`.
 const url = `http://127.0.0.1:${server.address().port}/?root=bar`;
 const browser = await chromium.launch();
 // A watchdog for the whole run: a build with no app, or a hung page, ends as one FAIL line and not as a stack of a Playwright timeout.
