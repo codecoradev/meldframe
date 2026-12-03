@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-oidc"
-description = "Offline verification of the JWTs Gatehouse issues (ADR-0022, slice 5a): JWKS parsing, RS256 for RSA keys of 2,048 to 4,096 bits, the header rules and the signature. No I/O, no clock, no async runtime."
+description = "Offline verification of the JWTs Gatehouse issues (ADR-0022, slice 5a): JWKS parsing, RS256 for RSA keys of 2,048 to 4,096 bits, the header rules, the signature and the claims every token carries. No I/O, no clock (the caller says what time it is), no async runtime."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,6 +15,10 @@ base64 = { version = "0.22", default-features = false, features = ["alloc"] }
 # operations, "Marvin"): nothing here holds or uses a private key, see `deny.toml`. Pinned without `std` and `pem`.
 rsa = { version = "0.9", default-features = false, features = ["sha2"] }
 serde = { version = "1", default-features = false }
+# The strict reader (`src/json.rs`) relies on the default features of `serde_json`: `arbitrary_precision` OFF (a number
+# is read as a u64, an i64 or an f64, so a time written with a fraction or an exponent is refused) and `unbounded_depth`
+# OFF (the 128-level recursion bound that keeps a token of arrow brackets from overflowing the stack). Feature
+# unification turns them on for the whole workspace if any crate asks for them, so no crate may.
 serde_json = "1"
 
 [dev-dependencies]
