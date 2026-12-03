@@ -86,8 +86,9 @@ Besides the three codes the seam has one more, `approval_limit`: too many approv
 for a workspace, 2,000 in all), and an op key of more than 100 characters opens no approval and is refused
 as `forbidden` (over MCP the op key is the call key plus `:` and the index of the command, so a call key near 100
 characters is refused too). None of the codes is a reason to retry by itself: the call stays refused until the owner has
-answered. `Approvals::decide` takes the owner's answer; `Approvals::answer` does the same for a principal and refuses
-the actor that asked and an approval of another workspace. A pending or approved approval lives for the ttl the
+answered. `Approvals::decide` takes the owner's answer; `Approvals::answer` does the same for a principal and refuses,
+first, any principal that is not a person (`AnswerError::NotPerson`, and nothing is said of the approval), then the
+actor that asked and an approval of another workspace. A pending or approved approval lives for the ttl the
 caller gives it; `Approvals::prune` keeps a finished one one more ttl, so a retry in that time meets
 `approval_denied` or `approval_expired`, and after it the same op asks again. An approval covers the exact op:
 the same key, command, `ifSeq` and dependencies. A new idempotency key makes a new op, so a denied ask can be
@@ -101,11 +102,12 @@ error (`approval_limit`: HTTP 429, no id) and none is `retryable`: a client must
 only after the owner has answered. A call of several ops that holds such a delete is still `forbidden`: an approval
 covers one op, and the ops of the call are counted as sent (a retry of ops already written still counts them). A
 delete of a node that is not in the file is not asked about and keeps its refusal. The owner answers with
-`Server::decide_approval` (approve or deny; an actor cannot answer its own request); no route or tool offers that
-yet, because the server cannot tell an owner from an agent until sign-in exists. The ttl is 15 minutes
-(`APPROVAL_TTL_MS`). The retry must be the same op, and the approval is not tied to the state of the tree: a retry
-without `ifSeq` can delete a frame that gained content after the ask, so send the retry with the same `ifSeq` (tying
-an approval to the subtree it was asked about is a follow-up). Each step is in the call log: `approval_required` is
+`Server::decide_approval` (approve or deny; only a person answers, and any other principal is refused as `NotPerson`;
+a person does not answer an approval their own request opened, which is `OwnRequest`: the same workspace and the same
+actor); no route or tool offers that yet, because the server cannot tell an owner from an agent until sign-in exists.
+The ttl is 15 minutes (`APPROVAL_TTL_MS`). The retry must be the same op, and the approval is not tied to the state
+of the tree: a retry without `ifSeq` can delete a frame that gained content after the ask, so send the retry with the
+same `ifSeq` (tying an approval to the subtree it was asked about is a follow-up). Each step is in the call log: `approval_required` is
 an ask, `approval_denied`, `approval_expired` and `approval_limit` are denies, and the owner's answer is an entry of
 the tool `decide_approval`.
 

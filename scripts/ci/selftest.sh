@@ -213,6 +213,9 @@ rm -rf "$tmp"
 # The size count of a pull request (pr-size.sh).
 . "$here/selftest-pr-size.sh"
 
+# Who may build a person (principal-mint.sh; its own file too).
+. "$here/selftest-principal-mint.sh"
+
 # the shell scripts keep to what a stock Mac has (a scan, and the port function of tools/dev-smoke.sh)
 portable=$(mktemp)
 if bash "$here/../portable-shell-test.sh" >"$portable" 2>&1; then echo "pass  portable shell scripts"; else echo "FAIL  portable shell scripts"; sed 's/^/      /' "$portable"; fail=1; fi

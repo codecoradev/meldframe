@@ -136,6 +136,7 @@ wasm-smoke:
 # Postgres); run them by hand when you touch what they cover
 check:
     sh scripts/ci/selftest.sh
+    sh scripts/ci/principal-mint.sh
     cargo fmt --all --check
     cargo clippy --workspace --all-targets -- -D warnings
     cargo test --workspace

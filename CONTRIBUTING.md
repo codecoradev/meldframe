@@ -31,7 +31,7 @@ git log origin/develop..HEAD --format=%B | sh scripts/ci/message-patterns.sh
 
 ## Checks
 
-Run all of these yourself before you open a pull request. Pull request CI runs only the fast set (format, lint, tests, `deps-check`, `toolkit-swap --graph-only`, `mm-check`, the protocol and migrations checks, and the pull request checks); the heavier ones (`build-matrix`, `portable-check`, `toolkit-swap`, `size-check`, `ui-literals`, `licences`, and `mm-check` again) run nightly, so a gap in local checking is caught within a day:
+Run all of these yourself before you open a pull request. Pull request CI runs only the fast set (format, lint, tests, `deps-check`, `principal-mint`, `toolkit-swap --graph-only`, `mm-check`, the protocol and migrations checks, and the pull request checks); the heavier ones (`build-matrix`, `portable-check`, `toolkit-swap`, `size-check`, `ui-literals`, `licences`, and `mm-check` again) run nightly, so a gap in local checking is caught within a day:
 
 ```sh
 cargo fmt --all --check
