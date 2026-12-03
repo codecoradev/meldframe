@@ -2,7 +2,7 @@
 
 use super::failure::failure;
 use super::state::{Refused, State_};
-use crate::{Failure, Reply};
+use crate::{Failure, Reply, peer};
 use assets::{AssetError, ImageType, MAX_ASSET_BYTES};
 use axum::{
     body::Body,
@@ -17,7 +17,7 @@ use serde_json::json;
 use std::sync::Arc;
 
 pub(super) async fn upload(State(s): State<Arc<State_>>, req: Request<Body>) -> Response {
-    let who = match s.who(&req) {
+    let who = match s.shared.caller(&peer(&req), req.headers()).await {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };
@@ -89,7 +89,7 @@ pub(super) async fn download(
     Path(id): Path<String>,
     req: Request<Body>,
 ) -> Response {
-    let who = match s.who(&req) {
+    let who = match s.shared.caller(&peer(&req), req.headers()).await {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };

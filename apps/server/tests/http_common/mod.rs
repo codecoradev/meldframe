@@ -4,10 +4,11 @@
 use axum::{Router, body::Body, http::Request};
 use meldframe_host::{Accepted, Op, Principal};
 use meldframe_http::{
-    AsyncAuthenticator, Config, DevTokens, Failure, Guard, Rate, Submitter, router,
+    AsyncAuthenticator, AuthError, AuthFuture, Config, Credential, DevTokens, Failure, Guard,
+    Identity, Rate, Submitter, router,
 };
 use meldframe_protocol::Command;
-use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -18,6 +19,74 @@ pub fn tokens() -> Arc<dyn AsyncAuthenticator> {
     Arc::new(
         DevTokens::parse(&format!("{TOKEN}:ws_1:agent:alpha,{OTHER}:ws_2:agent:beta")).unwrap(),
     )
+}
+
+/// The provider's reason for an outage: it names a host, so a test can see that it never reaches a caller.
+pub const WHY: &str = "jwks at 10.0.0.7 timed out";
+
+/// Answers [`AuthError::Unavailable`] while `down` is set, and the principal of [`TOKEN`] otherwise.
+pub struct Flaky {
+    pub down: AtomicBool,
+}
+
+impl Flaky {
+    pub fn new(down: bool) -> Arc<Flaky> {
+        Arc::new(Flaky {
+            down: AtomicBool::new(down),
+        })
+    }
+}
+
+impl AsyncAuthenticator for Flaky {
+    fn authenticate_async<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
+        let answer = if self.down.load(Ordering::SeqCst) {
+            Err(AuthError::Unavailable(WHY.into()))
+        } else if credential.as_bearer() == Some(TOKEN) {
+            Ok(Identity::new(Principal::new("ws_1", "agent:alpha")))
+        } else {
+            Err(AuthError::Unauthenticated)
+        };
+        Box::pin(std::future::ready(answer))
+    }
+}
+
+/// Answers [`TOKEN`] after it has given the executor a turn, as a provider over the network does.
+pub struct Later;
+
+impl AsyncAuthenticator for Later {
+    fn authenticate_async<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
+        Box::pin(async move {
+            tokio::task::yield_now().await;
+            match credential.as_bearer() {
+                Some(TOKEN) => Ok(Identity::new(Principal::new("ws_1", "agent:alpha"))),
+                _ => Err(AuthError::Unauthenticated),
+            }
+        })
+    }
+}
+
+/// Never answers: the provider accepted the call and went quiet.
+pub struct Silent;
+
+impl AsyncAuthenticator for Silent {
+    fn authenticate_async<'a>(&'a self, _: Credential<'a>) -> AuthFuture<'a> {
+        Box::pin(std::future::pending())
+    }
+}
+
+/// `config()` with a call time limit short enough for a test to wait it out: it bounds the wait for the authenticator too.
+pub fn quick() -> Config {
+    Config {
+        timeout: Duration::from_millis(150),
+        ..config()
+    }
+}
+
+/// Runs `f` and fails the test, instead of hanging it, when it takes longer than any limit of the server allows.
+pub async fn within<T>(f: impl std::future::Future<Output = T>) -> T {
+    tokio::time::timeout(Duration::from_secs(5), f)
+        .await
+        .expect("the route hung: nothing bounded the wait for the authenticator")
 }
 
 /// Counts calls and returns what it was told to; may sleep or panic to model a slow or broken store.

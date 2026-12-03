@@ -7,6 +7,7 @@
 
 use super::failure::failure;
 use super::state::State_;
+use crate::peer;
 use assets::{AssetError, MAX_LIST};
 use axum::{
     body::Body,
@@ -61,7 +62,7 @@ fn parse(query: Option<&str>) -> Result<(usize, Option<String>), AssetError> {
 }
 
 pub(crate) async fn list(State(s): State<Arc<State_>>, req: Request<Body>) -> Response {
-    let who = match s.who(&req) {
+    let who = match s.shared.caller(&peer(&req), req.headers()).await {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };

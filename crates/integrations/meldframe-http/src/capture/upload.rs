@@ -49,10 +49,7 @@ async fn upload(
     req: Request<Body>,
 ) -> Response {
     let s = &hub.shared;
-    let who = match s
-        .client_ok(&peer(&req))
-        .and_then(|()| s.principal(req.headers()))
-    {
+    let who = match s.caller(&peer(&req), req.headers()).await {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };

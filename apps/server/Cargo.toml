@@ -118,6 +118,10 @@ name = "auth_unavailable"
 required-features = ["mcp"]
 
 [[test]]
+name = "auth_satellites"
+required-features = ["mcp", "capture", "assets", "activity", "checkpoints"]
+
+[[test]]
 name = "routes"
 required-features = ["assets"]
 
