@@ -158,9 +158,10 @@ fn undo_by_key_and_by_a_palette_entry_leave_the_field_at_the_app_layers_text() {
 }
 
 #[test]
-fn a_fresh_state_draws_both_panels_with_the_app_layers_text_before_any_dispatch() {
-    // `State::standalone` is what the browser build starts from; nothing has synced the panels yet, and a field with no draft shows
-    // the app layer's text.
+fn a_fresh_state_draws_both_panels_with_the_app_layers_text_after_its_first_frame() {
+    // `State::standalone` is what the browser build starts from, and a field with no draft shows the app layer's text. The first
+    // frame already dispatches (the canvas reports its size), so this does not prove that `State::of` itself needs no sync: it says
+    // what the person sees after the first frame.
     let mut rt = meldframe_desktop::headless::runtime_of(
         meldframe_desktop::editor::Root::Editor,
         WINDOW,
