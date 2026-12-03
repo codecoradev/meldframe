@@ -23,9 +23,10 @@
 //! off: its six states, its ring from the table, its name and role, and Space and Return both press it. Not built here, and not
 //! copied: the 36 point icon buttons of the tool bar and their tooltips (the kit has an `IconButton`, but no icon set to draw the
 //! tools with, and no tooltip yet), the File menu in the Layers header (Export and Make a variant), the New frame menu of the tool
-//! bar, the tabs of the right card (the names of the two tabs are text, with the tab the app layer says is open drawn stronger, and
-//! nothing presses them, so `Action::Activity` `SetTab` has no sender yet), and the menu of the zoom readout: the kit has no tabs
-//! and no menu yet. Each is named at its place. The help button and the shortcut sheet are E8.3.10, and the command palette too.
+//! bar and the menu of the zoom readout: the kit has no menu for them here yet. Each is named at its place. The tabs of the right
+//! card are the kit's `controls::Tabs`: the tab the app layer says is open is the selected one, a press is `Action::Activity` with
+//! `SetTab`, and the Activity tab carries the count to review that the host hands over in [`Info`] (the panel's crate words it, and
+//! this crate imports no feature crate). The help button and the shortcut sheet are E8.3.10, and the command palette too.
 //! The buttons take `Info::theme` through the kit, so the light theme draws them in its colours; no test draws it.
 
 mod card;
@@ -40,9 +41,10 @@ pub use status::zoom_text;
 use card::{card as make_card, folded, header, open_left, open_right};
 use controls::toggle;
 use measure::{LAYERS_WIDTH, reserved, right_width};
-use meldframe_app::{Action, AppState, Panel, RightTab};
-use meldframe_ui_rune::bound::{Colour, Theme, colour, label, label_strong, space};
-use rune::{El, col, el, text};
+use meldframe_app::{Action, ActivityOp, AppState, Panel, RightTab};
+use meldframe_ui_rune::bound::{Colour, Theme, colour, label, label_strong, shared_kit, space};
+use meldframe_ui_rune::controls::{Badge, Tab, Tabs};
+use rune::{El, col, text};
 
 /// What the host builds and the layout places: the canvas, and the body of each panel. A body is drawn inside its card's
 /// scroll area; an empty one is `el()`.
@@ -60,13 +62,17 @@ impl std::fmt::Debug for Parts {
     }
 }
 
-/// What the layout shows that is not in the app layer's state: the theme, the name of the file and the words of the
-/// connection. Both texts are the host's and already safe to show (U9).
+/// What the layout shows that is not in the app layer's state: the theme, the name of the file, the words of the connection and the
+/// count on the Activity tab. The texts are the host's and already safe to show (U9).
 #[derive(Debug, Clone, Copy)]
 pub struct Info<'a> {
     pub theme: Theme,
     pub file_name: &'a str,
     pub connection: &'a str,
+    /// The count to review on the Activity tab: unknown while the app layer has not been told, never none or zero in its place.
+    pub activity_badge: Badge,
+    /// What the count counts, for a reader who does not see its colour (it follows the number in the tab's name).
+    pub activity_badge_label: &'a str,
 }
 
 /// The widest the name of the file gets in a folded card: 192 points, the `max-w-48` of the web copy, which is eight
@@ -91,25 +97,37 @@ fn file_name(theme: Theme, name: &str, open: bool) -> El {
     }
 }
 
-/// The names of the two tabs of the right card, the open one stronger. Text and no control: see the crate's note on tabs.
-fn tab_names(theme: Theme, tab: RightTab) -> El {
-    let name = |key: &'static str, words: &'static str, open: bool| {
-        let (style, tone) = if open {
-            (label_strong(), Colour::TextStrong)
+/// The two tabs of the right card: the kit's tab list, the one the app layer says is open selected. A press is `SetTab`, and the
+/// app layer decides what a tab change does (it drops a question of the Activity panel and asks for the newest batches).
+fn tabs<S: 'static>(send: &Send<S>, info: Info<'_>, tab: RightTab) -> El {
+    let send = std::rc::Rc::clone(send);
+    let activity = Tab::new("activity", "Activity")
+        .badge(info.activity_badge)
+        .badge_label(info.activity_badge_label);
+    Tabs::new(
+        "right-tabs",
+        "Panel sections",
+        vec![Tab::new("design", "Design"), activity],
+        if tab == RightTab::Activity {
+            "activity"
         } else {
-            (label(), Colour::TextMuted)
+            "design"
+        },
+    )
+    .on_select(move |s: &mut S, id: &str| {
+        let tab = if id == "activity" {
+            RightTab::Activity
+        } else {
+            RightTab::Design
         };
-        text(words).key(key).font(style).color(colour(theme, tone))
-    };
-    el().key("right-tabs")
-        .role("group")
-        .label("Panel sections")
-        .child(
-            rune::row()
-                .gap(meldframe_ui_rune::bound::space::S4)
-                .child(name("tab-design", "Design", tab == RightTab::Design))
-                .child(name("tab-activity", "Activity", tab == RightTab::Activity)),
-        )
+        send(
+            s,
+            Action::Activity {
+                op: ActivityOp::SetTab { tab },
+            },
+        );
+    })
+    .build(&shared_kit(info.theme))
 }
 
 /// The body of a card: the room under the header, scrolling when the panel is taller.
@@ -192,7 +210,7 @@ pub fn editor<S: 'static>(
             theme,
             "right-header",
             "right-header-line",
-            vec![right_toggle(true), tab_names(theme, tab)],
+            vec![right_toggle(true), tabs(&send, info, tab)],
         );
         let panel = match tab {
             RightTab::Design => body("design-body", parts.design),

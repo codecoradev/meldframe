@@ -55,7 +55,13 @@ fn every_control_has_a_name_a_button_role_and_a_hit_area_of_24_points_or_more() 
                     "{w}x{h} {key}: {:?} is under {MIN_HIT} points",
                     c.rect
                 );
-                assert_eq!(c.role, "button", "{key}");
+                // The two tabs of the right card are tabs; every other control is a button.
+                let role = if key.starts_with("tab-") {
+                    "tab"
+                } else {
+                    "button"
+                };
+                assert_eq!(c.role, role, "{key}");
                 let (_, node) = tree
                     .nodes
                     .iter()
@@ -98,10 +104,23 @@ fn the_landmarks_and_the_status_are_named() {
 #[test]
 fn the_keyboard_visits_the_controls_in_the_order_of_the_layout_and_the_ring_shows() {
     let mut rt = window(SIZES[0]);
-    // Undo and Redo cannot be used yet, so they are not stops; the Layers card comes first, then the right card, then the bar.
+    // Undo and Redo cannot be used yet, so they are not stops; the Layers card comes first, then the right card (its toggle, then its
+    // tabs: the kit's tab list is one stop, the selected tab, and the arrows move over the others), then the bar.
+    let usable = [
+        "layers-toggle",
+        "right-toggle",
+        "tab-design",
+        "tab-activity",
+        "tool-select",
+        "tool-frame",
+        "tool-rectangle",
+        "tool-ellipse",
+        "tool-text",
+    ];
     let want = [
         "layers-toggle",
         "right-toggle",
+        "tab-design",
         "tool-select",
         "tool-frame",
         "tool-rectangle",
@@ -113,7 +132,7 @@ fn the_keyboard_visits_the_controls_in_the_order_of_the_layout_and_the_ring_show
             .iter()
             .filter_map(|e| e.key.clone())
             .collect::<Vec<_>>(),
-        want
+        usable
     );
     for key in want {
         press_tab(&mut rt);

@@ -1867,6 +1867,7 @@ version = "0.0.0"
 name = "meldframe-desktop"
 version = "0.0.0"
 dependencies = [
+ "activity-ui-rune",
  "canvas-ui-rune",
  "command-ui-rune",
  "editor-layout-rune",

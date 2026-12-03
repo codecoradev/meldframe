@@ -224,3 +224,85 @@ pub fn patch(id: &str, patch: NodePatch) -> Command {
         patch,
     }
 }
+
+/// An action as the JSON of the wire writes it, so that what the app layer decodes is what a server would send.
+pub fn action(v: Value) -> Action {
+    serde_json::from_value(v).expect("an action")
+}
+
+/// The header of batch `n` of `actor` as the server's list sends it.
+pub fn header(n: u32, actor: &str, prefix: &str, note: Option<&str>) -> Value {
+    json!({"n": n, "rev": n, "actor": actor, "keyPrefix": prefix, "tool": "apply_commands", "commands": 1, "written": 1,
+        "atomic": false, "firstSeq": 1, "lastSeq": 1, "atMs": 1_700_000_000_000u64, "note": note, "review": "unreviewed"})
+}
+
+/// The list of batches arrives.
+pub fn batches(headers: Vec<Value>, unreviewed: u32, can_review: bool) -> Action {
+    action(
+        json!({"type": "batchesLoaded", "page": {"batches": headers, "hasMore": false,
+        "unreviewedCount": unreviewed, "canReview": can_review}}),
+    )
+}
+
+/// The list of checkpoints arrives: one manual checkpoint of the actor `by` for each name, newest last.
+pub fn checkpoints(names: &[&str], can_create: bool) -> Action {
+    let rows: Vec<Value> = names
+        .iter()
+        .enumerate()
+        .map(|(i, name)| {
+            json!({"n": i + 1, "seq": 10 * (i + 1), "kind": "manual", "label": name, "by": "person:ada", "atMs": 1_700_000_000_000u64})
+        })
+        .collect();
+    action(json!({"type": "checkpointsLoaded", "checkpoints": rows, "canCreate": can_create}))
+}
+
+/// An op of `actor` that adds the frame `id` named `name`, as batch `prefix` of that actor made it (the batch frame follows).
+pub fn remote_add(seq: u64, actor: &str, prefix: &str, id: &str, name: &str) -> Action {
+    action(
+        json!({"type": "frame", "nowMs": 1_700_000_000_000u64, "frame": {"type": "event", "seq": seq, "actor": actor,
+        "key": format!("{prefix}:0"),
+        "command": {"type": "addNode", "node": {"id": id, "type": "frame", "name": name, "parentId": null}}}}),
+    )
+}
+
+/// The header of a batch arrives in the live frame of the server.
+pub fn batch_frame(header: Value, unreviewed: u32) -> Action {
+    action(json!({"type": "frame", "nowMs": 1_700_000_000_000u64,
+        "frame": {"type": "batch", "header": header, "unreviewedCount": unreviewed}}))
+}
+
+/// Whether `effect` is the one named `name` (the first word of its `Debug`).
+pub fn is_effect(effect: &Effect, name: &str) -> bool {
+    format!("{effect:?}").starts_with(name)
+}
+
+/// The tab of the right card opened by a press on its name, as a person opens it.
+pub fn open_activity(rt: &mut Rt) {
+    click(rt, "tab-activity");
+}
+
+/// The elements of the subtree rooted at the element keyed `key`, as the text of a golden: the tree of the whole window is too big to
+/// read in a diff, and what a test of one panel means to pin is the panel.
+pub fn subtree_text(rt: &Rt, key: &str) -> String {
+    let root = must(rt, key).path;
+    let elements: Vec<Value> = meldframe_desktop::headless::tree(rt)["elements"]
+        .as_array()
+        .expect("elements")
+        .iter()
+        .filter(|e| {
+            let path = e["path"].as_str().unwrap_or_default();
+            path == root || path.starts_with(&format!("{root}/"))
+        })
+        .cloned()
+        .collect();
+    let mut text = serde_json::to_string_pretty(&elements).expect("json");
+    text.push('\n');
+    text
+}
+
+/// A golden of the subtree keyed `key`, after a check that two windows made the same way give the same text.
+pub fn golden_subtree(name: &str, key: &str, make: impl Fn() -> Rt) {
+    let first = subtree_text(&make(), key);
+    assert_eq!(first, subtree_text(&make(), key), "{name} is not stable");
+    super::golden(name, first.as_bytes());
+}

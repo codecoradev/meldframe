@@ -7,6 +7,7 @@
 use editor_layout_rune::{Info, Parts, editor};
 use meldframe_app::{Action, App, KeyFocus, KeyInput, Modifiers, RightTab};
 use meldframe_ui_rune::bound::Theme;
+use meldframe_ui_rune::controls::Badge;
 use rune::{Cx, El, ElementInfo, Env, Runtime, el};
 
 /// The runtime of the rig.
@@ -27,6 +28,8 @@ fn view(s: &Shown, _: &mut Cx<Shown>) -> El {
             theme: Theme::Dark,
             file_name: &s.file,
             connection: "Connected",
+            activity_badge: Badge::Unknown,
+            activity_badge_label: "batches to review",
         },
         Parts {
             canvas: el()
