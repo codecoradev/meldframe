@@ -97,8 +97,8 @@ fn the_client_kind_stays_with_the_principal_and_is_never_the_person_kind() {
     assert_eq!(p.with_client_kind(ClientKind::Desktop).kind(), Kind::Agent);
 }
 
-/// A plain `Principal` is not a `PersonRef`, and nothing outside the crate writes either as a literal
-/// (`tests/ui`, pinned to the compiler output; `pass_person.rs` is the companion that compiles).
+/// A plain `Principal` is not a `PersonRef` (`tests/ui` pins the compiler's type error; `pass_person.rs` is the
+/// companion that compiles). The private fields are not compile-tested.
 #[test]
 fn a_plain_principal_cannot_be_passed_as_a_person() {
     let t = trybuild::TestCases::new();

@@ -11,7 +11,7 @@ kind = "core"
 
 [features]
 # Lets `meldframe-auth` build a person once it has verified a sign-in cookie (ADR-0022). A convention, not a seal:
-# `scripts/ci/principal-mint.sh` is the check that says who calls it.
+# A check of who calls it (`scripts/ci/principal-mint.sh`) is a follow-up pull request and does not exist yet.
 mint = []
 # `Principal::person`, for test crates only (a `[dev-dependencies]` entry).
 test-support = ["mint"]

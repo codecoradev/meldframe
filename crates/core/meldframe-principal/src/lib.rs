@@ -120,8 +120,8 @@ impl Principal {
     }
 
     /// A [`Kind::Person`] with every tier. Only the code that has verified a sign-in cookie calls this
-    /// (`meldframe-auth`); the name is meant to be found by a search, and `scripts/ci/principal-mint.sh` fails the
-    /// build when it appears elsewhere.
+    /// (`meldframe-auth`); the name is meant to be found by a search. A CI check that fails the build when it appears
+    /// elsewhere (`scripts/ci/principal-mint.sh`, ADR-0022 slice 1) is a follow-up pull request and does not exist yet.
     #[cfg(feature = "mint")]
     #[doc(hidden)]
     pub fn __mint_person(workspace: impl Into<String>, actor: impl Into<String>) -> Self {
@@ -167,7 +167,9 @@ impl Principal {
     }
 
     /// The id of the grant an agent connected with, for the call log: the `gr_...` of an actor `agent:gr_...`.
-    /// `None` for a person and for an agent that has no grant (a development token).
+    /// `None` for a person and for an agent that has no grant (a development token). This reads a naming convention
+    /// of the actor, which comes from the credential: it proves no grant, and it does not check the length or the
+    /// characters of the id, so a caller that shows it makes it safe first.
     pub fn grant_id(&self) -> Option<&str> {
         if self.kind != Kind::Agent {
             return None;
