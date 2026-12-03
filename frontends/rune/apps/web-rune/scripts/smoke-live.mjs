@@ -1,35 +1,37 @@
-// The live smoke of the Rune web app (E8.4.2, slice 3): the real development server (a binary of this revision, an in-memory
-// store), the dev proxy and the page with `?live=1`, driven in Chromium:
+// The live smoke of the Rune web app (E8.4.2, slice 3; E8.4.2 again for the editor root): the real development server (a binary of this
+// revision, an in-memory store), the dev proxy and the page with `?live=1`, driven in Chromium, once for each root the page opens: the
+// editor, which is what opens by default, and the bar of Move and Undo (`?root=bar`). The checks are the transport's and are the same
+// for both; what differs is where the connection words are and how an edit is made through the real controls (the bar's Move button,
+// the editor's Shift and the right arrow with a node selected: `live-lib.mjs`):
 //  - the page asks for the file (a GET of /v1/files/<file>, answered 200) and the status says Connected;
 //  - the seeded box is on the canvas (a click selects it; the overlay has its rectangle);
-//  - Move sends an op the server applies (the log grows, the node moved by one coarse step), over a POST the proxy forwarded;
+//  - the edit sends an op the server applies (the log grows, the node moved by one coarse step), over a POST the proxy forwarded;
 //  - a second page, already connected, shows that change over its own live socket, with no reload;
 //  - the socket is killed from the page's side (Playwright): the page opens another, is Connected again and shows what the server
 //    got meanwhile (replayed from the cursor it had);
 //  - a file the server does not know yet opens empty and Connected (the load answers 404);
 //  - no console error, page error or failed request on the two pages of the first checks.
+// `smoke-live-editor.mjs` is what only the editor has (its Layers panel, its banner and Retry, its empty state and Add a frame, its
+// error page and Try again).
 //
-//   bash apps/web-rune/build.sh && cargo build -p meldframe-server && node apps/web-rune/scripts/smoke-live.mjs [--dir DIR]
+//   bash apps/web-rune/build.sh && cargo build -p meldframe-server && node apps/web-rune/scripts/smoke-live.mjs [--dir DIR] [--root editor|bar|both]
 //
 // Playwright is found through NODE_PATH (it is a tool of the machine, not a dependency of the repository). The server binary is
 // the main workspace's (`target/debug/meldframe-server`, or `MELDFRAME_SERVER_BIN`); the Rune workspace does not build it. It
-// is started here, in memory (no DATABASE_URL), on a free port, with a token made for this run: `just dev` is not touched.
+// is started here, in memory (no DATABASE_URL), on a free port, with a token made for this run: `just dev` is not touched. Both roots
+// take about a minute together.
 import { createRequire } from 'node:module';
-import { spawn } from 'node:child_process';
-import { randomBytes } from 'node:crypto';
-import { createServer as probeServer } from 'node:net';
-import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { repoRoot, start as startProxy } from './proxy.mjs';
+import { counters } from './a11y-lib.mjs';
+import { ROOTS, elementOf, hasStatus, opener, selectAt, startStack, statusOf } from './live-lib.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = dirname(fileURLToPath(import.meta.url));
-const repo = repoRoot(here);
 const args = process.argv.slice(2);
 const arg = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const dir = arg('--dir', join(here, '..', '.web'));
-const VIEWPORT = { width: 1280, height: 800 };
+const rootsAsked = arg('--root', 'both');
 const ACTOR = 'user:dev';
 
 // What the bounds below pin, with room for a slow machine, measured on one machine (Chromium 158 headless, software GL, loopback).
@@ -45,150 +47,32 @@ const MOVES = 6;
 const STEPPED_TIMERS_PER_S = 1.2;
 const IDLE_TIMERS_PER_S = 10;
 
-let failed = 0;
-const check = (ok, what, detail = '') => {
-    console.log(`${ok ? 'ok  ' : 'FAIL'} ${what}${ok || !detail ? '' : `: ${detail}`}`);
-    if (!ok) failed += 1;
-};
+const c = counters();
+const { check } = c;
+if (!['editor', 'bar', 'both'].includes(rootsAsked)) {
+    console.log(`smoke-live: --root is editor, bar or both, not ${rootsAsked}`);
+    process.exit(2);
+}
 
-/** A free port, picked before the server starts: its own line names the address it was asked for, not a `:0` it resolved. */
-const freePort = () =>
-    new Promise((resolve, reject) => {
-        const probe = probeServer();
-        probe.once('error', reject);
-        probe.listen(0, '127.0.0.1', () => {
-            const { port } = probe.address();
-            probe.close(() => resolve(port));
-        });
-    });
-
-const token = randomBytes(24).toString('hex');
-const serverPort = await freePort();
-const serverBin = process.env.MELDFRAME_SERVER_BIN ?? join(repo, 'target', 'debug', 'meldframe-server');
-const server = spawn(serverBin, [], {
-    env: { ...process.env, MELDFRAME_LISTEN: `127.0.0.1:${serverPort}`, MELDFRAME_DEV_TOKENS: `${token}:ws_dev:${ACTOR}` },
-    // The server makes a folder for uploaded assets where it runs: a scratch folder, not the checkout.
-    cwd: tmpdir(),
-    stdio: ['ignore', 'pipe', 'inherit'],
-});
-await new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error(`${serverBin} did not print its address`)), 30_000);
-    server.once('error', reject);
-    server.stdout.on('data', (chunk) => {
-        if (String(chunk).includes(`listening on 127.0.0.1:${serverPort}`)) {
-            clearTimeout(timer);
-            resolve();
-        }
-    });
-});
-const serverUrl = `http://127.0.0.1:${serverPort}`;
-const proxy = await startProxy({ dir, port: 0, server: serverUrl, token });
-const pageUrl = `http://127.0.0.1:${proxy.address().port}`;
+const stack = await startStack({ dir, here, actor: ACTOR });
+const { serverUrl, pageUrl, editIn, currentOf, seedBox } = stack;
 console.log(`server ${serverUrl}, page ${pageUrl}`);
-
-const asServer = (path, init = {}) =>
-    fetch(`${serverUrl}${path}`, { ...init, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' } });
-const file = `live_smoke_${Date.now()}`;
-const editIn = (name, key, command) =>
-    asServer(`/v1/files/${name}/tools/example_edit`, { method: 'POST', body: JSON.stringify({ ops: [{ key, command }] }) });
-const edit = (key, command) => editIn(file, key, command);
-const currentOf = (name) => asServer(`/v1/files/${name}`).then((r) => r.json());
-const current = () => currentOf(file);
-const seedBox = (name) => editIn(name, 'seed', { type: 'addNode', node: { id: 'box1', type: 'rect', x: 10, y: 10, w: 100, h: 60, fill: '#3366cc' } });
-await seedBox(file);
-
 const browsers = [];
-/**
- * A page on `?live=1` for the file `name`, with what it got wrong and what it asked of the server. Each page has a browser of its
- * own: a browser draws frames for the front page only, and a page that draws none handles no change from its socket (a second
- * page in the same browser answered a second late, or not at all).
- */
-async function open(name, { failFirstLoad = false, failWebSocket = false, actor = ACTOR } = {}) {
-    const browser = await chromium.launch();
-    browsers.push(browser);
-    const page = await browser.newPage({ viewport: VIEWPORT });
-    page.problems = [];
-    page.calls = [];
-    // The keys of the ops the page posted (an op's key starts with the page's own random number), and how many timers it sets.
-    page.keys = [];
-    page.on('request', (r) => r.method() === 'POST' && page.keys.push(JSON.parse(r.postData()).ops[0].key));
-    await page.addInitScript(() => {
-        const set = globalThis.setTimeout;
-        globalThis.__timers = 0;
-        globalThis.setTimeout = (...args) => {
-            globalThis.__timers += 1;
-            return set(...args);
-        };
-    });
-    // A browser whose WebSocket constructor throws (one that does not take an http:// address, or none at all).
-    if (failWebSocket) {
-        await page.addInitScript(() => {
-            globalThis.WebSocket = function () {
-                throw new SyntaxError('refused');
-            };
-        });
-    }
-    // A server that is down when the page starts: the first load of the file is cut, the next ones go through.
-    if (failFirstLoad) {
-        let cut = false;
-        await page.route(`**/v1/files/${name}`, (route) => (cut ? route.continue() : ((cut = true), route.abort())));
-    }
-    // Every live socket of the page goes through Playwright, so that one can be closed from outside.
-    page.sockets = [];
-    if (!failWebSocket) {
-        await page.routeWebSocket(/\/v1\/live\//, (ws) => {
-            page.sockets.push(ws);
-            ws.connectToServer();
-        });
-    }
-    page.on('console', (m) => m.type() === 'error' && page.problems.push(`console error: ${m.text()}`));
-    page.on('pageerror', (e) => page.problems.push(`page error: ${e.message}`));
-    page.on('requestfailed', (r) => page.problems.push(`request failed: ${r.url()}`));
-    page.on('response', (r) => {
-        if (r.url().includes('/v1/')) page.calls.push(`${r.request().method()} ${new URL(r.url()).pathname} ${r.status()}`);
-    });
-    // The first request for the file, and the first frame, so that the gap between them does not depend on how long a cold page took.
-    page.on('request', (r) => {
-        if (page.firstLoad === undefined && r.method() === 'GET' && r.url().endsWith(`/v1/files/${name}`)) page.firstLoad = Date.now();
-    });
-    page.startedAt = Date.now();
-    await page.goto(`${pageUrl}/?root=bar&live=1&file=${name}&actor=${actor}`);
-    await page.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
-    page.drawnAt = Date.now();
-    return page;
-}
-const tree = async (page) => JSON.parse(await page.evaluate(() => globalThis.__meldframeTree));
-const element = async (page, key) => (await tree(page)).elements.find((e) => e.key === key);
-const status = async (page) => (await element(page, 'status'))?.text ?? '';
-/** Wait up to 20 s for the status to say `words`; the status it has either way. */
-const hasStatus = async (page, words) => {
-    await page
-        .waitForFunction(
-            (w) => JSON.parse(globalThis.__meldframeTree).elements.some((e) => e.key === 'status' && e.text === w),
-            words,
-            { timeout: 20_000 },
-        )
-        .catch(() => {});
-    return status(page);
-};
-/**
- * Click the canvas at the point (x, y) of the home camera until a selection overlay shows (a frame after the first clicks can
- * be slow on software GL, and a change from the socket may not be drawn yet), for `seconds` at most; the overlay, if any.
- */
-async function selectAt(page, x, y, { seconds = 10, settle = 250 } = {}) {
-    const canvas = await element(page, 'canvas');
-    for (const end = Date.now() + seconds * 1000; Date.now() < end; ) {
-        await page.mouse.click(canvas.rect[0] + x, canvas.rect[1] + y);
-        await page.waitForTimeout(settle);
-        const selection = await element(page, 'selection');
-        if (selection) return selection;
-    }
-    return undefined;
-}
 
-try {
+/** The whole flow for one root: `root` is `bar` or `editor`. Every file name has the root in it, so the two runs never share one. */
+async function run(root) {
+    console.log(`root: ${root === 'bar' ? '?root=bar, the bar of Move and Undo' : 'the default, the editor'}`);
+    const R = ROOTS[root];
+    const open = opener({ chromium, pageUrl, root, browsers, actor: ACTOR });
+    const status = (p) => statusOf(p, root);
+    const connected = async (p) => (await hasStatus(p, root, 'Connected')) === 'Connected';
+    const file = `live_smoke_${root}_${Date.now()}`;
+    const edit = (key, command) => editIn(file, key, command);
+    const current = () => currentOf(file);
+    await seedBox(file);
+
     const page = await open(file);
-    const now = await hasStatus(page, 'Connected');
+    const now = await hasStatus(page, root, 'Connected');
     check(now === 'Connected', 'the status says Connected', now);
     const connectedIn = Date.now() - page.startedAt;
     check(page.calls.includes(`GET /v1/files/${file} 200`), 'the page asked for the file and the proxy answered 200', page.calls.join(', '));
@@ -200,8 +84,7 @@ try {
     // A second page connects now and has the time the checks below take to settle (the first seconds of a page are busy), so
     // what it shows after the change came over its socket.
     const other = await open(file);
-    const otherNow = await hasStatus(other, 'Connected');
-    check(otherNow === 'Connected', 'a second page is Connected', `${otherNow}; ${other.calls.join(', ')}`);
+    check(await connected(other), 'a second page is Connected', `${await status(other)}; ${other.calls.join(', ')}`);
 
     // One socket, opened once: a load that opened its own and then the app's subscribe another made two.
     await page.waitForTimeout(1_500);
@@ -217,9 +100,7 @@ try {
     const before = await selectAt(page, 60, 40);
     check(before && before.rect[2] === 100 && before.rect[3] === 60, 'the seeded box is on the canvas: a click selects its 100 by 60 rectangle', JSON.stringify(before?.rect));
     const seq = (await current()).seq;
-    // The accessibility mirror's button sits under the canvas: press the bar's own, at the middle of its rectangle.
-    const move = await element(page, 'move');
-    await page.mouse.click(move.rect[0] + move.rect[2] / 2, move.rect[1] + move.rect[3] / 2);
+    await R.move(page);
     await page
         .waitForFunction(
             (x) => JSON.parse(globalThis.__meldframeTree).elements.some((e) => e.key === 'selection' && e.rect[0] !== x),
@@ -227,24 +108,25 @@ try {
             { timeout: 10_000 },
         )
         .catch(() => {});
-    const after = await element(page, 'selection');
-    check(after && before && after.rect[0] === before.rect[0] + 10 && after.rect[1] === before.rect[1], 'Move shifts the box 10 to the right on this page', `${JSON.stringify(before?.rect)} to ${JSON.stringify(after?.rect)}`);
+    const after = await elementOf(page, 'selection');
+    check(after && before && after.rect[0] === before.rect[0] + 10 && after.rect[1] === before.rect[1], 'the edit shifts the box 10 to the right on this page', `${JSON.stringify(before?.rect)} to ${JSON.stringify(after?.rect)}`);
     const log = await current();
     const moved = log.nodes.find((n) => n.id === 'box1');
     check(log.seq > seq && moved?.x === 20 && moved?.y === 10, 'the op is in the log of the server: the node is at x 20', `seq ${seq} to ${log.seq}, x ${moved?.x}`);
     check(moved?.lastActor === ACTOR, `the server attributes the edit to ${ACTOR}`, String(moved?.lastActor));
     // The answer reaches the page a few milliseconds after the server has applied the op, and the page's own record of it a little
     // later (the first run of four read it too early): give it two seconds.
-    const posted = () => page.calls.some((c) => /^POST \/v1\/files\/[^/]+\/tools\/apply_commands 200$/.test(c));
+    const posted = () => page.calls.some((c2) => /^POST \/v1\/files\/[^/]+\/tools\/apply_commands 200$/.test(c2));
     for (const end = Date.now() + 2_000; !posted() && Date.now() < end; ) await page.waitForTimeout(50);
     check(posted(), 'the op went out as one POST the proxy forwarded', page.calls.join(', '));
+    check(page.keys.length === 1 && log.seq === seq + 1, 'and it was one op: one POST, one number in the log', `${page.keys.length} POST(s), seq ${seq} to ${log.seq}`);
 
     // x 115 is inside the box only after the move (10 to 110 before, 20 to 120 after): the live socket brought the change.
     const seen = await selectAt(other, 115, 40);
     check(seen !== undefined, 'the second page shows the moved box without a reload', JSON.stringify(seen?.rect));
 
     // The delay of a change on the second page, with nothing to wake its loop but the socket: no click, no call into the app, only
-    // the selection overlay read in the page every 20 ms. Six Moves from the first page, 190 ms apart, so that whatever the phase of
+    // the selection overlay read in the page every 20 ms. Six edits from the first page, 190 ms apart, so that whatever the phase of
     // the loop's one-second tick, one of them lands just after a tick (and waits nearly a second where nothing wakes the loop).
     await other.evaluate((x0) => {
         globalThis.__shown = [];
@@ -255,7 +137,7 @@ try {
     }, seen.rect[0]);
     const clicked = [];
     for (let k = 0; k < MOVES; k += 1) {
-        await page.mouse.click(move.rect[0] + move.rect[2] / 2, move.rect[1] + move.rect[3] / 2);
+        await R.move(page);
         clicked.push(Date.now());
         await page.waitForTimeout(190);
     }
@@ -266,8 +148,7 @@ try {
     check(shown.length === MOVES && worst <= SHOWN_MS, `each of ${MOVES} changes shows on the second page within ${SHOWN_MS} ms of the click`, `${shown.length} seen, the slowest ${worst} ms`);
 
     // The second page edits too: its keys start with a number of its own.
-    const otherMove = await element(other, 'move');
-    await other.mouse.click(otherMove.rect[0] + otherMove.rect[2] / 2, otherMove.rect[1] + otherMove.rect[3] / 2);
+    await R.move(other);
     for (const end = Date.now() + 10_000; other.keys.length === 0 && Date.now() < end; ) await other.waitForTimeout(100);
     const session = (key) => key?.split('-')[1] ?? '';
     check(page.keys.length > 0 && other.keys.length > 0 && session(page.keys[0]) !== session(other.keys[0]), 'two pages post keys with different numbers of their own', `${page.keys[0]} and ${other.keys[0]}`);
@@ -279,17 +160,17 @@ try {
     await edit('gap', { type: 'addNode', node: { id: 'box2', type: 'rect', x: 300, y: 300, w: 100, h: 60, fill: '#cc3366' } });
     for (const end = Date.now() + 20_000; page.sockets.length === opened && Date.now() < end; ) await page.waitForTimeout(100);
     check(page.sockets.length > opened, 'the page opened a new live socket after the old one was killed', `${opened} then ${page.sockets.length}`);
-    check((await hasStatus(page, 'Connected')) === 'Connected', 'the page is Connected again', await status(page));
+    check(await connected(page), 'the page is Connected again', await status(page));
     const gap = await selectAt(page, 350, 330);
     check(gap && gap.rect[2] === 100 && gap.rect[3] === 60, 'the box the server got while the socket was down is on the canvas', JSON.stringify(gap?.rect));
 
     // A file the server does not know yet: the load answers 404 and the page opens it empty.
     const fresh = await open(`${file}_new`);
-    check((await hasStatus(fresh, 'Connected')) === 'Connected', 'a file the server does not know opens empty and Connected', await status(fresh));
+    check(await connected(fresh), 'a file the server does not know opens empty and Connected', await status(fresh));
 
     // The server is down when the page starts: its first load is cut, the app tries again and still opens one socket.
     const late = await open(file, { failFirstLoad: true });
-    check((await hasStatus(late, 'Connected')) === 'Connected', 'a page whose first load failed is Connected after its retry', await status(late));
+    check(await connected(late), 'a page whose first load failed is Connected after its retry', await status(late));
     await late.waitForTimeout(1_500);
     check(late.sockets.length === 1, 'and it opened one live socket, not one for the load and one for the subscribe', `${late.sockets.length}: ${late.sockets.map((w) => w.url()).join(', ')}`);
 
@@ -305,27 +186,35 @@ try {
 
     // A browser that refuses to make the socket: the page says it is offline or reconnecting, and why, instead of staying at Connecting.
     const refused = await open(`${file}_ws`, { failWebSocket: true });
-    await refused.waitForFunction(() => JSON.parse(globalThis.__meldframeTree).elements.some((e) => e.key === 'status' && /did not answer/.test(e.text)), null, { timeout: 8_000 }).catch(() => {});
+    for (const end = Date.now() + 8_000; !/did not answer/.test(await status(refused)) && Date.now() < end; ) await refused.waitForTimeout(100);
     check(/^(Offline|Reconnecting).*did not answer/.test(await status(refused)), 'a browser that refuses the socket gets Offline or Reconnecting and a reason, not Connecting for ever', await status(refused));
 
     // A wrong `?actor=`: the page is Connected all the same, and the server attributes the edit to the token's actor.
     await seedBox(`${file}_actor`);
     const wrong = await open(`${file}_actor`, { actor: 'user:other' });
-    check((await hasStatus(wrong, 'Connected')) === 'Connected', 'a page opened with an actor that is not the token\'s is Connected', await status(wrong));
+    check(await connected(wrong), 'a page opened with an actor that is not the token\'s is Connected', await status(wrong));
     await selectAt(wrong, 60, 40);
-    const wrongMove = await element(wrong, 'move');
-    await wrong.mouse.click(wrongMove.rect[0] + wrongMove.rect[2] / 2, wrongMove.rect[1] + wrongMove.rect[3] / 2);
+    await R.move(wrong);
     for (let end = Date.now() + 10_000; (await currentOf(`${file}_actor`)).nodes.find((n) => n.id === 'box1')?.x !== 20 && Date.now() < end; ) await wrong.waitForTimeout(100);
     const attributed = (await currentOf(`${file}_actor`)).nodes.find((n) => n.id === 'box1');
     check(attributed?.x === 20 && attributed?.lastActor === ACTOR, `the server attributes its edit to the token's actor ${ACTOR}, not to the page's`, `${attributed?.lastActor}`);
 
     const problems = [...page.problems, ...other.problems];
     check(problems.length === 0, 'no console error, page error or failed request on the two pages', problems.join(' | '));
-    if (failed > 0) console.log(`calls of the first page: ${page.calls.join(', ')}`);
-} finally {
-    await Promise.all(browsers.map((b) => b.close()));
-    proxy.close();
-    server.kill('SIGTERM');
+    if (c.failed > 0) console.log(`calls of the first page: ${page.calls.join(', ')}`);
 }
-console.log(failed === 0 ? 'smoke-live: ok' : `smoke-live: ${failed} check(s) failed`);
-process.exit(failed === 0 ? 0 : 1);
+
+try {
+    // The browsers of a root are closed before the next root starts: its timing bounds do not run beside the live Chromiums of the first.
+    for (const root of rootsAsked === 'both' ? ['editor', 'bar'] : [rootsAsked]) {
+        try {
+            await run(root);
+        } finally {
+            await Promise.all(browsers.splice(0).map((b) => b.close()));
+        }
+    }
+} finally {
+    stack.stop();
+}
+console.log(c.failed === 0 ? 'smoke-live: ok' : `smoke-live: ${c.failed} check(s) failed`);
+process.exit(c.failed === 0 ? 0 : 1);
