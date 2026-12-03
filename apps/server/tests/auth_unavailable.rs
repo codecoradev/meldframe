@@ -1,74 +1,20 @@
 //! An authenticator that cannot answer (ADR-0022, slice 2b): REST, the `/v1/ws` upgrade and `/mcp` all say 503
 //! `unavailable` (retryable, no challenge, no reason in the body), never 401, so a client keeps a good credential
-//! through an outage and uses it again once the provider is back. The routes that have not moved to the
-//! asynchronous seam yet (slice 2c) get the same answer from an authenticator that answers at once, and from one
-//! that does not, in bounded time.
+//! through an outage and uses it again once the provider is back. The satellite routes say the same; they are in
+//! `auth_satellites.rs`.
 
 mod http_common;
 
 use axum::{Router, body::Body, http::Request, response::Response};
-use http_common::{Fake, TOKEN, add, body, config, json, post};
-use meldframe_host::Principal;
-use meldframe_http::mcp::McpConfig;
-use meldframe_http::{
-    AsyncAuthenticator, AuthError, AuthFuture, Credential, Identity, router,
-    router_with_mcp_config, shared,
+use http_common::{
+    Fake, Flaky, Later, Silent, TOKEN, add, body, config, json, post, quick, within,
 };
+use meldframe_http::mcp::McpConfig;
+use meldframe_http::{AsyncAuthenticator, router, router_with_mcp_config};
 use meldframe_server::{Server, SharedServer};
 use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::Ordering;
 use tower::ServiceExt;
-
-/// The provider's reason: it names a host, so a test can see that it never reaches a caller.
-const WHY: &str = "jwks at 10.0.0.7 timed out";
-
-/// Answers [`AuthError::Unavailable`] while `down` is set, and the principal of [`TOKEN`] otherwise.
-struct Flaky {
-    down: AtomicBool,
-}
-
-impl AsyncAuthenticator for Flaky {
-    fn authenticate_async<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
-        let answer = if self.down.load(Ordering::SeqCst) {
-            Err(AuthError::Unavailable(WHY.into()))
-        } else if credential.as_bearer() == Some(TOKEN) {
-            Ok(Identity::new(Principal::new("ws_1", "agent:alpha")))
-        } else {
-            Err(AuthError::Unauthenticated)
-        };
-        Box::pin(std::future::ready(answer))
-    }
-}
-
-/// Never answers: the provider accepted the call and went quiet.
-struct Silent;
-
-impl AsyncAuthenticator for Silent {
-    fn authenticate_async<'a>(&'a self, _: Credential<'a>) -> AuthFuture<'a> {
-        Box::pin(std::future::pending())
-    }
-}
-
-/// Answers [`TOKEN`] after it has given the executor a turn, as a provider over the network does.
-struct Later;
-
-impl AsyncAuthenticator for Later {
-    fn authenticate_async<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
-        Box::pin(async move {
-            tokio::task::yield_now().await;
-            match credential.as_bearer() {
-                Some(TOKEN) => Ok(Identity::new(Principal::new("ws_1", "agent:alpha"))),
-                _ => Err(AuthError::Unauthenticated),
-            }
-        })
-    }
-}
-
-fn flaky(down: bool) -> Arc<Flaky> {
-    Arc::new(Flaky {
-        down: AtomicBool::new(down),
-    })
-}
 
 fn mcp_app(auth: Arc<dyn AsyncAuthenticator>) -> Router {
     let reader = Arc::new(SharedServer::new(Server::assemble()));
@@ -116,7 +62,7 @@ fn assert_unavailable((status, challenged, v): (u16, bool, serde_json::Value), r
 #[tokio::test]
 async fn rest_says_503_unavailable_when_the_authenticator_cannot_answer() {
     let fake = Fake::ok();
-    let app = router(flaky(true), fake.clone(), config());
+    let app = router(Flaky::new(true), fake.clone(), config());
     let res = app
         .oneshot(post("paint", Some(TOKEN), body(vec![add("k", "a")])))
         .await
@@ -127,14 +73,17 @@ async fn rest_says_503_unavailable_when_the_authenticator_cannot_answer() {
 
 #[tokio::test]
 async fn the_ws_upgrade_says_503_unavailable_when_the_authenticator_cannot_answer() {
-    let app = router(flaky(true), Fake::ok(), config());
+    let app = router(Flaky::new(true), Fake::ok(), config());
     let res = app.oneshot(ws_get(TOKEN)).await.unwrap();
     assert_unavailable(refusal(res).await, "/v1/ws");
 }
 
 #[tokio::test]
 async fn mcp_says_503_unavailable_when_the_authenticator_cannot_answer() {
-    let res = mcp_app(flaky(true)).oneshot(mcp_post(TOKEN)).await.unwrap();
+    let res = mcp_app(Flaky::new(true))
+        .oneshot(mcp_post(TOKEN))
+        .await
+        .unwrap();
     assert_unavailable(refusal(res).await, "/mcp");
 }
 
@@ -142,7 +91,7 @@ async fn mcp_says_503_unavailable_when_the_authenticator_cannot_answer() {
 /// still 401 with its challenge while it is up.
 #[tokio::test]
 async fn the_same_credential_works_again_when_the_provider_is_back() {
-    let auth = flaky(true);
+    let auth = Flaky::new(true);
     let app = router(auth.clone(), Fake::ok(), config());
     let ask = |app: Router, token: &'static str| async move {
         app.oneshot(post("paint", Some(token), body(vec![add("k", "a")])))
@@ -182,31 +131,28 @@ async fn rest_ws_and_mcp_wait_for_an_authenticator_that_answers_later() {
     assert!(![401, 503].contains(&mcp.status().as_u16()), "/mcp");
 }
 
-/// The routes of slice 2c still call `Shared::principal`: it takes the answer of an authenticator that is ready, so
-/// an outage is a 503 there too.
+/// A provider that never answers is an outage too, bounded by the call's time limit: 503 `unavailable` on REST, the
+/// `/v1/ws` upgrade and `/mcp`, never a hang. The outer limit of `within` turns a regression into a failure.
 #[tokio::test]
-async fn the_synchronous_principal_is_unavailable_too_for_an_authenticator_that_is_ready_with_it() {
-    let s = shared(flaky(true), Fake::ok(), config());
-    let mut h = axum::http::HeaderMap::new();
-    h.insert("authorization", format!("Bearer {TOKEN}").parse().unwrap());
-    let reply = s.principal(&h).unwrap_err();
-    assert_unavailable(
-        refusal(axum::response::IntoResponse::into_response(reply)).await,
-        "principal",
-    );
-}
-
-/// An authenticator that never answers must not hang a route that has not moved: the synchronous path asks once and
-/// says 503 `unavailable` when there is no answer yet. A provider that is really asynchronous makes those routes
-/// unavailable until slice 2c moves them, which is why 2c follows at once.
-#[tokio::test]
-async fn the_synchronous_principal_does_not_wait_for_a_silent_authenticator() {
-    let s = shared(Arc::new(Silent), Fake::ok(), config());
-    let mut h = axum::http::HeaderMap::new();
-    h.insert("authorization", format!("Bearer {TOKEN}").parse().unwrap());
-    let reply = s.principal(&h).unwrap_err();
-    assert_unavailable(
-        refusal(axum::response::IntoResponse::into_response(reply)).await,
-        "principal",
-    );
+async fn a_silent_authenticator_is_503_unavailable_on_rest_ws_and_mcp() {
+    let fake = Fake::ok();
+    let rest = router(Arc::new(Silent), fake.clone(), quick()).oneshot(post(
+        "paint",
+        Some(TOKEN),
+        body(vec![add("k", "a")]),
+    ));
+    assert_unavailable(refusal(within(rest).await.unwrap()).await, "REST");
+    assert_eq!(fake.calls(), 0, "nothing reaches the submitter");
+    let ws = router(Arc::new(Silent), Fake::ok(), quick()).oneshot(ws_get(TOKEN));
+    assert_unavailable(refusal(within(ws).await.unwrap()).await, "/v1/ws");
+    let reader = Arc::new(SharedServer::new(Server::assemble()));
+    let mcp = router_with_mcp_config(
+        Arc::new(Silent),
+        Fake::ok(),
+        reader,
+        quick(),
+        McpConfig::default(),
+    )
+    .oneshot(mcp_post(TOKEN));
+    assert_unavailable(refusal(within(mcp).await.unwrap()).await, "/mcp");
 }

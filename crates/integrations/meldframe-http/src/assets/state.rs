@@ -1,10 +1,8 @@
 //! What the routes and the tool share: the store, the count of the bytes, the upload places and the limits.
 
 use super::options::OpsStorage;
-use crate::{Reply, Shared, Slots, peer};
+use crate::{Shared, Slots};
 use assets::{AssetError, BlobStore, Reserve, Usage, check_upload};
-use axum::{body::Body, extract::Request};
-use meldframe_host::Principal;
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -57,11 +55,5 @@ impl State_ {
             reservation.keep();
         }
         Ok(stored)
-    }
-
-    pub(super) fn who(&self, req: &Request<Body>) -> Result<Principal, Reply> {
-        self.shared
-            .client_ok(&peer(req))
-            .and_then(|()| self.shared.principal(req.headers()))
     }
 }

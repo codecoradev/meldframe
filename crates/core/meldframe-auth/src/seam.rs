@@ -21,8 +21,9 @@ pub trait Authenticator: Send + Sync {
 /// two traits called `Authenticator` from coexisting; once the HTTP crate has moved to this one (slice 2c) it takes
 /// the final name, and so does its method.
 ///
-/// The future must be safe to drop: a route that cannot wait (until slice 2c, the satellites) polls it once and drops
-/// it if it is not ready, so a first poll must not spend a budget or use up a one-shot credential.
+/// Every route of the HTTP crate waits for the answer, for at most the call's time limit, and a provider that has not
+/// answered by then is unavailable to the caller. The future is dropped then, and when a request is given up on, so it
+/// must be safe to drop: a first poll must not spend a budget or use up a one-shot credential.
 pub trait AsyncAuthenticator: Send + Sync {
     /// The identity behind `credential`, or why there is none. The method has its own name for the interim, so a
     /// type that is both (every synchronous authenticator is) can be called without a qualified path.

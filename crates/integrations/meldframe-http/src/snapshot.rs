@@ -228,11 +228,7 @@ async fn snapshot(
     Path(file): Path<String>,
     req: Request<Body>,
 ) -> Response {
-    let who = match s
-        .shared
-        .client_ok(&peer(&req))
-        .and_then(|()| s.shared.principal(req.headers()))
-    {
+    let who = match s.shared.caller(&peer(&req), req.headers()).await {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };

@@ -15,7 +15,6 @@ use meldframe_checkpoints::RunSink;
 use meldframe_host::{AcceptedKinds, MinVersions, Principal};
 use meldframe_ratelimit::{Rate, RateLimiter};
 use std::sync::{Arc, OnceLock};
-use std::task::{Context, Poll, Waker};
 use std::time::Duration;
 
 /// Called with the principal and the file after a call wrote at least one op (the live transport wakes its
@@ -23,7 +22,7 @@ use std::time::Duration;
 pub type WriteHook = Box<dyn Fn(&Principal, &str) + Send + Sync>;
 
 /// State of one router: every transport shares it, so there is one path to the submitter. Another crate (the
-/// live WebSocket) builds on its checks and limits: `client_ok`, `principal`, `principal_ok`, `blocking`.
+/// live WebSocket) builds on its checks and limits: `client_ok`, `caller`, `principal_ok`, `blocking`.
 pub struct Shared {
     auth: Arc<dyn AsyncAuthenticator>,
     pub(crate) submitter: Arc<dyn Submitter>,
@@ -62,41 +61,26 @@ impl Shared {
         self.clients.check(ip).map_err(Reply::rate_limited)
     }
 
-    /// The principal behind the bearer token of the request, without spending its budget (a connection is charged per
-    /// frame), for a route that has not moved to the asynchronous seam (slice 2c): [`Shared::identify`] for a caller
-    /// that can wait. The authenticator is asked once and not waited for: an answer that is ready is used as
-    /// [`Shared::identify`] would, and no answer yet is `unavailable` (503), never a hang. Every authenticator of
-    /// today answers at once, so until slice 2c a provider that really waits makes only those routes unavailable. The
-    /// future is dropped when it is not ready, which is why [`AsyncAuthenticator`] asks for one that is safe to drop.
-    pub(crate) fn authenticate(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
-        let token = bearer(headers).ok_or_else(Reply::unauthenticated)?;
-        let mut asked = self.auth.authenticate_async(Credential::bearer(token));
-        let answer = match asked.as_mut().poll(&mut Context::from_waker(Waker::noop())) {
-            Poll::Ready(answer) => answer,
-            Poll::Pending => Err(AuthError::Unavailable(
-                "the authenticator did not answer at once, and this route cannot wait for it"
-                    .into(),
-            )),
-        };
-        let who = answer.map_err(refusal)?.into_principal();
-        self.admit(&who, headers)?;
-        Ok(who)
-    }
-
-    /// The identity behind the bearer token of the request, without spending its budget: what REST, `/v1/ws` and
-    /// `/mcp` resolve a caller with (slice 3b reads more of the [`Identity`] than the principal). Every route
-    /// resolves it here, so the client policy of the server is enforced once. A token that is not valid is
-    /// `unauthenticated`; an authenticator that cannot answer is `unavailable`, see [`refusal`]; after that, in this
+    /// The identity behind the bearer token of the request, without spending its budget (a connection is charged per
+    /// frame): what the `/v1/ws` upgrade resolves a caller with, and what [`Shared::principal`] is made of (slice 3b
+    /// reads more of the [`Identity`] than the principal). Every route resolves it here, so the client policy of the
+    /// server is enforced once. The authenticator is waited for, wherever it is, for at most [`Shared::timeout`] (the
+    /// call's time limit): one that has not answered by then is `unavailable` like one that says it cannot. A token
+    /// that is not valid is `unauthenticated`; an authenticator that cannot answer is `unavailable`, see [`refusal`]; after that, in this
     /// order, a credential of a kind the server does not accept is `client_kind_refused`, and a kind with a minimum
     /// version whose request states no readable version, or one below it, is `client_too_old`. The kind is the
     /// credential's; the version is the request's claim.
     pub(crate) async fn identify(&self, headers: &HeaderMap) -> Result<Identity, Reply> {
         let token = bearer(headers).ok_or_else(Reply::unauthenticated)?;
-        let identity = self
-            .auth
-            .authenticate_async(Credential::bearer(token))
-            .await
-            .map_err(refusal)?;
+        let asked = self.auth.authenticate_async(Credential::bearer(token));
+        let answer = match tokio::time::timeout(self.timeout, asked).await {
+            Ok(answer) => answer,
+            // The future is dropped here, which the seam asks every authenticator to survive.
+            Err(_) => Err(AuthError::Unavailable(
+                "the authenticator did not answer within the call's time limit".into(),
+            )),
+        };
+        let identity = answer.map_err(refusal)?;
         self.admit(identity.principal(), headers)?;
         Ok(identity)
     }
@@ -113,19 +97,22 @@ impl Shared {
             .map_err(|why| Reply::client_too_old(kind, why))
     }
 
-    /// The principal behind the request, with one call charged to its budget, for a route that has not moved to
-    /// [`Shared::principal_async`] (slice 2c); see [`Shared::authenticate`] for what it does not wait for.
-    pub fn principal(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
-        let who = self.authenticate(headers)?;
+    /// The principal behind the request, with one call charged to its budget. Private on purpose: a route asks
+    /// [`Shared::caller`], so the per-address check always comes first. See [`Shared::identify`] for what it answers
+    /// when there is no principal.
+    async fn principal(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
+        let who = self.identify(headers).await?.into_principal();
         self.principal_ok(&who)?;
         Ok(who)
     }
 
-    /// The principal behind the request, with one call charged to its budget: what REST, `/v1/ws` and `/mcp` use.
-    pub async fn principal_async(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
-        let who = self.identify(headers).await?.into_principal();
-        self.principal_ok(&who)?;
-        Ok(who)
+    /// What a route does first with a request in hand, and the one way for it to get a principal: the per-address
+    /// check of `ip` (see [`crate::peer`]), then the token, then one call charged to the principal's budget. A refusal
+    /// by the address bucket spends no budget of the principal. A route that spends none on the caller, the `/v1/ws`
+    /// upgrade, asks `identify` instead.
+    pub async fn caller(&self, ip: &str, headers: &HeaderMap) -> Result<Principal, Reply> {
+        self.client_ok(ip)?;
+        self.principal(headers).await
     }
 
     /// Spend one call of the principal's budget.
