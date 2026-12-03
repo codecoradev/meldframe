@@ -20,6 +20,10 @@
 //! shape), the [`Verifier`] and its S256 challenge, and [`verify_id_token`] (the ID token the code exchange returns:
 //! no `events`, the nonce of the attempt, `azp`, `sub`, `sid` and an `iat` not before the attempt).
 //!
+//! The agent side (ADR-0022, slice 6) is built in steps. So far: [`scope_words`] (the `scope` text of an access token, in
+//! the grammar of RFC 6749), [`TierSet`] (the three risk tiers and the wire words that carry them) and [`Resource`]
+//! (the resource identifier an access token's `aud` must hold).
+//!
 //! Portable: no I/O, no clock (the caller says what time it is), no async runtime, no randomness (the caller hands over
 //! the bytes of an attempt). Only public keys are used. The `rsa` crate carries RUSTSEC-2023-0071 (a timing side channel
 //! of private-key operations); verifying with a public key does no such operation, and the entry of `deny.toml` says so.
@@ -34,6 +38,8 @@ mod json;
 mod jwks;
 mod login;
 mod pkce;
+mod resource;
+mod scope;
 mod signed;
 mod verify;
 
@@ -46,6 +52,11 @@ pub use id_token::{
 pub use jwks::{Jwks, JwksError, Lookup, MAX_JWKS_BYTES, MAX_KEYS, PublicKey};
 pub use login::{ATTEMPT_LIFETIME_SECS, Attempt, AttemptError, CallbackError, Redeemed, Returned};
 pub use pkce::{PKCE_METHOD, PkceError, Verifier};
+pub use resource::{Resource, ResourceError};
+pub use scope::{
+    MAX_SCOPE_BYTES, MAX_SCOPES, SCOPE_CHANGE, SCOPE_DELETE, SCOPE_READ, ScopeError, TierSet,
+    scope_words,
+};
 pub use signed::Signed;
 pub use verify::{
     Accept, MAX_ACCESS_TOKEN, MAX_ID_TOKEN, Verified, VerifyError, verify, verify_signature,

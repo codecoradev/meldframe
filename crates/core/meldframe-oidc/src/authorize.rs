@@ -19,11 +19,10 @@
 use crate::code::text_of_code;
 use crate::login::Attempt;
 use crate::pkce::PKCE_METHOD;
+use crate::scope::{MAX_SCOPE_BYTES, MAX_SCOPES};
 
 const MAX_ADDRESS: usize = 2048;
 const MAX_CLIENT_ID: usize = 2048;
-const MAX_SCOPES: usize = 16;
-const MAX_SCOPE_BYTES: usize = 512;
 
 /// What the authorization URL says besides the attempt: where, who, back to where, and what for.
 #[derive(Debug, Clone, Copy)]
@@ -51,8 +50,7 @@ pub fn authorize_url(
         return Err(AuthorizeError::BadRedirectUri);
     }
     let id = request.client_id;
-    if id.is_empty() || id.len() > MAX_CLIENT_ID || !id.bytes().all(|b| (0x21..=0x7e).contains(&b))
-    {
+    if !plain_client_id(id) {
         return Err(AuthorizeError::BadClientId);
     }
     let scope = scope_text(request.scope).ok_or(AuthorizeError::BadScope)?;
@@ -76,6 +74,12 @@ pub fn authorize_url(
         encode(value, &mut url);
     }
     Ok(url)
+}
+
+/// A client id as the provider hands it out (a registered name, or the address of a metadata document): 1 to 2,048
+/// bytes of visible ASCII. Shared with the access token's `client_id` and `azp`, so the two never disagree on one.
+pub(crate) fn plain_client_id(id: &str) -> bool {
+    !id.is_empty() && id.len() <= MAX_CLIENT_ID && id.bytes().all(|b| (0x21..=0x7e).contains(&b))
 }
 
 /// Everything but `A-Z a-z 0-9 - . _ ~` as `%XX` of each UTF-8 byte, in capitals.
@@ -108,8 +112,9 @@ fn scope_text(words: &[&str]) -> Option<String> {
     (words.contains(&"openid") && text.len() <= MAX_SCOPE_BYTES).then_some(text)
 }
 
-/// Whether `address` has the shape described in the module's doc.
-fn plain_address(address: &str) -> bool {
+/// Whether `address` has the shape described in the module's doc. Shared with [`crate::Resource`] and the
+/// metadata document, so every address of this crate is held to the one shape.
+pub(crate) fn plain_address(address: &str) -> bool {
     if address.len() > MAX_ADDRESS {
         return false;
     }
