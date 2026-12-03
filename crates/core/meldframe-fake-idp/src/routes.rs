@@ -1,9 +1,9 @@
-//! The router: discovery, the key set, authorize, token and end-session, with the layer that carries out the slow and
-//! the empty `500` switches before any endpoint runs.
+//! The router: discovery, the key set, authorize, token, end-session and the revoke endpoint, with the layer that
+//! carries out the slow and the empty `500` switches before any endpoint runs.
 
 use crate::keys::jwks;
 use crate::state::{Fault, Shared};
-use crate::{endsession, flow};
+use crate::{endsession, flow, revoke};
 use axum::Router;
 use axum::body::Body;
 use axum::extract::{DefaultBodyLimit, Request, State};
@@ -19,6 +19,7 @@ pub(crate) const JWKS: &str = "/jwks.json";
 pub(crate) const AUTHORIZE: &str = "/authorize";
 pub(crate) const TOKEN: &str = "/token";
 pub(crate) const END_SESSION: &str = "/end-session";
+pub(crate) const REVOKE: &str = "/grants/revoke";
 
 /// The most a request body may hold: a token request is a few hundred bytes.
 const MAX_BODY: usize = 16 * 1024;
@@ -30,6 +31,7 @@ pub(crate) fn router(shared: Arc<Shared>) -> Router {
         .route(AUTHORIZE, get(flow::authorize))
         .route(TOKEN, post(flow::token))
         .route(END_SESSION, get(endsession::end_session))
+        .route(REVOKE, post(revoke::revoke))
         .layer(DefaultBodyLimit::max(MAX_BODY))
         .layer(from_fn_with_state(shared.clone(), faults))
         .with_state(shared)

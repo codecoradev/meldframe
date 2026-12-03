@@ -209,27 +209,26 @@ fn refuse(status: StatusCode, code: &str) -> Response {
     json_reply(status, &json!({ "error": code }))
 }
 
+/// The client of a `client_secret_basic` header with the right secret. A public client has no secret, so none is
+/// found for it. `None` too for a header that is not well formed.
+pub(crate) fn basic_client<'a>(s: &'a Shared, headers: &HeaderMap) -> Option<&'a Client> {
+    let value = headers.get(header::AUTHORIZATION)?.to_str().ok()?;
+    let decoded = base64::engine::general_purpose::STANDARD
+        .decode(value.strip_prefix("Basic ")?)
+        .ok()?;
+    let (id, secret) = std::str::from_utf8(&decoded).ok()?.split_once(':')?;
+    let client = s.client(id)?;
+    (client.secret.as_deref() == Some(secret)).then_some(client)
+}
+
 /// The client a token request is from: `client_secret_basic`, `client_secret_post` or none (a public client).
 fn authenticate<'a>(s: &'a Shared, headers: &HeaderMap, p: &Params) -> Option<&'a Client> {
-    let basic = match headers.get(header::AUTHORIZATION) {
-        None => None,
-        Some(v) => {
-            let v = v.to_str().ok()?.strip_prefix("Basic ")?;
-            let decoded = base64::engine::general_purpose::STANDARD.decode(v).ok()?;
-            let (id, secret) = std::str::from_utf8(&decoded).ok()?.split_once(':')?;
-            // A credential in two places is refused (RFC 6749 section 2.3).
-            if p.contains_key("client_secret") {
-                return None;
-            }
-            Some((id.to_owned(), secret.to_owned()))
-        }
-    };
-    let (id, secret) = match basic {
-        Some((id, secret)) => (id, Some(secret)),
-        None => (p.get("client_id")?.clone(), p.get("client_secret").cloned()),
-    };
-    let client = s.client(&id)?;
-    (client.secret == secret).then_some(client)
+    if headers.contains_key(header::AUTHORIZATION) {
+        // A credential in two places is refused (RFC 6749 section 2.3).
+        return basic_client(s, headers).filter(|_| !p.contains_key("client_secret"));
+    }
+    let client = s.client(p.get("client_id")?)?;
+    (client.secret.as_ref() == p.get("client_secret")).then_some(client)
 }
 
 fn code_grant(s: &Shared, client: &Client, p: &Params) -> Response {

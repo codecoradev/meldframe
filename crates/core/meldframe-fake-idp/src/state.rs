@@ -19,6 +19,8 @@ pub struct Client {
     pub backchannel_logout_uri: Option<String>,
     /// The addresses an end-session request of this client may send the browser to, compared as strings.
     pub post_logout_redirect_uris: Vec<String>,
+    /// Whether the client may call the grant revoke endpoint (a server-to-server call with its secret).
+    pub may_revoke_grants: bool,
 }
 
 impl Client {
@@ -35,6 +37,7 @@ impl Client {
             redirect_uris: Vec::new(),
             backchannel_logout_uri: None,
             post_logout_redirect_uris: Vec::new(),
+            may_revoke_grants: false,
         }
     }
     pub fn redirect(mut self, uri: &str) -> Client {
@@ -47,6 +50,10 @@ impl Client {
     }
     pub fn post_logout_redirect(mut self, uri: &str) -> Client {
         self.post_logout_redirect_uris.push(uri.to_owned());
+        self
+    }
+    pub fn may_revoke_grants(mut self) -> Client {
+        self.may_revoke_grants = true;
         self
     }
 }
@@ -147,6 +154,10 @@ pub enum Fault {
     /// Every logout token has the same `jti`, so the second one delivered is a replay (the other tokens have no replay
     /// rule to break: an access token is a bearer credential and an ID token is read once).
     ReplayedJti,
+    /// The revoke endpoint refuses the call (`403`) and revokes nothing.
+    RevokeRefused,
+    /// The revoke endpoint answers `{"revoked": false}` and revokes nothing.
+    RevokeFalse,
 }
 
 #[derive(Debug)]

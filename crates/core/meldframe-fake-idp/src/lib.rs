@@ -1,7 +1,7 @@
 //! A stand-in for the identity provider (Gatehouse) for tests and development (ADR-0022, slice 9): discovery, a key
 //! set that rotates, `/authorize` (it signs a scripted person in), `/token` (the code grant with PKCE S256 and the
-//! refresh grant), `/end-session` with the back-channel logout it delivers, and a switch for each failure. The grant
-//! revoke endpoint, the conformance list and the `deps-check` rule that keeps it out of a product come in the last parts.
+//! refresh grant), `/end-session` with the back-channel logout it delivers, the grant revoke endpoint, and a switch for
+//! each failure. The conformance list and the `deps-check` rule that keeps it out of a product come in the last part.
 //!
 //! [`FakeIdp::start`] listens on `127.0.0.1` and nowhere else, on a port the system picks; the address is not a setting.
 //! It signs with two fixed test keys that secure nothing ([`Key`]), which are the fixtures of `meldframe-oidc`. It is a
@@ -19,12 +19,15 @@
 //! gets a JWT access token for that resource and one that does not gets an opaque token; an authorization response
 //! carries `iss`; a request without `openid` is served; a refresh token is used once and replaced; an access token has
 //! `typ` `at+jwt` and the claims `sub`, `client_id`, `sid`, `scope` and `jti`, an ID token has `typ` `JWT`; the key set
-//! is served with `Cache-Control: public, max-age=3600`.
+//! is served with `Cache-Control: public, max-age=3600`. The revoke endpoint is only partly the ADR's: the ADR gives
+//! `{user_sub, client_id}` in and `revoked: true|false` out, and the fake adds its path, `client_secret_basic` by a
+//! client with `may_revoke_grants`, `401` and `403`, a body of exactly those two members, `415` and `413`.
 
 mod client;
 mod endsession;
 mod flow;
 mod keys;
+mod revoke;
 mod routes;
 mod state;
 mod strict;
