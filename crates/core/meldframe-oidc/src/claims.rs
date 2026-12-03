@@ -70,6 +70,14 @@ impl<'a> Expect<'a> {
     }
 }
 
+impl Expect<'_> {
+    /// The same expectation with a cap on the life that is at most `secs`: a cap can be lowered and never raised.
+    pub(crate) fn capped(mut self, secs: u64) -> Self {
+        self.max_lifetime = self.max_lifetime.min(secs);
+        self
+    }
+}
+
 /// Why an [`Expect`] cannot be made: a setting that is empty.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ConfigError {

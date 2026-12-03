@@ -22,19 +22,23 @@
 //!
 //! The agent side (ADR-0022, slice 6) is built in steps. So far: [`scope_words`] (the `scope` text of an access token, in
 //! the grammar of RFC 6749), [`TierSet`] (the three risk tiers and the wire words that carry them) and [`Resource`]
-//! (the resource identifier an access token's `aud` must hold).
+//! (the resource identifier an access token's `aud` must hold), and [`verify_access_token`] (the credential of an agent:
+//! the checks of [`verify`] and then the claims only an access token carries, in a fixed order, with the tiers the token
+//! names narrowed to the cap of its grant).
 //!
 //! Portable: no I/O, no clock (the caller says what time it is), no async runtime, no randomness (the caller hands over
 //! the bytes of an attempt). Only public keys are used. The `rsa` crate carries RUSTSEC-2023-0071 (a timing side channel
 //! of private-key operations); verifying with a public key does no such operation, and the entry of `deny.toml` says so.
 //! The tests sign with fixed test keys made by `scripts/make-oidc-test-keys.sh`; they are fixtures and secure nothing.
 
+mod access;
 mod authorize;
 mod claims;
 mod code;
 mod header;
 mod id_token;
 mod json;
+mod jti;
 mod jwks;
 mod login;
 mod pkce;
@@ -43,12 +47,14 @@ mod scope;
 mod signed;
 mod verify;
 
+pub use access::{AccessError, AccessRules, AccessToken, TierMode, verify_access_token};
 pub use authorize::{AuthorizeError, AuthorizeRequest, authorize_url};
 
 pub use claims::{Claims, ConfigError, Expect, LEEWAY_SECS, MAX_LIFETIME_SECS};
 pub use id_token::{
     IdToken, IdTokenError, IdTokenRules, MAX_ID_TOKEN_LIFETIME_SECS, verify_id_token,
 };
+pub use jti::{JtiError, MAX_JTI};
 pub use jwks::{Jwks, JwksError, Lookup, MAX_JWKS_BYTES, MAX_KEYS, PublicKey};
 pub use login::{ATTEMPT_LIFETIME_SECS, Attempt, AttemptError, CallbackError, Redeemed, Returned};
 pub use pkce::{PKCE_METHOD, PkceError, Verifier};
