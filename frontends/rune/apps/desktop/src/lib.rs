@@ -37,6 +37,7 @@ mod state;
 pub mod tree;
 mod window;
 
+pub use editor::{EDITOR_WINDOW_SIZE, entry_spec};
 #[doc(hidden)]
 pub use feedback::ADD_FRAME as ADD_FRAME_ENTRY;
 pub use incoming::Incoming;

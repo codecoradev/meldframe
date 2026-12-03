@@ -1,10 +1,10 @@
 //! The editor root: the window drawn as the editor layout, with the canvas under the cards.
 //!
 //! The editor root (E8.3.3): the window as the editor layout draws it, the canvas under the cards, the tool bar and the status
-//! strip, instead of the bar of Move and Undo. It is a second root beside [`crate::view`] and nothing uses it by default: the
-//! desktop binary and the browser build still open the bar, so the canvas tests, the web smoke and the size budget are those of
-//! the bar. [`Root::Editor`] is what `meldframe-snap` opens with `"root": "editor"` in a state file, and what the shells adopt
-//! in the next slice. The layout is `editor-layout-rune`, the Layers panel is `layers-ui-rune`; this file composes them with the
+//! strip, instead of the bar of Move and Undo. It is the root the shells open ([`entry_spec`], the desktop binary and the browser
+//! page); the bar of [`crate::view`] stays as [`Root::Bar`] for what tests the canvas, the transport and the measurements through
+//! it, and `meldframe-snap` opens either, the bar for a state file that names no root and the editor with `"root": "editor"`. The
+//! layout is `editor-layout-rune`, the Layers panel is `layers-ui-rune`; this file composes them with the
 //! canvas and the other panels (a `ui` crate imports no feature crate, so the composition is the shell's) and words the
 //! connection. The Design side of the right card is the Variables section, the Properties panel and the Export section (`panels`,
 //! `export`), the Activity tab is the Activity panel (`activity`), and the page is rooted with `controls::mount` as the bar's is, with
@@ -25,13 +25,19 @@ use rune::{AppSpec, Cx, El, el};
 /// The name a state shows for its file when it was not asked to open one.
 const UNNAMED: &str = "Untitled";
 
+/// The size the editor root opens at, in points: the smallest layout the editor is checked at (`docs/design-qa.md`), which the
+/// cards of both sides and the canvas between them fit.
+pub const EDITOR_WINDOW_SIZE: (f32, f32) = (1280.0, 800.0);
+
 /// Which root view the window draws.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Root {
-    /// The bar of Move and Undo over the canvas: what the desktop binary and the browser build draw today.
-    #[default]
+    /// The bar of Move and Undo over the canvas: what the canvas tests, the frame budget, the measurements and the pixel golden of
+    /// the desktop draw, and what the pages of the browser scripts that test the transport ask for (`?root=bar`). Nobody gets it
+    /// by default.
     Bar,
-    /// The editor layout.
+    /// The editor layout: what the desktop binary and the browser build open (E8.3.3).
+    #[default]
     Editor,
 }
 
@@ -96,6 +102,14 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
 pub fn spec(root: Root, init: fn() -> State) -> AppSpec<State> {
     match root {
         Root::Bar => crate::spec(init),
-        Root::Editor => spec_with(init, view),
+        Root::Editor => spec_with(init, view, EDITOR_WINDOW_SIZE),
     }
+}
+
+/// The app spec an entry point builds its window from: the one place that picks the root a shell opens. It is the editor
+/// ([`Root::default`]), and the bar of Move and Undo only when the caller asks for it by name (`bar`: the page's `?root=bar`; the
+/// desktop binary never does). The desktop binary (`main.rs`) and the browser page (`web.rs`, `live.rs` of `meldframe-web-rune`) both
+/// call it, and a test of each reads that they do (`tests/default_root.rs`, `meldframe-web-rune`'s `tests/scene.rs`).
+pub fn entry_spec(bar: bool, init: fn() -> State) -> AppSpec<State> {
+    spec(if bar { Root::Bar } else { Root::default() }, init)
 }
