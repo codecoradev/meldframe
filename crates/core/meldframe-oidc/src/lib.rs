@@ -24,7 +24,8 @@
 //! the grammar of RFC 6749), [`TierSet`] (the three risk tiers and the wire words that carry them) and [`Resource`]
 //! (the resource identifier an access token's `aud` must hold), and [`verify_access_token`] (the credential of an agent:
 //! the checks of [`verify`] and then the claims only an access token carries, in a fixed order, with the tiers the token
-//! names narrowed to the cap of its grant).
+//! names narrowed to the cap of its grant), [`metadata_document`] (the RFC 9728 document that tells a client which
+//! authorization server to ask) and [`Challenge`] (the `WWW-Authenticate` value of a refused call, from fixed texts).
 //!
 //! Portable: no I/O, no clock (the caller says what time it is), no async runtime, no randomness (the caller hands over
 //! the bytes of an attempt). Only public keys are used. The `rsa` crate carries RUSTSEC-2023-0071 (a timing side channel
@@ -33,6 +34,7 @@
 
 mod access;
 mod authorize;
+mod challenge;
 mod claims;
 mod code;
 mod header;
@@ -41,6 +43,7 @@ mod json;
 mod jti;
 mod jwks;
 mod login;
+mod metadata;
 mod pkce;
 mod resource;
 mod scope;
@@ -50,6 +53,9 @@ mod verify;
 pub use access::{AccessError, AccessRules, AccessToken, TierMode, verify_access_token};
 pub use authorize::{AuthorizeError, AuthorizeRequest, authorize_url};
 
+pub use challenge::{
+    Challenge, ChallengeError, INSUFFICIENT_SCOPE_DESCRIPTION, INVALID_TOKEN_DESCRIPTION, quoted,
+};
 pub use claims::{Claims, ConfigError, Expect, LEEWAY_SECS, MAX_LIFETIME_SECS};
 pub use id_token::{
     IdToken, IdTokenError, IdTokenRules, MAX_ID_TOKEN_LIFETIME_SECS, verify_id_token,
@@ -57,8 +63,9 @@ pub use id_token::{
 pub use jti::{JtiError, MAX_JTI};
 pub use jwks::{Jwks, JwksError, Lookup, MAX_JWKS_BYTES, MAX_KEYS, PublicKey};
 pub use login::{ATTEMPT_LIFETIME_SECS, Attempt, AttemptError, CallbackError, Redeemed, Returned};
+pub use metadata::{MetadataError, metadata_document};
 pub use pkce::{PKCE_METHOD, PkceError, Verifier};
-pub use resource::{Resource, ResourceError};
+pub use resource::{METADATA_ROOT_PATH, Resource, ResourceError};
 pub use scope::{
     MAX_SCOPE_BYTES, MAX_SCOPES, SCOPE_CHANGE, SCOPE_DELETE, SCOPE_READ, ScopeError, TierSet,
     scope_words,
