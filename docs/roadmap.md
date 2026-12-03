@@ -14,7 +14,7 @@ W1 built and through its gate (owner score 4/5 or better on 3 of 4 real screens)
 
 ## Decisions so far
 
-See `docs/decisions.md` (items 1 to 14 and 20 to 26; 42 for the front end direction, which supersedes decision 5 for the desktop and the Svelte part of decision 14, and 45 for the move to Rune, which supersedes the desktop and React web parts of 42), the working defaults in `docs/owner-questionnaire.md`, and accepted ADRs 0001, 0002, 0006, 0007, 0008, 0009, 0010, 0026 and 0027.
+See `docs/decisions.md` (items 1 to 14 and 20 to 26; 42 for the front end direction, which supersedes decision 5 for the desktop and the Svelte part of decision 14, and 45 for the move to Rune, which supersedes the desktop and React web parts of 42), the working defaults in `docs/owner-questionnaire.md`, and accepted ADRs 0001, 0002, 0006 to 0015, 0023, 0024, 0026 and 0027.
 
 ## Frontier (open decisions, takeable now)
 
