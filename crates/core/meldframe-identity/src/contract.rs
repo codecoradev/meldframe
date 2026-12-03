@@ -236,6 +236,12 @@ pub fn a_disabled_person_cannot_sign_in_and_disabling_twice_keeps_the_first_time
     let person = store.person(&a.person.id).unwrap().unwrap();
     assert!(person.is_disabled());
     assert_eq!(person.disabled_at_ms, Some(1_000));
+    // A time of 0 is a time, not the mark of a person who is not disabled.
+    let z = store.sign_in(sign_in("z", 9, open)).unwrap();
+    assert_eq!(store.disable(&z.person.id, 0), Ok(()));
+    let person = store.person(&z.person.id).unwrap().unwrap();
+    assert!(person.is_disabled());
+    assert_eq!(person.disabled_at_ms, Some(0));
     assert_eq!(
         store.sign_in(sign_in("a", 2, open)),
         Err(IdentityError::Disabled)
@@ -255,6 +261,7 @@ pub fn disabling_an_unknown_person_is_refused(store: &mut impl IdentityStore) {
 }
 
 /// Generate one `#[test]` per contract case, each against a store from `$make` (`fn() -> Option<impl IdentityStore>`).
+/// A test file that runs under WASM needs `use wasm_bindgen_test::wasm_bindgen_test as test;` on `wasm32` first.
 #[macro_export]
 macro_rules! store_contract {
     ($make:path) => {

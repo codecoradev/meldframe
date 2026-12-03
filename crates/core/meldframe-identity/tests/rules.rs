@@ -132,10 +132,19 @@ fn the_same_bytes_make_the_same_ids_and_other_bytes_other_ids() {
     let mut other = BYTES;
     other[0] ^= 0x80;
     assert_ne!(a.person, NewIds::from_entropy(&other).person);
-    // The last byte of each half reaches the id: all 100 bits of a half count.
+    // The last byte of each half reaches the id: all 100 bits of a half count (byte 12 gives its top four).
     let mut last = BYTES;
-    last[11] ^= 0x10;
+    last[12] ^= 0x80;
     assert_ne!(a.person, NewIds::from_entropy(&last).person);
+}
+
+#[test]
+fn known_entropy_gives_known_ids() {
+    let zero = NewIds::from_entropy(&[0x00; 26]);
+    assert_eq!(zero.person.as_str(), format!("per_{}", "a".repeat(20)));
+    assert_eq!(zero.workspace.as_str(), format!("ws_{}", "a".repeat(20)));
+    let full = NewIds::from_entropy(&[0xFF; 26]);
+    assert_eq!(full.person.as_str(), format!("per_{}", "7".repeat(20)));
 }
 
 #[test]

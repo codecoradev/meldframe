@@ -19,6 +19,12 @@ pub struct SignedIn {
 /// of the host: an adapter over a shared backend keeps its own connection and enforces the same rules there (for a
 /// database: unique `(issuer, subject)`, and one transaction for the three rows of a first sign-in). A backend that
 /// cannot answer is [`IdentityError::Unavailable`]. Every adapter passes [`crate::contract`].
+///
+/// What the contract cannot test, an adapter over a shared backend must still do: when two first sign-ins of one new
+/// subject race, the loser meets the unique `(issuer, subject)`, reads again and returns the person found with
+/// `created: false` (never `IdTaken` or `Unavailable`); the cap of people is counted and the person inserted under one
+/// lock; a time over `i64::MAX` is refused before it is stored. `Debug` of a sign-in, a person or a subject prints the
+/// subject and the name: do not log them.
 pub trait IdentityStore {
     /// Put a subject on the allow-list. Idempotent.
     fn allow_subject(&mut self, subject: &Subject) -> Result<(), IdentityError>;
@@ -49,7 +55,8 @@ pub trait IdentityStore {
     fn disable(&mut self, person: &PersonId, now_ms: u64) -> Result<(), IdentityError>;
 }
 
-/// A refusal of the identity seam. None of them carries text a person wrote.
+/// A refusal of the identity seam. None of them carries a text to show a person; a hidden character of a subject is
+/// named by its code, never printed.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum IdentityError {
     /// The issuer of a subject broke a text rule.

@@ -85,6 +85,8 @@ impl PersonId {
     }
 
     /// The person an actor string names, if it is exactly `person:<id>` with an id of this crate's shape.
+    /// For display only: a string that reads `person:<id>` proves nothing about who is acting, the kind comes from the
+    /// credential.
     pub fn from_actor(actor: &str) -> Option<Self> {
         actor
             .strip_prefix(PERSON_PREFIX)
