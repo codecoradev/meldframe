@@ -1,7 +1,9 @@
 //! The state of one router: every transport shares it, so there is one path to the submitter and one set
 //! of limits.
 
-use crate::auth::{Authenticator, bearer, client_version};
+use crate::auth::{
+    AsyncAuthenticator, Authenticator, Credential, Identity, bearer, client_version, refusal,
+};
 use crate::config::Config;
 use crate::reply::{Failure, Reply};
 use crate::shutdown::Shutdown;
@@ -68,19 +70,48 @@ impl Shared {
         let who = bearer(headers)
             .and_then(|t| self.auth.authenticate(t))
             .ok_or_else(Reply::unauthenticated)?;
+        self.admit(&who, headers)?;
+        Ok(who)
+    }
+
+    /// [`Shared::authenticate`] through the asynchronous seam, answering the whole [`Identity`] (slice 3b reads
+    /// more of it than the principal). The same checks, in the same order; what an authenticator that cannot answer
+    /// becomes is [`refusal`]. Nothing reaches it yet: `Shared` holds a synchronous authenticator, and the mapping
+    /// is only unit tested until slice 2b changes the type of that field and of the helpers of the tests that build
+    /// one.
+    pub(crate) async fn identify(&self, headers: &HeaderMap) -> Result<Identity, Reply> {
+        let token = bearer(headers).ok_or_else(Reply::unauthenticated)?;
+        let identity = self
+            .auth
+            .authenticate_async(Credential::bearer(token))
+            .await
+            .map_err(refusal)?;
+        self.admit(identity.principal(), headers)?;
+        Ok(identity)
+    }
+
+    /// The server's policy on who the credential is: its kind of client must be accepted, and a kind with a minimum
+    /// version must state one.
+    fn admit(&self, who: &Principal, headers: &HeaderMap) -> Result<(), Reply> {
         let kind = who.client_kind();
         if !self.kinds.accepts(kind) {
             return Err(Reply::client_kind_refused(kind, self.kinds));
         }
         self.min_versions
             .check(kind, client_version(headers))
-            .map_err(|why| Reply::client_too_old(kind, why))?;
-        Ok(who)
+            .map_err(|why| Reply::client_too_old(kind, why))
     }
 
     /// The principal behind the request, with one call charged to its budget.
     pub fn principal(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
         let who = self.authenticate(headers)?;
+        self.principal_ok(&who)?;
+        Ok(who)
+    }
+
+    /// [`Shared::principal`] through the asynchronous seam, beside it until the routes have moved (slice 2b).
+    pub async fn principal_async(&self, headers: &HeaderMap) -> Result<Principal, Reply> {
+        let who = self.identify(headers).await?.into_principal();
         self.principal_ok(&who)?;
         Ok(who)
     }
