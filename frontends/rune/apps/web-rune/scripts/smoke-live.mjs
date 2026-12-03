@@ -152,7 +152,7 @@ async function open(name, { failFirstLoad = false, failWebSocket = false, actor 
         if (page.firstLoad === undefined && r.method() === 'GET' && r.url().endsWith(`/v1/files/${name}`)) page.firstLoad = Date.now();
     });
     page.startedAt = Date.now();
-    await page.goto(`${pageUrl}/?live=1&file=${name}&actor=${actor}`);
+    await page.goto(`${pageUrl}/?root=bar&live=1&file=${name}&actor=${actor}`);
     await page.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
     page.drawnAt = Date.now();
     return page;
