@@ -1,0 +1,22 @@
+[package]
+name = "meldframe-auth"
+description = "Who is calling (E2.1, E2.2, ADR-0022): the asynchronous authentication seam, the credential and the identity it answers with, and the development-token adapter. No I/O, no clock, no async runtime."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "core"
+
+[dependencies]
+meldframe-principal = { path = "../meldframe-principal" }
+meldframe-text = { path = "../meldframe-text" }
+
+# See meldframe-text/Cargo.toml: the tests run under WASM through wasm-bindgen-test (`just wasm-test`); each test
+# file imports it as `test` on wasm32 only.
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "=0.3.80"
+
+[lints]
+workspace = true

@@ -33,6 +33,7 @@ checkpoints = ["mcp", "activity", "dep:checkpoint-store", "dep:meldframe-revert"
 
 [dependencies]
 meldframe-activity = { path = "../../core/meldframe-activity" }
+meldframe-auth = { path = "../../core/meldframe-auth" }
 meldframe-checkpoints = { path = "../../core/meldframe-checkpoints" }
 meldframe-host = { path = "../../core/meldframe-host" }
 meldframe-protocol = { path = "../../core/meldframe-protocol" }
