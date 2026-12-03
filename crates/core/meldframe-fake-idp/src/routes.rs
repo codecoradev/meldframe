@@ -1,25 +1,34 @@
-//! The router: discovery and the key set, with the layer that carries out the slow and the empty `500` switches
-//! before any endpoint runs.
+//! The router: discovery, the key set, authorize and token, with the layer that carries out the slow and the
+//! empty `500` switches before any endpoint runs.
 
+use crate::flow;
 use crate::keys::jwks;
 use crate::state::{Fault, Shared};
 use axum::Router;
 use axum::body::Body;
-use axum::extract::{Request, State};
+use axum::extract::{DefaultBodyLimit, Request, State};
 use axum::http::{StatusCode, header};
 use axum::middleware::{Next, from_fn_with_state};
 use axum::response::{IntoResponse, Response};
-use axum::routing::get;
+use axum::routing::{get, post};
 use serde_json::{Value, json};
 use std::sync::Arc;
 
 pub(crate) const DISCOVERY: &str = "/.well-known/openid-configuration";
 pub(crate) const JWKS: &str = "/jwks.json";
+pub(crate) const AUTHORIZE: &str = "/authorize";
+pub(crate) const TOKEN: &str = "/token";
+
+/// The most a request body may hold: a token request is a few hundred bytes.
+const MAX_BODY: usize = 16 * 1024;
 
 pub(crate) fn router(shared: Arc<Shared>) -> Router {
     Router::new()
         .route(DISCOVERY, get(discovery))
         .route(JWKS, get(key_set))
+        .route(AUTHORIZE, get(flow::authorize))
+        .route(TOKEN, post(flow::token))
+        .layer(DefaultBodyLimit::max(MAX_BODY))
         .layer(from_fn_with_state(shared.clone(), faults))
         .with_state(shared)
 }
@@ -48,13 +57,29 @@ pub(crate) fn json_reply(status: StatusCode, body: &Value) -> Response {
     (status, headers, Body::from(body.to_string())).into_response()
 }
 
-/// The discovery document. Until the flow endpoints exist it holds the issuer, the key set and the signing algorithm.
 async fn discovery(State(shared): State<Arc<Shared>>) -> Response {
+    let at = |path: &str| format!("{}{path}", shared.issuer);
+    let mut scopes = vec!["openid", "profile", "email", "offline_access"];
+    if shared.settings.serve_tier_words {
+        scopes.extend([
+            meldframe_oidc::SCOPE_READ,
+            meldframe_oidc::SCOPE_CHANGE,
+            meldframe_oidc::SCOPE_DELETE,
+        ]);
+    }
     let document = json!({
         "issuer": shared.issuer,
-        "jwks_uri": format!("{}{JWKS}", shared.issuer),
-        "id_token_signing_alg_values_supported": ["RS256"],
+        "authorization_endpoint": at(AUTHORIZE),
+        "token_endpoint": at(TOKEN),
+        "jwks_uri": at(JWKS),
+        "response_types_supported": ["code"],
+        "grant_types_supported": ["authorization_code", "refresh_token"],
         "subject_types_supported": ["public"],
+        "id_token_signing_alg_values_supported": ["RS256"],
+        "scopes_supported": scopes,
+        "token_endpoint_auth_methods_supported": ["client_secret_basic", "client_secret_post", "none"],
+        "code_challenge_methods_supported": ["S256"],
+        "authorization_response_iss_parameter_supported": true,
     });
     json_reply(StatusCode::OK, &document)
 }

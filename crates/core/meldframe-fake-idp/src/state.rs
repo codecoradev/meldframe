@@ -1,10 +1,48 @@
-//! What the fake is told (`Settings`: the clock and the life of a token) and what it keeps (the switches, the delay and
-//! the skew, the keys), behind one lock that is never held across an await.
+//! What the fake is told (`Settings`: the clients it knows, the person it signs in, the clock) and what it keeps (the
+//! switches, the key phase, the codes, the refresh tokens and the sign-ins), behind one lock that is never held across
+//! an await.
 
 use crate::keys::Key;
+use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+/// A registered client. The redirect addresses are compared as strings, as Gatehouse documents.
+#[derive(Debug, Clone)]
+pub struct Client {
+    pub id: String,
+    /// `None` is a public client (no secret, the `none` method of the token endpoint).
+    pub secret: Option<String>,
+    pub redirect_uris: Vec<String>,
+}
+
+impl Client {
+    pub fn confidential(id: &str, secret: &str) -> Client {
+        Client {
+            secret: Some(secret.to_owned()),
+            ..Client::public(id)
+        }
+    }
+    pub fn public(id: &str) -> Client {
+        Client {
+            id: id.to_owned(),
+            secret: None,
+            redirect_uris: Vec::new(),
+        }
+    }
+    pub fn redirect(mut self, uri: &str) -> Client {
+        self.redirect_uris.push(uri.to_owned());
+        self
+    }
+}
+
+/// The person the fake signs in at `/authorize`: no password, no screen, a subject and a name.
+#[derive(Debug, Clone)]
+pub struct Person {
+    pub sub: String,
+    pub name: String,
+}
 
 /// The time the fake writes into tokens: the system's, or a fixed second a test moves (`set`).
 #[derive(Debug, Clone, Default)]
@@ -33,17 +71,44 @@ impl Clock {
 /// What a `FakeIdp` starts with.
 #[derive(Debug, Clone)]
 pub struct Settings {
+    pub clients: Vec<Client>,
+    /// `None`: the person cancels (`access_denied`).
+    pub person: Option<Person>,
     pub clock: Clock,
+    /// Whether `meldframe:read`, `meldframe:change` and `meldframe:delete` are scopes the provider serves (today
+    /// Gatehouse does not: a request for one is `invalid_scope`).
+    pub serve_tier_words: bool,
     /// The life of an access token and of an ID token, in seconds.
     pub token_ttl: u64,
 }
 
-impl Default for Settings {
-    fn default() -> Settings {
+impl Settings {
+    pub fn new(clients: Vec<Client>) -> Settings {
         Settings {
+            clients,
+            person: Some(Person {
+                sub: "gh_person_1".to_owned(),
+                name: "Test Person".to_owned(),
+            }),
             clock: Clock::system(),
+            serve_tier_words: false,
             token_ttl: 3600,
         }
+    }
+
+    /// Refuses what the fake would otherwise serve wrongly: no client, an empty or repeated id.
+    pub(crate) fn check(&self) -> Result<(), String> {
+        let mut seen = Vec::new();
+        for c in &self.clients {
+            if c.id.is_empty() || seen.contains(&&c.id) {
+                return Err("a client id is empty or used twice".to_owned());
+            }
+            seen.push(&c.id);
+        }
+        if self.clients.is_empty() {
+            return Err("no client is registered".to_owned());
+        }
+        Ok(())
     }
 }
 
@@ -55,7 +120,7 @@ pub enum Fault {
     Down,
     /// Every endpoint answers `500` with an empty body.
     Empty500,
-    /// Every token names another issuer.
+    /// Every token, and the `iss` of an authorization response, names another issuer.
     WrongIssuer,
     /// Every token is for another audience.
     WrongAudience,
@@ -68,13 +133,38 @@ pub enum Fault {
 }
 
 #[derive(Debug)]
+pub(crate) struct Code {
+    pub client_id: String,
+    pub redirect_uri: String,
+    pub challenge: String,
+    pub scope: Vec<String>,
+    pub nonce: Option<String>,
+    pub resource: Option<String>,
+    pub sub: String,
+    pub sid: String,
+    pub made_at: u64,
+}
+
+#[derive(Debug)]
+pub(crate) struct Refresh {
+    pub client_id: String,
+    pub sub: String,
+    pub sid: String,
+    pub scope: Vec<String>,
+    pub resource: Option<String>,
+}
+
+#[derive(Debug)]
 pub(crate) struct Inner {
     pub faults: Vec<Fault>,
     pub delay: Duration,
     pub skew: i64,
     pub published: Vec<Key>,
     pub signer: Key,
+    pub person: Option<Person>,
     pub counter: u64,
+    pub codes: HashMap<String, Code>,
+    pub refresh: HashMap<String, Refresh>,
 }
 
 impl Inner {
@@ -101,6 +191,7 @@ pub(crate) struct Shared {
 
 impl Shared {
     pub fn new(issuer: String, settings: Settings) -> Shared {
+        let person = settings.person.clone();
         Shared {
             issuer,
             settings,
@@ -110,7 +201,10 @@ impl Shared {
                 skew: 0,
                 published: vec![Key::A],
                 signer: Key::A,
+                person,
                 counter: 0,
+                codes: HashMap::new(),
+                refresh: HashMap::new(),
             }),
         }
     }
@@ -119,5 +213,15 @@ impl Shared {
     }
     pub fn now(&self) -> u64 {
         self.settings.clock.now()
+    }
+    pub fn client(&self, id: &str) -> Option<&Client> {
+        self.settings.clients.iter().find(|c| c.id == id)
+    }
+    /// The scope words the provider serves.
+    pub fn serves(&self, word: &str) -> bool {
+        use meldframe_oidc::{SCOPE_CHANGE, SCOPE_DELETE, SCOPE_READ};
+        matches!(word, "openid" | "profile" | "email" | "offline_access")
+            || (self.settings.serve_tier_words
+                && [SCOPE_READ, SCOPE_CHANGE, SCOPE_DELETE].contains(&word))
     }
 }
