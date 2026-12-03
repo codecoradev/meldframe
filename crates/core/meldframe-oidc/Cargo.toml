@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-oidc"
-description = "Offline verification of the JWTs Gatehouse issues and the pure half of the login flow (ADR-0022, slices 5a, 5b and 6): JWKS parsing, RS256 for RSA keys of 2,048 to 4,096 bits, the header rules, the signature, the claims every token carries, PKCE, the pending login and the authorization URL, the ID token, and the agent side: the scope words, risk tiers, resource identifier and access token. No I/O, no clock (the caller says what time it is), no randomness (the caller hands over the bytes), no async runtime."
+description = "Offline verification of the JWTs Gatehouse issues and the pure half of the login flow (ADR-0022, slices 5a, 5b and 6): JWKS parsing, RS256 for RSA keys of 2,048 to 4,096 bits, the header rules, the signature, the claims every token carries, PKCE, the pending login and the authorization URL, the ID token, and the agent side: the scope words, risk tiers, resource identifier, access token, protected resource metadata and challenge. No I/O, no clock (the caller says what time it is), no randomness (the caller hands over the bytes), no async runtime."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

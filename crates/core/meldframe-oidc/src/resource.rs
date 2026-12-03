@@ -9,6 +9,9 @@
 use crate::authorize::plain_address;
 use crate::code::text_of_code;
 
+/// The well-known path of the metadata document at the root of the origin (RFC 9728).
+pub const METADATA_ROOT_PATH: &str = "/.well-known/oauth-protected-resource";
+
 /// A resource identifier: `<public origin>/mcp`, canonical.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Resource(String);
@@ -28,6 +31,27 @@ impl Resource {
     /// The address, as it must appear in `aud`.
     pub fn as_str(&self) -> &str {
         &self.0
+    }
+
+    /// Where the metadata document of this resource is served (RFC 9728 section 3.1): the well-known path put between
+    /// the host and the path of the resource, `<origin>/.well-known/oauth-protected-resource/mcp` for `<origin>/mcp`.
+    pub fn metadata_url(&self) -> String {
+        let origin = self.origin_len();
+        format!("{}{}", &self.0[..origin], self.metadata_path())
+    }
+
+    /// The path of [`Resource::metadata_url`], for a router: `/.well-known/oauth-protected-resource/mcp`. The root
+    /// form, [`METADATA_ROOT_PATH`], is served beside it.
+    pub fn metadata_path(&self) -> String {
+        format!("{METADATA_ROOT_PATH}{}", &self.0[self.origin_len()..])
+    }
+
+    /// The length of `scheme://authority`: the address up to the first `/` after the host.
+    fn origin_len(&self) -> usize {
+        let scheme = self.0.find("://").map_or(0, |i| i + 3);
+        self.0[scheme..]
+            .find('/')
+            .map_or(self.0.len(), |i| scheme + i)
     }
 }
 

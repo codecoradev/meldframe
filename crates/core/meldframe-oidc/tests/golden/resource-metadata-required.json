@@ -1,0 +1,1 @@
+{"authorization_servers":["https://gatehouse.example"],"bearer_methods_supported":["header"],"resource":"https://meldframe.example/mcp","scopes_supported":["offline_access","meldframe:read","meldframe:change","meldframe:delete"]}
