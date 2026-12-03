@@ -69,20 +69,9 @@ fn every_tool_and_code_the_skill_names_exists() {
             );
         }
     }
-    for t in [
-        "whoami",
-        "get_tree",
-        "get_nodes",
-        "get_variables",
-        "apply_commands",
-        "batch_status",
-        "make_variant",
-        "capture",
-        "export_frame",
-        "import_tokens",
-        "import_html",
-    ] {
-        assert!(known.iter().any(|k| k == t), "{t} is a tool");
+    // Every tool of the catalogue is explained, so a new tool with no skill text fails here.
+    assert!(!known.is_empty(), "the catalogue lists tools");
+    for t in &known {
         assert!(
             SKILL.contains(&format!("`{t}`")),
             "the skill explains `{t}`"

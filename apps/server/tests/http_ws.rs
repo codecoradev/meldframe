@@ -108,6 +108,55 @@ async fn a_frame_submits_through_the_same_gate_and_the_op_is_in_the_room() {
     );
 }
 
+/// A frame that deletes a frame is Ask (E2.4) on this transport as on REST and MCP: `approval_required` with the
+/// id of the approval, nothing written, and the same frame sent again after the owner said yes is admitted.
+#[tokio::test]
+async fn a_frame_that_deletes_a_frame_is_answered_approval_required_with_an_approval_id() {
+    let server = Arc::new(SharedServer::new(Server::assemble_with(vec![Box::new(
+        Painter,
+    )])));
+    let addr = serve(server.clone(), config()).await;
+    let mut ws = connect(addr, Some(TOKEN)).await.unwrap();
+    ws.send(frame("1", "paint", vec![add("k1", "a1")]))
+        .await
+        .unwrap();
+    assert_eq!(reply(&mut ws).await["status"], 200);
+    let delete = || {
+        let command = serde_json::json!({"type": "removeNode", "id": "a1"});
+        frame(
+            "2",
+            "paint",
+            vec![serde_json::json!({"key": "k2", "command": command})],
+        )
+    };
+    ws.send(delete()).await.unwrap();
+    let v = reply(&mut ws).await;
+    assert_eq!(
+        (v["id"].as_str(), v["status"].as_u64()),
+        (Some("2"), Some(403)),
+        "{v}"
+    );
+    assert_eq!(v["error"]["code"], "approval_required", "{v}");
+    assert_eq!(v["error"]["retryable"], false, "{v}");
+    let id = v["error"]["approvalId"].as_str().expect("an approval id");
+    let pending = server.pending_approvals("ws_1");
+    assert_eq!(pending.len(), 1);
+    assert_eq!(
+        pending[0].id, id,
+        "the frame names the approval the server opened"
+    );
+    let nodes = || server.with_server(|s| s.with_room("ws_1", "file_a", |r| r.nodes().len()));
+    assert_eq!(nodes(), Some(1), "nothing was deleted while it waits");
+    // The owner says yes; the same frame is then admitted once.
+    let owner = meldframe_host::Principal::new("ws_1", "owner:o");
+    server.decide_approval(&owner, id, true).unwrap();
+    ws.send(delete()).await.unwrap();
+    let v = reply(&mut ws).await;
+    assert_eq!(v["status"], 200, "{v}");
+    assert_eq!(v["accepted"][0]["written"], true);
+    assert_eq!(nodes(), Some(0));
+}
+
 #[tokio::test]
 async fn malformed_frames_get_a_stable_error_and_the_connection_survives() {
     let fake = Fake::ok();
