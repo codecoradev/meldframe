@@ -114,6 +114,10 @@ name = "client_kind"
 required-features = ["mcp"]
 
 [[test]]
+name = "auth_unavailable"
+required-features = ["mcp"]
+
+[[test]]
 name = "routes"
 required-features = ["assets"]
 

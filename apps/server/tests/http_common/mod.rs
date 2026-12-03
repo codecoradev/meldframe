@@ -3,7 +3,9 @@
 
 use axum::{Router, body::Body, http::Request};
 use meldframe_host::{Accepted, Op, Principal};
-use meldframe_http::{Authenticator, Config, DevTokens, Failure, Guard, Rate, Submitter, router};
+use meldframe_http::{
+    AsyncAuthenticator, Config, DevTokens, Failure, Guard, Rate, Submitter, router,
+};
 use meldframe_protocol::Command;
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
@@ -12,7 +14,7 @@ use std::time::Duration;
 pub const TOKEN: &str = "dev-token-alpha-1";
 pub const OTHER: &str = "dev-token-beta-02";
 
-pub fn tokens() -> Arc<dyn Authenticator> {
+pub fn tokens() -> Arc<dyn AsyncAuthenticator> {
     Arc::new(
         DevTokens::parse(&format!("{TOKEN}:ws_1:agent:alpha,{OTHER}:ws_2:agent:beta")).unwrap(),
     )

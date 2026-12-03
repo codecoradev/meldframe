@@ -28,10 +28,11 @@ pub(crate) async fn submit(
     Path((file, tool)): Path<(String, String)>,
     req: Request<Body>,
 ) -> Response {
-    let who = match s
-        .client_ok(&peer(&req))
-        .and_then(|()| s.principal(req.headers()))
-    {
+    let who = match s.client_ok(&peer(&req)) {
+        Ok(()) => s.principal_async(req.headers()).await,
+        Err(refused) => Err(refused),
+    };
+    let who = match who {
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };
