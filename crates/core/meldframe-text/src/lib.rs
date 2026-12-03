@@ -62,8 +62,12 @@
 //! ASCII digits, no sign, no leading zero but the single `0`. Two spellings of one number would be two names for it
 //! (`01` and `1` as a batch number), so every reader of such text calls this one function and maps `None` to its own
 //! error.
+//!
+//! A host name and a port from outside (the public origin, the addresses of the sign-in) have one reader too,
+//! [`dns_name`] and [`port_number`], which refuse every spelling of an IP address.
 
 mod charset;
+mod host;
 mod number;
 mod plain;
 mod sanitize;
@@ -72,6 +76,7 @@ mod shown;
 pub use charset::{
     first_hidden, is_combining_mark, is_control_char, is_hidden_text, mark_run_exceeds,
 };
+pub use host::{dns_name, port_number};
 pub use number::canonical_u32;
 pub use plain::{
     AGENT_PREFIX, PERSON_PREFIX, TextError, actor, file_name, is_agent, key, plain, workspace_name,

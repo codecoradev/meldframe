@@ -10,6 +10,8 @@ publish.workspace = true
 kind = "core"
 
 [dependencies]
+# The one host name and port reader (`meldframe_text::dns_name`, `port_number`), shared with `meldframe-auth`.
+meldframe-text = { path = "../meldframe-text" }
 base64 = { version = "0.22", default-features = false, features = ["alloc"] }
 # Verification with a public key only. The crate carries RUSTSEC-2023-0071 (a timing side channel of private-key
 # operations, "Marvin"): nothing here holds or uses a private key, see `deny.toml`. Pinned without `std` and `pem`.
