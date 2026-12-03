@@ -2,6 +2,7 @@
 
 use canvas_ui_rune::SceneShape;
 use feedback_ui_rune::ToastUi;
+use layers_ui_rune::Follow;
 use meldframe_app::{Action, App, CameraOp, Connection, Effect, Event, LoadError};
 #[cfg(not(target_arch = "wasm32"))]
 use meldframe_net::{Config, ConfigError, Net as NativeNet, Problem};
@@ -73,6 +74,8 @@ pub struct State {
     /// The draft of the text being edited (the field's own state: keystrokes, caret and composition), which follows
     /// `AppState::text_edit` after every dispatch.
     pub(crate) text: TextUi,
+    /// The selection the Layers list has followed: which row it has already been asked to show (`State::follow_layers`).
+    pub(crate) layers: Follow,
     /// The view state of the panels (the text of the fields of the Properties and the Variables panels, the lanes of the Activity
     /// panel), which follows the app layer after every dispatch.
     pub(crate) panels: panels::PanelsUi,
@@ -120,6 +123,7 @@ impl State {
             file: None,
             actor: ACTOR.to_owned(),
             text: TextUi::default(),
+            layers: Follow::default(),
             panels: panels::PanelsUi::default(),
             utc_offset_min: 0,
             batching: false,
@@ -232,6 +236,13 @@ impl State {
     /// a window shows UTC until a host calls this.
     pub fn set_utc_offset_min(&mut self, minutes: i32) {
         self.utc_offset_min = minutes;
+    }
+
+    /// Ask the Layers list to show the row of a node selected somewhere else: it draws the rows in view only, and the toolkit scrolls to a
+    /// row by its key either way. The window calls it from `poll`, which runs after every handler and before the view commits. True never.
+    pub(crate) fn follow_layers(&mut self, tx: &mut rune::Tx) -> bool {
+        self.layers.reveal(&self.app.state().selection, tx);
+        false
     }
 
     /// Whether the platform is a Mac.

@@ -96,6 +96,7 @@ pub(crate) fn spec_with(
         setup: Some(|state: &mut State, wake: rune::Waker| state.start_web(wake)),
         poll: Some(|state: &mut State, t: f64, tx: &mut rune::Tx| {
             let drained = state.drain_web();
+            state.follow_layers(tx);
             state.poll_toast(t, tx) || drained
         }),
         ..spec
@@ -105,6 +106,7 @@ pub(crate) fn spec_with(
         setup: Some(|state: &mut State, wake: meldframe_net::Waker| state.start(wake)),
         poll: Some(|state: &mut State, t: f64, tx: &mut rune::Tx| {
             let drained = state.drain();
+            state.follow_layers(tx);
             state.poll_toast(t, tx) || drained
         }),
         ..spec
