@@ -223,3 +223,4 @@ pub fn time_text(name: &str, written: &str) -> String {
 pub mod access;
 pub mod id;
 pub mod login;
+pub mod logout;

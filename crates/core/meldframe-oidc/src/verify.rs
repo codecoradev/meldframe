@@ -20,15 +20,17 @@ pub const MAX_ACCESS_TOKEN: usize = 4096;
 pub const MAX_ID_TOKEN: usize = 8192;
 const ACCESS_TYP: &[&str] = &["at+jwt", "JWT"];
 const ID_TYP: &[&str] = &["JWT"];
+const LOGOUT_TYP: &[&str] = &["logout+jwt"];
 
 /// What the caller accepts of the token itself: its size and the `typ` of its header.
 ///
-/// A header with no `typ`, and one with `JWT`, is accepted whatever the caller asks for, so a token of one kind (an ID
-/// token, a logout token) is told from another by the claim checks (`aud`, then the `events` and `nonce` of slices 5b
-/// and 6), not by `typ` alone.
+/// A header with no `typ`, and one with `JWT`, is accepted for an access token and an ID token, so a token of one kind is
+/// told from another by the claim checks (`aud`, then the `events` and `nonce` of slices 5b and 6), not by `typ` alone.
+/// A logout token is the exception: its `typ` is required and is `logout+jwt` (ADR-0022).
 #[derive(Debug, Clone)]
 pub struct Accept<'a> {
     typ: &'a [&'a str],
+    typ_required: bool,
     max_len: usize,
 }
 
@@ -37,6 +39,7 @@ impl<'a> Accept<'a> {
     pub fn access_token() -> Self {
         Accept {
             typ: ACCESS_TYP,
+            typ_required: false,
             max_len: MAX_ACCESS_TOKEN,
         }
     }
@@ -45,11 +48,22 @@ impl<'a> Accept<'a> {
     pub fn id_token() -> Self {
         Accept {
             typ: ID_TYP,
+            typ_required: false,
             max_len: MAX_ID_TOKEN,
         }
     }
 
-    /// The `typ` values taken when the header has one (a header with none is taken).
+    /// A logout token: `typ` is there and is `logout+jwt` (an absent `typ`, `JWT` and `at+jwt` are refused), at most
+    /// [`MAX_ID_TOKEN`] bytes.
+    pub fn logout_token() -> Self {
+        Accept {
+            typ: LOGOUT_TYP,
+            typ_required: true,
+            max_len: MAX_ID_TOKEN,
+        }
+    }
+
+    /// The `typ` values taken when the header has one (a header with none is taken, unless the kind requires one).
     pub fn typ(mut self, typ: &'a [&'a str]) -> Self {
         self.typ = typ;
         self
@@ -77,7 +91,7 @@ pub enum VerifyError {
     ForbiddenHeader,
     /// `kid` is missing, not a string, empty or over 256 bytes.
     BadKid,
-    /// `typ` is present and not one the caller expects.
+    /// `typ` is present and not one the caller expects, or is missing where the kind of token requires one.
     BadTyp,
     /// The key set has no such `kid`: the one refusal for which a caller may fetch the set again.
     UnknownKid,
@@ -152,7 +166,7 @@ pub fn verify_signature(
     if !token.is_ascii() || head.is_empty() || body.is_empty() || sig.is_empty() {
         return Err(VerifyError::Malformed);
     }
-    let kid = header::read(&decode(head)?, accept.typ)?;
+    let kid = header::read(&decode(head)?, accept.typ, accept.typ_required)?;
     let key = match jwks.get(&kid) {
         Lookup::Found(key) => key,
         Lookup::Refused => return Err(VerifyError::KeyRefused),
