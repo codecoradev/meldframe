@@ -1,4 +1,4 @@
-//! The window's root view and its app spec: the bar with Move, Undo and the connection state over the canvas, and the hooks Rune runs.
+//! The window's bar root and the app spec of every root: the bar with Move, Undo and the connection state over the canvas, and the hooks Rune runs.
 
 use meldframe_app::{Action, Connection, Direction};
 use meldframe_ui_rune::bound::{self, Colour, space};
@@ -77,17 +77,19 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
 /// `poll` (run on every frame and on every wake) hands what the network brought to the app layer. The hooks run on every
 /// host (the web runtime calls them like a window does), so one spec covers the desktop and the browser.
 pub fn spec(init: fn() -> State) -> AppSpec<State> {
-    spec_with(init, view)
+    spec_with(init, view, WINDOW_SIZE)
 }
 
-/// [`spec`] for another root view: the hooks are the same, so the root is the one thing that differs (`editor::Root`).
+/// [`spec`] for another root view and the size the window opens at: the hooks are the same, so the root is the one thing that differs
+/// (`editor::Root`).
 pub(crate) fn spec_with(
     init: fn() -> State,
     root: fn(&State, &mut Cx<State>) -> El,
+    size: (f32, f32),
 ) -> AppSpec<State> {
     let spec = AppSpec {
         on_key: Some(keys::on_key),
-        ..AppSpec::new("Meldframe", WINDOW_SIZE, init, root)
+        ..AppSpec::new("Meldframe", size, init, root)
     };
     #[cfg(target_arch = "wasm32")]
     let spec = AppSpec {

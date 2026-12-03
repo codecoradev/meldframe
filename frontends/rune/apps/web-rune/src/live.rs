@@ -9,7 +9,7 @@
 #[cfg(target_arch = "wasm32")]
 use crate::web;
 #[cfg(target_arch = "wasm32")]
-use meldframe_desktop::{State, spec};
+use meldframe_desktop::{State, entry_spec};
 #[cfg(target_arch = "wasm32")]
 use meldframe_net_web::WebConfig;
 #[cfg(target_arch = "wasm32")]
@@ -100,7 +100,7 @@ fn percent_decode(raw: &str) -> String {
 /// scene-only build and its smoke). Fails, with the reason, when the page has no `http://` origin.
 #[cfg(target_arch = "wasm32")]
 #[wasm_bindgen]
-pub fn open_live() -> Result<(), JsError> {
+pub fn open_live(bar: bool) -> Result<(), JsError> {
     let query = web_sys::window()
         .and_then(|w| w.location().search().ok())
         .unwrap_or_default();
@@ -109,7 +109,7 @@ pub fn open_live() -> Result<(), JsError> {
     // A file pasted or dropped on the page goes to the server of the page's own origin.
     crate::intake::install(config.clone());
     START.with(|s| *s.borrow_mut() = Some(State::connect_web(config)));
-    App::new(spec(init))
+    App::new(entry_spec(bar, init))
         .on_frame_drawn(publish)
         .try_run()
         .map_err(|e| JsError::new(&format!("{e:?}")))
