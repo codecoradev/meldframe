@@ -1,0 +1,8 @@
+<!-- A fixture, not source: it breaks the rule of html-sinks-lib.mjs on purpose, so that the test can show the rule fails. -->
+<script lang="ts">
+  let { note }: { note: string } = $props();
+</script>
+
+<p>{note}</p>
+<div class="note">{@html note}</div>
+<div class="spaced">{ @html note }</div>

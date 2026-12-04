@@ -1,0 +1,27 @@
+[package]
+name = "meldframe-http-web"
+description = "Serves the built web editor (apps/web/dist) from the API origin with a Content-Security-Policy and the other response headers on every response (ADR-0022, slice 13b)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "bin"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+futures-util = { version = "0.3", default-features = false }
+# The one set of hidden characters (controls and the invisible and direction marks): a name with one is refused.
+meldframe-text = { path = "../../core/meldframe-text" }
+tokio = { version = "1", features = ["fs", "io-util", "rt"] }
+
+# What the tests and the example (`serve`, which the browser check starts) use: a real listener, a raw client over a TCP
+# stream (a client library would normalise the paths that the tests send on purpose), and `tower` for `oneshot`.
+# Dev-dependencies do not ship and do not count for the layering (decision 44).
+[dev-dependencies]
+tokio = { version = "1", features = ["fs", "io-util", "rt-multi-thread", "net", "macros", "time"] }
+tower = { version = "0.5", features = ["util"] }
+
+[lints]
+workspace = true

@@ -135,6 +135,8 @@ Status, 4 Dec 2026, ADR-0022 slice 7b (no box is ticked): `meldframe-identity` n
 - [ ] Sessions are revocable; logout ends the WebSocket.
 - [ ] Development tokens are disabled in release builds. (Partly: a release build refuses to start with dev tokens unless `MELDFRAME_ALLOW_DEV_TOKENS=1`, `check_dev_tokens_allowed`; open until Gatehouse replaces them and the override goes.)
 
+Status note, 4 Dec 2026, ADR-0022 slice 13b (no box is ticked): the crate `meldframe-http-web` serves `apps/web/dist` with the Content-Security-Policy, `nosniff`, `Referrer-Policy` and, on https, HSTS on every answer it makes, and refuses every path that leaves the directory (a corpus, symlinks and a sibling with the same prefix are tested against a real listener). The starting policy was checked against the real build in Chromium and needed no relaxation, only `pixi.js/unsafe-eval` in the canvas and the theme script moved to a file; the browser check (`packages/web-e2e/scripts/csp-e2e.mjs`, by hand) has 113 checks that pass, eighteen attempts that the policy must stop, and a negative phase that shows it can fail. A lint test forbids `{@html` and the other ways to turn a string into markup in every front-end package. Not done: the crate is not wired into `apps/server` (slice 13a), and Firefox, Safari, TLS and a reverse proxy are untried. AGENTS.md and the Built note of slice 13b have the detail.
+
 ### E2.2 MCP OAuth through Gatehouse (M)
 First platform slice (risk R9).
 Until it lands, `docs/quickstart-agent.md` connects an agent to a local server with a development token.
