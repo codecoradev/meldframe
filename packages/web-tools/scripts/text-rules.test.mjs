@@ -70,7 +70,7 @@ describe('isProductSource', () => {
     expect(isProductSource('packages/web-activity/src/view.test.ts')).toBe(false);
     expect(isProductSource('packages/web-panels/scripts/activity-e2e.mjs')).toBe(false);
     expect(isProductSource('packages/web-tools/scripts/text-rules-lib.mjs')).toBe(false);
-    expect(isProductSource('packages/web-tools/src/proxy-guard.ts')).toBe(false);
+    expect(isProductSource('packages/web-dev/src/proxy-guard.ts')).toBe(false);
   });
 });
 
