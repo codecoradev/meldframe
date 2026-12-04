@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-auth"
-description = "Who is calling (E2.1, E2.2, ADR-0022): the asynchronous authentication seam, the credential and the identity it answers with, the development-token adapter, and the pure rules for reading a session cookie and judging an Origin. No I/O, no clock, no async runtime."
+description = "Who is calling (E2.1, E2.2, ADR-0022): the asynchronous authentication seam, the credential and the identity it answers with, the development-token adapter, the pure rules for reading a session cookie and judging an Origin, and the cookie authenticator over a session lookup with its revocation bus. No I/O, no clock of its own, no async runtime."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,7 +10,7 @@ publish.workspace = true
 kind = "core"
 
 [dependencies]
-meldframe-principal = { path = "../meldframe-principal" }
+meldframe-principal = { path = "../meldframe-principal", features = ["mint"] }
 meldframe-text = { path = "../meldframe-text" }
 
 # See meldframe-text/Cargo.toml: the tests run under WASM through wasm-bindgen-test (`just wasm-test`); each test

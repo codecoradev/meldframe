@@ -193,6 +193,14 @@ _Avoid_: Permission, rule
 The owner's answer to a call whose policy is Ask: it is pending, then approved, denied or expired, and an approved one admits the same call once. It is not a Review, which looks at changes after they were applied.
 _Avoid_: Permission, sign-off
 
+**Sign-in session**:
+What a person's cookie names after they signed in: a row with a creation time and a last-used time that ends when it has been idle for 8 hours or is 24 hours old (working defaults, the owner's to change), or when it is revoked. It is not a **Lane**, a **Run** or a **Room**, which the _Avoid_ words of those entries keep "session" out of; where the two could meet, say "sign-in session". A sign-in session is a person's, never an agent's.
+_Avoid_: Login session
+
+**Revocation bus**:
+The in-memory hint that tells open sockets a **Sign-in session** ended: a counter and a short window of the names revoked last. A socket reads the counter, and the answer of the authenticator ("is this session still current") decides, so no rule depends on a message having arrived.
+_Avoid_: Event bus, pub-sub
+
 **Durable event**:
 A live message that is an accepted change, numbered and replayable after a reconnect.
 _Avoid_: Persistent message
