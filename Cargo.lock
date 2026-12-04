@@ -1312,6 +1312,7 @@ dependencies = [
  "meldframe-oidc",
  "rsa",
  "serde_json",
+ "serde_urlencoded",
  "tokio",
 ]
 

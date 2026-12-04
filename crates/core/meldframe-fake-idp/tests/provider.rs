@@ -34,20 +34,33 @@ async fn it_listens_on_loopback_and_calls_out_nowhere_else() {
 }
 
 #[tokio::test]
-async fn discovery_names_the_issuer_and_the_key_set() {
+async fn discovery_names_the_issuer_and_its_endpoints() {
     let idp = start().await;
     let reply = get(&idp, "/.well-known/openid-configuration").await;
     assert_eq!(reply.status, 200);
     assert_eq!(reply.header("cache-control"), Some("no-store"));
     let doc = reply.json();
     assert_eq!(doc["issuer"], idp.issuer());
-    assert_eq!(doc["jwks_uri"], idp.url("/jwks.json"));
+    for (name, path) in [
+        ("authorization_endpoint", "/authorize"),
+        ("token_endpoint", "/token"),
+        ("jwks_uri", "/jwks.json"),
+    ] {
+        assert_eq!(doc[name], idp.url(path), "{name}");
+    }
+    assert_eq!(
+        doc["code_challenge_methods_supported"],
+        serde_json::json!(["S256"])
+    );
     assert_eq!(
         doc["id_token_signing_alg_values_supported"],
         serde_json::json!(["RS256"])
     );
-    // Nothing is promised that is not served: a path the fake has no endpoint for is a 404.
-    assert_eq!(get(&idp, "/authorize").await.status, 404);
+    assert_eq!(doc["authorization_response_iss_parameter_supported"], true);
+    assert!(
+        !doc["scopes_supported"].to_string().contains("meldframe:"),
+        "tier words are off until they are served"
+    );
 }
 
 #[tokio::test]

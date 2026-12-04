@@ -1,6 +1,7 @@
-//! A stand-in for the identity provider (Gatehouse) for tests and development (ADR-0022, slice 9a): discovery, a key
-//! set that rotates, the tokens a provider signs and a switch for each failure. The authorization endpoints come in the
-//! next slices.
+//! A stand-in for the identity provider (Gatehouse) for tests and development (ADR-0022, slice 9b): discovery, a key
+//! set that rotates, `/authorize` (it signs a scripted person in), `/token` (the code grant with PKCE S256 and the
+//! refresh grant) and a switch for each failure. End-session, back-channel delivery and the revoke endpoint come in
+//! the next part.
 //!
 //! [`FakeIdp::start`] listens on `127.0.0.1` and nowhere else, on a port the system picks; the address is not a setting.
 //! It signs with two fixed test keys that secure nothing ([`Key`]), which are the fixtures of `meldframe-oidc`. It is a
@@ -10,11 +11,14 @@
 //! [`Fault`] makes a verifier refuse what it writes, for the rule it is meant to break.
 //!
 //! What it models is what the ADR assumes of Gatehouse and could not confirm, so each choice is the fake's and not
-//! evidence of what Gatehouse does (M2 S0 confirms them against a running instance): an access token is a JWT with
-//! `typ` `at+jwt` and the claims `sub`, `client_id`, `sid`, `scope` and `jti`, an ID token has `typ` `JWT`, and the key
-//! set is served with `Cache-Control: public, max-age=3600`.
+//! evidence of what Gatehouse does (M2 S0 confirms them against a running instance): a client that sends `resource`
+//! gets a JWT access token for that resource and one that does not gets an opaque token; an authorization response
+//! carries `iss`; a request without `openid` is served; a refresh token is used once and replaced; an access token has
+//! `typ` `at+jwt` and the claims `sub`, `client_id`, `sid`, `scope` and `jti`, an ID token has `typ` `JWT`; the key set
+//! is served with `Cache-Control: public, max-age=3600`.
 
 mod client;
+mod flow;
 mod keys;
 mod routes;
 mod state;
@@ -22,7 +26,7 @@ mod tokens;
 
 pub use client::{ClientError, MAX_REPLY, Reply, request};
 pub use keys::Key;
-pub use state::{Clock, Fault, Settings};
+pub use state::{Client, Clock, Fault, Person, Settings};
 
 use axum::serve::Listener;
 use state::Shared;
@@ -44,8 +48,11 @@ pub struct FakeIdp {
 }
 
 impl FakeIdp {
-    /// Starts the fake on loopback, or says why the port could not be had.
+    /// Starts the fake on loopback, or says why the settings are no good or the port could not be had.
     pub async fn start(settings: Settings) -> std::io::Result<FakeIdp> {
+        settings
+            .check()
+            .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidInput, e))?;
         let listener = TcpListener::bind(("127.0.0.1", 0)).await?;
         let addr = listener.local_addr()?;
         let shared = Arc::new(Shared::new(format!("http://{addr}"), settings));
@@ -163,7 +170,7 @@ impl AsyncWrite for DownIo {
     }
 }
 
-/// Changes what a running fake does: the switches, the clock skew, the delay and the keys.
+/// Changes what a running fake does: the switches, the clock skew, the delay, the keys and the person.
 #[derive(Debug, Clone)]
 pub struct Control(Arc<Shared>);
 
@@ -177,8 +184,8 @@ impl Control {
         }
     }
 
-    /// Everything back to the start: no switch, no delay, no skew, key `A` alone. What the fake has issued or recorded
-    /// since stays.
+    /// Everything back to the start: no switch, no delay, no skew, key `A` alone, and the person of the settings. What
+    /// the fake has issued or recorded since stays.
     pub fn reset(&self) {
         let mut g = self.0.lock();
         g.faults.clear();
@@ -186,6 +193,7 @@ impl Control {
         g.skew = 0;
         g.published = vec![Key::A];
         g.signer = Key::A;
+        g.person = self.0.settings.person.clone();
     }
 
     /// Every endpoint waits `delay` before it answers (zero: no wait).
@@ -207,6 +215,11 @@ impl Control {
     /// no one can verify.
     pub fn sign_with(&self, key: Key) {
         self.0.lock().signer = key;
+    }
+
+    /// The person `/authorize` signs in, or `None` when the person cancels.
+    pub fn person(&self, person: Option<Person>) {
+        self.0.lock().person = person;
     }
 
     /// The clock of the settings, to move it.
