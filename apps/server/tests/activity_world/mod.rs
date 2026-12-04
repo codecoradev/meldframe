@@ -218,12 +218,14 @@ pub const ODD: [(&str, &str); 5] = [
     ("odd-token-agentx-001", "agent:x"),
 ];
 
-/// As [`start_with`]; `review` is `Some((reviewers, policy))` to serve the review setter with them.
+/// As [`start_with`]; `review` is `Some((persons, policy))` to serve the review setter with the registry's `policy`
+/// for it, and to make the tokens of the actors in `persons` people (a development token is an agent otherwise): the
+/// setter lets a person in and never an agent.
 pub async fn start_review(
     keep_notes: bool,
     deny_applied: bool,
     batches: Option<Option<Policy>>,
-    review: Option<(meldframe_http::activity::Reviewers, Option<Policy>)>,
+    review: Option<(meldframe_http::DevPersons, Option<Policy>)>,
 ) -> World {
     let server = Arc::new(SharedServer::new(Server::assemble()));
     let slow = Arc::new(Slow {
@@ -242,7 +244,11 @@ pub async fn start_review(
     let odd: String = ODD.iter().map(|(t, a)| format!(",{t}:ws_1:{a}")).collect();
     let spec =
         format!("{AGENT}:ws_1:agent:alpha,{PERSON}:ws_1:user:bea,{OTHER}:ws_2:agent:gamma{odd}");
-    let tokens = Arc::new(DevTokens::parse(&spec).unwrap());
+    let mut tokens = DevTokens::parse(&spec).unwrap();
+    if let Some((persons, _)) = &review {
+        tokens = tokens.with_persons(persons);
+    }
+    let tokens = Arc::new(tokens);
     let cfg = Config {
         timeout: Duration::from_millis(400),
         body_timeout: Duration::from_millis(300),
@@ -254,11 +260,11 @@ pub async fn start_review(
         let live = server.clone();
         let publish: Publish = Arc::new(move |w, f, m| live.publish_with_headroom(w, f, m));
         let mut activity = Activity::with_live(store.clone(), reader.clone(), Some(publish));
-        if let Some((who, policy)) = review {
-            activity = activity.with_review(
-                who,
-                meldframe_http::check_of(meldframe_module::RiskTier::Change, policy),
-            );
+        if let Some((_, policy)) = review {
+            activity = activity.with_review(meldframe_http::check_of(
+                meldframe_module::RiskTier::Change,
+                policy,
+            ));
         }
         assert!(state.batches.set(activity.sink()).is_ok());
         app = app.merge(activity.routes(state.clone()));

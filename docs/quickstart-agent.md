@@ -22,7 +22,7 @@ cp .env.example .env
 just dev
 ```
 
-`just dev` starts Postgres, loads the seed (workspace `ws_dev`, file `file_dev`), creates a token on the first run, saves it to `.dev-token` (git-ignored) and prints it once, then runs the server on `http://127.0.0.1:8080`. The token's actor is `agent:dev`, the actor of the editor that `just web` opens. If you give the same token to an agent, the agent works as `agent:dev` too, and because `just dev` lists that actor in `MELDFRAME_REVIEWERS`, the agent could accept its own batches in the Activity panel. That is fine for a first look. For the review checks of the M1 demonstration use option B.
+`just dev` starts Postgres, loads the seed (workspace `ws_dev`, file `file_dev`), creates a token on the first run, saves it to `.dev-token` (git-ignored) and prints it once, then runs the server on `http://127.0.0.1:8080`. The token's actor is `agent:dev`, the actor of the editor that `just web` opens. `just dev` lists that actor in `MELDFRAME_REVIEWERS`, which makes the token a person, so the editor may accept batches and make checkpoints. If you give the same token to an agent, the agent is that person: it works as `agent:dev` and could accept its own batches in the Activity panel. That is fine for a first look. For the review checks of the M1 demonstration use option B.
 
 ### Option B: the server by hand, in memory, one token for you and one for the agent
 
@@ -49,7 +49,7 @@ What the three variables do (all read in `apps/server/src/main.rs`):
 
 - `MELDFRAME_LISTEN`: the address to serve on. Unset, the binary prints its registry and exits without serving. `just dev` defaults it to `127.0.0.1:8080`; by hand there is no default, so set it.
 - `MELDFRAME_DEV_TOKENS`: comma-separated `token:workspace:actor` entries. A token is 16 bytes or more, an actor may hold a colon (`agent:claude`), and a token listed twice or an entry with an empty part stops the server at start. Unset, the server does not start. Both tokens above are in workspace `ws_dev`, so the editor and the agent see the same files.
-- `MELDFRAME_REVIEWERS`: the actors that may accept or flag a batch. List only the editor's actor, so that the agent cannot review its own work.
+- `MELDFRAME_REVIEWERS`: the development actors that are people. A token whose actor is listed is a person, who may accept or flag a batch and make a checkpoint; every other token is an agent, whatever its actor is called, and may do neither. List only the editor's actor, so that the agent's token is an agent and cannot review its own work.
 
 ## 2. Give the agent the endpoint and the token
 

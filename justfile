@@ -16,7 +16,7 @@ dev:
     bash scripts/dev.sh
 
 # Start the server against an already running dev database (reads .env; no seed, no token handling). Needs
-# MELDFRAME_DEV_TOKENS; set MELDFRAME_REVIEWERS (actors, comma separated) for anyone to be allowed to review a batch.
+# MELDFRAME_DEV_TOKENS; set MELDFRAME_REVIEWERS (actors, comma separated) to make those tokens people, who may review a batch.
 dev-server:
     @set -a; [ -f .env ] && . ./.env; set +a; cargo run -p meldframe-server
 
@@ -163,5 +163,6 @@ check:
     bash scripts/pg-start-test.sh
     bash scripts/mutation-check-portable-test.sh
     bash scripts/connect-claude-test.sh
-    @for f in scripts/pg-start.sh scripts/pg-start-test.sh scripts/portable-shell-test.sh scripts/mutation-check-portable-test.sh tools/mutation-check-sync.sh scripts/dev-seed.sh scripts/dev.sh tools/dev-smoke.sh tools/connect-claude.sh scripts/connect-claude-test.sh; do bash -n "$f" || exit 1; done && echo "check (scripts): syntax ok"
+    bash scripts/dev-env-test.sh
+    @for f in scripts/pg-start.sh scripts/pg-start-test.sh scripts/portable-shell-test.sh scripts/mutation-check-portable-test.sh tools/mutation-check-sync.sh scripts/dev-seed.sh scripts/dev.sh scripts/dev-env.sh scripts/dev-env-test.sh tools/dev-smoke.sh tools/connect-claude.sh scripts/connect-claude-test.sh; do bash -n "$f" || exit 1; done && echo "check (scripts): syntax ok"
     @echo "left to CI and the nightly: 'just wasm-test', 'cargo xtask licences --check', 'bash tools/check-migrations.sh' (after 'just dev-db')"

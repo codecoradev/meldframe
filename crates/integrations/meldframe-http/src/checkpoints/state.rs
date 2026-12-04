@@ -6,7 +6,7 @@
 //! the principal's budget before the snapshot is read, a hit one. The answer at a `(workspace, file, seq)` never changes,
 //! so its text is cached under an entry bound and a byte bound.
 //!
-//! **A person's read**, under the gate of the create route (a listed actor and an `Auto` policy for `checkpoint_state`):
+//! **A person's read**, under the gate of the create route (a person and an `Auto` policy for `checkpoint_state`):
 //! the state is the whole past of a file, deleted content included. The call is in the call log with its outcome code.
 
 use super::routes::{BAD_FILE, Routed};

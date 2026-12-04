@@ -1,7 +1,8 @@
 //! ADR-0022, slice 15a: every tool route reads the principal. The whole server as `main.rs` wires it, on a real socket,
 //! asked by a person and by agents with different caps, over a real MCP client and over REST: a tool of a tier is let
-//! through for a caller whose credential holds the tier and refused with `forbidden` for one whose does not, whoever
-//! is listed as a reviewer or a person who may make a checkpoint. A read-only list keeps its rule.
+//! through for a caller whose credential holds the tier and refused with `forbidden` for one whose does not. The review
+//! setter and the checkpoint routes ask for a person as well (slice 14: the kind of the principal), so an agent with every
+//! tier is refused on them. A read-only list keeps its rule.
 
 mod mcp_common;
 mod principal_world;
@@ -265,7 +266,7 @@ async fn the_rest_routes_read_the_principal_too() {
     seed(&h).await;
     let (status, made) = rest(
         &h,
-        &ALL,
+        &BEA,
         "POST",
         "/v1/files/f/checkpoints",
         Some(json!({"key": "k-first", "kind": "manual", "label": "first"})),
@@ -277,8 +278,10 @@ async fn the_rest_routes_read_the_principal_too() {
     for who in EVERYONE {
         let change = who.holds(RiskTier::Change);
         let read = who.holds(RiskTier::Read);
-        // The create reads the head of the file first, so it needs the Read tier as well as the Change tier.
-        let create = change && read;
+        // The create reads the head of the file first, so it needs the Read tier as well as the Change tier, and a
+        // person: an agent never makes a checkpoint, and never sets a review state, whatever tiers it holds.
+        let person = who.is_person();
+        let create = person && change && read;
         let cases: [Case; 4] = [
             (
                 "asset upload",
@@ -292,7 +295,7 @@ async fn the_rest_routes_read_the_principal_too() {
                 "PUT /v1/files/f/batches/1/review".into(),
                 Some(br#"{"state":"accepted"}"#.to_vec()),
                 "application/json",
-                change,
+                person && change,
             ),
             (
                 "checkpoint create",
@@ -312,7 +315,7 @@ async fn the_rest_routes_read_the_principal_too() {
                 format!("GET /v1/files/f/checkpoints/{n}/state"),
                 None,
                 "application/json",
-                read,
+                person && read,
             ),
         ];
         for (name, line, body, ct, allowed) in cases {
@@ -345,10 +348,16 @@ async fn the_lists_stay_open_and_say_what_the_caller_may_do_by_the_rule_that_ref
         let change = who.holds(RiskTier::Change);
         let (s, list) = rest(&h, who, "GET", "/v1/files/f/batches", None).await;
         assert_eq!(s, 200, "{} {list}", who.name);
-        assert_eq!(list["canReview"], change, "{} canReview {list}", who.name);
+        let person = who.is_person();
+        assert_eq!(
+            list["canReview"],
+            person && change,
+            "{} canReview {list}",
+            who.name
+        );
         let (s, list) = rest(&h, who, "GET", "/v1/files/f/checkpoints", None).await;
         assert_eq!(s, 200, "{} {list}", who.name);
-        let create = change && who.holds(RiskTier::Read);
+        let create = person && change && who.holds(RiskTier::Read);
         assert_eq!(list["canCreate"], create, "{} canCreate {list}", who.name);
     }
 }

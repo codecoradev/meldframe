@@ -99,18 +99,48 @@ async fn only_a_listed_actor_under_an_open_policy_may_make_a_row_and_anyone_of_t
     assert_eq!((status, list["canCreate"].clone()), (200, false.into()));
     assert!(get(&w, None, PATH).await.0 == 401);
     assert_eq!(post(&w, None, PATH, &body(json!({}))).await.0, 401);
-    // Listed, and the registry's policy for the call decides too: a denied or an unknown policy is forbidden.
-    for policy in [Some(Policy::Deny), Some(Policy::Ask), None] {
+    // A person, and the registry's policy for the call decides too: a denied or an unknown policy is forbidden. (`Ask`
+    // is read as `Auto` for a person, ADR-0022 slice 15a, so it denies nothing.)
+    for policy in [Some(Policy::Deny), None] {
         let w = start_gate(&["user:bea"], policy).await;
         write(&w, 1).await;
         let r = make(&w, json!({})).await;
         assert_eq!((r.0, code(&r)), (403, "forbidden"), "{policy:?}");
         assert_eq!(get(&w, Some(BEA), PATH).await.1["canCreate"], false);
     }
-    // An empty list is nobody.
+    // A person is not asked about their own call.
+    let w = start_gate(&["user:bea"], Some(Policy::Ask)).await;
+    write(&w, 1).await;
+    assert_eq!(make(&w, json!({})).await.0, 200);
+    // No person among the tokens is nobody.
     let w = start_gate(&[], Some(Policy::Auto)).await;
     write(&w, 1).await;
     assert_eq!(make(&w, json!({})).await.0, 403);
+}
+
+/// A development token is a person when the configuration says so, and then it may make a checkpoint and read the file
+/// at one, whatever its actor is called; the same token is an agent, and refused, when the configuration does not.
+#[tokio::test]
+async fn a_dev_token_makes_a_checkpoint_only_when_the_configuration_makes_it_a_person() {
+    // `agent:alpha`: an agent by its name and by default.
+    let w = start_gate(&[], Some(Policy::Auto)).await;
+    write(&w, 1).await;
+    let r = post(&w, Some(AGENT), PATH, &body(json!({}))).await;
+    assert_eq!((r.0, code(&r)), (403, "forbidden"));
+    // Listed, it is a person: the same token, the same request.
+    let w = start_gate(&["agent:alpha"], Some(Policy::Auto)).await;
+    write(&w, 1).await;
+    let (status, list) = get(&w, Some(AGENT), PATH).await;
+    assert_eq!((status, list["canCreate"].clone()), (200, true.into()));
+    let r = post(&w, Some(AGENT), PATH, &body(json!({}))).await;
+    assert_eq!(r.0, 200, "{}", r.1);
+    // The list names the actor exactly: `user:bea` is an agent here.
+    assert_eq!(
+        post(&w, Some(BEA), PATH, &body(json!({"key": "k2"})))
+            .await
+            .0,
+        403
+    );
 }
 
 #[tokio::test]

@@ -1205,6 +1205,7 @@ dependencies = [
 name = "meldframe-auth"
 version = "0.0.0"
 dependencies = [
+ "meldframe-module",
  "meldframe-principal",
  "meldframe-text",
  "wasm-bindgen-test",

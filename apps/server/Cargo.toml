@@ -42,8 +42,9 @@ activity = ["mcp", "dep:activity-store", "meldframe-http/activity"]
 
 # Checkpoints kept by the server (E5.3, ADR-0023): a run start taken when an agent's write starts a run, in memory or in
 # Postgres with the files, the list and create routes and the live frame. Left out, there is no run sink, no route and
-# no registry entry. The sink reads through the MCP reader, so it needs `mcp`, and the people who may make a checkpoint
-# are the reviewers of the activity module, so it needs `activity`.
+# no registry entry. The sink reads through the MCP reader, so it needs `mcp`. It stays tied to `activity` (the people who
+# may make a checkpoint were the reviewers of the activity module until ADR-0022, slice 14; they are people by kind now,
+# and the tie is kept so that no feature set changes in that slice).
 checkpoints = ["mcp", "activity", "dep:checkpoint-store", "meldframe-http/checkpoints"]
 
 [dependencies]
@@ -255,8 +256,16 @@ name = "setter"
 required-features = ["activity"]
 
 [[test]]
-name = "reviewers"
-required-features = ["activity"]
+name = "reviewer_kind"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+[[test]]
+name = "reviewer_binary"
+required-features = ["activity", "checkpoints"]
+
+[[test]]
+name = "dev_script"
+required-features = ["activity", "checkpoints"]
 
 [[test]]
 name = "get_batches"

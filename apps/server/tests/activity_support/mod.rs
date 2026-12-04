@@ -4,7 +4,7 @@
 #[path = "../activity_world/mod.rs"]
 pub mod world;
 pub use meldframe_host::Principal;
-use meldframe_http::activity::Reviewers;
+use meldframe_http::DevPersons;
 use meldframe_http::live::LiveSource;
 use meldframe_protocol::ServerMsg;
 use meldframe_server::{Frame, StreamId};
@@ -20,10 +20,10 @@ pub const PERSON_X: &str = ODD[3].0;
 pub const AGENT_X: &str = ODD[4].0; // agent:x
 pub const EVERYONE: [&str; 8] = [AGENT, BEA, OTHER, CLAUDE, BIG_AGENT, BOT, PERSON_X, AGENT_X];
 
-/// A server whose reviewers are `spec` and whose registry policy for the setter is `policy`, with batch 1 of
-/// `agent:alpha` in file `f` of ws_1.
+/// A server whose people are the dev tokens of the actors in `spec` (the others are agents) and whose registry policy
+/// for the setter is `policy`, with batch 1 of `agent:alpha` in file `f` of ws_1.
 pub async fn served(spec: &str, policy: Option<Policy>) -> World {
-    let who = Reviewers::parse(spec).unwrap();
+    let who = DevPersons::parse(spec).unwrap();
     let w = start_review(true, false, Some(Some(Policy::Auto)), Some((who, policy))).await;
     let c = connect(&w.h, AGENT).await;
     let args = apply("f", "k1", vec![frame("a", "A")], json!({"note": "n"}));

@@ -190,7 +190,8 @@ pub async fn start() -> World {
     start_gate(&["user:bea"], Some(Policy::Auto)).await
 }
 
-/// As [`start`], with the actors that may make a checkpoint and the registry's policy for `checkpoint_create`.
+/// As [`start`], with the actors whose tokens are people (the only callers that may make a checkpoint, ADR-0022 slice 14)
+/// and the registry's policy for `checkpoint_create`.
 pub async fn start_gate(may: &[&str], policy: Option<Policy>) -> World {
     let spec = Spec {
         may: may.iter().map(|a| (*a).to_owned()).collect(),
@@ -201,7 +202,8 @@ pub async fn start_gate(may: &[&str], policy: Option<Policy>) -> World {
     build(server, Arc::new(Shaky::default()), T0, spec).await
 }
 
-/// What a world is built with: who may make or read, the registry's policy for each call, the state bounds and budget.
+/// What a world is built with: the actors whose tokens are people (who may make or read), the registry's policy for each
+/// call, the state bounds and budget.
 #[derive(Clone)]
 pub struct Spec {
     pub may: Vec<String>,
@@ -260,7 +262,9 @@ async fn build(server: Arc<SharedServer>, store: Arc<Shaky>, now: u64, spec: Spe
     let accounts = format!(
         "{AGENT}:ws_1:agent:alpha,{PERSON}:ws_1:user:bea,{OTHER}:ws_2:agent:gamma,{DELTA}:ws_1:agent:delta"
     );
-    let tokens = Arc::new(DevTokens::parse(&accounts).unwrap());
+    // Which tokens are people is the development adapter's: the actors of `spec.may` (`MELDFRAME_REVIEWERS` in a server).
+    let persons = meldframe_http::DevPersons::parse(&spec.may.join(",")).unwrap();
+    let tokens = Arc::new(DevTokens::parse(&accounts).unwrap().with_persons(&persons));
     let cfg = Config {
         timeout: spec.timeout,
         per_principal: spec.per_principal.unwrap_or(config().per_principal),
@@ -275,8 +279,6 @@ async fn build(server: Arc<SharedServer>, store: Arc<Shaky>, now: u64, spec: Spe
         .with_clock(Arc::new(move || seen.load(Ordering::SeqCst)));
     let live = server.clone();
     let publish: Publish = Arc::new(move |w, f, m| live.publish_with_headroom(w, f, m));
-    let listed = spec.may;
-    let may = Arc::new(move |actor: &str| listed.iter().any(|a| a == actor));
     let past = Arc::new(CountPast {
         fault: Mutex::new(None),
         inner: server.clone(),
@@ -285,7 +287,6 @@ async fn build(server: Arc<SharedServer>, store: Arc<Shaky>, now: u64, spec: Spe
         afters: Mutex::new(Vec::new()),
     });
     let gate = Gate {
-        may,
         policy: meldframe_http::check_of(meldframe_module::RiskTier::Change, spec.policy),
         state_policy: meldframe_http::check_of(meldframe_module::RiskTier::Read, spec.state_policy),
         publish,

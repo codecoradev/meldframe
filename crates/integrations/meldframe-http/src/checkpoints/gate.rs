@@ -10,17 +10,12 @@ use std::sync::Arc;
 /// how many streams took it. The server's `SharedServer::publish_with_headroom` is the one.
 pub type Publish = Arc<dyn Fn(&Principal, &str, ServerMsg) -> usize + Send + Sync>;
 
-/// Whether an actor may make a checkpoint: until a principal has a kind, the listed reviewers of ADR-0021 (the binary
-/// builds the closure from `MELDFRAME_REVIEWERS`, so this crate does not depend on the activity one).
-pub type May = Arc<dyn Fn(&str) -> bool + Send + Sync>;
-
-/// What the server hands the routes: who may make a row or read a file at one, the checks of [`CREATE_TOOL`] (a Change)
-/// and of [`STATE_TOOL`] (a Read) (each call is made only under `Auto`, asked with the caller's principal on every call,
-/// so a caller whose cap lacks the tier is refused even when listed), the publisher of the frame and the reader of the
-/// log the state route replays.
+/// What the server hands the routes: the checks of [`CREATE_TOOL`] (a Change) and of [`STATE_TOOL`] (a Read) (each call
+/// is made only under `Auto`, asked with the caller's principal on every call, so a caller whose cap lacks the tier is
+/// refused), the publisher of the frame and the reader of the log the state route replays. Who may make a row or read a
+/// file at one is not a setting: it is a person, the kind of the principal (ADR-0022, slice 14), asked on every call.
 #[derive(Clone)]
 pub struct Gate {
-    pub may: May,
     pub policy: Check,
     pub state_policy: Check,
     pub publish: Publish,

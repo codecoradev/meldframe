@@ -2,8 +2,8 @@
 use meldframe_app_export_model::raster::{CAPTURE_MAX_BYTES, EXPORT_MAX_PIXELS};
 use meldframe_http::live::LiveConfig;
 use meldframe_http::{
-    CappedListener, Config, DevTokens, Shutdown, check_dev_listen, check_dev_tokens_allowed,
-    dev_tokens_warning, serve_with_shutdown,
+    CappedListener, Config, DEV_PERSONS_VAR, DevPersons, DevTokens, Shutdown, check_dev_listen,
+    check_dev_tokens_allowed, dev_tokens_warning, serve_with_shutdown,
 };
 use meldframe_server::signals::{Signals, drive};
 use meldframe_server::{Backing, Server, Settings, SharedServer, TOUCH_WINDOW_MS};
@@ -35,8 +35,9 @@ fn main() {
     let listen = std::env::var("MELDFRAME_LISTEN").ok();
     // The limits an operator may set (docs/operations.md): a bad value stops the start, serving or not.
     let settings = Settings::from_env().unwrap_or_else(|e| fail(&e));
-    #[cfg(feature = "activity")]
-    meldframe_http::activity::Reviewers::from_env().unwrap_or_else(|e| fail(&e));
+    // Which development tokens are people (ADR-0022, slice 14): read before anything is opened, so a bad list fails
+    // before any side effect, serving or not.
+    let persons = dev_persons_from_env().unwrap_or_else(|e| fail(&e));
     let backing = if listen.is_some() {
         Backing::from_env_sized(settings.db_pool).unwrap_or_else(|e| fail(&e))
     } else {
@@ -66,6 +67,7 @@ fn main() {
             &listen,
             server,
             &settings,
+            &persons,
             #[cfg(feature = "design-review")]
             reviews,
             #[cfg(feature = "activity")]
@@ -94,10 +96,23 @@ fn fail(e: &dyn std::fmt::Display) -> ! {
     std::process::exit(1);
 }
 
+/// The actors whose development tokens are people, from `MELDFRAME_REVIEWERS`: unset means none, and a value that is
+/// not text or does not parse is an error that names the variable and repeats no entry.
+fn dev_persons_from_env() -> Result<DevPersons, String> {
+    match std::env::var(DEV_PERSONS_VAR) {
+        Err(std::env::VarError::NotPresent) => Ok(DevPersons::default()),
+        Err(std::env::VarError::NotUnicode(_)) => {
+            Err(format!("{DEV_PERSONS_VAR} is not valid text"))
+        }
+        Ok(spec) => DevPersons::parse(&spec).map_err(|e| format!("{DEV_PERSONS_VAR}: {e}")),
+    }
+}
+
 fn serve(
     listen: &str,
     server: Server,
     settings: &Settings,
+    persons: &DevPersons,
     #[cfg(feature = "design-review")] reviews: Arc<dyn design_review::ReviewStore>,
     #[cfg(feature = "activity")] batches: Arc<dyn activity_store::BatchStore>,
     #[cfg(feature = "checkpoints")] checkpoints: Arc<dyn checkpoint_store::CheckpointStore>,
@@ -135,10 +150,9 @@ fn serve(
     #[cfg(feature = "design-review")]
     let review_policy = meldframe_http_agents::tool_check(server.registry(), design_review::TOOL);
     #[cfg(feature = "activity")]
-    let batches_policy = meldframe_http::activity::policies(server.registry())?;
+    let batches_policy = meldframe_http::activity::policies(server.registry());
     #[cfg(feature = "checkpoints")]
-    let (reviewers, create_policy, state_policy) = (
-        batches_policy.reviewers.clone(),
+    let (create_policy, state_policy) = (
         meldframe_http_agents::tool_check(
             server.registry(),
             meldframe_http::checkpoints::CREATE_TOOL,
@@ -164,6 +178,15 @@ fn serve(
         tokens = tokens
             .with_kinds(&kinds)
             .map_err(|e| format!("MELDFRAME_DEV_TOKEN_KINDS: {e}"))?;
+    }
+    // Which tokens are people is configuration too (ADR-0022, slice 14): the one place a development token is given
+    // the kind `Person`, so the review setter and the checkpoint routes, which read the kind, have someone to say yes
+    // to. It is independent of the client kind above.
+    let tokens = tokens.with_persons(persons);
+    if !persons.is_empty() && tokens.person_count() == 0 {
+        eprintln!(
+            "WARNING: {DEV_PERSONS_VAR} names no actor of MELDFRAME_DEV_TOKENS: no development token is a person, so nobody may review a batch or make a checkpoint"
+        );
     }
     let auth = Arc::new(tokens);
     // Set by the first signal: the accept loop stops and every WebSocket is told to go away (code 1001).
@@ -225,13 +248,10 @@ fn serve(
         let live = shared.clone();
         let publish: meldframe_http::activity::Publish =
             Arc::new(move |w: &_, f: &_, m| live.publish_with_headroom(w, f, m));
-        // The checkpoints, the run starts of agents and the routes of a person (ADR-0023); the actors that may make one
-        // are the reviewers of ADR-0021 until a principal has a kind.
+        // The checkpoints, the run starts of agents and the routes of a person (ADR-0023); only a person may make one.
         #[cfg(feature = "checkpoints")]
         {
-            let may = Arc::new(move |actor: &str| reviewers.contains(actor));
             let gate = meldframe_http::checkpoints::Gate {
-                may,
                 policy: create_policy,
                 state_policy,
                 publish: publish.clone(),

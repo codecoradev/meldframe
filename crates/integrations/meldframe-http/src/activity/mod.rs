@@ -21,7 +21,6 @@
 
 mod install;
 mod review;
-mod reviewers;
 mod route;
 mod service;
 mod sink;
@@ -30,6 +29,5 @@ mod wire;
 
 pub use install::{Policies, install, policies};
 pub use review::{REVIEW_DESCRIPTION, REVIEW_TOOL};
-pub use reviewers::{MAX_REVIEWERS, Reviewers, VAR as REVIEWERS_VAR};
 pub use service::{Activity, Publish};
 pub use tool::{ActivityModule, DESCRIPTION, NOTICE, TOOL, input_schema, tool};

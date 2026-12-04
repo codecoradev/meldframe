@@ -28,7 +28,7 @@ html-import = ["mcp", "dep:html-import", "dep:meldframe-core", "dep:meldframe-va
 capture = ["mcp", "dep:capture", "dep:base64", "dep:futures-util", "dep:getrandom"]
 # The batch headers, the list and review routes and the get_batches tool (E5.1, ADR-0021): the `activity` module. It is an MCP tool, so it needs `mcp`.
 activity = ["mcp", "dep:activity-store", "dep:serde_urlencoded"]
-# The run sink, the checkpoint routes and the registry entries of the two calls (E5.3, ADR-0023): the `checkpoints` module. It reads through the MCP reader, so it needs `mcp`, and the people who may make a checkpoint are the reviewers of the `activity` module, so it needs `activity`.
+# The run sink, the checkpoint routes and the registry entries of the two calls (E5.3, ADR-0023): the `checkpoints` module. It reads through the MCP reader, so it needs `mcp`. It stays tied to `activity` (the people who may make a checkpoint were the reviewers of the `activity` module until ADR-0022, slice 14; they are people by kind now, and the tie is kept so that no feature set changes in that slice).
 checkpoints = ["mcp", "activity", "dep:checkpoint-store", "dep:meldframe-revert"]
 
 [dependencies]

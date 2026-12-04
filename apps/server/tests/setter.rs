@@ -1,6 +1,11 @@
-//! The review setter through the real router (ADR-0021, slice 7): `PUT /v1/files/{file}/batches/{n}/review` is for
-//! the actors named in `MELDFRAME_REVIEWERS` and nobody else, takes a `rev`, goes out as a `batch` frame to every open
-//! stream of the file, and is logged with its actor and outcome code and nothing more.
+//! The review setter through the real router (ADR-0021, slice 7; the check is the principal's kind since ADR-0022,
+//! slice 14): `PUT /v1/files/{file}/batches/{n}/review` is for a person and never for an agent, takes a `rev`, goes out
+//! as a `batch` frame to every open stream of the file, and is logged with its actor and outcome code and nothing more.
+//!
+//! These tests serve development tokens, which have no sign-in cookie to say what they are: the actors named in the
+//! list of `MELDFRAME_REVIEWERS` (the argument of `served`) are the tokens that are people, and the rest are agents,
+//! whatever they are called. ADR-0021's table of actors is `EVERYONE`: `agent:alpha`, `user:bea`, `agent:gamma` of
+//! another workspace, `claude`, `Agent:x`, `bot:x`, `person:x` and `agent:x`.
 
 mod activity_support;
 use activity_support::*;
@@ -10,7 +15,7 @@ use meldframe_server::StreamId;
 use serde_json::{Value, json};
 
 #[tokio::test]
-async fn unset_refuses_every_caller_as_forbidden() {
+async fn with_no_person_every_caller_is_refused_as_forbidden() {
     let w = served("", Some(Policy::Auto)).await;
     for token in EVERYONE {
         let (status, body) = set(&w, token, "accepted").await;
@@ -23,8 +28,51 @@ async fn unset_refuses_every_caller_as_forbidden() {
     );
 }
 
+/// ADR-0021's table of actors, judged by kind: one person among the eight, and every other row is an agent.
 #[tokio::test]
-async fn prefixes_and_near_misses_are_refused_unless_listed_by_exact_match() {
+async fn the_table_of_actors_has_one_person_and_every_other_row_is_an_agent() {
+    let w = served("user:bea", Some(Policy::Auto)).await;
+    let get = |token: &'static str| {
+        let url = format!("http://{}/v1/files/f/batches", w.h.addr);
+        let req = reqwest::Client::new().get(url).bearer_auth(token);
+        async move { req.send().await.unwrap().json::<Value>().await.unwrap()["canReview"].clone() }
+    };
+    for token in EVERYONE {
+        let person = token == BEA;
+        assert_eq!(get(token).await, person, "canReview of {token}");
+        let (status, body) = set(&w, token, "needs_review").await;
+        if person {
+            assert_eq!(status, 200, "{body}");
+        } else {
+            assert_eq!((status, code(&body)), (403, "forbidden"), "{token}");
+        }
+    }
+    let h = header(&w);
+    assert_eq!(
+        (h.review.as_str(), h.reviewed_by.as_deref()),
+        ("needs_review", Some("user:bea")),
+        "only the person's call wrote"
+    );
+    assert_eq!(h.rev, 2);
+}
+
+/// What an agent is called settles nothing: `person:x` is an agent unless the configuration says its token is a person,
+/// and `agent:x` is a person when it does.
+#[tokio::test]
+async fn a_name_that_looks_like_a_person_is_nothing_and_a_listed_actor_is_one_whatever_it_is_called()
+ {
+    let w = served("agent:alpha", Some(Policy::Auto)).await;
+    for token in [PERSON_X, BEA, CLAUDE, BIG_AGENT, BOT, AGENT_X, OTHER] {
+        let (status, body) = set(&w, token, "accepted").await;
+        assert_eq!((status, code(&body)), (403, "forbidden"), "{token}");
+    }
+    let (status, body) = set(&w, AGENT, "accepted").await;
+    assert_eq!(status, 200, "{body}");
+    assert_eq!(body["batch"]["reviewedBy"], "agent:alpha");
+}
+
+#[tokio::test]
+async fn prefixes_and_near_misses_are_agents_unless_the_list_names_the_actor_by_exact_match() {
     let w = served(" agent:x ,, user:bea", Some(Policy::Auto)).await;
     for token in [CLAUDE, BIG_AGENT, BOT, PERSON_X, AGENT, OTHER] {
         let (status, body) = set(&w, token, "accepted").await;
@@ -39,8 +87,8 @@ async fn prefixes_and_near_misses_are_refused_unless_listed_by_exact_match() {
 }
 
 #[tokio::test]
-async fn the_policy_of_the_registry_can_deny_the_setter_to_a_listed_actor() {
-    for policy in [None, Some(Policy::Deny), Some(Policy::Ask)] {
+async fn the_policy_of_the_registry_can_deny_the_setter_to_a_person() {
+    for policy in [None, Some(Policy::Deny)] {
         let w = served("user:bea", policy).await;
         let (status, body) = set(&w, BEA, "accepted").await;
         assert_eq!((status, code(&body)), (403, "forbidden"), "{policy:?}");
@@ -48,8 +96,21 @@ async fn the_policy_of_the_registry_can_deny_the_setter_to_a_listed_actor() {
     }
 }
 
+/// A person is not asked about their own call (ADR-0022, slice 15a): `Ask` reads as `Auto` for them, and an agent, which
+/// is never let in, is refused under `Ask` as under every other policy.
 #[tokio::test]
-async fn a_listed_actor_sets_and_clears() {
+async fn a_person_is_not_asked_and_an_agent_is_refused_under_a_policy_of_ask() {
+    let w = served("user:bea", Some(Policy::Ask)).await;
+    let (status, body) = set(&w, AGENT, "accepted").await;
+    assert_eq!((status, code(&body)), (403, "forbidden"));
+    assert_eq!(header(&w).rev, 1);
+    let (status, body) = set(&w, BEA, "accepted").await;
+    assert_eq!(status, 200, "{body}");
+    assert_eq!(header(&w).rev, 2);
+}
+
+#[tokio::test]
+async fn a_person_sets_and_clears() {
     let w = served("user:bea", Some(Policy::Auto)).await;
     let (status, body) = set(&w, BEA, "accepted").await;
     assert_eq!(status, 200, "{body}");
@@ -87,7 +148,7 @@ async fn a_listed_actor_sets_and_clears() {
 }
 
 #[tokio::test]
-async fn the_list_says_can_review_only_to_an_actor_the_setter_would_let_in() {
+async fn the_list_says_can_review_only_to_a_person_the_setter_would_let_in() {
     let get = |w: &World, token: &'static str| {
         let url = format!("http://{}/v1/files/f/batches", w.h.addr);
         let req = reqwest::Client::new().get(url).bearer_auth(token);
@@ -97,8 +158,9 @@ async fn the_list_says_can_review_only_to_an_actor_the_setter_would_let_in() {
     for (token, expected) in [(BEA, true), (AGENT, false), (CLAUDE, false), (OTHER, false)] {
         assert_eq!(get(&w, token).await, expected, "{token}");
     }
-    // Listed but denied by the registry's policy: the setter refuses, so the list does not offer the controls.
-    for policy in [None, Some(Policy::Deny), Some(Policy::Ask)] {
+    // A person denied by the registry's policy: the setter refuses, so the list does not offer the controls. (`Ask`
+    // is read as `Auto` for a person, so it denies nothing.)
+    for policy in [None, Some(Policy::Deny)] {
         let denied = served("user:bea", policy).await;
         assert_eq!(get(&denied, BEA).await, false, "{policy:?}");
         assert_eq!(set(&denied, BEA, "accepted").await.0, 403);
@@ -243,7 +305,7 @@ async fn the_same_state_is_a_200_no_op_with_no_new_rev_and_no_frame() {
 }
 
 #[tokio::test]
-async fn another_workspaces_batch_is_not_found_even_to_a_listed_actor() {
+async fn another_workspaces_batch_is_not_found_even_to_a_person() {
     let w = served("user:bea,agent:gamma", Some(Policy::Auto)).await;
     let (status, b) = set(&w, OTHER, "accepted").await;
     assert_eq!((status, code(&b)), (404, "not_found"));

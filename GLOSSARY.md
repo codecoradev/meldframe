@@ -136,7 +136,7 @@ Looking at an agent's batches after they were applied, then keeping or reverting
 _Avoid_: Approval, staging
 
 **Review state**:
-A person's mark on a batch: unreviewed (the default), accepted (kept) or needs review (flagged for a closer look), with the actor that last changed it and when. Only an actor listed in `MELDFRAME_REVIEWERS` may set it, over a route and not over MCP, so an agent cannot accept its own work. It is not an **Approval** (the owner's answer to a call whose policy is Ask), not an accepted op of a **Room**, and not how far a batch got (applied or partial). A **Revert** does not change it.
+A person's mark on a batch: unreviewed (the default), accepted (kept) or needs review (flagged for a closer look), with the actor that last changed it and when. Only a person may set it (the principal's kind: an agent never may, whatever it is called), over a route and not over MCP, so an agent cannot accept its own work. It is not an **Approval** (the owner's answer to a call whose policy is Ask), not an accepted op of a **Room**, and not how far a batch got (applied or partial). A **Revert** does not change it.
 _Avoid_: Approval state, review status
 
 **Revert**:

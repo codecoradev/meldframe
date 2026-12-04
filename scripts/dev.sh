@@ -4,8 +4,10 @@
 #   - The server applies the migrations itself when it connects (the sqlx migrator owns the schema).
 #   - A development token is generated on first run, saved in the git-ignored .dev-token (mode 600) and
 #     printed once. The server gets it through the environment, never through argv.
-#   - The dev actor (agent:dev, the actor of the dev token and of `just web`) is added to MELDFRAME_REVIEWERS, so the
-#     editor can accept or flag a batch (ADR-0021). Without it nobody may. A list in .env is kept after it.
+#   - The dev actor (agent:dev, the actor of the dev token and of `just web`) is added to MELDFRAME_REVIEWERS, the list of
+#     the actors whose development tokens are people (ADR-0022, slice 14), so the editor is a person: it can accept or
+#     flag a batch (ADR-0021) and make a checkpoint, which an agent never can. A list in .env is kept after it.
+#     The two lines that do it are in scripts/dev-env.sh, which scripts/dev-env-test.sh and a server test read.
 # Variables (or .env, see .env.example): DATABASE_URL, MELDFRAME_LISTEN (default 127.0.0.1:8080), MELDFRAME_REVIEWERS.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -26,9 +28,9 @@ if [ "$FRESH" = 1 ]; then
 else
   echo "development token: see .dev-token"
 fi
-# token:workspace:actor, the workspace and actor of the seed.
-export MELDFRAME_DEV_TOKENS="$(cat .dev-token):ws_dev:agent:dev"
-export MELDFRAME_REVIEWERS="agent:dev${MELDFRAME_REVIEWERS:+,$MELDFRAME_REVIEWERS}"
+# One entry for the token, the workspace and actor of the seed, and the dev actor as a person (scripts/dev-env.sh).
+. scripts/dev-env.sh
+dev_export_identity "$(cat .dev-token)"
 
 SAFE_DB=${DATABASE_URL#*@}; [ "$SAFE_DB" = "$DATABASE_URL" ] && SAFE_DB=${DATABASE_URL#*://} # host:port/database, no password
 echo "server on http://$MELDFRAME_LISTEN (database $SAFE_DB)"

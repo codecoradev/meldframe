@@ -1,6 +1,6 @@
 //! The development-token adapter and the start-up checks that keep it out of a release build.
 
-use crate::{AuthError, AuthFuture, Authenticator, Credential, Identity};
+use crate::{AuthError, AuthFuture, Authenticator, Credential, DevPersons, Identity};
 use meldframe_principal::{ClientKind, Principal};
 use std::collections::HashMap;
 use std::fmt;
@@ -90,6 +90,29 @@ impl DevTokens {
             *who = who.clone().with_client_kind(kind);
         }
         Ok(self)
+    }
+}
+
+impl DevTokens {
+    /// Make the tokens whose actor is in `persons` people (ADR-0022, slice 14). The kind of a development token is
+    /// server configuration and nothing a caller says: an entry is an agent, as [`Principal::new`] builds it, unless
+    /// the list names its actor exactly, and then it is a person with every tier. A listed actor that no token has
+    /// changes nothing. The client kind a token was given (`with_kinds`) is kept, in either order of the two calls.
+    #[must_use]
+    pub fn with_persons(mut self, persons: &DevPersons) -> Self {
+        for who in self.0.values_mut() {
+            if persons.contains(&who.actor) {
+                let client = who.client_kind();
+                *who = Principal::__mint_person(who.workspace.as_str(), who.actor.as_str())
+                    .with_client_kind(client);
+            }
+        }
+        self
+    }
+
+    /// How many tokens are people: what the binary says at start, so a list that names no token's actor is seen.
+    pub fn person_count(&self) -> usize {
+        self.0.values().filter(|p| p.as_person().is_some()).count()
     }
 }
 
