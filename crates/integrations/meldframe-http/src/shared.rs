@@ -2,7 +2,8 @@
 //! of limits.
 
 use crate::auth::{
-    AuthError, Authenticator, Identity, PublicOrigin, Via, client_version, credential, refusal,
+    AuthError, Authenticator, Identity, PublicOrigin, Via, WallClock, client_version, credential,
+    refusal,
 };
 use crate::config::Config;
 use crate::reply::{Failure, Reply};
@@ -46,6 +47,9 @@ pub struct Shared {
     kinds: AcceptedKinds,
     min_versions: MinVersions,
     public_origin: Option<PublicOrigin>,
+    wall_clock: WallClock,
+    pub(crate) session_poll: Duration,
+    pub(crate) session_recheck: Duration,
     /// The per-principal budget as configured, for `whoami`.
     #[cfg_attr(not(feature = "mcp"), allow(dead_code))]
     pub(crate) principal_rate: Rate,
@@ -109,9 +113,24 @@ impl Shared {
     /// [`Shared::caller`] or [`Shared::page_caller`], so the per-address check always comes first. See
     /// [`Shared::identify`] for what it answers when there is no principal.
     async fn principal(&self, via: Via<'_>, headers: &HeaderMap) -> Result<Principal, Reply> {
-        let who = self.identify(via, headers).await?.into_principal();
-        self.principal_ok(&who)?;
-        Ok(who)
+        Ok(self.charged(via, headers).await?.into_principal())
+    }
+
+    /// [`Shared::identify`], and one call charged to the principal's budget.
+    async fn charged(&self, via: Via<'_>, headers: &HeaderMap) -> Result<Identity, Reply> {
+        let identity = self.identify(via, headers).await?;
+        self.principal_ok(identity.principal())?;
+        Ok(identity)
+    }
+
+    /// The authenticator the routes ask: the sockets ask it whether a session is still current.
+    pub(crate) fn auth(&self) -> &dyn Authenticator {
+        &*self.auth
+    }
+
+    /// The wall clock, in milliseconds since the Unix epoch.
+    pub(crate) fn wall_ms(&self) -> u64 {
+        (self.wall_clock)()
     }
 
     /// What a route does first with a request in hand, and the one way for it to get a principal: the per-address
@@ -136,6 +155,18 @@ impl Shared {
     ) -> Result<Principal, Reply> {
         self.client_ok(ip)?;
         self.principal(Via::Any(method), headers).await
+    }
+
+    /// [`Shared::page_caller`] for a socket, which keeps the whole identity: the sign-in session or the expiry of the
+    /// token that opened it end the socket (see `crate::bound::Binding`, which reads them from it).
+    pub(crate) async fn page_identity(
+        &self,
+        ip: &str,
+        method: &Method,
+        headers: &HeaderMap,
+    ) -> Result<Identity, Reply> {
+        self.client_ok(ip)?;
+        self.charged(Via::Any(method), headers).await
     }
 
     /// Spend one call of the principal's budget.
@@ -199,6 +230,9 @@ pub fn shared(
         kinds: config.client_kinds,
         min_versions: config.min_client_versions,
         public_origin: config.public_origin,
+        wall_clock: config.wall_clock,
+        session_poll: config.session_poll,
+        session_recheck: config.session_recheck,
         principal_rate: config.per_principal,
     })
 }

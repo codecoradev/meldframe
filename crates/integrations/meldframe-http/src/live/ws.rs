@@ -14,11 +14,18 @@
 //! so a refused frame still shows the client is alive. `ws_idle` does not apply: a client must send a JSON
 //! `ping` (a browser cannot send a WebSocket-level ping) within the server's `dead_after_ms`, or the timer drops
 //! it. A call with no free slot is retried at the next look; a poll that fails or times out closes the socket.
+//!
+//! The credential that opened the socket ends it (ADR-0022, `crate::bound`): before anything is sent, at every look
+//! (the poll), before each frame of a replay or a drain and before each client frame is handled, the socket asks
+//! whether its session was revoked or its bearer token expired, and closes with code 4401 and the reason
+//! `session_ended` or `token_expired`. A JSON `ping` is not use of the session; any other frame the client sends that
+//! parses is.
 
 use super::LiveState;
 use super::frames::{error, retry_error, text, wire};
 use super::held::Held;
 use super::hub::{Conn, LiveHub, Opened};
+use crate::bound::{Binding, Ended};
 use crate::{Reply, Slot, peer, valid_file};
 use axum::{
     body::Body,
@@ -55,14 +62,16 @@ pub(crate) async fn upgrade(
     req: Request<Body>,
 ) -> Response {
     let hub = s.hub.clone();
-    let who = match s
+    let identity = match s
         .shared
-        .page_caller(&peer(&req), req.method(), req.headers())
+        .page_identity(&peer(&req), req.method(), req.headers())
         .await
     {
-        Ok(who) => who,
+        Ok(identity) => identity,
         Err(reply) => return reply.into_response(),
     };
+    let bound = Binding::of(&identity);
+    let who = identity.into_principal();
     let Some(from) = after(req.uri().query()).filter(|_| valid_file(&file)) else {
         return Reply::bad_request("a file name is 1 to 128 bytes without slashes, control or invisible formatting characters, and after is a sequence number").into_response();
     };
@@ -88,7 +97,7 @@ pub(crate) async fn upgrade(
     let max = s.shared.max_body;
     ws.max_message_size(max)
         .max_frame_size(max)
-        .on_upgrade(move |socket| serve(socket, s, hub, who, file, opened))
+        .on_upgrade(move |socket| serve(socket, s, hub, (who, bound), file, opened))
 }
 
 struct Session {
@@ -103,6 +112,9 @@ struct Session {
     owed_seen: Option<u64>,
     /// A send to the client did not complete in time (or failed): the closing frame says so.
     unsent: AtomicBool,
+    /// What the credential that opened the socket says of it, and the reason it ended the socket, if it did.
+    bound: Binding,
+    ended: Option<Ended>,
 }
 
 /// The outcome of a call on the live source.
@@ -178,8 +190,18 @@ impl Session {
         }
     }
 
-    async fn replay(&self, socket: &mut WebSocket, ops: Vec<meldframe_host::StoredOp>) -> bool {
+    /// The credential's look, between two things the socket sends: false once it has ended the socket (the reason
+    /// is in `ended`). It reads one epoch, so it is made before every frame of a replay and every batch of a drain.
+    fn alive(&mut self) -> bool {
+        self.ended = self.bound.tick(&self.s.shared);
+        self.ended.is_none()
+    }
+
+    async fn replay(&mut self, socket: &mut WebSocket, ops: Vec<meldframe_host::StoredOp>) -> bool {
         for op in ops {
+            if !self.alive() {
+                return false;
+            }
             let msg = wire(
                 &self.file,
                 Frame::Durable {
@@ -198,6 +220,9 @@ impl Session {
     /// or a poll was lost (see [`Call::Lost`]).
     async fn drain(&mut self, socket: &mut WebSocket) -> bool {
         loop {
+            if !self.alive() {
+                return false;
+            }
             let got = match self
                 .call(|src, who, file, id, now| src.poll(who, file, id, now, BATCH))
                 .await
@@ -208,6 +233,9 @@ impl Session {
             };
             let more = got.len() == BATCH;
             for frame in got {
+                if !self.alive() {
+                    return false;
+                }
                 if let Frame::Resync { after_seq, .. } = &frame {
                     self.marker = Some(*after_seq);
                 }
@@ -277,7 +305,13 @@ impl Session {
     /// One text frame from the client; false when the connection should close.
     async fn client(&mut self, socket: &mut WebSocket, text: &str) -> bool {
         let msg: ClientMsg = match serde_json::from_str(text) {
-            Ok(m) => m,
+            Ok(m) => {
+                if !matches!(m, ClientMsg::Ping {}) {
+                    // A request of the client's own: the session was used. A ping, like the poll, is not.
+                    self.bound.used(&self.s.shared);
+                }
+                m
+            }
             Err(_) => {
                 let e = error(
                     None,
@@ -327,6 +361,11 @@ impl Session {
         conn: &Conn,
         replay: Vec<meldframe_host::StoredOp>,
     ) {
+        // The credential first, before anything is sent: a session that is over when the socket opens gets no
+        // greeting and no replay.
+        if !self.alive() {
+            return;
+        }
         let hello = ServerMsg::Subscribed {
             id: "connect".into(),
             room: self.file.clone(),
@@ -337,6 +376,10 @@ impl Session {
         // Up one per limited frame, down one per allowed one, as on /v1/ws.
         let mut limited = 0u32;
         loop {
+            // The credential first: a session that ended gets no more frames.
+            if !self.alive() {
+                return;
+            }
             // Register for a wake-up before looking, so an op accepted in between is not missed.
             let wake = conn.data.notified();
             tokio::pin!(wake);
@@ -355,6 +398,10 @@ impl Session {
                 got = socket.recv() => {
                     let Some(Ok(msg)) = got else { return };
                     if matches!(msg, Message::Close(_)) {
+                        return;
+                    }
+                    self.ended = self.bound.frame(&self.s.shared);
+                    if self.ended.is_some() {
                         return;
                     }
                     // Proof of life first: a frame the budget refuses still shows the client is there.
@@ -383,10 +430,11 @@ async fn serve(
     mut socket: WebSocket,
     s: Arc<LiveState>,
     hub: Arc<LiveHub>,
-    who: Principal,
+    caller: (Principal, Binding),
     file: String,
     opened: Opened,
 ) {
+    let (who, bound) = caller;
     let held = Held {
         conn: hub.register(&who, &file, opened.id),
         s: s.clone(),
@@ -404,6 +452,8 @@ async fn serve(
         marker: None,
         owed_seen: None,
         unsent: AtomicBool::new(false),
+        bound,
+        ended: None,
     };
     match &held.conn {
         Some(conn) => session.run(&mut socket, conn, opened.replay).await,
@@ -416,6 +466,9 @@ async fn serve(
         }
     }
     let slow = session.unsent.load(Ordering::Relaxed);
-    let close = session.s.shared.shutdown.close_frame(slow);
+    let shutdown = &session.s.shared.shutdown;
+    let close = session
+        .ended
+        .map_or_else(|| shutdown.close_frame(slow), Ended::frame);
     let _ = tokio::time::timeout(session.s.shared.ws_send_timeout, socket.send(close)).await;
 }
