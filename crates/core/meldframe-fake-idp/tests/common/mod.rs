@@ -22,7 +22,8 @@ pub const WEB_REDIRECT: &str = "https://meldframe.example/v1/auth/callback";
 pub const AGENT: &str = "agent_client";
 pub const AGENT_REDIRECT: &str = "http://127.0.0.1:33418/callback";
 pub const RESOURCE: &str = "http://127.0.0.1:8080/mcp";
-/// A second confidential client, and the address the web client may be sent to after a sign-out.
+/// A confidential client that is not allowed to revoke grants, and the address the web client may be sent to after a
+/// sign-out.
 pub const OTHER: &str = "mf_other_client";
 pub const OTHER_SECRET: &str = "a-secret-of-the-other-client";
 pub const SIGNED_OUT: &str = "https://meldframe.example/signed-out";
@@ -36,7 +37,8 @@ pub async fn start() -> FakeIdp {
 pub async fn start_with(logout_uri: Option<&str>) -> FakeIdp {
     let mut web = Client::confidential(WEB, SECRET)
         .redirect(WEB_REDIRECT)
-        .post_logout_redirect(SIGNED_OUT);
+        .post_logout_redirect(SIGNED_OUT)
+        .may_revoke_grants();
     if let Some(uri) = logout_uri {
         web = web.backchannel_logout(uri);
     }
