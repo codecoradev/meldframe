@@ -1,6 +1,7 @@
 //! The grant revoke endpoint: the server-to-server call Meldframe makes when a person revokes an agent's grant
-//! (ADR-0022): `{"user_sub", "client_id"}` in, `{"revoked": true|false}` out. That much is the ADR's. Everything else
-//! here is the fake's invention, which the ADR does not know and M2 S0 must confirm: the path, the authentication of
+//! (ADR-0022).
+//!
+//! `{"user_sub", "client_id"}` in, `{"revoked": true|false}` out. That much is the ADR's. Everything else here is the fake's invention, which the ADR does not know and M2 S0 must confirm: the path, the authentication of
 //! the caller (`client_secret_basic` by a client with the `may_revoke_grants` flag, `401` for any other, `403` for a
 //! client that may not), a body of exactly those two members (`400` for anything else, `415` for another content
 //! type, `413` over 16 KiB) and what `false` means (nothing was removed).
@@ -10,7 +11,7 @@
 //! deny of its own. `true` says something was removed; a pair with nothing to remove is `false`.
 
 use crate::flow::{basic_client, media_is};
-use crate::routes::json_reply;
+use crate::reply::json_reply;
 use crate::state::{Fault, Shared};
 use axum::body::Bytes;
 use axum::extract::State;

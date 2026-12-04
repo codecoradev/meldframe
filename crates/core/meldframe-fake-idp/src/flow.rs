@@ -5,7 +5,7 @@
 //! a refresh token is used once and replaced. Errors go to the redirect address as `error=` once it is known to be good,
 //! and as a plain `400` before that.
 
-use crate::routes::json_reply;
+use crate::reply::json_reply;
 use crate::state::{Client, Code, Fault, Refresh, Shared, SignIn};
 use crate::tokens::WRONG_ISSUER;
 use axum::body::{Body, Bytes};

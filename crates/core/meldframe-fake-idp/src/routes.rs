@@ -2,6 +2,7 @@
 //! carries out the slow and the empty `500` switches before any endpoint runs.
 
 use crate::keys::jwks;
+use crate::reply::json_reply;
 use crate::state::{Fault, Shared};
 use crate::{endsession, flow, revoke};
 use axum::Router;
@@ -11,7 +12,7 @@ use axum::http::{StatusCode, header};
 use axum::middleware::{Next, from_fn_with_state};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
-use serde_json::{Value, json};
+use serde_json::json;
 use std::sync::Arc;
 
 pub(crate) const DISCOVERY: &str = "/.well-known/openid-configuration";
@@ -50,15 +51,6 @@ async fn faults(State(shared): State<Arc<Shared>>, request: Request, next: Next)
         return StatusCode::INTERNAL_SERVER_ERROR.into_response();
     }
     next.run(request).await
-}
-
-/// A JSON answer that no one may keep.
-pub(crate) fn json_reply(status: StatusCode, body: &Value) -> Response {
-    let headers = [
-        (header::CONTENT_TYPE, "application/json"),
-        (header::CACHE_CONTROL, "no-store"),
-    ];
-    (status, headers, Body::from(body.to_string())).into_response()
 }
 
 async fn discovery(State(shared): State<Arc<Shared>>) -> Response {

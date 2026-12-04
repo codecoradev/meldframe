@@ -1,5 +1,7 @@
 //! JSON that no reader can read two ways: one object, and no member name twice at any depth (the rule of the JSON
-//! reader of `meldframe-oidc`). `serde_json` keeps the last of two members with one name and says nothing, so a body or
+//! reader of `meldframe-oidc`).
+//!
+//! `serde_json` keeps the last of two members with one name and says nothing, so a body or
 //! a token payload that repeats a name is refused here and not read as the last one says.
 
 use serde_json::{Map, Value};
