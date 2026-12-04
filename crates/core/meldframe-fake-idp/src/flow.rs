@@ -6,7 +6,7 @@
 //! and as a plain `400` before that.
 
 use crate::routes::json_reply;
-use crate::state::{Client, Code, Fault, Refresh, Shared};
+use crate::state::{Client, Code, Fault, Refresh, Shared, SignIn};
 use crate::tokens::WRONG_ISSUER;
 use axum::body::{Body, Bytes};
 use axum::extract::{RawQuery, State};
@@ -22,10 +22,10 @@ const CODE_LIFE: u64 = 60;
 const MAX_PARAMS: usize = 8 * 1024;
 const MAX_SCOPES: usize = 16;
 
-type Params = HashMap<String, String>;
+pub(crate) type Params = HashMap<String, String>;
 
 /// The parameters of a query or a form, each once.
-fn parse(text: &str) -> Option<Params> {
+pub(crate) fn parse(text: &str) -> Option<Params> {
     if text.len() > MAX_PARAMS {
         return None;
     }
@@ -121,10 +121,15 @@ fn redirect_to(
         all.push(("state", state));
     }
     all.push(("iss", &issuer));
+    found(redirect, &all)
+}
+
+/// A `302` to `redirect` with `parameters` added to its query.
+pub(crate) fn found(redirect: &str, parameters: &[(&str, &str)]) -> Response {
     let sep = if redirect.contains('?') { '&' } else { '?' };
     let location = format!(
         "{redirect}{sep}{}",
-        serde_urlencoded::to_string(&all).unwrap_or_default()
+        serde_urlencoded::to_string(parameters).unwrap_or_default()
     );
     let headers = [
         (header::LOCATION, location.as_str()),
@@ -133,7 +138,7 @@ fn redirect_to(
     (StatusCode::FOUND, headers, Body::empty()).into_response()
 }
 
-fn plain_error(text: &'static str) -> Response {
+pub(crate) fn plain_error(text: &'static str) -> Response {
     (
         StatusCode::BAD_REQUEST,
         [(header::CACHE_CONTROL, "no-store")],
@@ -261,6 +266,11 @@ fn code_grant(s: &Shared, client: &Client, p: &Params) -> Response {
             code.nonce.as_deref(),
             name.as_deref(),
         )
+    });
+    s.lock().signins.push(SignIn {
+        sid: code.sid.clone(),
+        sub: code.sub.clone(),
+        client_id: client.id.clone(),
     });
     let grant = Refresh {
         client_id: client.id.clone(),

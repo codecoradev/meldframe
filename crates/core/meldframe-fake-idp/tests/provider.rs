@@ -45,6 +45,7 @@ async fn discovery_names_the_issuer_and_its_endpoints() {
         ("authorization_endpoint", "/authorize"),
         ("token_endpoint", "/token"),
         ("jwks_uri", "/jwks.json"),
+        ("end_session_endpoint", "/end-session"),
     ] {
         assert_eq!(doc[name], idp.url(path), "{name}");
     }
@@ -57,6 +58,8 @@ async fn discovery_names_the_issuer_and_its_endpoints() {
         serde_json::json!(["RS256"])
     );
     assert_eq!(doc["authorization_response_iss_parameter_supported"], true);
+    assert_eq!(doc["backchannel_logout_supported"], true);
+    assert_eq!(doc["backchannel_logout_session_supported"], true);
     assert!(
         !doc["scopes_supported"].to_string().contains("meldframe:"),
         "tier words are off until they are served"

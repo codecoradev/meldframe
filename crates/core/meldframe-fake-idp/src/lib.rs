@@ -1,7 +1,7 @@
-//! A stand-in for the identity provider (Gatehouse) for tests and development (ADR-0022, slice 9b): discovery, a key
+//! A stand-in for the identity provider (Gatehouse) for tests and development (ADR-0022, slice 9): discovery, a key
 //! set that rotates, `/authorize` (it signs a scripted person in), `/token` (the code grant with PKCE S256 and the
-//! refresh grant) and a switch for each failure. End-session, back-channel delivery and the revoke endpoint come in
-//! the next part.
+//! refresh grant), `/end-session` with the back-channel logout it delivers, and a switch for each failure. The grant
+//! revoke endpoint, the conformance list and the `deps-check` rule that keeps it out of a product come in the last parts.
 //!
 //! [`FakeIdp::start`] listens on `127.0.0.1` and nowhere else, on a port the system picks; the address is not a setting.
 //! It signs with two fixed test keys that secure nothing ([`Key`]), which are the fixtures of `meldframe-oidc`. It is a
@@ -9,6 +9,10 @@
 //! other crates, nothing in a product depends on it, and no binary of a release build holds it. The tokens it
 //! writes are for the rules of `meldframe-oidc` to judge, and its own tests do that: a good token verifies, and each
 //! [`Fault`] makes a verifier refuse what it writes, for the rule it is meant to break.
+//!
+//! End-session is the fake's own design too: it ends the sign-ins of the scripted person, or only the one an
+//! `id_token_hint` names (a hint is trusted for its `sid` and not checked for a signature), delivers a back-channel
+//! logout token to each ended sign-in's client that has an address, and leaves every refresh token alone.
 //!
 //! What it models is what the ADR assumes of Gatehouse and could not confirm, so each choice is the fake's and not
 //! evidence of what Gatehouse does (M2 S0 confirms them against a running instance): a client that sends `resource`
@@ -18,15 +22,17 @@
 //! is served with `Cache-Control: public, max-age=3600`.
 
 mod client;
+mod endsession;
 mod flow;
 mod keys;
 mod routes;
 mod state;
+mod strict;
 mod tokens;
 
 pub use client::{ClientError, MAX_REPLY, Reply, request};
 pub use keys::Key;
-pub use state::{Client, Clock, Fault, Person, Settings};
+pub use state::{Client, Clock, Delivery, Fault, Person, Settings};
 
 use axum::serve::Listener;
 use state::Shared;
@@ -220,6 +226,23 @@ impl Control {
     /// The person `/authorize` signs in, or `None` when the person cancels.
     pub fn person(&self, person: Option<Person>) {
         self.0.lock().person = person;
+    }
+
+    /// Posts a logout token for `sub` and `sid` (at least one) to the back-channel address of `client_id`, with the
+    /// switches in force, and records how it went. `None` when nothing was tried: no such client, no address, or neither
+    /// `sub` nor `sid`.
+    pub async fn deliver_logout(
+        &self,
+        client_id: &str,
+        sub: Option<&str>,
+        sid: Option<&str>,
+    ) -> Option<Delivery> {
+        endsession::deliver(&self.0, client_id, sub, sid).await
+    }
+
+    /// Every back-channel delivery made so far, in order.
+    pub fn deliveries(&self) -> Vec<Delivery> {
+        self.0.lock().deliveries.clone()
     }
 
     /// The clock of the settings, to move it.
