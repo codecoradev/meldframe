@@ -107,7 +107,7 @@ impl Protected {
         })
     }
 
-    /// The identifier of the resource, as it must appear in the `aud` of an access token: `<origin>/mcp`.
+    /// The identifier of the resource, which an access token must name in its `aud` claim (`<origin>/mcp`).
     pub fn resource(&self) -> &Resource {
         &self.resource
     }
