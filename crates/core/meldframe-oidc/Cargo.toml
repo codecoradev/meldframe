@@ -29,7 +29,7 @@ subtle = { version = "2", default-features = false }
 serde_json = "1"
 
 [dev-dependencies]
-# The tests sign their own tokens with the fixed test keys of `tests/fixtures` (never used outside tests).
+# The tests sign their own tokens with the fixed test keys of `tests/fixtures` (never used outside tests and the tool crate `meldframe-fake-idp`, which signs with key-a and key-b).
 rsa = { version = "0.9", default-features = false, features = ["sha2", "pem"] }
 
 # See meldframe-text/Cargo.toml: the tests run under WASM through wasm-bindgen-test (`just wasm-test`); each test
