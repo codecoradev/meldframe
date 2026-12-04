@@ -72,8 +72,16 @@ pub async fn start_with(o: Opts) -> World {
     }
     let mcp = McpConfig {
         extra: vec![
-            meldframe_http::html_import::tool(shared.clone(), spy.clone(), o.policy),
-            meldframe_http::export::tool(shared.clone(), server.clone(), Some(Policy::Auto)),
+            meldframe_http::html_import::tool(
+                shared.clone(),
+                spy.clone(),
+                meldframe_http::check_of(meldframe_module::RiskTier::Change, o.policy),
+            ),
+            meldframe_http::export::tool(
+                shared.clone(),
+                server.clone(),
+                meldframe_http::check_of(meldframe_module::RiskTier::Read, Some(Policy::Auto)),
+            ),
         ],
         ..Default::default()
     };

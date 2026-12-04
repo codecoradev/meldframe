@@ -4,19 +4,20 @@ use super::review::REVIEW_TOOL;
 use super::reviewers::Reviewers;
 use super::service::{Activity, Publish};
 use super::tool::{TOOL, tool};
-use crate::Shared;
 use crate::mcp::{Extra, Reader};
+use crate::{Shared, check_of};
 use activity_store::BatchStore;
-use meldframe_module::{Policy, Registry};
+use meldframe_module::{Policy, Registry, RiskTier};
 use std::sync::Arc;
 
 /// What the server reads before it hands the registry over: the policies for the two calls of this crate and the
 /// list of reviewers.
 #[derive(Debug, Clone)]
 pub struct Policies {
-    /// `get_batches`, a Read.
+    /// `get_batches`, a Read: what the registry says (the tool is listed when it is `Auto`); each call is then asked of
+    /// the caller's principal, read at the tier of the tool.
     pub get_batches: Option<Policy>,
-    /// `batch_review`, a Change.
+    /// `batch_review`, a Change: what the registry says; the setter asks of the caller's principal at that tier.
     pub review: Option<Policy>,
     /// Who may set a review state: [`REVIEWERS_VAR`].
     pub reviewers: Reviewers,
@@ -46,9 +47,14 @@ pub fn install(
     tools: (&mut Vec<Arc<dyn Extra>>, Policies),
 ) -> axum::Router {
     let (list, policy) = tools;
-    list.extend(tool(shared.clone(), store.clone(), policy.get_batches));
+    // Listed only when the registry's policy for it is `Auto`; each call is then asked of the caller's principal.
+    if policy.get_batches == Some(Policy::Auto) {
+        let check = check_of(RiskTier::Read, policy.get_batches);
+        list.push(tool(shared.clone(), store.clone(), check));
+    }
     let activity = Activity::with_live(store, reader, Some(publish));
-    let activity = activity.with_review(policy.reviewers, policy.review);
+    let review = check_of(RiskTier::Change, policy.review);
+    let activity = activity.with_review(policy.reviewers, review);
     // Set once: a second install on the same `Shared` keeps the first sink.
     let _ = shared.batches.set(activity.sink());
     activity.routes(shared.clone())

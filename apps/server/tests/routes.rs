@@ -258,6 +258,7 @@ async fn an_upload_that_never_ends_times_out_and_a_full_set_of_places_is_unavail
             uploads: 1,
             uploads_per_principal: 1,
             upload_timeout: std::time::Duration::from_millis(600),
+            ..Default::default()
         },
     );
     // The first upload sends one chunk and then nothing: it holds the only place.

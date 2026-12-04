@@ -68,6 +68,7 @@ impl Assets {
                 ops_storage,
                 uploads: Slots::new(options.uploads, options.uploads_per_principal),
                 upload_timeout: options.upload_timeout,
+                policy: options.policy,
             }),
         }
     }
@@ -80,12 +81,11 @@ impl Assets {
             .with_state(self.state.clone())
     }
 
-    /// The MCP tool `upload_asset`, for `McpConfig::extra`. `policy` is the registry's policy for the tool: only
-    /// `Some(Policy::Auto)` lets a call run.
-    pub fn tool(&self, policy: Option<meldframe_module::Policy>) -> Arc<dyn crate::mcp::Extra> {
+    /// The MCP tool `upload_asset`, for `McpConfig::extra`. It asks `Options::policy` with the caller's principal, as
+    /// `POST /v1/assets` does: only `Policy::Auto` lets a call run.
+    pub fn tool(&self) -> Arc<dyn crate::mcp::Extra> {
         Arc::new(tool::UploadTool {
             state: self.state.clone(),
-            policy,
         })
     }
 }

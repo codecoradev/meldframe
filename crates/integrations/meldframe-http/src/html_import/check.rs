@@ -5,6 +5,7 @@ use super::tool::HtmlImport;
 use crate::adapter::{error, invalid};
 use crate::valid_file;
 use meldframe_activity::Note;
+use meldframe_host::Principal;
 use meldframe_module::Policy;
 use serde_json::{Map, Value};
 
@@ -16,8 +17,8 @@ pub(super) struct Call {
 }
 
 impl HtmlImport {
-    pub(super) fn check(&self, a: Map<String, Value>) -> Result<Call, Value> {
-        if self.policy != Some(Policy::Auto) {
+    pub(super) fn check(&self, who: &Principal, a: Map<String, Value>) -> Result<Call, Value> {
+        if (self.policy)(who) != Policy::Auto {
             return Err(error(
                 "forbidden",
                 "the policy does not allow an import for this call",

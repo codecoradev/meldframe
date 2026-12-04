@@ -21,9 +21,9 @@ impl SharedServer {
         file: &str,
         f: impl FnOnce(&Room<crate::AnyStore>) -> T,
     ) -> Result<T, Failure> {
-        if self.lock().registry().policy_for(STATE_TOOL) != Some(Policy::Auto) {
+        let policy = meldframe_http_agents::tool_policy(self.lock().registry(), who, STATE_TOOL);
+        if policy != Policy::Auto {
             let tier = meldframe_module::RiskTier::Read;
-            let policy = Policy::Deny;
             return Err(Failure::Refused(meldframe_host::Refusal::Forbidden {
                 tier,
                 policy,

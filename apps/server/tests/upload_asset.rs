@@ -42,11 +42,14 @@ async fn start_with(
         blobs.clone(),
         assets::Usage::new(blobs),
         ops_storage,
-        meldframe_http::assets::Options::default(),
+        meldframe_http::assets::Options {
+            policy: meldframe_http::check_of(meldframe_module::RiskTier::Change, policy),
+            ..Default::default()
+        },
     );
     let mcp = meldframe_http::mcp::McpConfig {
         allowed_hosts: Vec::new(),
-        extra: vec![upload.tool(policy)],
+        extra: vec![upload.tool()],
     };
     let app = router_with_mcp_config(tokens, spy.clone(), spy.clone(), config(), mcp);
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();

@@ -1,0 +1,300 @@
+//! The world of the tests of ADR-0022 slice 15a: the whole server, as `main.rs` wires it (every tool, every route that
+//! asks a policy), in memory, on a real socket, with an authenticator that knows one person and agents with different
+//! caps. Each route is wired with the check the binary builds from the registry (`tool_check`), so a test asks what
+//! the real wiring answers for each kind of caller.
+#![allow(dead_code, reason = "each test binary uses a part of these helpers")]
+
+use crate::mcp_common::{Harness, Spy, config};
+use assets::MemoryBlobs;
+use checkpoint_store::MemoryCheckpoints;
+use design_review::MemoryReviews;
+use meldframe_http::activity::{Policies, Reviewers};
+use meldframe_http::mcp::Extra;
+use meldframe_http::{AuthError, AuthFuture, Authenticator, Credential, Identity};
+use meldframe_http_agents::tool_check;
+use meldframe_module::RiskTier;
+use meldframe_principal::{Principal, Tiers};
+use meldframe_server::{Server, SharedServer};
+use serde_json::Value;
+use std::net::SocketAddr;
+use std::sync::Arc;
+use std::sync::atomic::AtomicUsize;
+
+/// One caller: its token, its actor and the tiers its credential holds (`None` for a person, who has no cap).
+pub struct Who {
+    pub name: &'static str,
+    pub token: &'static str,
+    pub actor: &'static str,
+    pub cap: Option<&'static [RiskTier]>,
+}
+
+impl Who {
+    /// Whether the credential may call a tool of `tier` (a person may all).
+    pub fn holds(&self, tier: RiskTier) -> bool {
+        self.cap.is_none_or(|c| c.contains(&tier))
+    }
+}
+
+pub const BEA: Who = Who {
+    name: "person",
+    token: "person-token-bea-0001",
+    actor: "user:bea",
+    cap: None,
+};
+pub const ALL: Who = Who {
+    name: "agent with every tier",
+    token: "agent-token-all-0001",
+    actor: "agent:all",
+    cap: Some(&[RiskTier::Read, RiskTier::Change, RiskTier::Delete]),
+};
+pub const READER: Who = Who {
+    name: "read-capped agent",
+    token: "agent-token-read-0001",
+    actor: "agent:reader",
+    cap: Some(&[RiskTier::Read]),
+};
+pub const EDITOR: Who = Who {
+    name: "agent without delete",
+    token: "agent-token-edit-0001",
+    actor: "agent:editor",
+    cap: Some(&[RiskTier::Read, RiskTier::Change]),
+};
+pub const WRITER: Who = Who {
+    name: "change-only agent",
+    token: "agent-token-writ-0001",
+    actor: "agent:writer",
+    cap: Some(&[RiskTier::Change]),
+};
+pub const NOBODY: Who = Who {
+    name: "agent with no tier",
+    token: "agent-token-none-0001",
+    actor: "agent:nobody",
+    cap: Some(&[]),
+};
+
+pub const EVERYONE: [&Who; 6] = [&BEA, &ALL, &READER, &EDITOR, &WRITER, &NOBODY];
+
+/// The authenticator: the token names one of the callers above, and the kind and cap come from here and nowhere else.
+pub struct Fixed;
+
+impl Authenticator for Fixed {
+    fn authenticate<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
+        let found = EVERYONE
+            .iter()
+            .find(|w| credential.as_bearer() == Some(w.token));
+        let answer = match found {
+            None => Err(AuthError::Unauthenticated),
+            Some(w) => Ok(Identity::new(match w.cap {
+                None => Principal::person("ws_1", w.actor),
+                Some(cap) => Principal::agent("ws_1", w.actor, Tiers::of(cap)),
+            })),
+        };
+        Box::pin(std::future::ready(answer))
+    }
+}
+
+/// What the world is built with: the registry's tool whose policy the asset route reads (a name that is not in the
+/// registry is a policy that cannot be read).
+pub struct Wiring {
+    pub upload_tool: &'static str,
+}
+
+impl Default for Wiring {
+    fn default() -> Self {
+        Wiring {
+            upload_tool: assets::UPLOAD_TOOL,
+        }
+    }
+}
+
+pub async fn world() -> Harness {
+    world_with(Wiring::default()).await
+}
+
+pub async fn world_with(wiring: Wiring) -> Harness {
+    let server = Server::assemble();
+    let reg = server.registry();
+    let check = |tool: &str| tool_check(reg, tool);
+    let capture = check("capture");
+    let upload = check(wiring.upload_tool);
+    let review = check(design_review::TOOL);
+    let export = check(export::TOOL);
+    let import = check(variables_import::TOOL);
+    let html = check(html_import::TOOL);
+    let create = check(meldframe_http::checkpoints::CREATE_TOOL);
+    let state_check = check(meldframe_http::checkpoints::STATE_TOOL);
+    let reviewers = Reviewers::parse(
+        &EVERYONE
+            .iter()
+            .map(|w| w.actor)
+            .collect::<Vec<_>>()
+            .join(","),
+    )
+    .unwrap();
+    let policies = Policies {
+        get_batches: reg.policy_for(meldframe_http::activity::TOOL),
+        review: reg.policy_for(meldframe_http::activity::REVIEW_TOOL),
+        reviewers: reviewers.clone(),
+    };
+    let shared = Arc::new(SharedServer::new(server));
+    let spy = Arc::new(Spy {
+        server: shared.clone(),
+        submits: AtomicUsize::new(0),
+        atomic_submits: AtomicUsize::new(0),
+        reads: AtomicUsize::new(0),
+    });
+    let config = config();
+    let clock = config.clock.clone();
+    let state = meldframe_http::shared(Arc::new(Fixed), spy.clone(), config);
+    let relay = capture::Config {
+        max_bytes: 4096,
+        max_pixels: 1_000_000,
+        timeout_ms: 10_000,
+        max_pending: 16,
+        max_pending_per_client: 4,
+        max_clients: 16,
+        max_pending_per_workspace: 8,
+        max_pending_per_principal: 4,
+        max_clients_per_workspace: 8,
+    };
+    let cap = meldframe_http::capture::Capture::new(
+        state.clone(),
+        shared.clone(),
+        shared.clone(),
+        clock,
+        relay,
+        meldframe_http::capture::Options {
+            policy: capture,
+            ..Default::default()
+        },
+    );
+    let mut extra: Vec<Arc<dyn Extra>> = vec![cap.tool()];
+    let live = shared.clone();
+    let publish: meldframe_http::activity::Publish =
+        Arc::new(move |w: &_, f: &_, m| live.publish_with_headroom(w, f, m));
+    let may = {
+        let reviewers = reviewers.clone();
+        Arc::new(move |actor: &str| reviewers.contains(actor))
+    };
+    let gate = meldframe_http::checkpoints::Gate {
+        may,
+        policy: create,
+        state_policy: state_check,
+        publish: publish.clone(),
+        past: shared.clone(),
+    };
+    let blobs: Arc<dyn assets::BlobStore> = Arc::new(MemoryBlobs::default());
+    let files = meldframe_http::assets::Assets::new(
+        state.clone(),
+        blobs.clone(),
+        assets::Usage::new(blobs),
+        Arc::new(|_| (0, None)),
+        meldframe_http::assets::Options {
+            policy: upload,
+            ..Default::default()
+        },
+    );
+    extra.push(files.tool());
+    extra.push(meldframe_http::review::tool(
+        state.clone(),
+        shared.clone(),
+        Arc::new(MemoryReviews::default()),
+        meldframe_http::check_of(
+            RiskTier::Read,
+            Some(meldframe_module::default_policy(RiskTier::Read)),
+        ),
+        review,
+    ));
+    extra.push(meldframe_http::export::tool(
+        state.clone(),
+        shared.clone(),
+        export,
+    ));
+    extra.push(meldframe_http::variables_import::tool(
+        state.clone(),
+        import,
+    ));
+    extra.push(meldframe_http::html_import::tool(
+        state.clone(),
+        shared.clone(),
+        html,
+    ));
+    extra.push(meldframe_http::variant::tool(state.clone(), shared.clone()));
+    let activity = meldframe_http::activity::install(
+        &state,
+        Arc::new(activity_store::MemoryBatches::default()),
+        shared.clone(),
+        publish,
+        (&mut extra, policies),
+    );
+    let checkpoints = meldframe_http::checkpoints::install(
+        &state,
+        Arc::new(MemoryCheckpoints::default()),
+        shared.clone(),
+        gate,
+    );
+    let mcp = meldframe_http::mcp::McpConfig {
+        allowed_hosts: Vec::new(),
+        extra,
+    };
+    let app = meldframe_http::routes(state.clone())
+        .merge(files.routes())
+        .merge(cap.routes())
+        .merge(activity)
+        .merge(checkpoints)
+        .merge(meldframe_http::mcp::routes(state, spy.clone(), mcp));
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    tokio::spawn(async move {
+        axum::serve(
+            listener,
+            app.into_make_service_with_connect_info::<SocketAddr>(),
+        )
+        .await
+        .unwrap();
+    });
+    Harness { addr, spy }
+}
+
+/// A request to the real socket with `who`'s token: the status and the JSON body (null when there is none).
+pub async fn rest(
+    h: &Harness,
+    who: &Who,
+    method: &str,
+    path: &str,
+    body: Option<Value>,
+) -> (u16, Value) {
+    rest_raw(
+        h,
+        who,
+        method,
+        path,
+        body.map(|b| b.to_string().into_bytes()),
+        "application/json",
+    )
+    .await
+}
+
+pub async fn rest_raw(
+    h: &Harness,
+    who: &Who,
+    method: &str,
+    path: &str,
+    body: Option<Vec<u8>>,
+    content_type: &str,
+) -> (u16, Value) {
+    let method = reqwest::Method::from_bytes(method.as_bytes()).unwrap();
+    let mut req = reqwest::Client::new()
+        .request(method, format!("http://{}{path}", h.addr))
+        .bearer_auth(who.token);
+    if let Some(b) = body {
+        req = req.header("content-type", content_type).body(b);
+    }
+    let r = req.send().await.unwrap();
+    (r.status().as_u16(), r.json().await.unwrap_or(Value::Null))
+}
+
+/// The code of a refused MCP call, or of a REST answer, and `""` when it is not an error.
+pub fn code_of(body: &Value) -> &str {
+    body["error"]["code"].as_str().unwrap_or("")
+}

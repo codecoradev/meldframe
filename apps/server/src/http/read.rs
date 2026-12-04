@@ -17,10 +17,13 @@ impl SharedServer {
         file: &str,
         f: impl FnOnce(&Room<AnyStore>) -> R,
     ) -> Result<R, Failure> {
-        if self.lock().registry().policy_for(tool) != Some(Policy::Auto) {
+        // The registry's policy read through the caller's principal: a cap without Read, a policy that cannot be read
+        // and Ask or Deny all refuse (ADR-0022 slice 15a).
+        let policy = meldframe_http_agents::tool_policy(self.lock().registry(), who, tool);
+        if policy != Policy::Auto {
             return Err(Failure::Refused(meldframe_host::Refusal::Forbidden {
                 tier: meldframe_module::RiskTier::Read,
-                policy: Policy::Deny,
+                policy,
             }));
         }
         self.with_open_room(who, file, f)

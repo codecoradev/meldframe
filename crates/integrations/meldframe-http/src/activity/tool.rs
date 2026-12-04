@@ -9,7 +9,7 @@ use super::review::{REVIEW_DESCRIPTION, REVIEW_TOOL};
 use super::wire::row;
 use crate::adapter::read_tool_listing;
 use crate::mcp::{Extra, ExtraCall};
-use crate::{Shared, valid_file};
+use crate::{Check, Shared, valid_file};
 use activity_store::{ActivityError, BatchStore, Query, check_actor};
 use meldframe_activity::{Header, MAX_KEY_PREFIX, MAX_PAGE, MAX_TOOL};
 use meldframe_host::Principal;
@@ -88,6 +88,7 @@ fn invalid(why: impl Into<String>) -> Fail {
 struct GetBatches {
     shared: Arc<Shared>,
     store: Arc<dyn BatchStore>,
+    policy: Check,
 }
 
 impl std::fmt::Debug for GetBatches {
@@ -96,15 +97,17 @@ impl std::fmt::Debug for GetBatches {
     }
 }
 
-/// The tool for `McpConfig::extra`, or `None` when `policy` (what the registry says for [`TOOL`]) is not
-/// `Some(Policy::Auto)`: then the tool is not listed and a call to it is an unknown tool. `shared` runs the read under
-/// the slots and the time limit of every other call.
-pub fn tool(
-    shared: Arc<Shared>,
-    store: Arc<dyn BatchStore>,
-    policy: Option<Policy>,
-) -> Option<Arc<dyn Extra>> {
-    (policy == Some(Policy::Auto)).then(|| Arc::new(GetBatches { shared, store }) as Arc<dyn Extra>)
+/// The tool for `McpConfig::extra`. `policy` is the check of [`TOOL`] (a Read), asked with the caller's principal on
+/// every call: only `Policy::Auto` lets a call run, so a caller whose cap lacks the Read tier is refused. Whether the
+/// tool is listed at all is the registry's policy for it, which [`install`] reads: when it is not `Auto` the tool is not
+/// listed and a call to it is an unknown tool. `shared` runs the read under the slots and the time limit of every other
+/// call.
+pub fn tool(shared: Arc<Shared>, store: Arc<dyn BatchStore>, policy: Check) -> Arc<dyn Extra> {
+    Arc::new(GetBatches {
+        shared,
+        store,
+        policy,
+    })
 }
 
 /// A batch as this tool shows it: the row of the list route, with the note as data beside its writer.
@@ -196,6 +199,13 @@ fn found(batches: Vec<Header>, withheld: usize, next: Option<u32>, unreviewed: u
 
 impl GetBatches {
     async fn run(&self, who: Principal, a: Map<String, Value>) -> Result<Value, Fail> {
+        if (self.policy)(&who) != Policy::Auto {
+            return Err(Fail(
+                "forbidden",
+                "the policy does not allow this call".into(),
+                false,
+            ));
+        }
         let args: Args = serde_json::from_value(Value::Object(a)).map_err(|_| {
             Fail(
                 "bad_request",

@@ -40,7 +40,7 @@ impl HtmlImport {
     }
 
     pub(super) async fn run(&self, who: &Principal, a: Map<String, Value>) -> Body {
-        let Call { args, key, note } = self.check(a)?;
+        let Call { args, key, note } = self.check(who, a)?;
         let dry = args.dry_run.unwrap_or(false);
         let css = args.css.clone().unwrap_or_default();
         let width = args.width.unwrap_or(1440.0);

@@ -255,13 +255,22 @@ pub async fn start_review(
         let publish: Publish = Arc::new(move |w, f, m| live.publish_with_headroom(w, f, m));
         let mut activity = Activity::with_live(store.clone(), reader.clone(), Some(publish));
         if let Some((who, policy)) = review {
-            activity = activity.with_review(who, policy);
+            activity = activity.with_review(
+                who,
+                meldframe_http::check_of(meldframe_module::RiskTier::Change, policy),
+            );
         }
         assert!(state.batches.set(activity.sink()).is_ok());
         app = app.merge(activity.routes(state.clone()));
     }
     let extra = batches.and_then(|policy| {
-        meldframe_http::activity::tool(state.clone(), Arc::new(Tamper(store.clone())), policy)
+        (policy == Some(Policy::Auto)).then(|| {
+            meldframe_http::activity::tool(
+                state.clone(),
+                Arc::new(Tamper(store.clone())),
+                meldframe_http::check_of(meldframe_module::RiskTier::Read, policy),
+            )
+        })
     });
     let mcp = McpConfig {
         extra: extra.into_iter().collect(),

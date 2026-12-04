@@ -44,16 +44,20 @@ pub(crate) struct Routed {
 }
 
 impl Routed {
-    /// Whether the caller may make a row: listed and not denied by the registry's policy. The one rule: the create
-    /// refuses on it and the list's `canCreate` says it, so the two cannot drift.
+    /// Whether the caller may make a row: listed and let by the policy for the create (a Change) read through the
+    /// caller's principal. The create reads the head of the file first, and that read is a Read call of the caller, so
+    /// a credential without the Read tier may not either (without it `canCreate` would say yes to a caller the create
+    /// refuses). The one rule: the create refuses on it and the list's `canCreate` says it, so the two cannot drift.
     fn can_create(&self, who: &Principal) -> bool {
-        (self.gate.may)(&who.actor) && self.gate.policy == Some(meldframe_module::Policy::Auto)
+        (self.gate.may)(&who.actor)
+            && who.may(meldframe_module::RiskTier::Read)
+            && (self.gate.policy)(who) == meldframe_module::Policy::Auto
     }
 
     /// Whether the caller may read a file as it was at a checkpoint: the same people as make one, under the policy of
     /// `checkpoint_state`.
     pub(crate) fn can_read_state(&self, who: &Principal) -> bool {
-        let allowed = self.gate.state_policy == Some(meldframe_module::Policy::Auto);
+        let allowed = (self.gate.state_policy)(who) == meldframe_module::Policy::Auto;
         allowed && (self.gate.may)(&who.actor)
     }
 }

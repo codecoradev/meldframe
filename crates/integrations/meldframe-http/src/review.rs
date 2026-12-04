@@ -10,7 +10,7 @@
 
 use crate::adapter::add_tool_listing;
 use crate::mcp::{Extra, ExtraCall, Reader};
-use crate::{Failure, Shared, valid_file};
+use crate::{Check, Failure, Shared, valid_file};
 use design_review::{
     DESCRIPTION, Item, MAX_ADD, MAX_ITEMS, MAX_TEXT, ReviewError, ReviewStore, Status, TOOL,
     check_batch, check_item,
@@ -100,28 +100,26 @@ pub(crate) struct DesignReview {
     shared: Arc<Shared>,
     reader: Arc<dyn Reader>,
     store: Arc<dyn ReviewStore>,
-    read: Option<Policy>,
-    change: Option<Policy>,
+    read: Check,
+    change: Check,
 }
 
 impl std::fmt::Debug for DesignReview {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("DesignReview")
-            .field("read", &self.read)
-            .field("change", &self.change)
-            .finish_non_exhaustive()
+        f.debug_struct("DesignReview").finish_non_exhaustive()
     }
 }
 
-/// The tool, for `McpConfig::extra`. `read` and `change` are the policies of the two tiers it serves (a list is a
-/// Read, add, link and mark are Changes): only `Some(Policy::Auto)` lets a call of that tier run. `reader` finds the
-/// batches a caller wrote, `shared` runs the work under the slots and the time limit of every other call.
+/// The tool, for `McpConfig::extra`. `read` and `change` are the checks of the two tiers it serves (a list is a Read,
+/// add, link and mark are Changes), each asked with the caller's principal on every call: only `Policy::Auto` lets a
+/// call of that tier run, so a Read-capped agent lists and is refused the writes. `reader` finds the batches a caller
+/// wrote, `shared` runs the work under the slots and the time limit of every other call.
 pub fn tool(
     shared: Arc<Shared>,
     reader: Arc<dyn Reader>,
     store: Arc<dyn ReviewStore>,
-    read: Option<Policy>,
-    change: Option<Policy>,
+    read: Check,
+    change: Check,
 ) -> Arc<dyn Extra> {
     Arc::new(DesignReview {
         shared,
@@ -152,14 +150,14 @@ fn need<T>(v: Option<T>, name: &str, action: &str) -> Result<T, Fail> {
 }
 
 impl DesignReview {
-    /// Whether the policy of the tier lets the call run.
-    fn allowed(&self, a: &Action) -> bool {
-        let policy = if matches!(a, Action::List) {
-            self.read
+    /// Whether the policy of the tier lets the call run for this caller.
+    fn allowed(&self, who: &Principal, a: &Action) -> bool {
+        let check = if matches!(a, Action::List) {
+            &self.read
         } else {
-            self.change
+            &self.change
         };
-        policy == Some(Policy::Auto)
+        check(who) == Policy::Auto
     }
 
     async fn run(&self, who: Principal, a: Map<String, Value>) -> Result<Value, Fail> {
@@ -170,7 +168,7 @@ impl DesignReview {
                 false,
             )
         })?;
-        if !self.allowed(&args.action) {
+        if !self.allowed(&who, &args.action) {
             return Err(Fail(
                 "forbidden",
                 "the policy does not allow this call".into(),

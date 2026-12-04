@@ -1,8 +1,8 @@
 //! What the server hands the routes: who may make a row, the policies, the publisher of the frame and the bounds of the state route.
 
 use super::state::Past;
+use crate::Check;
 use meldframe_host::Principal;
-use meldframe_module::Policy;
 use meldframe_protocol::ServerMsg;
 use std::sync::Arc;
 
@@ -14,24 +14,22 @@ pub type Publish = Arc<dyn Fn(&Principal, &str, ServerMsg) -> usize + Send + Syn
 /// builds the closure from `MELDFRAME_REVIEWERS`, so this crate does not depend on the activity one).
 pub type May = Arc<dyn Fn(&str) -> bool + Send + Sync>;
 
-/// What the server hands the routes: who may make a row or read a file at one, what the registry's policy for
-/// [`CREATE_TOOL`] and for [`STATE_TOOL`] is (each call is made only under `Auto`), the publisher of the frame and the
-/// reader of the log the state route replays.
+/// What the server hands the routes: who may make a row or read a file at one, the checks of [`CREATE_TOOL`] (a Change)
+/// and of [`STATE_TOOL`] (a Read) (each call is made only under `Auto`, asked with the caller's principal on every call,
+/// so a caller whose cap lacks the tier is refused even when listed), the publisher of the frame and the reader of the
+/// log the state route replays.
 #[derive(Clone)]
 pub struct Gate {
     pub may: May,
-    pub policy: Option<Policy>,
-    pub state_policy: Option<Policy>,
+    pub policy: Check,
+    pub state_policy: Check,
     pub publish: Publish,
     pub past: Arc<dyn Past>,
 }
 
 impl std::fmt::Debug for Gate {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Gate")
-            .field("policy", &self.policy)
-            .field("state_policy", &self.state_policy)
-            .finish_non_exhaustive()
+        f.debug_struct("Gate").finish_non_exhaustive()
     }
 }
 

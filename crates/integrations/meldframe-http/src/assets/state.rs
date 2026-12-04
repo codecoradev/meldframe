@@ -1,7 +1,7 @@
 //! What the routes and the tool share: the store, the count of the bytes, the upload places and the limits.
 
 use super::options::OpsStorage;
-use crate::{Shared, Slots};
+use crate::{Check, Shared, Slots};
 use assets::{AssetError, BlobStore, Reserve, Usage, check_upload};
 use std::sync::Arc;
 use std::time::Duration;
@@ -13,6 +13,8 @@ pub(crate) struct State_ {
     pub(super) ops_storage: OpsStorage,
     pub(super) uploads: Slots,
     pub(super) upload_timeout: Duration,
+    /// The policy of a write for the caller (see `Options::policy`).
+    pub(crate) policy: Check,
 }
 
 /// Why a store call stopped: the asset is wrong, or the workspace has no room for it.

@@ -18,7 +18,7 @@ use super::service::Publish;
 use super::wire::{frame, row};
 use crate::adapter::{Fail, now_ms};
 use crate::mcp::Reader;
-use crate::{Shared, peer, valid_file};
+use crate::{Check, Shared, peer, valid_file};
 use activity_store::ActivityError;
 use axum::extract::{Path, Request, State};
 use axum::{Json, body::Body, http::StatusCode, response::IntoResponse};
@@ -41,7 +41,7 @@ const MAX_BODY: usize = 1024;
 /// Who may set a review state, what the registry's policy says, and what a change needs to be logged and sent.
 pub(crate) struct Setter {
     reviewers: Reviewers,
-    policy: Option<Policy>,
+    policy: Check,
     reader: Arc<dyn Reader>,
     live: Option<Publish>,
 }
@@ -50,7 +50,6 @@ impl std::fmt::Debug for Setter {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Setter")
             .field("reviewers", &self.reviewers.len())
-            .field("policy", &self.policy)
             .finish_non_exhaustive()
     }
 }
@@ -60,13 +59,13 @@ impl Setter {
     pub(crate) fn new(reader: Arc<dyn Reader>, live: Option<Publish>) -> Self {
         Setter {
             reviewers: Reviewers::default(),
-            policy: None,
+            policy: Arc::new(|_: &Principal| Policy::Deny),
             reader,
             live,
         }
     }
 
-    pub(crate) fn with(&self, reviewers: Reviewers, policy: Option<Policy>) -> Self {
+    pub(crate) fn with(&self, reviewers: Reviewers, policy: Check) -> Self {
         Setter {
             reviewers,
             policy,
@@ -75,11 +74,12 @@ impl Setter {
         }
     }
 
-    /// Whether the caller may set a review state: listed in `MELDFRAME_REVIEWERS` and not denied by the registry's
-    /// policy for the setter. The one rule: the route refuses on it and the list route's `canReview` says it, so
-    /// the two cannot drift.
+    /// Whether the caller may set a review state: listed in `MELDFRAME_REVIEWERS` and let by the policy for the setter
+    /// (a Change) read through the caller's principal, so an agent whose cap lacks the Change tier may not even when
+    /// its actor is listed. The one rule: the route refuses on it and the list route's `canReview` says it, so the two
+    /// cannot drift.
     pub(crate) fn can_review(&self, who: &Principal) -> bool {
-        self.reviewers.contains(&who.actor) && self.policy == Some(Policy::Auto)
+        self.reviewers.contains(&who.actor) && (self.policy)(who) == Policy::Auto
     }
 
     /// One entry of the call log: in a slot of the principal and under the time limit, like every other call (a

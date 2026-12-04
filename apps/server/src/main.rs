@@ -125,30 +125,37 @@ fn serve(
         let held = usage.clone();
         server.with_extra_storage(move |ws| held.used(ws).unwrap_or(0))
     };
+    // What the registry says for each tool, read once and handed to its route as a check that asks the caller's
+    // principal on every call (ADR-0022, slice 15a): a person's `Ask` is `Auto`, a tier outside an agent's cap is
+    // `Deny`, and a tool the registry does not have is `Deny`.
     #[cfg(feature = "capture")]
-    let capture_policy = server.registry().policy_for("capture");
+    let capture_policy = meldframe_http_agents::tool_check(server.registry(), "capture");
     #[cfg(feature = "assets")]
-    let upload_policy = server.registry().policy_for(assets::UPLOAD_TOOL);
+    let upload_policy = meldframe_http_agents::tool_check(server.registry(), assets::UPLOAD_TOOL);
     #[cfg(feature = "design-review")]
-    let review_policy = server.registry().policy_for(design_review::TOOL);
+    let review_policy = meldframe_http_agents::tool_check(server.registry(), design_review::TOOL);
     #[cfg(feature = "activity")]
     let batches_policy = meldframe_http::activity::policies(server.registry())?;
     #[cfg(feature = "checkpoints")]
     let (reviewers, create_policy, state_policy) = (
         batches_policy.reviewers.clone(),
-        server
-            .registry()
-            .policy_for(meldframe_http::checkpoints::CREATE_TOOL),
-        server
-            .registry()
-            .policy_for(meldframe_http::checkpoints::STATE_TOOL),
+        meldframe_http_agents::tool_check(
+            server.registry(),
+            meldframe_http::checkpoints::CREATE_TOOL,
+        ),
+        meldframe_http_agents::tool_check(
+            server.registry(),
+            meldframe_http::checkpoints::STATE_TOOL,
+        ),
     );
     #[cfg(feature = "export")]
-    let export_policy = server.registry().policy_for(export::TOOL);
+    let export_policy = meldframe_http_agents::tool_check(server.registry(), export::TOOL);
     #[cfg(feature = "variables-import")]
-    let import_policy = server.registry().policy_for(variables_import::TOOL);
+    let import_policy =
+        meldframe_http_agents::tool_check(server.registry(), variables_import::TOOL);
     #[cfg(feature = "html-import")]
-    let html_import_policy = server.registry().policy_for(html_import::TOOL);
+    let html_import_policy =
+        meldframe_http_agents::tool_check(server.registry(), html_import::TOOL);
     // `shared` outlives `block_on`: the last reference to a PgStore runtime must not drop inside one.
     let shared = Arc::new(SharedServer::new(server));
     let mut tokens = DevTokens::parse(&spec)?;
@@ -256,10 +263,13 @@ fn serve(
             blobs,
             usage,
             Arc::new(move |ws| ops.ops_storage(ws)),
-            meldframe_http::assets::Options::default(),
+            meldframe_http::assets::Options {
+                policy: upload_policy,
+                ..Default::default()
+            },
         );
         app = app.merge(assets.routes());
-        extra_tools.push(assets.tool(upload_policy));
+        extra_tools.push(assets.tool());
     }
     #[cfg(feature = "design-review")]
     extra_tools.push(meldframe_http::review::tool(
@@ -267,9 +277,12 @@ fn serve(
         shared.clone(),
         reviews,
         // A list is a Read of the one tool, which is registered as a Change.
-        Some(meldframe_module::default_policy(
+        meldframe_http::check_of(
             meldframe_module::RiskTier::Read,
-        )),
+            Some(meldframe_module::default_policy(
+                meldframe_module::RiskTier::Read,
+            )),
+        ),
         review_policy,
     ));
     #[cfg(feature = "export")]

@@ -16,6 +16,8 @@ mod auth;
 mod bound;
 #[cfg(feature = "capture")]
 pub mod capture;
+#[cfg(feature = "mcp")]
+mod check;
 #[cfg(feature = "checkpoints")]
 pub mod checkpoints;
 mod config;
@@ -54,6 +56,8 @@ pub use auth::{
     SessionRef, SpecError, WallClock, bearer, check_dev_listen, check_dev_tokens_allowed,
     dev_tokens_warning,
 };
+#[cfg(feature = "mcp")]
+pub use check::{Check, check_of, standard};
 pub use config::Config;
 pub use conn::{CappedListener, real_client, serve, serve_with_shutdown};
 pub use meldframe_batch::Guard;

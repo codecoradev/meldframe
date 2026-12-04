@@ -216,7 +216,11 @@ async fn too_many_editors_in_a_workspace_are_told_busy_and_the_agent_hears_busy(
 
 #[tokio::test]
 async fn a_policy_that_is_not_auto_refuses_the_tool() {
-    let h = start_setup(|s| s.options.policy = Some(Policy::Deny)).await;
+    let h = start_setup(|s| {
+        s.options.policy =
+            meldframe_http::check_of(meldframe_module::RiskTier::Read, Some(Policy::Deny));
+    })
+    .await;
     let _editor = Editor::open(&h, PERSON, "f1", &["capture"]).await;
     let a = agent(&h, AGENT).await;
     assert_eq!(

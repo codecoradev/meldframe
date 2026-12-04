@@ -10,9 +10,9 @@
 //! whose box that measurer decides (`ExportOptions::estimated_text`).
 
 use crate::Failure;
-use crate::Shared;
 use crate::adapter::{failure, read_tool_listing};
 use crate::mcp::{Extra, ExtraCall};
+use crate::{Check, Shared};
 use export::{DESCRIPTION, ExportOptions, Format, TOOL};
 use meldframe_host::Principal;
 use meldframe_layout::StubMeasurer;
@@ -104,20 +104,18 @@ fn findings(list: &[export::Finding]) -> Value {
 struct ExportTool {
     shared: Arc<Shared>,
     source: Arc<dyn FrameSource>,
-    policy: Option<Policy>,
+    policy: Check,
 }
 
 impl std::fmt::Debug for ExportTool {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("ExportTool")
-            .field("policy", &self.policy)
-            .finish_non_exhaustive()
+        f.debug_struct("ExportTool").finish_non_exhaustive()
     }
 }
 
 impl ExportTool {
     async fn run(&self, who: Principal, a: Map<String, Value>) -> CallToolResult {
-        if self.policy != Some(Policy::Auto) {
+        if (self.policy)(&who) != Policy::Auto {
             return failure(
                 "forbidden",
                 "the policy does not allow an export for this call",
@@ -206,13 +204,10 @@ impl Extra for ExportTool {
     }
 }
 
-/// The tool for `McpConfig::extra`. `policy` is what the registry says for [`TOOL`]; the tool refuses unless it is
-/// `Auto`, so a build without the module serves nothing.
-pub fn tool(
-    shared: Arc<Shared>,
-    source: Arc<dyn FrameSource>,
-    policy: Option<Policy>,
-) -> Arc<dyn Extra> {
+/// The tool for `McpConfig::extra`. `policy` is the check of [`TOOL`] (a Read), asked with the caller's principal on every
+/// call; the tool refuses unless it says `Auto`, so a build without the module serves nothing and a caller whose cap
+/// lacks the Read tier is refused.
+pub fn tool(shared: Arc<Shared>, source: Arc<dyn FrameSource>, policy: Check) -> Arc<dyn Extra> {
     Arc::new(ExportTool {
         shared,
         source,
