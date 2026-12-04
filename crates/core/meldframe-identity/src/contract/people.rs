@@ -1,33 +1,10 @@
-//! The cases every adapter of `IdentityStore` passes, and `store_contract!` that runs them as tests.
-//!
-//! An adapter's test file calls [`store_contract!`](crate::store_contract) with a function that returns a fresh,
-//! empty store, or `None` when its backend is not available (a Postgres adapter without `DATABASE_URL`): the cases
-//! then skip, loudly, unless `MELDFRAME_REQUIRE_PG` is set, which makes a missing backend a failure (CI sets it).
-//! Each case gets its own store.
+//! The contract cases for people, workspaces, memberships, the allow-list and disabling (E2.1, ADR-0022).
 
+use super::fixtures::{ids, listed, sign_in, subject};
 use crate::{
-    IdentityError, IdentityStore, NewIds, PersonId, Role, SignIn, SignupPolicy, Subject,
-    WorkspaceId,
+    DisabledPerson, IdentityError, IdentityStore, MAX_TIME_MS, NewIds, PersonId, Role, SignIn,
+    SignupPolicy, Subject, WorkspaceId,
 };
-
-const ISSUER: &str = "https://id.example/";
-
-fn subject(sub: &str) -> Subject {
-    Subject::new(ISSUER, sub).expect("a plain subject")
-}
-
-/// Ids made from one byte, so two numbers give two different people and workspaces.
-fn ids(n: u8) -> NewIds {
-    NewIds::from_entropy(&[n; 26])
-}
-
-fn sign_in(sub: &str, n: u8, policy: SignupPolicy) -> SignIn {
-    SignIn::new(subject(sub), "Ada", ids(n), policy)
-}
-
-fn listed(store: &mut impl IdentityStore, sub: &str) {
-    store.allow_subject(&subject(sub)).expect("allow");
-}
 
 /// A subject that is not listed is refused, and nothing is created: no person, no workspace.
 pub fn an_unlisted_subject_is_refused_and_nothing_is_created(store: &mut impl IdentityStore) {
@@ -225,20 +202,30 @@ pub fn the_display_name_is_made_safe_capped_and_never_empty(store: &mut impl Ide
 }
 
 /// Disabling a person marks it with the time of the first call, a second call changes nothing, the person can no
-/// longer sign in, and the rows stay (a tombstone-ready id, a workspace that is still there).
+/// longer sign in, and the rows stay (a tombstone-ready id, a workspace that is still there). A person with no session
+/// and no grant has nothing to end.
 pub fn a_disabled_person_cannot_sign_in_and_disabling_twice_keeps_the_first_time(
     store: &mut impl IdentityStore,
 ) {
     let open = SignupPolicy::Open { max_people: 5 };
     let a = store.sign_in(sign_in("a", 1, open)).unwrap();
-    assert_eq!(store.disable(&a.person.id, 1_000), Ok(()));
-    assert_eq!(store.disable(&a.person.id, 2_000), Ok(()));
+    assert_eq!(
+        store.disable(&a.person.id, 1_000),
+        Ok(DisabledPerson::default())
+    );
+    assert_eq!(
+        store.disable(&a.person.id, 2_000),
+        Ok(DisabledPerson::default())
+    );
     let person = store.person(&a.person.id).unwrap().unwrap();
     assert!(person.is_disabled());
     assert_eq!(person.disabled_at_ms, Some(1_000));
     // A time of 0 is a time, not the mark of a person who is not disabled.
     let z = store.sign_in(sign_in("z", 9, open)).unwrap();
-    assert_eq!(store.disable(&z.person.id, 0), Ok(()));
+    assert_eq!(
+        store.disable(&z.person.id, 0),
+        Ok(DisabledPerson::default())
+    );
     let person = store.person(&z.person.id).unwrap().unwrap();
     assert!(person.is_disabled());
     assert_eq!(person.disabled_at_ms, Some(0));
@@ -260,38 +247,19 @@ pub fn disabling_an_unknown_person_is_refused(store: &mut impl IdentityStore) {
     );
 }
 
-/// Generate one `#[test]` per contract case, each against a store from `$make` (`fn() -> Option<impl IdentityStore>`).
-/// A test file that runs under WASM needs `use wasm_bindgen_test::wasm_bindgen_test as test;` on `wasm32` first.
-#[macro_export]
-macro_rules! store_contract {
-    ($make:path) => {
-        $crate::store_contract!(@each $make,
-            an_unlisted_subject_is_refused_and_nothing_is_created,
-            a_listed_subject_signs_in_and_gets_a_person_and_one_personal_workspace,
-            a_second_sign_in_finds_the_same_person_and_workspace_and_creates_nothing,
-            the_same_subject_at_another_issuer_is_another_person,
-            allowing_a_subject_twice_is_one_entry,
-            an_existing_person_signs_in_again_whatever_the_policy_says,
-            open_signup_admits_anyone_up_to_the_cap,
-            two_people_do_not_share_a_workspace,
-            ids_that_are_taken_are_refused_and_nothing_is_overwritten,
-            the_display_name_is_made_safe_capped_and_never_empty,
-            a_disabled_person_cannot_sign_in_and_disabling_twice_keeps_the_first_time,
-            disabling_an_unknown_person_is_refused
-        );
-    };
-    (@each $make:path, $($case:ident),+) => {
-        $(
-            #[test]
-            fn $case() {
-                match $make() {
-                    Some(mut store) => $crate::contract::$case(&mut store),
-                    None if ::std::env::var_os("MELDFRAME_REQUIRE_PG").is_some() => {
-                        panic!("MELDFRAME_REQUIRE_PG is set but the identity backend is not available")
-                    }
-                    None => eprintln!("SKIPPED {}: the identity backend is not available", stringify!($case)),
-                }
-            }
-        )+
-    };
+/// A time that a database cannot keep is refused and the person is not disabled; the largest time it can keep is taken.
+pub fn disabling_refuses_a_time_past_what_can_be_stored(store: &mut impl IdentityStore) {
+    let open = SignupPolicy::Open { max_people: 5 };
+    let a = store.sign_in(sign_in("a", 1, open)).unwrap();
+    assert_eq!(
+        store.disable(&a.person.id, MAX_TIME_MS + 1),
+        Err(IdentityError::BadTime)
+    );
+    assert!(!store.person(&a.person.id).unwrap().unwrap().is_disabled());
+    assert_eq!(
+        store.disable(&a.person.id, MAX_TIME_MS),
+        Ok(DisabledPerson::default())
+    );
+    let stored = store.person(&a.person.id).unwrap().unwrap();
+    assert_eq!(stored.disabled_at_ms, Some(MAX_TIME_MS));
 }

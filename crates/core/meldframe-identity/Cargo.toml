@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-identity"
-description = "People, workspaces and memberships (E2.1, ADR-0022): the identity of a subject, the sign-up allow-list, the actor of a person, the synchronous IdentityStore seam, its memory adapter and the contract every adapter passes. No I/O, no clock, no randomness."
+description = "Identity (E2.1, E2.2, E2.4, ADR-0022): people, workspaces and memberships, the sign-up allow-list, sign-in sessions with their limits, login attempts, agent grants with their states, the deny and the not-before bound, the synchronous IdentityStore seam, its memory adapter, the SessionLookup of the cookie authenticator and the contract every adapter passes. No I/O, no clock of its own, no randomness."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -15,7 +15,16 @@ kind = "core"
 contract = []
 
 [dependencies]
+# `SessionLookup`, `SessionRef`, `SessionLimits` and `WallClock`: the seam this crate implements over its store.
+meldframe-auth = { path = "../meldframe-auth" }
+# The risk tiers a grant's cap is a set of.
+meldframe-module = { path = "../meldframe-module" }
 meldframe-text = { path = "../meldframe-text" }
+# The cookie of a session and the secrets of a login attempt are base64url text of bytes the caller drew.
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+# The name of a session and the key of a client are the SHA-256 of text, and nothing else of `sha2` is used (the same
+# entry as `meldframe-oidc`; `std` stays off).
+sha2 = { version = "0.10", default-features = false }
 
 [dev-dependencies]
 # The tests of this crate run the contract on the memory adapter.
