@@ -59,6 +59,15 @@ pub enum EndReason {
 }
 
 impl EndReason {
+    /// Every reason, in the order of the enum.
+    pub const ALL: [EndReason; 5] = [
+        EndReason::SignedOut,
+        EndReason::SignedOutEverywhere,
+        EndReason::BackChannel,
+        EndReason::Evicted,
+        EndReason::PersonDisabled,
+    ];
+
     /// The stable lower-case word of the reason, as a store writes it.
     pub fn as_str(self) -> &'static str {
         match self {
@@ -106,6 +115,17 @@ impl Session {
     /// [`SessionLimits::live`]).
     pub fn is_live(&self, now: u64, limits: &SessionLimits) -> bool {
         self.ended.is_none() && limits.live(now, self.created_ms, self.last_seen_ms)
+    }
+
+    /// Whether the session holds one of its person's [`MAX_SESSIONS_PER_PERSON`] slots at `now`: it has not ended and
+    /// has not run out of time under `limits`. Unlike [`Session::is_live`] it does not ask whether a time is further
+    /// ahead of the clock than the leeway: a session that began ahead of the store's clock (the clock went back) is
+    /// not found by a lookup until the clock catches up, but it still holds its slot, so that a clock that steps back
+    /// and forward again cannot bring a person over ten. The one reading that every adapter counts by.
+    pub fn holds_slot(&self, now: u64, limits: &SessionLimits) -> bool {
+        self.ended.is_none()
+            && now.saturating_sub(self.created_ms) < limits.absolute_ms
+            && now.saturating_sub(self.last_seen_ms) < limits.idle_ms
     }
 
     /// What the authenticator needs of the session: the workspace, the actor of the person and the two times.

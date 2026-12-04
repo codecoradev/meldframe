@@ -1457,6 +1457,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-identity-pg"
+version = "0.0.0"
+dependencies = [
+ "meldframe-auth",
+ "meldframe-identity",
+ "meldframe-module",
+ "meldframe-store-pg",
+ "meldframe-text",
+ "sqlx",
+ "tokio",
+]
+
+[[package]]
 name = "meldframe-layout"
 version = "0.0.0"
 dependencies = [

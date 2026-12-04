@@ -24,7 +24,7 @@ VERSION=$(grep -oE 'SCHEMA_VERSION: u32 = [0-9]+' crates/core/meldframe-protocol
 psql "$ADMIN_URL" -q -v ON_ERROR_STOP=1 -c "create database $DB"
 trap 'psql "$ADMIN_URL" -q -c "drop database if exists $DB" >/dev/null 2>&1 || true' EXIT
 
-echo "[1/5] migrations apply to an empty database"
+echo "[1/6] migrations apply to an empty database"
 shopt -s nullglob
 FILES=(migrations/*.sql)
 [ ${#FILES[@]} -gt 0 ] || { echo "FAIL: no migrations found" >&2; exit 1; }
@@ -33,7 +33,7 @@ for f in "${FILES[@]}"; do
   psql "$URL" -q -v ON_ERROR_STOP=1 -f "$f" >/dev/null
 done
 
-echo "[2/5] every stored file, op and snapshot carries a schema version"
+echo "[2/6] every stored file, op and snapshot carries a schema version"
 psql "$URL" -q -v ON_ERROR_STOP=1 -v v="$VERSION" <<'SQL'
 do $$
 declare t text;
@@ -71,7 +71,7 @@ begin
 end $$;
 SQL
 
-echo "[3/5] ops and calls are append-only; ops are idempotent per actor and file"
+echo "[3/6] ops and calls are append-only; ops are idempotent per actor and file"
 psql "$URL" -q -v ON_ERROR_STOP=1 <<'SQL'
 do $$
 begin
@@ -120,7 +120,7 @@ begin
   if exists (select 1 from ops) or exists (select 1 from snapshots) then raise exception 'history outlived its file'; end if;
 end $$;
 SQL
-echo "[4/5] batch headers (ADR-0021): bounds of a row, what an update may change, and the cascade with the file"
+echo "[4/6] batch headers (ADR-0021): bounds of a row, what an update may change, and the cascade with the file"
 psql "$URL" -q -v ON_ERROR_STOP=1 -v v="$VERSION" <<'SQL'
 do $$
 begin
@@ -272,7 +272,7 @@ begin
   if exists (select 1 from batches) or exists (select 1 from batch_files) then raise exception 'headers outlived their file'; end if;
 end $$;
 SQL
-echo "[5/5] checkpoints (ADR-0023): the shape and bounds of a row, a row never changes, and the cascade with the file"
+echo "[5/6] checkpoints (ADR-0023): the shape and bounds of a row, a row never changes, and the cascade with the file"
 psql "$URL" -q -v ON_ERROR_STOP=1 <<'SQL'
 do $$
 begin
@@ -373,6 +373,275 @@ begin
   -- Deleting a file removes its checkpoints and their counters with it, so a file name that is recreated starts again.
   delete from files where id = 'f4';
   if exists (select 1 from checkpoints) or exists (select 1 from checkpoint_files) then raise exception 'checkpoints outlived their file'; end if;
+end $$;
+SQL
+echo "[6/6] identity (ADR-0022): one person for a subject, a session that ended and a grant that was revoked stay so, one live grant for a person and client, an auth event that is never edited, and the cascade with the person"
+psql "$URL" -q -v ON_ERROR_STOP=1 <<'SQL'
+create function pg_temp.mkgrant(gid text, cid text, st text) returns void as $$
+  insert into agent_grants (id, person_id, workspace_id, client_id, client_hash, label, state, cap, created_ms)
+  values (gid, 'per_aaaaaaaaaaaaaaaaaaaa', 'ws_aaaaaaaaaaaaaaaaaaaa', cid,
+          encode(sha256(convert_to(cid, 'UTF8')), 'hex'), 'c', st, 'read', 10)
+$$ language sql;
+
+insert into people (id, issuer, subject, display_name) values
+  ('per_aaaaaaaaaaaaaaaaaaaa', 'https://id.example/', 'u1', 'Ada'),
+  ('per_bbbbbbbbbbbbbbbbbbbb', 'https://id.example/', 'u2', 'Eve');
+insert into workspaces (id, name, owner_id) values
+  ('ws_aaaaaaaaaaaaaaaaaaaa', 'Ada', 'per_aaaaaaaaaaaaaaaaaaaa'),
+  ('ws_bbbbbbbbbbbbbbbbbbbb', 'Eve', 'per_bbbbbbbbbbbbbbbbbbbb');
+insert into memberships (workspace_id, person_id, role) values
+  ('ws_aaaaaaaaaaaaaaaaaaaa', 'per_aaaaaaaaaaaaaaaaaaaa', 'owner'),
+  ('ws_bbbbbbbbbbbbbbbbbbbb', 'per_bbbbbbbbbbbbbbbbbbbb', 'owner');
+
+do $$
+declare
+  now_ms bigint := (extract(epoch from clock_timestamp()) * 1000)::bigint;
+  day_ms bigint := 86400000;
+begin
+  -- A person is a subject of one issuer; the same subject at another issuer is another person.
+  begin insert into people (id, issuer, subject, display_name) values ('per_cccccccccccccccccccc', 'https://id.example/', 'u1', 'Dup');
+    raise exception 'a second person for one issuer and subject was accepted';
+  exception when unique_violation then null; end;
+  insert into people (id, issuer, subject, display_name) values ('per_cccccccccccccccccccc', 'https://other.example/', 'u1', 'Other');
+  begin insert into people (id, issuer, subject, display_name) values ('per_dddddddddddddddddddd', 'https://id.example/', 'u3', '');
+    raise exception 'an empty display name was accepted';
+  exception when check_violation then null; end;
+  begin insert into people (id, issuer, subject, display_name) values ('Per_dddddddddddddddddddd', 'https://id.example/', 'u3', 'X');
+    raise exception 'an id of the wrong shape was accepted';
+  exception when check_violation then null; end;
+  begin insert into memberships (workspace_id, person_id, role) values ('ws_bbbbbbbbbbbbbbbbbbbb', 'per_cccccccccccccccccccc', 'member');
+    raise exception 'a role that is not owner was accepted';
+  exception when check_violation then null; end;
+  begin update people set id = 'per_dddddddddddddddddddd' where id = 'per_cccccccccccccccccccc';
+    raise exception 'a person changed their id';
+  exception when others then if sqlerrm not like 'a person keeps their id%' then raise; end if; end;
+  update people set disabled_at_ms = 5 where id = 'per_cccccccccccccccccccc';
+  begin update people set disabled_at_ms = 6 where id = 'per_cccccccccccccccccccc';
+    raise exception 'the time of a disabling was moved';
+  exception when others then if sqlerrm not like 'a person is disabled once%' then raise; end if; end;
+  begin update people set disabled_at_ms = null where id = 'per_cccccccccccccccccccc';
+    raise exception 'a person was enabled again';
+  exception when others then if sqlerrm not like 'a person is disabled once%' then raise; end if; end;
+  begin insert into allowed_subjects (issuer, subject) values ('https://id.example/', 'x'), ('https://id.example/', 'x');
+    raise exception 'a subject was allowed twice';
+  exception when unique_violation then null; end;
+
+  -- Sessions: the shape of a row, the workspace of the person, a last use that only rises, and an ended session that
+  -- never changes.
+  insert into sign_in_sessions (id_hash, person_id, workspace_id, created_ms, last_seen_ms)
+    values (repeat('a', 64), 'per_aaaaaaaaaaaaaaaaaaaa', 'ws_aaaaaaaaaaaaaaaaaaaa', 10, 10);
+  begin insert into sign_in_sessions (id_hash, person_id, workspace_id, created_ms, last_seen_ms)
+    values (repeat('A', 64), 'per_aaaaaaaaaaaaaaaaaaaa', 'ws_aaaaaaaaaaaaaaaaaaaa', 10, 10);
+    raise exception 'a session name that is not a lower-case digest was accepted';
+  exception when check_violation then null; end;
+  begin insert into sign_in_sessions (id_hash, person_id, workspace_id, created_ms, last_seen_ms)
+    values (repeat('b', 64), 'per_aaaaaaaaaaaaaaaaaaaa', 'ws_bbbbbbbbbbbbbbbbbbbb', 10, 10);
+    raise exception 'a session in a workspace the person is not in was accepted';
+  exception when foreign_key_violation then null; end;
+  begin insert into sign_in_sessions (id_hash, person_id, workspace_id, created_ms, last_seen_ms)
+    values (repeat('c', 64), 'per_aaaaaaaaaaaaaaaaaaaa', 'ws_aaaaaaaaaaaaaaaaaaaa', 10, 9);
+    raise exception 'a last use before the start was accepted';
+  exception when check_violation then null; end;
+  begin insert into sign_in_sessions (id_hash, person_id, workspace_id, created_ms, last_seen_ms, ended_at_ms)
+    values (repeat('d', 64), 'per_aaaaaaaaaaaaaaaaaaaa', 'ws_aaaaaaaaaaaaaaaaaaaa', 10, 10, 11);
+    raise exception 'an end with no reason was accepted';
+  exception when check_violation then null; end;
+  begin insert into sign_in_sessions (id_hash, person_id, workspace_id, created_ms, last_seen_ms, end_reason)
+    values (repeat('d', 64), 'per_aaaaaaaaaaaaaaaaaaaa', 'ws_aaaaaaaaaaaaaaaaaaaa', 10, 10, 'signed_out');
+    raise exception 'a reason with no end was accepted';
+  exception when check_violation then null; end;
+  begin insert into sign_in_sessions (id_hash, person_id, workspace_id, created_ms, last_seen_ms, ended_at_ms, end_reason)
+    values (repeat('d', 64), 'per_aaaaaaaaaaaaaaaaaaaa', 'ws_aaaaaaaaaaaaaaaaaaaa', 10, 10, 11, 'bogus');
+    raise exception 'a reason that is not one of ours was accepted';
+  exception when check_violation then null; end;
+  update sign_in_sessions set last_seen_ms = 20 where id_hash = repeat('a', 64);
+  begin update sign_in_sessions set last_seen_ms = 15 where id_hash = repeat('a', 64);
+    raise exception 'the last use of a session went back';
+  exception when others then if sqlerrm not like 'the last use of a session only rises%' then raise; end if; end;
+  begin update sign_in_sessions set created_ms = 1 where id_hash = repeat('a', 64);
+    raise exception 'the start of a session was changed';
+  exception when others then if sqlerrm not like 'a session keeps what it was made with%' then raise; end if; end;
+  update sign_in_sessions set ended_at_ms = 30, end_reason = 'signed_out' where id_hash = repeat('a', 64);
+  begin update sign_in_sessions set ended_at_ms = null, end_reason = null where id_hash = repeat('a', 64);
+    raise exception 'a session that ended came back';
+  exception when others then if sqlerrm not like 'a session that ended never changes%' then raise; end if; end;
+  begin update sign_in_sessions set end_reason = 'evicted' where id_hash = repeat('a', 64);
+    raise exception 'the reason of an ended session was changed';
+  exception when others then if sqlerrm not like 'a session that ended never changes%' then raise; end if; end;
+  begin update sign_in_sessions set last_seen_ms = 25 where id_hash = repeat('a', 64);
+    raise exception 'an ended session was used';
+  exception when others then if sqlerrm not like 'a session that ended never changes%' then raise; end if; end;
+
+  -- A login: the shape of each secret and a return path that stays on the site.
+  insert into login_attempts (name_hash, state, nonce, verifier, return_to, created_ms)
+    values (repeat('a', 64), repeat('s', 43), repeat('n', 43), repeat('v', 43), '/x', 1);
+  begin insert into login_attempts (name_hash, state, nonce, verifier, return_to, created_ms)
+    values (repeat('b', 64), repeat('s', 42), repeat('n', 43), repeat('v', 43), '/x', 1);
+    raise exception 'a state under 43 bytes was accepted';
+  exception when check_violation then null; end;
+  begin insert into login_attempts (name_hash, state, nonce, verifier, return_to, created_ms)
+    values (repeat('b', 64), repeat('s', 43), repeat('n', 43), repeat('v', 43), 'https://elsewhere.example/', 1);
+    raise exception 'a return path that is not a path of the site was accepted';
+  exception when check_violation then null; end;
+  begin insert into login_attempts (name_hash, state, nonce, verifier, return_to, created_ms)
+    values (repeat('b', 63), repeat('s', 43), repeat('n', 43), repeat('v', 43), '/x', 1);
+    raise exception 'a login name of the wrong size was accepted';
+  exception when check_violation then null; end;
+  begin insert into backchannel_jti (issuer, jti, until_ms) values ('https://id.example/', 'j', 1), ('https://id.example/', 'j', 2);
+    raise exception 'a logout token id was taken twice';
+  exception when unique_violation then null; end;
+
+  -- Grants: one live grant for a person and a client, whatever wrote it.
+  perform pg_temp.mkgrant('gr_aaaaaaaaaaaaaaaaaaaa', 'https://agent.example/c1', 'pending');
+  begin perform pg_temp.mkgrant('gr_bbbbbbbbbbbbbbbbbbbb', 'https://agent.example/c1', 'pending');
+    raise exception 'a second pending grant for one person and client was accepted';
+  exception when unique_violation then null; end;
+  begin perform pg_temp.mkgrant('gr_bbbbbbbbbbbbbbbbbbbb', 'https://agent.example/c1', 'active');
+    raise exception 'an active grant beside a pending one for the same pair was accepted';
+  exception when unique_violation then null; end;
+  perform pg_temp.mkgrant('gr_cccccccccccccccccccc', 'https://agent.example/c2', 'active');
+  begin insert into agent_grants (id, person_id, workspace_id, client_id, client_hash, label, state, cap, created_ms)
+    values ('gr_dddddddddddddddddddd', 'per_aaaaaaaaaaaaaaaaaaaa', 'ws_aaaaaaaaaaaaaaaaaaaa', 'https://agent.example/c3', repeat('0', 64), 'c', 'pending', 'read', 10);
+    raise exception 'a client key that is not the hash of the client id was accepted';
+  exception when others then if sqlerrm not like 'the client key of a grant is the SHA-256%' then raise; end if; end;
+  begin insert into agent_grants (id, person_id, workspace_id, client_id, client_hash, label, state, cap, created_ms, revoked_ms, revoke_reason)
+    values ('gr_dddddddddddddddddddd', 'per_aaaaaaaaaaaaaaaaaaaa', 'ws_aaaaaaaaaaaaaaaaaaaa', 'https://agent.example/c3',
+            encode(sha256(convert_to('https://agent.example/c3', 'UTF8')), 'hex'), 'c', 'revoked', 'read', 10, 11, 'revoked');
+    raise exception 'a grant that was made revoked was accepted';
+  exception when others then if sqlerrm not like 'a grant is made pending or active%' then raise; end if; end;
+  begin insert into agent_grants (id, person_id, workspace_id, client_id, client_hash, label, state, cap, created_ms)
+    values ('gr_dddddddddddddddddddd', 'per_aaaaaaaaaaaaaaaaaaaa', 'ws_bbbbbbbbbbbbbbbbbbbb', 'https://agent.example/c3',
+            encode(sha256(convert_to('https://agent.example/c3', 'UTF8')), 'hex'), 'c', 'pending', 'read', 10);
+    raise exception 'a grant in a workspace the person is not in was accepted';
+  exception when foreign_key_violation then null; end;
+  begin update agent_grants set cap = 'bogus' where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+    raise exception 'a cap that is not a set of tiers was accepted';
+  exception when check_violation then null; end;
+  begin update agent_grants set idp_revoke = 'failed' where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+    raise exception 'a call to the provider on a grant that is not revoked was accepted';
+  exception when check_violation then null; end;
+  begin update agent_grants set state = 'revoked', revoked_ms = 1 where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+    raise exception 'a revoke with no reason was accepted';
+  exception when check_violation then null; end;
+  begin update agent_grants set label = 'other' where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+    raise exception 'the label of a grant was changed';
+  exception when others then if sqlerrm not like 'a grant keeps what it was made with%' then raise; end if; end;
+  begin update agent_grants set state = 'pending' where id = 'gr_cccccccccccccccccccc';
+    raise exception 'an active grant became pending again';
+  exception when others then if sqlerrm not like 'an active grant is never pending again%' then raise; end if; end;
+  -- The bound and the last use only rise.
+  update agent_grants set not_before_ms = 100, last_used_ms = 100 where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+  begin update agent_grants set not_before_ms = 50 where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+    raise exception 'the bound of a grant went down';
+  exception when others then if sqlerrm not like 'the bound of a grant only rises%' then raise; end if; end;
+  begin update agent_grants set not_before_ms = null where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+    raise exception 'the bound of a grant was taken away';
+  exception when others then if sqlerrm not like 'the bound of a grant only rises%' then raise; end if; end;
+  begin update agent_grants set last_used_ms = 50 where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+    raise exception 'the last use of a grant went back';
+  exception when others then if sqlerrm not like 'the last use of a grant only rises%' then raise; end if; end;
+  -- A revoke is written once, never undone, and a new grant of the pair is a new row.
+  update agent_grants set state = 'revoked', revoked_ms = 200, revoke_reason = 'revoked' where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+  begin update agent_grants set state = 'active' where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+    raise exception 'a revoked grant lived again';
+  exception when others then if sqlerrm not like 'a revoked grant never changes%' then raise; end if; end;
+  begin update agent_grants set revoked_ms = 300 where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+    raise exception 'the time of a revoke was moved';
+  exception when others then if sqlerrm not like 'a revoked grant never changes%' then raise; end if; end;
+  begin update agent_grants set cap = 'read,change' where id = 'gr_aaaaaaaaaaaaaaaaaaaa';
+    raise exception 'the cap of a revoked grant was changed';
+  exception when others then if sqlerrm not like 'a revoked grant never changes%' then raise; end if; end;
+  perform pg_temp.mkgrant('gr_bbbbbbbbbbbbbbbbbbbb', 'https://agent.example/c1', 'pending');
+  begin perform pg_temp.mkgrant('gr_eeeeeeeeeeeeeeeeeeee', 'https://agent.example/c1', 'pending');
+    raise exception 'two live grants for one pair were accepted after a revoke';
+  exception when unique_violation then null; end;
+  -- The call to the provider: it waits with a time, a confirmation never comes before the revoke, and it is final.
+  update agent_grants set state = 'revoked', revoked_ms = 30, revoke_reason = 'denied' where id = 'gr_cccccccccccccccccccc';
+  begin update agent_grants set idp_revoke = 'queued' where id = 'gr_cccccccccccccccccccc';
+    raise exception 'a queued call with no time was accepted';
+  exception when check_violation then null; end;
+  update agent_grants set idp_revoke = 'queued', next_attempt_ms = 40, attempts = 1 where id = 'gr_cccccccccccccccccccc';
+  begin update agent_grants set idp_revoke = 'confirmed', confirmed_ms = 25, next_attempt_ms = null where id = 'gr_cccccccccccccccccccc';
+    raise exception 'a confirmation before the revoke was accepted';
+  exception when check_violation then null; end;
+  update agent_grants set idp_revoke = 'confirmed', confirmed_ms = 35, next_attempt_ms = null where id = 'gr_cccccccccccccccccccc';
+  begin update agent_grants set idp_revoke = 'cancelled', confirmed_ms = null where id = 'gr_cccccccccccccccccccc';
+    raise exception 'a confirmed revoke was taken back';
+  exception when others then if sqlerrm not like 'a confirmed revoke is final%' then raise; end if; end;
+  begin update agent_grants set confirmed_ms = 36 where id = 'gr_cccccccccccccccccccc';
+    raise exception 'the time of a confirmation was moved';
+  exception when others then if sqlerrm not like 'a confirmed revoke is final%' then raise; end if; end;
+
+  -- The auth log is append-only. Its two exits: the erasure of a subject, and a row older than 90 days.
+  insert into auth_events (kind, person_id, code, at_ms) values ('sign_in', 'per_aaaaaaaaaaaaaaaaaaaa', 'ok', now_ms);
+  begin insert into auth_events (kind, code, at_ms) values ('bogus', 'ok', 1);
+    raise exception 'an event kind that is not one of ours was accepted';
+  exception when check_violation then null; end;
+  begin insert into auth_events (kind, code, at_ms) values ('sign_in', 'Not A Code', 1);
+    raise exception 'a code of the wrong shape was accepted';
+  exception when check_violation then null; end;
+  begin insert into auth_events (kind, person_id, code, at_ms) values ('sign_in', 'someone@example.com', 'ok', 1);
+    raise exception 'an email in the person column was accepted';
+  exception when check_violation then null; end;
+  begin insert into auth_events (kind, code, subject, at_ms) values ('sign_in', 'ok', 'sub', 1);
+    raise exception 'a subject on a kind that is not a refused sign-in was accepted';
+  exception when check_violation then null; end;
+  begin insert into auth_events (kind, code, subject, at_ms) values ('sign_in_refused', 'signup_closed', '', 1);
+    raise exception 'an empty subject was accepted';
+  exception when check_violation then null; end;
+  begin update auth_events set code = 'changed' where kind = 'sign_in' and at_ms = now_ms;
+    raise exception 'the code of an event was changed';
+  exception when others then if sqlerrm not like 'auth events are append-only%' then raise; end if; end;
+  begin update auth_events set at_ms = 1 where kind = 'sign_in' and at_ms = now_ms;
+    raise exception 'the time of an event was changed';
+  exception when others then if sqlerrm not like 'auth events are append-only%' then raise; end if; end;
+  begin update auth_events set person_id = null where kind = 'sign_in' and at_ms = now_ms;
+    raise exception 'the person of an event was taken away';
+  exception when others then if sqlerrm not like 'auth events are append-only%' then raise; end if; end;
+  begin delete from auth_events where kind = 'sign_in' and at_ms = now_ms;
+    raise exception 'an event of today was deleted';
+  exception when others then if sqlerrm not like 'auth events are append-only%' then raise; end if; end;
+  begin truncate auth_events;
+    raise exception 'the auth log was truncated';
+  exception when others then if sqlerrm not like 'auth events are append-only%' then raise; end if; end;
+  -- A refused sign-in is one row for a subject and a day, and the subject can be erased.
+  insert into auth_events (kind, code, subject, at_ms) values ('sign_in_refused', 'signup_closed', 's1', 5);
+  begin insert into auth_events (kind, code, subject, at_ms) values ('sign_in_refused', 'signup_closed', 's1', 6);
+    raise exception 'a second refusal of one subject on one day was accepted';
+  exception when unique_violation then null; end;
+  insert into auth_events (kind, code, subject, at_ms) values ('sign_in_refused', 'signup_closed', 's1', day_ms + 6);
+  insert into auth_events (kind, code, subject, at_ms) values ('sign_in_refused', 'signup_closed', 's2', 6);
+  if (select day from auth_events where subject = 's1' and at_ms = day_ms + 6) <> 1 then raise exception 'the day of an event is its UTC day'; end if;
+  begin update auth_events set subject = 'other' where subject = 's2';
+    raise exception 'a subject was changed to another';
+  exception when others then if sqlerrm not like 'auth events are append-only%' then raise; end if; end;
+  begin update auth_events set subject = null, code = 'changed' where subject = 's2';
+    raise exception 'an erasure that also changed the code was accepted';
+  exception when others then if sqlerrm not like 'auth events are append-only%' then raise; end if; end;
+  update auth_events set subject = null where subject = 's2';
+  begin update auth_events set subject = null where kind = 'sign_in' and at_ms = now_ms;
+    raise exception 'an update that erased nothing was accepted';
+  exception when others then if sqlerrm not like 'auth events are append-only%' then raise; end if; end;
+  -- Rows of 89 days stay, rows of 91 days go.
+  insert into auth_events (kind, code, at_ms) values ('sign_out', 'ok', now_ms - 89 * day_ms);
+  begin delete from auth_events where kind = 'sign_out' and at_ms = now_ms - 89 * day_ms;
+    raise exception 'an event of 89 days was deleted';
+  exception when others then if sqlerrm not like 'auth events are append-only%' then raise; end if; end;
+  insert into auth_events (kind, code, at_ms) values ('sign_out', 'ok', now_ms - 91 * day_ms);
+  delete from auth_events where kind = 'sign_out' and at_ms = now_ms - 91 * day_ms;
+  if exists (select 1 from auth_events where at_ms = now_ms - 91 * day_ms) then raise exception 'an event of 91 days stayed'; end if;
+
+  -- Deleting a person removes their workspace, memberships, sessions and grants with them, and the auth log, which holds
+  -- ids and codes only, is not theirs to take away.
+  delete from people where id = 'per_aaaaaaaaaaaaaaaaaaaa';
+  if exists (select 1 from memberships where person_id = 'per_aaaaaaaaaaaaaaaaaaaa')
+     or exists (select 1 from workspaces where id = 'ws_aaaaaaaaaaaaaaaaaaaa')
+     or exists (select 1 from sign_in_sessions where person_id = 'per_aaaaaaaaaaaaaaaaaaaa')
+     or exists (select 1 from agent_grants where person_id = 'per_aaaaaaaaaaaaaaaaaaaa') then
+    raise exception 'a person outlived their rows';
+  end if;
+  if not exists (select 1 from workspaces where id = 'ws_bbbbbbbbbbbbbbbbbbbb') then raise exception 'another person lost their workspace'; end if;
+  if not exists (select 1 from auth_events where person_id = 'per_aaaaaaaaaaaaaaaaaaaa') then raise exception 'the auth log lost a row with the person'; end if;
 end $$;
 SQL
 echo "OK: migrations apply from an empty database and hold the schema contract"

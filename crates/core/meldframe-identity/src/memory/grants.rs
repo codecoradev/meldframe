@@ -5,7 +5,7 @@ use crate::store::check_time;
 use crate::{
     Admission, Grant, GrantId, GrantState, GrantTicket, IdentityError, IdpRevoke, PersonId,
     RevokeAnswer, RevokeJob, RevokeReason, TierCap, TokenClaim, Verdict, WorkspaceId,
-    allow_again_bound, approval_bound, grant_label, judge, last_used_due, next_retry, slot_free,
+    allow_again_bound, approval_bound, judge, last_used_due, next_retry, slot_free,
 };
 
 impl MemoryIdentity {
@@ -71,24 +71,7 @@ impl MemoryIdentity {
         not_before_ms: Option<u64>,
         now: u64,
     ) -> Grant {
-        Grant {
-            id: ticket.id.clone(),
-            person: person.clone(),
-            workspace,
-            client: claim.client.clone(),
-            label: grant_label(ticket.name.as_deref(), &claim.client),
-            state: GrantState::Pending,
-            cap: TierCap::read_only(),
-            created_ms: now,
-            last_used_ms: None,
-            revoked_ms: None,
-            revoke_reason: None,
-            confirmed_ms: None,
-            idp_revoke: IdpRevoke::None,
-            attempts: 0,
-            next_attempt_ms: None,
-            not_before_ms,
-        }
+        Grant::new_pending(ticket, &claim.client, person, workspace, not_before_ms, now)
     }
 
     pub(super) fn admit(

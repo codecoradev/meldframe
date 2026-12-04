@@ -3,7 +3,7 @@
 
 /// A number as a `bigint` column holds it (a sequence number, a time in milliseconds, a limit); anything above
 /// `i64::MAX` cannot be in the log, so it is clamped and never wraps.
-pub(crate) fn db_i64(n: u64) -> i64 {
+pub fn db_i64(n: u64) -> i64 {
     i64::try_from(n).unwrap_or(i64::MAX)
 }
 

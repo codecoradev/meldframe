@@ -13,7 +13,7 @@
 //! confirmed a revoke or the person allows the client again. The pure rules that decide a token against them are [`judge`].
 //!
 //! The crate is the rules and the seam: [`IdentityStore`] is synchronous, like `Store` of the host, and the memory
-//! adapter [`MemoryIdentity`] is the one a test uses. The Postgres adapter (a later slice) passes the same contract,
+//! adapter [`MemoryIdentity`] is the one a test uses. The Postgres adapter (`meldframe-identity-pg`) passes the same contract,
 //! which is the cargo feature `contract` and the macro `store_contract!`. [`IdentitySessions`] is the
 //! `SessionLookup` of `meldframe-auth` over a store. Portable: no I/O, no async, no clock and no randomness of its own.
 //! A caller brings the entropy of the ids and secrets and the time of every call that depends on it.
@@ -33,6 +33,7 @@ mod model;
 mod session;
 mod signup;
 mod store;
+mod words;
 
 #[cfg(feature = "contract")]
 pub mod contract;
@@ -62,4 +63,6 @@ pub use session::{
 pub use signup::{
     DEFAULT_MAX_PEOPLE, MAX_DISPLAY_NAME, PERSONAL_WORKSPACE_NAME, SignIn, SignupPolicy, admit,
 };
-pub use store::{DisabledPerson, IdentityError, IdentityStore, MAX_TIME_MS, Purged, SignedIn};
+pub use store::{
+    DisabledPerson, IdentityError, IdentityStore, MAX_TIME_MS, Purged, SignedIn, check_time,
+};
