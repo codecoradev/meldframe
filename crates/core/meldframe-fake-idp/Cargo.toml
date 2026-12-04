@@ -1,0 +1,27 @@
+[package]
+name = "meldframe-fake-idp"
+description = "A stand-in for the identity provider (Gatehouse) for tests (a dev-dependency only; it has no binary) (ADR-0022, slice 9): discovery, a key set that rotates, the tokens a provider signs and a switch for each failure. It listens on loopback only, signs with fixed test keys only, is never a dependency of a product crate and is no part of a release build."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "tool"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio = { version = "1", features = ["rt", "net", "time", "sync", "macros", "io-util"] }
+base64 = "0.22"
+getrandom = "0.3"
+# Signing with the fixed test keys of `meldframe-oidc/tests/fixtures`: the one place outside tests that signs (`deny.toml`).
+rsa = { version = "0.9", default-features = false, features = ["sha2", "pem"] }
+serde_json = "1"
+
+[dev-dependencies]
+# The tests judge the fake's tokens with the rules of `meldframe-oidc`, and read what the fake answers.
+meldframe-oidc = { path = "../meldframe-oidc" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+
+[lints]
+workspace = true
