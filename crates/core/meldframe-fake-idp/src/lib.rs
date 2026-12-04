@@ -24,6 +24,21 @@
 //! `{user_sub, client_id}` in and `revoked: true|false` out, and the fake adds its path, `client_secret_basic` by a
 //! client with `may_revoke_grants`, `401` and `403`, a body of exactly those two members, `415` and `413` (all of
 //! these are the fake's inventions, which M2 S0 confirms or replaces).
+//!
+//! What it does not do, so that a test does not lean on it:
+//!
+//! - A refresh token or a code that is used a second time is refused as `invalid_grant` and nothing more: the family
+//!   of tokens it came from is not revoked, as a provider that detects reuse would do.
+//! - `client_secret_basic` is read as the bytes the header holds: the id and the secret are not decoded from form
+//!   encoding (RFC 6749 section 2.3.1), and a `client_id` in the body is not compared with the one in the header.
+//! - An `id_token_hint` at end-session is read for its `aud` and `sid` and its signature is not checked.
+//! - Discovery is answered `no-store`, so a verifier's cache of the discovery document is not exercised (the key set is
+//!   the one answer that is cacheable).
+//! - End-session delivers its back-channel tokens one client after another, each with a limit of 3 seconds, so a
+//!   sign-out that ends several sign-ins of clients that do not answer takes that long for each.
+//! - Signing out leaves refresh tokens, and so agent grants, alone (the ADR's working default, owner question 9 is
+//!   open), and there is no switch for the opposite behaviour.
+//! - `Debug` of a [`Client`] prints its secret; the secrets of a test are made up and no real one belongs here.
 
 mod client;
 mod control;
