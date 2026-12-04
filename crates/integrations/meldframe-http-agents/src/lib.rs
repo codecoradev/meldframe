@@ -11,8 +11,18 @@
 //! - [`tool_check`], the same as a closure `Fn(&Principal) -> Policy` that a route of another crate is
 //!   handed at start, so it asks the caller's principal on every call.
 //!
-//! A tool the registry does not know is `Deny`, for everyone and at every tier (it fails closed). Slices 15b and 15c
-//! fill this crate with the resolver of agent tokens.
+//! A tool the registry does not know is `Deny`, for everyone and at every tier (it fails closed).
+//!
+//! Slice 15b adds the other half of how an agent connects, in [`Protected`] (`protected.rs`, configured by
+//! `settings.rs`): `/mcp` as an OAuth protected resource, with the metadata document of RFC 9728 and the challenge of
+//! its 401. Slice 15c fills this crate with the resolver of agent tokens.
+
+mod protected;
+mod settings;
+
+pub use meldframe_oidc::{TierMode, TierSet};
+pub use protected::{DOCUMENT_MAX_AGE_SECS, MCP_PATH, Protected, ProtectedError};
+pub use settings::{OIDC_ISSUER, PUBLIC_ORIGIN, TIER_SCOPES};
 
 use meldframe_module::{Policy, Registry, RiskTier, default_policy};
 use meldframe_principal::Principal;

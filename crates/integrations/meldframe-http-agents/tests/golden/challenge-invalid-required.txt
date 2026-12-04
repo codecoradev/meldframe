@@ -1,0 +1,1 @@
+Bearer error="invalid_token", error_description="The access token is not valid.", resource_metadata="https://meldframe.example/.well-known/oauth-protected-resource/mcp", scope="offline_access meldframe:read meldframe:change meldframe:delete"

@@ -42,7 +42,7 @@ impl ToolDef {
 pub const TOOLS: [ToolDef; 6] = [
     ToolDef {
         name: "whoami",
-        description: "Report who you are to this server and what limits your calls have: the workspace and actor your token stands for, the kind of client it was issued to (clientKind: web, desktop or agent, set by the server, not by you), the batch limit (at most 100 commands per apply_commands call), the limits of a file (nodes, depth, text length) and your call rate. Call it first; it changes nothing.",
+        description: "Report who you are to this server and what limits your calls have: the workspace and actor your token stands for, the kind of client it was issued to (clientKind: web, desktop or agent, set by the server, not by you), whether the credential is a person's or an agent's (kind: person or agent, decided by how it was issued and never by anything you send), the risk tiers it may reach (tiers: the names read, change and delete it holds, in that order; an agent holds the tiers its grant is capped to, and a call above them is refused as forbidden), the batch limit (at most 100 commands per apply_commands call), the limits of a file (nodes, depth, text length) and your call rate. Call it first; it changes nothing.",
         tier: RiskTier::Read,
         schema: whoami_schema,
     },

@@ -94,7 +94,7 @@ pub(crate) fn client_version(h: &HeaderMap) -> Option<&str> {
 /// modules of this crate log what the caller must not read, and never to the caller; it holds no credential.
 pub(crate) fn refusal(e: AuthError) -> Reply {
     match e {
-        AuthError::Unauthenticated => Reply::unauthenticated(),
+        AuthError::Unauthenticated => Reply::token_refused(),
         AuthError::Unavailable(why) => {
             eprintln!("meldframe-http: identity unavailable: {why}");
             Reply::failure(&Failure::Unavailable(why))
@@ -116,6 +116,124 @@ mod tests {
             .map(|v| v.to_str().unwrap().to_owned());
         let body = axum::body::to_bytes(r.into_body(), 1 << 16).await.unwrap();
         (status, challenge, serde_json::from_slice(&body).unwrap())
+    }
+
+    fn headers(pairs: &[(&str, &str)]) -> HeaderMap {
+        let mut h = HeaderMap::new();
+        for (name, value) in pairs {
+            h.append(
+                axum::http::HeaderName::from_bytes(name.as_bytes()).unwrap(),
+                axum::http::HeaderValue::from_str(value).unwrap(),
+            );
+        }
+        h
+    }
+
+    /// A challenger that says which kind of 401 it was asked about, so a test reads the kind off the header.
+    fn kinds() -> crate::Challenger {
+        crate::Challenger::new(|why| {
+            let word = match why {
+                crate::Unauthenticated::Missing => "Bearer missing",
+                crate::Unauthenticated::Invalid => "Bearer invalid",
+            };
+            Some(axum::http::HeaderValue::from_static(word))
+        })
+    }
+
+    /// What a 401 says it is, as the challenger saw it: `missing`, `invalid`, or the bare scheme when it was asked
+    /// about nothing it knows.
+    async fn kind_of(r: Reply) -> (u16, Option<String>) {
+        let (status, challenge, _) = seen(r.challenged(&kinds())).await;
+        (status, challenge)
+    }
+
+    /// RFC 6750 section 3.1: a request with no bearer credential to judge is told where to authenticate and nothing of
+    /// an error; a token that was sent and refused is told it is not valid. Both are the same code and words in the
+    /// body, so the body never tells a token that does not exist from one that expired.
+    #[tokio::test]
+    async fn the_two_kinds_of_401_are_told_apart_by_their_challenge_only() {
+        let origin = PublicOrigin::parse("https://meldframe.example").unwrap();
+        let wrong_forms: [(&str, Vec<(&str, &str)>); 9] = [
+            ("no header", vec![]),
+            (
+                "another scheme",
+                vec![("authorization", "Basic dXNlcjpwdw==")],
+            ),
+            ("the scheme alone", vec![("authorization", "Bearer")]),
+            ("an empty token", vec![("authorization", "Bearer ")]),
+            ("only spaces", vec![("authorization", "Bearer    ")]),
+            (
+                "a repeated header",
+                vec![
+                    ("authorization", "Bearer a-token"),
+                    ("authorization", "Bearer a-token"),
+                ],
+            ),
+            (
+                "a repeated empty header",
+                vec![("authorization", ""), ("authorization", "")],
+            ),
+            ("a cookie alone", vec![("cookie", "__Host-mf_sid=abc")]),
+            (
+                "a cookie beside another scheme",
+                vec![
+                    ("cookie", "__Host-mf_sid=abc"),
+                    ("authorization", "Token abc"),
+                ],
+            ),
+        ];
+        for (what, pairs) in wrong_forms {
+            for public in [None, Some(&origin)] {
+                let refused = credential(public, Via::BearerOnly, &headers(&pairs))
+                    .map(|_| ())
+                    .expect_err(what);
+                assert_eq!(
+                    kind_of(refused).await,
+                    (401, Some("Bearer missing".into())),
+                    "{what}"
+                );
+            }
+        }
+        // A credential that is there is no 401 at all; the authenticator's refusal of it is the other kind.
+        assert!(
+            credential(
+                None,
+                Via::BearerOnly,
+                &headers(&[("authorization", "bearer a-token")])
+            )
+            .is_ok()
+        );
+        assert_eq!(
+            kind_of(refusal(AuthError::Unauthenticated)).await,
+            (401, Some("Bearer invalid".into()))
+        );
+    }
+
+    /// A refusal that is not a 401 has nothing to challenge, and one that nobody gave a challenger to keeps the bare
+    /// scheme it always had.
+    #[tokio::test]
+    async fn only_a_401_takes_a_challenge_and_without_one_it_stays_bare() {
+        let outage = refusal(AuthError::Unavailable("down".into()));
+        assert_eq!(kind_of(outage).await, (503, None));
+        assert_eq!(kind_of(Reply::origin_not_allowed()).await, (403, None));
+        assert_eq!(
+            kind_of(Reply::rate_limited(std::time::Duration::from_secs(1))).await,
+            (429, None)
+        );
+        for refused in [Reply::unauthenticated(), Reply::token_refused()] {
+            assert_eq!(seen(refused).await.1.as_deref(), Some("Bearer"));
+        }
+    }
+
+    /// A challenge changes the header and nothing else: the status and the body are the same with and without one.
+    #[tokio::test]
+    async fn a_challenge_leaves_the_status_and_the_body_alone() {
+        for make in [Reply::unauthenticated, Reply::token_refused] {
+            let bare = seen(make()).await;
+            let challenged = seen(make().challenged(&kinds())).await;
+            assert_eq!((bare.0, &bare.2), (challenged.0, &challenged.2));
+            assert_ne!(bare.1, challenged.1);
+        }
     }
 
     #[tokio::test]

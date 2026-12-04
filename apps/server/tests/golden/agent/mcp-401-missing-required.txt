@@ -1,0 +1,6 @@
+401
+content-length: 120
+content-type: application/json
+www-authenticate: Bearer resource_metadata="https://meldframe.example/.well-known/oauth-protected-resource/mcp", scope="offline_access meldframe:read meldframe:change meldframe:delete"
+
+{"error":{"code":"unauthenticated","message":"send a valid token as `Authorization: Bearer <token>`","retryable":false}}

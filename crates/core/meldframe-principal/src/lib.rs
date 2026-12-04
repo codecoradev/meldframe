@@ -57,6 +57,22 @@ pub enum Kind {
     Agent,
 }
 
+impl Kind {
+    /// The lower-case name written in `whoami`: `person` or `agent`.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Kind::Person => "person",
+            Kind::Agent => "agent",
+        }
+    }
+}
+
+impl fmt::Display for Kind {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
 /// The risk tiers a credential may reach: all three for a person, the grant's cap for an agent.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct Tiers(u8);
@@ -84,6 +100,16 @@ impl Tiers {
     /// True when `tier` is one of them.
     pub fn contains(self, tier: RiskTier) -> bool {
         self.0 & Self::bit(tier) != 0
+    }
+
+    /// The tiers held, from the least risky to the most (Read, Change, Delete), each once.
+    pub fn iter(self) -> impl Iterator<Item = RiskTier> {
+        RiskTier::ALL.into_iter().filter(move |t| self.contains(*t))
+    }
+
+    /// The names of the tiers held, in the order of [`Tiers::iter`] (`read`, `change`, `delete`): what `whoami` lists.
+    pub fn names(self) -> Vec<&'static str> {
+        self.iter().map(RiskTier::as_str).collect()
     }
 }
 

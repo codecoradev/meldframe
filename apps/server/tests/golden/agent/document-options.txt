@@ -1,0 +1,4 @@
+405
+allow: GET,HEAD
+content-length: 0
+

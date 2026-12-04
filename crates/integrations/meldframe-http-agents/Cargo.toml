@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-http-agents"
-description = "What an agent may do through the server (ADR-0022): the principal-aware check every tool route and the gate read, built from the registry's policy. Slices 15b and 15c add the resolver of agent tokens here."
+description = "What an agent may do through the server and how it finds the way in (ADR-0022): the principal-aware check every tool route and the gate read, built from the registry's policy (slice 15a), and the protected resource metadata of `/mcp` with the challenge of its 401 (slice 15b). Slice 15c adds the resolver of agent tokens here."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,11 +10,17 @@ publish.workspace = true
 kind = "bin"
 
 [dependencies]
+meldframe-auth = { path = "../../core/meldframe-auth" }
+# Default features off: this crate needs the router types and `Challenger`, not the MCP surface (the server turns that on).
+meldframe-http = { path = "../meldframe-http" }
 meldframe-module = { path = "../../core/meldframe-module" }
+meldframe-oidc = { path = "../../core/meldframe-oidc" }
 meldframe-principal = { path = "../../core/meldframe-principal" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 
 [dev-dependencies]
 meldframe-principal = { path = "../../core/meldframe-principal", features = ["test-support"] }
+serde_json = "1"
 
 [lints]
 workspace = true
