@@ -1,6 +1,6 @@
 //! The ids of people and workspaces, made from injected entropy, and the actor of a person.
 
-use meldframe_text::PERSON_PREFIX;
+use meldframe_text::{AGENT_PREFIX, PERSON_PREFIX};
 
 const ALPHABET: &[u8; 32] = b"abcdefghijklmnopqrstuvwxyz234567";
 /// The characters after the prefix: 20 of 5 bits are 100 bits.
@@ -77,6 +77,28 @@ id_type!(
     WorkspaceId,
     "ws_"
 );
+
+id_type!(
+    /// The id of an agent grant: `gr_` and 20 base32 characters. One grant is one actor, `agent:<id>`, and one lane
+    /// (ADR-0022); the id of a revoked grant is never reused.
+    GrantId,
+    "gr_"
+);
+
+impl GrantId {
+    /// The actor string of the agent that connected with the grant: `agent:<id>`.
+    pub fn actor(&self) -> String {
+        format!("{AGENT_PREFIX}{}", self.0)
+    }
+
+    /// The grant an actor string names, if it is exactly `agent:<id>` with an id of this crate's shape. For display
+    /// only, as [`PersonId::from_actor`] is: the kind of a caller comes from its credential.
+    pub fn from_actor(actor: &str) -> Option<Self> {
+        actor
+            .strip_prefix(AGENT_PREFIX)
+            .and_then(|id| Self::parse(id).ok())
+    }
+}
 
 impl PersonId {
     /// The actor string of the person: `person:<id>`. Derived from the id alone, never from the email or the subject.

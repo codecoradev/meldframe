@@ -22,6 +22,13 @@ impl SessionRef {
     pub fn new(name: impl AsRef<str>) -> Self {
         SessionRef(Arc::from(name.as_ref()))
     }
+
+    /// The name as text: the store reads it to find the row (the identity crate makes it the SHA-256 of the cookie
+    /// value, so it holds nothing that could be sent back as a cookie). `Debug` still shows nothing, so a log line
+    /// that prints a reference leaks no name.
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
 }
 
 impl fmt::Debug for SessionRef {
@@ -87,7 +94,10 @@ impl SessionLimits {
     /// limit is reached. The rule is judged again at every look, not only at admission, so a clock that steps back
     /// by more than the leeway ends every session in the index until the time catches up: that fails closed, and is
     /// accepted (a step of that size is a fault of the host, and a person signs in again).
-    pub(crate) fn live(&self, now: u64, created: u64, last_seen: u64) -> bool {
+    ///
+    /// Public so that the store (`meldframe-identity`) counts a person's live sessions and answers a lookup by the
+    /// same rule the authenticator judges them by: there is one reading of the limits.
+    pub fn live(&self, now: u64, created: u64, last_seen: u64) -> bool {
         let ahead = now.saturating_add(Self::SKEW_MS);
         created <= ahead
             && last_seen <= ahead
