@@ -3,12 +3,11 @@
 use super::reviewers::Reviewers;
 use super::sink::Sink;
 use super::{review, route};
-use crate::Shared;
 use crate::mcp::Reader;
+use crate::{Check, Shared};
 use activity_store::BatchStore;
 use meldframe_activity::BatchSink;
 use meldframe_host::Principal;
-use meldframe_module::Policy;
 use meldframe_protocol::ServerMsg;
 use std::sync::Arc;
 
@@ -46,10 +45,10 @@ impl Activity {
         }
     }
 
-    /// Names who may set a review state and what the registry's policy for [`REVIEW_TOOL`] is. Without it nobody
-    /// may: the setter answers `forbidden` to every caller and `canReview` is false.
+    /// Names who may set a review state and the check of [`REVIEW_TOOL`] (a Change), asked with the caller's principal.
+    /// Without it nobody may: the setter answers `forbidden` to every caller and `canReview` is false.
     #[must_use]
-    pub fn with_review(mut self, reviewers: Reviewers, policy: Option<Policy>) -> Self {
+    pub fn with_review(mut self, reviewers: Reviewers, policy: Check) -> Self {
         self.setter = Arc::new(self.setter.with(reviewers, policy));
         self
     }

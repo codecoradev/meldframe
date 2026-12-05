@@ -52,7 +52,7 @@ impl Server {
         for key in self.rooms.close_idle(at, self.idle_after) {
             self.open_keys.remove(&key);
         }
-        known_auto_tool(&self.registry, tool, &ops)?;
+        known_auto_tool(&self.registry, who, tool, &ops)?;
         limits::precheck(self.registry.agent_tool(tool).map(|t| t.tier), &ops)?;
         let key = room_key(&who.workspace, file);
         let opened = self.open_room(&who.workspace, &key, at)?;
@@ -76,7 +76,7 @@ impl Server {
         ops: &[Op],
     ) -> Result<(), SubmitError> {
         limits::valid_names(&who.workspace, file)?;
-        known_auto_tool(&self.registry, tool, ops)?;
+        known_auto_tool(&self.registry, who, tool, ops)?;
         limits::precheck(self.registry.agent_tool(tool).map(|t| t.tier), ops)?;
         Ok(())
     }
@@ -133,7 +133,7 @@ impl Server {
                         ] => room.nodes().iter().any(|n| n.id == *id),
                         other => other.len() == 1,
                     };
-                check_tool(registry, tool, &fresh, &facts, ask)?;
+                check_tool(registry, who, tool, &fresh, &facts, ask)?;
                 if let (true, [op]) = (ask, fresh.as_slice()) {
                     approvals
                         .submit(gate, who, file, op.clone(), &facts, at)

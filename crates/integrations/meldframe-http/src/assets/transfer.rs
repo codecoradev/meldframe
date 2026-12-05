@@ -12,6 +12,7 @@ use axum::{
 };
 use futures_util::StreamExt;
 use meldframe_host::Refusal;
+use meldframe_module::{Policy, RiskTier};
 use meldframe_protocol::is_asset_id;
 use serde_json::json;
 use std::sync::Arc;
@@ -25,6 +26,13 @@ pub(super) async fn upload(State(s): State<Arc<State_>>, req: Request<Body>) -> 
         Ok(who) => who,
         Err(reply) => return reply.into_response(),
     };
+    // A write: the cap of the credential and the registry's policy, before a byte of the body is read.
+    let policy = (s.policy)(&who);
+    if policy != Policy::Auto {
+        let tier = RiskTier::Change;
+        return Reply::failure(&Failure::Refused(Refusal::Forbidden { tier, policy }))
+            .into_response();
+    }
     let declared = req
         .headers()
         .get(header::CONTENT_LENGTH)

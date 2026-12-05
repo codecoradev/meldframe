@@ -7,9 +7,9 @@
 //! nothing twice, and the parts of one import never share a key. The plan depends on the text alone, not on the
 //! file, so the same text cuts into the same parts however many were written already.
 
-use crate::Shared;
 use crate::adapter::{change_tool_listing, failure};
 use crate::mcp::{Extra, ExtraCall, MAX_BATCH, MAX_KEY, fnv1a};
+use crate::{Check, Shared};
 use meldframe_host::{Op, Principal};
 use meldframe_module::Policy;
 use rmcp::model::{CallToolResult, Tool};
@@ -78,20 +78,18 @@ fn terse(r: &Report) -> Value {
 
 struct ImportTool {
     shared: Arc<Shared>,
-    policy: Option<Policy>,
+    policy: Check,
 }
 
 impl std::fmt::Debug for ImportTool {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("ImportTool")
-            .field("policy", &self.policy)
-            .finish_non_exhaustive()
+        f.debug_struct("ImportTool").finish_non_exhaustive()
     }
 }
 
 impl ImportTool {
     async fn run(&self, who: Principal, a: Map<String, Value>) -> CallToolResult {
-        if self.policy != Some(Policy::Auto) {
+        if (self.policy)(&who) != Policy::Auto {
             return failure(
                 "forbidden",
                 "the policy does not allow an import for this call",
@@ -214,8 +212,8 @@ impl Extra for ImportTool {
     }
 }
 
-/// The tool for `McpConfig::extra`. `policy` is what the registry says for [`TOOL`]; without the module (`None`) the
-/// tool serves nothing. The gate still decides every write.
-pub fn tool(shared: Arc<Shared>, policy: Option<Policy>) -> Arc<dyn Extra> {
+/// The tool for `McpConfig::extra`. `policy` is the check of [`TOOL`] (a Change), asked with the caller's principal on
+/// every call; without the module the tool serves nothing. The gate still decides every write.
+pub fn tool(shared: Arc<Shared>, policy: Check) -> Arc<dyn Extra> {
     Arc::new(ImportTool { shared, policy })
 }

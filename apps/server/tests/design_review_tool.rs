@@ -35,8 +35,8 @@ async fn start_with(read: Option<Policy>, change: Option<Policy>) -> Harness {
         meldframe_http::shared(tokens.clone(), spy.clone(), config()),
         spy.clone(),
         Arc::new(MemoryReviews::default()),
-        read,
-        change,
+        meldframe_http::check_of(meldframe_module::RiskTier::Read, read),
+        meldframe_http::check_of(meldframe_module::RiskTier::Change, change),
     );
     let mcp = meldframe_http::mcp::McpConfig {
         allowed_hosts: Vec::new(),

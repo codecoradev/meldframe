@@ -14,7 +14,7 @@
 //! turns a feature on for every crate of a build. [`PersonRef`] is the type a function that only a person may
 //! call takes: `as_person` is the only way to one, so the check is in the signature.
 
-use meldframe_module::RiskTier;
+use meldframe_module::{Policy, RiskTier};
 use std::fmt;
 
 /// Web, desktop or agent: how an actor connects, not who the actor is (U12). Not [`Kind`].
@@ -160,6 +160,29 @@ impl Principal {
     /// True when the credential may reach `tier`.
     pub fn may(&self, tier: RiskTier) -> bool {
         self.tiers.contains(tier)
+    }
+
+    /// What the gate does with a call of `tier` from this principal, given `registry`, the policy the registry has
+    /// for the tool or the tier (`None`: it cannot be read, or the tool is not registered). The one rule every tool
+    /// route and the gate itself read (ADR-0022, slice 15a), so they cannot disagree:
+    ///
+    /// - a policy that cannot be read is `Deny`, for everyone (the call fails closed);
+    /// - a tier outside the credential's cap is `Deny`, for everyone (a person reaches every tier, so this binds an
+    ///   agent);
+    /// - otherwise a person's `Ask` is `Auto` (a person is not asked about their own call, and the editor has
+    ///   undo), while `Auto` and `Deny` stay as the registry says, and an agent gets the registry's policy as it
+    ///   is, `Ask` included.
+    pub fn policy(&self, tier: RiskTier, registry: Option<Policy>) -> Policy {
+        let Some(base) = registry else {
+            return Policy::Deny;
+        };
+        if !self.may(tier) {
+            return Policy::Deny;
+        }
+        match (self.kind, base) {
+            (Kind::Person, Policy::Ask) => Policy::Auto,
+            (_, base) => base,
+        }
     }
 
     /// A view that says this principal is a person, or `None` for an agent.

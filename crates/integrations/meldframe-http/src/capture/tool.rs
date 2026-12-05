@@ -88,7 +88,7 @@ impl CaptureTool {
         a: Map<String, Value>,
     ) -> Result<(String, Vec<u8>), CaptureError> {
         let hub = &self.0;
-        if hub.policy != Some(Policy::Auto) {
+        if (hub.policy)(&who) != Policy::Auto {
             return Err(CaptureError::Forbidden);
         }
         let args: Args = serde_json::from_value(Value::Object(a)).map_err(|e| {

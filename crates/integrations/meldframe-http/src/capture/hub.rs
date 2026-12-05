@@ -34,7 +34,7 @@ pub(crate) struct Hub {
     clock: Clock,
     timeout: Duration,
     pub(crate) uploads: Slots,
-    pub(crate) policy: Option<meldframe_module::Policy>,
+    pub(crate) policy: crate::Check,
 }
 
 impl std::fmt::Debug for Hub {

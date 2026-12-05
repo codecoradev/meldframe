@@ -12,7 +12,7 @@ use crate::owners::Owners;
 use meldframe_approvals::{ApprovalGate, Approvals};
 use meldframe_calls::{CallLog, MemoryCallLog};
 use meldframe_host::Room;
-use meldframe_module::{Module, Registry, default_policy};
+use meldframe_module::{Module, Registry};
 use meldframe_rooms::{MemoryActivityLog, RegistryError};
 use meldframe_store_pg::{AnyStore, Backing, PgCallLog, room_key};
 use std::collections::HashSet;
@@ -74,7 +74,7 @@ impl Server {
         };
         let factory: Factory = Box::new(move |_file| backing.store());
         let approvals = Approvals::new(APPROVAL_TTL_MS);
-        let mut gate = approvals.gate(|_, tier| default_policy(tier));
+        let mut gate = approvals.gate(meldframe_http_agents::gate_policy);
         approval::tune(&mut gate, |g| {
             g.batch_limit(MAX_BATCH_OPS)
                 .ops_per_minute(MAX_OPS_PER_MINUTE, now)

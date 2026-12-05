@@ -53,6 +53,7 @@ meldframe-approvals = { path = "../../crates/core/meldframe-approvals" }
 meldframe-calls = { path = "../../crates/core/meldframe-calls" }
 meldframe-host = { path = "../../crates/core/meldframe-host" }
 meldframe-module = { path = "../../crates/core/meldframe-module" }
+meldframe-http-agents = { path = "../../crates/integrations/meldframe-http-agents" }
 meldframe-rooms = { path = "../../crates/core/meldframe-rooms" }
 example = { path = "../../crates/features/example/example", optional = true }
 capture = { path = "../../crates/features/capture/capture", optional = true }
@@ -332,3 +333,12 @@ required-features = ["capture"]
 
 [lints]
 workspace = true
+
+# ADR-0022, slice 15a: the whole server as `main.rs` wires it, so every feature that adds a tool or a route is on.
+[[test]]
+name = "principal_routes"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+[[test]]
+name = "principal_delete"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]

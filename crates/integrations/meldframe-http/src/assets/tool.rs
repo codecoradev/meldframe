@@ -33,14 +33,11 @@ pub fn input_schema() -> Value {
 
 pub(crate) struct UploadTool {
     pub(crate) state: Arc<State_>,
-    pub(crate) policy: Option<Policy>,
 }
 
 impl std::fmt::Debug for UploadTool {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("UploadTool")
-            .field("policy", &self.policy)
-            .finish_non_exhaustive()
+        f.debug_struct("UploadTool").finish_non_exhaustive()
     }
 }
 
@@ -56,7 +53,7 @@ fn asset_failure(e: &AssetError) -> CallToolResult {
 
 impl UploadTool {
     async fn run(&self, who: Principal, a: Map<String, Value>) -> CallToolResult {
-        if self.policy != Some(Policy::Auto) {
+        if (self.state.policy)(&who) != Policy::Auto {
             return failure(
                 "forbidden",
                 "the policy does not allow an upload for this call",

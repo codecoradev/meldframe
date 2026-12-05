@@ -1405,6 +1405,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-http-agents"
+version = "0.0.0"
+dependencies = [
+ "meldframe-module",
+ "meldframe-principal",
+]
+
+[[package]]
 name = "meldframe-http-oidc"
 version = "0.0.0"
 dependencies = [
@@ -1582,6 +1590,7 @@ dependencies = [
  "meldframe-history",
  "meldframe-host",
  "meldframe-http",
+ "meldframe-http-agents",
  "meldframe-module",
  "meldframe-principal",
  "meldframe-protocol",

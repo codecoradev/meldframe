@@ -286,8 +286,8 @@ async fn build(server: Arc<SharedServer>, store: Arc<Shaky>, now: u64, spec: Spe
     });
     let gate = Gate {
         may,
-        policy: spec.policy,
-        state_policy: spec.state_policy,
+        policy: meldframe_http::check_of(meldframe_module::RiskTier::Change, spec.policy),
+        state_policy: meldframe_http::check_of(meldframe_module::RiskTier::Read, spec.state_policy),
         publish,
         past: past.clone(),
     };
