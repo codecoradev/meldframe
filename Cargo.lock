@@ -1405,6 +1405,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-http-oidc"
+version = "0.0.0"
+dependencies = [
+ "base64 0.22.1",
+ "meldframe-fake-idp",
+ "meldframe-oidc",
+ "meldframe-text",
+ "reqwest",
+ "serde_json",
+ "serde_urlencoded",
+ "tokio",
+]
+
+[[package]]
 name = "meldframe-identity"
 version = "0.0.0"
 dependencies = [

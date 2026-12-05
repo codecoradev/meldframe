@@ -59,7 +59,10 @@ mod signed;
 mod verify;
 
 pub use access::{AccessError, AccessRules, AccessToken, TierMode, verify_access_token};
-pub use authorize::{AuthorizeError, AuthorizeRequest, authorize_url};
+pub use authorize::{
+    AuthorizeError, AuthorizeRequest, authorize_url, plain_address, plain_client_id,
+};
+pub use json::object as strict_object;
 
 pub use challenge::{
     Challenge, ChallengeError, INSUFFICIENT_SCOPE_DESCRIPTION, INVALID_TOKEN_DESCRIPTION, quoted,

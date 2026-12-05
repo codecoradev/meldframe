@@ -77,8 +77,9 @@ pub fn authorize_url(
 }
 
 /// A client id as the provider hands it out (a registered name, or the address of a metadata document): 1 to 2,048
-/// bytes of visible ASCII. Shared with the access token's `client_id` and `azp`, so the two never disagree on one.
-pub(crate) fn plain_client_id(id: &str) -> bool {
+/// bytes of visible ASCII. Shared with the access token's `client_id` and `azp`, so the two never disagree on one, and
+/// public so that a client holding its own id (the OIDC client of ADR-0022 slice 11a) is held to the same rule.
+pub fn plain_client_id(id: &str) -> bool {
     !id.is_empty() && id.len() <= MAX_CLIENT_ID && id.bytes().all(|b| (0x21..=0x7e).contains(&b))
 }
 
@@ -113,8 +114,9 @@ fn scope_text(words: &[&str]) -> Option<String> {
 }
 
 /// Whether `address` has the shape described in the module's doc. Shared with [`crate::Resource`] and the
-/// metadata document, so every address of this crate is held to the one shape.
-pub(crate) fn plain_address(address: &str) -> bool {
+/// metadata document, so every address of this crate is held to the one shape, and public so that the client that
+/// fetches from the provider (ADR-0022 slice 11a) holds the issuer and every endpoint to it too.
+pub fn plain_address(address: &str) -> bool {
     if address.len() > MAX_ADDRESS {
         return false;
     }

@@ -10,8 +10,10 @@ use serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
 use serde_json::{Map, Number, Value};
 use std::fmt;
 
-/// The one object in `bytes`, or `None` when the text is anything else or repeats a name.
-pub(crate) fn object(bytes: &[u8]) -> Option<Map<String, Value>> {
+/// The one object in `bytes`, or `None` when the text is anything else or repeats a name. Public (as
+/// [`crate::strict_object`]) so that the client that reads the provider's discovery document and token response reads
+/// them with the same strictness as a token.
+pub fn object(bytes: &[u8]) -> Option<Map<String, Value>> {
     match serde_json::from_slice::<Strict>(bytes) {
         Ok(Strict(Value::Object(members))) => Some(members),
         _ => None,
