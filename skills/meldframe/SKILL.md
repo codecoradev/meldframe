@@ -10,7 +10,9 @@ shown to them as it lands. Work so that each step is small, safe to repeat, and 
 
 ## The loop
 
-1. **Know your limits.** Call `whoami` once per session: it says your workspace and actor, your `clientKind`, the batch limit (100
+1. **Know your limits.** Call `whoami` once per session: it says your workspace and actor, your `clientKind`, your `kind` (`person` or
+   `agent`), the `tiers` you may reach (`read`, `change` and `delete`: an agent holds only the tiers its grant is capped
+   to, so a call above them is refused as `forbidden` and retrying it does not help), the batch limit (100
    commands per call) and the limits of a file. A call refused with `client_kind_refused` means the server does not
    accept your kind of client, and one refused with `client_too_old` means the client is older than the server
    allows: do not retry either, tell the person.

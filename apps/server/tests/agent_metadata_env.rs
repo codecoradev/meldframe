@@ -1,0 +1,201 @@
+//! ADR-0022, slice 15b: the real binary reads the protected resource from the environment at start, serves the document
+//! and the challenge it describes, and stops with a message that names the variable when the configuration is half or
+//! wrong. Real process, real socket; the environment of the process is cleared first.
+
+mod server_process;
+
+use server_process::*;
+
+const DOC_PATH: &str = "/.well-known/oauth-protected-resource/mcp";
+const SCOPES: &str = "offline_access meldframe:read meldframe:change meldframe:delete";
+
+#[tokio::test]
+async fn the_binary_serves_the_document_and_the_challenge_its_environment_describes() {
+    let run = start(&[
+        ("MELDFRAME_PUBLIC_ORIGIN", "https://meldframe.example"),
+        ("MELDFRAME_OIDC_ISSUER", "https://gatehouse.example"),
+        ("MELDFRAME_TIER_SCOPES", "required"),
+    ]);
+    assert!(
+        run.lines
+            .contains(&"mcp resource https://meldframe.example/mcp".to_owned()),
+        "{:?}",
+        run.lines
+    );
+    assert!(
+        run.lines
+            .contains(&format!("mcp metadata https://meldframe.example{DOC_PATH}")),
+        "{:?}",
+        run.lines
+    );
+    // No line of the start carries a token.
+    assert!(
+        run.lines.iter().all(|l| !l.contains(TOKEN)),
+        "{:?}",
+        run.lines
+    );
+
+    let (status, headers, body) = get(&run, DOC_PATH, &[]).await;
+    assert_eq!(status, 200);
+    assert_eq!(header(&headers, "content-type"), Some("application/json"));
+    let doc: serde_json::Value = serde_json::from_str(&body).unwrap();
+    assert_eq!(doc["resource"], "https://meldframe.example/mcp");
+    assert_eq!(
+        doc["authorization_servers"],
+        serde_json::json!(["https://gatehouse.example"])
+    );
+    assert_eq!(
+        doc["scopes_supported"],
+        serde_json::json!([
+            "offline_access",
+            "meldframe:read",
+            "meldframe:change",
+            "meldframe:delete"
+        ])
+    );
+    // The root form is the same bytes, and a request that names another host changes none of it.
+    let (s2, _, b2) = get(&run, "/.well-known/oauth-protected-resource", &[]).await;
+    assert_eq!((s2, &b2), (200, &body));
+    let evil = [
+        ("x-forwarded-host", "evil.example"),
+        ("forwarded", "host=evil.example;proto=http"),
+    ];
+    let (s3, h3, b3) = get(&run, DOC_PATH, &evil).await;
+    assert_eq!((s3, &b3), (200, &body));
+    assert!(!format!("{h3:?}").contains("evil"));
+
+    // The 401 of /mcp names the document, in the configured words, whatever host the request used.
+    let (status, headers, _) = post_mcp(&run, &evil).await;
+    assert_eq!(status, 401);
+    assert_eq!(
+        header(&headers, "www-authenticate"),
+        Some(
+            format!(
+                "Bearer resource_metadata=\"https://meldframe.example{DOC_PATH}\", scope=\"{SCOPES}\""
+            )
+            .as_str()
+        )
+    );
+}
+
+#[tokio::test]
+async fn the_tiers_stay_out_of_the_scope_unless_asked_for() {
+    for tiers in [None, Some("off")] {
+        let mut vars = vec![
+            ("MELDFRAME_PUBLIC_ORIGIN", "http://127.0.0.1:8080"),
+            ("MELDFRAME_OIDC_ISSUER", "http://127.0.0.1:9000"),
+        ];
+        if let Some(t) = tiers {
+            vars.push(("MELDFRAME_TIER_SCOPES", t));
+        }
+        let run = start(&vars);
+        let (status, _, body) = get(&run, DOC_PATH, &[]).await;
+        assert_eq!(status, 200, "{tiers:?}");
+        let doc: serde_json::Value = serde_json::from_str(&body).unwrap();
+        assert_eq!(doc["resource"], "http://127.0.0.1:8080/mcp");
+        assert_eq!(
+            doc["scopes_supported"],
+            serde_json::json!(["offline_access"]),
+            "{tiers:?}"
+        );
+        let (_, headers, _) = post_mcp(&run, &[]).await;
+        let challenge = header(&headers, "www-authenticate").unwrap();
+        assert!(!challenge.contains("scope="), "{challenge}");
+        assert!(
+            challenge.contains("resource_metadata=\"http://127.0.0.1:8080/"),
+            "{challenge}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn with_nothing_set_there_is_no_resource_and_the_challenge_is_the_bare_scheme() {
+    let run = start(&[]);
+    assert!(
+        run.lines.iter().all(|l| !l.starts_with("mcp ")),
+        "{:?}",
+        run.lines
+    );
+    let (status, headers, body) = get(&run, DOC_PATH, &[]).await;
+    assert_eq!(status, 401, "{body}");
+    assert_eq!(header(&headers, "www-authenticate"), Some("Bearer"));
+    assert!(!body.contains("authorization_servers"));
+    let (status, headers, _) = post_mcp(&run, &[]).await;
+    assert_eq!(status, 401);
+    assert_eq!(header(&headers, "www-authenticate"), Some("Bearer"));
+}
+
+#[test]
+fn a_half_or_wrong_configuration_stops_the_start_and_names_the_variable() {
+    let origin = "MELDFRAME_PUBLIC_ORIGIN";
+    let issuer = "MELDFRAME_OIDC_ISSUER";
+    let tiers = "MELDFRAME_TIER_SCOPES";
+    let good_o = "https://meldframe.example";
+    let good_i = "https://gatehouse.example";
+    let cases: Vec<(Vec<(&str, &str)>, &str)> = vec![
+        (vec![(origin, good_o)], issuer),
+        (vec![(issuer, good_i)], origin),
+        (vec![(tiers, "required")], tiers),
+        (vec![(origin, ""), (issuer, good_i)], origin),
+        (vec![(origin, good_o), (issuer, "")], issuer),
+        (
+            vec![(origin, "meldframe.example"), (issuer, good_i)],
+            origin,
+        ),
+        (
+            vec![(origin, "https://meldframe.example/"), (issuer, good_i)],
+            origin,
+        ),
+        (
+            vec![(origin, "https://meldframe.example/app"), (issuer, good_i)],
+            origin,
+        ),
+        (
+            vec![(origin, "https://Meldframe.Example"), (issuer, good_i)],
+            origin,
+        ),
+        (
+            vec![(origin, "https://user@meldframe.example"), (issuer, good_i)],
+            origin,
+        ),
+        (
+            vec![(origin, "http://meldframe.example"), (issuer, good_i)],
+            origin,
+        ),
+        (
+            vec![(origin, good_o), (issuer, "gatehouse.example")],
+            issuer,
+        ),
+        (
+            vec![(origin, good_o), (issuer, "http://gatehouse.example")],
+            issuer,
+        ),
+        (
+            vec![(origin, good_o), (issuer, "https://gatehouse.example/?x=1")],
+            issuer,
+        ),
+        (
+            vec![(origin, good_o), (issuer, "https://gatehouse.example#f")],
+            issuer,
+        ),
+        (
+            vec![(origin, good_o), (issuer, good_i), (tiers, "yes")],
+            tiers,
+        ),
+        (vec![(origin, good_o), (issuer, good_i), (tiers, "")], tiers),
+        (
+            vec![(origin, good_o), (issuer, good_i), (tiers, "REQUIRED")],
+            tiers,
+        ),
+    ];
+    for (vars, named) in cases {
+        let err = fails(&vars);
+        assert!(err.contains(named), "{vars:?}: {err}");
+        // The message names the variable and repeats no value the operator wrote.
+        for (_, value) in &vars {
+            if value.len() > 3 && ![good_o, good_i].contains(value) {
+                assert!(!err.contains(value), "{vars:?}: {err}");
+            }
+        }
+    }
+}

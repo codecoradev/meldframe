@@ -1409,8 +1409,13 @@ dependencies = [
 name = "meldframe-http-agents"
 version = "0.0.0"
 dependencies = [
+ "axum",
+ "meldframe-auth",
+ "meldframe-http",
  "meldframe-module",
+ "meldframe-oidc",
  "meldframe-principal",
+ "serde_json",
 ]
 
 [[package]]

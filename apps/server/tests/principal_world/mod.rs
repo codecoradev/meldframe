@@ -114,12 +114,22 @@ impl Authenticator for Fixed {
 /// registry is a policy that cannot be read).
 pub struct Wiring {
     pub upload_tool: &'static str,
+    /// `/mcp` as an OAuth protected resource (ADR-0022, slice 15b), wired as `main.rs` wires it: its two metadata
+    /// routes merged and its challenge on the 401 of `/mcp`. `None` is a server with no public origin set.
+    pub protected: Option<meldframe_http_agents::Protected>,
+    /// The authenticator, when a test needs callers that `Fixed` does not have.
+    pub auth: Option<Arc<dyn Authenticator>>,
+    /// The limits of the adapter (`None`: the roomy budgets of `config()`).
+    pub config: Option<meldframe_http::Config>,
 }
 
 impl Default for Wiring {
     fn default() -> Self {
         Wiring {
             upload_tool: assets::UPLOAD_TOOL,
+            protected: None,
+            auth: None,
+            config: None,
         }
     }
 }
@@ -151,9 +161,10 @@ pub async fn world_with(wiring: Wiring) -> Harness {
         atomic_submits: AtomicUsize::new(0),
         reads: AtomicUsize::new(0),
     });
-    let config = config();
+    let config = wiring.config.unwrap_or_else(config);
     let clock = config.clock.clone();
-    let state = meldframe_http::shared(Arc::new(Fixed), spy.clone(), config);
+    let auth: Arc<dyn Authenticator> = wiring.auth.unwrap_or_else(|| Arc::new(Fixed));
+    let state = meldframe_http::shared(auth, spy.clone(), config);
     let relay = capture::Config {
         max_bytes: 4096,
         max_pixels: 1_000_000,
@@ -239,8 +250,14 @@ pub async fn world_with(wiring: Wiring) -> Harness {
     let mcp = meldframe_http::mcp::McpConfig {
         allowed_hosts: Vec::new(),
         extra,
+        challenge: wiring.protected.as_ref().map(|p| p.challenger()),
     };
+    let metadata = wiring
+        .protected
+        .as_ref()
+        .map_or_else(axum::Router::new, |p| p.routes(state.clone()));
     let app = meldframe_http::routes(state.clone())
+        .merge(metadata)
         .merge(files.routes())
         .merge(cap.routes())
         .merge(activity)

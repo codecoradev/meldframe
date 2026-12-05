@@ -1,5 +1,6 @@
 //! What a caller gets back: one JSON shape and one status per outcome, the same on both transports.
 
+use crate::challenge::{Challenger, Unauthenticated};
 use axum::{
     http::{HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
@@ -76,6 +77,10 @@ pub struct Reply {
     /// `{"accepted": [...]}` or `{"error": {...}}`.
     pub body: Value,
     retry_after: Option<Duration>,
+    /// Why a 401 is one (see [`Unauthenticated`]); `None` for every other answer.
+    why: Option<Unauthenticated>,
+    /// The `WWW-Authenticate` value a protected resource set on a 401, in place of the bare `Bearer`.
+    challenge: Option<HeaderValue>,
 }
 
 impl Reply {
@@ -84,7 +89,22 @@ impl Reply {
             status: StatusCode::from_u16(status).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR),
             body: json!({"error": {"code": code, "message": message, "retryable": retryable}}),
             retry_after: None,
+            why: None,
+            challenge: None,
         }
+    }
+
+    /// This answer with the challenge `c` says for it, when it is a 401 that `c` has a challenge for: the body and
+    /// the status do not change, only the `WWW-Authenticate` header, which carries nothing a request wrote.
+    #[cfg_attr(
+        not(feature = "mcp"),
+        allow(dead_code, reason = "only the MCP route puts a challenge on a 401")
+    )]
+    pub(crate) fn challenged(mut self, c: &Challenger) -> Self {
+        if let Some(value) = self.why.and_then(|why| c.header(why)) {
+            self.challenge = Some(value);
+        }
+        self
     }
 
     pub(crate) fn accepted(done: &[Accepted]) -> Self {
@@ -96,6 +116,8 @@ impl Reply {
             status: StatusCode::OK,
             body: json!({"accepted": list}),
             retry_after: None,
+            why: None,
+            challenge: None,
         }
     }
 
@@ -169,13 +191,28 @@ impl Reply {
         r
     }
 
+    /// No bearer credential to judge: the request has no `Authorization` header (and no cookie that counts on this
+    /// route), or has one that is not exactly one `Bearer` token with text in it.
     pub(crate) fn unauthenticated() -> Self {
-        Self::error(
+        Self::unauthorized(Unauthenticated::Missing)
+    }
+
+    /// A bearer token that the authenticator refused. The same code and words as [`Reply::unauthenticated`], so a
+    /// caller cannot tell a token that never existed from one that expired; only the challenge of a protected
+    /// resource differs (RFC 6750 section 3.1).
+    pub(crate) fn token_refused() -> Self {
+        Self::unauthorized(Unauthenticated::Invalid)
+    }
+
+    fn unauthorized(why: Unauthenticated) -> Self {
+        let mut reply = Self::error(
             401,
             "unauthenticated",
             "send a valid token as `Authorization: Bearer <token>`",
             false,
-        )
+        );
+        reply.why = Some(why);
+        reply
     }
 
     /// A request that authenticates by cookie, and is not a GET or a HEAD or asks to upgrade, did not come from the
@@ -277,7 +314,10 @@ impl IntoResponse for Reply {
             }
         }
         if self.status == StatusCode::UNAUTHORIZED {
-            h.insert(header::WWW_AUTHENTICATE, HeaderValue::from_static("Bearer"));
+            let value = self
+                .challenge
+                .unwrap_or_else(|| HeaderValue::from_static("Bearer"));
+            h.insert(header::WWW_AUTHENTICATE, value);
         }
         res
     }

@@ -17,6 +17,15 @@ async fn whoami_names_the_principal_and_the_limits() {
     assert_eq!(r.body["batchLimit"], 100);
     assert_eq!(r.body["limits"]["maxNodes"], 20_000);
     assert!(r.body["rate"]["burst"].as_u64().unwrap() > 0);
+    // ADR-0022, slice 15b: the kind of the credential and the tiers it holds. A development token is a bearer token,
+    // so it is an agent's whatever its actor is called (only a session makes a person): the kind is the credential's.
+    assert_eq!(r.body["kind"], "agent");
+    assert_eq!(r.body["tiers"], json!(["read", "change", "delete"]));
+    let p = connect(&h, PERSON).await;
+    let r = call(&p, "whoami", json!({})).await;
+    assert_eq!(r.body["actor"], "user:bea");
+    assert_eq!(r.body["kind"], "agent");
+    assert_eq!(r.body["tiers"], json!(["read", "change", "delete"]));
 }
 
 #[tokio::test]

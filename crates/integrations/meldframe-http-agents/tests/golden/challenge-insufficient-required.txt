@@ -1,0 +1,1 @@
+Bearer error="insufficient_scope", error_description="The access token does not reach the tier this call needs.", resource_metadata="https://meldframe.example/.well-known/oauth-protected-resource/mcp", scope="offline_access meldframe:read meldframe:delete"

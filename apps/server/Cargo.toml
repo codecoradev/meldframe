@@ -351,3 +351,21 @@ required-features = ["mcp", "capture", "assets", "design-review", "export", "var
 [[test]]
 name = "principal_delete"
 required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+# ADR-0022, slice 15b: `/mcp` as an OAuth protected resource. These use the world of slice 15a (every tool), so they
+# need every feature; the env test runs the real binary and needs only `mcp`.
+[[test]]
+name = "agent_metadata_routes"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+[[test]]
+name = "agent_challenge"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+[[test]]
+name = "agent_whoami"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+[[test]]
+name = "agent_metadata_env"
+required-features = ["mcp"]

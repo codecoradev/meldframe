@@ -1,0 +1,7 @@
+200
+cache-control: public, max-age=300
+content-length: 174
+content-type: application/json
+x-content-type-options: nosniff
+
+{"authorization_servers":["https://gatehouse.example"],"bearer_methods_supported":["header"],"resource":"https://meldframe.example/mcp","scopes_supported":["offline_access"]}

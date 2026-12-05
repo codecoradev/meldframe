@@ -367,6 +367,7 @@ async fn the_lists_stay_open_and_say_what_the_caller_may_do_by_the_rule_that_ref
 async fn a_policy_that_cannot_be_read_refuses_everyone() {
     let h = world_with(Wiring {
         upload_tool: "not_a_registered_tool",
+        ..Wiring::default()
     })
     .await;
     for who in EVERYONE {

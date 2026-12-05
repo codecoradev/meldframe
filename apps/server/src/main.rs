@@ -38,6 +38,9 @@ fn main() {
     // Which development tokens are people (ADR-0022, slice 14): read before anything is opened, so a bad list fails
     // before any side effect, serving or not.
     let persons = dev_persons_from_env().unwrap_or_else(|e| fail(&e));
+    // `/mcp` as an OAuth protected resource (ADR-0022, slice 15b): a half or a bad configuration stops the start.
+    #[cfg(feature = "mcp")]
+    let protected = meldframe_http_agents::Protected::from_env().unwrap_or_else(|e| fail(&e));
     let backing = if listen.is_some() {
         Backing::from_env_sized(settings.db_pool).unwrap_or_else(|e| fail(&e))
     } else {
@@ -68,6 +71,8 @@ fn main() {
             server,
             &settings,
             &persons,
+            #[cfg(feature = "mcp")]
+            protected,
             #[cfg(feature = "design-review")]
             reviews,
             #[cfg(feature = "activity")]
@@ -108,11 +113,14 @@ fn dev_persons_from_env() -> Result<DevPersons, String> {
     }
 }
 
+// One argument for each store a cargo feature adds, plus the principal settings: a struct would only rename them.
+#[allow(clippy::too_many_arguments)]
 fn serve(
     listen: &str,
     server: Server,
     settings: &Settings,
     persons: &DevPersons,
+    #[cfg(feature = "mcp")] protected: Option<meldframe_http_agents::Protected>,
     #[cfg(feature = "design-review")] reviews: Arc<dyn design_review::ReviewStore>,
     #[cfg(feature = "activity")] batches: Arc<dyn activity_store::BatchStore>,
     #[cfg(feature = "checkpoints")] checkpoints: Arc<dyn checkpoint_store::CheckpointStore>,
@@ -336,6 +344,16 @@ fn serve(
                 .map(str::to_owned)
                 .collect(),
             extra: extra_tools,
+            challenge: protected.as_ref().map(|p| p.challenger()),
+        };
+        // The metadata of the resource is served beside it, and a 401 of `/mcp` names it (ADR-0022, slice 15b).
+        let app = match &protected {
+            Some(p) => {
+                println!("mcp resource {}", p.resource().as_str());
+                println!("mcp metadata {}", p.metadata_url());
+                app.merge(p.routes(state.clone()))
+            }
+            None => app,
         };
         app.merge(meldframe_http::mcp::routes(state, shared.clone(), mcp))
     };

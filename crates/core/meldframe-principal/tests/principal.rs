@@ -105,3 +105,43 @@ fn a_plain_principal_cannot_be_passed_as_a_person() {
     t.pass("tests/ui/pass_person.rs");
     t.compile_fail("tests/ui/person_from_principal.rs");
 }
+
+/// `whoami` writes the kind and the tiers of the credential: the words are fixed and the tiers come out in one order,
+/// whatever order or repeats they were made with.
+#[test]
+fn the_kind_and_the_tiers_have_fixed_words_in_a_fixed_order() {
+    assert_eq!(Kind::Person.as_str(), "person");
+    assert_eq!(Kind::Agent.as_str(), "agent");
+    assert_eq!(Kind::Person.to_string(), "person");
+    assert_eq!(Kind::Agent.to_string(), "agent");
+
+    assert_eq!(Tiers::all().names(), ["read", "change", "delete"]);
+    assert_eq!(Tiers::none().names(), Vec::<&str>::new());
+    assert_eq!(
+        Tiers::of(&[RiskTier::Delete, RiskTier::Read, RiskTier::Delete]).names(),
+        ["read", "delete"]
+    );
+    assert_eq!(Tiers::of(&[RiskTier::Change]).names(), ["change"]);
+    for tiers in [Tiers::all(), Tiers::none(), Tiers::of(&[RiskTier::Delete])] {
+        let held: Vec<RiskTier> = tiers.iter().collect();
+        assert!(held.iter().all(|t| tiers.contains(*t)));
+        let count = RiskTier::ALL.iter().filter(|t| tiers.contains(**t)).count();
+        assert_eq!(held.len(), count);
+    }
+}
+
+/// The words come from the credential's own fields, and the principal of an agent with a cap shows that cap, not the
+/// default of a plain principal.
+#[test]
+fn a_principal_shows_its_own_kind_and_cap() {
+    let person = Principal::person("ws_1", "person:per_a");
+    assert_eq!(person.kind().as_str(), "person");
+    assert_eq!(person.tiers().names(), ["read", "change", "delete"]);
+    let reader = Principal::agent("ws_1", "agent:gr_a", Tiers::of(&[RiskTier::Read]));
+    assert_eq!(reader.kind().as_str(), "agent");
+    assert_eq!(reader.tiers().names(), ["read"]);
+    // Whatever an actor string says, the kind is the credential's.
+    let liar = Principal::agent("ws_1", "person:per_a", Tiers::none());
+    assert_eq!(liar.kind().as_str(), "agent");
+    assert!(liar.tiers().names().is_empty());
+}

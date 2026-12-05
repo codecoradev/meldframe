@@ -16,6 +16,7 @@ mod auth;
 mod bound;
 #[cfg(feature = "capture")]
 pub mod capture;
+mod challenge;
 #[cfg(feature = "mcp")]
 mod check;
 #[cfg(feature = "checkpoints")]
@@ -56,6 +57,7 @@ pub use auth::{
     SessionLimits, SessionLookup, SessionRecord, SessionRef, SpecError, WallClock, bearer,
     check_dev_listen, check_dev_tokens_allowed, dev_tokens_warning,
 };
+pub use challenge::{Challenger, Unauthenticated};
 #[cfg(feature = "mcp")]
 pub use check::{Check, check_of, standard};
 pub use config::Config;

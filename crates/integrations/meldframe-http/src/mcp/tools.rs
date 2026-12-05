@@ -57,6 +57,7 @@ impl Handler {
         Ok(
             json!({"ok": true, "workspace": who.workspace, "actor": who.actor,
             "clientKind": who.client_kind().as_str(),
+            "kind": who.kind().as_str(), "tiers": who.tiers().names(),
             "batchLimit": MAX_BATCH, "maxIdempotencyKeyLength": MAX_KEY,
             "limits": {"maxNodes": l.max_nodes, "maxDepth": l.max_depth, "maxText": l.max_text,
                 "maxName": l.max_name, "maxId": l.max_id, "maxShadows": l.max_shadows},
