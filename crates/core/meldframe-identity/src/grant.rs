@@ -141,6 +141,9 @@ pub enum GrantState {
 }
 
 impl GrantState {
+    /// Every state, in the order of the enum.
+    pub const ALL: [GrantState; 3] = [GrantState::Pending, GrantState::Active, GrantState::Revoked];
+
     /// The stable lower-case word of the state, as a store writes it.
     pub fn as_str(self) -> &'static str {
         match self {
@@ -169,6 +172,13 @@ pub enum RevokeReason {
 }
 
 impl RevokeReason {
+    /// Every reason, in the order of the enum.
+    pub const ALL: [RevokeReason; 3] = [
+        RevokeReason::Revoked,
+        RevokeReason::Denied,
+        RevokeReason::PersonDisabled,
+    ];
+
     /// The stable lower-case word of the reason, as a store writes it.
     pub fn as_str(self) -> &'static str {
         match self {
@@ -195,6 +205,15 @@ pub enum IdpRevoke {
 }
 
 impl IdpRevoke {
+    /// Every state, in the order of the enum.
+    pub const ALL: [IdpRevoke; 5] = [
+        IdpRevoke::None,
+        IdpRevoke::Queued,
+        IdpRevoke::Confirmed,
+        IdpRevoke::Failed,
+        IdpRevoke::Cancelled,
+    ];
+
     /// The stable lower-case word of the state, as a store writes it.
     pub fn as_str(self) -> &'static str {
         match self {
@@ -246,6 +265,37 @@ pub struct Grant {
 }
 
 impl Grant {
+    /// The grant a token of `client` makes for `person` in `workspace` at `now`: pending, Read only, never used, with no
+    /// revoke and no call to the provider, the label of the ticket and the bound it inherits. The one place a grant
+    /// is built, so that every adapter makes the same row.
+    pub fn new_pending(
+        ticket: &GrantTicket,
+        client: &ClientId,
+        person: &PersonId,
+        workspace: WorkspaceId,
+        not_before_ms: Option<u64>,
+        now: u64,
+    ) -> Self {
+        Grant {
+            id: ticket.id.clone(),
+            person: person.clone(),
+            workspace,
+            client: client.clone(),
+            label: grant_label(ticket.name.as_deref(), client),
+            state: GrantState::Pending,
+            cap: TierCap::read_only(),
+            created_ms: now,
+            last_used_ms: None,
+            revoked_ms: None,
+            revoke_reason: None,
+            confirmed_ms: None,
+            idp_revoke: IdpRevoke::None,
+            attempts: 0,
+            next_attempt_ms: None,
+            not_before_ms,
+        }
+    }
+
     /// The actor of the agent that connected with the grant.
     pub fn actor(&self) -> String {
         self.id.actor()

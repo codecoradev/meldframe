@@ -33,13 +33,7 @@ impl MemoryIdentity {
         let mut rows: Vec<&SessionRow> = self
             .sessions
             .values()
-            .filter(|r| {
-                let s = &r.session;
-                &s.person == person
-                    && s.ended.is_none()
-                    && now.saturating_sub(s.created_ms) < limits.absolute_ms
-                    && now.saturating_sub(s.last_seen_ms) < limits.idle_ms
-            })
+            .filter(|r| &r.session.person == person && r.session.holds_slot(now, limits))
             .collect();
         rows.sort_by_key(|r| (r.session.created_ms, r.seq));
         rows.into_iter().map(|r| r.session.clone()).collect()

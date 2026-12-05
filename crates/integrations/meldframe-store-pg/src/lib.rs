@@ -18,9 +18,10 @@ mod state;
 
 pub use backing::{AnyStore, Backing};
 pub use calls::{CALL_QUEUE, PgCallLog};
+pub use db::db_i64;
 pub use state::{snapshot_from_state, state_json};
 
-use db::{db_i64, from_db_seq};
+use db::from_db_seq;
 use meldframe_host::{Appended, NewOp, Snapshot, Store, StoreError, StoredOp};
 use meldframe_protocol::{Command, SCHEMA_VERSION};
 use meldframe_text::canonical_u32;
@@ -134,6 +135,27 @@ impl PgStore {
         let _ = self
             .rt
             .block_on(async { tokio::time::timeout(Duration::from_secs(2), pool.close()).await });
+    }
+
+    /// The connection pool, for a crate that keeps tables of its own beside the log's (the identity tables of
+    /// `meldframe-identity-pg`): it runs its queries on this pool, so one process holds one set of connections and the
+    /// schema of [`PgStore::connect_in_schema`] applies to them. The migrator is this crate's; such a crate adds a file
+    /// to `migrations/` and does not run one.
+    pub fn pool(&self) -> &PgPool {
+        &self.pool
+    }
+
+    /// Run a future to completion on the store's own runtime, as every method of [`Store`] does: for the synchronous
+    /// seams of those crates. Call it from a plain thread or from `spawn_blocking`. From a task of a multi-threaded
+    /// runtime it also works (the worker is handed over with `block_in_place`, as `spawn_blocking` would), so a lookup
+    /// that must answer in place does not panic there; a current-thread runtime cannot do that and tokio refuses it.
+    pub fn block_on<F: std::future::Future>(&self, future: F) -> F::Output {
+        match tokio::runtime::Handle::try_current() {
+            Ok(h) if h.runtime_flavor() == tokio::runtime::RuntimeFlavor::MultiThread => {
+                tokio::task::block_in_place(|| self.rt.block_on(future))
+            }
+            _ => self.rt.block_on(future),
+        }
     }
 
     /// The most connections the pool opens.

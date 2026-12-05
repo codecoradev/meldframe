@@ -1,0 +1,31 @@
+[package]
+name = "meldframe-identity-pg"
+description = "The Postgres adapter of the identity seam (ADR-0022, slice 8): people, workspaces, sign-in sessions, login attempts, agent grants and the auth log, on the pool of PgStore."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "bin"
+
+[dependencies]
+# The seam this crate implements, its values and the rules both adapters call.
+meldframe-identity = { path = "../../core/meldframe-identity" }
+# `SessionLimits`: the limits of a session are an argument of the seam.
+meldframe-auth = { path = "../../core/meldframe-auth" }
+# The pool and the runtime of the store; the migrator (and the file 0009_identity.sql) is its.
+meldframe-store-pg = { path = "../meldframe-store-pg" }
+# The same sqlx as the store, with no TLS feature.
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres"] }
+
+[dev-dependencies]
+# The contract every adapter of the seam passes, and the memory adapter the Postgres one is compared with.
+meldframe-identity = { path = "../../core/meldframe-identity", features = ["contract"] }
+meldframe-module = { path = "../../core/meldframe-module" }
+meldframe-text = { path = "../../core/meldframe-text" }
+# Threads and tasks of the concurrency tests, and `#[tokio::test]` for a call made from an async task.
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+
+[lints]
+workspace = true
