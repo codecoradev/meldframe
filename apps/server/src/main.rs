@@ -113,6 +113,8 @@ fn dev_persons_from_env() -> Result<DevPersons, String> {
     }
 }
 
+// One argument for each store a cargo feature adds, plus the principal settings: a struct would only rename them.
+#[allow(clippy::too_many_arguments)]
 fn serve(
     listen: &str,
     server: Server,
