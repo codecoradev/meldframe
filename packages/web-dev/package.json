@@ -1,0 +1,8 @@
+{
+  "name": "@meldframe/web-dev",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The development proxy of `just web`: the guard that decides which requests may use the dev token, and the Vite plugin and proxy routes that apply it. Loaded by apps/web/vite.config.ts; never part of the page. Tested by the apps/web test run.",
+  "meldframe": { "kind": "tool" }
+}

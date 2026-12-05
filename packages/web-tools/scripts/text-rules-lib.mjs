@@ -69,7 +69,7 @@ export function isProductSource(path) {
   return (
     /(?:^|\/)(?:packages\/web-[a-z-]+|apps\/web)\/src\//.test(path) &&
     !/\.test\.(?:ts|tsx|js|mjs)$/.test(path) &&
-    !/(?:^|\/)packages\/web-tools\//.test(path) &&
+    !/(?:^|\/)packages\/web-(?:tools|dev)\//.test(path) &&
     /\.(?:ts|tsx|svelte|js|mjs)$/.test(path)
   );
 }

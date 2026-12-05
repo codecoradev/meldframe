@@ -11,7 +11,7 @@
 // What goes through is the page's request and the server's answer as they are, minus the headers that belong to one hop of
 // the connection (RFC 9110 7.6.1), the page's own credential (the token here replaces it) and its cookies. Both directions are
 // byte streams: nothing is decoded, so a compressed answer keeps its `content-encoding`. The rules of the proxy of the
-// standard web client (`packages/web-tools/src/proxy-guard.ts`) hold here too:
+// standard web client (`packages/web-dev/src/proxy-guard.ts`) hold here too:
 //  - only the page's own request is forwarded: its loopback address as Host, `Sec-Fetch-Site` same-origin or none, the page as
 //    `Origin` when there is one, and always one on a WebSocket (a browser sends it; a script that does not is not the page);
 //  - a write must be `application/json`, which a cross-site form cannot send, or the upload of an image (`POST /v1/assets` with the
