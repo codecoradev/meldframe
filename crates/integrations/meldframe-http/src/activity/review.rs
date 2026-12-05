@@ -4,15 +4,15 @@
 //!
 //! It takes the path of every Change call: the per-address bucket, the token, the per-principal bucket, the call's
 //! slot and time limit, and it is policed and logged. The registry has it as [`REVIEW_TOOL`], a Change, so a
-//! deployment can deny it and the call log records its tier. Who may use it is the list [`Reviewers`] (exact match,
-//! deny by default) and the registry's policy, both: a call that fails either is `forbidden`. Who set the state and
-//! when come from the token and the server clock, never from the request. The call log holds the actor, the tool, the
+//! deployment can deny it and the call log records its tier. Who may use it is a person (the principal's kind, which
+//! the credential decides: an agent never may, whatever its actor string says) and the registry's policy, both: a
+//! call that fails either is `forbidden`. Who set the state and when come from the token and the server clock, never
+//! from the request. The call log holds the actor, the tool, the
 //! file and the outcome code and nothing else: no batch number and no state.
 //!
 //! The answer is `{"batch": <row>, "unreviewedCount": n}`. Setting the state a row has is a 200 that changes nothing,
 //! takes no `rev` and sends no frame; a change is queued as a `batch` frame to every stream of the file.
 
-use super::reviewers::Reviewers;
 use super::route::Routed;
 use super::service::Publish;
 use super::wire::{frame, row};
@@ -33,14 +33,14 @@ use std::sync::Arc;
 pub const REVIEW_TOOL: &str = "batch_review";
 
 /// The registry's text for the setter. It is not an MCP tool, so no client reads it.
-pub const REVIEW_DESCRIPTION: &str = "Set the review state of a batch of a file: unreviewed, accepted or needs_review. A person's decision, made through the route PUT /v1/files/{file}/batches/{n}/review by an actor listed in MELDFRAME_REVIEWERS; not offered over MCP.";
+pub const REVIEW_DESCRIPTION: &str = "Set the review state of a batch of a file: unreviewed, accepted or needs_review. A person's decision, made through the route PUT /v1/files/{file}/batches/{n}/review by a signed-in person, never by an agent; not offered over MCP.";
 
 /// The body of the request is a state and nothing else: far below the server's body limit.
 const MAX_BODY: usize = 1024;
 
-/// Who may set a review state, what the registry's policy says, and what a change needs to be logged and sent.
+/// What the registry's policy says for the setter, and what a change needs to be logged and sent. Who may use it is
+/// the kind of the caller, read from the principal on every call.
 pub(crate) struct Setter {
-    reviewers: Reviewers,
     policy: Check,
     reader: Arc<dyn Reader>,
     live: Option<Publish>,
@@ -48,9 +48,7 @@ pub(crate) struct Setter {
 
 impl std::fmt::Debug for Setter {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Setter")
-            .field("reviewers", &self.reviewers.len())
-            .finish_non_exhaustive()
+        f.debug_struct("Setter").finish_non_exhaustive()
     }
 }
 
@@ -58,28 +56,26 @@ impl Setter {
     /// A setter that nobody may use.
     pub(crate) fn new(reader: Arc<dyn Reader>, live: Option<Publish>) -> Self {
         Setter {
-            reviewers: Reviewers::default(),
             policy: Arc::new(|_: &Principal| Policy::Deny),
             reader,
             live,
         }
     }
 
-    pub(crate) fn with(&self, reviewers: Reviewers, policy: Check) -> Self {
+    pub(crate) fn with(&self, policy: Check) -> Self {
         Setter {
-            reviewers,
             policy,
             reader: self.reader.clone(),
             live: self.live.clone(),
         }
     }
 
-    /// Whether the caller may set a review state: listed in `MELDFRAME_REVIEWERS` and let by the policy for the setter
-    /// (a Change) read through the caller's principal, so an agent whose cap lacks the Change tier may not even when
-    /// its actor is listed. The one rule: the route refuses on it and the list route's `canReview` says it, so the two
-    /// cannot drift.
+    /// Whether the caller may set a review state: a person (the kind of the credential, never the actor string) and
+    /// let by the policy for the setter (a Change) read through the caller's principal. An agent never may, whatever
+    /// its actor is called and whatever its cap, and a person may only while the registry does not deny the setter.
+    /// The one rule: the route refuses on it and the list route's `canReview` says it, so the two cannot drift.
     pub(crate) fn can_review(&self, who: &Principal) -> bool {
-        self.reviewers.contains(&who.actor) && (self.policy)(who) == Policy::Auto
+        who.as_person().is_some() && (self.policy)(who) == Policy::Auto
     }
 
     /// One entry of the call log: in a slot of the principal and under the time limit, like every other call (a
@@ -118,7 +114,7 @@ async fn run(
     req: Request<Body>,
 ) -> Result<Value, Fail> {
     if !s.setter.can_review(who) {
-        let why = "this actor may not set a review state";
+        let why = "only a person may set a review state";
         return Err(Fail::new(StatusCode::FORBIDDEN, "forbidden", why, false));
     }
     let read = axum::body::to_bytes(req.into_body(), MAX_BODY);

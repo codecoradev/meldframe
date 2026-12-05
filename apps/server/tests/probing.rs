@@ -1,7 +1,7 @@
-//! What the setter does not tell a caller it may not use, and how it reads `n` and the body (ADR-0021, slice 7): an
-//! unlisted caller, or any caller when `MELDFRAME_REVIEWERS` is unset, is `forbidden` whatever it sends, so it cannot
-//! probe which batches exist or what the route accepts; a listed caller gets `invalid` for a number that is not
-//! plain digits, and the body follows the limits of the other routes.
+//! What the setter does not tell a caller it may not use, and how it reads `n` and the body (ADR-0021, slice 7; the
+//! check is the kind since ADR-0022, slice 14): an agent, or any caller when no development token is a person, is
+//! `forbidden` whatever it sends, so it cannot probe which batches exist or what the route accepts; a person gets
+//! `invalid` for a number that is not plain digits, and the body follows the limits of the other routes.
 
 mod activity_support;
 use activity_support::*;
@@ -62,7 +62,7 @@ async fn assert_all_forbidden(w: &World, token: &str) {
 }
 
 #[tokio::test]
-async fn an_unlisted_caller_is_forbidden_whatever_it_sends() {
+async fn an_agent_is_forbidden_whatever_it_sends() {
     let w = served("user:bea", Some(Policy::Auto)).await;
     for token in [CLAUDE, AGENT, OTHER, BIG_AGENT, PERSON_X] {
         assert_all_forbidden(&w, token).await;
@@ -70,7 +70,7 @@ async fn an_unlisted_caller_is_forbidden_whatever_it_sends() {
 }
 
 #[tokio::test]
-async fn with_no_reviewers_every_caller_is_forbidden_whatever_it_sends() {
+async fn with_no_person_every_caller_is_forbidden_whatever_it_sends() {
     let w = served("", Some(Policy::Auto)).await;
     for token in EVERYONE {
         assert_all_forbidden(&w, token).await;
@@ -78,7 +78,7 @@ async fn with_no_reviewers_every_caller_is_forbidden_whatever_it_sends() {
 }
 
 #[tokio::test]
-async fn a_listed_caller_denied_by_policy_is_forbidden_whatever_it_sends() {
+async fn a_person_denied_by_policy_is_forbidden_whatever_it_sends() {
     let w = served("user:bea", Some(Policy::Deny)).await;
     assert_all_forbidden(&w, BEA).await;
 }

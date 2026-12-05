@@ -8,7 +8,7 @@ use crate::mcp_common::{Harness, Spy, config};
 use assets::MemoryBlobs;
 use checkpoint_store::MemoryCheckpoints;
 use design_review::MemoryReviews;
-use meldframe_http::activity::{Policies, Reviewers};
+use meldframe_http::activity::Policies;
 use meldframe_http::mcp::Extra;
 use meldframe_http::{AuthError, AuthFuture, Authenticator, Credential, Identity};
 use meldframe_http_agents::tool_check;
@@ -32,6 +32,12 @@ impl Who {
     /// Whether the credential may call a tool of `tier` (a person may all).
     pub fn holds(&self, tier: RiskTier) -> bool {
         self.cap.is_none_or(|c| c.contains(&tier))
+    }
+
+    /// Whether the credential is a person's: the only kind that may set a review state or make a checkpoint
+    /// (ADR-0022, slice 14), whatever tiers an agent holds.
+    pub fn is_person(&self) -> bool {
+        self.cap.is_none()
     }
 }
 
@@ -74,6 +80,16 @@ pub const NOBODY: Who = Who {
 
 pub const EVERYONE: [&Who; 6] = [&BEA, &ALL, &READER, &EDITOR, &WRITER, &NOBODY];
 
+/// An agent with every tier whose actor is the person's: the kind of a credential, and not the actor string, decides what
+/// it may do (ADR-0022, slice 14). It is outside `EVERYONE`, which the tests of the tools loop over, so that no two
+/// callers of those loops share an actor; `Fixed` knows its token.
+pub const IMPOSTOR: Who = Who {
+    name: "agent that borrows the person's actor",
+    token: "agent-token-imp-00001",
+    actor: "user:bea",
+    cap: Some(&[RiskTier::Read, RiskTier::Change, RiskTier::Delete]),
+};
+
 /// The authenticator: the token names one of the callers above, and the kind and cap come from here and nowhere else.
 pub struct Fixed;
 
@@ -81,6 +97,7 @@ impl Authenticator for Fixed {
     fn authenticate<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
         let found = EVERYONE
             .iter()
+            .chain([&&IMPOSTOR])
             .find(|w| credential.as_bearer() == Some(w.token));
         let answer = match found {
             None => Err(AuthError::Unauthenticated),
@@ -123,18 +140,9 @@ pub async fn world_with(wiring: Wiring) -> Harness {
     let html = check(html_import::TOOL);
     let create = check(meldframe_http::checkpoints::CREATE_TOOL);
     let state_check = check(meldframe_http::checkpoints::STATE_TOOL);
-    let reviewers = Reviewers::parse(
-        &EVERYONE
-            .iter()
-            .map(|w| w.actor)
-            .collect::<Vec<_>>()
-            .join(","),
-    )
-    .unwrap();
     let policies = Policies {
         get_batches: reg.policy_for(meldframe_http::activity::TOOL),
         review: reg.policy_for(meldframe_http::activity::REVIEW_TOOL),
-        reviewers: reviewers.clone(),
     };
     let shared = Arc::new(SharedServer::new(server));
     let spy = Arc::new(Spy {
@@ -172,12 +180,7 @@ pub async fn world_with(wiring: Wiring) -> Harness {
     let live = shared.clone();
     let publish: meldframe_http::activity::Publish =
         Arc::new(move |w: &_, f: &_, m| live.publish_with_headroom(w, f, m));
-    let may = {
-        let reviewers = reviewers.clone();
-        Arc::new(move |actor: &str| reviewers.contains(actor))
-    };
     let gate = meldframe_http::checkpoints::Gate {
-        may,
         policy: create,
         state_policy: state_check,
         publish: publish.clone(),

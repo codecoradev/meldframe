@@ -12,6 +12,7 @@ mod bus;
 mod cookie;
 mod credential;
 mod dev;
+mod dev_persons;
 mod identity;
 mod origin;
 mod seam;
@@ -28,6 +29,7 @@ pub use dev::{
     DevTokens, DevTokensRefused, MIN_TOKEN_LEN, SpecError, check_dev_listen,
     check_dev_tokens_allowed, dev_tokens_warning,
 };
+pub use dev_persons::{DevPersons, MAX_PERSONS, PersonsError, VAR as DEV_PERSONS_VAR};
 pub use identity::{AuthError, Identity};
 pub use origin::{OriginError, PublicOrigin, origin_ok, origin_required};
 pub use seam::{AuthFuture, Authenticator};

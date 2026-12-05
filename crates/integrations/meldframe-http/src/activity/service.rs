@@ -1,6 +1,5 @@
 //! [`Activity`], the one constructor of the activity panel's server side, and the publisher of its live frame.
 
-use super::reviewers::Reviewers;
 use super::sink::Sink;
 use super::{review, route};
 use crate::mcp::Reader;
@@ -45,11 +44,12 @@ impl Activity {
         }
     }
 
-    /// Names who may set a review state and the check of [`REVIEW_TOOL`] (a Change), asked with the caller's principal.
-    /// Without it nobody may: the setter answers `forbidden` to every caller and `canReview` is false.
+    /// Gives the review setter the check of [`REVIEW_TOOL`] (a Change), asked with the caller's principal; a person
+    /// may set a review state when it says `Auto`, an agent never may. Without it nobody may: the setter answers
+    /// `forbidden` to every caller and `canReview` is false.
     #[must_use]
-    pub fn with_review(mut self, reviewers: Reviewers, policy: Check) -> Self {
-        self.setter = Arc::new(self.setter.with(reviewers, policy));
+    pub fn with_review(mut self, policy: Check) -> Self {
+        self.setter = Arc::new(self.setter.with(policy));
         self
     }
 

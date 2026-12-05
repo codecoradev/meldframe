@@ -13,6 +13,9 @@ kind = "core"
 meldframe-principal = { path = "../meldframe-principal", features = ["mint"] }
 meldframe-text = { path = "../meldframe-text" }
 
+[dev-dependencies]
+meldframe-module = { path = "../meldframe-module" }
+
 # See meldframe-text/Cargo.toml: the tests run under WASM through wasm-bindgen-test (`just wasm-test`); each test
 # file imports it as `test` on wasm32 only.
 [target.'cfg(target_arch = "wasm32")'.dev-dependencies]

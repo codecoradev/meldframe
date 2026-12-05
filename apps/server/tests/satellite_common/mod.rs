@@ -155,7 +155,6 @@ pub fn app(auth: Arc<dyn Authenticator>, config: Config) -> Router {
     )
     .routes(state.clone());
     let gate = Gate {
-        may: Arc::new(|_| false),
         policy: meldframe_http::check_of(
             meldframe_module::RiskTier::Change,
             Some(meldframe_module::Policy::Auto),

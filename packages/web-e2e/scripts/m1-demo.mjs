@@ -4,8 +4,9 @@
 //   MELDFRAME_DEV_TOKENS="<.dev-token>:ws_dev:agent:dev,<token 2>:ws_dev:agent:claude" MELDFRAME_REVIEWERS=agent:dev just dev-server
 //   MELDFRAME_WEB_FILE=<file> just web
 //   MELDFRAME_WEB_FILE=<file> MELDFRAME_DEMO_TOKEN2=<token 2> node packages/web-e2e/scripts/m1-demo.mjs
-// MELDFRAME_REVIEWERS names who may accept or flag a batch (ADR-0021): the editor's actor, `agent:dev`, and not the agent's,
-// which has a token and an actor of its own so it cannot review its own work. Unset, nobody may.
+// MELDFRAME_REVIEWERS names the development actors that are people (ADR-0022, slice 14), who may accept or flag a batch
+// (ADR-0021): the editor's actor, `agent:dev`, and not the agent's, which has a token and an actor of its own, so its token is
+// an agent and it cannot review its own work. Unset, every development token is an agent and nobody may.
 // The agent is token 2, speaking MCP over HTTP (JSON-RPC `tools/call`); the person is the browser editor (token 1, added by
 // the dev proxy). Prints one line per step and exits non-zero if a step fails. Run against the development server only.
 import assert from 'node:assert/strict';

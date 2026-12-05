@@ -17,7 +17,7 @@
 //!
 //! A row that was made, a run start or a person's, is queued as a `checkpoint` frame on the live streams of the file
 //! (ephemeral, with headroom, through the publisher of [`Gate`]); the routes in `routes.rs` list the rows and let a
-//! listed person make one. [`CheckpointsModule`] registers the two calls of a person, `checkpoint_create` and
+//! person make one. [`CheckpointsModule`] registers the two calls of a person, `checkpoint_create` and
 //! `checkpoint_state`, so a deployment can deny them and the call log records their tier; neither is an MCP tool.
 //! The route of `checkpoint_state` (`state.rs`) answers a file as it was at a checkpoint, by a bounded replay, so a
 //! restore still works after a reload.
@@ -30,7 +30,7 @@ mod sink;
 mod state;
 mod wire;
 
-pub use gate::{Clock, Gate, May, Publish, StateLimits};
+pub use gate::{Clock, Gate, Publish, StateLimits};
 pub use install::{install, install_with};
 pub use module::{
     CREATE_DESCRIPTION, CREATE_TOOL, CheckpointsModule, STATE_DESCRIPTION, STATE_TOOL,

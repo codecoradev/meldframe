@@ -6,9 +6,9 @@
 //! read it, a file with none is an empty list and not `not_found` (so another workspace's file is not told from an
 //! empty one), and, like the list of batches, it has no entry of its own in the call log.
 //!
-//! The create is a person's call, so it is a route and not an MCP tool. Who may make a row is the closure `may` (the
-//! actors of `MELDFRAME_REVIEWERS` until a principal has a kind) and the registry's policy for [`CREATE_TOOL`], both;
-//! a call that fails either is `forbidden`, and `canCreate` of the list is the same rule. The body is
+//! The create is a person's call, so it is a route and not an MCP tool. Who may make a row is a person (the principal's
+//! kind, which the credential decides: an agent never may, whatever its actor string says) and the registry's policy
+//! for [`CREATE_TOOL`], both; a call that fails either is `forbidden`, and `canCreate` of the list is the same rule. The body is
 //! `{"key", "kind", "seq"?, "label"?, "about"?}`: unknown fields are refused, `by` is the principal's actor and never
 //! a field, `runStart` is the server's and refused, `seq` is at most the head of the file and defaults to it, and a file
 //! with no ops has nothing to checkpoint. The call log holds the actor, the tool, the file and the outcome code and
@@ -44,12 +44,12 @@ pub(crate) struct Routed {
 }
 
 impl Routed {
-    /// Whether the caller may make a row: listed and let by the policy for the create (a Change) read through the
+    /// Whether the caller may make a row: a person, and let by the policy for the create (a Change) read through the
     /// caller's principal. The create reads the head of the file first, and that read is a Read call of the caller, so
     /// a credential without the Read tier may not either (without it `canCreate` would say yes to a caller the create
     /// refuses). The one rule: the create refuses on it and the list's `canCreate` says it, so the two cannot drift.
     fn can_create(&self, who: &Principal) -> bool {
-        (self.gate.may)(&who.actor)
+        who.as_person().is_some()
             && who.may(meldframe_module::RiskTier::Read)
             && (self.gate.policy)(who) == meldframe_module::Policy::Auto
     }
@@ -58,7 +58,7 @@ impl Routed {
     /// `checkpoint_state`.
     pub(crate) fn can_read_state(&self, who: &Principal) -> bool {
         let allowed = (self.gate.state_policy)(who) == meldframe_module::Policy::Auto;
-        allowed && (self.gate.may)(&who.actor)
+        allowed && who.as_person().is_some()
     }
 }
 
