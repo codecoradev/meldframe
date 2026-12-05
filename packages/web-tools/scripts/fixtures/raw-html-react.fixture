@@ -1,0 +1,8 @@
+// A fixture, not source: it breaks the rule of html-sinks-lib.mjs on purpose, so that the test can show the rule fails.
+export function Note({ note }: { note: string }) {
+  return <div dangerouslySetInnerHTML={{ __html: note }} />;
+}
+
+export function Safe({ note }: { note: string }) {
+  return <p>{note}</p>;
+}

@@ -2,6 +2,10 @@
 // reduced-motion setting, the Pixi application and the transport of the images of image fills. Nothing here decides anything;
 // driver.ts holds the rules and takes this object, so a test gives it a fake.
 import { Application } from 'pixi.js';
+// Pixi builds some of its shader code with `new Function`, which a page served under the Content-Security-Policy of ADR-0022 may
+// not do (script-src has no 'unsafe-eval'). This module replaces that code with versions that need no eval; it must load once,
+// before the first Application is made.
+import 'pixi.js/unsafe-eval';
 import { ASSET_TIMEOUT_MS, type HostWatchers, type Platform } from './api';
 
 const density = (): number => window.devicePixelRatio || 1;

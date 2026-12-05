@@ -176,6 +176,19 @@ the client sent as its own work (an op or a request that the server could read, 
 restarts the idle limit of a session; pings (of the protocol, or the JSON `ping` of the live socket), text that is no
 message and anything the server sends do not.
 
+## Static file codes
+
+`meldframe-http-web` (ADR-0022, slice 13b) serves the files of the built editor (`GET` and `HEAD`, no token: they are the page, not the data) and answers a refusal in the shape of the transport (`{"error": {"code", "message", "retryable": false}}`, `Cache-Control: no-store`), with the same four response headers as a file. The message says nothing about the path or the directory. `not_found`, `bad_request` and `internal` are the transport's codes with their meaning kept (a request that is not an API call); the other three are new. A request that hyper cannot parse (a space or a backslash in the request line) is refused by hyper with a bare 400, before this crate sees it.
+
+| Code | Status | Meaning and typical cause | What to do next |
+| --- | --- | --- | --- |
+| `not_found` | 404 | No such file in the build, or a directory, or a name that starts with a dot, or a link that leaves the directory. All of these look the same. | Ask for a file the build has (`/`, `/assets/...`). |
+| `bad_request` | 400 | The path is not one this server serves: a bad percent escape, text that is not UTF-8, a control character, `\`, `:`, an encoded `/`, or a `.`, `..` or empty segment. | Send a plain path. |
+| `uri_too_long` | 414 | The path is over 1,024 bytes or has more than 16 segments. | Send a shorter path. |
+| `method_not_allowed` | 405 | Not `GET` or `HEAD`. The answer has `Allow: GET, HEAD`. | Use `GET`. |
+| `range_not_satisfiable` | 416 | A `Range` that starts at or past the end of the file (any range of an empty file). The answer has `Content-Range: bytes */<length>`. | Ask for a range inside the file, or none. |
+| `internal` | 500 | The file exists but could not be read. | Try again later. |
+
 ## Server limits
 
 `Server` (`apps/server`) checks these before it opens a room, so a refused call costs no store read. A name the server refuses is `RegistryError::InvalidName`; a

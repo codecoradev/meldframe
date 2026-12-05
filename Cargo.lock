@@ -1427,6 +1427,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-http-web"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "futures-util",
+ "meldframe-text",
+ "tokio",
+ "tower",
+]
+
+[[package]]
 name = "meldframe-identity"
 version = "0.0.0"
 dependencies = [

@@ -1,0 +1,11 @@
+// A fixture, not source: it breaks the rule of html-sinks-lib.mjs on purpose, so that the test can show the rule fails.
+export function show(el: HTMLElement, note: string) {
+  el.innerHTML = note;
+  el.outerHTML += note;
+  el['innerHTML'] = note;
+  el.insertAdjacentHTML('beforeend', note);
+  document.write(note);
+  // Reading is not a sink, and a comparison is not an assignment:
+  const copy = el.innerHTML;
+  return copy === el.innerHTML && el.innerHTML == '' && (() => el.innerHTML)();
+}
