@@ -3,6 +3,25 @@
 
 use meldframe_app_model::{Tier, TierLine};
 
+/// The tiers in their order, each with its word on the wire.
+const TIERS: [(Tier, &str); 3] = [
+    (Tier::Read, "read"),
+    (Tier::Change, "change"),
+    (Tier::Delete, "delete"),
+];
+
+/// The tiers that `has` says yes to (it is given the tier and its word), in the order of the tiers. A plain function and
+/// not a generic one, so the three places that pick tiers share one copy in the page.
+pub(crate) fn tiers(has: &dyn Fn(Tier, &str) -> bool) -> Vec<Tier> {
+    let mut picked = Vec::new();
+    for (tier, word) in TIERS {
+        if has(tier, word) {
+            picked.push(tier);
+        }
+    }
+    picked
+}
+
 /// What each tier lets an agent do, in the order of the tiers.
 const LINES: [(Tier, &str); 3] = [
     (Tier::Read, "See your designs (Read)"),

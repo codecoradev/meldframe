@@ -1791,7 +1791,6 @@ dependencies = [
  "meldframe-app-model",
  "meldframe-protocol",
  "meldframe-text",
- "serde",
  "serde_json",
 ]
 
