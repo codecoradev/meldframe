@@ -1,0 +1,93 @@
+//! E3.6 slice 1: an agent writes the grid fields (`columns`, `rows`, `cell`) through apply_commands and reads them back;
+//! a malformed one, a 25th track and `layout: grid` itself (refused until the export can write it) are refused with their
+//! codes. The tool text does not name them yet: that is slice 5 of `docs/grid-layout.md`.
+
+#[path = "mcp_common/mod.rs"]
+mod common;
+use common::*;
+use serde_json::json;
+
+#[tokio::test]
+async fn an_agent_sets_the_grid_fields_and_reads_them_back() {
+    let h = start().await;
+    let c = connect(&h, AGENT).await;
+    let r = call(
+        &c,
+        "apply_commands",
+        json!({"file": "f1", "idempotencyKey": "k1", "commands": [
+            {"type": "addNode", "node": {"id": "g", "name": "Plan grid", "type": "frame",
+                "columns": [{"kind": "fill"}, {"kind": "fixed", "size": 160}], "rows": [{"kind": "hug"}]}},
+            {"type": "addNode", "node": {"id": "head", "name": "Head", "type": "rect", "parentId": "g",
+                "cell": {"col": 1, "row": 1, "colSpan": 2}}}]}),
+    )
+    .await;
+    assert!(!r.is_error, "{}", r.body);
+    let n = call(&c, "get_nodes", json!({"file": "f1", "ids": ["g", "head"]})).await;
+    assert_eq!(
+        n.body["nodes"][0]["columns"],
+        json!([{"kind": "fill"}, {"kind": "fixed", "size": 160.0}]),
+        "{}",
+        n.body
+    );
+    assert_eq!(n.body["nodes"][0]["rows"], json!([{"kind": "hug"}]));
+    assert_eq!(
+        n.body["nodes"][1]["cell"],
+        json!({"col": 1, "row": 1, "colSpan": 2})
+    );
+    let r = call(
+        &c,
+        "apply_commands",
+        json!({"file": "f1", "idempotencyKey": "k2", "commands": [
+            {"type": "updateNode", "id": "g", "patch": {"columns": []}},
+            {"type": "updateNode", "id": "head", "patch": {"cell": null}}]}),
+    )
+    .await;
+    assert!(!r.is_error, "{}", r.body);
+    let n = call(&c, "get_nodes", json!({"file": "f1", "ids": ["g", "head"]})).await;
+    assert!(n.body["nodes"][0].get("columns").is_none(), "{}", n.body);
+    assert!(n.body["nodes"][1].get("cell").is_none(), "{}", n.body);
+}
+
+#[tokio::test]
+async fn a_malformed_track_a_25th_track_and_layout_grid_are_refused_with_their_codes() {
+    let h = start().await;
+    let c = connect(&h, AGENT).await;
+    let many: Vec<_> = (0..25).map(|_| json!({"kind": "fill"})).collect();
+    let cases = [
+        (json!({"layout": "grid"}), "E_INVALID_GRID"),
+        (json!({"columns": [{"kind": "fixed"}]}), "E_INVALID_GRID"),
+        (
+            json!({"rows": [{"kind": "hug", "size": 4}]}),
+            "E_INVALID_GRID",
+        ),
+        (json!({"columns": many}), "E_TOO_MANY_ENTRIES"),
+        (
+            json!({"columns": [{"kind": "fill", "size": 0.5}]}),
+            "E_OUT_OF_RANGE",
+        ),
+    ];
+    for (i, (fields, code)) in cases.into_iter().enumerate() {
+        let mut node = json!({"id": format!("n{i}"), "name": "N", "type": "frame"});
+        node.as_object_mut()
+            .unwrap()
+            .extend(fields.as_object().unwrap().clone());
+        let r = call(
+            &c,
+            "apply_commands",
+            json!({"file": "f1", "idempotencyKey": format!("k{i}"), "commands": [
+                {"type": "addNode", "node": node}]}),
+        )
+        .await;
+        assert!(r.is_error, "{fields}: {}", r.body);
+        assert_eq!(r.body["error"]["code"], code, "{fields}: {}", r.body);
+    }
+    let r = call(
+        &c,
+        "apply_commands",
+        json!({"file": "f1", "idempotencyKey": "kc", "commands": [
+            {"type": "addNode", "node": {"id": "a", "name": "A", "type": "rect", "cell": {"col": 2}}}]}),
+    )
+    .await;
+    assert!(r.is_error, "{}", r.body);
+    assert_eq!(r.body["error"]["code"], "E_INVALID_GRID", "{}", r.body);
+}

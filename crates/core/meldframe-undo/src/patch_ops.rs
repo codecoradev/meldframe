@@ -13,6 +13,9 @@ pub fn merge_patch(into: &mut NodePatch, later: &NodePatch) {
     if later.gradient.is_some() {
         into.gradient = later.gradient.clone();
     }
+    if later.cell.is_some() {
+        into.cell = later.cell;
+    }
     for (i, l) in [
         (&mut into.pad_t, &later.pad_t),
         (&mut into.pad_r, &later.pad_r),
@@ -37,6 +40,9 @@ pub fn drop_fields(q: &mut NodePatch, p: &NodePatch) {
     if p.gradient.is_some() {
         q.gradient = None;
     }
+    if p.cell.is_some() {
+        q.cell = None;
+    }
     for (qs, ps) in [
         (&mut q.pad_t, &p.pad_t),
         (&mut q.pad_r, &p.pad_r),
@@ -60,6 +66,7 @@ pub fn patch_is_empty(p: &NodePatch) -> bool {
     }
     p.image.is_none()
         && p.gradient.is_none()
+        && p.cell.is_none()
         && [p.pad_t, p.pad_r, p.pad_b, p.pad_l]
             .iter()
             .all(Option::is_none)
@@ -75,6 +82,10 @@ pub fn inverse_patch(old: &Node, p: &NodePatch) -> NodePatch {
     }
     if p.gradient.is_some() {
         r.gradient = Some(old.gradient.clone());
+    }
+    if p.cell.is_some() {
+        // The old value: `None` (no cell) becomes the patch `null`.
+        r.cell = Some(old.cell);
     }
     // A side that was not set becomes the patch `null`.
     for (r, p, old) in [

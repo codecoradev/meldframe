@@ -178,6 +178,10 @@ name = "gradient"
 required-features = ["mcp"]
 
 [[test]]
+name = "grid_model"
+required-features = ["mcp"]
+
+[[test]]
 name = "hardening"
 required-features = ["mcp"]
 

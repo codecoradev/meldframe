@@ -2,6 +2,7 @@
 import type { Align } from "./Align";
 import type { Bind } from "./Bind";
 import type { Border } from "./Border";
+import type { Cell } from "./Cell";
 import type { Gradient } from "./Gradient";
 import type { ImageFill } from "./ImageFill";
 import type { Justify } from "./Justify";
@@ -10,6 +11,7 @@ import type { ShaderPreset } from "./ShaderPreset";
 import type { Shadow } from "./Shadow";
 import type { SizeMode } from "./SizeMode";
 import type { TextAlign } from "./TextAlign";
+import type { Track } from "./Track";
 
 /**
  * Partial change to a node: only the fields present are changed.
@@ -55,4 +57,17 @@ image?: ImageFill | null,
 /**
  * Three states, as `image`: key absent = unchanged; `null` = remove the gradient; object = set it.
  */
-gradient?: Gradient | null, };
+gradient?: Gradient | null, 
+/**
+ * Replaces the whole `columns` list (at most 24 tracks; `[]` clears).
+ */
+columns?: Array<Track>, 
+/**
+ * Replaces the whole `rows` list (at most 24 tracks; `[]` clears).
+ */
+rows?: Array<Track>, 
+/**
+ * Three states, as `image`: key absent = unchanged; `null` = remove the cell (the child is auto-placed again);
+ * object = set it.
+ */
+cell?: Cell | null, };
