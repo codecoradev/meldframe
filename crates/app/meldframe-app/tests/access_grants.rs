@@ -30,8 +30,8 @@ fn granted(l: &Loopback, n: u8) -> Vec<(Tier, bool, bool)> {
 }
 
 fn revoked(n: u8, created: u64, idp: &str) -> Value {
-    json!({"id": gid(n), "label": "Gone", "state": "revoked", "tierCap": ["read", "change"],
-           "createdAtMs": created, "revokedAtMs": created + 5, "revokeReason": "revoked", "idpRevoke": idp})
+    json!({"id": gid(n), "label": "Gone", "state": "revoked", "cap": ["read", "change"],
+           "createdAt": created, "revokedAt": created + 5, "revokeReason": "revoked", "idpRevoke": idp})
 }
 
 #[test]

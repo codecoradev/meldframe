@@ -12,15 +12,15 @@ expect refused not_signed_in
 # The shell asks who is signed in and is told.
 action {"type":"access","op":{"type":"checkSession"}}
 expect effect access request {"type":"fetchSession"}
-action {"type":"wire","wire":{"kind":"access","answer":{"route":"session","status":200,"body":"{\"person\":{\"id\":\"per_aaaaaaaaaaaaaaaaaaaa\",\"name\":\"Ada\"},\"workspace\":{\"id\":\"ws_aaaaaaaaaaaaaaaaaaaa\",\"name\":\"Home\"}}"}}}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"session","status":200,"body":"{\"workspace\":\"ws_aaaaaaaaaaaaaaaaaaaa\",\"actor\":\"person:per_aaaaaaaaaaaaaaaaaaaa\",\"tiers\":[\"read\",\"change\",\"delete\"]}"}}}
 expect state /access/session/state "signedIn"
-expect state /access/session/name "Ada"
+expect state /access/session/name "per_aaaaaaaaaaaaaaaaaaaa"
 expect state /access/session/actor "person:per_aaaaaaaaaaaaaaaaaaaa"
 
 # The Connected agents screen: one grant waits, and what it asked for is the cap it holds; the person starts at Read only.
 action {"type":"access","op":{"type":"show","screen":"agents"}}
 expect effect access request {"type":"fetchGrants"}
-action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"pending\",\"tierCap\":[\"read\",\"change\",\"delete\"],\"createdAtMs\":1700000000000}]}"}}}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"pending\",\"cap\":[\"read\",\"change\",\"delete\"],\"createdAt\":1700000000000}]}"}}}
 expect state /access/agents/rows/0/status "pending"
 expect state /access/agents/rows/0/chosen ["read"]
 expect state /access/agents/rows/0/can ["approve","deny"]
@@ -37,7 +37,7 @@ expect state /access/agents/rows/0/can []
 # The server says yes; the list is read again and shows the grant active, with its cap locked.
 action {"type":"wire","wire":{"kind":"access","answer":{"route":"grant","id":"gr_aaaaaaaaaaaaaaaaaaaa","action":"approve","status":200,"body":"{}"}}}
 expect effect access request {"type":"fetchGrants"}
-action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"active\",\"tierCap\":[\"read\",\"change\"],\"createdAtMs\":1700000000000}]}"}}}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"active\",\"cap\":[\"read\",\"change\"],\"createdAt\":1700000000000}]}"}}}
 expect state /access/agents/rows/0/status "active"
 expect state /access/agents/rows/0/can ["revoke"]
 expect state /access/agents/rows/0/lines/1/granted true
@@ -81,7 +81,7 @@ expect state /access/approvals/rows []
 # That tick is also the five seconds of the open screens: both are read again, and the shell answers both.
 expect effect access request {"type":"fetchGrants"}
 expect effect access request {"type":"fetchApprovals"}
-action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"active\",\"tierCap\":[\"read\",\"change\"],\"createdAtMs\":1700000000000}]}"}}}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"active\",\"cap\":[\"read\",\"change\"],\"createdAt\":1700000000000}]}"}}}
 action {"type":"wire","wire":{"kind":"access","answer":{"route":"approvals","nowMs":1700000010000,"status":200,"body":"{\"approvals\":[]}"}}}
 
 # Revoke: one request, and because the server denies the pending approvals of the grant the app reads them again.
@@ -90,7 +90,7 @@ expect effect access request {"type":"grant","id":"gr_aaaaaaaaaaaaaaaaaaaa","act
 action {"type":"wire","wire":{"kind":"access","answer":{"route":"grant","id":"gr_aaaaaaaaaaaaaaaaaaaa","action":"revoke","status":200,"body":"{}"}}}
 expect effect access request {"type":"fetchGrants"}
 expect effect access request {"type":"fetchApprovals"}
-action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"revoked\",\"tierCap\":[\"read\",\"change\"],\"createdAtMs\":1700000000000,\"revokedAtMs\":1700000000005,\"revokeReason\":\"revoked\",\"idpRevoke\":\"failed\"}]}"}}}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"revoked\",\"cap\":[\"read\",\"change\"],\"createdAt\":1700000000000,\"revokedAt\":1700000000005,\"revokeReason\":\"revoked\",\"idpRevoke\":\"failed\"}]}"}}}
 expect state /access/agents/rows/0/status "revoked"
 expect state /access/agents/rows/0/can ["allowAgain","retryRevoke"]
 

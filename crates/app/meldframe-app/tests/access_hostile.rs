@@ -41,45 +41,31 @@ fn clean(l: &Loopback, what: &str) {
     }
 }
 
-fn hostile_session(name: &str, workspace: &str) -> String {
-    json!({"person": {"id": PERSON, "name": name}, "workspace": {"id": WORKSPACE, "name": workspace}}).to_string()
-}
-
 #[test]
-fn the_names_of_the_person_and_the_workspace_are_made_safe_for_each_hostile_case() {
+fn a_session_answer_holds_no_name_and_a_hostile_id_or_actor_is_refused_for_each_hostile_case() {
     for case in &CASES {
         let mut l = Loopback::live();
+        let body = json!({"workspace": case.given, "actor": format!("person:{}", case.given), "tiers": []});
         wire(
             &mut l,
             AccessAnswer::Session {
                 status: 200,
-                body: hostile_session(case.given, case.given),
+                body: body.to_string(),
             },
         );
-        let SessionState::SignedIn {
-            name,
-            workspace_name,
-            ..
-        } = l.app.state().access.session.clone()
-        else {
-            panic!("{}: signed in", case.what)
-        };
-        assert_eq!(name, case.name, "{}", case.what);
-        assert_eq!(workspace_name, case.name, "{}", case.what);
+        assert_eq!(
+            l.app.state().access.session,
+            SessionState::Unavailable {
+                code: "unavailable".into()
+            },
+            "{}",
+            case.what
+        );
         clean(&l, case.what);
     }
-}
-
-#[test]
-fn a_name_that_cleans_to_nothing_shows_the_id_and_a_long_one_is_cut() {
+    // an id of the right shape is all the screen holds of the person and the workspace
     let mut l = Loopback::live();
-    wire(
-        &mut l,
-        AccessAnswer::Session {
-            status: 200,
-            body: hostile_session("\u{202e}\u{200b}\u{2800}", &"w".repeat(10_000)),
-        },
-    );
+    sign_in(&mut l);
     let SessionState::SignedIn {
         name,
         workspace_name,
@@ -88,9 +74,11 @@ fn a_name_that_cleans_to_nothing_shows_the_id_and_a_long_one_is_cut() {
     else {
         panic!("signed in")
     };
-    assert_eq!(name, PERSON);
-    assert!(workspace_name.chars().count() <= meldframe_text::MAX_ACTOR);
-    assert!(!workspace_name.is_empty());
+    assert_eq!(
+        (name.as_str(), workspace_name.as_str()),
+        (PERSON, WORKSPACE)
+    );
+    clean(&l, "session");
 }
 
 #[test]

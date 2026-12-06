@@ -6,6 +6,7 @@ use meldframe_app::{
     AccessAnswer, AccessOp, AccessRequest, AccessScreen, Action, ApprovalDecision, Effect, Event,
     GrantAction, GrantRow, Tier, Wire,
 };
+use meldframe_protocol::SessionInfo;
 use serde_json::{Value, json};
 
 pub const T: u64 = 1_700_000_000_000;
@@ -53,9 +54,18 @@ pub fn asks(fx: &[Effect], request: AccessRequest) -> bool {
     requests(fx).iter().filter(|r| **r == want).count() == 1
 }
 
+/// The body of `GET /v1/session`, made by the real type of the route (`SessionInfo`): a workspace, an actor, the tiers.
 pub fn session_body() -> String {
-    json!({"person": {"id": PERSON, "name": "Ada"}, "workspace": {"id": WORKSPACE, "name": "Home"}})
-        .to_string()
+    session_of(PERSON, WORKSPACE)
+}
+
+pub fn session_of(person: &str, workspace: &str) -> String {
+    serde_json::to_string(&SessionInfo {
+        workspace: workspace.into(),
+        actor: format!("person:{person}"),
+        tiers: vec!["read".into(), "change".into(), "delete".into()],
+    })
+    .unwrap()
 }
 
 /// The person is signed in.
@@ -73,10 +83,12 @@ pub fn open_screen(l: &mut Loopback, screen: AccessScreen) -> Vec<Effect> {
     op(l, AccessOp::Show { screen })
 }
 
-/// A row of the list route.
+/// A row of the list route, with every member `meldframe-http-grants` writes (`wire.rs`, `view`): times in milliseconds,
+/// null where they do not apply.
 pub fn grant(n: u8, state: &str, cap: &[&str], created: u64) -> Value {
-    json!({"id": gid(n), "label": format!("Client {n}"), "state": state, "tierCap": cap,
-           "createdAtMs": created, "idpRevoke": "none"})
+    json!({"id": gid(n), "actor": format!("agent:{}", gid(n)), "label": format!("Client {n}"), "state": state,
+           "cap": cap, "createdAt": created, "lastUsedAt": null, "revokedAt": null, "revokeReason": null,
+           "idpRevoke": "none", "confirmedAt": null, "idpAttempts": 0, "idpNextAttemptAt": null})
 }
 
 pub fn grants_answer(l: &mut Loopback, rows: Vec<Value>) -> Vec<Effect> {
@@ -84,7 +96,7 @@ pub fn grants_answer(l: &mut Loopback, rows: Vec<Value>) -> Vec<Effect> {
         l,
         AccessAnswer::Grants {
             status: 200,
-            body: json!({"grants": rows}).to_string(),
+            body: json!({"grants": rows, "total": rows.len()}).to_string(),
         },
     )
 }
@@ -117,7 +129,7 @@ pub fn approvals_answer(l: &mut Loopback, now_ms: u64, rows: Vec<Value>) -> Vec<
         AccessAnswer::Approvals {
             now_ms,
             status: 200,
-            body: json!({"approvals": rows}).to_string(),
+            body: json!({"approvals": rows, "total": rows.len()}).to_string(),
         },
     )
 }

@@ -28,7 +28,8 @@ pub enum SessionState {
     Unknown {},
     /// The server said there is no sign-in session (`401`, or a session that ended).
     SignedOut {},
-    /// A person is signed in. `name` and `workspace_name` are made safe to show (rule U9) and are never empty.
+    /// A person is signed in. The route sends ids and no names, so `name` and `workspace_name` are the ids (a fixed,
+    /// safe shape, rule U9) until the server sends names; they are never empty.
     /// `actor` is the person's actor string, `person:<id>`, for telling the person's own changes.
     SignedIn {
         person_id: String,
