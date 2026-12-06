@@ -48,14 +48,6 @@ async fn only_post() -> Response {
     method_not_allowed("POST")
 }
 
-/// The address of the call, its head and its body, taken apart at once: the body is not `Sync`, so the request itself is
-/// never held across an await.
-fn split(req: Request<Body>) -> (String, Parts, Body) {
-    let ip = peer(&req);
-    let (head, payload) = req.into_parts();
-    (ip, head, payload)
-}
-
 /// The person, or the answer that refuses the caller. Nothing of the request is read beyond its headers.
 async fn caller(s: &Routed, ip: &str, head: &Parts) -> Result<Principal, Response> {
     let who = (s.shared)
@@ -71,7 +63,9 @@ async fn caller(s: &Routed, ip: &str, head: &Parts) -> Result<Principal, Respons
 
 /// `GET /v1/approvals`: what waits for the person in the workspace of their credential, oldest first.
 async fn list(State(s): State<Arc<Routed>>, req: Request<Body>) -> Response {
-    let (ip, head, _) = split(req);
+    // The body is not `Sync`, so the request is taken apart at once and never held across an await.
+    let ip = peer(&req);
+    let head = req.into_parts().0;
     let who = match caller(&s, &ip, &head).await {
         Ok(who) => who,
         Err(response) => return response,
@@ -98,7 +92,8 @@ async fn decide(
     path: Result<Path<String>, PathRejection>,
     req: Request<Body>,
 ) -> Response {
-    let (ip, head, payload) = split(req);
+    let ip = peer(&req);
+    let (head, payload) = req.into_parts();
     let who = match caller(&s, &ip, &head).await {
         Ok(who) => who,
         Err(response) => return response,

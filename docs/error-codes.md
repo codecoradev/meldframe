@@ -136,7 +136,7 @@ the ones that are new here.
 
 | Code | Status | Meaning and typical cause | What the caller should do next |
 | --- | --- | --- | --- |
-| `person_required` | 403 | The credential is not a signed-in person's session: a bearer token of any kind, or a credential whose kind is not a person's. | Sign in as a person in the page and answer from there; an agent never answers. |
+| `person_required` | 403 | The same code as the grants routes. The credential is not a signed-in person's session: a bearer token of any kind, or a credential whose kind is not a person's. | Sign in as a person in the page and answer from there; an agent never answers. |
 | `approval_not_found` | 404 | No approval of the credential's workspace has this id: it never existed, belongs to another workspace, or is gone. The answer is the same for all three. | List again. |
 | `approval_own_request` | 403 | The approval was opened by an actor with the same workspace and actor as the person answering. | Another person answers it. |
 | `approval_not_pending` | 409 | The approval was answered, was used, was denied when its agent's grant ended, or ran out; `error.state` says which of `approved`, `denied`, `expired` or `consumed`. A second answer to the same approval is this, whatever it says. | List again; the agent asks again with a new key if it still wants the change. |
