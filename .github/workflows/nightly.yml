@@ -207,6 +207,22 @@ jobs:
       - name: mutation check
         run: bash tools/mutation-check-sync.sh
 
+  # The mutation check of the auth rules (ADR-0022, slice 20, tools/mutation-check-auth.sh): the session limits, the revoke
+  # bus, the policy table, the OIDC token rules, the grant rules, the bearer resolver and the served editor's headers, each
+  # switched off in turn. A job of its own, as the replica's is, so one failure does not hide the other.
+  mutation-check-auth:
+    name: mutation-check-auth
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - name: mutation check (auth)
+        run: bash tools/mutation-check-auth.sh
+
   # The fidelity oracle (E4.2) with 500 seeded fuzz documents instead of the 50 of a pull request. A failing seed prints its
   # document in the log (add it to tools/fidelity-oracle/fixtures.mjs). A known gap that starts to pass fails the job too.
   fidelity-oracle:
