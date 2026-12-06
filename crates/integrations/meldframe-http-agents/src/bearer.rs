@@ -28,7 +28,10 @@
 
 use crate::Protected;
 use crate::admit::{self, Asked};
-use meldframe_auth::{AuthError, AuthFuture, Authenticator, Credential, Identity, WallClock};
+use meldframe_auth::{
+    AuthError, AuthFuture, Authenticator, Credential, Denial, Identity, LiveGrants, NotAdmitted,
+    RevocationBus, SessionRef, WallClock,
+};
 use meldframe_http_oidc::OidcClient;
 use meldframe_identity::{ID_ENTROPY, IdentityStore};
 use meldframe_oidc::{AccessRules, MAX_ACCESS_TOKEN, TierMode, verify_access_token};
@@ -55,6 +58,7 @@ pub struct BearerResolver<S> {
     clock: WallClock,
     entropy: Entropy,
     observer: Option<Observer>,
+    live: Option<Arc<LiveGrants>>,
 }
 
 impl<S> std::fmt::Debug for BearerResolver<S> {
@@ -84,7 +88,19 @@ impl<S: IdentityStore + Send + 'static> BearerResolver<S> {
             clock,
             entropy,
             observer: None,
+            live: None,
         }
+    }
+
+    /// The same resolver, binding the sockets opened with an agent's token to its grant (slice 16a): the identity of an
+    /// active grant carries [`LiveGrants::session`], the grant is [`LiveGrants::admit`]ted to `live`, and this resolver
+    /// answers [`Authenticator::is_current`] and [`Authenticator::revocations`] for it. A route that ends a grant calls
+    /// [`LiveGrants::end`] after the table says so, and the sockets of its tokens close with `session_ended`. Without it
+    /// a socket opened with a token ends at the token's `exp` and not before. A server that composes this resolver with
+    /// another authenticator sends the references [`LiveGrants::owns`] to this one.
+    pub fn bound(mut self, live: Arc<LiveGrants>) -> Self {
+        self.live = Some(live);
+        self
     }
 
     /// The same resolver, telling `observer` the code of each refusal.
@@ -135,14 +151,39 @@ impl<S: IdentityStore + Send + 'static> BearerResolver<S> {
             Ok(asked) => asked,
             Err(code) => return Err(self.unauthenticated(code)),
         };
+        // The epoch of the bus is read before the table is asked, so a revoke that lands during the question is seen.
+        let epoch = self.live.as_ref().map(|live| live.epoch());
         let admission = admit::ask(&self.store, asked, now_ms)
             .await
             .map_err(|why| self.unavailable("identity_unavailable", why))?;
-        admit::identity(admission, &access).inspect_err(|e| {
+        let identity = admit::identity(admission, &access).inspect_err(|e| {
             if let AuthError::Denied(d) = e {
                 self.told(d.code());
             }
-        })
+        })?;
+        self.bind(identity, epoch)
+    }
+
+    /// The identity bound to its grant's sockets, when this resolver was made with an index of them.
+    fn bind(&self, identity: Identity, epoch: Option<u64>) -> Result<Identity, AuthError> {
+        let (Some(live), Some(epoch)) = (&self.live, epoch) else {
+            return Ok(identity);
+        };
+        // An identity of an active grant always has the grant's actor (`admit::identity` makes it).
+        let Some(id) = identity.principal().grant_id().map(str::to_owned) else {
+            return Err(self.unavailable("grant_unbound", "an agent with no grant id".into()));
+        };
+        match live.admit(&id, epoch) {
+            Ok(session) => Ok(identity.with_session(session)),
+            Err(NotAdmitted::Ended) => {
+                self.told(Denial::GrantRevoked.code());
+                Err(AuthError::Denied(Denial::GrantRevoked))
+            }
+            Err(NotAdmitted::Unavailable) => Err(self.unavailable(
+                "grants_live_unavailable",
+                "grants were ended while the table was read, or too many are open".into(),
+            )),
+        }
     }
 }
 
@@ -155,5 +196,15 @@ impl<S: IdentityStore + Send + 'static> Authenticator for BearerResolver<S> {
                 None => Err(self.unauthenticated("credential_not_bearer")),
             }
         })
+    }
+
+    fn is_current(&self, session: &SessionRef) -> bool {
+        self.live
+            .as_ref()
+            .is_some_and(|live| live.is_current(session))
+    }
+
+    fn revocations(&self) -> Option<&RevocationBus> {
+        self.live.as_ref().map(|live| &**live.bus())
     }
 }

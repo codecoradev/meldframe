@@ -1,0 +1,42 @@
+[package]
+name = "meldframe-http-grants"
+description = "The routes where a person decides which agents act for them (ADR-0022, slice 16a): list the grants, approve one with the cap, deny it, revoke it, allow a client again. A person's routes: a session cookie, CSRF-checked, scoped to the person's own workspace; a revoked grant ends its agent's sockets."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "bin"
+
+[dependencies]
+meldframe-auth = { path = "../../core/meldframe-auth" }
+# `Shared`: the per-address and per-principal budgets, the credential rules and the call's slot and time limit, which
+# every route of the server runs under. Default features off: this crate needs the router types, not the MCP surface.
+meldframe-http = { path = "../meldframe-http" }
+# The grant table these routes decide on, through its synchronous seam.
+meldframe-identity = { path = "../../core/meldframe-identity" }
+# The risk tiers a cap is a set of.
+meldframe-module = { path = "../../core/meldframe-module" }
+meldframe-principal = { path = "../../core/meldframe-principal" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "time"] }
+
+[dev-dependencies]
+meldframe-principal = { path = "../../core/meldframe-principal", features = ["test-support"] }
+# The agent's side of the tests: the resolver of its bearer token, the OIDC client it asks, and the stand-in for the
+# provider (a tool crate, and only a dev-dependency may name it: `cargo xtask deps-check`).
+meldframe-http-agents = { path = "../meldframe-http-agents" }
+meldframe-http-oidc = { path = "../meldframe-http-oidc" }
+meldframe-fake-idp = { path = "../../core/meldframe-fake-idp" }
+# What `Shared` asks of a submitter (these routes never write a file).
+meldframe-host = { path = "../../core/meldframe-host" }
+meldframe-batch = { path = "../../core/meldframe-batch" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net"] }
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+
+[lints]
+workspace = true
