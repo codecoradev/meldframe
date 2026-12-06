@@ -2,6 +2,7 @@
 #![allow(dead_code)]
 
 pub mod admin;
+pub mod agent;
 pub mod signin;
 pub mod signout;
 pub mod stub;
@@ -89,7 +90,9 @@ pub fn fake_settings(
     time: &Time,
     tweak: impl FnOnce(FakeSettings) -> FakeSettings,
 ) -> FakeSettings {
-    let web = Client::confidential(WEB, SECRET).redirect(REDIRECT);
+    let web = Client::confidential(WEB, SECRET)
+        .redirect(REDIRECT)
+        .may_revoke_grants();
     let mut settings = FakeSettings::new(vec![web, Client::public(AGENT).redirect(AGENT_REDIRECT)]);
     settings.clock = time.fake();
     tweak(settings)

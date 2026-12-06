@@ -5,7 +5,7 @@
 //! only an answer of the table is followed by anything else; a table that cannot record the decision answers `503` and
 //! nothing else happens.
 
-use crate::hooks::{Audit, Event, OnEnded};
+use crate::hooks::{Audit, Event, OnEnded, Wake};
 use meldframe_auth::{LiveGrants, WallClock};
 use meldframe_identity::{
     Grant, GrantId, GrantState, GrantTicket, ID_ENTROPY, IdentityError, IdentityStore, PersonId,
@@ -33,6 +33,7 @@ pub struct Grants<S> {
     live: Arc<LiveGrants>,
     audit: Option<Audit>,
     ended: Option<OnEnded>,
+    wake: Option<Wake>,
 }
 
 impl<S> std::fmt::Debug for Grants<S> {
@@ -58,6 +59,7 @@ impl<S: IdentityStore + Send + 'static> Grants<S> {
             live,
             audit: None,
             ended: None,
+            wake: None,
         }
     }
 
@@ -70,6 +72,13 @@ impl<S: IdentityStore + Send + 'static> Grants<S> {
     /// The same, calling `ended` for each grant a decision ends, to deny the approvals its agent still has open.
     pub fn on_ended(mut self, ended: OnEnded) -> Self {
         self.ended = Some(ended);
+        self
+    }
+
+    /// The same, calling `wake` when a call to the identity provider has just been queued, so that the worker does not wait
+    /// for its tick.
+    pub fn on_revoke_queued(mut self, wake: Wake) -> Self {
+        self.wake = Some(wake);
         self
     }
 
@@ -175,8 +184,29 @@ impl<S: IdentityStore + Send + 'static> Grants<S> {
         } else {
             self.ended(&grant);
             self.told("grant_revoked", "revoked", who, &grant, now);
+            self.queued();
         }
         Ok(grant)
+    }
+
+    /// Ask for another call to the identity provider now: the person forces it for a grant whose calls failed or are
+    /// still queued, and the count of attempts starts again. A call that is confirmed, cancelled or never owed is
+    /// `NotRetryable`, and a grant that is not revoked is `WrongState`.
+    pub(crate) fn retry_revoke(&self, who: &Decider, id: &GrantId) -> Result<Grant, IdentityError> {
+        let now = self.now();
+        let grant = self.locked(|s| {
+            Self::mine(s, who, id)?;
+            s.retry_revoke(&who.person, id, now)
+        })?;
+        self.told("idp_revoke", "retry_requested", who, &grant, now);
+        self.queued();
+        Ok(grant)
+    }
+
+    fn queued(&self) {
+        if let Some(wake) = &self.wake {
+            wake();
+        }
     }
 
     /// Allow a revoked client again with `cap`: a new active grant (or the pending one approved), a bound at this moment so
@@ -270,6 +300,17 @@ mod tests {
             grants.allow_again(&elsewhere, &id, cap),
             Err(IdentityError::UnknownGrant)
         ));
+        assert!(matches!(
+            grants.retry_revoke(&elsewhere, &id),
+            Err(IdentityError::UnknownGrant)
+        ));
+        assert!(
+            matches!(
+                grants.retry_revoke(&mine, &id),
+                Err(IdentityError::WrongState(GrantState::Pending))
+            ),
+            "its owner is told what state it is in, which the other workspace is not"
+        );
         let state = store.lock().unwrap().grant(&id).unwrap().unwrap().state;
         assert_eq!(state, GrantState::Pending, "nothing changed");
         assert!(grants.approve(&mine, &id, cap).is_ok());

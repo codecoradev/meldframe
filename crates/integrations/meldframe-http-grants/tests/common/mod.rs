@@ -3,6 +3,8 @@
 //! bus, the routes over the same grant table, and one clock that all of them read.
 #![allow(dead_code)]
 
+pub mod agent;
+
 use axum::Router;
 use axum::body::Body;
 use axum::extract::ConnectInfo;
@@ -18,7 +20,7 @@ use meldframe_host::{Accepted, Op, Principal};
 use meldframe_http::{Config, Failure, Submitter};
 use meldframe_http_agents::{BearerResolver, Entropy, Protected, TierMode};
 use meldframe_http_grants::{Audit, Event, Grants, OnEnded, router};
-use meldframe_http_oidc::{Clock, OidcClient, Settings};
+use meldframe_http_oidc::{AuthLog, Clock, MemoryLog, OidcClient, RevokeWorker, Settings};
 use meldframe_identity::{
     Grant, GrantId, GrantState, IdentitySessions, IdentityStore, MemoryIdentity, NewIds,
     NewSession, SessionName, SignIn, SignedIn, SignupPolicy, Subject,
@@ -26,7 +28,7 @@ use meldframe_identity::{
 use meldframe_module::RiskTier;
 use serde_json::Value;
 use std::net::SocketAddr;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tower::ServiceExt;
@@ -186,6 +188,10 @@ pub struct World {
     pub router: Router,
     pub audit: Arc<Mutex<Vec<Event>>>,
     pub ended: Arc<Mutex<Vec<String>>>,
+    /// The worker that makes the calls a revoke queues, its auth log, and how many times the routes woke it.
+    pub worker: Arc<RevokeWorker<MemoryIdentity>>,
+    pub log: Arc<MemoryLog>,
+    pub wakes: Arc<AtomicUsize>,
 }
 
 pub async fn world() -> World {
@@ -203,7 +209,8 @@ async fn build(mut config: Config) -> World {
     let time = Time::at(NOW);
     let mut settings = FakeSettings::new(vec![
         Client::confidential("web", "a-secret-of-the-test-web-client")
-            .redirect("https://meldframe.example/v1/auth/callback"),
+            .redirect("https://meldframe.example/v1/auth/callback")
+            .may_revoke_grants(),
         Client::public(AGENT).redirect("http://127.0.0.1:33418/callback"),
         Client::public(OTHER_AGENT).redirect("http://127.0.0.1:33419/callback"),
     ]);
@@ -223,6 +230,11 @@ async fn build(mut config: Config) -> World {
     )
     .expect("a client");
     let issuer = oidc.settings().issuer().to_owned();
+    // The person the fake signs in for a flow with a refresh token is Ada, whose subject the grants are made for.
+    idp.control().person(Some(meldframe_fake_idp::Person {
+        sub: ADA.to_owned(),
+        name: "Ada".to_owned(),
+    }));
     let origin = PublicOrigin::parse(APP).unwrap();
     let protected = Protected::new(&origin, &issuer, TierMode::Off).unwrap();
 
@@ -266,6 +278,9 @@ async fn build(mut config: Config) -> World {
         Arc::new(move || bytes_of(counter.fetch_add(1, Ordering::SeqCst)))
     };
     let live = Arc::new(LiveGrants::new(Arc::new(RevocationBus::new())));
+    let auth_log = Arc::new(MemoryLog::new());
+    let worker = RevokeWorker::new(store.clone(), oidc.clone(), time.wall())
+        .logged(auth_log.clone() as Arc<dyn AuthLog>);
     let resolver = BearerResolver::new(oidc, &protected, store.clone(), time.wall(), entropy)
         .bound(live.clone());
     let lookup = Arc::new(IdentitySessions::new(store.clone(), time.wall(), limits));
@@ -288,9 +303,14 @@ async fn build(mut config: Config) -> World {
     let again: Entropy = Arc::new(move || bytes_of(1000 + counter.fetch_add(1, Ordering::SeqCst)));
     let audited: Audit = Arc::new(move |e| log.lock().unwrap().push(e.clone()));
     let on_ended: OnEnded = Arc::new(move |g| gone.lock().unwrap().push(g.id.as_str().to_owned()));
+    let wakes = Arc::new(AtomicUsize::new(0));
+    let woken = wakes.clone();
     let grants = Grants::new(store.clone(), time.wall(), again, live.clone())
         .audited(audited)
-        .on_ended(on_ended);
+        .on_ended(on_ended)
+        .on_revoke_queued(Arc::new(move || {
+            woken.fetch_add(1, Ordering::SeqCst);
+        }));
     let router = router(shared, Arc::new(grants));
     World {
         time,
@@ -303,6 +323,9 @@ async fn build(mut config: Config) -> World {
         router,
         audit,
         ended,
+        worker: Arc::new(worker),
+        log: auth_log,
+        wakes,
     }
 }
 

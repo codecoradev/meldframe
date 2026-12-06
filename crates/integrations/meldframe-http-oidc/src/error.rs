@@ -194,7 +194,37 @@ impl ExchangeProblem {
     }
 }
 
-/// A failure of the client, in four kinds.
+/// What the grant revoke breaks (ADR-0022, slice 16b). None of these is an outage: the provider answered, or the call was
+/// never made, and what it said is not kept.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RevokeProblem {
+    /// The subject or the client id is not one the provider could have issued (empty, too long, or a character that is
+    /// not allowed): refused with no call to the provider.
+    InputInvalid,
+    /// `401`: the provider does not know the client or its secret.
+    Unauthorized,
+    /// `403`: the client may not revoke grants.
+    Forbidden,
+    /// Any other `4xx`: the provider did not take the request (a body it did not like, a type it does not read, too
+    /// much of it).
+    Refused,
+    /// A `200` whose body has no `revoked` that is `true` or `false`.
+    NoAnswer,
+}
+
+impl RevokeProblem {
+    pub fn code(&self) -> &'static str {
+        match self {
+            RevokeProblem::InputInvalid => "revoke_input_invalid",
+            RevokeProblem::Unauthorized => "revoke_unauthorized",
+            RevokeProblem::Forbidden => "revoke_forbidden",
+            RevokeProblem::Refused => "revoke_refused",
+            RevokeProblem::NoAnswer => "revoke_no_answer",
+        }
+    }
+}
+
+/// A failure of the client, in five kinds.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum OidcError {
     /// No usable answer: an outage, or a provider (or something in front of it) that does not speak HTTP and JSON as
@@ -207,6 +237,8 @@ pub enum OidcError {
     Exchange(ExchangeProblem),
     /// The ID token broke a rule of `meldframe-oidc`.
     Token(IdTokenError),
+    /// The grant revoke broke a rule, or the provider refused it.
+    Revoke(RevokeProblem),
 }
 
 impl OidcError {
@@ -217,6 +249,7 @@ impl OidcError {
             OidcError::Document(problem) => problem.code(),
             OidcError::Exchange(problem) => problem.code(),
             OidcError::Token(error) => error.code(),
+            OidcError::Revoke(problem) => problem.code(),
         }
     }
 
@@ -226,7 +259,8 @@ impl OidcError {
     pub fn login_error(&self) -> &'static str {
         match self {
             OidcError::Unavailable(_) | OidcError::Document(_) => "unavailable",
-            OidcError::Exchange(_) => "exchange",
+            // The revoke is no part of a login and the page never meets it; the word is the cautious one.
+            OidcError::Exchange(_) | OidcError::Revoke(_) => "exchange",
             OidcError::Token(error) => error.login_error(),
         }
     }

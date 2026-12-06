@@ -1455,9 +1455,11 @@ dependencies = [
  "meldframe-http-oidc",
  "meldframe-identity",
  "meldframe-module",
+ "meldframe-oidc",
  "meldframe-principal",
  "serde",
  "serde_json",
+ "serde_urlencoded",
  "tokio",
  "tower",
 ]

@@ -8,10 +8,11 @@ use std::sync::Arc;
 /// label, no client id, no subject.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Event {
-    /// The kind of the event, in the words of the log's column: `grant_approved`, `grant_revoked` or
-    /// `grant_allowed_again`.
+    /// The kind of the event, in the words of the log's column: `grant_approved`, `grant_revoked`,
+    /// `grant_allowed_again` or `idp_revoke`.
     pub kind: &'static str,
-    /// The code that says which: `approved`, `denied`, `revoked` or `allowed_again`.
+    /// The code that says which: `approved`, `denied`, `revoked`, `allowed_again` or
+    /// `retry_requested`.
     pub code: &'static str,
     /// The person who decided.
     pub person: PersonId,
@@ -26,6 +27,11 @@ pub struct Event {
 /// Told of each decision once it is in the table. A log that cannot be written is the host's to retry or to lose: the
 /// decision is already made, and a failure here changes nothing the person was told.
 pub type Audit = Arc<dyn Fn(&Event) + Send + Sync>;
+
+/// Told when a call to the identity provider has just been queued (a revoke, or a retry the person asked for), so that the
+/// worker that makes the calls passes now and not at its next tick. A function and not a worker: this crate does not
+/// know the worker, and the host hands it `RevokeWorker::waker`. It must not block.
+pub type Wake = Arc<dyn Fn() + Send + Sync>;
 
 /// Called for a grant that a decision just ended (a denied or a revoked grant), after the table says so, on the blocking
 /// pool: the host denies the approvals its agent (`agent:<grant id>`) still has open in the grant's workspace. It may be
