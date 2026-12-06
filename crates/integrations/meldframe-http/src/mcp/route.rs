@@ -1,7 +1,7 @@
 //! The `/mcp` route: the settings it takes, the authentication in front of it and the service behind it.
 
 use super::{Extra, Handler, Reader};
-use crate::{Challenger, rest, shared::Shared};
+use crate::{Challenger, Reply, rest, shared::Shared};
 use axum::{
     Router,
     extract::{Request, State},
@@ -25,6 +25,12 @@ pub struct McpConfig {
     /// The `WWW-Authenticate` challenge of a 401 of this route (ADR-0022, slice 15b): `/mcp` is an OAuth protected
     /// resource, and a call with no usable credential is told where its metadata is. `None` keeps the bare `Bearer`.
     pub challenge: Option<Challenger>,
+    /// Refuse a credential of a person with `403 agent_required` (ADR-0022, slice 15c): `/mcp` is for an agent's token,
+    /// whose grant the person approves, and a person who reaches it with a bearer credential (a development token
+    /// that is listed in `MELDFRAME_REVIEWERS` is the one way today) is not an agent. The kind is the credential's,
+    /// never the request's. Off by default, so the development setup in which an agent shares the editor's token
+    /// keeps working; the server turns it on when `/mcp` is a protected resource.
+    pub agents_only: bool,
 }
 
 /// What the gate in front of the route holds: the shared state and the challenge of a 401.
@@ -32,6 +38,7 @@ pub struct McpConfig {
 struct Front {
     shared: Arc<Shared>,
     challenge: Option<Challenger>,
+    agents_only: bool,
 }
 
 /// Authenticate before MCP sees the request, with the same checks and budgets as REST: the client's rate, the
@@ -48,6 +55,9 @@ async fn gate(State(front): State<Front>, mut req: Request, next: Next) -> Respo
         path == "/mcp" || path.starts_with("/mcp/")
     };
     match front.shared.caller(&rest::peer(&req), req.headers()).await {
+        Ok(who) if front.agents_only && who.as_person().is_some() => {
+            Reply::agent_required().into_response()
+        }
         Ok(who) => {
             req.extensions_mut().insert(who);
             next.run(req).await
@@ -75,6 +85,7 @@ pub fn routes(shared: Arc<Shared>, reader: Arc<dyn Reader>, cfg: McpConfig) -> R
     let front = Front {
         shared,
         challenge: cfg.challenge,
+        agents_only: cfg.agents_only,
     };
     let service: StreamableHttpService<Handler, LocalSessionManager> =
         StreamableHttpService::new(move || Ok(handler.clone()), Default::default(), config);

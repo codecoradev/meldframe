@@ -1411,11 +1411,15 @@ version = "0.0.0"
 dependencies = [
  "axum",
  "meldframe-auth",
+ "meldframe-fake-idp",
  "meldframe-http",
+ "meldframe-http-oidc",
+ "meldframe-identity",
  "meldframe-module",
  "meldframe-oidc",
  "meldframe-principal",
  "serde_json",
+ "tokio",
 ]
 
 [[package]]
@@ -1617,10 +1621,13 @@ dependencies = [
  "meldframe-calls",
  "meldframe-check",
  "meldframe-checkpoints",
+ "meldframe-fake-idp",
  "meldframe-history",
  "meldframe-host",
  "meldframe-http",
  "meldframe-http-agents",
+ "meldframe-http-oidc",
+ "meldframe-identity",
  "meldframe-module",
  "meldframe-principal",
  "meldframe-protocol",

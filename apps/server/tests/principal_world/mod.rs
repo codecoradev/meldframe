@@ -121,6 +121,8 @@ pub struct Wiring {
     pub auth: Option<Arc<dyn Authenticator>>,
     /// The limits of the adapter (`None`: the roomy budgets of `config()`).
     pub config: Option<meldframe_http::Config>,
+    /// `/mcp` refuses a person's credential (ADR-0022, slice 15c), as `main.rs` sets it with the resource configured.
+    pub agents_only: bool,
 }
 
 impl Default for Wiring {
@@ -130,6 +132,7 @@ impl Default for Wiring {
             protected: None,
             auth: None,
             config: None,
+            agents_only: false,
         }
     }
 }
@@ -251,6 +254,7 @@ pub async fn world_with(wiring: Wiring) -> Harness {
         allowed_hosts: Vec::new(),
         extra,
         challenge: wiring.protected.as_ref().map(|p| p.challenger()),
+        agents_only: wiring.agents_only,
     };
     let metadata = wiring
         .protected

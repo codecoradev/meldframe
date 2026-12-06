@@ -5,6 +5,7 @@ use axum::{
     http::{HeaderValue, StatusCode, header},
     response::{IntoResponse, Response},
 };
+use meldframe_auth::Denial;
 use meldframe_host::{Accepted, AcceptedKinds, ClientKind, Refusal, VersionRefusal};
 use serde_json::{Value, json};
 use std::time::Duration;
@@ -236,6 +237,44 @@ impl Reply {
                 "this server does not accept {kind} clients; it accepts: {}",
                 accepted.names()
             ),
+            false,
+        )
+    }
+
+    /// The token is good and the agent behind it has no standing grant (ADR-0022): `403` with the code of `denial` and
+    /// words that send the person to the Connected agents screen. Never a `401` and never a challenge, because a client
+    /// that is challenged sends the person through authorization again and the answer would be the same; and never
+    /// retryable as it is, because only the person's decision changes it. Nothing of the token, the subject or the client
+    /// is repeated.
+    pub(crate) fn grant_denied(denial: Denial) -> Self {
+        let message = match denial {
+            Denial::GrantPending => {
+                "this agent has not been approved yet; the person it acts for approves it on the Connected agents screen, and then the call can be sent again"
+            }
+            Denial::GrantRevoked => {
+                "this agent's access was ended; the person it acts for can allow it again on the Connected agents screen"
+            }
+            Denial::GrantRequiresSignIn => {
+                "the person this agent acts for has not signed in to Meldframe yet; they sign in once, and then the call can be sent again"
+            }
+            Denial::GrantLimit => {
+                "this person has the most agents connected that Meldframe allows; they remove one on the Connected agents screen"
+            }
+        };
+        Self::error(403, denial.code(), message, false)
+    }
+
+    /// A person's credential reached a route that takes agents only (`/mcp` with the resource configured, ADR-0022
+    /// slice 15c). Not retryable and never a challenge: signing in again as the same person changes nothing.
+    #[cfg_attr(
+        not(feature = "mcp"),
+        allow(dead_code, reason = "only the MCP route refuses a person")
+    )]
+    pub(crate) fn agent_required() -> Self {
+        Self::error(
+            403,
+            "agent_required",
+            "this route is for agents; a person edits through the editor, and an agent connects with its own token",
             false,
         )
     }

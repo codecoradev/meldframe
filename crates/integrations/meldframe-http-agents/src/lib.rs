@@ -15,11 +15,16 @@
 //!
 //! Slice 15b adds the other half of how an agent connects, in [`Protected`] (`protected.rs`, configured by
 //! `settings.rs`): `/mcp` as an OAuth protected resource, with the metadata document of RFC 9728 and the challenge of
-//! its 401. Slice 15c fills this crate with the resolver of agent tokens.
+//! its 401. Slice 15c adds the resolver of an agent's bearer token, [`BearerResolver`] (`bearer.rs`, with `admit.rs`),
+//! the `Authenticator` that judges the access token against that resource and turns it into a principal, a pending
+//! grant or a refusal.
 
+mod admit;
+mod bearer;
 mod protected;
 mod settings;
 
+pub use bearer::{BearerResolver, Entropy, Observer};
 pub use meldframe_oidc::{TierMode, TierSet};
 pub use protected::{DOCUMENT_MAX_AGE_SECS, MCP_PATH, Protected, ProtectedError};
 pub use settings::{OIDC_ISSUER, PUBLIC_ORIGIN, TIER_SCOPES};

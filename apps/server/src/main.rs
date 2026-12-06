@@ -345,6 +345,9 @@ fn serve(
                 .collect(),
             extra: extra_tools,
             challenge: protected.as_ref().map(|p| p.challenger()),
+            // With the resource configured `/mcp` is for agents' tokens: a person's credential is refused there
+            // (ADR-0022, slice 15c). Without it the development setup, where an agent shares the editor's token, stays.
+            agents_only: protected.is_some(),
         };
         // The metadata of the resource is served beside it, and a 401 of `/mcp` names it (ADR-0022, slice 15b).
         let app = match &protected {

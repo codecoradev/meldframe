@@ -68,12 +68,43 @@ impl From<Principal> for Identity {
     }
 }
 
-/// Why a credential gave no identity. The two are never mixed: a wrong credential is the caller's to fix, an
-/// unreachable provider is retryable and must not make a client discard a good credential (ADR-0022).
+/// Why a credential that is good is refused anyway: the agent behind it has no standing grant (ADR-0022). The four words
+/// are the codes of the refusal that reaches the caller, here so that every authenticator names them one way; none of
+/// them says anything of the token, the person or the client.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Denial {
+    /// The first call of a client for a person: the grant waits for the person to approve it.
+    GrantPending,
+    /// The grant was denied or revoked, or a bound holds this token back: the person allows the client again.
+    GrantRevoked,
+    /// The token's subject has not signed in to Meldframe, so there is nobody for an agent to act for.
+    GrantRequiresSignIn,
+    /// The person or the workspace holds the most grants it may.
+    GrantLimit,
+}
+
+impl Denial {
+    /// The stable code of the refusal, the one `docs/error-codes.md` lists.
+    pub fn code(self) -> &'static str {
+        match self {
+            Denial::GrantPending => "grant_pending",
+            Denial::GrantRevoked => "grant_revoked",
+            Denial::GrantRequiresSignIn => "grant_requires_sign_in",
+            Denial::GrantLimit => "grant_limit",
+        }
+    }
+}
+
+/// Why a credential gave no identity. The kinds are never mixed: a wrong credential is the caller's to fix, a good one
+/// that is not let in is the person's to decide, and an unreachable provider is retryable and must not make a client
+/// discard a good credential (ADR-0022).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum AuthError {
     /// The credential is unknown, expired or revoked; or it is of a kind this authenticator does not take.
     Unauthenticated,
+    /// The credential is valid and the agent behind it is not let in: no grant, or one that is waiting, denied or over a
+    /// cap. A 403 and never a 401, so a client does not send the person through authorization again (ADR-0022).
+    Denied(Denial),
     /// The answer cannot be had now (a key set or a database is out of reach). The text is for the log, never for
     /// the caller, and never holds the credential; `meldframe-http` writes it to the server's standard error.
     Unavailable(String),
@@ -83,6 +114,7 @@ impl fmt::Display for AuthError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             AuthError::Unauthenticated => f.write_str("the credential is not valid"),
+            AuthError::Denied(d) => write!(f, "the credential is refused: {}", d.code()),
             AuthError::Unavailable(why) => write!(f, "identity is unavailable: {why}"),
         }
     }
