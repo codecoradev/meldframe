@@ -12,7 +12,16 @@ kind = "bin"
 [features]
 # Each feature module is compiled in only when its cargo feature is on; leaving one out removes its
 # tools from the registry (ADR-0007). The example module is the first.
-default = ["example", "mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+default = ["example", "release"]
+# Everything a release build has: the feature modules that are for users, and none of the development aids (`example`,
+# `dev-tokens`). CI builds with `--no-default-features --features release` and checks what the binary does not hold
+# (`scripts/ci/release-binary.sh`, ADR-0022, slice 13a).
+release = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+# Development tokens (ADR-0022, slice 13a): the only code that reads MELDFRAME_DEV_TOKENS, MELDFRAME_REVIEWERS and
+# MELDFRAME_DEV_TOKEN_KINDS and builds the table. Opt-in, not in `default`: the development recipes and the tests that
+# start the binary turn it on. With it off a set variable is a start-up error that names it; with it on in a release
+# profile the start is refused, with no override.
+dev-tokens = []
 example = ["dep:example"]
 # The MCP surface: its tools in the registry and the read path behind them (E1.5).
 mcp = ["meldframe-http/mcp"]
@@ -77,6 +86,8 @@ serde_json = { version = "1", features = ["float_roundtrip"] }
 meldframe-store-pg = { path = "../../crates/integrations/meldframe-store-pg" }
 # `meldframe-server admin ...` (ADR-0022, slice 12) is the one thing of it that `main` calls.
 meldframe-http-oidc = { path = "../../crates/integrations/meldframe-http-oidc" }
+# The assembly of sign-in, sign-out, grants, approvals and the one authenticator (ADR-0022, slice 13a).
+meldframe-identity-wire = { path = "../../crates/integrations/meldframe-identity-wire" }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "signal"] }
 
@@ -279,11 +290,11 @@ required-features = ["mcp", "capture", "assets", "design-review", "export", "var
 
 [[test]]
 name = "reviewer_binary"
-required-features = ["activity", "checkpoints"]
+required-features = ["activity", "checkpoints", "dev-tokens"]
 
 [[test]]
 name = "dev_script"
-required-features = ["activity", "checkpoints"]
+required-features = ["activity", "checkpoints", "dev-tokens"]
 
 [[test]]
 name = "get_batches"
@@ -415,4 +426,30 @@ required-features = ["mcp", "capture", "assets", "design-review", "export", "var
 
 [[test]]
 name = "agent_metadata_env"
-required-features = ["mcp"]
+required-features = ["mcp", "dev-tokens"]
+
+# ADR-0022, slice 13a: the real binary as a child process. They start it with a development token or with the sign-in
+# configuration and the fake provider, so they need `dev-tokens` (the binary of a build without it is the subject of
+# `scripts/ci/release-binary.sh`).
+[[test]]
+name = "agent_metadata_off"
+required-features = ["dev-tokens"]
+
+[[test]]
+name = "start_env"
+required-features = ["dev-tokens"]
+
+[[test]]
+name = "shutdown_process"
+required-features = ["dev-tokens"]
+
+# ADR-0022, slice 13a: the whole of M2 through the real binary and the fake provider. It needs every tool a deployment
+# serves, but not `dev-tokens`: it signs in; one case of it needs a development token and is built only with the feature.
+[[test]]
+name = "boot_oidc"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+# The same on Postgres, with a restart of the server in the middle (skips without `DATABASE_URL`).
+[[test]]
+name = "boot_pg"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]

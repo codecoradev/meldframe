@@ -16,6 +16,14 @@ pub struct Running {
     pub lines: Vec<String>,
 }
 
+impl Running {
+    /// Stops the server now (a test that starts it again on the same port and the same database calls this first).
+    pub fn stop(&mut self) {
+        let _ = self.child.kill();
+        let _ = self.child.wait();
+    }
+}
+
 impl Drop for Running {
     fn drop(&mut self) {
         let _ = self.child.kill();
@@ -24,7 +32,7 @@ impl Drop for Running {
 }
 
 /// A port nobody listens on now (the server prints the address it was given, so a test must know the port first).
-fn free_port() -> u16 {
+pub fn free_port() -> u16 {
     std::net::TcpListener::bind("127.0.0.1:0")
         .unwrap()
         .local_addr()
@@ -32,11 +40,15 @@ fn free_port() -> u16 {
         .port()
 }
 
-fn spawn_on(port: u16, vars: &[(&str, &str)]) -> Child {
-    Command::new(env!("CARGO_BIN_EXE_meldframe-server"))
+fn spawn_on(port: u16, vars: &[(&str, &str)], dev: bool) -> Child {
+    let mut command = Command::new(env!("CARGO_BIN_EXE_meldframe-server"));
+    command
         .env_clear()
-        .env("MELDFRAME_LISTEN", format!("127.0.0.1:{port}"))
-        .env("MELDFRAME_DEV_TOKENS", format!("{TOKEN}:ws_1:agent:t"))
+        .env("MELDFRAME_LISTEN", format!("127.0.0.1:{port}"));
+    if dev {
+        command.env("MELDFRAME_DEV_TOKENS", format!("{TOKEN}:ws_1:agent:t"));
+    }
+    command
         .envs(vars.iter().copied())
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
@@ -45,10 +57,14 @@ fn spawn_on(port: u16, vars: &[(&str, &str)]) -> Child {
         .expect("the server binary starts")
 }
 
-/// The server up and answering, with `vars` in its environment.
+/// The server up and answering, with `vars` in its environment and a development token.
 pub fn start(vars: &[(&str, &str)]) -> Running {
-    let port = free_port();
-    let mut child = spawn_on(port, vars);
+    start_at(free_port(), vars, true)
+}
+
+/// The same on a port the test chose (a public origin names it) and, with `dev` false, with no development token.
+pub fn start_at(port: u16, vars: &[(&str, &str)], dev: bool) -> Running {
+    let mut child = spawn_on(port, vars, dev);
     let out = child.stdout.take().unwrap();
     let (tx, rx) = mpsc::channel();
     std::thread::spawn(move || {
@@ -100,7 +116,12 @@ pub fn start(vars: &[(&str, &str)]) -> Running {
 
 /// What the server says on its standard error when it stops at start with `vars` in its environment (and exit code 1).
 pub fn fails(vars: &[(&str, &str)]) -> String {
-    let out = spawn_on(free_port(), vars).wait_with_output().unwrap();
+    fails_with(vars, true)
+}
+
+/// The same with `dev` false: no development token is given.
+pub fn fails_with(vars: &[(&str, &str)], dev: bool) -> String {
+    let out = spawn_on(free_port(), vars, dev).wait_with_output().unwrap();
     assert_eq!(out.status.code(), Some(1), "{vars:?}");
     assert!(!String::from_utf8_lossy(&out.stdout).contains("listening on"));
     String::from_utf8_lossy(&out.stderr).into_owned()

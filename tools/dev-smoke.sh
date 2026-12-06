@@ -28,7 +28,7 @@ cleanup() { stop; psql "$ADMIN_URL" -q -c "drop database if exists $DB with (for
 trap cleanup EXIT
 fail() { echo "FAIL: $1" >&2; echo "--- server log ---" >&2; cat "$LOG" >&2; exit 1; }
 
-cargo build -q -p meldframe-server
+cargo build -q -p meldframe-server --features dev-tokens
 TARGET=$(cargo metadata --format-version 1 --no-deps | grep -o '"target_directory":"[^"]*"' | sed 's/.*:"\(.*\)"/\1/')
 BIN="$TARGET/${CARGO_BUILD_TARGET:+$CARGO_BUILD_TARGET/}debug/meldframe-server"
 [ -x "$BIN" ] || fail "no binary at $BIN"

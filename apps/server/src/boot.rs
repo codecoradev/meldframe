@@ -1,0 +1,128 @@
+//! Start: the credentials, the state, the router, and the listener that runs until a signal. `main.rs` reads the
+//! environment, this opens the sockets.
+
+use crate::access::{self, Access};
+use crate::dev::Dev;
+use crate::routes::{self, Parts, Policies, Stores};
+use meldframe_http::{CappedListener, Config, Shutdown, serve_with_shutdown};
+use meldframe_identity_wire::Config as SignIn;
+use meldframe_server::signals::{Signals, drive};
+use meldframe_server::{Backing, Server, Settings, SharedServer};
+use std::net::SocketAddr;
+use std::sync::Arc;
+
+/// A connection whose request headers are not complete within this time is closed (issue 170).
+const HEADER_READ_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(10);
+
+/// What `main` read from the environment before anything was opened.
+pub(crate) struct Env {
+    pub(crate) settings: Settings,
+    pub(crate) sign_in: Option<SignIn>,
+    pub(crate) dev: Dev,
+    pub(crate) trusted: Vec<std::net::IpAddr>,
+}
+
+/// Serves on `listen` until a signal, and says how many connections were left open when it stopped.
+pub(crate) fn serve(
+    listen: &str,
+    server: Server,
+    backing: &Backing,
+    env: Env,
+) -> Result<usize, Box<dyn std::error::Error>> {
+    let addr: SocketAddr = listen.parse()?;
+    let Env {
+        settings,
+        sign_in,
+        dev,
+        trusted,
+    } = env;
+    // A release build keeps the assets under an explicit directory and refuses development tokens.
+    let release = !cfg!(debug_assertions);
+    // The assets count against the storage limit of their workspace, in the gate and in the upload route.
+    #[cfg(feature = "assets")]
+    let disk = crate::assets_dir::Disk::open(release)?;
+    #[cfg(feature = "assets")]
+    let server = disk.charge(server);
+    let policies = Policies::of(server.registry());
+    // `shared` outlives `block_on`: the last reference to a PgStore runtime must not drop inside one.
+    let shared = Arc::new(SharedServer::new(server));
+    // A grant that ends denies the approvals of its agent, which the shared server holds.
+    let Access { auth, wired } =
+        access::assemble(sign_in, &dev, addr, release, backing, shared.clone())?;
+    // Set by the first signal: the accept loop stops and every WebSocket is told to go away (code 1001).
+    let shutdown = Shutdown::new();
+    let config = Config {
+        ws_idle: std::time::Duration::from_secs(settings.ws_idle_secs),
+        shutdown: shutdown.clone(),
+        client_kinds: settings.client_kinds,
+        min_client_versions: settings.min_client_versions,
+        // The origin makes a session cookie a credential at all, and a `POST` must come from it.
+        public_origin: wired.as_ref().map(|w| w.origin().clone()),
+        ..Config::default()
+    };
+    let clock = config.clock.clone();
+    // One state for every transport: one authenticator, one set of limits, one path to the submitter.
+    let state = meldframe_http::shared(auth, shared.clone(), config);
+    let extra = match &wired {
+        Some(w) => w.routes(state.clone()),
+        None => axum::Router::new(),
+    };
+    #[cfg(feature = "mcp")]
+    let protected = wired.as_ref().map(|w| w.protected().clone());
+    let (app, timer) = routes::build(Parts {
+        state,
+        shared: shared.clone(),
+        clock,
+        stores: Stores::of(backing),
+        policies,
+        extra,
+        #[cfg(feature = "assets")]
+        disk,
+        #[cfg(feature = "mcp")]
+        protected,
+    });
+    let rt = tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()?;
+    let served = rt.block_on(async {
+        // Installed before the listener, so a signal during start is held and not lost.
+        let mut signals = Signals::install()?;
+        let listener = tokio::net::TcpListener::bind(addr).await?;
+        // The address that was bound: a port of 0 is the one the system gave.
+        println!("listening on {}", listener.local_addr()?);
+        println!("{}", settings.summary());
+        // Heartbeats and the reaping of silent live clients (ADR-0009), the janitor and the revoke worker run here.
+        tokio::spawn(timer.run());
+        if let Some(w) = &wired {
+            w.spawn();
+        }
+        let listener = CappedListener::new(
+            listener,
+            settings.max_connections,
+            settings.max_connections_per_client,
+        );
+        let grace = std::time::Duration::from_secs(settings.shutdown_secs);
+        tokio::spawn(drive(
+            async move || signals.next().await,
+            shutdown.clone(),
+            move || {
+                println!(
+                    "shutting down: no new connections, up to {} s for the rest",
+                    grace.as_secs()
+                );
+            },
+            || {
+                eprintln!("second signal: leaving now");
+                std::process::exit(1);
+            },
+        ));
+        let open =
+            serve_with_shutdown(listener, app, HEADER_READ_TIMEOUT, trusted, shutdown, grace).await;
+        Ok::<usize, std::io::Error>(open)
+    });
+    // Both after block_on: see above. A task that is still running holds the state, so the last reference may not drop
+    // here; the caller ends the process.
+    drop(shared);
+    rt.shutdown_timeout(std::time::Duration::from_secs(1));
+    Ok(served?)
+}

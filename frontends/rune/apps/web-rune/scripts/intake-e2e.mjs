@@ -13,7 +13,7 @@
 // The events are made in the page (a DataTransfer with File objects, a ClipboardEvent and a DragEvent): the browser has no way to
 // drag a file from the machine in a script.
 //
-//   bash apps/web-rune/build.sh && cargo build -p meldframe-server && node apps/web-rune/scripts/intake-e2e.mjs [--dir DIR]
+//   bash apps/web-rune/build.sh && cargo build -p meldframe-server --features dev-tokens && node apps/web-rune/scripts/intake-e2e.mjs [--dir DIR]
 //
 // Playwright is found through NODE_PATH. The server is the main workspace's binary (`MELDFRAME_SERVER_BIN`), in memory, on a free
 // port, with a token made for the run; the page is served by the development proxy, which holds the token.

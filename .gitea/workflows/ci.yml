@@ -174,7 +174,7 @@ jobs:
           key: kache-checks-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
           restore-keys: kache-checks-
       - name: Lint
-        run: cargo clippy --workspace --all-targets -- -D warnings
+        run: cargo clippy --workspace --all-targets --features meldframe-server/dev-tokens -- -D warnings
       # The daemon's control socket sits in the store and makes the cache save (tar) fail; stopping it removes it.
       - name: Stop kache (so the store can be saved)
         if: always()
@@ -213,7 +213,7 @@ jobs:
       - name: Protocol drift (generated TypeScript matches the committed files)
         run: bash tools/check-protocol.sh
       - name: Tests
-        run: cargo test --workspace
+        run: cargo test --workspace --features meldframe-server/dev-tokens
       # The daemon's control socket sits in the store and makes the cache save (tar) fail; stopping it removes it.
       - name: Stop kache (so the store can be saved)
         if: always()
@@ -317,13 +317,31 @@ jobs:
           DATABASE_URL: postgres://postgres:postgres@meldframe-pg:5432/postgres
           # A missing DATABASE_URL fails the tests here instead of skipping them.
           MELDFRAME_REQUIRE_PG: "1"
-        run: cargo test -p meldframe-server --test pg_contract --test pg_restore --test pg_isolation --test pg_batches --test pg_checkpoints
+        run: cargo test -p meldframe-server --test pg_contract --test pg_restore --test pg_isolation --test pg_batches --test pg_checkpoints --test boot_pg
       # The server binary on Postgres: REST submit, restart, file restored (tools/dev-smoke.sh).
       - name: Server smoke test against Postgres
         env:
           DATABASE_URL: postgres://postgres:postgres@meldframe-pg:5432/postgres
           MELDFRAME_REQUIRE_PG: "1"
         run: bash tools/dev-smoke.sh
+
+  # The release binary holds no development token (ADR-0022, slice 13a): it builds the server as a release is built, and
+  # scripts/ci/release-binary.sh checks the feature graph, the binary's text and what the binary does. A job of its own
+  # and not one of the required contexts: it builds the release profile, which no other job does, and takes minutes.
+  release-binary:
+    name: release-binary
+    needs: changes
+    if: ${{ needs.changes.outputs.main == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - name: Build the release server and check what it holds and does
+        run: sh scripts/ci/release-binary.sh release
 
   # The fidelity oracle (E4.2, docs/fidelity-contract.md section 7): the product export in Chromium against the layout
   # core, on the hand-written fixtures and 50 seeded fuzz documents. A job of its own and not one of the required

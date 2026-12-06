@@ -15,7 +15,7 @@
 // already has content, and takes no default URL). The server and Vite are started as in the header of
 // packages/web-variables/scripts/manage-e2e.mjs, with the ports 18081 (server) and 15174 (Vite); the page's token is read from
 // the file .dev-token at the root, and it is never written in a command that is kept. The server binary is built with
-// `cargo build -p meldframe-server` (no DATABASE_URL: the files stay in memory). Then, from the root, with MELDFRAME_WEB_FILE set
+// `cargo build -p meldframe-server --features dev-tokens` (no DATABASE_URL: the files stay in memory). Then, from the root, with MELDFRAME_WEB_FILE set
 // to the new file name:
 //   node packages/web-e2e/scripts/layout-interaction-e2e.mjs http://localhost:15174 http://127.0.0.1:18081
 // MELDFRAME_E2E_SHOTS=<dir> saves a screenshot while the pointer is down in each drag.

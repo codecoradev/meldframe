@@ -2,7 +2,7 @@
 //! randomness and the rate limits. Checked together with the OIDC client when the routes are made.
 
 use super::entropy::{Entropy, OsEntropy};
-use meldframe_auth::{PublicOrigin, SessionLimits, WallClock};
+use meldframe_auth::{PublicOrigin, RevocationBus, SessionLimits, WallClock};
 use meldframe_identity::SignupPolicy;
 use std::fmt;
 use std::sync::Arc;
@@ -44,6 +44,10 @@ pub struct SignInConfig {
     pub session_per_minute: u32,
     /// The time a whole callback may take (10 seconds).
     pub callback_timeout: Duration,
+    /// The revocation bus the cookie authenticator of these routes announces ended sessions on (slice 13a). `None`, the
+    /// default, gives it a bus of its own, which is right for routes that serve their own sockets; a server whose sockets
+    /// also carry an agent's grant (`meldframe_auth::LiveGrants`) hands both the one bus its sockets read.
+    pub bus: Option<Arc<RevocationBus>>,
 }
 
 impl SignInConfig {
@@ -65,6 +69,7 @@ impl SignInConfig {
             attempts_per_address: 10,
             session_per_minute: 120,
             callback_timeout: CALLBACK_TIMEOUT,
+            bus: None,
         }
     }
 

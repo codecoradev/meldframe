@@ -1,6 +1,6 @@
 //! The real server binary for a test: started on a random port with a throwaway token in its environment (never on its command
 //! line), files in memory, and a relay in front of it whose connections a test can cut. The binary is built from the main
-//! workspace (`cargo build -p meldframe-server`) and named by `MELDFRAME_SERVER_BIN`; without it a test prints SKIPPED and
+//! workspace (`cargo build -p meldframe-server --features dev-tokens`) and named by `MELDFRAME_SERVER_BIN`; without it a test prints SKIPPED and
 //! passes, and `MELDFRAME_REQUIRE_SERVER=1` makes that a failure (as `MELDFRAME_REQUIRE_PG` does for the Postgres tests).
 //! Shared by path with the tests of the desktop crate.
 
@@ -47,7 +47,7 @@ impl Server {
                 "MELDFRAME_SERVER_BIN is not set"
             );
             println!(
-                "SKIPPED: MELDFRAME_SERVER_BIN names no server binary (cargo build -p meldframe-server in the main workspace)"
+                "SKIPPED: MELDFRAME_SERVER_BIN names no server binary (cargo build -p meldframe-server --features dev-tokens in the main workspace)"
             );
             return None;
         };

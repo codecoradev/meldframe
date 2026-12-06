@@ -5,7 +5,7 @@
 // imported value gives. Then it changes the variables with `setVariableValue` (the loop's two-way step) and asserts again: the canvas and the export both follow.
 //   node packages/web-e2e/scripts/token-loop-canvas-e2e.mjs
 // By hand, from the repository root, with Playwright on the global module path (as the other scripts). Needs the server binary
-// (`cargo build -p meldframe-server`; `MELDFRAME_SERVER_BIN` overrides `$CARGO_TARGET_DIR/debug/meldframe-server`), the WASM bridge built from this
+// (`cargo build -p meldframe-server --features dev-tokens`; `MELDFRAME_SERVER_BIN` overrides `$CARGO_TARGET_DIR/debug/meldframe-server`), the WASM bridge built from this
 // revision (`tools/build-wasm.sh`) and `npm ci` in apps/web. The script starts a fresh in-memory server and one Vite on a file whose name is new for each
 // run, and stops both at the end, on an error and on SIGINT and SIGTERM. The children get NO `DATABASE_URL`, no other variable with DATABASE or a PG
 // prefix in its name and no `MELDFRAME_*` variable of the caller's environment (they are rebuilt from the ones this script sets): the server binary connects

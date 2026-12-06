@@ -1,19 +1,30 @@
-//! ADR-0022, slice 15b: a build without the `mcp` feature has no `/mcp` and so no protected resource. The variables
-//! that describe it are not read, no metadata route exists and nothing about the resource is printed. Run it with
-//! `cargo test -p meldframe-server --no-default-features --test agent_metadata_off`.
+//! ADR-0022, slices 15b and 13a: a build without the `mcp` feature has no `/mcp` and so no protected resource: no
+//! metadata route exists and nothing about the resource is printed. The sign-in configuration is not an MCP matter, so
+//! its variables are still read and a bad one still stops the start. Run it with
+//! `cargo test -p meldframe-server --no-default-features --features dev-tokens --test agent_metadata_off`.
 #![cfg(not(feature = "mcp"))]
 
 mod server_process;
 
 use server_process::*;
 
+const CLIENT: [(&str, &str); 2] = [
+    ("MELDFRAME_OIDC_CLIENT_ID", "meldframe-web"),
+    (
+        "MELDFRAME_OIDC_CLIENT_SECRET",
+        "test-secret-0123456789abcdef",
+    ),
+];
+
 #[tokio::test]
 async fn a_build_without_mcp_has_no_metadata_route_and_no_mcp_route() {
-    let run = start(&[
+    let mut vars = vec![
         ("MELDFRAME_PUBLIC_ORIGIN", "https://meldframe.example"),
-        ("MELDFRAME_OIDC_ISSUER", "https://gatehouse.example"),
+        ("MELDFRAME_OIDC_ISSUER", "http://127.0.0.1:9"),
         ("MELDFRAME_TIER_SCOPES", "required"),
-    ]);
+    ];
+    vars.extend(CLIENT);
+    let run = start(&vars);
     assert!(
         run.lines.iter().all(|l| !l.starts_with("mcp ")),
         "{:?}",
@@ -36,10 +47,10 @@ async fn a_build_without_mcp_has_no_metadata_route_and_no_mcp_route() {
     }
 }
 
-/// With the tool surface compiled out there is nothing to protect, and a half configuration is not an error: the
-/// variables belong to a feature this build does not have.
+/// The variables of the sign-in configuration belong to the server and not to the tool surface: a bad one stops the
+/// start in a build with no `mcp` too, naming the variable.
 #[test]
-fn the_variables_of_a_resource_this_build_does_not_have_do_not_stop_the_start() {
-    let run = start(&[("MELDFRAME_PUBLIC_ORIGIN", "not an origin")]);
-    assert!(run.lines.last().unwrap().starts_with("listening on "));
+fn the_sign_in_variables_are_read_in_a_build_without_mcp() {
+    let err = fails(&[("MELDFRAME_PUBLIC_ORIGIN", "not an origin")]);
+    assert!(err.contains("MELDFRAME_PUBLIC_ORIGIN"), "{err}");
 }

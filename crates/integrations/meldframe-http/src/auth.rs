@@ -9,7 +9,7 @@ pub use meldframe_auth::{
     DevTokens, DevTokensRefused, Identity, LookupFuture, MAX_PERSONS, MIN_TOKEN_LEN, OriginError,
     PersonsError, PublicOrigin, RevocationBus, Revoked, SessionAuthenticator, SessionLimits,
     SessionLookup, SessionRecord, SessionRef, SpecError, WallClock, check_dev_listen,
-    check_dev_tokens_allowed, dev_tokens_warning,
+    check_dev_tokens_allowed,
 };
 
 /// The token of exactly one `Authorization: Bearer <token>` header; the scheme is case-insensitive.

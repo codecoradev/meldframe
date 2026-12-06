@@ -28,7 +28,7 @@ pub use cookie::{
 pub use credential::Credential;
 pub use dev::{
     DevTokens, DevTokensRefused, MIN_TOKEN_LEN, SpecError, check_dev_listen,
-    check_dev_tokens_allowed, dev_tokens_warning,
+    check_dev_tokens_allowed,
 };
 pub use dev_persons::{DevPersons, MAX_PERSONS, PersonsError, VAR as DEV_PERSONS_VAR};
 pub use identity::{AuthError, Denial, Identity};

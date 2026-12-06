@@ -1526,6 +1526,27 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-identity-wire"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "getrandom 0.3.4",
+ "meldframe-approvals",
+ "meldframe-auth",
+ "meldframe-fake-idp",
+ "meldframe-http",
+ "meldframe-http-agents",
+ "meldframe-http-approvals",
+ "meldframe-http-grants",
+ "meldframe-http-oidc",
+ "meldframe-identity",
+ "meldframe-identity-pg",
+ "meldframe-principal",
+ "meldframe-store-pg",
+ "tokio",
+]
+
+[[package]]
 name = "meldframe-layout"
 version = "0.0.0"
 dependencies = [
@@ -1683,6 +1704,7 @@ dependencies = [
  "meldframe-http-grants",
  "meldframe-http-oidc",
  "meldframe-identity",
+ "meldframe-identity-wire",
  "meldframe-module",
  "meldframe-principal",
  "meldframe-protocol",

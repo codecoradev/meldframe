@@ -56,7 +56,10 @@ impl<S: IdentityStore + Send + 'static> SignInRoutes<S> {
             return Err(ConfigError::RedirectMismatch);
         }
         let lookup = IdentitySessions::new(store.clone(), config.wall_clock.clone(), config.limits);
-        let auth = SessionAuthenticator::new(lookup, config.wall_clock.clone(), config.limits);
+        let mut auth = SessionAuthenticator::new(lookup, config.wall_clock.clone(), config.limits);
+        if let Some(bus) = &config.bus {
+            auth = auth.on_bus(bus.clone());
+        }
         let window = |max, span| Window::new(max, span, config.wall_clock.clone());
         let service = Service {
             login_window: window(config.login_per_minute, MINUTE_MS),

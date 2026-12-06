@@ -40,7 +40,7 @@ env -u DATABASE_URL \
   MELDFRAME_LISTEN=127.0.0.1:8080 \
   MELDFRAME_REVIEWERS=agent:dev \
   MELDFRAME_DEV_TOKENS="$editor:ws_dev:agent:dev,$agent:ws_dev:agent:claude" \
-  cargo run -p meldframe-server
+  cargo run -p meldframe-server --features dev-tokens
 ```
 
 The server prints its modules and tools, then `listening on 127.0.0.1:8080`. Check it from another terminal: `curl http://127.0.0.1:8080/v1/health` (no token needed).
@@ -113,7 +113,7 @@ MELDFRAME_WEB_FILE=<file> MELDFRAME_DEMO_TOKEN2="$MELDFRAME_AGENT_TOKEN" node pa
 
 - **Development tokens only.** A token is a string you made up and the server's environment maps it to a workspace and an actor. There is no sign-in, no expiry and no revocation short of restarting the server. [E2.2](epics.md) (MCP OAuth through Gatehouse) and [E2.4](epics.md) (agent grants, so that no token is copied by hand) are open; when they land, the token step of this page is replaced.
 - **Loopback only.** The server refuses to start with development tokens when `MELDFRAME_LISTEN` is not a loopback address (`check_dev_listen`, `crates/core/meldframe-auth/src/dev.rs`). `MELDFRAME_ALLOW_DEV_PUBLIC=1` lifts that, and nothing else does. The server has no TLS, so on a public address the token crosses the network in clear text. Only the exact value `1` counts.
-- **Release builds.** A release build (`cargo build --release`, or any build without debug assertions) refuses to start with development tokens unless `MELDFRAME_ALLOW_DEV_TOKENS=1` (`check_dev_tokens_allowed`), and prints a warning when it does. A debug build, which is what `cargo run` makes, ignores the variable. The two overrides are separate: a release build on a public address needs both. E2.1 and E2.4 keep the open item "development tokens are disabled in release builds" until Gatehouse replaces the override. [ADR-0022](adr/0022-sign-in-and-agent-grants-through-gatehouse-with-a-principal-that-has-a-kind.md) (status proposed) replaces `MELDFRAME_ALLOW_DEV_TOKENS` with a `dev-tokens` build feature; this page describes the code as it is today and must change with that slice.
+- **Release builds.** Development tokens are read only by a server built with the cargo feature `dev-tokens` (`cargo run -p meldframe-server --features dev-tokens`; `just dev` and `just dev-server` do it). A build without the feature, which is what a release is, refuses `MELDFRAME_DEV_TOKENS`, `MELDFRAME_REVIEWERS` and `MELDFRAME_DEV_TOKEN_KINDS` at start, naming the variable, and has no code that reads them; a build with the feature and the release profile (no debug assertions) refuses too, and no variable lifts that (`MELDFRAME_ALLOW_DEV_TOKENS` is gone). A server that has no development tokens needs the sign-in configuration (`docs/operations.md`) or it does not start. [ADR-0022](adr/0022-sign-in-and-agent-grants-through-gatehouse-with-a-principal-that-has-a-kind.md), slice 13a.
 - **Host names.** The MCP route answers only to the Host names `localhost`, `127.0.0.1` and `::1`, as a guard against DNS rebinding. Another name must be listed in `MELDFRAME_MCP_HOSTS` (comma-separated), so a server on another address needs that too.
 - **Memory.** Without `DATABASE_URL` files, batches and checkpoints are lost when the server stops.
 

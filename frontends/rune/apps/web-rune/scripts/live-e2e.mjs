@@ -16,7 +16,7 @@
 //  - a server that accepts the connection and never answers (the first load of a page, with the proxy's own timeout out of the
 //    way) does not leave the page at Connecting: the browser half gives the request up after 20 s.
 //
-//   cargo build -p meldframe-server            (main workspace; its own CARGO_TARGET_DIR)
+//   cargo build -p meldframe-server --features dev-tokens            (main workspace; its own CARGO_TARGET_DIR)
 //   bash frontends/rune/apps/web-rune/build.sh
 //   MELDFRAME_SERVER_BIN=<target>/debug/meldframe-server node frontends/rune/apps/web-rune/scripts/live-e2e.mjs [--root editor|bar] [--dir DIR] [--shot FILE]
 //

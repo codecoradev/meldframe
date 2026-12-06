@@ -7,7 +7,7 @@
 //   AGENT="agent:$(printf '\xf0\x9f\x8c\x80')x"
 // Start, on ports of your own, with a file name that is new for each run of a server without Postgres:
 //   MELDFRAME_LISTEN=127.0.0.1:8084 MELDFRAME_DEV_TOKENS="<.dev-token>:ws_dev:person:ada,<token 2>:ws_dev:$AGENT" \
-//     MELDFRAME_REVIEWERS=person:ada MELDFRAME_ALLOW_DEV_TOKENS=1 meldframe-server
+//     MELDFRAME_REVIEWERS=person:ada meldframe-server   # built with `cargo build -p meldframe-server --features dev-tokens`
 //   (in apps/web) MELDFRAME_WEB_TOKEN=<.dev-token> MELDFRAME_SERVER=http://127.0.0.1:8084 MELDFRAME_WEB_FILE=<file> \
 //     MELDFRAME_WEB_ACTOR=person:ada npx vite --port 5185
 //   MELDFRAME_WEB_FILE=<file> MELDFRAME_DEMO_TOKEN2=<token 2> node packages/web-panels/scripts/hostile-names-e2e.mjs http://localhost:5185 http://127.0.0.1:8084

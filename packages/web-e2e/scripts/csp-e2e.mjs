@@ -2,7 +2,7 @@
 // `meldframe-http-web` (the crate's `serve` example, so the headers are the crate's), the real `meldframe-server` behind the same origin, and
 // Chromium. It asks that the policy of the crate lets the whole editor work and that the browser reports no violation, and then asks
 // that the policy is really enforced and that a tightened one makes the same page fail, so the check can fail.
-//   cargo build -p meldframe-server -p meldframe-http-web --example serve
+//   cargo build -p meldframe-server --features meldframe-server/dev-tokens -p meldframe-http-web --example serve
 //   (cd apps/web && npm ci && npm run build)        # with the WASM bridge made first by `just wasm-build`, else the page has no engine
 //   node packages/web-e2e/scripts/csp-e2e.mjs [--dist apps/web/dist] [--csp <policy>] [--skip-negative]
 // MELDFRAME_SERVER_BIN and MELDFRAME_WEB_STATIC_BIN name the two binaries (default: CARGO_TARGET_DIR or ./target, debug). `--csp` runs

@@ -5,7 +5,8 @@ The load generator that measured the live sockets of `meldframe-server` (`docs/o
 Run it against a release build on loopback, with the in-memory store, as the client and the server then share the cores, so the delays it reports are an upper bound and contain no network or TLS.
 
 ```
-cargo build --release -p meldframe-server
+# the tokens need the feature, and a release profile refuses them, so keep the debug assertions on (speed is the same)
+CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=true cargo build --release -p meldframe-server --features dev-tokens
 cd tools/ws-load
 export BIN=../../target/release/meldframe-server   # or $CARGO_TARGET_DIR/release/meldframe-server
 ./server.sh start                                  # prints the pid; tokens go through the environment, never argv

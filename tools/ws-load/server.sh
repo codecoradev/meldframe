@@ -18,7 +18,7 @@ case "$1" in
     for w in 0 1 2 3; do spec+="w${w}-$(tok writer-$w):ws_meas0:agent:w$w,"; done
     spec=${spec%,}
     [ -n "$2" ] && ulimit -n "$2"
-    export MELDFRAME_LISTEN=127.0.0.1:$PORT MELDFRAME_DEV_TOKENS="$spec" MELDFRAME_ALLOW_DEV_TOKENS=1
+    export MELDFRAME_LISTEN=127.0.0.1:$PORT MELDFRAME_DEV_TOKENS="$spec"
     unset DATABASE_URL
     # a fresh asset dir keeps the run away from the default one
     export MELDFRAME_ASSETS_DIR=$DIR/assets

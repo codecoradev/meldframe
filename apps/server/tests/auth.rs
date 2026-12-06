@@ -1,10 +1,9 @@
-//! Development tokens: read from configuration, never from argv; refused in release unless allowed.
+//! Development tokens: read from configuration, never from argv; refused in a release build, with no override.
 
 use futures_util::FutureExt;
 use meldframe_host::Principal;
 use meldframe_http::{
     Authenticator, Credential, DevTokens, Identity, check_dev_listen, check_dev_tokens_allowed,
-    dev_tokens_warning,
 };
 
 /// The principal behind `token`: a table of development tokens answers at once, so the future is ready.
@@ -120,12 +119,12 @@ fn a_file_name_is_plain_text_within_128_bytes_without_a_slash() {
 }
 
 #[test]
-fn release_builds_refuse_dev_tokens_unless_explicitly_allowed() {
-    assert!(check_dev_tokens_allowed(false, None).is_ok());
-    assert!(check_dev_tokens_allowed(true, None).is_err());
-    assert!(check_dev_tokens_allowed(true, Some("")).is_err());
-    assert!(check_dev_tokens_allowed(true, Some("0")).is_err());
-    assert!(check_dev_tokens_allowed(true, Some("1")).is_ok());
+fn a_release_build_refuses_dev_tokens_and_nothing_turns_that_off() {
+    assert!(check_dev_tokens_allowed(false).is_ok());
+    let refused = check_dev_tokens_allowed(true).unwrap_err().to_string();
+    assert!(refused.contains("release build"), "{refused}");
+    // The words of the old override are gone with it: a message that named it would invite someone to try.
+    assert!(!refused.contains("ALLOW_DEV_TOKENS"), "{refused}");
 }
 
 #[test]
@@ -147,11 +146,4 @@ fn dev_tokens_listen_on_loopback_unless_explicitly_allowed() {
     assert!(check_dev_listen(lo, None).is_ok() && check_dev_listen(lo6, None).is_ok());
     assert!(check_dev_listen(open, None).is_err() && check_dev_listen(lan, Some("0")).is_err());
     assert!(check_dev_listen(open, Some("1")).is_ok());
-}
-
-#[test]
-fn a_release_build_started_with_the_override_is_warned_about() {
-    assert!(dev_tokens_warning(true, Some("1")).is_some_and(|w| w.contains("development tokens")));
-    assert!(dev_tokens_warning(true, None).is_none());
-    assert!(dev_tokens_warning(false, Some("1")).is_none());
 }
