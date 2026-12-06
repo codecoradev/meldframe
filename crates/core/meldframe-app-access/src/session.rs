@@ -3,22 +3,10 @@
 //! shown in place of a name that is missing or cleans to nothing. A field no one here knows is ignored.
 
 use crate::ids::{is_person_id, is_workspace_id};
+use crate::json;
 use meldframe_app_model::SessionState;
 use meldframe_text::{MAX_ACTOR, PERSON_PREFIX, label};
-use serde::Deserialize;
-
-#[derive(Deserialize)]
-struct Who {
-    id: String,
-    #[serde(default)]
-    name: Option<String>,
-}
-
-#[derive(Deserialize)]
-struct Body {
-    person: Who,
-    workspace: Who,
-}
+use serde_json::Value;
 
 /// A name for people to read: the safe text of what the server sent, else the id (which has a fixed, safe shape).
 fn shown(name: Option<&str>, id: &str) -> String {
@@ -30,17 +18,29 @@ fn shown(name: Option<&str>, id: &str) -> String {
     }
 }
 
+/// The id and the name of `person` or `workspace`, or `None` when the member is not an object with a text for an id.
+fn who<'a>(body: &'a json::Object, key: &str) -> Option<(&'a str, Option<&'a str>)> {
+    let o = json::field(body, key)?.as_object()?;
+    Some((json::text(o, "id")?, json::opt_text(o, "name").ok()?))
+}
+
 /// The signed-in state a 200 body stands for, or `None` for a body that is not the server's.
 pub(crate) fn read(body: &str) -> Option<SessionState> {
-    let b: Body = serde_json::from_str(body).ok()?;
-    if !is_person_id(&b.person.id) || !is_workspace_id(&b.workspace.id) {
+    let body = json::parse(body)?;
+    let body: &json::Object = match &body {
+        Value::Object(o) => o,
+        _ => return None,
+    };
+    let (person, person_name) = who(body, "person")?;
+    let (workspace, workspace_name) = who(body, "workspace")?;
+    if !is_person_id(person) || !is_workspace_id(workspace) {
         return None;
     }
     Some(SessionState::SignedIn {
-        actor: format!("{PERSON_PREFIX}{}", b.person.id),
-        name: shown(b.person.name.as_deref(), &b.person.id),
-        workspace_name: shown(b.workspace.name.as_deref(), &b.workspace.id),
-        person_id: b.person.id,
-        workspace_id: b.workspace.id,
+        actor: format!("{PERSON_PREFIX}{person}"),
+        name: shown(person_name, person),
+        workspace_name: shown(workspace_name, workspace),
+        person_id: person.to_owned(),
+        workspace_id: workspace.to_owned(),
     })
 }

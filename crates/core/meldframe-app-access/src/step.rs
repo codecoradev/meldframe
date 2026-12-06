@@ -5,6 +5,7 @@
 use crate::grants::{buttons, choosable, settle};
 use crate::ids::{is_approval_id, is_grant_id};
 use crate::out::{Out, fetch_approvals, fetch_grants, signed_in};
+use crate::words::tiers;
 use meldframe_app_model::{
     AccessRequest, AccessScreen, AccessState, ApprovalDecision, GrantAction, Tier,
 };
@@ -54,11 +55,15 @@ pub(crate) fn pick(s: &mut AccessState, id: &str, tier: Tier, on: bool, out: &mu
     if tier == Tier::Read && !on {
         return out.refuse("invalid");
     }
-    row.chosen.retain(|t| *t != tier);
-    if on {
-        row.chosen.push(tier);
-    }
-    row.chosen.sort();
+    // The tiers picked, in the order of the tiers, with this one on or off.
+    let picked = tiers(&|t, _| {
+        if t == tier {
+            on
+        } else {
+            row.chosen.contains(&t)
+        }
+    });
+    row.chosen = picked;
     settle(row);
 }
 
