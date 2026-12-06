@@ -51,11 +51,16 @@ port=$(awk 'BEGIN { srand(); print 20000 + int(rand() * 30000) }')
 origin="http://127.0.0.1:$port"
 oidc() {
   env -i MELDFRAME_LISTEN="127.0.0.1:$port" MELDFRAME_PUBLIC_ORIGIN="$origin" MELDFRAME_OIDC_ISSUER="http://127.0.0.1:9" \
-    MELDFRAME_OIDC_CLIENT_ID=meldframe-web MELDFRAME_OIDC_CLIENT_SECRET=release-binary-check-secret-0123456789 "$@"
+    MELDFRAME_OIDC_CLIENT_ID=meldframe-web MELDFRAME_OIDC_CLIENT_SECRET=release-binary-check-secret-0123456789 \
+    MELDFRAME_ASSETS_DIR="$assets" "$@"
 }
 log=$(mktemp)
+# A release build keeps the assets under an explicit directory and refuses to start without one, before it looks at
+# who may sign in, so every start below names one (and the check of a start with no way to sign in would otherwise
+# read the refusal of the directory).
+assets=$(mktemp -d)
 pid=""
-cleanup() { [ -z "$pid" ] || kill "$pid" 2>/dev/null || true; rm -f "$log"; }
+cleanup() { [ -z "$pid" ] || kill "$pid" 2>/dev/null || true; rm -rf "$log" "$assets"; }
 trap cleanup EXIT
 
 for var in MELDFRAME_DEV_TOKENS MELDFRAME_REVIEWERS MELDFRAME_DEV_TOKEN_KINDS; do
@@ -65,8 +70,8 @@ for var in MELDFRAME_DEV_TOKENS MELDFRAME_REVIEWERS MELDFRAME_DEV_TOKEN_KINDS; d
 done
 pass "a development variable stops the start and names itself"
 
-if env -i MELDFRAME_LISTEN="127.0.0.1:$port" "$bin" >"$log" 2>&1; then fail "a start with no way to sign in succeeded"; fi
-grep -q "no way to sign in" "$log" || fail "the refusal of a start with no way to sign in says something else"
+if env -i MELDFRAME_LISTEN="127.0.0.1:$port" MELDFRAME_ASSETS_DIR="$assets" "$bin" >"$log" 2>&1; then fail "a start with no way to sign in succeeded"; fi
+grep -q "no way to sign in" "$log" || { cat "$log" >&2; fail "the refusal of a start with no way to sign in says something else"; }
 pass "a start with no way to sign in is refused"
 
 oidc "$bin" >"$log" 2>&1 &
