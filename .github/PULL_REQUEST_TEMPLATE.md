@@ -1,5 +1,5 @@
 <!-- CI checks that the four sections below exist and have text (pr checks), and warns (it does not fail yet) when no line of the description starts with `Cora (agent, local):`.
-     Keep the pull request to 15 files or fewer (ceiling 20) and under 1,000 changed lines (ceiling 1,500), one kind of content. -->
+     One logical change, as large as it reasonably is; no number limits the size (CONTRIBUTING.md item 6). -->
 
 ## What
 
@@ -11,7 +11,7 @@
 
 ## Changes
 
-<!-- The notable changes, grouped by crate or area. Mention anything that moves a layering rule, a size ceiling or the allow-list. -->
+<!-- The notable changes, grouped by crate or area. Mention anything that moves a layering rule, a crate size ceiling or the allow-list. -->
 
 ## Testing
 
