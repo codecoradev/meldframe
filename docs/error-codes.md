@@ -479,3 +479,16 @@ rows of a replay and of a refusal are written at most 100 an hour in all, becaus
 the others are as many as the person or the provider causes. The `admin` commands write `grant_revoked` rows with the
 code `person_disabled` and print their own words on the standard output and error (exit 2 for a bad command line or
 setup, 1 for a failure).
+## Access codes
+
+The access screens of the app layer (ADR-0022, slice 18; `meldframe-app-access`) refuse a press before anything is sent, as `Event::Refused { code }`, and the screens keep a `code` of a read or a decision that failed. A code from the server (`forbidden`, `person_required`, the transport codes above) is kept as the server said it when it is a short snake_case word, and `unavailable` otherwise: a body that is not JSON of the server's shape, a proxy's page and a status the app does not know all read as `unavailable`. A `401` is not a code: it is signed out.
+
+| Code | Meaning and typical cause | What to do next |
+| --- | --- | --- |
+| `not_signed_in` | The press needs a signed in person and the sign-in session is unknown, signed out or unavailable. | Check the session, or sign in. |
+| `invalid_id` | A grant or approval id does not have the shape the server makes (a prefix and 20 base32 characters, or `apr_` and 32 lower case hex characters). | Use the id of a row that is shown. |
+| `not_found` | No row of that id is on the screen (the list was read again, or the approval went at its time). | Read the list again. |
+| `busy` | The row has a decision out that is not answered. | Wait for the answer; the row has no buttons until then. |
+| `not_allowed` | The row has no such button in its state (for example Approve on an active grant, or a tier picked on a grant that cannot be approved). | Press a button the row shows. |
+| `invalid` | The step is not allowed by a rule: Read cannot be left out of a cap. | Leave Read in. |
+| `expired` | The approval is past its time (15 minutes after the request); the row is taken off the screen. | Nothing: the agent asks again if it still needs the change. |

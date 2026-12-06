@@ -3,6 +3,7 @@
 use crate::activity::ReviewState;
 use crate::checkpoint::CheckpointKind;
 use crate::raster::{RasterRect, RasterSink};
+use meldframe_app_access_model::ops::AccessRequest;
 use meldframe_protocol::Command;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -111,6 +112,8 @@ pub enum Effect {
         code: String,
         message: String,
     },
+    /// A request of the access screens (`AccessRequest`); the answer comes back as `Wire::Access`.
+    Access { request: AccessRequest },
     /// Redraw. The nodes named changed; an empty list means everything.
     Render { nodes: Vec<String> },
 }

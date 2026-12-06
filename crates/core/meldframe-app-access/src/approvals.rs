@@ -1,0 +1,103 @@
+//! `GET /v1/approvals`: the approvals waiting for the person. The body is `{"approvals": [...]}` (or the bare list), each
+//! row `{id, actor, file, kind, nodeId, state, createdAt, expiresAt}` with times in milliseconds; never a command, a name
+//! or a text. A field no one here knows is ignored.
+//!
+//! Which rows show (the rule of this file): the ones whose state is `pending` and whose `expiresAt` is after the clock the
+//! answer came with, so an approval that nobody answered for 15 minutes is gone from the screen at its time, whether the
+//! server has said so or not; oldest first; at most 100. A row whose actor, file, kind or node cleans to nothing is not
+//! shown (it cannot be shown safely). A body that is not the server's (a field of the wrong type, an id of the wrong shape, a
+//! time past 2^53 - 1, more than 100 rows) is a failed read.
+
+use crate::ids::is_approval_id;
+use meldframe_app_model::{ActorView, ApprovalDecision, ApprovalRow, MAX_SAFE_INT};
+use meldframe_text::{MAX_ACTOR, MAX_FILE_NAME, MAX_NODE_REF, identifier};
+use serde::Deserialize;
+
+/// The most approvals the server lists, and the most the screen holds.
+pub const MAX_ROWS: usize = 100;
+/// The longest kind word kept, in bytes.
+const MAX_KIND: usize = 64;
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Raw {
+    id: String,
+    actor: String,
+    file: String,
+    kind: String,
+    node_id: String,
+    state: String,
+    created_at: u64,
+    expires_at: u64,
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum Body {
+    Wrapped { approvals: Vec<Raw> },
+    Bare(Vec<Raw>),
+}
+
+/// The answers a row offers: Approve once and Deny, none while one is out. There is no third (U7).
+pub fn buttons(busy: bool) -> Vec<ApprovalDecision> {
+    if busy {
+        Vec::new()
+    } else {
+        vec![ApprovalDecision::Approve, ApprovalDecision::Deny]
+    }
+}
+
+/// Whether a row is still to be shown at `now_ms`: it expires at its time.
+pub fn live(row: &ApprovalRow, now_ms: u64) -> bool {
+    row.expires_at_ms > now_ms
+}
+
+fn row(raw: Raw, now_ms: u64, old: &[ApprovalRow]) -> Option<ApprovalRow> {
+    if raw.state != "pending" || raw.expires_at <= now_ms {
+        return None;
+    }
+    let actor = identifier(&raw.actor, MAX_ACTOR, MAX_ACTOR);
+    let file = identifier(&raw.file, MAX_FILE_NAME, MAX_FILE_NAME);
+    let kind = identifier(&raw.kind, MAX_KIND, MAX_KIND);
+    let node_id = identifier(&raw.node_id, MAX_NODE_REF, MAX_NODE_REF);
+    if [&actor, &file, &kind, &node_id]
+        .iter()
+        .any(|s| s.is_empty())
+    {
+        return None;
+    }
+    let busy = old.iter().any(|o| o.id == raw.id && o.busy);
+    Some(ApprovalRow {
+        actor: ActorView::of(&actor),
+        file,
+        kind,
+        node_id,
+        created_at_ms: raw.created_at,
+        expires_at_ms: raw.expires_at,
+        busy,
+        can: buttons(busy),
+        id: raw.id,
+    })
+}
+
+/// The rows to show for a 200 body at `now_ms`, with the decisions still out carried over from `old`. `None` for a body that
+/// is not the server's.
+pub(crate) fn read(body: &str, now_ms: u64, old: &[ApprovalRow]) -> Option<Vec<ApprovalRow>> {
+    let raws = match serde_json::from_str::<Body>(body).ok()? {
+        Body::Wrapped { approvals } | Body::Bare(approvals) => approvals,
+    };
+    let bad = |r: &Raw| {
+        !is_approval_id(&r.id) || r.created_at > MAX_SAFE_INT || r.expires_at > MAX_SAFE_INT
+    };
+    if raws.len() > MAX_ROWS || raws.iter().any(bad) {
+        return None;
+    }
+    let mut rows: Vec<ApprovalRow> = Vec::new();
+    for raw in raws {
+        if rows.iter().all(|r| r.id != raw.id) {
+            rows.extend(row(raw, now_ms, old));
+        }
+    }
+    rows.sort_by(|a, b| (a.created_at_ms, &a.id).cmp(&(b.created_at_ms, &b.id)));
+    Some(rows)
+}

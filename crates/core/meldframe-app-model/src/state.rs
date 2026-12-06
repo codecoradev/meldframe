@@ -1,5 +1,6 @@
 //! Everything a front end needs to draw the editor.
 
+use crate::access::AccessState;
 use crate::activity::ActivityState;
 use crate::assets::AssetsState;
 use crate::camera::{Camera, Viewport};
@@ -120,6 +121,9 @@ pub struct AppState {
     /// The pointer (`Action::Pointer`): the node under it, the cursor and the gesture that is going on. View state.
     #[serde(default)]
     pub pointer: PointerState,
+    /// Who is signed in, the agents a person lets in and the approvals that wait for them (`Action::Access`).
+    #[serde(default)]
+    pub access: AccessState,
 }
 
 /// The tool that decides what a press on the canvas does.

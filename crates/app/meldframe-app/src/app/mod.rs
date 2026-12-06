@@ -1,5 +1,6 @@
 //! The state machine of the app layer: the [`App`] that owns the state and the replica, and the actions it handles.
 
+mod access;
 mod activity;
 mod assets;
 mod camera;

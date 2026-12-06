@@ -37,6 +37,9 @@ impl App {
         if !self.replica.on_reject(&key) {
             return false;
         }
+        if code == "approval_required" {
+            fx.extend(self.access(meldframe_app_model::AccessOp::ApprovalRequired {}));
+        }
         self.events.push(Event::OpRejected {
             key,
             code: text::code(&code),
