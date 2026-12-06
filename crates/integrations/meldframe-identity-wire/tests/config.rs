@@ -53,6 +53,8 @@ fn nothing_set_is_no_sign_in() {
 #[test]
 fn the_whole_set_is_a_configuration_with_the_callback_the_provider_must_have_registered() {
     let config = read(&base()).unwrap().expect("a configuration");
+    // And it can be wired: the host asks before it opens a database.
+    meldframe_identity_wire::check(&config).expect("the configuration can be wired");
     assert_eq!(config.origin.as_str(), "https://meldframe.example");
     assert_eq!(
         config.oidc.redirect_uri(),
@@ -141,4 +143,20 @@ fn sign_up_is_closed_by_default_and_open_is_capped() {
     let err = read(&vars).unwrap_err();
     assert!(err.contains(SIGNUP), "{err}");
     assert!(!err.contains("everyone"), "{err}");
+}
+
+#[test]
+fn an_unacceptable_secret_names_the_variable_it_came_from() {
+    // From the file: the file's variable, and not the one that was never set.
+    let mut vars = without(CLIENT_SECRET);
+    vars.push((CLIENT_SECRET_FILE, "/run/secrets/web"));
+    let err = read_with_file(&vars, Ok("a secret with a \u{7} control")).unwrap_err();
+    assert!(err.contains(CLIENT_SECRET_FILE), "{err}");
+    assert!(!err.contains(&format!("{CLIENT_SECRET}:")), "{err}");
+    // From the variable: the variable.
+    let mut vars = without(CLIENT_SECRET);
+    vars.push((CLIENT_SECRET, "a secret with a \u{7} control"));
+    let err = read(&vars).unwrap_err();
+    assert!(err.contains(CLIENT_SECRET), "{err}");
+    assert!(!err.contains(CLIENT_SECRET_FILE), "{err}");
 }

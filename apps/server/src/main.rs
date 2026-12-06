@@ -16,17 +16,31 @@ fn main() {
         std::process::exit(code);
     }
     // Serve only when asked, and read secrets from the environment, never from argv. Postgres (and its
-    // migrations) is touched only when serving: DATABASE_URL set, else memory.
+    // migrations) is touched only when serving (DATABASE_URL set, else memory), and only after every refusal that the
+    // environment, the address and the profile can make: a host that is misconfigured stops with nothing changed.
     let listen = std::env::var("MELDFRAME_LISTEN").ok();
     // The limits an operator may set (docs/operations.md): a bad value stops the start, serving or not.
     let settings = Settings::from_env().unwrap_or_else(|e| fail(&e));
     // Who may come in (ADR-0022, slices 13a, 14 and 15b): the sign-in configuration and the development tokens are
-    // read before anything is opened, so a bad one fails before any side effect, serving or not.
+    // read before anything is opened, and `boot::plan` decides them below, still before the database.
     let sign_in = SignIn::from_env().unwrap_or_else(|e| fail(&e));
     let dev = dev::read().unwrap_or_else(|e| fail(&e));
     let trusted = trusted_proxies_from_env().unwrap_or_else(|e| fail(&e));
-    let backing = if listen.is_some() {
-        Backing::from_env_sized(settings.db_pool).unwrap_or_else(|e| fail(&e))
+    // What the server was asked to be, settled with nothing opened (no database, no socket). `settings` moves into the
+    // plan, so what the server needs of it is read first.
+    let live = (settings.live_config(), settings.live_max_streams);
+    let db_pool = settings.db_pool;
+    let plan = listen.as_deref().map(|listen| {
+        let env = boot::Env {
+            settings,
+            sign_in,
+            dev,
+            trusted,
+        };
+        boot::plan(listen, env).unwrap_or_else(|e| fail(&e))
+    });
+    let backing = if plan.is_some() {
+        Backing::from_env_sized(db_pool).unwrap_or_else(|e| fail(&e))
     } else {
         Backing::memory()
     };
@@ -34,7 +48,7 @@ fn main() {
     let closer = backing.clone();
     // `with_live` resets the touch hints, so it comes first.
     let server = Server::assemble_in(Vec::new(), backing)
-        .with_live(settings.live_config(), settings.live_max_streams)
+        .with_live(live.0, live.1)
         .with_touch_hints(TOUCH_WINDOW_MS);
     for module in server.registry().module_names() {
         println!("module {module}");
@@ -42,14 +56,8 @@ fn main() {
     for tool in server.registry().agent_tools() {
         println!("tool {} ({})", tool.name, tool.tier.as_str());
     }
-    if let Some(listen) = listen {
-        let env = boot::Env {
-            settings,
-            sign_in,
-            dev,
-            trusted,
-        };
-        match boot::serve(&listen, server, &closer, env) {
+    if let Some(plan) = plan {
+        match boot::serve(plan, server, &closer) {
             Err(e) => fail(&e),
             // Stopped by a signal. The process ends here, with the pool closed first and nothing dropped by hand: a
             // connection that was not given up in time must not make a destructor run inside the runtime.

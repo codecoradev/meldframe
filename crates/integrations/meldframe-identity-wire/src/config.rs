@@ -89,6 +89,10 @@ impl Config {
         let oidc = Settings::new(&issuer, &client_id, &secret, &redirect).map_err(|e| match e {
             SettingsError::Issuer | SettingsError::Https => format!("{OIDC_ISSUER}: {e}"),
             SettingsError::ClientId => format!("{CLIENT_ID}: {e}"),
+            // The variable the operator has to fix is the one the secret came from.
+            SettingsError::Secret if get(CLIENT_SECRET_FILE).is_some() => {
+                format!("{CLIENT_SECRET_FILE}: the secret in the file is not acceptable: {e}")
+            }
             SettingsError::Secret => format!("{CLIENT_SECRET}: {e}"),
             _ => format!("{PUBLIC_ORIGIN}: {e}"),
         })?;

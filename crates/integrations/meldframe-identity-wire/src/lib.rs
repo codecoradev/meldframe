@@ -20,4 +20,4 @@ mod wire;
 
 pub use config::{CLIENT_ID, CLIENT_SECRET, CLIENT_SECRET_FILE, Config, OPEN_SIGNUP_CAP, SIGNUP};
 pub use proxies::{TRUSTED_PROXIES, trusted_proxies, trusted_proxies_from_env};
-pub use wire::{Options, WireError, Wired, wire, wire_memory, wire_postgres};
+pub use wire::{Options, WireError, Wired, check, wire, wire_memory, wire_postgres};

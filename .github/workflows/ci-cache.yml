@@ -65,9 +65,9 @@ jobs:
       - name: Web install
         run: npm ci --prefix apps/web
       - name: Lint (builds every crate and test for clippy)
-        run: cargo clippy --workspace --all-targets --features meldframe-server/dev-tokens -- -D warnings
+        run: cargo clippy --workspace --all-targets --features meldframe-server/dev -- -D warnings
       - name: Tests (builds every test binary, runs none)
-        run: cargo test --workspace --no-run --features meldframe-server/dev-tokens
+        run: cargo test --workspace --no-run --features meldframe-server/dev
       - name: Stop kache (so the store can be saved)
         if: always()
         run: command -v kache >/dev/null && kache daemon stop || true
@@ -83,9 +83,9 @@ jobs:
           toolchain: stable
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - name: Build the Postgres tests
-        run: cargo test --no-run -p meldframe-server --features meldframe-server/dev-tokens
+        run: cargo test --no-run -p meldframe-server --features meldframe-server/dev
       - name: Build the server binary
-        run: cargo build -p meldframe-server --features meldframe-server/dev-tokens
+        run: cargo build -p meldframe-server --features meldframe-server/dev
 
   oracle:
     name: oracle (cache)

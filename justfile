@@ -18,7 +18,7 @@ dev:
 # Start the server against an already running dev database (reads .env; no seed, no token handling). Needs
 # MELDFRAME_DEV_TOKENS; set MELDFRAME_REVIEWERS (actors, comma separated) to make those tokens people, who may review a batch.
 dev-server:
-    @set -a; [ -f .env ] && . ./.env; set +a; cargo run -p meldframe-server --features dev-tokens
+    @set -a; [ -f .env ] && . ./.env; set +a; cargo run -p meldframe-server --features dev
 
 # The web client (Vite) against the dev server of `just dev`, through the guarded dev proxy: the token
 # is read from the git-ignored .dev-token and added by the proxy, never sent to the browser.
@@ -48,7 +48,7 @@ dev-smoke:
 
 # Run the test suite (Rust and web parts)
 test:
-    @if [ -f Cargo.toml ]; then cargo test --workspace --features meldframe-server/dev-tokens; else echo "test (rust): the workspace arrives in E1.x"; fi
+    @if [ -f Cargo.toml ]; then cargo test --workspace --features meldframe-server/dev; else echo "test (rust): the workspace arrives in E1.x"; fi
     @if [ -f apps/web/package.json ]; then cd apps/web && ({ [ -f node_modules/.package-lock.json ] && [ ! package-lock.json -nt node_modules/.package-lock.json ]; } || npm ci) && npm test; else echo "test (web): no web client"; fi
 
 # The core crates' tests under WASM on Node (needs wasm-bindgen-test-runner; see AGENTS.md)
@@ -80,25 +80,25 @@ web-rune-proxy-test:
 # Open the Rune web app with `?live=1` in Chromium against a development server of this revision started in memory, and assert the load, Connected, an op of the page in the server's log and a second page that sees it (needs Playwright on NODE_PATH, a build and `cargo build -p meldframe-server`, see AGENTS.md)
 web-rune-live-smoke:
     @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
-    cargo build -p meldframe-server --features dev-tokens
+    cargo build -p meldframe-server --features dev
     node frontends/rune/apps/web-rune/scripts/smoke-live.mjs
 
 # The editor root of the Rune web app against the real server (E8.4.2, E8.4.5): the Layers panel, an edit through the controls, a second page, the reconnect banner, the empty state and the error page; about a minute (same needs as web-rune-live-smoke)
 web-rune-live-editor:
     @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
-    cargo build -p meldframe-server --features dev-tokens
+    cargo build -p meldframe-server --features dev
     node frontends/rune/apps/web-rune/scripts/smoke-live-editor.mjs
 
 # The reconnect proof of the Rune web app (E8.4.2): the cursor of the socket, a server that stays down, an op in flight when it dies, no token in the page; takes about two minutes (same needs as web-rune-live-smoke)
 web-rune-live-e2e:
     @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
-    cargo build -p meldframe-server --features dev-tokens
+    cargo build -p meldframe-server --features dev
     node frontends/rune/apps/web-rune/scripts/live-e2e.mjs
 
 # Paste and drop of files on the live Rune page against the real server (E8.4.2): the upload, the fill, the limit of 10 MiB and what the page claims (same needs as web-rune-live-smoke)
 web-rune-intake-e2e:
     @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
-    cargo build -p meldframe-server --features dev-tokens
+    cargo build -p meldframe-server --features dev
     node frontends/rune/apps/web-rune/scripts/intake-e2e.mjs
 
 # The browser I/O of the Rune web app in Chromium (E8.4.2): a Blob download, the clipboard from a click, what is refused (needs Playwright on NODE_PATH and a build, no server)
@@ -166,8 +166,8 @@ check:
     sh scripts/ci/selftest.sh
     sh scripts/ci/principal-mint.sh
     cargo fmt --all --check
-    cargo clippy --workspace --all-targets --features meldframe-server/dev-tokens -- -D warnings
-    cargo test --workspace --features meldframe-server/dev-tokens
+    cargo clippy --workspace --all-targets --features meldframe-server/dev -- -D warnings
+    cargo test --workspace --features meldframe-server/dev
     for c in deps-check mm-check toolkit-swap build-matrix portable-check size-check ui-literals; do cargo xtask $c || exit 1; done
     bash tools/check-protocol.sh
     bash tools/check-wasm.sh

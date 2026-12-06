@@ -174,7 +174,7 @@ jobs:
           key: kache-checks-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
           restore-keys: kache-checks-
       - name: Lint
-        run: cargo clippy --workspace --all-targets --features meldframe-server/dev-tokens -- -D warnings
+        run: cargo clippy --workspace --all-targets --features meldframe-server/dev -- -D warnings
       # The daemon's control socket sits in the store and makes the cache save (tar) fail; stopping it removes it.
       - name: Stop kache (so the store can be saved)
         if: always()
@@ -213,7 +213,7 @@ jobs:
       - name: Protocol drift (generated TypeScript matches the committed files)
         run: bash tools/check-protocol.sh
       - name: Tests
-        run: cargo test --workspace --features meldframe-server/dev-tokens
+        run: cargo test --workspace --features meldframe-server/dev
       # The daemon's control socket sits in the store and makes the cache save (tar) fail; stopping it removes it.
       - name: Stop kache (so the store can be saved)
         if: always()

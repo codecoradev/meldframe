@@ -12,7 +12,11 @@ kind = "bin"
 [features]
 # Each feature module is compiled in only when its cargo feature is on; leaving one out removes its
 # tools from the registry (ADR-0007). The example module is the first.
-default = ["example", "release"]
+# The default is a release: a plain `cargo build --release` ships neither the placeholder tool nor development tokens.
+default = ["release"]
+# What a developer turns on: the placeholder tool and the development tokens. The recipes (`just dev`, `just test`,
+# `scripts/dev.sh`) and CI pass it: `--features dev`, or `--features meldframe-server/dev` from the workspace root.
+dev = ["dev-tokens", "example"]
 # Everything a release build has: the feature modules that are for users, and none of the development aids (`example`,
 # `dev-tokens`). CI builds with `--no-default-features --features release` and checks what the binary does not hold
 # (`scripts/ci/release-binary.sh`, ADR-0022, slice 13a).
@@ -440,6 +444,10 @@ name = "start_env"
 required-features = ["dev-tokens"]
 
 [[test]]
+name = "start_order"
+required-features = ["dev-tokens"]
+
+[[test]]
 name = "shutdown_process"
 required-features = ["dev-tokens"]
 
@@ -447,6 +455,11 @@ required-features = ["dev-tokens"]
 # serves, but not `dev-tokens`: it signs in; one case of it needs a development token and is built only with the feature.
 [[test]]
 name = "boot_oidc"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+# Every way a session or a grant ends closes the sockets it opened, through the real binary.
+[[test]]
+name = "boot_sockets"
 required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
 
 # The same on Postgres, with a restart of the server in the middle (skips without `DATABASE_URL`).

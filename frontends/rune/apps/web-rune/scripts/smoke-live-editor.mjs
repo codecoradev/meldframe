@@ -18,7 +18,7 @@
 //    seconds, where the page's own retry is seconds away.
 // What each timing check rules out was shown by a mutant of this script: with the click taken out, the check fails (see AGENTS.md).
 //
-//   bash apps/web-rune/build.sh && cargo build -p meldframe-server --features dev-tokens && node apps/web-rune/scripts/smoke-live-editor.mjs [--dir DIR]
+//   bash apps/web-rune/build.sh && cargo build -p meldframe-server --features dev && node apps/web-rune/scripts/smoke-live-editor.mjs [--dir DIR]
 //
 // Playwright is found through NODE_PATH. The server binary is the main workspace's (`target/debug/meldframe-server`, or
 // `MELDFRAME_SERVER_BIN`). It starts the server in memory on a free port with a token made for this run: `just dev` is not touched. It

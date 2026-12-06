@@ -29,7 +29,9 @@ pub async fn up(extra: &[(&str, &str)], dev: bool) -> Up {
     let port = free_port();
     let origin = format!("http://127.0.0.1:{port}");
     let settings = FakeSettings::new(vec![
-        Client::confidential(WEB, SECRET).redirect(&format!("{origin}/v1/auth/callback")),
+        Client::confidential(WEB, SECRET)
+            .redirect(&format!("{origin}/v1/auth/callback"))
+            .backchannel_logout(&format!("{origin}/v1/auth/backchannel-logout")),
         Client::public(AGENT).redirect("http://127.0.0.1:33418/callback"),
     ]);
     let idp = FakeIdp::start(settings).await.expect("the fake starts");

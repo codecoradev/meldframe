@@ -1,7 +1,8 @@
 //! Start: the credentials, the state, the router, and the listener that runs until a signal. `main.rs` reads the
-//! environment, this opens the sockets.
+//! environment, [`plan`] makes every refusal the environment can make (before a database is connected), this opens the
+//! sockets.
 
-use crate::access::{self, Access};
+use crate::access::{self, Access, Decided};
 use crate::dev::Dev;
 use crate::routes::{self, Parts, Policies, Stores};
 use meldframe_http::{CappedListener, Config, Shutdown, serve_with_shutdown};
@@ -22,13 +23,21 @@ pub(crate) struct Env {
     pub(crate) trusted: Vec<std::net::IpAddr>,
 }
 
-/// Serves on `listen` until a signal, and says how many connections were left open when it stopped.
-pub(crate) fn serve(
-    listen: &str,
-    server: Server,
-    backing: &Backing,
-    env: Env,
-) -> Result<usize, Box<dyn std::error::Error>> {
+/// What start decided before it opened anything: the address, the credentials and the assets directory.
+pub(crate) struct Plan {
+    pub(crate) settings: Settings,
+    addr: SocketAddr,
+    decided: Decided,
+    trusted: Vec<std::net::IpAddr>,
+    #[cfg(feature = "assets")]
+    disk: crate::assets_dir::Disk,
+}
+
+/// Every refusal that the environment, the address and the profile can make: the address does not parse, a release
+/// profile has development tokens, a public address would carry them in the clear, no way to sign in, a configuration
+/// the assembly refuses, an assets directory a release build does not have. None of them has touched a database, which
+/// is the point: `main` calls this before it connects and migrates, so a misconfigured host stops with nothing changed.
+pub(crate) fn plan(listen: &str, env: Env) -> Result<Plan, Box<dyn std::error::Error>> {
     let addr: SocketAddr = listen.parse()?;
     let Env {
         settings,
@@ -38,17 +47,42 @@ pub(crate) fn serve(
     } = env;
     // A release build keeps the assets under an explicit directory and refuses development tokens.
     let release = !cfg!(debug_assertions);
-    // The assets count against the storage limit of their workspace, in the gate and in the upload route.
+    let decided = access::decide(sign_in, &dev, addr, release)?;
+    // The directory is checked now, so a bad one is an error at start and not a 503 on the first upload.
     #[cfg(feature = "assets")]
     let disk = crate::assets_dir::Disk::open(release)?;
+    Ok(Plan {
+        settings,
+        addr,
+        decided,
+        trusted,
+        #[cfg(feature = "assets")]
+        disk,
+    })
+}
+
+/// Serves on the address of `plan` until a signal, and says how many connections were left open when it stopped.
+pub(crate) fn serve(
+    plan: Plan,
+    server: Server,
+    backing: &Backing,
+) -> Result<usize, Box<dyn std::error::Error>> {
+    let Plan {
+        settings,
+        addr,
+        decided,
+        trusted,
+        #[cfg(feature = "assets")]
+        disk,
+    } = plan;
+    // The assets count against the storage limit of their workspace, in the gate and in the upload route.
     #[cfg(feature = "assets")]
     let server = disk.charge(server);
     let policies = Policies::of(server.registry());
     // `shared` outlives `block_on`: the last reference to a PgStore runtime must not drop inside one.
     let shared = Arc::new(SharedServer::new(server));
     // A grant that ends denies the approvals of its agent, which the shared server holds.
-    let Access { auth, wired } =
-        access::assemble(sign_in, &dev, addr, release, backing, shared.clone())?;
+    let Access { auth, wired } = access::assemble(decided, backing, shared.clone())?;
     // Set by the first signal: the accept loop stops and every WebSocket is told to go away (code 1001).
     let shutdown = Shutdown::new();
     let config = Config {

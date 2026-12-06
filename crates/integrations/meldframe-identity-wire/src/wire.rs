@@ -5,7 +5,7 @@ use crate::audit;
 use crate::chain::Chain;
 use crate::config::Config;
 use axum::Router;
-use meldframe_auth::{Authenticator, LiveGrants, PublicOrigin, RevocationBus};
+use meldframe_auth::{Authenticator, LiveGrants, PublicOrigin, RevocationBus, WallClock};
 use meldframe_http::Shared;
 use meldframe_http_agents::{BearerResolver, Entropy, Protected};
 use meldframe_http_approvals::Approver;
@@ -103,6 +103,21 @@ impl Wired {
     }
 }
 
+/// Keeps the handle of a task that is meant to run as long as the process: if it ends (it only can by a panic, the
+/// runtime's shutdown aside) the operator reads one line. The task is not restarted: a janitor or a worker that panicked
+/// would panic again on the same row, and a loop of restarts hides it.
+fn watch(name: &'static str, handle: tokio::task::JoinHandle<()>) {
+    tokio::spawn(async move {
+        match handle.await {
+            Err(e) if e.is_panic() => {
+                eprintln!("meldframe-identity-wire: {name} panicked and has stopped");
+            }
+            Err(_) => {}
+            Ok(()) => eprintln!("meldframe-identity-wire: {name} ended"),
+        }
+    });
+}
+
 fn entropy() -> Entropy {
     Arc::new(|| {
         let mut bytes = [0u8; ID_ENTROPY];
@@ -110,6 +125,55 @@ fn entropy() -> Entropy {
         getrandom::fill(&mut bytes).expect("the operating system gives random bytes");
         bytes
     })
+}
+
+/// The routes that need only the configuration, the store and the log: built once by [`wire`] and, over a store of
+/// nothing, by [`check`], so the one function says what a configuration can and cannot make.
+struct Pages<S> {
+    client: OidcClient,
+    routes: SignInRoutes<S>,
+    signout: SignOutRoutes<S>,
+    wall: WallClock,
+}
+
+fn pages<S>(
+    config: &Config,
+    bus: Arc<RevocationBus>,
+    store: Arc<Mutex<S>>,
+    log: Arc<dyn AuthLog>,
+) -> Result<Pages<S>, WireError>
+where
+    S: IdentityStore + Send + Sync + 'static,
+{
+    let client = OidcClient::new(config.oidc.clone(), Arc::new(SystemClock))
+        .map_err(|e| wire_error("the OIDC client", e))?;
+    let mut signin = SignInConfig::new(config.origin.clone(), config.signup);
+    signin.bus = Some(bus);
+    let wall = signin.wall_clock.clone();
+    let routes = SignInRoutes::new(signin, client.clone(), store, log)
+        .map_err(|e| wire_error("the sign-in routes", e))?;
+    let signout = SignOutRoutes::new(&routes, SignOutConfig::default())
+        .map_err(|e| wire_error("the sign-out routes", e))?;
+    Ok(Pages {
+        client,
+        routes,
+        signout,
+        wall,
+    })
+}
+
+/// Whether `config` can be wired, without touching a database: the client and the routes are built over a store of
+/// nothing and dropped. The host calls it before it opens its own store, so a configuration that [`wire`] would refuse
+/// is refused before anything is connected or migrated.
+pub fn check(config: &Config) -> Result<(), WireError> {
+    let store = Arc::new(Mutex::new(MemoryIdentity::new()));
+    pages(
+        config,
+        Arc::new(RevocationBus::new()),
+        store,
+        Arc::new(MemoryLog::new()),
+    )
+    .map(drop)
 }
 
 /// The assembly over a store of people in memory (a server with no database: people, sessions and grants go with the
@@ -157,16 +221,12 @@ where
     // person, close the sockets through the one bus the server's sockets read.
     let bus = Arc::new(RevocationBus::new());
     let live = Arc::new(LiveGrants::new(bus.clone()));
-    let client = OidcClient::new(config.oidc.clone(), Arc::new(SystemClock))
-        .map_err(|e| wire_error("the OIDC client", e))?;
-
-    let mut signin = SignInConfig::new(config.origin.clone(), config.signup);
-    signin.bus = Some(bus.clone());
-    let wall = signin.wall_clock.clone();
-    let routes = SignInRoutes::new(signin, client.clone(), store.clone(), log.clone())
-        .map_err(|e| wire_error("the sign-in routes", e))?;
-    let signout = SignOutRoutes::new(&routes, SignOutConfig::default())
-        .map_err(|e| wire_error("the sign-out routes", e))?;
+    let Pages {
+        client,
+        routes,
+        signout,
+        wall,
+    } = pages(&config, bus.clone(), store.clone(), log.clone())?;
     let janitor = routes.janitor();
 
     let resolver = BearerResolver::new(
@@ -203,8 +263,8 @@ where
             .merge(meldframe_http_approvals::routes(shared, approver.clone()))
     });
     let start: Start = Box::new(move || {
-        tokio::spawn(janitor.clone().run());
-        worker.clone().spawn();
+        watch("the janitor", tokio::spawn(janitor.clone().run()));
+        watch("the revoke worker", worker.clone().spawn());
     });
     Ok(Wired {
         auth,

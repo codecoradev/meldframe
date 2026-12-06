@@ -39,4 +39,4 @@ echo "server on http://$MELDFRAME_LISTEN (database $SAFE_DB)"
 echo "health (no token): curl http://$MELDFRAME_LISTEN/v1/health"
 echo "tool call (token read from .dev-token, not from argv):"
 echo "  printf 'header = \"Authorization: Bearer %s\"\\n' \"\$(cat .dev-token)\" | curl --config - -d '{\"ops\":[]}' http://$MELDFRAME_LISTEN/v1/files/file_dev/tools/example_edit"
-exec cargo run -q -p meldframe-server --features dev-tokens
+exec cargo run -q -p meldframe-server --features dev

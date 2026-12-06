@@ -40,6 +40,16 @@ Only a build with the cargo feature `dev-tokens` reads `MELDFRAME_DEV_TOKENS`, `
 
 Why `agent` is the default: with `MELDFRAME_CLIENT_KINDS` unset every kind is served, so a token with no kind keeps working and nothing changes. `.dev-token` is one token that `just web` (the editor) and `tools/connect-claude.sh` (an agent) both use, so no kind is right for all of its users; leaving it an `agent` means that narrowing `MELDFRAME_CLIENT_KINDS` to `web,desktop` refuses it until the operator marks it (`<.dev-token>=web`) or gives the editor a token of its own. Gatehouse replaces this with the kind of the credential itself (a native OAuth client registration, a sign-in cookie, an agent grant); the registration for a native client does not exist yet.
 
+### Building and starting a release
+
+The default features of `apps/server` are the release set, so `cargo build --release -p meldframe-server` has every module a deployment serves and neither the placeholder tool `example_edit` nor development tokens. The recipe the CI job `release-binary` builds and checks (`scripts/ci/release-binary.sh`) is the exact one an operator uses: `cargo build --release --locked -p meldframe-server --no-default-features --features release`. A developer adds `--features dev` (the placeholder tool and the development tokens); a release never does.
+
+Every refusal that the environment, the address and the profile can make happens before the server opens its database (ADR-0022, slice 13a): an address that does not parse, no way to sign in, development tokens in a release profile or on a public address, a sign-in configuration that cannot be wired, a release build with no `MELDFRAME_ASSETS_DIR`. A host that is misconfigured stops with nothing connected and nothing migrated; only then does the server connect to Postgres, apply its migrations and serve. A release build needs `MELDFRAME_ASSETS_DIR` (an absolute path it can write to) and, unless it is meant to keep nothing, `DATABASE_URL`; without the sign-in variables below it does not start.
+
+### What the server serves
+
+The server serves the API, MCP and the two sockets, and no pages: it does not serve the editor's files yet (ADR-0022, slice 13c). A deployment puts the built editor behind a reverse proxy, and that proxy must set the headers the editor needs and the server does not: `Content-Security-Policy` (the policy of `meldframe_http_web::headers`, `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer` and, over https, `Strict-Transport-Security: max-age=31536000`, and it terminates TLS (the server has none). The page and the API must share one origin, which is `MELDFRAME_PUBLIC_ORIGIN`.
+
 ### Relationships the server checks
 
 - `MELDFRAME_MAX_CONNECTIONS_PER_CLIENT` above `MELDFRAME_MAX_CONNECTIONS` is refused at start: the per-client cap could never bind, so one of the two is a mistake. Equal is how a deployment turns the per-client cap off.

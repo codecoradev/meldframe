@@ -6,7 +6,7 @@ Run it against a release build on loopback, with the in-memory store, as the cli
 
 ```
 # the tokens need the feature, and a release profile refuses them, so keep the debug assertions on (speed is the same)
-CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=true cargo build --release -p meldframe-server --features dev-tokens
+CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=true cargo build --release -p meldframe-server --features dev
 cd tools/ws-load
 export BIN=../../target/release/meldframe-server   # or $CARGO_TARGET_DIR/release/meldframe-server
 ./server.sh start                                  # prints the pid; tokens go through the environment, never argv
