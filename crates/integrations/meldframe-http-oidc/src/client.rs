@@ -23,6 +23,9 @@ use std::sync::Arc;
 /// The scope of a web sign-in (ADR-0022: `openid profile`, no `offline_access`).
 const SIGN_IN_SCOPE: &[&str] = &["openid", "profile"];
 const DISCOVERY_PATH: &str = "/.well-known/openid-configuration";
+/// Where the grant revoke is, under the issuer's address. The discovery document does not name it, and the path is the fake
+/// provider's own invention that M2 S0 confirms against the real Gatehouse (ADR-0022, slice 16b).
+pub(crate) const REVOKE_PATH: &str = "/grants/revoke";
 const KEY_SET_TYPES: &[&str] = &["application/json", "application/jwk-set+json"];
 const JSON: &[&str] = &["application/json"];
 
@@ -61,10 +64,11 @@ impl fmt::Debug for SignedIn {
     }
 }
 
-struct Inner {
-    settings: Settings,
+pub(crate) struct Inner {
+    pub(crate) settings: Settings,
     discovery_target: Target,
-    fetcher: Fetcher,
+    pub(crate) revoke_target: Target,
+    pub(crate) fetcher: Fetcher,
     clock: Arc<dyn Clock>,
     discovery: Cache<Discovery>,
     keys: Cache<Jwks>,
@@ -72,7 +76,7 @@ struct Inner {
 
 /// The OIDC client of the server. Clone it to share it.
 #[derive(Clone)]
-pub struct OidcClient(Arc<Inner>);
+pub struct OidcClient(pub(crate) Arc<Inner>);
 
 impl fmt::Debug for OidcClient {
     /// The settings (whose secret is redacted) and nothing of what is cached.
@@ -89,9 +93,12 @@ impl OidcClient {
         let fetcher = Fetcher::new(&settings).ok_or(SettingsError::HttpClient)?;
         let discovery = format!("{}{DISCOVERY_PATH}", settings.issuer.trim_end_matches('/'));
         let discovery_target = Target::parse(&discovery).map_err(|_| SettingsError::Issuer)?;
+        let revoke = format!("{}{}", settings.issuer.trim_end_matches('/'), REVOKE_PATH);
+        let revoke_target = Target::parse(&revoke).map_err(|_| SettingsError::Issuer)?;
         Ok(OidcClient(Arc::new(Inner {
             settings,
             discovery_target,
+            revoke_target,
             fetcher,
             clock,
             discovery: Cache::new(),

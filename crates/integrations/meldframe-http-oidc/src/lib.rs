@@ -30,17 +30,20 @@ mod exchange;
 mod fetch;
 mod janitor;
 mod keys;
+mod revoke;
 mod settings;
 mod signin;
 mod signout;
 mod target;
+mod worker;
 
 pub use cache::{FIRST_RETRY_SECS, FRESH_SECS, REFETCH_SECS, STALE_SECS};
 pub use client::{OidcClient, SignedIn};
 pub use clock::{Clock, SystemClock};
 pub use discovery::{ClientAuth, Discovery};
 pub use error::{
-    Cause, DocumentProblem, Endpoint, ExchangeProblem, OidcError, Refusal, UNAVAILABLE,
+    Cause, DocumentProblem, Endpoint, ExchangeProblem, OidcError, Refusal, RevokeProblem,
+    UNAVAILABLE,
 };
 pub use exchange::MAX_CODE;
 pub use fetch::MAX_REPLY;
@@ -52,3 +55,4 @@ pub use signin::{
     LoginError, MEMORY_LOG_CAP, MemoryLog, OsEntropy, SESSION_PATH, SignInConfig, SignInRoutes,
 };
 pub use signout::{BACKCHANNEL_PATH, LOGOUT_PATH, SignOutConfig, SignOutRoutes};
+pub use worker::{DEFAULT_POLL, PASS_LIMIT, Pass, RevokeWorker};

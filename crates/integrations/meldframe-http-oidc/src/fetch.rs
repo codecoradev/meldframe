@@ -86,12 +86,39 @@ impl Fetcher {
         authorization: Option<String>,
         body: String,
     ) -> Result<Reply, Cause> {
+        self.post(
+            target,
+            "application/x-www-form-urlencoded",
+            authorization,
+            body,
+        )
+        .await
+    }
+
+    /// A JSON `POST`, authenticated like [`Fetcher::post_form`].
+    pub(crate) async fn post_json(
+        &self,
+        target: &Target,
+        authorization: Option<String>,
+        body: String,
+    ) -> Result<Reply, Cause> {
+        self.post(target, "application/json", authorization, body)
+            .await
+    }
+
+    async fn post(
+        &self,
+        target: &Target,
+        content_type: &str,
+        authorization: Option<String>,
+        body: String,
+    ) -> Result<Reply, Cause> {
         let mut request = self
             .client
             .post(target.as_str())
             .header(ACCEPT, "application/json")
             .header(ACCEPT_ENCODING, "identity")
-            .header(CONTENT_TYPE, "application/x-www-form-urlencoded");
+            .header(CONTENT_TYPE, content_type);
         if let Some(value) = authorization {
             // Marked sensitive so that no `Debug` of the request shows the secret.
             let mut value =

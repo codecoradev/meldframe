@@ -74,7 +74,7 @@ pub(crate) fn request(
 
 /// The `Authorization` header value of `client_secret_basic`: `Basic` and the base64 of `id:secret`, each of the two
 /// encoded as a form value first, so that a colon, a space or a percent sign in either is not read as a separator.
-fn basic(client_id: &str, secret: &Secret) -> String {
+pub(crate) fn basic(client_id: &str, secret: &Secret) -> String {
     let encoded = |value: &str| {
         let pair = serde_urlencoded::to_string([("v", value)]).expect("text is a form");
         pair["v=".len()..].to_owned()
