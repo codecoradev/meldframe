@@ -39,6 +39,9 @@ pub struct SignInConfig {
     /// Logins one client address may begin in the life of an attempt, 10 minutes (10): the cap on live attempts for
     /// an address, kept in memory so that no address is stored.
     pub attempts_per_address: u32,
+    /// Calls of `GET /v1/session` for one client address in a minute (120): a page asks once when it opens and again
+    /// when a socket closes, so the limit is for a loop and not for a person.
+    pub session_per_minute: u32,
     /// The time a whole callback may take (10 seconds).
     pub callback_timeout: Duration,
 }
@@ -60,6 +63,7 @@ impl SignInConfig {
             login_per_minute: 10,
             callback_per_minute: 20,
             attempts_per_address: 10,
+            session_per_minute: 120,
             callback_timeout: CALLBACK_TIMEOUT,
         }
     }
@@ -80,6 +84,7 @@ impl SignInConfig {
             self.login_per_minute,
             self.callback_per_minute,
             self.attempts_per_address,
+            self.session_per_minute,
         ];
         if rates.contains(&0) || self.callback_timeout.is_zero() {
             return Err(ConfigError::Limit);

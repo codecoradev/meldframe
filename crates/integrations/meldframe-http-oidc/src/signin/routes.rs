@@ -10,6 +10,7 @@ use super::limits::Window;
 use super::log::AuthLog;
 use super::login::login;
 use super::service::Service;
+use super::session::session;
 use crate::OidcClient;
 use axum::Router;
 use axum::body::Body;
@@ -24,6 +25,9 @@ use std::sync::{Arc, Mutex};
 
 /// The path of the login route.
 pub const LOGIN_PATH: &str = "/v1/auth/login";
+
+/// The path of the session route.
+pub const SESSION_PATH: &str = "/v1/session";
 
 const MINUTE_MS: u64 = 60_000;
 
@@ -58,6 +62,7 @@ impl<S: IdentityStore + Send + 'static> SignInRoutes<S> {
             login_window: window(config.login_per_minute, MINUTE_MS),
             callback_window: window(config.callback_per_minute, MINUTE_MS),
             attempt_window: window(config.attempts_per_address, config.attempt_life_ms()),
+            session_window: window(config.session_per_minute, MINUTE_MS),
             auth: Arc::new(auth),
             config,
             client,
@@ -79,7 +84,7 @@ impl<S: IdentityStore + Send + 'static> SignInRoutes<S> {
         self.service.config.limits
     }
 
-    /// The router: the login (`GET` and `POST`) and the callback (`GET`).
+    /// The router: the login (`GET` and `POST`), the callback (`GET`) and the session (`GET`).
     pub fn router(&self) -> Router {
         Router::new()
             .route(
@@ -90,6 +95,7 @@ impl<S: IdentityStore + Send + 'static> SignInRoutes<S> {
                 super::config::CALLBACK_PATH,
                 on(MethodFilter::GET, get_callback::<S>),
             )
+            .route(SESSION_PATH, on(MethodFilter::GET, get_session::<S>))
             .layer(map_response(no_store))
             .with_state(self.service.clone())
     }
@@ -114,6 +120,13 @@ async fn get_callback<S: IdentityStore + Send + 'static>(
     req: Request<Body>,
 ) -> Response {
     callback(s, req).await
+}
+
+async fn get_session<S: IdentityStore + Send + 'static>(
+    State(s): State<Arc<Service<S>>>,
+    req: Request<Body>,
+) -> Response {
+    session(s, req).await
 }
 
 /// `Cache-Control: no-store` on every answer that does not say something else.

@@ -395,3 +395,16 @@ table of transport codes: `origin_not_allowed` (403: the `POST` of the login did
 the 10 minutes of an attempt), `too_large` (413: these routes take no body; a `Content-Length` over 1 KiB, one that does
 not parse, two, or a `Transfer-Encoding` is refused before anything is read) and `method_not_allowed` (405 with `Allow`:
 a `HEAD`, which a link prefetch sends, never reaches either route).
+
+### Session (ADR-0022, slice 11b, part 2)
+
+`GET /v1/session` answers `200` with `{"workspace", "actor", "tiers"}` (`SessionInfo` of `meldframe-protocol`; `tiers` are
+`read`, `change` and `delete`, in that order, for the ones the session holds) for the session cookie of the request, and
+nothing else: an `Authorization` header is not read. It has no `Origin` rule (a `GET` that changes nothing) and no CORS
+header. The errors are the JSON error of the transport: `unauthenticated` (401: no session cookie, or one that is no
+session, ended, idle past 8 hours or past its absolute 24 hours; a cookie the server does not know is cleared with
+`Max-Age=0`, one it knows and refuses is cleared too), `unavailable` (503, retryable: the store cannot say whether the
+cookie is a session; the cookie is kept, so a good session survives an outage), `rate_limited` (429 with `Retry-After`: 120
+a minute for one client address; a refused call is not counted), `too_large` (413) and `method_not_allowed` (405 with
+`Allow: GET`: `HEAD` included). Every answer says `Cache-Control: no-store`.
+

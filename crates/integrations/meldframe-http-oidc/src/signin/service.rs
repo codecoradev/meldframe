@@ -36,6 +36,7 @@ pub(crate) struct Service<S> {
     pub login_window: Window,
     pub callback_window: Window,
     pub attempt_window: Window,
+    pub session_window: Window,
 }
 
 impl<S: IdentityStore + Send + 'static> Service<S> {

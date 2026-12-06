@@ -424,6 +424,7 @@ async fn the_routes_are_not_made_for_a_client_whose_redirect_is_not_their_callba
         (|c: &mut SignInConfig| c.login_per_minute = 0) as fn(&mut SignInConfig),
         |c| c.callback_per_minute = 0,
         |c| c.attempts_per_address = 0,
+        |c| c.session_per_minute = 0,
         |c| c.callback_timeout = std::time::Duration::ZERO,
     ] {
         assert_eq!(

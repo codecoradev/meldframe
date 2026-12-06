@@ -120,6 +120,7 @@ export type { ReviewState } from './ReviewState';
 export type { RightTab } from './RightTab';
 export type { Sections } from './Sections';
 export type { ServerMsg } from './ServerMsg';
+export type { SessionInfo } from './SessionInfo';
 export type { ShaderPreset } from './ShaderPreset';
 export type { Shadow } from './Shadow';
 export type { ShadowPart } from './ShadowPart';
