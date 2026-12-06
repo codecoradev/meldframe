@@ -109,6 +109,7 @@ Operations and trust
 | FR-2 | Files, pages, frames from presets (Desktop, Tablet, Mobile) | P0 | New (frames Proven) |
 | FR-3 | Single `Command` path for UI, WebSocket, MCP and undo, with one total order per file | P0 | Proven |
 | FR-4 | Auto layout: direction, gap, alignment, hug, fill, fixed; padding per side; margin; absolute children | P0 | Partly proven (no margin, per-side padding, absolute children) |
+| FR-4a | Grid layout: columns and rows of fixed, fill and hug tracks, a cell and spans for a child, exported as CSS grid (named FR-4a so as not to take a number that FR-31 onward may need) | P2, E3.6 (decision 56) | Not built: approved and started 6 Dec 2026, slice 0 (docs) only |
 | FR-5 | Paint: solid fill, gradient, opacity, no-fill, border, shadows, radius, image fill | P0 | Partly proven (no gradient, opacity, no-fill) |
 | FR-6 | Text: size, weight, alignment, wrapping, measured in a browser table | P0 | Proven |
 | FR-7 | Per-actor selective undo and redo under concurrency | P0 | Proven |

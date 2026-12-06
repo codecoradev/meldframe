@@ -51,7 +51,7 @@ Chromium, and any document that violates a rule in section 5.
 - The core's text measurements (width, height per wrap width) come from the same engine as the canvas (Pixi
   `CanvasTextMetrics` on the same font). The export never re-measures; it pins what the core measured (`line-height`,
   `min-width`).
-- The export contains the rects' consequences, not the rects: boxes are produced by CSS flex layout and must agree with the
+- The export contains the rects' consequences, not the rects: boxes are produced by CSS flex layout (or, for a grid frame, CSS grid layout) and must agree with the
   core by construction, not by absolute positioning of every node. This keeps the output editable by developers.
 
 ## 4. Supported subset
@@ -90,6 +90,12 @@ idiomatic; token-based classes arrive with decision 17.
 | `fill` bound to a colour variable | `background-color:var(--collection-name)` | `bg-[color:var(--..)]` | supported | direct, alias, alias across collections, under a gradient and under an image, with the default mode (f20) and a picked mode (f21: `data-mode-<collection>` on `<html>`); a binding that does not resolve paints the default fill and the export warns `unresolved_binding` |
 | `fill` on text | `color` (`#rrggbbaa` when the colour has an alpha below 1) | `text-[color:..]` | supported | the alpha is written; it is not probed on pixels |
 | `fill` + `fill2` on shader | `background:linear-gradient(135deg, ..)` | `bg-[linear-gradient(..)]` | unsupported | GPU shader has no CSS equivalent; exported as an approximation with a warning. Not part of the fidelity promise |
+| `layout` grid (proposed) | `display:grid` | `grid` | planned (model) | the frame's flow children are in cells; absolute children take none (`docs/grid-layout.md`, ADR-0028) |
+| `columns`, `rows`: fixed, fill, hug (proposed) | `120px`, `minmax(0,<w>fr)`, `max-content` in `grid-template-columns` and `grid-template-rows` | `grid-cols-[..]`, `grid-rows-[..]` | planned (model) | `minmax(0,..)` because a bare `fr` cannot shrink below min-content; `max-content` because `auto` is stretched in a wide frame; an empty `columns` is one fill column |
+| rows past `rows` (proposed) | `grid-auto-rows:max-content` | `auto-rows-max` | planned (model) | hug rows |
+| `cell` `{col,row,colSpan,rowSpan}` (proposed) | `grid-column`, `grid-row` | `col-[..]`, `row-[..]` | planned (model) | an auto-placed child is not written: CSS places it, and the core's cursor must equal the browser's, which the oracle's grid fuzz checks |
+| `align`, `justify` in a grid (proposed) | `align-items`, `justify-items`: `start`, `safe center`, `safe end` | `[..]` forms | planned (model) | where a child sits in its cell; `between` counts as `start`; a child larger than its cell starts at the cell's start edge on both axes |
+| a fill child in a grid (proposed) | `justify-self:stretch`, `align-self:stretch`, no size | `justify-self-stretch`, `self-stretch` | planned (model) | rule G6 (b) when its span holds a hug track |
 
 ### 4.2 Typography and decoration (model additions M3A, M3B)
 
@@ -116,7 +122,8 @@ idiomatic; token-based classes arrive with decision 17.
 | margin | in the model and the layout (E3.2: `marT`, `marR`, `marB`, `marL`); exported and checked on boxes (f16) | the spike capture turns margins into gap/padding; per-child margin only if round trip is required |
 | variables as CSS custom properties | exported (E3.3 and E4.1: `var(--collection-name)`; the `fill`, `radius` and `opacity` fields bind); supported, probed on pixels in f20 and f21: a bound fill (above), a bound radius as `calc(var(--..) * 1px)` and a bound opacity, in the default mode and a picked one | `var(--token)`; the oracle resolves variables in the browser, so geometry tests are unchanged |
 | per-corner radius, rotation, scale, skew | unsupported until proposed | rotation changes `getBoundingClientRect`; the oracle would compare untransformed layout boxes |
-| flex-wrap, CSS grid, min/max size, aspect ratio, space-around, baseline alignment, sticky/fixed | unsupported until proposed | each needs a core implementation and its own oracle fixtures first |
+| flex-wrap, min/max size, aspect ratio, space-around, baseline alignment, sticky/fixed | unsupported until proposed | each needs a core implementation and its own oracle fixtures first |
+| CSS grid: named areas, `subgrid`, `masonry`, `dense` and column auto-flow, `minmax` other than `minmax(0,<w>fr)`, `fit-content()`, `%` and `repeat(auto-fill)` tracks, free space between tracks | unsupported | outside the subset of `docs/grid-layout.md` section 3; the supported subset is the grid rows of section 4.1, which stay **planned (model)** until a fixture and an oracle run pass (E3.6, slice 4) |
 | letter-spacing, text decoration, italic, `lineHeight` field, `fontFamily`, text runs | unsupported until proposed | font metrics rules in section 6 would have to be extended |
 | inner shadows, per-side border, dashed border | unsupported | deferred in M3A |
 | text with CJK, long slash/URL tokens, tab characters | unsupported | Pixi and CSS choose different break points and tab widths (section 8.3, pattern 4); text in these scripts must not be promised |
@@ -134,9 +141,19 @@ idiomatic; token-based classes arrive with decision 17.
   geometry that CSS cannot (a flex item cannot be smaller than its padding; wrapped text at zero width breaks differently).
   Behaviour there is **unspecified**: the oracle does not gate it, the export should warn. Today 161 of 1065 nodes in
   overflow/degenerate fuzz documents still differ after rules G1 and G2.
+  For a grid frame (proposed, `docs/grid-layout.md` section 5.5): fixed tracks wider than the frame, and fill tracks that go to 0,
+  are **specified** (the core and CSS agree) and a fixture gates them; a child smaller than its own padding in a zero-width
+  track, a wrapped text at zero width, and a child that spans two or more hug tracks stay **unspecified** (the finding `span_over_hug`
+  names the last).
 - **G4 Pinning.** Text boxes are pinned by the core's measurements (`min-width`, `line-height`), never left to the browser.
 - **G5 Rounding.** No rounding in the export; both sides keep fractional px. The browser snaps layout to 1/64 px, which
   explains every non-zero delta seen (0.005 to 0.034 px, e.g. three fill siblings sharing 333.33 px).
+- **G6 Fill in a hug grid (proposed, awaiting the oracle: E3.6 slice 4).** (a) A fill column or row of a grid frame that hugs on that
+  axis is stored as it is, but laid out and exported as a hug track (`max-content`). (b) A child that is `fill` on an axis whose
+  span holds a hug track (or a track treated as hug by (a)) is laid out and exported as `fixed` on that axis, at its stored size.
+  Reason, as for G1: CSS resolves a stretch against the max-content of the track and the core against the stored size (measured on
+  24 Nov 2026, `docs/grid-layout.md` section 14). The rule is proposed in slice 0 and takes effect, with the grid rows of section 4.1
+  turned to supported, only when the oracle passes the grid fixtures and fuzz.
 
 ## 6. Font and text rules
 

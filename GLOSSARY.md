@@ -42,6 +42,18 @@ _Avoid_: Symbol, widget
 A duplicated frame kept beside the original so two takes can be compared.
 _Avoid_: Version, branch
 
+**Grid**:
+A frame whose children sit in the cells of its columns and rows. Planned, not built (E3.6, ADR-0028).
+_Avoid_: layout grid
+
+**Track**:
+One column or one row of a **Grid**, with a kind (fixed, fill or hug) and a size. Planned, not built.
+_Avoid_: strip
+
+**Cell**:
+The place of one child in a **Grid**: a column and a row, or none and then the next free place, and how many columns and rows it spans. Planned, not built. ("Slot" stays the word for the place a drop would put a node, as in `drop_slot`.)
+_Avoid_: grid area
+
 ### Design system
 
 **Variable**:
