@@ -50,10 +50,15 @@ pub fn variables() -> Variables {
 
 /// The state every window starts from: the file and the variables as loaded, a live connection and `select` selected.
 pub fn state(select: Vec<String>) -> State {
+    state_of(file(), select)
+}
+
+/// [`state`] over a file of the test's own.
+pub fn state_of(nodes: Vec<Node>, select: Vec<String>) -> State {
     let mut state = State::with_nodes(Vec::new(), false);
     state.act(Action::Reload {
         now_ms: 0,
-        nodes: file(),
+        nodes,
         variables: variables(),
         seq: 0,
         applied: Vec::new(),
@@ -75,6 +80,16 @@ pub const TALL: (f32, f32) = (1440.0, 2600.0);
 /// [`window`] tall enough for the Export section.
 pub fn window_tall(select: &[&str]) -> Rt {
     window_sized(select, false, TALL)
+}
+
+/// [`window`] over a file of the test's own.
+pub fn window_with(nodes: Vec<Node>, select: &[&str]) -> Rt {
+    let ids: Vec<String> = select.iter().map(|s| (*s).to_owned()).collect();
+    let mut rt = headless::runtime_of(Root::Editor, WINDOW, move || {
+        state_of(nodes.clone(), ids.clone())
+    });
+    settle(&mut rt);
+    rt
 }
 
 /// [`window`] on a Mac (Command is the primary modifier) or elsewhere (Control is).
