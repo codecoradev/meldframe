@@ -1226,7 +1226,9 @@ name = "meldframe-calls"
 version = "0.0.0"
 dependencies = [
  "meldframe-host",
+ "meldframe-identity",
  "meldframe-module",
+ "meldframe-principal",
 ]
 
 [[package]]

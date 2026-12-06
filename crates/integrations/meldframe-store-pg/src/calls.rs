@@ -1,6 +1,7 @@
-//! The call log in Postgres (E2.4): table `calls` of migration 0005. [`PgCallLog`] keeps the newest entries in memory
-//! for [`CallLog::recent`] and writes every entry to the table on the store's own runtime, so a call under the
-//! server's lock never waits for the database. A row holds names and codes only, as a [`CallEntry`] does.
+//! The call log in Postgres (E2.4): table `calls` of migration 0005, with the nullable `grant_id` of migration 0010
+//! (ADR-0022, slice 16a2). [`PgCallLog`] keeps the newest entries in memory for [`CallLog::recent`] and writes every
+//! entry to the table on the store's own runtime, so a call under the server's lock never waits for the database. A
+//! row holds names and codes only, as a [`CallEntry`] does; the grant id is the entry's, already checked for its shape.
 
 use super::{PgStore, db_err};
 use meldframe_calls::{CallEntry, CallLog, Decision, MemoryCallLog};
@@ -47,12 +48,13 @@ impl PgCallLog {
             while let Some(e) = rx.recv().await {
                 // A row that cannot be written is lost (and counted); the call it describes has already ended.
                 let written = sqlx::query(
-                    "insert into calls (at_ms, workspace_id, actor, tool, file, risk, decision, outcome) \
-                     values ($1, $2, $3, $4, $5, $6, $7, $8)",
+                    "insert into calls (at_ms, workspace_id, actor, grant_id, tool, file, risk, decision, outcome) \
+                     values ($1, $2, $3, $4, $5, $6, $7, $8, $9)",
                 )
                 .bind(i64::try_from(e.at).unwrap_or(i64::MAX))
                 .bind(&e.workspace)
                 .bind(&e.actor)
+                .bind(&e.grant_id)
                 .bind(&e.tool)
                 .bind(&e.file)
                 .bind(e.risk.map(RiskTier::as_str))
@@ -109,7 +111,7 @@ impl PgCallLog {
             .rt
             .block_on(
                 sqlx::query(
-                    "select at_ms, workspace_id, actor, tool, file, risk, decision, outcome from calls \
+                    "select at_ms, workspace_id, actor, grant_id, tool, file, risk, decision, outcome from calls \
                      where workspace_id = $1 order by id desc limit $2",
                 )
                 .bind(workspace)
@@ -123,6 +125,7 @@ impl PgCallLog {
                 at: u64::try_from(r.get::<i64, _>("at_ms")).unwrap_or(0),
                 workspace: r.get("workspace_id"),
                 actor: r.get("actor"),
+                grant_id: r.get("grant_id"),
                 tool: r.get("tool"),
                 file: r.get("file"),
                 risk: r.get::<Option<String>, _>("risk").as_deref().and_then(tier),

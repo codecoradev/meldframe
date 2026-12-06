@@ -222,6 +222,38 @@ async fn a_revoke_is_effective_on_the_next_call_of_the_same_token() {
 }
 
 #[tokio::test]
+async fn an_agents_call_is_logged_with_its_grant_and_a_revoked_grants_call_is_not_a_call() {
+    // ADR-0022, slice 16a2: the call log joins to the grant by the id the actor carries.
+    let u = up(TierMode::Off).await;
+    let token = u.token();
+    let _ = u.initialize(&token).await;
+    let grant = u.grant();
+    u.approve(&grant.id, TierCap::read_only());
+    let c = connect(&u.h, &token).await;
+    let tree = call(&c, "get_tree", json!({"file": "f"})).await;
+    assert!(!tree.is_error, "{}", tree.body);
+
+    let logged = u.h.spy.server.calls(50);
+    let mine: Vec<_> = logged.iter().filter(|e| e.tool == "get_tree").collect();
+    assert_eq!(mine.len(), 1, "{logged:?}");
+    assert_eq!(mine[0].grant_id.as_deref(), Some(grant.id.as_str()));
+    assert_eq!(mine[0].actor, grant.actor());
+    assert_eq!(mine[0].workspace, u.person.workspace.as_str());
+
+    // The person revokes: the next call is refused by the authenticator before there is a principal, so it is a
+    // `grant_revoked` of the auth log and not a call of the call log.
+    let before = u.h.spy.server.calls(500).len();
+    u.store
+        .lock()
+        .unwrap()
+        .revoke_grant(&u.person.person.id, &grant.id, now_ms())
+        .unwrap();
+    let r = u.initialize(&token).await;
+    assert_eq!(r.json()["error"]["code"], "grant_revoked");
+    assert_eq!(u.h.spy.server.calls(500).len(), before, "no entry for it");
+}
+
+#[tokio::test]
 async fn a_person_is_not_an_agent_and_is_refused_on_mcp() {
     let u = up(TierMode::Off).await;
     let r = u.initialize(PERSON_TOKEN).await;

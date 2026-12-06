@@ -22,9 +22,12 @@ VERSION=$(grep -oE 'SCHEMA_VERSION: u32 = [0-9]+' crates/core/meldframe-protocol
 [ -n "$VERSION" ] || { echo "FAIL: cannot read SCHEMA_VERSION from the protocol crate" >&2; exit 1; }
 
 psql "$ADMIN_URL" -q -v ON_ERROR_STOP=1 -c "create database $DB"
-trap 'psql "$ADMIN_URL" -q -c "drop database if exists $DB" >/dev/null 2>&1 || true' EXIT
+# A second scratch database, for the check that rows written before a migration stay valid after it (section 7).
+DB_OLD="meldframe_migrate_old_$$"
+OLD_URL="${ADMIN_URL%/*}/$DB_OLD"
+trap 'psql "$ADMIN_URL" -q -c "drop database if exists $DB" -c "drop database if exists $DB_OLD" >/dev/null 2>&1 || true' EXIT
 
-echo "[1/6] migrations apply to an empty database"
+echo "[1/7] migrations apply to an empty database"
 shopt -s nullglob
 FILES=(migrations/*.sql)
 [ ${#FILES[@]} -gt 0 ] || { echo "FAIL: no migrations found" >&2; exit 1; }
@@ -33,7 +36,7 @@ for f in "${FILES[@]}"; do
   psql "$URL" -q -v ON_ERROR_STOP=1 -f "$f" >/dev/null
 done
 
-echo "[2/6] every stored file, op and snapshot carries a schema version"
+echo "[2/7] every stored file, op and snapshot carries a schema version"
 psql "$URL" -q -v ON_ERROR_STOP=1 -v v="$VERSION" <<'SQL'
 do $$
 declare t text;
@@ -71,7 +74,7 @@ begin
 end $$;
 SQL
 
-echo "[3/6] ops and calls are append-only; ops are idempotent per actor and file"
+echo "[3/7] ops and calls are append-only; ops are idempotent per actor and file"
 psql "$URL" -q -v ON_ERROR_STOP=1 <<'SQL'
 do $$
 begin
@@ -86,6 +89,44 @@ begin
       values (1, 'ws', 'a1', 'paint', 'f1', 'huge', 'allow', 'ok');
     raise exception 'an unknown risk was accepted';
   exception when check_violation then null; end;
+
+  -- ADR-0022, slice 16a2: `grant_id` is nullable (a person's call, a development token's, every row from before
+  -- 0010), has the shape of `agent_grants.id`, and is as append-only as the rest of the row.
+  if (select grant_id from calls where actor = 'a1') is not null then raise exception 'an old-style row has a grant id'; end if;
+  insert into calls (at_ms, workspace_id, actor, grant_id, tool, file, risk, decision, outcome)
+    values (2, 'ws', 'agent:gr_abcdefghijklmnopqrst', 'gr_abcdefghijklmnopqrst', 'paint', 'f1', 'change', 'allow', 'ok');
+  if (select count(*) from calls where grant_id = 'gr_abcdefghijklmnopqrst') <> 1 then raise exception 'a grant id was not stored'; end if;
+  -- The shape, as the identity migration has it: `gr_` and 20 characters of `a-z2-7`, nothing before, after or empty.
+  begin insert into calls (at_ms, workspace_id, actor, grant_id, tool, file, outcome)
+      values (3, 'ws', 'a', 'gr_short', 't', 'f', 'ok');
+    raise exception 'a short grant id was accepted';
+  exception when check_violation then null; end;
+  begin insert into calls (at_ms, workspace_id, actor, grant_id, tool, file, outcome)
+      values (3, 'ws', 'a', 'gr_ABCDEFGHIJKLMNOPQRST', 't', 'f', 'ok');
+    raise exception 'an upper-case grant id was accepted';
+  exception when check_violation then null; end;
+  begin insert into calls (at_ms, workspace_id, actor, grant_id, tool, file, outcome)
+      values (3, 'ws', 'a', 'gr_abcdefghijklmnopqrs1', 't', 'f', 'ok');
+    raise exception 'a grant id with a 1 was accepted';
+  exception when check_violation then null; end;
+  begin insert into calls (at_ms, workspace_id, actor, grant_id, tool, file, outcome)
+      values (3, 'ws', 'a', 'gr_abcdefghijklmnopqrst' || E'\n', 't', 'f', 'ok');
+    raise exception 'a grant id with a trailing newline was accepted';
+  exception when check_violation then null; end;
+  begin insert into calls (at_ms, workspace_id, actor, grant_id, tool, file, outcome)
+      values (3, 'ws', 'a', '', 't', 'f', 'ok');
+    raise exception 'an empty grant id was accepted';
+  exception when check_violation then null; end;
+  begin update calls set grant_id = null where grant_id is not null;
+    raise exception 'a grant id was erased from a call';
+  exception when others then
+    if sqlerrm not like 'calls are append-only%' then raise; end if;
+  end;
+  begin update calls set grant_id = 'gr_aaaaaaaaaaaaaaaaaaaa' where grant_id is null;
+    raise exception 'a grant id was put on an old call';
+  exception when others then
+    if sqlerrm not like 'calls are append-only%' then raise; end if;
+  end;
 end $$;
 SQL
 psql "$URL" -q -v ON_ERROR_STOP=1 <<'SQL'
@@ -120,7 +161,7 @@ begin
   if exists (select 1 from ops) or exists (select 1 from snapshots) then raise exception 'history outlived its file'; end if;
 end $$;
 SQL
-echo "[4/6] batch headers (ADR-0021): bounds of a row, what an update may change, and the cascade with the file"
+echo "[4/7] batch headers (ADR-0021): bounds of a row, what an update may change, and the cascade with the file"
 psql "$URL" -q -v ON_ERROR_STOP=1 -v v="$VERSION" <<'SQL'
 do $$
 begin
@@ -272,7 +313,7 @@ begin
   if exists (select 1 from batches) or exists (select 1 from batch_files) then raise exception 'headers outlived their file'; end if;
 end $$;
 SQL
-echo "[5/6] checkpoints (ADR-0023): the shape and bounds of a row, a row never changes, and the cascade with the file"
+echo "[5/7] checkpoints (ADR-0023): the shape and bounds of a row, a row never changes, and the cascade with the file"
 psql "$URL" -q -v ON_ERROR_STOP=1 <<'SQL'
 do $$
 begin
@@ -375,7 +416,7 @@ begin
   if exists (select 1 from checkpoints) or exists (select 1 from checkpoint_files) then raise exception 'checkpoints outlived their file'; end if;
 end $$;
 SQL
-echo "[6/6] identity (ADR-0022): one person for a subject, a session that ended and a grant that was revoked stay so, one live grant for a person and client, an auth event that is never edited, and the cascade with the person"
+echo "[6/7] identity (ADR-0022): one person for a subject, a session that ended and a grant that was revoked stay so, one live grant for a person and client, an auth event that is never edited, and the cascade with the person"
 psql "$URL" -q -v ON_ERROR_STOP=1 <<'SQL'
 create function pg_temp.mkgrant(gid text, cid text, st text) returns void as $$
   insert into agent_grants (id, person_id, workspace_id, client_id, client_hash, label, state, cap, created_ms)
@@ -631,9 +672,18 @@ begin
   delete from auth_events where kind = 'sign_out' and at_ms = now_ms - 91 * day_ms;
   if exists (select 1 from auth_events where at_ms = now_ms - 91 * day_ms) then raise exception 'an event of 91 days stayed'; end if;
 
+  -- ADR-0022, slice 16a2: a call of a grant joins to the grant by its id, and the call log, like the auth log, is not a
+  -- person's to take away: there is no foreign key, so the row stays when the grant goes with the person.
+  insert into calls (at_ms, workspace_id, actor, grant_id, tool, file, risk, decision, outcome)
+    values (1, 'ws_aaaaaaaaaaaaaaaaaaaa', 'agent:gr_cccccccccccccccccccc', 'gr_cccccccccccccccccccc', 'get_tree', 'f1', 'read', 'allow', 'ok');
+  if (select g.label from calls c join agent_grants g on g.id = c.grant_id where c.grant_id = 'gr_cccccccccccccccccccc') <> 'c' then
+    raise exception 'a call does not join to its grant';
+  end if;
+
   -- Deleting a person removes their workspace, memberships, sessions and grants with them, and the auth log, which holds
   -- ids and codes only, is not theirs to take away.
   delete from people where id = 'per_aaaaaaaaaaaaaaaaaaaa';
+  if not exists (select 1 from calls where grant_id = 'gr_cccccccccccccccccccc') then raise exception 'a call went with the grant it was made under'; end if;
   if exists (select 1 from memberships where person_id = 'per_aaaaaaaaaaaaaaaaaaaa')
      or exists (select 1 from workspaces where id = 'ws_aaaaaaaaaaaaaaaaaaaa')
      or exists (select 1 from sign_in_sessions where person_id = 'per_aaaaaaaaaaaaaaaaaaaa')
@@ -642,6 +692,31 @@ begin
   end if;
   if not exists (select 1 from workspaces where id = 'ws_bbbbbbbbbbbbbbbbbbbb') then raise exception 'another person lost their workspace'; end if;
   if not exists (select 1 from auth_events where person_id = 'per_aaaaaaaaaaaaaaaaaaaa') then raise exception 'the auth log lost a row with the person'; end if;
+end $$;
+SQL
+echo "[7/7] calls grant id (ADR-0022, slice 16a2): a call written before 0010 stays valid, reads as no grant, and is still append-only"
+psql "$ADMIN_URL" -q -v ON_ERROR_STOP=1 -c "create database $DB_OLD"
+for f in "${FILES[@]}"; do
+  case "$f" in migrations/0010_*) break ;; esac
+  psql "$OLD_URL" -q -v ON_ERROR_STOP=1 -f "$f" >/dev/null
+done
+psql "$OLD_URL" -q -v ON_ERROR_STOP=1 -c "
+  insert into calls (at_ms, workspace_id, actor, tool, file, risk, decision, outcome)
+    values (1, 'ws', 'agent:old', 'get_tree', 'f1', 'read', 'allow', 'ok')"
+psql "$OLD_URL" -q -v ON_ERROR_STOP=1 -f migrations/0010_calls_grant.sql >/dev/null
+psql "$OLD_URL" -q -v ON_ERROR_STOP=1 <<'SQL'
+do $$
+begin
+  if (select count(*) from calls where actor = 'agent:old' and grant_id is null) <> 1 then
+    raise exception 'a call from before 0010 did not stay, or has a grant id';
+  end if;
+  insert into calls (at_ms, workspace_id, actor, grant_id, tool, file, outcome)
+    values (2, 'ws', 'agent:gr_abcdefghijklmnopqrst', 'gr_abcdefghijklmnopqrst', 'get_tree', 'f1', 'ok');
+  begin update calls set grant_id = 'gr_abcdefghijklmnopqrst' where actor = 'agent:old';
+    raise exception 'a grant id was put on a call from before 0010';
+  exception when others then
+    if sqlerrm not like 'calls are append-only%' then raise; end if;
+  end;
 end $$;
 SQL
 echo "OK: migrations apply from an empty database and hold the schema contract"
