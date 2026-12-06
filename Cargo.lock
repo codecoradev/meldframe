@@ -1426,14 +1426,23 @@ dependencies = [
 name = "meldframe-http-oidc"
 version = "0.0.0"
 dependencies = [
+ "axum",
  "base64 0.22.1",
+ "getrandom 0.3.4",
+ "meldframe-auth",
  "meldframe-fake-idp",
+ "meldframe-http",
+ "meldframe-identity",
+ "meldframe-identity-pg",
  "meldframe-oidc",
+ "meldframe-principal",
+ "meldframe-store-pg",
  "meldframe-text",
  "reqwest",
  "serde_json",
  "serde_urlencoded",
  "tokio",
+ "tower",
 ]
 
 [[package]]

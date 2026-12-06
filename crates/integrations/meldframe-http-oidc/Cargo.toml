@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-http-oidc"
-description = "The OIDC client of the server (ADR-0022, slice 11a): the discovery document and the key set of the identity provider fetched with the limits of the ADR (loopback http only, no redirect, 5 seconds, 64 KiB, JSON only) and cached by its rules, the code exchange with PKCE and the client secret, the ID token verified by the rules of meldframe-oidc, and the mapping of every provider and network failure to the refusals of the app. No route, no cookie and no session: those are slice 11b."
+description = "The OIDC client of the server (ADR-0022, slice 11a): the discovery document and the key set of the identity provider fetched with the limits of the ADR (loopback http only, no redirect, 5 seconds, 64 KiB, JSON only) and cached by its rules, the code exchange with PKCE and the client secret, the ID token verified by the rules of meldframe-oidc, and the mapping of every provider and network failure to the refusals of the app. With slice 11b, the sign-in routes (login and callback), the cookies, the headers, the rate limits and the auth log."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -11,9 +11,18 @@ kind = "bin"
 
 [dependencies]
 meldframe-oidc = { path = "../../core/meldframe-oidc" }
+# The sign-in routes (slice 11b): the cookie and origin rules and the cookie authenticator, the identity seam and its
+# Postgres adapter (which holds the auth log), and the client address of a request.
+meldframe-auth = { path = "../../core/meldframe-auth" }
+meldframe-identity = { path = "../../core/meldframe-identity" }
+meldframe-identity-pg = { path = "../meldframe-identity-pg" }
+meldframe-http = { path = "../meldframe-http" }
 # The one set of control and hidden characters (rule MM4): the client secret holds none of the controls.
 meldframe-text = { path = "../../core/meldframe-text" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 base64 = "0.22"
+# The operating system's randomness for the state, nonce and verifier of a login, the session cookie and the ids.
+getrandom = "0.3"
 # The HTTP client. No default features: no TLS stack (ADR-0022 slice 10 and owner question 10 decide that), no system
 # proxy, no decompression, no cookie store, no HTTP/2 and no `json` helper (the strict reader of `meldframe-oidc` reads
 # every body). Already in the lock as a dependency of the tests of `apps/server`.
@@ -22,12 +31,18 @@ reqwest = { version = "0.13", default-features = false }
 # may turn `arbitrary_precision` or `unbounded_depth` on.
 serde_json = "1"
 serde_urlencoded = "0.7"
-tokio = { version = "1", features = ["sync", "time"] }
+tokio = { version = "1", features = ["sync", "time", "rt"] }
 
 [dev-dependencies]
 # The stand-in for the provider. A tool crate: only a dev-dependency may name it (`cargo xtask deps-check`).
 meldframe-fake-idp = { path = "../../core/meldframe-fake-idp" }
+# The kind of a principal, to show that a cookie makes a person.
+meldframe-principal = { path = "../../core/meldframe-principal" }
+# The Postgres cases (they skip without DATABASE_URL): a store on a schema of its own.
+meldframe-store-pg = { path = "../meldframe-store-pg" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "io-util", "sync"] }
+# The router is called in process, with the client address a connection would have added to the request.
+tower = { version = "0.5", features = ["util"] }
 
 [lints]
 workspace = true

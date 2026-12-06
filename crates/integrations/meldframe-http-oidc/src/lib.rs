@@ -29,6 +29,7 @@ mod exchange;
 mod fetch;
 mod keys;
 mod settings;
+mod signin;
 mod target;
 
 pub use cache::{FIRST_RETRY_SECS, FRESH_SECS, REFETCH_SECS, STALE_SECS};
@@ -42,3 +43,7 @@ pub use exchange::MAX_CODE;
 pub use fetch::MAX_REPLY;
 pub use keys::kid_hint;
 pub use settings::{MAX_SECRET, MAX_TIMEOUT, Secret, Settings, SettingsError};
+pub use signin::{
+    AuthLog, CALLBACK_PATH, CALLBACK_TIMEOUT, ConfigError, Entropy, EntropyError, LOGIN_PATH,
+    LoginError, MEMORY_LOG_CAP, MemoryLog, OsEntropy, SignInConfig, SignInRoutes,
+};

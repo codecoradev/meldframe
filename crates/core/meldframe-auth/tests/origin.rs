@@ -7,7 +7,8 @@
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
 use meldframe_auth::{
-    OriginError, PublicOrigin, SESSION_COOKIE, SESSION_COOKIE_PLAIN, origin_ok, origin_required,
+    LOGIN_COOKIE, LOGIN_COOKIE_PLAIN, OriginError, PublicOrigin, SESSION_COOKIE,
+    SESSION_COOKIE_PLAIN, origin_ok, origin_required,
 };
 
 const APP: &str = "https://app.example.com";
@@ -162,6 +163,19 @@ fn the_session_cookie_name_follows_the_scheme() {
     ] {
         assert_eq!(public(dev).session_cookie(), SESSION_COOKIE_PLAIN, "{dev}");
     }
+}
+
+/// The login cookie follows the same rule as the session cookie, and says whether it may be `Secure`.
+#[test]
+fn the_login_cookie_name_and_the_secure_flag_follow_the_scheme() {
+    assert_eq!(public(APP).login_cookie(), LOGIN_COOKIE);
+    assert!(public(APP).is_secure());
+    for dev in ["http://localhost:5173", "http://127.0.0.1:8080"] {
+        assert_eq!(public(dev).login_cookie(), LOGIN_COOKIE_PLAIN, "{dev}");
+        assert!(!public(dev).is_secure(), "{dev}");
+    }
+    assert_ne!(LOGIN_COOKIE, SESSION_COOKIE);
+    assert_ne!(LOGIN_COOKIE_PLAIN, SESSION_COOKIE_PLAIN);
 }
 
 #[test]

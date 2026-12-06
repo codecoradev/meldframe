@@ -6,7 +6,7 @@
 //! to the configured public origin, byte for byte, or, when the browser sent none, fetch metadata that says
 //! `same-origin`. Nothing here reads a header map, an environment or a clock: the caller hands over the values.
 
-use crate::cookie::{SESSION_COOKIE, SESSION_COOKIE_PLAIN};
+use crate::cookie::{LOGIN_COOKIE, LOGIN_COOKIE_PLAIN, SESSION_COOKIE, SESSION_COOKIE_PLAIN};
 use std::fmt;
 
 /// Why a text is not a public origin. It says what is wrong and never repeats the text, which may hold a secret
@@ -91,6 +91,22 @@ impl PublicOrigin {
         } else {
             SESSION_COOKIE_PLAIN
         }
+    }
+
+    /// The name of the login cookie of this origin, by the same rule: [`LOGIN_COOKIE`] where it is https,
+    /// [`LOGIN_COOKIE_PLAIN`] where it is plain http on loopback.
+    pub fn login_cookie(&self) -> &'static str {
+        if self.secure {
+            LOGIN_COOKIE
+        } else {
+            LOGIN_COOKIE_PLAIN
+        }
+    }
+
+    /// Whether the origin is https, so that a cookie it sets is `Secure` (a plain http origin is development on
+    /// loopback, where a `Secure` cookie would never come back).
+    pub fn is_secure(&self) -> bool {
+        self.secure
     }
 }
 
