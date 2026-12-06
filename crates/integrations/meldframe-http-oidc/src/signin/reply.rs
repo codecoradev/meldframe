@@ -165,3 +165,37 @@ pub(crate) fn too_large() -> Response {
         false,
     )
 }
+
+/// `200` with a JSON body.
+pub(crate) fn json(body: String) -> Response {
+    let mut response = Response::new(Body::from(body));
+    response.headers_mut().insert(
+        header::CONTENT_TYPE,
+        HeaderValue::from_static("application/json"),
+    );
+    plain(response)
+}
+
+/// `401`: the cookie of the request is no session. `clear` drops a cookie the browser sent that is not one.
+pub(crate) fn unauthenticated(clear: Option<HeaderValue>) -> Response {
+    let mut response = error(
+        StatusCode::UNAUTHORIZED,
+        "unauthenticated",
+        "there is no signed-in session; sign in",
+        false,
+    );
+    if let Some(cookie) = clear {
+        response.headers_mut().append(header::SET_COOKIE, cookie);
+    }
+    response
+}
+
+/// `503`: the store cannot say whether the session is one. The cookie is kept: a good session must survive an outage.
+pub(crate) fn unavailable() -> Response {
+    error(
+        StatusCode::SERVICE_UNAVAILABLE,
+        "unavailable",
+        "the server cannot answer now; try again in a moment",
+        true,
+    )
+}

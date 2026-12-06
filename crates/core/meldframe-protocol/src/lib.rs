@@ -13,6 +13,7 @@ mod enums;
 mod ids;
 mod node;
 mod patch;
+mod session;
 mod snapshot;
 mod variables;
 mod version;
@@ -27,6 +28,7 @@ pub use enums::{
 pub use ids::{ASSET_ID_LEN, MAX_ASSET_BYTES, is_asset_id, is_lower_hex, valid_id};
 pub use node::{DEFAULT_FILL, DEFAULT_OPACITY, DEFAULT_RADIUS, Node, Pad};
 pub use patch::NodePatch;
+pub use session::SessionInfo;
 pub use snapshot::{FileSnapshot, SnapshotNode};
 pub use variables::{Bind, Collection, Doc, Mode, Value, VarRef, VarType, Variable, Variables};
 pub use version::SCHEMA_VERSION;

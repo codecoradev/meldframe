@@ -12,11 +12,13 @@ kind = "bin"
 [dependencies]
 meldframe-oidc = { path = "../../core/meldframe-oidc" }
 # The sign-in routes (slice 11b): the cookie and origin rules and the cookie authenticator, the identity seam and its
-# Postgres adapter (which holds the auth log), and the client address of a request.
+# Postgres adapter (which holds the auth log), the client address of a request and the shape of the session answer.
 meldframe-auth = { path = "../../core/meldframe-auth" }
 meldframe-identity = { path = "../../core/meldframe-identity" }
 meldframe-identity-pg = { path = "../meldframe-identity-pg" }
 meldframe-http = { path = "../meldframe-http" }
+# The shape `GET /v1/session` answers (slice 11b, second part).
+meldframe-protocol = { path = "../../core/meldframe-protocol" }
 # The one set of control and hidden characters (rule MM4): the client secret holds none of the controls.
 meldframe-text = { path = "../../core/meldframe-text" }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }

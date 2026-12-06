@@ -45,5 +45,5 @@ pub use keys::kid_hint;
 pub use settings::{MAX_SECRET, MAX_TIMEOUT, Secret, Settings, SettingsError};
 pub use signin::{
     AuthLog, CALLBACK_PATH, CALLBACK_TIMEOUT, ConfigError, Entropy, EntropyError, LOGIN_PATH,
-    LoginError, MEMORY_LOG_CAP, MemoryLog, OsEntropy, SignInConfig, SignInRoutes,
+    LoginError, MEMORY_LOG_CAP, MemoryLog, OsEntropy, SESSION_PATH, SignInConfig, SignInRoutes,
 };

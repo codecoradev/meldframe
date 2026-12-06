@@ -7,6 +7,7 @@
 //!
 //! - `login`: `GET` and `POST /v1/auth/login` begin a login.
 //! - `callback`: `GET /v1/auth/callback` finishes it.
+//! - `session`: `GET /v1/session` says who the cookie is.
 //! - `query`, `cookies`, `reply`: the strict reading of a query, the two cookies and the answers.
 //! - `limits`, `entropy`, `log`: the rate windows, the injected randomness and the auth log seam.
 
@@ -21,9 +22,10 @@ mod query;
 mod reply;
 mod routes;
 mod service;
+mod session;
 
 pub use config::{CALLBACK_PATH, CALLBACK_TIMEOUT, ConfigError, SignInConfig};
 pub use entropy::{Entropy, EntropyError, OsEntropy};
 pub use log::{AuthLog, MEMORY_LOG_CAP, MemoryLog};
 pub use reply::LoginError;
-pub use routes::{LOGIN_PATH, SignInRoutes};
+pub use routes::{LOGIN_PATH, SESSION_PATH, SignInRoutes};

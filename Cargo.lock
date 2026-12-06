@@ -1460,6 +1460,7 @@ dependencies = [
  "meldframe-identity-pg",
  "meldframe-oidc",
  "meldframe-principal",
+ "meldframe-protocol",
  "meldframe-store-pg",
  "meldframe-text",
  "reqwest",
