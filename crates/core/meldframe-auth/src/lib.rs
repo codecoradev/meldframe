@@ -14,6 +14,7 @@ mod credential;
 mod dev;
 mod dev_persons;
 mod identity;
+mod live_grants;
 mod origin;
 mod seam;
 mod session;
@@ -31,6 +32,7 @@ pub use dev::{
 };
 pub use dev_persons::{DevPersons, MAX_PERSONS, PersonsError, VAR as DEV_PERSONS_VAR};
 pub use identity::{AuthError, Denial, Identity};
+pub use live_grants::{LiveGrants, MAX_LIVE_GRANTS, NotAdmitted};
 pub use origin::{OriginError, PublicOrigin, origin_ok, origin_required};
 pub use seam::{AuthFuture, Authenticator};
 pub use session::{LookupFuture, SessionLimits, SessionLookup, SessionRecord, SessionRef};

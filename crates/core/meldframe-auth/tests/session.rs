@@ -457,3 +457,23 @@ fn an_identity_carries_a_session_and_an_expiry_only_when_it_was_given_them() {
     assert_eq!(id.expires_at_ms(), Some(7));
     assert_eq!(id.principal().kind(), Kind::Agent);
 }
+
+/// A server has one bus for its sockets to read: an authenticator told to use it announces its revocations there, so the
+/// end of a sign-in session and the end of an agent's grant (`LiveGrants`) reach the same sockets.
+#[test]
+fn an_authenticator_on_a_shared_bus_announces_there_and_on_no_bus_of_its_own() {
+    let shared = Arc::new(RevocationBus::new());
+    let rows = Rows::with(SID, person("ws_1", "person:per_a", 0, 0));
+    let clock = Arc::new(AtomicU64::new(0));
+    let auth =
+        SessionAuthenticator::new(rows.clone(), Arc::new(move || clock.load(SeqCst)), LIMITS)
+            .on_bus(shared.clone());
+    let session = rows.name(SID);
+    let before = shared.epoch();
+    auth.revoke(&session);
+    assert_eq!(shared.since(before, &session), Revoked::Yes);
+    assert!(std::ptr::eq(
+        auth.revocations().unwrap(),
+        Arc::as_ptr(&shared)
+    ));
+}

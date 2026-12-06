@@ -101,6 +101,14 @@ impl<L: SessionLookup> SessionAuthenticator<L> {
         self.index.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
+    /// The same authenticator announcing revoked sessions on `bus` instead of a bus of its own: the one bus a server's
+    /// sockets read, which also carries the end of an agent's grant ([`crate::LiveGrants`]). Call it before the first
+    /// request.
+    pub fn on_bus(mut self, bus: Arc<RevocationBus>) -> Self {
+        self.bus = bus;
+        self
+    }
+
     /// End a session for every later check: it leaves the index and its name goes on the bus, which its open sockets
     /// read. The caller has ended it in the store first, because a session the store still vouches for would be
     /// found again by the next request. Both steps are taken under the lock of the index, so a request that is being

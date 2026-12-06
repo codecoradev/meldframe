@@ -91,15 +91,20 @@ pub async fn world() -> World {
 }
 
 pub async fn world_in(mode: TierMode) -> World {
-    build(mode, 3600).await
+    build(mode, 3600, None).await
+}
+
+/// A world whose resolver binds the sockets of an agent's tokens to their grants in `live` (slice 16a).
+pub async fn world_bound(live: Arc<meldframe_auth::LiveGrants>) -> World {
+    build(TierMode::Off, 3600, Some(live)).await
 }
 
 /// A world whose provider writes tokens that live `ttl` seconds.
 pub async fn world_ttl(ttl: u64) -> World {
-    build(TierMode::Off, ttl).await
+    build(TierMode::Off, ttl, None).await
 }
 
-async fn build(mode: TierMode, ttl: u64) -> World {
+async fn build(mode: TierMode, ttl: u64, live: Option<Arc<meldframe_auth::LiveGrants>>) -> World {
     let time = Time::at(NOW);
     let mut settings = FakeSettings::new(vec![
         Client::confidential("web", "a-secret-of-the-test-web-client")
@@ -146,8 +151,11 @@ async fn build(mode: TierMode, ttl: u64) -> World {
     let seen: Arc<Mutex<Vec<&'static str>>> = Arc::default();
     let log = seen.clone();
     let observer: Observer = Arc::new(move |code| log.lock().unwrap().push(code));
-    let resolver = BearerResolver::new(oidc, &protected, store.clone(), time.wall(), entropy)
+    let mut resolver = BearerResolver::new(oidc, &protected, store.clone(), time.wall(), entropy)
         .observed(observer);
+    if let Some(live) = live {
+        resolver = resolver.bound(live);
+    }
     World {
         time,
         idp,

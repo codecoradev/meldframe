@@ -107,6 +107,10 @@ meldframe-history = { path = "../../crates/core/meldframe-history" }
 meldframe-fake-idp = { path = "../../crates/core/meldframe-fake-idp" }
 meldframe-http-oidc = { path = "../../crates/integrations/meldframe-http-oidc" }
 meldframe-identity = { path = "../../crates/core/meldframe-identity" }
+# The grants routes' seam test (ADR-0022, slice 16a): the routes, and the cookie authenticator and the index of live grants
+# that the test puts behind one seam with the bearer resolver. The binary does not serve the routes yet.
+meldframe-http-grants = { path = "../../crates/integrations/meldframe-http-grants" }
+meldframe-auth = { path = "../../crates/core/meldframe-auth" }
 rmcp = { version = "3.10", default-features = false, features = ["client", "server", "transport-streamable-http-client-reqwest"] }
 reqwest = { version = "0.13", default-features = false, features = ["json"] }
 
@@ -359,6 +363,11 @@ required-features = ["mcp", "capture", "assets", "design-review", "export", "var
 
 # ADR-0022, slice 15b: `/mcp` as an OAuth protected resource. These use the world of slice 15a (every tool), so they
 # need every feature; the env test runs the real binary and needs only `mcp`.
+# ADR-0022, slice 16a: the grants routes and the sockets of a revoked grant, over the real server.
+[[test]]
+name = "grants_seam"
+required-features = ["example"]
+
 [[test]]
 name = "agent_metadata_routes"
 required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]

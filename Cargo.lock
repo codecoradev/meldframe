@@ -1423,6 +1423,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "meldframe-http-grants"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "http-body-util",
+ "meldframe-auth",
+ "meldframe-batch",
+ "meldframe-fake-idp",
+ "meldframe-host",
+ "meldframe-http",
+ "meldframe-http-agents",
+ "meldframe-http-oidc",
+ "meldframe-identity",
+ "meldframe-module",
+ "meldframe-principal",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tower",
+]
+
+[[package]]
 name = "meldframe-http-oidc"
 version = "0.0.0"
 dependencies = [
@@ -1626,6 +1648,7 @@ dependencies = [
  "meldframe-app",
  "meldframe-app-export-model",
  "meldframe-approvals",
+ "meldframe-auth",
  "meldframe-batch",
  "meldframe-calls",
  "meldframe-check",
@@ -1635,6 +1658,7 @@ dependencies = [
  "meldframe-host",
  "meldframe-http",
  "meldframe-http-agents",
+ "meldframe-http-grants",
  "meldframe-http-oidc",
  "meldframe-identity",
  "meldframe-module",
