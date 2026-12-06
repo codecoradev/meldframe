@@ -6,7 +6,12 @@
 //! - `POST /v1/grants/{id}/deny`: a pending grant is revoked, no call is owed to the identity provider, and the pair stays
 //!   denied until the person allows the client again.
 //! - `DELETE /v1/grants/{id}`: an active grant is revoked. `204`.
-//! - `POST /v1/grants/{id}/allow-again` with an optional cap: a revoked client is let in again with a new grant.
+//! - `POST /v1/grants/{id}/allow-again` with an optional cap: a revoked client is let in again with a new grant. It also
+//!   cancels the calls to the identity provider still owed for the client (a late one would revoke the refresh tokens of
+//!   the new grant).
+//! - `POST /v1/grants/{id}/retry-revoke` (no body): the person forces another call to the identity provider for a revoked
+//!   grant whose calls failed or are still queued (slice 16b). A confirmed, cancelled or never owed call is
+//!   `409 revoke_not_retryable`.
 //!
 //! **They are a person's routes.** The credential is the sign-in cookie (a request that is not a `GET` must come from the
 //! page of the server, `403 origin_not_allowed` otherwise), or any credential `Authenticator` accepts, and then the kind
@@ -21,8 +26,8 @@
 //! ([`meldframe_auth::LiveGrants`], which the bearer resolver fills): the grant leaves it and its reference goes on the
 //! revocation bus, and every open `/v1/ws` and `/v1/live` socket opened with the grant's tokens closes with 4401 and
 //! `session_ended`. The host's callbacks ([`OnEnded`] and [`Audit`]) deny the approvals the agent still has open and write
-//! the auth log. The revoke at the identity provider is not here: the table queues it (`idp_revoke`) and slice 16b carries it
-//! out.
+//! the auth log. The revoke at the identity provider is not made here either: the table queues it (`idp_revoke`), the
+//! `RevokeWorker` of `meldframe-http-oidc` makes the call, and [`Grants::on_revoke_queued`] is how it is woken.
 //!
 //! The router is [`router`]; the host builds one [`Grants`] over the table the bearer resolver and the cookie lookup share
 //! and merges the router into the server's, over the same `Shared`.
@@ -33,7 +38,7 @@ mod routes;
 mod service;
 mod wire;
 
-pub use hooks::{Audit, Event, OnEnded};
+pub use hooks::{Audit, Event, OnEnded, Wake};
 pub use service::{Entropy, Grants};
 
 use axum::Router;
@@ -54,6 +59,10 @@ pub fn router<S: IdentityStore + Send + 'static>(
         .route("/v1/grants/{id}", delete(routes::revoke::<S>))
         .route("/v1/grants/{id}/approve", post(routes::approve::<S>))
         .route("/v1/grants/{id}/deny", post(routes::deny::<S>))
+        .route(
+            "/v1/grants/{id}/retry-revoke",
+            post(routes::retry_revoke::<S>),
+        )
         .route(
             "/v1/grants/{id}/allow-again",
             post(routes::allow_again::<S>),

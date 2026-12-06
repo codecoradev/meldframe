@@ -8,11 +8,12 @@ use meldframe_http::Rate;
 use serde_json::json;
 
 /// Every route, as a method, a verb and whether it takes a cap.
-const ROUTES: [(&str, &str); 4] = [
+const ROUTES: [(&str, &str); 5] = [
     ("POST", "approve"),
     ("POST", "deny"),
     ("DELETE", ""),
     ("POST", "allow-again"),
+    ("POST", "retry-revoke"),
 ];
 
 fn call<'a>(method: &'a str, id: &str, verb: &str) -> Ask<'a> {

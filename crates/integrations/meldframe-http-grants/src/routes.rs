@@ -186,6 +186,29 @@ async fn with_cap<S>(
     Ok((id, cap))
 }
 
+/// `POST /v1/grants/{id}/retry-revoke`: another call to the identity provider for a revoked grant, due now. The grant as
+/// the screen shows it, with where the call stands.
+pub(crate) async fn retry_revoke<S: IdentityStore + Send + 'static>(
+    State(s): State<Arc<Routed<S>>>,
+    path: Result<Path<String>, PathRejection>,
+    req: Request<Body>,
+) -> Response {
+    let (ip, head, body) = split(req);
+    let who = match caller(&s, &ip, &head).await {
+        Ok(who) => who,
+        Err(response) => return response,
+    };
+    let id = match without_body(&s, path, &head, body).await {
+        Ok(id) => id,
+        Err(fail) => return fail.into_response(),
+    };
+    let (grants, decider) = (s.grants.clone(), who.decider.clone());
+    match decide(&s, &who, move || grants.retry_revoke(&decider, &id)).await {
+        Ok(grant) => ok(StatusCode::OK, json!({"grant": view(&grant)})),
+        Err(response) => response,
+    }
+}
+
 /// `POST /v1/grants/{id}/deny`: a pending grant is revoked, and the pair stays denied until Allow again.
 pub(crate) async fn deny<S: IdentityStore + Send + 'static>(
     State(s): State<Arc<Routed<S>>>,

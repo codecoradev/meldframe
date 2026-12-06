@@ -30,6 +30,9 @@ meldframe-principal = { path = "../../core/meldframe-principal", features = ["te
 # provider (a tool crate, and only a dev-dependency may name it: `cargo xtask deps-check`).
 meldframe-http-agents = { path = "../meldframe-http-agents" }
 meldframe-http-oidc = { path = "../meldframe-http-oidc" }
+# The agent's sign-in at the fake, for a refresh token: the authorization request and the form of the token request.
+meldframe-oidc = { path = "../../core/meldframe-oidc" }
+serde_urlencoded = "0.7"
 meldframe-fake-idp = { path = "../../core/meldframe-fake-idp" }
 # What `Shared` asks of a submitter (these routes never write a file).
 meldframe-host = { path = "../../core/meldframe-host" }

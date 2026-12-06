@@ -130,6 +130,19 @@ impl From<IdentityError> for Fail {
                 f.state = Some(state.as_str());
                 f
             }
+            IdentityError::NotRetryable(state) => {
+                let mut f = Fail::new(
+                    StatusCode::CONFLICT,
+                    "revoke_not_retryable",
+                    format!(
+                        "the revoke at the sign-in provider is {}, and cannot be tried again",
+                        state.as_str()
+                    ),
+                    false,
+                );
+                f.state = Some(state.as_str());
+                f
+            }
             IdentityError::GrantLimit => Fail::new(
                 StatusCode::CONFLICT,
                 "grant_limit",

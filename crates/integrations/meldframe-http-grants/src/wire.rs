@@ -31,6 +31,8 @@ pub(crate) fn view(g: &Grant) -> Value {
         "revokeReason": g.revoke_reason.map(|r| r.as_str()),
         "idpRevoke": g.idp_revoke.as_str(),
         "confirmedAt": g.confirmed_ms,
+        "idpAttempts": g.attempts,
+        "idpNextAttemptAt": g.next_attempt_ms,
     })
 }
 
