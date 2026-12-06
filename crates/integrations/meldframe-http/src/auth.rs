@@ -5,8 +5,8 @@ use axum::http::{HeaderMap, Method, header};
 use meldframe_auth::{cookie_value, origin_ok, origin_required};
 
 pub use meldframe_auth::{
-    AuthError, AuthFuture, Authenticator, Credential, DEV_PERSONS_VAR, DevPersons, DevTokens,
-    DevTokensRefused, Identity, LookupFuture, MAX_PERSONS, MIN_TOKEN_LEN, OriginError,
+    AuthError, AuthFuture, Authenticator, Credential, DEV_PERSONS_VAR, Denial, DevPersons,
+    DevTokens, DevTokensRefused, Identity, LookupFuture, MAX_PERSONS, MIN_TOKEN_LEN, OriginError,
     PersonsError, PublicOrigin, RevocationBus, Revoked, SessionAuthenticator, SessionLimits,
     SessionLookup, SessionRecord, SessionRef, SpecError, WallClock, check_dev_listen,
     check_dev_tokens_allowed, dev_tokens_warning,
@@ -89,12 +89,14 @@ pub(crate) fn client_version(h: &HeaderMap) -> Option<&str> {
 }
 
 /// What a caller is told when the seam gave no identity: a credential that is not valid is `unauthenticated` (401,
-/// with its challenge), and an authenticator that cannot answer is `unavailable` (503, retryable), never 401, so a
-/// client keeps a good credential through an outage. The reason goes to the server's standard error, as the other
+/// with its challenge), a good one whose agent has no standing grant is one of the four `grant_*` codes (403, no
+/// challenge, so a client does not start authorization again), and an authenticator that cannot answer is
+/// `unavailable` (503, retryable), never 401, so a client keeps a good credential through an outage. The reason goes to the server's standard error, as the other
 /// modules of this crate log what the caller must not read, and never to the caller; it holds no credential.
 pub(crate) fn refusal(e: AuthError) -> Reply {
     match e {
         AuthError::Unauthenticated => Reply::token_refused(),
+        AuthError::Denied(denial) => Reply::grant_denied(denial),
         AuthError::Unavailable(why) => {
             eprintln!("meldframe-http: identity unavailable: {why}");
             Reply::failure(&Failure::Unavailable(why))
@@ -233,6 +235,27 @@ mod tests {
             let challenged = seen(make().challenged(&kinds())).await;
             assert_eq!((bare.0, &bare.2), (challenged.0, &challenged.2));
             assert_ne!(bare.1, challenged.1);
+        }
+    }
+
+    /// A good token whose agent is not let in is a 403 with its own code and no challenge, whichever challenger the
+    /// route has: a 401 would send the client through authorization in a loop (ADR-0022).
+    #[tokio::test]
+    async fn a_denied_grant_is_403_with_its_code_and_never_a_challenge() {
+        use meldframe_auth::Denial;
+        for denial in [
+            Denial::GrantPending,
+            Denial::GrantRevoked,
+            Denial::GrantRequiresSignIn,
+            Denial::GrantLimit,
+        ] {
+            let (status, challenge, body) = seen(refusal(AuthError::Denied(denial))).await;
+            assert_eq!(status, 403, "{denial:?}");
+            assert_eq!(challenge, None, "{denial:?}");
+            assert_eq!(body["error"]["code"], denial.code());
+            assert_eq!(body["error"]["retryable"], false);
+            let (status, challenge) = kind_of(refusal(AuthError::Denied(denial))).await;
+            assert_eq!((status, challenge), (403, None));
         }
     }
 

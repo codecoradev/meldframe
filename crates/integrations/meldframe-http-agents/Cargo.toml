@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-http-agents"
-description = "What an agent may do through the server and how it finds the way in (ADR-0022): the principal-aware check every tool route and the gate read, built from the registry's policy (slice 15a), and the protected resource metadata of `/mcp` with the challenge of its 401 (slice 15b). Slice 15c adds the resolver of agent tokens here."
+description = "What an agent may do through the server and how it finds the way in (ADR-0022): the principal-aware check every tool route and the gate read, built from the registry's policy (slice 15a), the protected resource metadata of `/mcp` with the challenge of its 401 (slice 15b), and the resolver of an agent's bearer token behind the `Authenticator` seam: the access token judged against the resource, the grant created pending or found, and the principal an active grant makes (slice 15c)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -13,14 +13,23 @@ kind = "bin"
 meldframe-auth = { path = "../../core/meldframe-auth" }
 # Default features off: this crate needs the router types and `Challenger`, not the MCP surface (the server turns that on).
 meldframe-http = { path = "../meldframe-http" }
+meldframe-http-oidc = { path = "../meldframe-http-oidc" }
+# The grant table the resolver asks, through its synchronous seam.
+meldframe-identity = { path = "../../core/meldframe-identity" }
 meldframe-module = { path = "../../core/meldframe-module" }
 meldframe-oidc = { path = "../../core/meldframe-oidc" }
 meldframe-principal = { path = "../../core/meldframe-principal" }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+# `spawn_blocking`: the identity store is synchronous (the Postgres adapter blocks on a runtime of its own), so the
+# resolver never calls it on a task of the server's runtime.
+tokio = { version = "1", features = ["rt"] }
 
 [dev-dependencies]
 meldframe-principal = { path = "../../core/meldframe-principal", features = ["test-support"] }
 serde_json = "1"
+# The stand-in for the provider: a tool crate, and only a dev-dependency may name it (`cargo xtask deps-check`).
+meldframe-fake-idp = { path = "../../core/meldframe-fake-idp" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
 
 [lints]
 workspace = true

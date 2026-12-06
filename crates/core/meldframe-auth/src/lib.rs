@@ -30,7 +30,7 @@ pub use dev::{
     check_dev_tokens_allowed, dev_tokens_warning,
 };
 pub use dev_persons::{DevPersons, MAX_PERSONS, PersonsError, VAR as DEV_PERSONS_VAR};
-pub use identity::{AuthError, Identity};
+pub use identity::{AuthError, Denial, Identity};
 pub use origin::{OriginError, PublicOrigin, origin_ok, origin_required};
 pub use seam::{AuthFuture, Authenticator};
 pub use session::{LookupFuture, SessionLimits, SessionLookup, SessionRecord, SessionRef};

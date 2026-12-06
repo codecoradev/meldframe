@@ -102,6 +102,11 @@ meldframe-checkpoints = { path = "../../crates/core/meldframe-checkpoints" }
 meldframe-revert = { path = "../../crates/core/meldframe-revert" }
 meldframe-principal = { path = "../../crates/core/meldframe-principal", features = ["test-support"] }
 meldframe-history = { path = "../../crates/core/meldframe-history" }
+# The bearer resolver's seam test (ADR-0022, slice 15c): the stand-in for the identity provider (a tool crate, so only a
+# dev-dependency may name it), the client of it and the grant table in memory.
+meldframe-fake-idp = { path = "../../crates/core/meldframe-fake-idp" }
+meldframe-http-oidc = { path = "../../crates/integrations/meldframe-http-oidc" }
+meldframe-identity = { path = "../../crates/core/meldframe-identity" }
 rmcp = { version = "3.10", default-features = false, features = ["client", "server", "transport-streamable-http-client-reqwest"] }
 reqwest = { version = "0.13", default-features = false, features = ["json"] }
 
@@ -364,6 +369,11 @@ required-features = ["mcp", "capture", "assets", "design-review", "export", "var
 
 [[test]]
 name = "agent_whoami"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+# ADR-0022, slice 15c: the bearer resolver behind the real MCP route, with the fake provider.
+[[test]]
+name = "agent_bearer"
 required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
 
 [[test]]
