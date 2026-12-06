@@ -1118,6 +1118,7 @@ version = "0.0.0"
 dependencies = [
  "export",
  "meldframe-activity",
+ "meldframe-app-access",
  "meldframe-app-model",
  "meldframe-camera",
  "meldframe-check",
@@ -1139,6 +1140,26 @@ dependencies = [
  "serde_json",
  "variables-import",
  "wasm-bindgen-test",
+]
+
+[[package]]
+name = "meldframe-app-access"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app-model",
+ "meldframe-protocol",
+ "meldframe-text",
+ "serde",
+ "serde_json",
+ "wasm-bindgen-test",
+]
+
+[[package]]
+name = "meldframe-app-access-model"
+version = "0.0.0"
+dependencies = [
+ "serde",
+ "ts-rs",
 ]
 
 [[package]]
@@ -1166,6 +1187,7 @@ name = "meldframe-app-model"
 version = "0.0.0"
 dependencies = [
  "meldframe-activity",
+ "meldframe-app-access-model",
  "meldframe-app-export-model",
  "meldframe-camera",
  "meldframe-check",

@@ -1,31 +1,17 @@
 //! The dispatch of a raw answer or frame to the file that checks it, and the checks every answer shares.
 
 use super::{assets, batches, checkpoints, ops, raster, refusal, subscribe};
-use meldframe_app_model::{Action, Frame, Wire};
+use meldframe_app_model::{AccessOp, Action, Frame, Wire};
+
+pub(crate) use meldframe_app_access::{error_code, is_code};
 use serde_json::Value;
-
-/// The code of an error answer: a short snake_case word, else `unavailable`. The body may come from a proxy, so it is
-/// read as JSON and nothing else of it is kept.
-pub(crate) fn error_code(body: &str) -> String {
-    let code = serde_json::from_str::<Value>(body)
-        .ok()
-        .and_then(|v| v.get("error")?.get("code")?.as_str().map(String::from));
-    match code {
-        Some(c) if is_code(&c) => c,
-        _ => "unavailable".into(),
-    }
-}
-
-pub(crate) fn is_code(c: &str) -> bool {
-    c.len() <= 64
-        && c.starts_with(|f: char| f.is_ascii_lowercase())
-        && c.bytes()
-            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
-}
 
 /// What a raw answer or frame stands for: the action to carry on with, or `None` for a frame that does not pass.
 pub fn action_of(wire: Wire) -> Option<Action> {
     Some(match wire {
+        Wire::Access { answer } => Action::Access {
+            op: AccessOp::Answered { answer },
+        },
         Wire::Batches { status, body } => batches::list(status, &body),
         Wire::BatchReview { status, body } => batches::review(status, &body),
         Wire::Checkpoints { status, body } => checkpoints::list(status, &body),

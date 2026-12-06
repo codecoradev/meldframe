@@ -5,6 +5,7 @@
 //! out of bound) is the failure of its request, with the code `unavailable`.
 
 use crate::raster::Secret;
+use meldframe_app_access_model::ops::AccessAnswer;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -22,6 +23,8 @@ pub const MAX_SAFE_INT: u64 = (1 << 53) - 1;
     deny_unknown_fields
 )]
 pub enum Wire {
+    /// The answer of an `Effect::Access`: `Action::Access` with `AccessOp::Answered` (`meldframe-app-access` reads it).
+    Access { answer: AccessAnswer },
     /// The answer of `Effect::FetchBatches`: `BatchesLoaded` for a page, `BatchRequestFailed` for anything else.
     Batches { status: u16, body: String },
     /// The answer of `Effect::PutBatchReview`: `BatchReviewed` with the row alone, or `BatchRequestFailed`.

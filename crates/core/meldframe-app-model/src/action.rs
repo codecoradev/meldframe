@@ -224,9 +224,8 @@ pub enum Action {
         id: String,
         detach: bool,
     },
-    /// Remove a collection. With `detach` every variable of it is let go of and removed as `RemoveVariable` does,
-    /// then the collection, as one undo step; without it a collection that still holds variables is refused
-    /// (`E_COLLECTION_NOT_EMPTY`).
+    /// Remove a collection. With `detach` every variable of it is let go of and removed as `RemoveVariable` does, then the
+    /// collection, as one undo step; without it a collection that still holds variables is refused (`E_COLLECTION_NOT_EMPTY`).
     RemoveCollection {
         id: String,
         detach: bool,
@@ -259,8 +258,10 @@ pub enum Action {
     Wire {
         wire: Wire,
     },
-    /// Search the Variables panel (view state: nothing is written to the file). The text is trimmed and cut at 200
-    /// characters; every word has to match (see `VariablesPanel::query`).
+    Access {
+        op: crate::AccessOp,
+    },
+    /// Search the Variables panel (view state, nothing is written to the file): trimmed, cut at 200 characters, every word must match.
     SetVariablesQuery {
         query: String,
     },

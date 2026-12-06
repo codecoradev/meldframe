@@ -50,6 +50,11 @@ pub use meldframe_app_model::{
     TypeHeading, TypedText, VariableEntity, VariableRow, VariableValue, VariablesPanel,
 };
 pub use meldframe_app_model::{
+    AccessAnswer, AccessOp, AccessRequest, AccessScreen, AccessState, AgentsState,
+    ApprovalDecision, ApprovalRow, ApprovalsState, GrantAction, GrantRow, GrantStatus, IdpRevoke,
+    RevokeInfo, RevokeReason, SessionState, Tier, TierLine,
+};
+pub use meldframe_app_model::{
     ActivityOp, BatchRef, Confirm, GestureOp, Handle, Overlay, OverlayOp, Point, RightTab,
     TextEdit, TextEditOp,
 };

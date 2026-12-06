@@ -158,6 +158,8 @@ export class Shell {
       case 'finishRaster':
       case 'failCapture':
         return; // the legacy client never starts these: it never dispatches `png` or sends the wires they answer
+      case 'access':
+        return; // the legacy client has no access screens: it never dispatches `access` or sends the wire it answers
       default: {
         const unhandled: never = e; // a new effect must be carried out here, or this stops compiling
         return unhandled;
