@@ -60,7 +60,8 @@ async fn the_same_subject_signs_in_as_the_same_person_and_the_old_session_ends()
         "the session the browser had ended"
     );
     let codes: Vec<_> = w.log.events().iter().map(|e| e.code.clone()).collect();
-    assert_eq!(codes, ["signed_up", "signed_in"]);
+    // Slice 12: the session the sign-in replaced is a row of its own, so a person reading their history sees it end.
+    assert_eq!(codes, ["signed_up", "signed_in", "replaced_by_sign_in"]);
 }
 
 #[tokio::test]

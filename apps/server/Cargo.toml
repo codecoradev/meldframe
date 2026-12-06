@@ -75,6 +75,8 @@ meldframe-stream = { path = "../../crates/core/meldframe-stream" }
 meldframe-text = { path = "../../crates/core/meldframe-text" }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 meldframe-store-pg = { path = "../../crates/integrations/meldframe-store-pg" }
+# `meldframe-server admin ...` (ADR-0022, slice 12) is the one thing of it that `main` calls.
+meldframe-http-oidc = { path = "../../crates/integrations/meldframe-http-oidc" }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "signal"] }
 
@@ -109,7 +111,6 @@ meldframe-history = { path = "../../crates/core/meldframe-history" }
 # The bearer resolver's seam test (ADR-0022, slice 15c): the stand-in for the identity provider (a tool crate, so only a
 # dev-dependency may name it), the client of it and the grant table in memory.
 meldframe-fake-idp = { path = "../../crates/core/meldframe-fake-idp" }
-meldframe-http-oidc = { path = "../../crates/integrations/meldframe-http-oidc" }
 meldframe-identity = { path = "../../crates/core/meldframe-identity" }
 # The grants routes' seam test (ADR-0022, slice 16a): the routes, and the cookie authenticator and the index of live grants
 # that the test puts behind one seam with the bearer resolver. The binary does not serve the routes yet.

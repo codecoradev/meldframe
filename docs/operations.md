@@ -144,6 +144,28 @@ These were found by the measurement and are recorded in decision 50; none is a d
 2. Raise the descriptor limit of the process above the new connection cap plus the pool size plus a margin (a hundred or so).
 3. Change one variable at a time and watch the memory of the process, the count of connections and the wait for the pool before changing the next.
 
+## Admin commands (ADR-0022, slice 12)
+
+`meldframe-server admin <command>` runs one command against the database the server serves and exits; it never starts a
+server. It reads `DATABASE_URL` (a command with no database is refused, never run against memory) and, for
+`allow-subject`, `MELDFRAME_OIDC_ISSUER`. Exit code 0 is done, 2 a bad command line or setup, 1 a failure.
+
+- `admin disable-person <person_id>`: the person cannot sign in again, every session of theirs ends in the database and
+  every live grant of theirs is revoked. A second run changes nothing. **It runs in another process, so a server that
+  is already running keeps the sessions it has indexed, and their open sockets, until the idle or absolute limit of the
+  session or a restart** (the command prints that when it ends sessions); an agent's open socket is closed by an index
+  in the memory of the server, which the command cannot reach either. To cut a person off at once, restart the server
+  after the command.
+- `admin list-refused [--limit N]` (1 to 500, 50 by default): the subjects refused sign-up, the latest first, one line
+  each (the time in milliseconds, a tab, the subject cleaned for a terminal). The log keeps one row for each subject for
+  each day.
+- `admin allow-subject <subject>`: puts a subject of the provider named by `MELDFRAME_OIDC_ISSUER` on the allow-list, so
+  that its next sign-in makes the person. Idempotent.
+
+The janitor (`meldframe_http_oidc::Janitor`, from `SignInRoutes::janitor()`; every hour by default) removes ended and
+expired sessions and expired login attempts and the auth events older than 90 days. The server does not spawn it yet:
+wiring it is slice 13a.
+
 ## Stopping the server
 
 The server stops cleanly on SIGTERM and SIGINT (Ctrl-C); it needs no other signal handling from an orchestrator. In order:

@@ -19,6 +19,8 @@ meldframe-identity-pg = { path = "../meldframe-identity-pg" }
 meldframe-http = { path = "../meldframe-http" }
 # The shape `GET /v1/session` answers (slice 11b, second part).
 meldframe-protocol = { path = "../../core/meldframe-protocol" }
+# The `admin` commands open the same database as the server.
+meldframe-store-pg = { path = "../meldframe-store-pg" }
 # The one set of control and hidden characters (rule MM4): the client secret holds none of the controls.
 meldframe-text = { path = "../../core/meldframe-text" }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
@@ -40,9 +42,7 @@ tokio = { version = "1", features = ["sync", "time", "rt"] }
 meldframe-fake-idp = { path = "../../core/meldframe-fake-idp" }
 # The kind of a principal, to show that a cookie makes a person.
 meldframe-principal = { path = "../../core/meldframe-principal" }
-# The Postgres cases (they skip without DATABASE_URL): a store on a schema of its own.
-meldframe-store-pg = { path = "../meldframe-store-pg" }
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "io-util", "sync"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "io-util", "sync", "test-util"] }
 # The router is called in process, with the client address a connection would have added to the request.
 tower = { version = "0.5", features = ["util"] }
 

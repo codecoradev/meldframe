@@ -434,3 +434,47 @@ cookie is a session; the cookie is kept, so a good session survives an outage), 
 a minute for one client address; a refused call is not counted), `too_large` (413) and `method_not_allowed` (405 with
 `Allow: GET`: `HEAD` included). Every answer says `Cache-Control: no-store`.
 
+## Sign out and back-channel logout (ADR-0022, slice 12)
+
+Two routes of `meldframe-http-oidc` end sessions. Neither is a page navigation, so both answer in the JSON shape of the
+transport (`{"error": {"code", "message", "retryable"}}`) with `Cache-Control: no-store`, and neither repeats a word of the
+provider, a subject, a session or a token.
+
+`POST /v1/session/logout` is the person's own sign-out, from the page of this server (the rule of `origin_not_allowed`),
+by the session cookie. An empty body ends this session; `{"all": true}` (one member, a boolean, `application/json`, at
+most 64 bytes) ends every session of the person, and `{"all": false}` is the empty body. It answers `204` and clears
+the cookie, also when the cookie was missing or the session was over already (a sign-out that finds nothing to end has
+done what it was asked). The codes:
+
+| Code | Status | Meaning | What to do |
+| --- | --- | --- | --- |
+| `unauthenticated` | 401 | `{"all": true}` with no live session: the person to sign out everywhere is not known. The cookie sent, if any, is cleared. | Sign in again. |
+| `unavailable` | 503, retryable | The store could not answer; nothing was ended and the cookie stays. | Send the same request again. |
+| `unsupported_media_type` | 415 | A body that is not `application/json` (a `charset` other than UTF-8 is refused too). | Send JSON. |
+| `bad_request` | 400 | The body is not one JSON object with the one member `all`, a boolean (a repeated member, another member, a number, a string and trailing text are refused). | Send `{"all": true}` or no body. |
+| `too_large` | 413 | A body over 64 bytes, a length that does not parse, two lengths or a `Transfer-Encoding`, refused before the body is read. | Send the small body. |
+| `request_timeout` | 408, retryable | The body took too long to arrive. | Send it again. |
+| `origin_not_allowed`, `rate_limited` | 403, 429 | As for the sign-in routes; 30 sign-outs a minute for one client address. | As there. |
+
+`POST /v1/auth/backchannel-logout` is the provider's call (OpenID Connect Back-Channel Logout 1.0): a form body of exactly
+the one field `logout_token` (`application/x-www-form-urlencoded`, ASCII, at most 8 KiB and 256 bytes of form), judged by
+the token alone and not by a cookie or an origin. It answers `200` with no body for a first delivery, for a replay (the
+first delivery ended what it named) and for a full replay set (the token is genuine and fresh, so the sessions end and the
+refusal is only logged: failing toward sign-out). The codes:
+
+| Code | Status | Meaning | What to do |
+| --- | --- | --- | --- |
+| `invalid_logout_token` | 400 | The token broke a rule of `meldframe-oidc` (signature, issuer, audience, type, events, life, `sub` and `sid`) or its `jti` is expired or too far ahead for the replay set. Nothing was ended. The auth log has `refused_<rule>`. | Provider side: send a good token. |
+| `unavailable` | 503, retryable | The provider's keys could not be fetched or the store could not end the sessions. The token is forgotten, so the retry is a first delivery and not a replay. | The provider retries. |
+| `unsupported_media_type` | 415 | The body is not a form. | Send `application/x-www-form-urlencoded`. |
+| `bad_request`, `too_large`, `request_timeout`, `rate_limited` | 400, 413, 408, 429 | A body that is not exactly `logout_token=<ascii>`, over the bound, too slow, or more than 60 calls a minute from one client address. | As above. |
+
+The auth log (`auth_events`, ADR-0022) gets one row for each of these, with no address, token, email or name: kind
+`sign_out`, with the code `signed_out` (this session), `signed_out_everywhere` (all of them), `signed_out_for_login`
+(the `POST` of the login ended the browser's session), `replaced_by_sign_in` (a new sign-in replaced the browser's
+session) or `person_disabled` (`admin disable-person`); kind `back_channel_end`, with the code `ended` (sessions ended),
+`no_session` (a good token that named no live session), `replayed`, `ended_replay_set_full` or `refused_<rule>`. The
+rows of a replay and of a refusal are written at most 100 an hour in all, because a caller costs nothing to repeat them;
+the others are as many as the person or the provider causes. The `admin` commands write `grant_revoked` rows with the
+code `person_disabled` and print their own words on the standard output and error (exit 2 for a bad command line or
+setup, 1 for a failure).

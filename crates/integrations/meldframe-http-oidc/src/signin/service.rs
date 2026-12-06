@@ -17,8 +17,10 @@ use axum::http::{HeaderMap, Method, Request, header};
 use axum::response::Response;
 use meldframe_auth::{SessionAuthenticator, origin_ok};
 use meldframe_http::peer;
-use meldframe_identity::{IdentityError, IdentitySessions, IdentityStore, SessionName};
-use meldframe_identity_pg::NewEvent;
+use meldframe_identity::{
+    IdentityError, IdentitySessions, IdentityStore, PersonId, SessionName, WorkspaceId,
+};
+use meldframe_identity_pg::{EventKind, NewEvent};
 use std::sync::{Arc, Mutex};
 
 use crate::OidcClient;
@@ -77,15 +79,34 @@ impl<S: IdentityStore + Send + 'static> Service<S> {
     }
 
     /// Ends the session whose cookie value a request carried, in the store and then in the authenticator, so that the
-    /// next request and the open sockets of that session are refused. Nothing happens for no cookie.
-    pub(crate) async fn end_session_of(&self, cookie: Option<&str>) {
-        let Some(cookie) = cookie else { return };
+    /// next request and the open sockets of that session are refused, and writes a `sign_out` row with `code` when a
+    /// live session ended. Nothing happens for no cookie. The session is read and ended under one lock, so the row
+    /// names the person whose session it was. False when the store could not answer (a caller that must tell the person
+    /// says so; the sign-in routes go on, as they always have).
+    pub(crate) async fn end_session_of(&self, cookie: Option<&str>, code: &'static str) -> bool {
+        let Some(cookie) = cookie else { return true };
         let name = SessionName::of(cookie);
-        let now = self.now_ms();
+        let (now, limits) = (self.now_ms(), self.config.limits);
         let held = name.clone();
-        match self.with_store(move |s| s.end_session(&held, now)).await {
-            Ok(_) => self.auth.revoke(&name.session_ref()),
-            Err(_) => eprintln!("meldframe-http-oidc: a session could not be ended"),
+        let done = self
+            .with_store(move |s| {
+                let seen = s.find_session(&held, now, &limits)?;
+                Ok((seen, s.end_session(&held, now)?))
+            })
+            .await;
+        match done {
+            Ok((seen, ended)) => {
+                self.auth.revoke(&name.session_ref());
+                if let (true, Some(session)) = (ended, seen) {
+                    self.record(sign_out(code, &session.person, &session.workspace))
+                        .await;
+                }
+                true
+            }
+            Err(_) => {
+                eprintln!("meldframe-http-oidc: a session could not be ended");
+                false
+            }
         }
     }
 
@@ -100,7 +121,7 @@ impl<S: IdentityStore + Send + 'static> Service<S> {
         if req.method() == Method::HEAD {
             return Err(Box::new(reply::method_not_allowed(allow)));
         }
-        if declares_a_body(req.headers()) {
+        if declared_over(req.headers(), MAX_BODY) {
             return Err(Box::new(reply::too_large()));
         }
         window
@@ -124,9 +145,14 @@ impl<S: IdentityStore + Send + 'static> Service<S> {
     }
 }
 
-/// A body is declared by a `Content-Length` over the bound, one that does not parse, two of them, or a
-/// `Transfer-Encoding` (a chunked body has no length to read).
-fn declares_a_body(headers: &HeaderMap) -> bool {
+/// A `sign_out` row for `person`, or nothing for a code that is not one of ours.
+pub(crate) fn sign_out(code: &str, person: &PersonId, workspace: &WorkspaceId) -> Option<NewEvent> {
+    NewEvent::new(EventKind::SignOut, code).map(|e| e.of_person(person).in_workspace(workspace))
+}
+
+/// A body is declared over `max` bytes by a `Content-Length` over it, one that does not parse, two of them, or a
+/// `Transfer-Encoding` (a chunked body has no length to read). No length at all is an empty body.
+pub(crate) fn declared_over(headers: &HeaderMap, max: u64) -> bool {
     if headers.contains_key(header::TRANSFER_ENCODING) {
         return true;
     }
@@ -136,7 +162,7 @@ fn declares_a_body(headers: &HeaderMap) -> bool {
         (Some(one), None) => one.to_str().ok().and_then(|t| t.parse::<u64>().ok()),
         (Some(_), Some(_)) => None,
     };
-    declared.is_none_or(|n| n > MAX_BODY)
+    declared.is_none_or(|n| n > max)
 }
 
 #[cfg(test)]
@@ -154,12 +180,15 @@ mod tests {
 
     #[test]
     fn a_body_is_declared_by_a_long_odd_repeated_or_chunked_length() {
-        assert!(!declares_a_body(&HeaderMap::new()));
-        assert!(!declares_a_body(&with("content-length", &["0"])));
-        assert!(!declares_a_body(&with("content-length", &["1024"])));
+        let over = |headers: &HeaderMap| declared_over(headers, MAX_BODY);
+        assert!(!over(&HeaderMap::new()));
+        assert!(!over(&with("content-length", &["0"])));
+        assert!(!over(&with("content-length", &["1024"])));
         for bad in [&["1025"][..], &["abc"], &["-1"], &["1", "1"], &[""]] {
-            assert!(declares_a_body(&with("content-length", bad)), "{bad:?}");
+            assert!(over(&with("content-length", bad)), "{bad:?}");
         }
-        assert!(declares_a_body(&with("transfer-encoding", &["chunked"])));
+        assert!(over(&with("transfer-encoding", &["chunked"])));
+        assert!(!declared_over(&with("content-length", &["64"]), 64));
+        assert!(declared_over(&with("content-length", &["65"]), 64));
     }
 }

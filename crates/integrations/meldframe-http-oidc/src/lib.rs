@@ -20,6 +20,7 @@
 //! a `401`. The code of an error and the `Debug` of every type here repeat nothing the provider said, no token, no
 //! subject and no secret.
 
+pub mod admin;
 mod cache;
 mod client;
 mod clock;
@@ -27,9 +28,11 @@ mod discovery;
 mod error;
 mod exchange;
 mod fetch;
+mod janitor;
 mod keys;
 mod settings;
 mod signin;
+mod signout;
 mod target;
 
 pub use cache::{FIRST_RETRY_SECS, FRESH_SECS, REFETCH_SECS, STALE_SECS};
@@ -41,9 +44,11 @@ pub use error::{
 };
 pub use exchange::MAX_CODE;
 pub use fetch::MAX_REPLY;
+pub use janitor::{JANITOR_EVERY, Janitor, Swept};
 pub use keys::kid_hint;
 pub use settings::{MAX_SECRET, MAX_TIMEOUT, Secret, Settings, SettingsError};
 pub use signin::{
     AuthLog, CALLBACK_PATH, CALLBACK_TIMEOUT, ConfigError, Entropy, EntropyError, LOGIN_PATH,
     LoginError, MEMORY_LOG_CAP, MemoryLog, OsEntropy, SESSION_PATH, SignInConfig, SignInRoutes,
 };
+pub use signout::{BACKCHANNEL_PATH, LOGOUT_PATH, SignOutConfig, SignOutRoutes};

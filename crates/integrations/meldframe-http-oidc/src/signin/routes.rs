@@ -74,6 +74,11 @@ impl<S: IdentityStore + Send + 'static> SignInRoutes<S> {
         })
     }
 
+    /// The shared state of the routes, for the sign-out routes and the janitor that are built from them.
+    pub(crate) fn service(&self) -> Arc<Service<S>> {
+        self.service.clone()
+    }
+
     /// The authenticator that judges the cookies these routes set. A host gives it to the routes that need a person.
     pub fn authenticator(&self) -> Arc<SessionAuthenticator<IdentitySessions<S>>> {
         self.service.auth.clone()
@@ -130,7 +135,7 @@ async fn get_session<S: IdentityStore + Send + 'static>(
 }
 
 /// `Cache-Control: no-store` on every answer that does not say something else.
-async fn no_store(mut response: Response) -> Response {
+pub(crate) async fn no_store(mut response: Response) -> Response {
     response
         .headers_mut()
         .entry(header::CACHE_CONTROL)
