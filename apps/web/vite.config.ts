@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import { devProxy } from '../../packages/web-dev/src/vite-proxy';
 
-// Development only: the guarded proxy that adds the dev token to `/v1` lives in packages/web-dev (its header says what to set).
+// Development only: the guarded proxy that adds the dev token to `/v1` (or, with MELDFRAME_WEB_SIGNIN=1, passes a person's cookies) lives in packages/web-dev (its header says what to set).
 const wasmGlue = existsSync(new URL('./.wasm/meldframe_wasm.js', import.meta.url)) ? './.wasm/meldframe_wasm.js' : './src/wasm-missing.ts';
 const webPackages = Object.fromEntries(
-  ['canvas', 'paint', 'input', 'assets', 'link', 'transport', 'document', 'tokens', 'chrome', 'shell', 'panels', 'variables', 'variables-io', 'activity', 'feedback', 'export'].map((p) => [`@meldframe/web-${p}`, fileURLToPath(new URL(`../../packages/web-${p}/src`, import.meta.url))]),
+  ['canvas', 'paint', 'input', 'assets', 'link', 'transport', 'document', 'tokens', 'chrome', 'shell', 'panels', 'variables', 'variables-io', 'activity', 'feedback', 'export', 'access'].map((p) => [`@meldframe/web-${p}`, fileURLToPath(new URL(`../../packages/web-${p}/src`, import.meta.url))]),
 );
 const { resolved, plugin: devGuard, proxy } = devProxy(process.env);
 
@@ -22,11 +22,8 @@ export default defineConfig(({ command }) => {
   return {
     // svelte() takes .svelte and react() takes .tsx only, so the two never see the same file.
     plugins: [svelte(), react({ include: /\.tsx$/ }), tailwindcss(), devGuard],
-    // The file to open and the actor of this client's ops (development: the dev token's file and actor).
-    define: {
-      __FILE__: JSON.stringify(process.env.MELDFRAME_WEB_FILE ?? 'file_dev'),
-      __ACTOR__: JSON.stringify(process.env.MELDFRAME_WEB_ACTOR ?? 'agent:dev'),
-    },
+    // The file to open (the session names none); the actor is the session's (GET /v1/session: the server's, or the dev proxy's for a dev token).
+    define: { __FILE__: JSON.stringify(process.env.MELDFRAME_WEB_FILE ?? 'file_dev') },
     resolve: {
       conditions: ['browser'],
       // The packages sit outside apps/web and have no node_modules: React and Base UI are resolved from here, as one copy.

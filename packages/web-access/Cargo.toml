@@ -1,0 +1,16 @@
+[package]
+name = "meldframe-web-access"
+description = "Who is signed in and who the agents are, in the web client: the sign-in gate, the approvals panel and the Connected agents screen (TypeScript and DOM; this manifest makes the package a unit of the size and layering checks)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "ui"
+
+[lib]
+path = "rust/lib.rs"
+
+[lints]
+workspace = true

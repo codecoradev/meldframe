@@ -13,11 +13,12 @@ import { applyTheme, loadTheme } from '@meldframe/web-tokens/theme';
 import { mountPilot, pilotPage } from './react-pilot/pilot';
 import { mountReactErrorPage, reactFeedback } from './react-pilot/feedback';
 import { shellParts } from './react-pilot/shell';
+import { signedIn, startAccess } from '@meldframe/web-access/index';
 
 applyTheme(loadTheme());
 const root = document.getElementById('app')!;
-// From the environment of `just web` (vite.config.ts): the file to open and the actor of this client's ops (the dev token's). Sign-in replaces them in M2.
-const [file, actor] = [__FILE__, __ACTOR__];
+// From the environment of `just web` (vite.config.ts): the file to open. The actor of this client's ops is the session's (`start`).
+const file = __FILE__;
 
 let shell: Shell | undefined;
 // Whether the WASM module loaded: only then can the error page make what a server said safe to show (it shows none otherwise).
@@ -31,12 +32,13 @@ async function start() {
   if (page.has('tokens')) return mount(App, { target: root });
   if (page.has('states')) return mount((await import('@meldframe/web-chrome/StateMatrix.svelte')).default, { target: root });
   if (page.has('layout')) return mount((await import('@meldframe/web-shell/LayoutDemo.svelte')).default, { target: root, props: shellParts }); // /?states and /?layout load on demand: the editor's bundle does not carry them
+  const me = await signedIn(root, fetch, location); if (!me) return; // no person: the gate is drawn and the editor does not start
   await loadWasm();
   wasmReady = true;
   const { seq, nodes, variables, attribution } = await loadFile(fetch, file);
   // A fresh nonce per page load: the app never reuses an idempotency key (see `App::new`).
   const session = crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
-  const engine = Engine.create({ actor, session, nodes, seq, variables });
+  const engine = Engine.create({ actor: me.actor, session, nodes, seq, variables });
   // Who changed each node before this page loaded: the app layer takes it in (made safe like any actor) and the Layers panel draws it.
   engine.dispatch({ type: 'attribute', actors: Object.fromEntries(Object.entries(attribution).map(([id, a]) => [id, a.actor])) });
   // "Auto layout on canvas" (the palette entry; on by default): the canvas draws the laid-out boxes, with Pixi's text metrics on the
@@ -56,7 +58,7 @@ async function start() {
   });
   const sh = shell;
   editor = mount(Editor, { target: root, props: {
-      engine, file, actor, layout,
+      engine, file, actor: me.actor, layout,
       captures: {
         subscribe: (fn: (r: CaptureRequest) => void) => {
           captureHandlers.add(fn);
@@ -67,6 +69,7 @@ async function start() {
     },
   });
   shell.start();
+  startAccess(me, displayText); // the screens of a signed-in person (grants of agents, approvals); a development token is an agent's and gets none
 }
 
 start().catch((e: unknown) => {

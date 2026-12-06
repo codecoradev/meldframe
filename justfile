@@ -29,6 +29,19 @@ web:
 
 dev-web: web
 
+# The web client in its sign-in mode (ADR-0022, slice 19b): no token, the browser's own cookies go to the server, which must be started with MELDFRAME_PUBLIC_ORIGIN
+# set to this page's origin (http://127.0.0.1:5173 by default; slice 13a makes `main.rs` serve the sign-in routes, so until it lands only the example server below answers them)
+web-signin:
+    @[ -f apps/web/.wasm/meldframe_wasm_bg.wasm ] || bash tools/build-wasm.sh
+    @cd apps/web && { [ -f node_modules/.package-lock.json ] && [ ! package-lock.json -nt node_modules/.package-lock.json ]; } || npm ci
+    @cd apps/web && env -u MELDFRAME_WEB_TOKEN MELDFRAME_WEB_SIGNIN=1 npm run dev -- --host 127.0.0.1 --strictPort
+
+# Browser check of the sign-in gate and the access screens against the example server (`apps/server/examples/access_seam.rs`, the fake provider) and the dev server in its sign-in mode; needs the WASM bridge (`just wasm-build`) and Playwright on NODE_PATH, see AGENTS.md
+web-access-e2e:
+    @[ -f apps/web/.wasm/meldframe_wasm_bg.wasm ] || bash tools/build-wasm.sh
+    cargo build -p meldframe-server --example access_seam
+    node packages/web-access/scripts/access-e2e.mjs
+
 # Smoke test of the server binary on Postgres (skips without DATABASE_URL; run 'just dev-db' first)
 dev-smoke:
     bash tools/dev-smoke.sh

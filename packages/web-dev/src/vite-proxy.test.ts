@@ -1,120 +1,13 @@
-import { mkdtempSync, rmSync } from 'node:fs';
-import { createServer as createHttp, request, type IncomingHttpHeaders, type Server } from 'node:http';
-import type { AddressInfo } from 'node:net';
-import type { Duplex } from 'node:stream';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { createServer, createLogger, type ViteDevServer } from 'vite';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { devProxy } from './vite-proxy';
+import { call, devServer, upgrade, upstream } from './vite-proxy.testutil';
 
 // The real thing, with nothing faked: a Vite dev server that loads `devProxy`, in front of a stand-in for the Meldframe
 // server. The guard's own rules are in proxy-guard.*.test.ts; this file asks that the plugin and the proxy table apply them
 // to the requests that Vite forwards (REST, the capture upload and the WebSocket upgrade) and that the token reaches the
-// upstream and nothing else.
+// upstream and nothing else. The sign-in mode is in vite-proxy.signin.test.ts.
 
 const TOKEN = 'tok_dev_0123456789abcdef_NEVER_SHOWN';
-
-interface Seen {
-  method: string | undefined;
-  url: string | undefined;
-  headers: IncomingHttpHeaders;
-}
-
-const closeAll = (...servers: Server[]) => Promise.all(servers.map((s) => new Promise<void>((done) => s.close(() => done()))));
-
-/** The stand-in upstream: answers 200 `upstream` and records each request and upgrade it receives. */
-async function upstream() {
-  const seen: Seen[] = [];
-  const sockets = new Set<Duplex>();
-  const server = createHttp((req, res) => {
-    seen.push({ method: req.method, url: req.url, headers: req.headers });
-    req.resume();
-    res.setHeader('content-type', 'text/plain');
-    res.end('upstream');
-  });
-  server.on('upgrade', (req, socket) => {
-    seen.push({ method: req.method, url: req.url, headers: req.headers });
-    sockets.add(socket);
-    socket.on('close', () => sockets.delete(socket));
-    socket.write('HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n\r\n');
-  });
-  await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
-  const port = (server.address() as AddressInfo).port;
-  const stop = async () => {
-    for (const s of sockets) s.destroy();
-    await closeAll(server);
-  };
-  return { seen, port, stop };
-}
-
-interface Answer {
-  status: number;
-  headers: IncomingHttpHeaders;
-  body: string;
-}
-
-/** One request to the dev server with the headers given (Node lets a test set Host, which a browser cannot). */
-function call(port: number, path: string, headers: Record<string, string> = {}, method = 'GET', body?: string): Promise<Answer> {
-  return new Promise((resolve, reject) => {
-    const req = request({ host: '127.0.0.1', port, path, method, headers, agent: false }, (res) => {
-      let text = '';
-      res.on('data', (c: Buffer) => (text += c.toString()));
-      res.on('end', () => resolve({ status: res.statusCode ?? 0, headers: res.headers, body: text }));
-    });
-    req.on('error', reject);
-    req.end(body);
-  });
-}
-
-/** A WebSocket upgrade request: resolves with `upgraded` when the server answered 101, `refused` when it closed the socket. */
-function upgrade(port: number, path: string, headers: Record<string, string>): Promise<'upgraded' | 'refused'> {
-  return new Promise((resolve) => {
-    const req = request({
-      host: '127.0.0.1',
-      port,
-      path,
-      agent: false,
-      headers: { connection: 'Upgrade', upgrade: 'websocket', 'sec-websocket-version': '13', 'sec-websocket-key': 'dGhlIHNhbXBsZSBub25jZQ==', ...headers },
-    });
-    req.on('upgrade', (_res, socket) => {
-      socket.destroy();
-      resolve('upgraded');
-    });
-    req.on('response', (res) => {
-      res.resume();
-      resolve('refused');
-    });
-    req.on('error', () => resolve('refused'));
-    req.end();
-  });
-}
-
-async function devServer(env: Record<string, string | undefined>, logs: string[]) {
-  const root = mkdtempSync(join(tmpdir(), 'meldframe-web-dev-'));
-  const dev = devProxy(env);
-  const logger = createLogger('info');
-  for (const level of ['info', 'warn', 'error'] as const) logger[level] = (msg: string) => void logs.push(msg);
-  const server: ViteDevServer = await createServer({
-    configFile: false,
-    root,
-    logLevel: 'info',
-    customLogger: logger,
-    cacheDir: join(root, '.cache'),
-    plugins: [dev.plugin],
-    optimizeDeps: { noDiscovery: true },
-    // Vite's own host check (`allowedHosts`) is switched off so that these tests ask the guard and not Vite: with `vite --host`
-    // and an allowed name Vite lets the request through, and the guard is then the only thing between it and the token.
-    server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null, allowedHosts: true, proxy: dev.proxy },
-  });
-  await server.listen();
-  const port = (server.httpServer!.address() as AddressInfo).port;
-  const stop = async () => {
-    await server.close();
-    rmSync(root, { recursive: true, force: true });
-  };
-  return { port, stop, dev };
-}
 
 describe('devProxy, in a real Vite dev server in front of a stand-in upstream', () => {
   const logs: string[] = [];
@@ -153,6 +46,21 @@ describe('devProxy, in a real Vite dev server in front of a stand-in upstream', 
     const seen = up.seen.at(-1)!;
     expect(seen.headers.authorization).toBe(`Bearer ${TOKEN}`);
     expect(JSON.stringify(seen.headers)).not.toContain('from-the-browser');
+  });
+
+  it('answers GET /v1/session itself in the shape of the server, since a development token is no cookie', async () => {
+    const before = up.seen.length;
+    const a = await call(dev.port, '/v1/session', { host: page.host! });
+    expect(a.status).toBe(200);
+    expect(a.headers['content-type']).toBe('application/json');
+    expect(a.headers['cache-control']).toBe('no-store');
+    expect(JSON.parse(a.body)).toEqual({ workspace: 'ws_dev', actor: 'agent:dev', tiers: ['read', 'change', 'delete'] });
+    expect(up.seen).toHaveLength(before);
+    expect(a.body).not.toContain(TOKEN);
+    // Only that one read: a look-alike path and another method go to the upstream, and the guard still decides first.
+    expect((await call(dev.port, '/v1/sessions', { host: page.host! })).body).toBe('upstream');
+    expect((await call(dev.port, '/v1/session', { ...page, ...json }, 'POST', '{}')).body).toBe('upstream');
+    expect((await call(dev.port, '/v1/session', { host: 'evil.example' })).status).toBe(403);
   });
 
   it('forwards a JSON write, and the PNG capture upload outside /v1', async () => {
@@ -230,6 +138,18 @@ describe('devProxy, in a real Vite dev server in front of a stand-in upstream', 
     ];
     for (const a of answers) expect(JSON.stringify(a)).not.toContain(TOKEN);
     expect(logs.join('\n')).not.toContain(TOKEN);
+  });
+});
+
+describe('devProxy session in the token mode', () => {
+  it('takes the actor and the workspace from the environment', async () => {
+    const dev = await devServer({ MELDFRAME_WEB_ACTOR: 'agent:writer', MELDFRAME_WEB_WORKSPACE: 'ws_demo', MELDFRAME_WEB_TOKEN: TOKEN }, []);
+    try {
+      const a = await call(dev.port, '/v1/session', { host: `127.0.0.1:${dev.port}` });
+      expect(JSON.parse(a.body)).toMatchObject({ workspace: 'ws_demo', actor: 'agent:writer' });
+    } finally {
+      await dev.stop();
+    }
   });
 });
 
