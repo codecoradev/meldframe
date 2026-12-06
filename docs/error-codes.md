@@ -86,9 +86,9 @@ Besides the three codes the seam has one more, `approval_limit`: too many approv
 for a workspace, 2,000 in all), and an op key of more than 100 characters opens no approval and is refused
 as `forbidden` (over MCP the op key is the call key plus `:` and the index of the command, so a call key near 100
 characters is refused too). None of the codes is a reason to retry by itself: the call stays refused until the owner has
-answered. `Approvals::decide` takes the owner's answer; `Approvals::answer` does the same for a principal and refuses,
-first, any principal that is not a person (`AnswerError::NotPerson`, and nothing is said of the approval), then the
-actor that asked and an approval of another workspace. A pending or approved approval lives for the ttl the
+answered. `Approvals::decide` takes the person's answer; `Approvals::answer` does the same for a `PersonRef`, the view that
+`Principal::as_person` makes for a person and for no other principal (so the signature is the check, and an agent has
+nothing to pass), and refuses the actor that asked and an approval of another workspace. A pending or approved approval lives for the ttl the
 caller gives it; `Approvals::prune` keeps a finished one one more ttl, so a retry in that time meets
 `approval_denied` or `approval_expired`, and after it the same op asks again. An approval covers the exact op:
 the same key, command, `ifSeq` and dependencies. A new idempotency key makes a new op, so a denied ask can be
@@ -102,10 +102,9 @@ error (`approval_limit`: HTTP 429, no id) and none is `retryable`: a client must
 only after the owner has answered. A call of several ops that holds such a delete is still `forbidden`: an approval
 covers one op, and the ops of the call are counted as sent (a retry of ops already written still counts them). A
 delete of a node that is not in the file is not asked about and keeps its refusal. The owner answers with
-`Server::decide_approval` (approve or deny; only a person answers, and any other principal is refused as `NotPerson`;
-a person does not answer an approval their own request opened, which is `OwnRequest`: the same workspace and the same
-actor); no route or tool offers that yet, because the server cannot tell an owner from an agent until sign-in exists.
-The ttl is 15 minutes (`APPROVAL_TTL_MS`). The retry must be the same op, and the approval is not tied to the state
+`Server::decide_approval` (approve or deny; it takes a `PersonRef`, so only a person answers; a person does not answer
+an approval their own request opened, which is `OwnRequest`: the same workspace and the same actor). The person's
+routes for it are in the next section; no tool offers it, because an agent would try it. The ttl is 15 minutes (`APPROVAL_TTL_MS`). The retry must be the same op, and the approval is not tied to the state
 of the tree: a retry without `ifSeq` can delete a frame that gained content after the ask, so send the retry with the
 same `ifSeq` (tying an approval to the subtree it was asked about is a follow-up). Each step is in the call log: `approval_required` is
 an ask, `approval_denied`, `approval_expired` and `approval_limit` are denies, and the owner's answer is an entry of
@@ -120,6 +119,33 @@ row or a row has no code.
 | `approval_denied` | The owner denied this op. It stays refused. | Do not retry it. To ask again, send a new op with a new key. |
 | `approval_expired` | The approval ran out (pending or approved) before it was used. It stays refused. | Send a new op with a new key to ask again. |
 | `approval_limit` | Too many approvals are open: 20 for the actor, 100 for the workspace, 2,000 in all. A transport answers HTTP 429. Not retryable by itself. | Wait until the owner answers one of the open approvals or one runs out, then ask again. Do not send more deletes meanwhile. |
+
+## Approval routes (ADR-0022, slice 17)
+
+The routes of `meldframe-http-approvals` are the person's: `GET /v1/approvals` lists what waits in the workspace of the
+credential, oldest first, at most 100, each as `{id, actor, file, kind, nodeId, state, createdAt, expiresAt}` and never
+the command, a name, a text or the idempotency key, and `POST /v1/approvals/{id}/decision` with
+`{"decision": "approve"}` or `{"decision": "deny"}` answers one. They take the session cookie of a signed-in person
+only: a request with an `Authorization` header is judged as a bearer token alone and is `person_required`, an agent's
+and a development token that names a person alike, and a `POST` must come from the page of the server (`origin_not_allowed`,
+before any body is read). The body is at most 64 bytes of `application/json` and says exactly that one member once; any
+other member, a repeated one, an escape in the word, another word or text after the object is `bad_request`. Every
+answer is `Cache-Control: no-store`. The codes of the transport apply as they are (`unauthenticated`, `rate_limited`,
+`too_large`, `request_timeout`, `bad_request`, `method_not_allowed`, `origin_not_allowed`, `unavailable`); these are
+the ones that are new here.
+
+| Code | Status | Meaning and typical cause | What the caller should do next |
+| --- | --- | --- | --- |
+| `person_required` | 403 | The same code as the grants routes. The credential is not a signed-in person's session: a bearer token of any kind, or a credential whose kind is not a person's. | Sign in as a person in the page and answer from there; an agent never answers. |
+| `approval_not_found` | 404 | No approval of the credential's workspace has this id: it never existed, belongs to another workspace, or is gone. The answer is the same for all three. | List again. |
+| `approval_own_request` | 403 | The approval was opened by an actor with the same workspace and actor as the person answering. | Another person answers it. |
+| `approval_not_pending` | 409 | The approval was answered, was used, was denied when its agent's grant ended, or ran out; `error.state` says which of `approved`, `denied`, `expired` or `consumed`. A second answer to the same approval is this, whatever it says. | List again; the agent asks again with a new key if it still wants the change. |
+| `unsupported_media_type` | 415 | The body of a decision is not declared as `application/json` (none, another type, or two `Content-Type` headers). | Send `Content-Type: application/json`. |
+
+An id that is not `apr_` and 32 lower-case hexadecimal digits is `bad_request` before the state machine is asked, and no
+answer repeats the id the caller sent. The person's answer is an entry of the call log, tool `decide_approval`, with
+the person's actor. `Server::deny_open_approvals_of` (the end of a grant, for its agent's actor) denies the open ones
+of one actor and logs each in the decision log with no one named; nothing calls it yet.
 
 ## Transport codes
 

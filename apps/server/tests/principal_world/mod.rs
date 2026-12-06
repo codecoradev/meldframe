@@ -93,19 +93,22 @@ pub const IMPOSTOR: Who = Who {
 /// The authenticator: the token names one of the callers above, and the kind and cap come from here and nowhere else.
 pub struct Fixed;
 
+/// The principal a bearer token of the callers above makes: its kind and cap are the table's.
+pub fn who_of(token: &str) -> Option<Principal> {
+    let w = EVERYONE
+        .iter()
+        .chain([&&IMPOSTOR])
+        .find(|w| w.token == token)?;
+    Some(match w.cap {
+        None => Principal::person("ws_1", w.actor),
+        Some(cap) => Principal::agent("ws_1", w.actor, Tiers::of(cap)),
+    })
+}
+
 impl Authenticator for Fixed {
     fn authenticate<'a>(&'a self, credential: Credential<'a>) -> AuthFuture<'a> {
-        let found = EVERYONE
-            .iter()
-            .chain([&&IMPOSTOR])
-            .find(|w| credential.as_bearer() == Some(w.token));
-        let answer = match found {
-            None => Err(AuthError::Unauthenticated),
-            Some(w) => Ok(Identity::new(match w.cap {
-                None => Principal::person("ws_1", w.actor),
-                Some(cap) => Principal::agent("ws_1", w.actor, Tiers::of(cap)),
-            })),
-        };
+        let found = credential.as_bearer().and_then(who_of);
+        let answer = found.map(Identity::new).ok_or(AuthError::Unauthenticated);
         Box::pin(std::future::ready(answer))
     }
 }
@@ -123,6 +126,10 @@ pub struct Wiring {
     pub config: Option<meldframe_http::Config>,
     /// `/mcp` refuses a person's credential (ADR-0022, slice 15c), as `main.rs` sets it with the resource configured.
     pub agents_only: bool,
+    /// The routes where a person answers approvals (ADR-0022, slice 17) merged in, as `main.rs` will wire them in 13a.
+    pub approvals: bool,
+    /// How long an approval lives, in milliseconds (`None`: the server's own).
+    pub approval_ttl_ms: Option<u64>,
 }
 
 impl Default for Wiring {
@@ -133,6 +140,8 @@ impl Default for Wiring {
             auth: None,
             config: None,
             agents_only: false,
+            approvals: false,
+            approval_ttl_ms: None,
         }
     }
 }
@@ -143,6 +152,10 @@ pub async fn world() -> Harness {
 
 pub async fn world_with(wiring: Wiring) -> Harness {
     let server = Server::assemble();
+    let server = match wiring.approval_ttl_ms {
+        Some(ms) => server.with_approval_ttl(ms),
+        None => server,
+    };
     let reg = server.registry();
     let check = |tool: &str| tool_check(reg, tool);
     let capture = check("capture");
@@ -260,8 +273,14 @@ pub async fn world_with(wiring: Wiring) -> Harness {
         .protected
         .as_ref()
         .map_or_else(axum::Router::new, |p| p.routes(state.clone()));
+    let approvals = if wiring.approvals {
+        meldframe_http_approvals::routes(state.clone(), shared.clone())
+    } else {
+        axum::Router::new()
+    };
     let app = meldframe_http::routes(state.clone())
         .merge(metadata)
+        .merge(approvals)
         .merge(files.routes())
         .merge(cap.routes())
         .merge(activity)

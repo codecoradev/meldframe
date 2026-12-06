@@ -1,0 +1,19 @@
+error[E0308]: mismatched types
+ --> tests/ui/answer_with_option.rs:8:30
+  |
+8 |     let _ = approvals.answer(agent.as_person(), "apr_x", true, 0);
+  |                       ------ ^^^^^^^^^^^^^^^^^ expected `PersonRef<'_>`, found `Option<PersonRef<'_>>`
+  |                       |
+  |                       arguments to this method are incorrect
+  |
+  = note: expected struct `PersonRef<'_>`
+               found enum `Option<PersonRef<'_>>`
+note: method defined here
+ --> src/approvals/answer.rs
+  |
+  |     pub fn answer(
+  |            ^^^^^^
+help: consider using `Option::expect` to unwrap the `Option<PersonRef<'_>>` value, panicking if the value is an `Option::None`
+  |
+8 |     let _ = approvals.answer(agent.as_person().expect("REASON"), "apr_x", true, 0);
+  |                                               +++++++++++++++++

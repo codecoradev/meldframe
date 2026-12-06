@@ -43,6 +43,19 @@ pub enum ApprovalState {
     Consumed,
 }
 
+impl ApprovalState {
+    /// The stable word of the state (`pending`, `approved`, `denied`, `expired`, `consumed`), as the routes write it.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ApprovalState::Pending => "pending",
+            ApprovalState::Approved => "approved",
+            ApprovalState::Denied => "denied",
+            ApprovalState::Expired => "expired",
+            ApprovalState::Consumed => "consumed",
+        }
+    }
+}
+
 /// The owner's answer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Verdict {
@@ -80,7 +93,7 @@ pub struct Decision {
     pub node_id: String,
     /// Approved, Denied or Expired.
     pub state: ApprovalState,
-    /// Who decided; `None` for an expiry.
+    /// Who decided; `None` for an expiry and for the server's own denial when a grant ended ([`Approvals::deny_open_of`]).
     pub by: Option<String>,
     pub at: u64,
 }

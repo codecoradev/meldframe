@@ -1,0 +1,35 @@
+[package]
+name = "meldframe-http-approvals"
+description = "The routes where a person answers the approvals of their agents (ADR-0022, slice 17): list what waits and approve it once or deny it. A person's routes: a session cookie, CSRF-checked, scoped to the person's own workspace, over the small `Approver` seam that the server implements."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "bin"
+
+[dependencies]
+# The state machine behind the routes: `Approval`, its states and the reasons an answer does nothing.
+meldframe-approvals = { path = "../../core/meldframe-approvals" }
+# `PersonRef`: the type the seam takes, so that only a person can answer.
+meldframe-principal = { path = "../../core/meldframe-principal" }
+# `Shared`: the per-address and per-principal budgets, the credential rules and the call's slot and time limit, which
+# every route of the server runs under. Default features off: this crate needs the router types, not the MCP surface.
+meldframe-http = { path = "../meldframe-http" }
+# The one reading of a lower-case hex digit, for the shape of an id (audit D3).
+meldframe-protocol = { path = "../../core/meldframe-protocol" }
+# The one text rule for what an agent chose and a person reads (rule U9): a node id is made safe before it is shown.
+meldframe-text = { path = "../../core/meldframe-text" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "time"] }
+
+[dev-dependencies]
+# The compile-fail case builds a `Principal` to try to pass it (`tests/compile_fail.rs`); the routes themselves are tested
+# on the real server in `apps/server/tests` (`approvals_routes.rs`, `approvals_hostile.rs`, `approvals_input.rs`).
+meldframe-principal = { path = "../../core/meldframe-principal", features = ["test-support"] }
+trybuild = "1.0.123"
+
+[lints]
+workspace = true
