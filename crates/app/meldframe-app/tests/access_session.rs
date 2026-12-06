@@ -57,14 +57,9 @@ fn checking_the_session_and_signing_in_and_out_are_requests_of_the_shell() {
 }
 
 #[test]
-fn a_session_answer_signs_the_person_in_with_names_made_safe_and_the_actor_of_the_person() {
+fn a_session_answer_signs_the_person_in_with_the_actor_of_the_person_and_ids_for_names() {
     let mut l = Loopback::live();
-    session(
-        &mut l,
-        200,
-        &json!({"person": {"id": PERSON, "name": "Ada\u{202e} L"}, "workspace": {"id": WORKSPACE}})
-            .to_string(),
-    );
+    session(&mut l, 200, &session_body());
     assert!(changed(&mut l));
     let SessionState::SignedIn {
         person_id,
@@ -78,9 +73,9 @@ fn a_session_answer_signs_the_person_in_with_names_made_safe_and_the_actor_of_th
     };
     assert_eq!(person_id, PERSON);
     assert_eq!(actor, format!("person:{PERSON}"));
-    assert_eq!(name, "Ada L");
+    // the server sends no names: the ids are shown in their place
+    assert_eq!(name, PERSON);
     assert_eq!(workspace_id, WORKSPACE);
-    // a workspace with no name shows its id
     assert_eq!(workspace_name, WORKSPACE);
 }
 
@@ -90,9 +85,14 @@ fn a_body_that_is_not_the_servers_is_unavailable_and_signs_nobody_in() {
         "",
         "<html>bad gateway</html>",
         "{}",
-        r#"{"person":{"id":"per_short"},"workspace":{"id":"ws_aaaaaaaaaaaaaaaaaaaa"}}"#,
-        r#"{"person":{"id":"per_aaaaaaaaaaaaaaaaaaaa"},"workspace":{"id":"gr_aaaaaaaaaaaaaaaaaaaa"}}"#,
-        r#"{"person":{"id":5},"workspace":{"id":"ws_aaaaaaaaaaaaaaaaaaaa"}}"#,
+        r#"{"workspace":"ws_aaaaaaaaaaaaaaaaaaaa","actor":"person:per_short","tiers":[]}"#,
+        r#"{"workspace":"gr_aaaaaaaaaaaaaaaaaaaa","actor":"person:per_aaaaaaaaaaaaaaaaaaaa","tiers":[]}"#,
+        // an actor that is not a person's (an agent's, or a bare id)
+        r#"{"workspace":"ws_aaaaaaaaaaaaaaaaaaaa","actor":"agent:gr_aaaaaaaaaaaaaaaaaaaa","tiers":[]}"#,
+        r#"{"workspace":"ws_aaaaaaaaaaaaaaaaaaaa","actor":"per_aaaaaaaaaaaaaaaaaaaa","tiers":[]}"#,
+        r#"{"workspace":{"id":"ws_aaaaaaaaaaaaaaaaaaaa"},"actor":"person:per_aaaaaaaaaaaaaaaaaaaa"}"#,
+        // the shape of an older guess, with a person and a workspace as objects
+        r#"{"person":{"id":"per_aaaaaaaaaaaaaaaaaaaa"},"workspace":{"id":"ws_aaaaaaaaaaaaaaaaaaaa"}}"#,
     ] {
         let mut l = Loopback::live();
         session(&mut l, 200, body);
@@ -231,13 +231,12 @@ fn a_session_answer_for_the_same_person_reads_the_open_screens_again_and_for_ano
     assert!(asks(&fx, AccessRequest::FetchGrants {}));
     assert_eq!(l.app.state().access.agents.rows.len(), 1);
     // another person: nothing of the first one's stays on screen
-    let other =
-        json!({"person": {"id": "per_bbbbbbbbbbbbbbbbbbbb"}, "workspace": {"id": WORKSPACE}});
+    let other = session_of("per_bbbbbbbbbbbbbbbbbbbb", WORKSPACE);
     wire(
         &mut l,
         AccessAnswer::Session {
             status: 200,
-            body: other.to_string(),
+            body: other,
         },
     );
     assert!(l.app.state().access.agents.rows.is_empty());

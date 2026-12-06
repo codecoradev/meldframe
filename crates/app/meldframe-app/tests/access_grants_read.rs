@@ -46,7 +46,19 @@ fn a_failed_read_keeps_the_rows_and_says_the_code_and_retry_reads_again() {
         (200, "<html>not the server</html>", "unavailable"),
         (
             200,
-            r#"{"grants":[{"id":"gr_short","state":"active","tierCap":[],"createdAtMs":1}]}"#,
+            r#"{"grants":[{"id":"gr_short","state":"active","cap":[],"createdAt":1}]}"#,
+            "unavailable",
+        ),
+        // the server writes a cap as a list: a text is not its answer
+        (
+            200,
+            r#"{"grants":[{"id":"gr_aaaaaaaaaaaaaaaaaaaa","state":"active","cap":"read","createdAt":1}]}"#,
+            "unavailable",
+        ),
+        // the names of an older guess are not the server's: no `createdAt` is a failed read
+        (
+            200,
+            r#"{"grants":[{"id":"gr_aaaaaaaaaaaaaaaaaaaa","state":"active","tierCap":["read"],"createdAtMs":1}]}"#,
             "unavailable",
         ),
     ] {
@@ -69,16 +81,16 @@ fn a_failed_read_keeps_the_rows_and_says_the_code_and_retry_reads_again() {
 }
 
 #[test]
-fn the_wire_forms_of_the_server_read_alike_a_bare_list_a_cap_as_text_and_unknown_words() {
+fn the_wire_forms_of_the_server_read_alike_a_bare_list_and_unknown_words() {
     let mut l = Loopback::live();
     sign_in(&mut l);
     open_screen(&mut l, AccessScreen::Agents);
     let body = json!([
-        {"id": gid(0), "state": "active", "tierCap": "read,change", "createdAtMs": T, "extra": 1},
-        {"id": gid(1), "state": "snoozed", "tierCap": ["read"], "createdAtMs": T},
-        {"id": gid(2), "state": "pending", "tierCap": ["superuser"], "createdAtMs": T},
-        {"id": gid(3), "state": "pending", "tierCap": [], "createdAtMs": T + 1},
-        {"id": gid(3), "state": "active", "tierCap": ["read"], "createdAtMs": T + 2},
+        {"id": gid(0), "state": "active", "cap": ["read", "change"], "createdAt": T, "extra": 1},
+        {"id": gid(1), "state": "snoozed", "cap": ["read"], "createdAt": T},
+        {"id": gid(2), "state": "pending", "cap": ["superuser"], "createdAt": T},
+        {"id": gid(3), "state": "pending", "cap": [], "createdAt": T + 1},
+        {"id": gid(3), "state": "active", "cap": ["read"], "createdAt": T + 2},
     ]);
     wire(
         &mut l,
@@ -102,7 +114,7 @@ fn the_wire_forms_of_the_server_read_alike_a_bare_list_a_cap_as_text_and_unknown
 fn a_body_with_a_time_past_two_to_the_53_or_too_many_rows_is_a_failed_read() {
     let mut l = Loopback::live();
     agents_with(&mut l, vec![]);
-    let huge = json!({"grants": [{"id": gid(0), "state": "active", "tierCap": ["read"], "createdAtMs": 9_007_199_254_740_992u64}]});
+    let huge = json!({"grants": [{"id": gid(0), "state": "active", "cap": ["read"], "createdAt": 9_007_199_254_740_992u64}]});
     wire(
         &mut l,
         AccessAnswer::Grants {
@@ -123,7 +135,7 @@ fn a_body_with_a_time_past_two_to_the_53_or_too_many_rows_is_a_failed_read() {
         )
     };
     let many: Vec<Value> = (0..201u8)
-        .map(|n| json!({"id": id(n), "state": "active", "tierCap": ["read"], "createdAtMs": n}))
+        .map(|n| json!({"id": id(n), "state": "active", "cap": ["read"], "createdAt": n}))
         .collect();
     op(&mut l, AccessOp::Retry {});
     wire(

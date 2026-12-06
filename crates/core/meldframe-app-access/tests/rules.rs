@@ -110,8 +110,8 @@ fn the_limits_are_the_servers() {
 fn a_screen_on_a_bare_state_from_sign_in_to_a_revoke() {
     let mut s = AccessState::default();
     assert_eq!(s.session, SessionState::Unknown {});
-    let who = json!({"person": {"id": "per_aaaaaaaaaaaaaaaaaaaa", "name": "Ada"},
-                     "workspace": {"id": "ws_aaaaaaaaaaaaaaaaaaaa", "name": "Home"}});
+    let who = json!({"workspace": "ws_aaaaaaaaaaaaaaaaaaaa", "actor": "person:per_aaaaaaaaaaaaaaaaaaaa",
+                     "tiers": ["read", "change", "delete"]});
     let (fx, ev) = answered(
         &mut s,
         AccessAnswer::Session {
@@ -131,7 +131,7 @@ fn a_screen_on_a_bare_state_from_sign_in_to_a_revoke() {
     assert_eq!(fx_json(&fx), asked(AccessRequest::FetchGrants {}));
 
     let grants = json!({"grants": [{"id": "gr_aaaaaaaaaaaaaaaaaaaa", "label": "Claude", "state": "pending",
-                                    "tierCap": ["read", "change"], "createdAtMs": 5}]});
+                                    "cap": ["read", "change"], "createdAt": 5}]});
     answered(
         &mut s,
         AccessAnswer::Grants {

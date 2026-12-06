@@ -50,7 +50,7 @@ fn requests(fx: &Value) -> Vec<Value> {
 }
 
 fn signed_in(b: &mut Bridge) {
-    let who = json!({"person": {"id": PERSON, "name": "Ada"}, "workspace": {"id": "ws_aaaaaaaaaaaaaaaaaaaa", "name": "Home"}});
+    let who = json!({"workspace": "ws_aaaaaaaaaaaaaaaaaaaa", "actor": format!("person:{PERSON}"), "tiers": ["read", "change", "delete"]});
     answer(
         b,
         json!({"route": "session", "status": 200, "body": who.to_string()}),
@@ -68,14 +68,14 @@ fn the_state_starts_unknown_and_a_check_asks_the_shell_for_the_session() {
 }
 
 #[test]
-fn a_session_answer_signs_in_with_the_names_in_camel_case_and_raises_the_event() {
+fn a_session_answer_signs_in_with_the_fields_in_camel_case_and_raises_the_event() {
     let mut b = bridge();
     events(&mut b);
     signed_in(&mut b);
     assert_eq!(
         state(&b)["session"],
-        json!({"state": "signedIn", "personId": PERSON, "actor": format!("person:{PERSON}"), "name": "Ada",
-               "workspaceId": "ws_aaaaaaaaaaaaaaaaaaaa", "workspaceName": "Home"})
+        json!({"state": "signedIn", "personId": PERSON, "actor": format!("person:{PERSON}"), "name": PERSON,
+               "workspaceId": "ws_aaaaaaaaaaaaaaaaaaaa", "workspaceName": "ws_aaaaaaaaaaaaaaaaaaaa"})
     );
     assert!(
         events(&mut b)
@@ -91,7 +91,7 @@ fn a_grant_goes_from_pending_to_approved_with_the_cap_that_was_picked() {
     signed_in(&mut b);
     let fx = access(&mut b, json!({"type": "show", "screen": "agents"}));
     assert_eq!(requests(&fx), vec![json!({"type": "fetchGrants"})]);
-    let body = json!({"grants": [{"id": GRANT, "label": "Claude", "state": "pending", "tierCap": ["read", "change", "delete"], "createdAtMs": T}]});
+    let body = json!({"grants": [{"id": GRANT, "label": "Claude", "state": "pending", "cap": ["read", "change", "delete"], "createdAt": T}]});
     answer(
         &mut b,
         json!({"route": "grants", "status": 200, "body": body.to_string()}),

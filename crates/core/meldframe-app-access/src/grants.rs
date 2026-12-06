@@ -1,6 +1,8 @@
 //! `GET /v1/grants`: the grants of the person's workspace as rows of the Connected agents screen. The body is
-//! `{"grants": [...]}` (or the bare list), each row `{id, label, state, tierCap, createdAtMs, lastUsedMs?, revokedAtMs?,
-//! revokeReason?, idpRevoke?}`; a field no one here knows is ignored.
+//! `{"grants": [...], "total"}` (or the bare list), each row `{id, actor, label, state, cap, createdAt, lastUsedAt,
+//! revokedAt, revokeReason, idpRevoke, confirmedAt, idpAttempts, idpNextAttemptAt}` as `meldframe-http-grants` writes it
+//! (`wire.rs`), with the times in milliseconds and the last ones null where they do not apply; a field no one here
+//! knows is ignored.
 //!
 //! A row the app does not understand grants nothing extra and shows nothing: an unknown `state` leaves the row out, an
 //! unknown tier word counts for nothing and an empty cap reads as Read only (ADR-0022, G5), an unknown reason or revoke
@@ -39,19 +41,13 @@ struct Raw<'a> {
 }
 
 /// The tiers a cap names, in the order of the tiers; a word that is not a tier counts for nothing, and none at all is
-/// Read only. The cap is a list of words or one text of words with commas; anything else is not the server's.
+/// Read only. The server writes the cap as a list of words; anything else is not the server's.
 fn cap_of(v: &Value) -> Option<Vec<Tier>> {
-    let named = |w: &str| match v {
-        Value::Array(l) => l.iter().any(|x| x.as_str() == Some(w)),
-        Value::String(t) => t.split(',').any(|x| x == w),
-        _ => false,
-    };
-    match v {
-        Value::Array(l) if l.iter().all(Value::is_string) => {}
-        Value::String(_) => {}
-        _ => return None,
+    let list = v.as_array()?;
+    if !list.iter().all(Value::is_string) {
+        return None;
     }
-    let mut cap = tiers(&|_, w| named(w));
+    let mut cap = tiers(&|_, w| list.iter().any(|x| x.as_str() == Some(w)));
     if cap.is_empty() {
         cap.push(Tier::Read);
     }
@@ -65,10 +61,10 @@ fn raw(v: &Value) -> Option<Raw<'_>> {
         id: json::text(o, "id")?,
         label: json::opt_text(o, "label").ok()?,
         state: json::text(o, "state")?,
-        cap: cap_of(json::field(o, "tierCap")?)?,
-        created_at_ms: json::number(o, "createdAtMs")?,
-        last_used_ms: json::opt_number(o, "lastUsedMs").ok()?,
-        revoked_at_ms: json::opt_number(o, "revokedAtMs").ok()?,
+        cap: cap_of(json::field(o, "cap")?)?,
+        created_at_ms: json::number(o, "createdAt")?,
+        last_used_ms: json::opt_number(o, "lastUsedAt").ok()?,
+        revoked_at_ms: json::opt_number(o, "revokedAt").ok()?,
         revoke_reason: json::opt_text(o, "revokeReason").ok()?,
         idp_revoke: json::opt_text(o, "idpRevoke").ok()?,
     };
