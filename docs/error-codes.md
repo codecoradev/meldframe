@@ -363,3 +363,28 @@ The list route, `GET /v1/files/{file}/batches` (ADR-0021), answers with the tran
 The MCP tool `get_batches` (a Read; it is not listed, and a call to it is an unknown tool, unless the registry's policy for it is Auto) fails as a tool error with `invalid` (a bad file name, a `limit` outside 1 to 50, an `actor` that is not a valid actor), `bad_request` (arguments that do not fit its input schema, such as an unknown field) or `unavailable` (retryable). A batch whose actor, key prefix, tool or reviewer name holds a control or hidden character is left out of the answer and counted in `withheld`.
 
 The checkpoint requests are reported as `Action::CheckpointRequestFailed { request, code }` (the request is a list, a post with its key or a state with its number, so the app knows which failed), with the code of the answer under the same rule, `not_found` for a 404 that has no error body (a server that keeps no checkpoints), and `unavailable` when the request did not get through. The web link reports a refused or failed fetch or review as `Action::BatchRequestFailed { code }` with the code of the answer when it is a snake_case word of at most 64 characters (`forbidden`, `not_found`, `invalid`, `rate_limited`), and `unavailable` when the request did not get through or the answer holds no usable code. The panel has words for each of these and for the app layer's refusals (`unknown_batch`, `no_batch_number`, and the review and checkpoint codes above); a refusal it has no words for is left to the page's toast.
+
+## Sign in (ADR-0022, slice 11b)
+
+The sign-in routes of `meldframe-http-oidc` (`GET` and `POST /v1/auth/login`, `GET /v1/auth/callback`) are opened by a
+person's browser, so a sign-in that fails is not a JSON error: it is a `303` to `/?login_error=<code>`, with one of the
+eight codes below and nothing else in the address (no provider text, no subject, no detail). The page words each code.
+The codes are closed, never change meaning and are never reused; the login cookie is cleared on every one of them.
+
+| `login_error` | Meaning and typical cause | What the person should do next |
+| --- | --- | --- |
+| `cancelled` | The person said no at the provider (`access_denied`). | Start again when ready. |
+| `expired` | The attempt is gone or too old: no login cookie, no record (it was used, or it never was), or ten minutes passed. A callback that is replayed is this too. | Start again. |
+| `state` | The `state` of the response is not the one that was sent, is missing, repeated, over 512 bytes, or the query does not decode or is over 4 KiB. | Start again from the page; a link someone else sent is the likely cause. |
+| `issuer` | The response names another issuer, repeats `iss`, or has none where one is required (the provider says it sends one, or `require_iss` is set). | Start again; if it repeats, tell the operator. |
+| `exchange` | The provider refused the code, or `code` or `error` was missing, repeated or over its bound. | Start again. |
+| `token` | The ID token broke a rule (signature, issuer, audience, expiry, nonce, type). | Start again; if it repeats, tell the operator. |
+| `signup_closed` | The person is not admitted: sign-up is closed and the subject is not listed, the number of people is at its cap, or the person is disabled. The auth log tells the three apart (`signup_closed`, `people_full`, `person_disabled`); the person is told one word. | Ask the owner to allow the account. |
+| `unavailable` | The provider, the store or the source of randomness could not answer, or the callback took over 10 seconds. Retryable. | Try again in a moment. |
+
+A refusal that is not about the sign-in itself is the JSON error of the transport, with the same shape and codes as the
+table of transport codes: `origin_not_allowed` (403: the `POST` of the login did not come from the page of this server),
+`rate_limited` (429 with `Retry-After`: 10 logins and 20 callbacks a minute for one client address, and 10 logins begun in
+the 10 minutes of an attempt), `too_large` (413: these routes take no body; a `Content-Length` over 1 KiB, one that does
+not parse, two, or a `Transfer-Encoding` is refused before anything is read) and `method_not_allowed` (405 with `Allow`:
+a `HEAD`, which a link prefetch sends, never reaches either route).

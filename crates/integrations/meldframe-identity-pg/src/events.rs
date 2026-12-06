@@ -152,6 +152,36 @@ impl NewEvent {
         self.grant = Some(grant.clone());
         self
     }
+
+    /// What happened.
+    pub fn kind(&self) -> EventKind {
+        self.kind
+    }
+
+    /// The person it was about, if it was about one.
+    pub fn person(&self) -> Option<&PersonId> {
+        self.person.as_ref()
+    }
+
+    /// The workspace it was in, if it was in one.
+    pub fn workspace(&self) -> Option<&WorkspaceId> {
+        self.workspace.as_ref()
+    }
+
+    /// The grant it was about, if it was about one.
+    pub fn grant(&self) -> Option<&GrantId> {
+        self.grant.as_ref()
+    }
+
+    /// The code of the event.
+    pub fn code(&self) -> &str {
+        &self.code
+    }
+
+    /// The subject of a refused sign-in: the only text of a person an event holds.
+    pub fn subject(&self) -> Option<&str> {
+        self.subject.as_deref()
+    }
 }
 
 /// What writing an event came to.

@@ -16,6 +16,13 @@ pub const SESSION_COOKIE: &str = "__Host-mf_sid";
 /// cannot be `Secure`; nowhere else.
 pub const SESSION_COOKIE_PLAIN: &str = "mf_sid";
 
+/// The name of the login cookie where the public origin is https: it binds a login attempt to the browser that began it
+/// (ADR-0022, "How a person signs in"), with the same `__Host-` guarantees as [`SESSION_COOKIE`].
+pub const LOGIN_COOKIE: &str = "__Host-mf_login";
+
+/// The name of the login cookie where the public origin is plain http on a loopback name (development).
+pub const LOGIN_COOKIE_PLAIN: &str = "mf_login";
+
 /// Most bytes of the value of the session cookie (a session id is 32 random bytes in base64url, 43).
 pub const MAX_COOKIE_VALUE: usize = 64;
 

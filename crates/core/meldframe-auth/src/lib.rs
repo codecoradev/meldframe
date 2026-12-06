@@ -21,8 +21,8 @@ mod sessions;
 
 pub use bus::{RevocationBus, Revoked};
 pub use cookie::{
-    CookieError, MAX_COOKIE_BYTES, MAX_COOKIE_PAIRS, MAX_COOKIE_VALUE, SESSION_COOKIE,
-    SESSION_COOKIE_PLAIN, cookie_value,
+    CookieError, LOGIN_COOKIE, LOGIN_COOKIE_PLAIN, MAX_COOKIE_BYTES, MAX_COOKIE_PAIRS,
+    MAX_COOKIE_VALUE, SESSION_COOKIE, SESSION_COOKIE_PLAIN, cookie_value,
 };
 pub use credential::Credential;
 pub use dev::{
