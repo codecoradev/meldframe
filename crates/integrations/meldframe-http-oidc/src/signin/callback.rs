@@ -83,7 +83,9 @@ async fn run<S: IdentityStore + Send + 'static>(
     let subject = Subject::new(&issuer, signed.subject()).map_err(|_| LoginError::Token)?;
     let admitted = admit(svc, subject, signed.name().unwrap_or("")).await?;
     // The person is in: the session the browser had before ends now, and not before.
-    svc.end_session_of(svc.session_cookie(headers)).await;
+    let _ = svc
+        .end_session_of(svc.session_cookie(headers), "replaced_by_sign_in")
+        .await;
     let cookie = start(svc, &admitted, signed.sid()).await?;
     Ok((record.return_to().as_str().to_owned(), cookie))
 }

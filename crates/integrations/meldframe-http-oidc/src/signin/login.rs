@@ -39,7 +39,7 @@ pub(crate) async fn login<S: IdentityStore + Send + 'static>(
     let mut cookies_out: Vec<HeaderValue> = Vec::new();
     if post {
         let old = svc.session_cookie(req.headers());
-        svc.end_session_of(old).await;
+        let _ = svc.end_session_of(old, "signed_out_for_login").await;
         cookies_out.push(cookies::session_clear(&svc.config.public_origin));
     }
     let return_to = query::return_to(req.uri().query());

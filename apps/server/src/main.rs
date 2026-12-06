@@ -30,6 +30,11 @@ const CAPTURE: capture::Config = capture::Config {
 };
 
 fn main() {
+    // `admin ...` is a command, not a server (ADR-0022, slice 12): it runs and exits before anything else is read.
+    if let Some(code) = meldframe_http_oidc::admin::from_args(&std::env::args().collect::<Vec<_>>())
+    {
+        std::process::exit(code);
+    }
     // Serve only when asked, and read secrets from the environment, never from argv. Postgres (and its
     // migrations) is touched only when serving: DATABASE_URL set, else memory.
     let listen = std::env::var("MELDFRAME_LISTEN").ok();

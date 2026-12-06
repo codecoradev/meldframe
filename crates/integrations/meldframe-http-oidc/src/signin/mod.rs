@@ -13,19 +13,22 @@
 
 mod callback;
 mod config;
-mod cookies;
+pub(crate) mod cookies;
 mod entropy;
 mod limits;
 mod log;
 mod login;
 mod query;
-mod reply;
+pub(crate) mod reply;
 mod routes;
 mod service;
 mod session;
 
 pub use config::{CALLBACK_PATH, CALLBACK_TIMEOUT, ConfigError, SignInConfig};
 pub use entropy::{Entropy, EntropyError, OsEntropy};
+pub(crate) use limits::Window;
 pub use log::{AuthLog, MEMORY_LOG_CAP, MemoryLog};
 pub use reply::LoginError;
+pub(crate) use routes::no_store;
 pub use routes::{LOGIN_PATH, SESSION_PATH, SignInRoutes};
+pub(crate) use service::{Service, declared_over, sign_out};

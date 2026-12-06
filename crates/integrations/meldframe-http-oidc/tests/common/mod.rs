@@ -1,7 +1,9 @@
 //! The fake provider with a web client, the client under test, a clock that both move, and the steps of a login.
 #![allow(dead_code)]
 
+pub mod admin;
 pub mod signin;
+pub mod signout;
 pub mod stub;
 
 use meldframe_fake_idp::{Client, Clock as FakeClock, FakeIdp, Settings as FakeSettings, request};

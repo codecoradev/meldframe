@@ -7,7 +7,8 @@
 
 use meldframe_identity::IdentityError;
 use meldframe_identity_pg::{
-    AuthEvent, EventKind, MAX_REFUSED_PER_DAY, NewEvent, PgIdentity, Recorded, day_of,
+    AuthEvent, EVENT_RETENTION_MS, EventKind, MAX_REFUSED_PER_DAY, NewEvent, PgIdentity, Recorded,
+    Refused, day_of,
 };
 use std::sync::Mutex;
 
@@ -16,11 +17,32 @@ use std::sync::Mutex;
 pub trait AuthLog: Send + Sync + 'static {
     /// Writes `event` at `now_ms` (see the bounds in the module documentation) and says what came of it.
     fn record(&self, event: &NewEvent, now_ms: u64) -> Result<Recorded, IdentityError>;
+
+    /// Removes the events older than [`EVENT_RETENTION_MS`] (90 days) at `now_ms` and nothing younger; the number
+    /// removed. The janitor calls it. A log that keeps nothing across a restart and has its own cap may take the
+    /// default, which removes nothing.
+    fn purge(&self, _now_ms: u64) -> Result<u64, IdentityError> {
+        Ok(0)
+    }
+
+    /// The subjects that were refused sign-up, the latest first, at most `limit`: what the owner reads to allow one.
+    /// A log that keeps no such rows takes the default, which has none.
+    fn refused(&self, _limit: usize) -> Result<Vec<Refused>, IdentityError> {
+        Ok(Vec::new())
+    }
 }
 
 impl AuthLog for PgIdentity {
     fn record(&self, event: &NewEvent, now_ms: u64) -> Result<Recorded, IdentityError> {
         self.record_event(event, now_ms)
+    }
+
+    fn purge(&self, now_ms: u64) -> Result<u64, IdentityError> {
+        self.purge_events(now_ms)
+    }
+
+    fn refused(&self, limit: usize) -> Result<Vec<Refused>, IdentityError> {
+        PgIdentity::refused(self, limit)
     }
 }
 
@@ -80,5 +102,36 @@ impl AuthLog for MemoryLog {
             at_ms: now_ms,
         });
         Ok(Recorded::Written)
+    }
+
+    fn purge(&self, now_ms: u64) -> Result<u64, IdentityError> {
+        let mut events = self.events.lock().map_err(|_| IdentityError::Unavailable)?;
+        let before = events.len();
+        let cut = now_ms.saturating_sub(EVENT_RETENTION_MS);
+        events.retain(|e| e.at_ms >= cut);
+        Ok((before - events.len()) as u64)
+    }
+
+    fn refused(&self, limit: usize) -> Result<Vec<Refused>, IdentityError> {
+        let events = self.events.lock().map_err(|_| IdentityError::Unavailable)?;
+        let mut latest: Vec<Refused> = Vec::new();
+        for e in events.iter().filter(|e| e.kind == EventKind::SignInRefused) {
+            let Some(subject) = &e.subject else { continue };
+            match latest.iter_mut().find(|r| &r.subject == subject) {
+                Some(seen) => seen.at_ms = seen.at_ms.max(e.at_ms),
+                None => latest.push(Refused {
+                    subject: subject.clone(),
+                    at_ms: e.at_ms,
+                }),
+            }
+        }
+        // The same order as the table's query: latest first, then by subject.
+        latest.sort_by(|a, b| {
+            b.at_ms
+                .cmp(&a.at_ms)
+                .then_with(|| a.subject.cmp(&b.subject))
+        });
+        latest.truncate(limit);
+        Ok(latest)
     }
 }
