@@ -6,6 +6,7 @@
 //! history of a file. This one is per call and includes the calls that wrote nothing.
 
 use meldframe_host::{Principal, Refusal};
+use meldframe_identity::GrantId;
 use meldframe_module::{Policy, RiskTier};
 use std::collections::VecDeque;
 
@@ -41,6 +42,12 @@ pub struct CallEntry {
     pub at: u64,
     pub workspace: String,
     pub actor: String,
+    /// The id of the agent grant the caller connected with (ADR-0022, slice 16a2): `Some` only for an agent whose
+    /// actor names a grant by an id of exactly the shape the identity store makes, so the log can say whose agent a
+    /// call was without holding more of the credential. `None` for a person, for a development token and for an
+    /// actor that only looks like a grant's. It proves no grant: the actor comes from the credential, and an id in
+    /// the log says only that a credential of that grant made the call.
+    pub grant_id: Option<String>,
     pub tool: String,
     pub file: String,
     /// The tier of the call: the tool's, or the tier that was refused. `None` when no tier could be told.
@@ -152,6 +159,14 @@ pub fn describe_code(code: Option<&str>) -> (Option<Decision>, String) {
     }
 }
 
+/// The grant id a principal's call is logged with: `Principal::grant_id` when it has exactly the shape of a
+/// [`GrantId`] (the stored column refuses any other, so an entry never holds one).
+fn grant_of(who: &Principal) -> Option<String> {
+    who.grant_id()
+        .and_then(|id| GrantId::parse(id).ok())
+        .map(|id| id.as_str().to_owned())
+}
+
 impl CallEntry {
     /// The entry for a call. Names are cut at 128 characters, so a caller cannot grow an entry by what it sends.
     pub fn new(
@@ -168,6 +183,7 @@ impl CallEntry {
             at,
             workspace: cap(&who.workspace),
             actor: cap(&who.actor),
+            grant_id: grant_of(who),
             tool: cap(tool),
             file: cap(file),
             risk,
@@ -209,6 +225,7 @@ impl CallEntry {
             at,
             workspace: cap(&who.workspace),
             actor: cap(&who.actor),
+            grant_id: grant_of(who),
             tool: cap(tool),
             file: cap(file),
             risk: tier,

@@ -39,10 +39,9 @@ fn the_migration_from_empty_made_every_identity_table() {
         tables,
         "agent_grants,allowed_subjects,auth_events,backchannel_jti,login_attempts,memberships,people,sign_in_sessions,workspaces"
     );
-    assert_eq!(
-        sql.number("select max(version) from _sqlx_migrations where success"),
-        9,
-        "the identity migration is the ninth"
+    assert!(
+        sql.number("select max(version) from _sqlx_migrations where success") >= 9,
+        "the identity migration is the ninth, and a later one may follow it"
     );
     assert_eq!(
         sql.text("select description from _sqlx_migrations where version = 9")

@@ -11,7 +11,13 @@ kind = "core"
 
 [dependencies]
 meldframe-host = { path = "../meldframe-host" }
+# `GrantId::parse`: the one rule of what a grant id looks like, which the stored log's column repeats.
+meldframe-identity = { path = "../meldframe-identity" }
 meldframe-module = { path = "../meldframe-module" }
+
+[dev-dependencies]
+# `Principal::person` and `Principal::agent` for the tests of who a call was for.
+meldframe-principal = { path = "../meldframe-principal", features = ["test-support"] }
 
 [lints]
 workspace = true

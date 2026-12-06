@@ -8,6 +8,7 @@ fn entry(at: u64) -> CallEntry {
         at,
         workspace: "ws".into(),
         actor: "agent:a".into(),
+        grant_id: None,
         tool: "paint".into(),
         file: "f".into(),
         risk: Some(RiskTier::Change),
