@@ -1,7 +1,7 @@
 //! E2.4: a frame delete is Ask. Through the server it opens an approval; the owner decides; the same call sent
 //! again is admitted once, or stays refused with a stable code. Every step is in the call log.
 
-use meldframe_approvals::{AnswerError, DecideError};
+use meldframe_approvals::{AnswerError, ApprovalState, DecideError};
 use meldframe_calls::Decision;
 use meldframe_host::{Op, Principal};
 use meldframe_module::{Module, Registrar, RiskTier};
@@ -24,6 +24,16 @@ fn agent() -> Principal {
 
 fn owner() -> Principal {
     Principal::person("ws_1", "owner:o")
+}
+
+/// The person's answer, as the routes make it: only a person has a `PersonRef` to pass.
+fn decide(
+    s: &mut Server,
+    who: &Principal,
+    id: &str,
+    approved: bool,
+) -> Result<ApprovalState, AnswerError> {
+    s.decide_approval(who.as_person().expect("a person"), id, approved)
 }
 
 fn frame(key: &str, id: &str) -> Op {
@@ -72,7 +82,7 @@ fn a_frame_delete_asks_and_writes_nothing() {
 fn an_approved_delete_is_admitted_once() {
     let mut s = server();
     let id = ask(&mut s, "k1");
-    s.decide_approval(&owner(), &id, true).unwrap();
+    decide(&mut s, &owner(), &id, true).unwrap();
     let done = s
         .submit_tool("paint", "f1", &agent(), vec![rm("k1", "f")])
         .unwrap();
@@ -85,7 +95,7 @@ fn an_approved_delete_is_admitted_once() {
 fn a_denied_delete_stays_refused_with_its_code() {
     let mut s = server();
     let id = ask(&mut s, "k1");
-    s.decide_approval(&owner(), &id, false).unwrap();
+    decide(&mut s, &owner(), &id, false).unwrap();
     for _ in 0..2 {
         let err = s
             .submit_tool("paint", "f1", &agent(), vec![rm("k1", "f")])
@@ -103,7 +113,7 @@ fn an_approval_that_ran_out_stays_refused_with_its_code() {
     // Past the ttl (400 ms) and before a prune forgets it (800 ms): wide margins, so a slow machine cannot flip it.
     std::thread::sleep(std::time::Duration::from_millis(500));
     assert_eq!(
-        s.decide_approval(&owner(), &id, true).unwrap_err(),
+        decide(&mut s, &owner(), &id, true).unwrap_err(),
         AnswerError::Decide(DecideError::Expired { id: id.clone() })
     );
     let err = s
@@ -114,12 +124,13 @@ fn an_approval_that_ran_out_stays_refused_with_its_code() {
 }
 
 #[test]
-fn an_agent_cannot_answer_an_approval_not_even_its_own() {
+fn an_agent_has_no_person_ref_to_answer_with_not_even_for_its_own_request() {
     let mut s = server();
     let id = ask(&mut s, "k1");
+    // `decide_approval` takes a `PersonRef`, and `as_person` makes one for a person's credential only, whatever the
+    // actor is called (the compile-fail cases are in `meldframe-approvals`).
     for who in [agent(), Principal::new("ws_1", "owner:o")] {
-        let err = s.decide_approval(&who, &id, true).unwrap_err();
-        assert_eq!(err, AnswerError::NotPerson);
+        assert!(who.as_person().is_none(), "{}", who.actor);
     }
     // Nothing was decided or logged as an answer: the delete still asks.
     assert_eq!(ask(&mut s, "k1"), id);
@@ -131,10 +142,10 @@ fn a_person_cannot_answer_its_own_request_and_another_workspace_cannot_see_it() 
     let mut s = server();
     let id = ask(&mut s, "k1");
     let own = Principal::person("ws_1", "agent:a");
-    let own = s.decide_approval(&own, &id, true).unwrap_err();
+    let own = decide(&mut s, &own, &id, true).unwrap_err();
     assert_eq!(own, AnswerError::OwnRequest { id: id.clone() });
     let other = Principal::person("ws_2", "owner:x");
-    let unknown = s.decide_approval(&other, &id, true).unwrap_err();
+    let unknown = decide(&mut s, &other, &id, true).unwrap_err();
     assert_eq!(
         unknown,
         AnswerError::Decide(DecideError::Unknown { id: id.clone() })
@@ -162,7 +173,7 @@ fn a_batch_that_holds_a_delete_is_still_forbidden() {
 fn the_call_log_holds_the_ask_the_answer_and_the_admission() {
     let mut s = server();
     let id = ask(&mut s, "k1");
-    s.decide_approval(&owner(), &id, true).unwrap();
+    decide(&mut s, &owner(), &id, true).unwrap();
     s.submit_tool("paint", "f1", &agent(), vec![rm("k1", "f")])
         .unwrap();
     let log = s.calls(10);
@@ -211,7 +222,7 @@ fn an_approved_op_that_the_room_then_refuses_is_spent() {
         Err(SubmitError::Approval(a)) => a.id().unwrap().to_string(),
         other => panic!("{other:?}"),
     };
-    s.decide_approval(&owner(), &id, true).unwrap();
+    decide(&mut s, &owner(), &id, true).unwrap();
     let err = s
         .submit_tool("paint", "f1", &agent(), vec![stale()])
         .unwrap_err();

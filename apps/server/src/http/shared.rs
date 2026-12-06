@@ -4,6 +4,7 @@ use super::failure_of;
 use crate::{AnyStore, Server, StreamId, SubmitError};
 use meldframe_host::{Principal, Room};
 use meldframe_http::Failure;
+use meldframe_principal::PersonRef;
 use meldframe_protocol::ServerMsg;
 use std::sync::{Mutex, MutexGuard};
 
@@ -37,14 +38,19 @@ impl SharedServer {
         self.lock().pending_approvals(workspace)
     }
 
-    /// The owner's answer to an approval (see `Server::decide_approval`).
+    /// The person's answer to an approval (see `Server::decide_approval`).
     pub fn decide_approval(
         &self,
-        who: &Principal,
+        who: PersonRef<'_>,
         id: &str,
         approved: bool,
     ) -> Result<meldframe_approvals::ApprovalState, meldframe_approvals::AnswerError> {
         self.lock().decide_approval(who, id, approved)
+    }
+
+    /// Deny the open approvals of an agent whose grant ended (see `Server::deny_open_approvals_of`).
+    pub fn deny_open_approvals_of(&self, workspace: &str, actor: &str) -> usize {
+        self.lock().deny_open_approvals_of(workspace, actor)
     }
 
     /// The bytes of ops a workspace has written and its storage limit (for the asset quota).

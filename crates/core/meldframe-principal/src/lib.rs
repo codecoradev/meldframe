@@ -247,4 +247,10 @@ impl<'a> PersonRef<'a> {
     pub fn actor(&self) -> &'a str {
         &self.principal.actor
     }
+
+    /// The principal this view was made from, for a caller that records who acted (the call log). It is the same
+    /// principal `as_person` was asked of, and giving it back makes no `PersonRef` from anything else.
+    pub fn principal(&self) -> &'a Principal {
+        self.principal
+    }
 }

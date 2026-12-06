@@ -321,7 +321,10 @@ async fn a_frame_delete_asks_the_owner_and_the_retry_after_approval_is_admitted(
     assert_eq!(r.body["error"]["retryable"], false);
     let id = r.body["error"]["approvalId"].as_str().unwrap().to_string();
     let owner = meldframe_principal::Principal::person("ws_1", "owner:o");
-    h.spy.server.decide_approval(&owner, &id, true).unwrap();
+    h.spy
+        .server
+        .decide_approval(owner.as_person().unwrap(), &id, true)
+        .unwrap();
     let again = call(&c, "apply_commands", delete).await;
     assert!(!again.is_error, "{}", again.body);
 }

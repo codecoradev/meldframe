@@ -161,15 +161,16 @@ async fn only_a_person_answers_an_agents_delete() {
     let (_, v) = rest_delete(&h, &ALL, &file, "del-1").await;
     let id = v["error"]["approvalId"].as_str().unwrap().to_owned();
     let agent = Principal::new("ws_1", "agent:all");
-    assert!(
-        h.spy.server.decide_approval(&agent, &id, true).is_err(),
-        "an agent answered"
-    );
+    // An agent has no `PersonRef` to answer with, whatever its actor says.
+    assert!(agent.as_person().is_none(), "an agent answered");
     let (status, v) = rest_delete(&h, &ALL, &file, "del-1").await;
     assert_eq!((status, code_of(&v)), (403, "approval_required"), "{v}");
     assert_eq!(nodes(&h, &file), Some(2));
     let owner = Principal::person("ws_1", "user:bea");
-    h.spy.server.decide_approval(&owner, &id, true).unwrap();
+    h.spy
+        .server
+        .decide_approval(owner.as_person().unwrap(), &id, true)
+        .unwrap();
     let (status, v) = rest_delete(&h, &ALL, &file, "del-1").await;
     assert_eq!(status, 200, "{v}");
     assert_eq!(nodes(&h, &file), Some(0));

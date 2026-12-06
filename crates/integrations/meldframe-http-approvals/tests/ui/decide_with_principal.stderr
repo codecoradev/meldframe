@@ -1,0 +1,13 @@
+error[E0308]: mismatched types
+ --> tests/ui/decide_with_principal.rs:7:29
+  |
+7 |     let _ = approver.decide(&agent, "apr_x", true);
+  |                      ------ ^^^^^^ expected `PersonRef<'_>`, found `&Principal`
+  |                      |
+  |                      arguments to this method are incorrect
+  |
+note: method defined here
+ --> src/approver.rs
+  |
+  |     fn decide(
+  |        ^^^^^^

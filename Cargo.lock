@@ -1199,6 +1199,7 @@ dependencies = [
  "meldframe-protocol",
  "meldframe-rooms",
  "serde_json",
+ "trybuild",
 ]
 
 [[package]]
@@ -1422,6 +1423,21 @@ dependencies = [
  "meldframe-principal",
  "serde_json",
  "tokio",
+]
+
+[[package]]
+name = "meldframe-http-approvals"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "meldframe-approvals",
+ "meldframe-http",
+ "meldframe-principal",
+ "meldframe-protocol",
+ "meldframe-text",
+ "serde_json",
+ "tokio",
+ "trybuild",
 ]
 
 [[package]]
@@ -1661,6 +1677,7 @@ dependencies = [
  "meldframe-host",
  "meldframe-http",
  "meldframe-http-agents",
+ "meldframe-http-approvals",
  "meldframe-http-grants",
  "meldframe-http-oidc",
  "meldframe-identity",

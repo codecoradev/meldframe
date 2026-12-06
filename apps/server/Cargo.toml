@@ -55,6 +55,10 @@ meldframe-calls = { path = "../../crates/core/meldframe-calls" }
 meldframe-host = { path = "../../crates/core/meldframe-host" }
 meldframe-module = { path = "../../crates/core/meldframe-module" }
 meldframe-http-agents = { path = "../../crates/integrations/meldframe-http-agents" }
+# The routes where a person answers an approval (ADR-0022, slice 17) and the seam the shared server implements for them.
+meldframe-http-approvals = { path = "../../crates/integrations/meldframe-http-approvals" }
+# `PersonRef`, which `decide_approval` takes: only a person can answer.
+meldframe-principal = { path = "../../crates/core/meldframe-principal" }
 meldframe-rooms = { path = "../../crates/core/meldframe-rooms" }
 example = { path = "../../crates/features/example/example", optional = true }
 capture = { path = "../../crates/features/capture/capture", optional = true }
@@ -359,6 +363,19 @@ required-features = ["mcp", "capture", "assets", "design-review", "export", "var
 
 [[test]]
 name = "principal_delete"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+# ADR-0022, slice 17: the person's routes for approvals, on the world of slice 15a with a cookie authenticator.
+[[test]]
+name = "approvals_routes"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+[[test]]
+name = "approvals_hostile"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
+[[test]]
+name = "approvals_input"
 required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
 
 # ADR-0022, slice 15b: `/mcp` as an OAuth protected resource. These use the world of slice 15a (every tool), so they
