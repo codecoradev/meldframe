@@ -9,6 +9,11 @@ publish.workspace = true
 [package.metadata.meldframe]
 kind = "core"
 
+[features]
+# The screens: the rules, the readers and the tables. Without it only `error_code` and `is_code` are left.
+default = ["access"]
+access = []
+
 [dependencies]
 meldframe-app-model = { path = "../meldframe-app-model" }
 meldframe-protocol = { path = "../meldframe-protocol" }

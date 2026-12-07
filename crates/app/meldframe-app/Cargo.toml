@@ -9,10 +9,15 @@ publish.workspace = true
 [package.metadata.meldframe]
 kind = "app"
 
+[features]
+# The access screens (ADR-0022, slice 18). Without it every access action is dropped; the Rune front end builds that way.
+default = ["access"]
+access = ["meldframe-app-access/access"]
+
 [dependencies]
 export = { path = "../../features/export/export" }
 meldframe-activity = { path = "../../core/meldframe-activity" }
-meldframe-app-access = { path = "../../core/meldframe-app-access" }
+meldframe-app-access = { path = "../../core/meldframe-app-access", default-features = false }
 meldframe-check = { path = "../../core/meldframe-check" }
 meldframe-checkpoints = { path = "../../core/meldframe-checkpoints" }
 meldframe-layout = { path = "../../core/meldframe-layout" }

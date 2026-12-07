@@ -1,14 +1,14 @@
-//! The code of an error answer of the server, read once for every route of the app layer.
+//! The code of an error answer of the server, read once for every route of the app layer. This file is not behind the
+//! `access` feature: every answer the app reads uses it.
 
-use crate::json;
+use serde_json::Value;
 
 /// The code of an error answer: a short snake_case word, else `unavailable`. The body may come from a proxy, so it is
 /// read as JSON and nothing else of it is kept.
 pub fn error_code(body: &str) -> String {
-    let code = json::parse(body).and_then(|v| {
-        let error = json::field(v.as_object()?, "error")?.as_object()?;
-        json::text(error, "code").map(String::from)
-    });
+    let code = serde_json::from_str::<Value>(body)
+        .ok()
+        .and_then(|v| v.get("error")?.get("code")?.as_str().map(String::from));
     match code {
         Some(c) if is_code(&c) => c,
         _ => "unavailable".into(),

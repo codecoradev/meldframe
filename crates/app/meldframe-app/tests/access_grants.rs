@@ -2,6 +2,8 @@
 //! a person picks (Read always in, the tiers independent), the buttons of each state, one request for each press with the
 //! row busy until its answer, and what a revoke does to the approvals on screen.
 
+#![cfg(feature = "access")]
+
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;

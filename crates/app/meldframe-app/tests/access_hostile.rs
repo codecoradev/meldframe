@@ -3,6 +3,8 @@
 //! capped once, where the answer enters the app layer, so what a front end draws holds no hidden or control character, no
 //! direction mark and nothing longer than its cap; ids and codes of the wrong shape are not kept at all.
 
+#![cfg(feature = "access")]
+
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;

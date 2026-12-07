@@ -2,6 +2,8 @@
 //! time, whether the server says so or not), Approve once and Deny and nothing else, one request for each answer with the
 //! row busy until it comes, the read that follows an `approval_required` refusal, and the polling of an open screen.
 
+#![cfg(feature = "access")]
+
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;

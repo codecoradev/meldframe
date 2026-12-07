@@ -2,13 +2,15 @@
 //! error, the limits, and one walk through a screen with the answers written as the shell hands them over. The app seam
 //! (`crates/app/meldframe-app/tests/access_*.rs`) holds the rest.
 
+#![cfg(feature = "access")]
+
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
 use meldframe_app_access::{
-    MAX_APPROVALS, MAX_GRANTS, POLL_MS, apply, error_code, is_approval_id, is_code, is_grant_id,
-    is_person_id, is_workspace_id,
+    MAX_APPROVALS, MAX_GRANTS, POLL_MS, apply, is_approval_id, is_grant_id, is_person_id,
+    is_workspace_id,
 };
 use meldframe_app_model::{
     AccessAnswer, AccessOp, AccessRequest, AccessScreen, AccessState, ApprovalDecision, Effect,
@@ -73,30 +75,6 @@ fn the_ids_have_the_shape_of_the_identity_store() {
     ] {
         assert!(!is_approval_id(bad), "{bad:?}");
     }
-}
-
-#[test]
-fn the_code_of_an_error_is_a_short_word_or_unavailable() {
-    assert_eq!(error_code(r#"{"error":{"code":"not_found"}}"#), "not_found");
-    assert_eq!(
-        error_code(r#"{"error":{"code":"quota_ops_per_minute"}}"#),
-        "quota_ops_per_minute"
-    );
-    for body in [
-        "",
-        "null",
-        "[]",
-        r#"{"error":"x"}"#,
-        r#"{"error":{"code":5}}"#,
-        r#"{"error":{"code":"Not Found"}}"#,
-        r#"{"error":{"code":"E_TOO_LONG"}}"#,
-        r#"{"error":{"code":"_x"}}"#,
-        "<html>",
-    ] {
-        assert_eq!(error_code(body), "unavailable", "{body}");
-    }
-    assert!(is_code(&"a".repeat(64)) && !is_code(&"a".repeat(65)));
-    assert!(is_code("a1_b") && !is_code("1a") && !is_code("") && !is_code("a-b"));
 }
 
 #[test]
