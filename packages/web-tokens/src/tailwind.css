@@ -88,6 +88,7 @@
 @source '../../web-activity/src';
 @source '../../web-feedback/src';
 @source '../../web-export/src';
+@source '../../web-access/src';
 @source '../../web-chrome/src';
 @source '../../web-shell/src';
 

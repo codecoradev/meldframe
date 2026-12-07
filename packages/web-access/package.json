@@ -1,0 +1,8 @@
+{
+  "name": "@meldframe/web-access",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Who is signed in and who the agents are, in the web client: the sign-in gate, the approvals panel and the Connected agents screen (the three tier lines, the cap, Deny, Allow again, sign out). Plain TypeScript and DOM, no framework (the Svelte and React clients are frozen). It reads the routes of the server and draws what they answer; the words are its own and the server's are never shown. Used as source by apps/web.",
+  "meldframe": { "kind": "view", "group": "access" }
+}

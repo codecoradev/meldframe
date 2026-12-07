@@ -361,6 +361,12 @@ required-features = ["capture"]
 [lints]
 workspace = true
 
+# ADR-0022, slice 19b: the server of the browser check of the access screens, composed here until slice 13a wires the same
+# routes into `main.rs`. It needs the tool routes (`example`) and the delete tool path of `mcp`.
+[[example]]
+name = "access_seam"
+required-features = ["mcp", "example"]
+
 # ADR-0022, slice 15a: the whole server as `main.rs` wires it, so every feature that adds a tool or a route is on.
 [[test]]
 name = "principal_routes"
