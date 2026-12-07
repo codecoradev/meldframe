@@ -302,7 +302,7 @@ jobs:
   # The wasm size check of the Rune web app (E8.4.4, first box; the same steps as rune-size.yml, which runs on pull requests that
   # change frontends/rune/). Every night on `develop`, whatever changed: it catches a growth that came in through a crate outside
   # frontends/rune/ (a core crate that Rune links), which the pull request workflow does not watch. The base is the commit itself,
-  # so it judges the wasm against the baseline committed in size-budget.json: over 5.0 MB gzip, or more than 5% over the
+  # so it judges the wasm against the baseline committed in size-budget.json: over 5.5 MB gzip (5,500,000 bytes), or more than 5% over the
   # baseline, fails; the way to accept a size is a pull request that raises the baseline with a "Size growth:" line. A run on
   # `develop` saves the compile cache (key rune-wasm) that the pull request workflow reads.
   rune-size:

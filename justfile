@@ -135,7 +135,7 @@ web-rune-support-test:
 web-rune-support:
     node frontends/rune/apps/web-rune/scripts/support.mjs
 
-# Build the Rune web app and judge its wasm size (E8.4.4): gzip level 9 against 5,000,000 bytes and the baseline of size-budget.json; pass `--base-ref origin/develop` to judge growth against the base branch
+# Build the Rune web app and judge its wasm size (E8.4.4): gzip level 9 against 5,500,000 bytes and the baseline of size-budget.json; pass `--base-ref origin/develop` to judge growth against the base branch
 web-rune-size *args:
     bash frontends/rune/apps/web-rune/build.sh
     node frontends/rune/apps/web-rune/scripts/size-budget.mjs {{args}}

@@ -1,5 +1,5 @@
 // The wasm size check of the Rune web app (E8.4.4, first box): measures the gzip size of the wasm that build.sh wrote and fails
-// above the budget of 5.0 MB (5,000,000 bytes) or when it grew more than 5% over the baseline of the base branch, unless the
+// above the budget of 5.5 MB (5,500,000 bytes) or when it grew more than 5% over the baseline of the base branch, unless the
 // pull request description has a line "Size growth: <why>". The rules are in size-budget-lib.mjs (unit tested); this file reads
 // the build, `size-budget.json` and the pull request text.
 //
@@ -16,7 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gzipBytes, judge, parseArgs, readReason } from './size-budget-lib.mjs';
+import { BUDGET_BYTES, gzipBytes, judge, parseArgs, readReason } from './size-budget-lib.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const app = join(here, '..');
@@ -82,7 +82,7 @@ if (measuredArg !== null) {
 
 const head = readHead();
 if (flag('--update')) {
-    const next = { ...(head ?? { budgetBytes: 5_000_000 }), baselineBytes: measured };
+    const next = { ...(head ?? { budgetBytes: BUDGET_BYTES }), baselineBytes: measured };
     writeFileSync(budgetFile, `${JSON.stringify(next, null, 2)}\n`);
     console.log(`size-budget: baseline is now ${measured} bytes in ${relative(repo, budgetFile)}`);
     process.exit(0);

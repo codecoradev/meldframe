@@ -137,7 +137,7 @@ the crate for wasm32 and runs none of them (the size check has its own workflow,
 | `intake-e2e.mjs`, `io-e2e.mjs` | Paste and drop of files within the server's caps; Blob download, clipboard and link from a click | Not run in CI; no browser drag from the machine |
 | `a11y.mjs` | The mirror tree, Chromium's accessibility tree, the keyboard path; Enter not pressing a button is asserted as a gap | No panels, node list or toolbar role; no WebKit, Safari or VoiceOver (manual script `docs/rune-web-a11y-ime-manual.md`, not run) |
 | `support.mjs` | Which page each browser gets (supported, Firefox, mobile), no wasm requested by a refused one | Detection by user agent on Chromium; the Safari smoke of E8.4.3 is not run |
-| `size-budget.mjs` | The gzip wasm is at most 5,000,000 bytes and grew at most 5% over the base baseline unless the description has `Size growth:` | Not a required check |
+| `size-budget.mjs` | The gzip wasm is at most 5,500,000 bytes (5.0 MB until 7 Dec 2026) and grew at most 5% over the base baseline unless the description has `Size growth:` | Not a required check |
 | `load-times.mjs` | First sign of the file and an interactive editor, cold and warm, unthrottled and 4G, Rune next to the legacy client | The bar of 1.5 times is for the owner to confirm; software GL |
 | `wheel-and-frames.mjs` | The first wheel after idle (C9 of the spike note), frames at rest, pan and zoom frame times | Latency is to the app's hook, not the present; no real GPU |
 

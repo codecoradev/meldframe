@@ -1,6 +1,6 @@
-# The wasm size check of the Rune web app (E8.4.4, first box): builds the wasm of `frontends/rune/apps/web-rune` and fails above 5.0 MB
-# gzip (5,000,000 bytes) or on a growth of more than 5% over the baseline of the base branch, unless the pull request description
-# has a line "Size growth: <why>" (frontends/rune/apps/web-rune/scripts/size-budget.mjs, rules in size-budget-lib.mjs).
+# The wasm size check of the Rune web app (E8.4.4, first box): builds the wasm of `frontends/rune/apps/web-rune` and fails above 5.5 MB
+# gzip (5,500,000 bytes; the owner raised it from 5.0 MB on 7 Dec 2026, decision 57) or on a growth of more than 5% over the
+# baseline of the base branch, unless the pull request description has a line "Size growth: <why>" (frontends/rune/apps/web-rune/scripts/size-budget.mjs, rules in size-budget-lib.mjs).
 #
 # NOT a required check, and not a job of ci.yml, for these reasons (measured on the runs of 30 Nov 2026):
 # - It has to build: the release build with Rune's size profile (thin LTO, one codegen unit) shares no artifacts with the `rune`

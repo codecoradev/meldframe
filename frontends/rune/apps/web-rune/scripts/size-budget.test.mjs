@@ -7,75 +7,81 @@ import { gzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { BUDGET_BYTES, REASON_MIN_CHARS, gzipBytes, judge, parseArgs, readReason } from './size-budget-lib.mjs';
 
-const BASE = { baselineBytes: 4_500_000, budgetBytes: BUDGET_BYTES };
+const BASE = { baselineBytes: 5_000_000, budgetBytes: BUDGET_BYTES };
 const REASON = 'the app layer now links the variables panel';
 const run = (measured, over = {}) => judge({ measured, base: BASE, head: BASE, reason: null, ...over });
 
-test('the budget is 5,000,000 bytes: the decimal megabyte, the stricter reading of 5.0 MB', () => {
-    assert.equal(BUDGET_BYTES, 5_000_000);
+test('the budget is 5,500,000 bytes: the owner raised it from 5,000,000 on 7 Dec 2026', () => {
+    assert.equal(BUDGET_BYTES, 5_500_000);
+    // The old budget is no longer a limit: a wasm just over it passes, one just over the new budget does not.
+    const near = { baselineBytes: 5_400_000, budgetBytes: BUDGET_BYTES };
+    assert.equal(run(5_000_001, { base: near, head: near }).ok, true);
+    assert.equal(run(5_500_000, { base: near, head: near }).ok, true);
+    assert.equal(run(5_500_001, { base: near, head: near }).ok, false);
 });
 
 test('no growth and a shrink pass, with no reason', () => {
-    assert.equal(run(4_500_000).ok, true);
+    assert.equal(run(5_000_000).ok, true);
     assert.equal(run(4_000_000).ok, true);
 });
 
 test('growth of 4.9% passes without a reason', () => {
-    const r = run(4_720_500); // +4.9%
+    const r = run(5_245_000); // +4.9%
     assert.equal(r.ok, true, r.failures.join('|'));
     assert.ok(Math.abs(r.growthPercent - 4.9) < 0.001);
 });
 
 test('growth of exactly 5% passes, one byte over fails', () => {
-    assert.equal(run(4_725_000).ok, true);
-    const r = run(4_725_001);
+    assert.equal(run(5_250_000).ok, true);
+    const r = run(5_250_001);
     assert.equal(r.ok, false);
     assert.match(r.failures[0], /5%/);
 });
 
 test('growth of 5.1% fails without a reason and passes with one', () => {
-    const bare = run(4_729_500); // +5.1%
+    const bare = run(5_255_000); // +5.1%
     assert.equal(bare.ok, false);
     assert.match(bare.failures.join('\n'), /Size growth:/);
-    const excused = run(4_729_500, { reason: REASON });
+    const excused = run(5_255_000, { reason: REASON });
     assert.equal(excused.ok, true, excused.failures.join('|'));
     assert.match(excused.notes.join('\n'), /the pull request says why/);
 });
 
 test('over the budget fails even with a reason', () => {
-    const r = run(5_000_001, { base: { baselineBytes: 4_990_000, budgetBytes: BUDGET_BYTES }, head: { baselineBytes: 4_990_000, budgetBytes: BUDGET_BYTES }, reason: REASON });
+    const near = { baselineBytes: 5_400_000, budgetBytes: BUDGET_BYTES };
+    const r = run(5_500_001, { base: near, head: near, reason: REASON });
     assert.equal(r.ok, false);
     assert.match(r.failures.join('\n'), /budget/);
-    assert.equal(run(5_000_000, { base: { baselineBytes: 4_990_000, budgetBytes: BUDGET_BYTES }, head: { baselineBytes: 4_990_000, budgetBytes: BUDGET_BYTES } }).ok, true);
+    assert.equal(run(5_500_000, { base: near, head: near }).ok, true);
 });
 
 test('raising the baseline in the pull request needs a reason even when the build did not grow', () => {
-    const head = { baselineBytes: 4_800_000, budgetBytes: BUDGET_BYTES };
-    assert.equal(run(4_500_000, { head }).ok, false);
-    assert.equal(run(4_500_000, { head, reason: REASON }).ok, true);
+    const head = { baselineBytes: 5_300_000, budgetBytes: BUDGET_BYTES };
+    assert.equal(run(5_000_000, { head }).ok, false);
+    assert.equal(run(5_000_000, { head, reason: REASON }).ok, true);
     // Lowering it is free.
-    assert.equal(run(4_300_000, { head: { baselineBytes: 4_300_000, budgetBytes: BUDGET_BYTES } }).ok, true);
+    assert.equal(run(4_800_000, { head: { baselineBytes: 4_800_000, budgetBytes: BUDGET_BYTES } }).ok, true);
 });
 
 test('the base decides: a head file with a higher budget does not loosen the gate', () => {
-    const head = { baselineBytes: 4_500_000, budgetBytes: 6_000_000 };
-    const r = run(5_500_000, { head, reason: REASON });
+    const head = { baselineBytes: 5_000_000, budgetBytes: 6_000_000 };
+    const r = run(5_500_001, { head, reason: REASON });
     assert.equal(r.ok, false);
     assert.match(r.failures.join('\n'), /budget/);
 });
 
 test('a changed budget fails on its own', () => {
-    const r = run(4_500_000, { head: { baselineBytes: 4_500_000, budgetBytes: 6_000_000 } });
+    const r = run(5_000_000, { head: { baselineBytes: 5_000_000, budgetBytes: 6_000_000 } });
     assert.equal(r.ok, false);
     assert.match(r.failures.join('\n'), /budget .* changed/);
 });
 
 test('no baseline on the base (the first pull request): the budget is checked, the growth is not', () => {
-    const head = { baselineBytes: 4_525_585, budgetBytes: BUDGET_BYTES };
-    const r = judge({ measured: 4_525_585, base: null, head, reason: null });
+    const head = { baselineBytes: 5_005_000, budgetBytes: BUDGET_BYTES };
+    const r = judge({ measured: 5_005_000, base: null, head, reason: null });
     assert.equal(r.ok, true, r.failures.join('|'));
     assert.match(r.notes.join('\n'), /no baseline on the base/);
-    assert.equal(judge({ measured: 5_100_000, base: null, head, reason: null }).ok, false);
+    assert.equal(judge({ measured: 5_600_000, base: null, head, reason: null }).ok, false);
 });
 
 test('no baseline anywhere: it fails and says to create the file', () => {
@@ -117,25 +123,25 @@ test('gzipBytes is gzip level 9: smaller than level 1 on a fixture that tells th
 });
 
 test('which budget counts: the base when it has a file, the head only when the base has none', () => {
-    const base = { baselineBytes: 4_800_000, budgetBytes: 5_000_000 };
-    const lowerHead = { baselineBytes: 4_800_000, budgetBytes: 4_000_000 };
-    const r = judge({ measured: 4_500_000, base, head: lowerHead, reason: null });
+    const base = { baselineBytes: 5_400_000, budgetBytes: 5_500_000 };
+    const lowerHead = { baselineBytes: 5_400_000, budgetBytes: 4_000_000 };
+    const r = judge({ measured: 5_000_000, base, head: lowerHead, reason: null });
     assert.equal(r.ok, false, 'a changed budget fails on its own');
     assert.ok(!r.failures.some((f) => /over the budget/.test(f)), 'the head budget of 4,000,000 is not the one measured against');
-    const loose = judge({ measured: 5_000_001, base, head: { ...base, budgetBytes: 9_000_000 }, reason: null });
-    assert.match(loose.failures.join('\n'), /over the budget of 5000000/);
+    const loose = judge({ measured: 5_500_001, base, head: { ...base, budgetBytes: 9_000_000 }, reason: null });
+    assert.match(loose.failures.join('\n'), /over the budget of 5500000/);
     const only = judge({ measured: 4_500_001, base: null, head: { baselineBytes: 4_000_000, budgetBytes: 4_500_000 }, reason: null });
     assert.match(only.failures.join('\n'), /over the budget of 4500000/, 'with no base file the head budget counts');
 });
 
 test('the percentage has four decimals: a failing byte over 5% does not print as a round 5.00%', () => {
-    const r = judge({ measured: 4_725_001, base: BASE, head: BASE, reason: null });
+    const r = judge({ measured: 5_250_001, base: BASE, head: BASE, reason: null });
     assert.match(r.failures[0], /5\.0000%/);
     assert.match(r.notes.join('\n'), /change 5\.0000%/);
 });
 
 test('the failure names the exact form of the reason line', () => {
-    const r = judge({ measured: 4_800_000, base: BASE, head: BASE, reason: null });
+    const r = judge({ measured: 5_300_000, base: BASE, head: BASE, reason: null });
     assert.match(r.failures[0], /starts with "Size growth:"/);
     assert.match(r.failures[0], /list item, bold text or a reason wrapped onto the next line does not count/);
 });

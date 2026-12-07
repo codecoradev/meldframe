@@ -140,3 +140,9 @@ Issue 252, item 4. Written as the lead's recommendation and checked against the 
 ## Workflow
 
 Branches `feat/`, `fix/`, `docs/`, `chore/` from `develop`; rebase onto `develop`; squash merge with a clean message; commits signed off (DCO); a local Cora agent review before every pull request (the Cora review in CI is an addition, not a replacement); all git artifacts in English.
+
+## Owner decisions of 7 Dec 2026
+
+| # | Decision | Status |
+|---|---|---|
+| 57 | The budget of the Rune web wasm is raised from 5,000,000 to 5,500,000 bytes of gzip (level 9, `app_bg.wasm`, E8.4.4 box 1). The owner decided this on 6 to 7 Dec 2026, relayed here by the agent that opened the pull request: `develop` is over the old budget (about 5,005,000 bytes in CI) since the grid layout model of E3.6 slice 1 (#804, about 11 KB of gzip), and the grid, access and panel slices that follow will keep adding, so 5.0 MB is not realistic with the app layer linked. 5.5 MB is 10% over the epic's 5.0 MB. Nothing else about the check changes: growth over the base baseline stays at 5% with the `Size growth:` line, the budget still has no escape, and a pull request that changes the budget still fails the check on its own (this one did, by design: the check is not required and the owner approved the change). The baseline in `size-budget.json` is set to what the `rune size` job of CI measures on `develop`, not the local build's. The change is `chore/rune-wasm-budget`; the figures are in `docs/rune-web-budgets.md` section 1 and the box in `docs/epics.md` E8.4.4. | decided (owner, 6 to 7 Dec 2026, relayed by the agent) |
