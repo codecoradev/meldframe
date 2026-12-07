@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-fake-idp"
-description = "A stand-in for the identity provider (Gatehouse) for tests (a dev-dependency only; it has no binary) (ADR-0022, slice 9): discovery, a key set that rotates, authorize, token, end-session, back-channel logout delivery, the grant revoke endpoint and a switch for each failure. It listens on loopback only, signs with fixed test keys only, is never a dependency of a product crate and is no part of a release build."
+description = "A stand-in for the identity provider (Gatehouse) for tests and development (a dev-dependency of tests; its one binary, `meldframe-fake-idp-serve`, runs it as a process for `just dev-signin` and the browser check) (ADR-0022, slice 9): discovery, a key set that rotates, authorize, token, end-session, back-channel logout delivery, the grant revoke endpoint and a switch for each failure. It listens on loopback only, signs with fixed test keys only, is never a dependency of a product crate and is no part of a release build."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -9,12 +9,20 @@ publish.workspace = true
 [package.metadata.meldframe]
 kind = "tool"
 
+# `test = false`: the checks of the binary are the integration tests of `tests/serve.rs`, which run the real binary.
+[[bin]]
+name = "meldframe-fake-idp-serve"
+path = "src/serve.rs"
+test = false
+
 [dependencies]
 # The pure rules the fake's own tests and conformance list judge its tokens with; the fake itself reads the PKCE
 # verifier shape and the tier words from it so that the two never disagree.
 meldframe-oidc = { path = "../meldframe-oidc" }
+# What a plain value is (no control or hidden character) for the arguments of the binary: the one reading of it.
+meldframe-text = { path = "../meldframe-text" }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
-tokio = { version = "1", features = ["rt", "net", "time", "sync", "macros", "io-util"] }
+tokio = { version = "1", features = ["rt", "net", "time", "sync", "macros", "io-util", "signal"] }
 base64 = "0.22"
 getrandom = "0.3"
 # Signing with the fixed test keys of `meldframe-oidc/tests/fixtures`: the one place outside tests that signs (`deny.toml`).

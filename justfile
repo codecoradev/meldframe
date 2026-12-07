@@ -29,12 +29,27 @@ web:
 
 dev-web: web
 
-# The web client in its sign-in mode (ADR-0022, slice 19b): no token, the browser's own cookies go to the server, which must be started with MELDFRAME_PUBLIC_ORIGIN
-# set to this page's origin (http://127.0.0.1:5173 by default; slice 13a makes `main.rs` serve the sign-in routes, so until it lands only the example server below answers them)
+# The web client in its sign-in mode (ADR-0022, slice 19b) on Vite's dev server: no token, the browser's own cookies go to a server that must be started with
+# MELDFRAME_PUBLIC_ORIGIN set to this page's origin (http://127.0.0.1:5173 by default). `meldframe-server` serves the sign-in routes since slice 13a; for the whole
+# stack in one command (the fake provider, the real server and the built editor on one origin) use `just dev-signin`
 web-signin:
     @[ -f apps/web/.wasm/meldframe_wasm_bg.wasm ] || bash tools/build-wasm.sh
     @cd apps/web && { [ -f node_modules/.package-lock.json ] && [ ! package-lock.json -nt node_modules/.package-lock.json ]; } || npm ci
     @cd apps/web && env -u MELDFRAME_WEB_TOKEN MELDFRAME_WEB_SIGNIN=1 npm run dev -- --host 127.0.0.1 --strictPort
+
+# The real stack for trying the sign-in by hand (ADR-0022, M2 closing proof): the fake identity provider as a process, `meldframe-server` as `main.rs` starts it
+# (sign-in configured, in memory) serving the built editor from its own origin; builds what is missing, prints the address to open (http://127.0.0.1:8085/, see
+# MELDFRAME_DEV_SIGNIN_PORT) and stops both with Ctrl-C; see docs/operations.md, Trying the sign-in by hand
+dev-signin:
+    bash scripts/dev-signin.sh
+
+# Browser check of the sign-in against the real server binary and the fake provider (`scripts/dev-signin.sh`): sign in, an edit through the real controls, the
+# provider's back-channel logout and Sign out closing the live and submit sockets with 4401 `session_ended`; needs the WASM bridge and Playwright on NODE_PATH, see AGENTS.md
+web-signin-e2e:
+    @[ -f apps/web/.wasm/meldframe_wasm_bg.wasm ] || bash tools/build-wasm.sh
+    @cd apps/web && { { [ -f node_modules/.package-lock.json ] && [ ! package-lock.json -nt node_modules/.package-lock.json ]; } || npm ci; } && npm run build
+    cargo build -p meldframe-server -p meldframe-fake-idp
+    node packages/web-access/scripts/signin-e2e.mjs
 
 # Browser check of the sign-in gate and the access screens against the example server (`apps/server/examples/access_seam.rs`, the fake provider) and the dev server in its sign-in mode; needs the WASM bridge (`just wasm-build`) and Playwright on NODE_PATH, see AGENTS.md
 web-access-e2e:
