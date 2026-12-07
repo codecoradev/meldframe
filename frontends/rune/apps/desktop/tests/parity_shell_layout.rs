@@ -80,13 +80,13 @@ fn gone(rt: &Rt, key: &str) -> bool {
 
 fn has_text(rt: &Rt, word: &str) -> bool {
     rt.elements().iter().any(|e| {
-        !e.exiting
-            && (e.text.as_deref() == Some(word) || e.label.as_deref() == Some(word))
+        !e.exiting && (e.text.as_deref() == Some(word) || e.label.as_deref() == Some(word))
     })
 }
 
 #[test]
-fn at_both_sizes_the_cards_the_bar_and_the_strip_are_where_the_design_puts_them_with_the_real_panels_inside() {
+fn at_both_sizes_the_cards_the_bar_and_the_strip_are_where_the_design_puts_them_with_the_real_panels_inside()
+ {
     for (w, h) in SIZES {
         let rt = open((w, h));
         let at = format!("{w}x{h}");
@@ -97,7 +97,12 @@ fn at_both_sizes_the_cards_the_bar_and_the_strip_are_where_the_design_puts_them_
             "{at}: the Layers card: inset 12, 260 wide"
         );
         assert_eq!(
-            [w - right_of(right), right[1], right[2], h - bottom_of(right)],
+            [
+                w - right_of(right),
+                right[1],
+                right[2],
+                h - bottom_of(right)
+            ],
             [12.0, 12.0, 288.0, 12.0],
             "{at}: the right card: inset 12, 288 wide"
         );
@@ -109,7 +114,11 @@ fn at_both_sizes_the_cards_the_bar_and_the_strip_are_where_the_design_puts_them_
         assert_eq!(rect(&rt, "layers-header")[3], 52.0, "{at}: the left header");
         assert_eq!(rect(&rt, "right-header")[3], 52.0, "{at}: the right header");
         // The tabs, by their names: the Activity tab carries its count in its name.
-        assert_eq!(must(&rt, "tab-design").label.as_deref(), Some("Design"), "{at}");
+        assert_eq!(
+            must(&rt, "tab-design").label.as_deref(),
+            Some("Design"),
+            "{at}"
+        );
         assert!(
             must(&rt, "tab-activity")
                 .label
@@ -120,7 +129,10 @@ fn at_both_sizes_the_cards_the_bar_and_the_strip_are_where_the_design_puts_them_
         assert!(!has_text(&rt, "Share"), "{at}: no Share");
         // The bar: centred, 20 from the bottom, 16 clear of both cards.
         let bar = rect(&rt, "toolbar");
-        assert!((bar[0] + bar[2] / 2.0 - w / 2.0).abs() < 1.0, "{at}: centred");
+        assert!(
+            (bar[0] + bar[2] / 2.0 - w / 2.0).abs() < 1.0,
+            "{at}: centred"
+        );
         assert_eq!(h - bottom_of(bar), 20.0, "{at}: 20 from the bottom");
         assert!(
             bar[0] - right_of(left) >= 16.0 && right[0] - right_of(bar) >= 16.0,
@@ -174,8 +186,15 @@ fn the_activity_tab_widens_the_card_to_360_and_the_arrows_and_home_move_between_
             "{at}: the bar clears the wider card"
         );
         press(&mut rt, Key::Home);
-        assert_eq!(rect(&rt, "right-card")[2], 288.0, "{at}: 288 on Design again");
-        assert!(element(&rt, "properties").is_some(), "{at}: the Properties panel is back");
+        assert_eq!(
+            rect(&rt, "right-card")[2],
+            288.0,
+            "{at}: 288 on Design again"
+        );
+        assert!(
+            element(&rt, "properties").is_some(),
+            "{at}: the Properties panel is back"
+        );
     }
 }
 
@@ -209,7 +228,10 @@ fn every_control_in_a_card_has_a_hit_area_of_24_points_or_more_on_both_tabs() {
                 .filter(|e| e.rect[2] < 24.0 || e.rect[3] < 24.0)
                 .map(|e| format!("{:?} {:?} {:?}", e.key, e.label, e.rect))
                 .collect();
-            assert!(small.is_empty(), "{w}x{h} activity={tab}: a hit area under 24 points: {small:?}");
+            assert!(
+                small.is_empty(),
+                "{w}x{h} activity={tab}: a hit area under 24 points: {small:?}"
+            );
         }
     }
 }
@@ -221,7 +243,11 @@ fn option_1_and_option_2_fold_the_cards_into_the_two_52_point_cards_and_open_the
         let at = format!("{w}x{h}");
         option_digit(&mut rt, '1');
         let tl = rect(&rt, "top-left-card");
-        assert_eq!([tl[0], tl[1], tl[3]], [16.0, 16.0, 52.0], "{at}: the top left card");
+        assert_eq!(
+            [tl[0], tl[1], tl[3]],
+            [16.0, 16.0, 52.0],
+            "{at}: the top left card"
+        );
         assert!(gone(&rt, "layers-card"), "{at}: the Layers card is gone");
         option_digit(&mut rt, '2');
         let tr = rect(&rt, "top-right-card");
@@ -231,12 +257,23 @@ fn option_1_and_option_2_fold_the_cards_into_the_two_52_point_cards_and_open_the
             "{at}: the top right card"
         );
         assert!(gone(&rt, "right-card"), "{at}: the right card is gone");
-        assert_eq!(pressed(&rt, "layers-toggle"), Some(false), "{at}: the toggle says it is folded");
+        assert_eq!(
+            pressed(&rt, "layers-toggle"),
+            Some(false),
+            "{at}: the toggle says it is folded"
+        );
         option_digit(&mut rt, '1');
-        assert!(element(&rt, "layers-card").is_some(), "{at}: the Layers card is back");
+        assert!(
+            element(&rt, "layers-card").is_some(),
+            "{at}: the Layers card is back"
+        );
         assert_eq!(rect(&rt, "layers-card")[2], 260.0);
         option_digit(&mut rt, '2');
-        assert_eq!(rect(&rt, "right-card")[2], 288.0, "{at}: and the right card");
+        assert_eq!(
+            rect(&rt, "right-card")[2],
+            288.0,
+            "{at}: and the right card"
+        );
     }
 }
 
@@ -250,8 +287,18 @@ fn known_gap_the_focus_does_not_follow_a_toggle_when_its_card_folds_it_goes_to_t
     // becomes the positive test the web script asks, and the row changes.
     let mut rt = open(SIZES[0]);
     for (toggle, folded, open_card, next) in [
-        ("layers-toggle", "top-left-card", "layers-card", "right-toggle"),
-        ("right-toggle", "top-right-card", "right-card", "tool-select"),
+        (
+            "layers-toggle",
+            "top-left-card",
+            "layers-card",
+            "right-toggle",
+        ),
+        (
+            "right-toggle",
+            "top-right-card",
+            "right-card",
+            "tool-select",
+        ),
     ] {
         tab_to_key(&mut rt, toggle);
         press(&mut rt, Key::Enter);
@@ -262,7 +309,10 @@ fn known_gap_the_focus_does_not_follow_a_toggle_when_its_card_folds_it_goes_to_t
             "{toggle}: the focus is on the next control and not on the folded card's toggle"
         );
         click(&mut rt, toggle);
-        assert!(element(&rt, open_card).is_some(), "{toggle}: the pointer opens the card again");
+        assert!(
+            element(&rt, open_card).is_some(),
+            "{toggle}: the pointer opens the card again"
+        );
     }
 }
 
@@ -300,13 +350,21 @@ fn the_question_mark_opens_the_sheet_which_keeps_the_focus_and_escape_gives_it_b
 #[test]
 fn known_gap_the_tool_buttons_are_the_kits_64_by_28_and_not_36_by_36() {
     let rt = open(SIZES[0]);
-    let sizes: Vec<(f32, f32)> = ["tool-select", "tool-frame", "tool-rectangle", "tool-ellipse", "tool-text", "undo", "redo"]
-        .iter()
-        .map(|k| {
-            let r = rect(&rt, k);
-            (r[2], r[3])
-        })
-        .collect();
+    let sizes: Vec<(f32, f32)> = [
+        "tool-select",
+        "tool-frame",
+        "tool-rectangle",
+        "tool-ellipse",
+        "tool-text",
+        "undo",
+        "redo",
+    ]
+    .iter()
+    .map(|k| {
+        let r = rect(&rt, k);
+        (r[2], r[3])
+    })
+    .collect();
     assert!(
         sizes.iter().all(|s| *s == (64.0, 28.0)),
         "the buttons of the bar are 64 by 28, the web's are 36 by 36 (layout-e2e): {sizes:?}"
@@ -319,10 +377,18 @@ fn known_gap_no_shortcuts_button_no_file_menu_no_zoom_menu_and_no_light_theme() 
     // The web layout has a Shortcuts button, a File menu and a zoom menu (zoom in, zoom out, 100%, fit, to selection), and draws both
     // themes. The Rune editor has the question mark key and the palette for those, a zoom readout that is text and one theme.
     for word in ["Shortcuts", "File"] {
-        assert!(!has_text(&rt, word), "a control named {word} exists now: the row changes");
+        assert!(
+            !has_text(&rt, word),
+            "a control named {word} exists now: the row changes"
+        );
     }
-    assert_eq!(must(&rt, "zoom").role, "text", "the zoom readout is a text and not a menu button");
-    let source = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/editor.rs")).expect("the source");
+    assert_eq!(
+        must(&rt, "zoom").role,
+        "text",
+        "the zoom readout is a text and not a menu button"
+    );
+    let source = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/editor.rs"))
+        .expect("the source");
     assert!(
         source.contains("Theme::Dark") && !source.contains("Theme::Light"),
         "the editor root hard-codes the dark theme: when a switch exists the light layout is asked too"

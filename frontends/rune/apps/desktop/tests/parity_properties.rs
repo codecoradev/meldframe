@@ -71,7 +71,13 @@ fn type_in(rt: &mut Rt, field: &str, text: &str) {
 /// Act on a control, read the node back, take one undo and read it again: the value changed to `want` and came back to what it was.
 /// The undo is the bar's button, which does not depend on where the focus is (a field keeps Control and Z for its own text).
 #[track_caller]
-fn step(rt: &mut Rt, id: &str, read: impl Fn(&Value) -> Value, want: Value, act: impl FnOnce(&mut Rt)) {
+fn step(
+    rt: &mut Rt,
+    id: &str,
+    read: impl Fn(&Value) -> Value,
+    want: Value,
+    act: impl FnOnce(&mut Rt),
+) {
     let before = read(&value_of(rt, id));
     assert_ne!(before, want, "the step must change the value");
     let sent = ops(rt).len();
@@ -121,7 +127,11 @@ fn fields_send_what_is_typed_the_name_a_position_and_an_opacity_in_percent() {
     step(&mut rt, "plain", at("opacity"), json!(0.4), |rt| {
         type_in(rt, "prop-opacity", "40")
     });
-    assert_eq!(shown(&rt, "prop-opacity"), "100", "and the undo shows the field again");
+    assert_eq!(
+        shown(&rt, "prop-opacity"),
+        "100",
+        "and the undo shows the field again"
+    );
 }
 
 #[test]
@@ -136,7 +146,11 @@ fn a_value_the_file_does_not_take_sends_nothing_and_the_field_shows_the_files_va
     ] {
         type_in(&mut rt, field, text);
         assert_eq!(ops(&rt).len(), before, "{field} {text}: no op");
-        assert_eq!(shown(&rt, field), was, "{field} {text}: the file's value is shown again");
+        assert_eq!(
+            shown(&rt, field),
+            was,
+            "{field} {text}: the file's value is shown again"
+        );
     }
     assert_eq!(value_of(&rt, "plain")["w"], 80.0);
     assert_eq!(value_of(&rt, "plain")["opacity"], 1.0);
@@ -152,12 +166,20 @@ fn escape_puts_the_value_back_and_a_field_is_new_for_the_next_node() {
     enter(&mut rt, "prop-name", "Draft");
     assert_eq!(shown(&rt, "prop-name"), "Draft");
     press(&mut rt, Key::Escape);
-    assert_eq!(shown(&rt, "prop-name"), "Plain", "Escape put the node's name back");
+    assert_eq!(
+        shown(&rt, "prop-name"),
+        "Plain",
+        "Escape put the node's name back"
+    );
     assert!(ops(&rt).is_empty(), "and sent nothing");
     // An uncommitted draft does not reach the next node.
     enter(&mut rt, "prop-name", "Stray");
     select(&mut rt, "kid");
-    assert_eq!(shown(&rt, "prop-name"), "Kid", "the field shows the next node");
+    assert_eq!(
+        shown(&rt, "prop-name"),
+        "Kid",
+        "the field shows the next node"
+    );
     assert!(ops(&rt).is_empty());
     assert_eq!(value_of(&rt, "plain")["name"], "Plain");
     assert_eq!(value_of(&rt, "kid")["name"], "Kid");
@@ -167,34 +189,71 @@ fn escape_puts_the_value_back_and_a_field_is_new_for_the_next_node() {
 fn the_sections_follow_the_kind_of_node() {
     let has = |rt: &Rt, key: &str| element(rt, key).is_some();
     let row = open("row");
-    assert!(has(&row, "prop-gap") && has(&row, "prop-padding") && has(&row, "prop-layout"), "a frame has the layout");
-    assert!(has(&row, "prop-border-width") && has(&row, "prop-shadow-0"), "its border and shadow");
-    assert!(!has(&row, "weight") && !has(&row, "prop-fontSize"), "and no text section");
+    assert!(
+        has(&row, "prop-gap") && has(&row, "prop-padding") && has(&row, "prop-layout"),
+        "a frame has the layout"
+    );
+    assert!(
+        has(&row, "prop-border-width") && has(&row, "prop-shadow-0"),
+        "its border and shadow"
+    );
+    assert!(
+        !has(&row, "weight") && !has(&row, "prop-fontSize"),
+        "and no text section"
+    );
     let text = open("txt");
-    assert!(has(&text, "prop-fontSize") && has(&text, "weight"), "a text has the text section");
-    assert!(!has(&text, "prop-gap") && !has(&text, "prop-layout"), "and no layout");
+    assert!(
+        has(&text, "prop-fontSize") && has(&text, "weight"),
+        "a text has the text section"
+    );
+    assert!(
+        !has(&text, "prop-gap") && !has(&text, "prop-layout"),
+        "and no layout"
+    );
     let kid = open("kid");
-    assert!(has(&kid, "prop-margin-top") && has(&kid, "prop-absolute"), "a child of a row has margins and Absolute");
+    assert!(
+        has(&kid, "prop-margin-top") && has(&kid, "prop-absolute"),
+        "a child of a row has margins and Absolute"
+    );
     let plain = open("plain");
-    assert!(!has(&plain, "prop-margin-top") && !has(&plain, "prop-absolute"), "a node on the page has neither");
+    assert!(
+        !has(&plain, "prop-margin-top") && !has(&plain, "prop-absolute"),
+        "a node on the page has neither"
+    );
 }
 
 #[test]
-fn the_layout_direction_clip_content_and_the_shadow_buttons_change_the_node_and_one_undo_brings_it_back() {
+fn the_layout_direction_clip_content_and_the_shadow_buttons_change_the_node_and_one_undo_brings_it_back()
+ {
     let mut rt = open("row");
     step(&mut rt, "row", at("layout"), json!("column"), |rt| {
         click(rt, "prop-layout-column")
     });
-    let clip = value_of(&rt, "row").get("clip").cloned().unwrap_or(json!(false));
-    step(&mut rt, "row", |v| v.get("clip").cloned().unwrap_or(json!(false)), json!(!clip.as_bool().unwrap_or(false)), |rt| {
-        click(rt, "prop-clip")
-    });
-    step(&mut rt, "row", |v| json!(v["shadows"].as_array().map_or(0, Vec::len)), json!(2), |rt| {
-        click(rt, "prop-shadow-add")
-    });
-    step(&mut rt, "row", |v| json!(v["shadows"].as_array().map_or(0, Vec::len)), json!(0), |rt| {
-        click(rt, "prop-shadow-0-remove")
-    });
+    let clip = value_of(&rt, "row")
+        .get("clip")
+        .cloned()
+        .unwrap_or(json!(false));
+    step(
+        &mut rt,
+        "row",
+        |v| v.get("clip").cloned().unwrap_or(json!(false)),
+        json!(!clip.as_bool().unwrap_or(false)),
+        |rt| click(rt, "prop-clip"),
+    );
+    step(
+        &mut rt,
+        "row",
+        |v| json!(v["shadows"].as_array().map_or(0, Vec::len)),
+        json!(2),
+        |rt| click(rt, "prop-shadow-add"),
+    );
+    step(
+        &mut rt,
+        "row",
+        |v| json!(v["shadows"].as_array().map_or(0, Vec::len)),
+        json!(0),
+        |rt| click(rt, "prop-shadow-0-remove"),
+    );
 }
 
 #[test]
@@ -223,55 +282,109 @@ fn the_fields_follow_a_change_of_an_agent() {
 #[test]
 fn a_row_frame_gap_padding_all_sides_and_one_side_align_and_justify() {
     let mut rt = open("row");
-    step(&mut rt, "row", at("gap"), json!(20.0), |rt| type_in(rt, "prop-gap", "20"));
-    step(&mut rt, "row", at("padding"), json!(12.0), |rt| type_in(rt, "prop-padding", "12"));
-    for (side, key) in [("top", "padT"), ("right", "padR"), ("bottom", "padB"), ("left", "padL")] {
-        step(&mut rt, "row", |v| v.get(key).cloned().unwrap_or(Value::Null), json!(30.0), |rt| {
-            type_in(rt, &format!("prop-padding-{side}"), "30")
-        });
+    step(&mut rt, "row", at("gap"), json!(20.0), |rt| {
+        type_in(rt, "prop-gap", "20")
+    });
+    step(&mut rt, "row", at("padding"), json!(12.0), |rt| {
+        type_in(rt, "prop-padding", "12")
+    });
+    for (side, key) in [
+        ("top", "padT"),
+        ("right", "padR"),
+        ("bottom", "padB"),
+        ("left", "padL"),
+    ] {
+        step(
+            &mut rt,
+            "row",
+            |v| v.get(key).cloned().unwrap_or(Value::Null),
+            json!(30.0),
+            |rt| type_in(rt, &format!("prop-padding-{side}"), "30"),
+        );
     }
-    step(&mut rt, "row", at("align"), json!("center"), |rt| click(rt, "prop-align-center"));
-    step(&mut rt, "row", at("justify"), json!("between"), |rt| click(rt, "prop-justify-between"));
+    step(&mut rt, "row", at("align"), json!("center"), |rt| {
+        click(rt, "prop-align-center")
+    });
+    step(&mut rt, "row", at("justify"), json!("between"), |rt| {
+        click(rt, "prop-justify-between")
+    });
 }
 
 #[test]
 fn a_node_in_a_row_sizing_margins_absolute_position_and_the_corner_radius() {
     let mut rt = open("kid");
-    step(&mut rt, "kid", at("sw"), json!("hug"), |rt| click(rt, "prop-sw-hug"));
-    step(&mut rt, "kid", at("sh"), json!("fill"), |rt| click(rt, "prop-sh-fill"));
-    for (side, key) in [("top", "marT"), ("right", "marR"), ("bottom", "marB"), ("left", "marL")] {
+    step(&mut rt, "kid", at("sw"), json!("hug"), |rt| {
+        click(rt, "prop-sw-hug")
+    });
+    step(&mut rt, "kid", at("sh"), json!("fill"), |rt| {
+        click(rt, "prop-sh-fill")
+    });
+    for (side, key) in [
+        ("top", "marT"),
+        ("right", "marR"),
+        ("bottom", "marB"),
+        ("left", "marL"),
+    ] {
         step(&mut rt, "kid", at(key), json!(9.0), |rt| {
             type_in(rt, &format!("prop-margin-{side}"), "9")
         });
     }
-    step(&mut rt, "kid", at("absolute"), json!(true), |rt| click(rt, "prop-absolute"));
-    step(&mut rt, "kid", at("radius"), json!(12.0), |rt| type_in(rt, "prop-radius", "12"));
+    step(&mut rt, "kid", at("absolute"), json!(true), |rt| {
+        click(rt, "prop-absolute")
+    });
+    step(&mut rt, "kid", at("radius"), json!(12.0), |rt| {
+        type_in(rt, "prop-radius", "12")
+    });
 }
 
 #[test]
 fn a_gradient_the_type_the_angle_the_colour_and_position_of_a_stop_add_stop_and_remove_stop() {
     let mut rt = open("grad");
-    step(&mut rt, "grad", |v| v["gradient"]["kind"].clone(), json!("radial"), |rt| {
-        click(rt, "prop-fill-type-radial")
+    step(
+        &mut rt,
+        "grad",
+        |v| v["gradient"]["kind"].clone(),
+        json!("radial"),
+        |rt| click(rt, "prop-fill-type-radial"),
+    );
+    step(&mut rt, "grad", gradient("angle"), json!(45.0), |rt| {
+        type_in(rt, "prop-gradient-angle", "45")
     });
-    step(&mut rt, "grad", gradient("angle"), json!(45.0), |rt| type_in(rt, "prop-gradient-angle", "45"));
-    step(&mut rt, "grad", |v| v["gradient"]["stops"][0]["color"].clone(), json!("#abcdef"), |rt| {
-        type_in(rt, "prop-gradient-0-color", "#abcdef")
-    });
-    step(&mut rt, "grad", |v| v["gradient"]["stops"][1]["pos"].clone(), json!(0.25), |rt| {
-        type_in(rt, "prop-gradient-1-pos", "25")
-    });
+    step(
+        &mut rt,
+        "grad",
+        |v| v["gradient"]["stops"][0]["color"].clone(),
+        json!("#abcdef"),
+        |rt| type_in(rt, "prop-gradient-0-color", "#abcdef"),
+    );
+    step(
+        &mut rt,
+        "grad",
+        |v| v["gradient"]["stops"][1]["pos"].clone(),
+        json!(0.25),
+        |rt| type_in(rt, "prop-gradient-1-pos", "25"),
+    );
     let count = |v: &Value| json!(v["gradient"]["stops"].as_array().map_or(0, Vec::len));
-    step(&mut rt, "grad", count, json!(4), |rt| click(rt, "prop-gradient-add"));
-    step(&mut rt, "grad", count, json!(2), |rt| click(rt, "prop-gradient-0-remove"));
+    step(&mut rt, "grad", count, json!(4), |rt| {
+        click(rt, "prop-gradient-add")
+    });
+    step(&mut rt, "grad", count, json!(2), |rt| {
+        click(rt, "prop-gradient-0-remove")
+    });
 }
 
 #[test]
 fn the_border_width_colour_and_position_and_the_shadow_x_y_spread_blur_and_colour() {
     let mut rt = open("row");
-    step(&mut rt, "row", border("width"), json!(3.0), |rt| type_in(rt, "prop-border-width", "3"));
-    step(&mut rt, "row", border("color"), json!("#ff0000"), |rt| type_in(rt, "prop-border-color", "#ff0000"));
-    step(&mut rt, "row", border("position"), json!("outside"), |rt| click(rt, "prop-border-position-outside"));
+    step(&mut rt, "row", border("width"), json!(3.0), |rt| {
+        type_in(rt, "prop-border-width", "3")
+    });
+    step(&mut rt, "row", border("color"), json!("#ff0000"), |rt| {
+        type_in(rt, "prop-border-color", "#ff0000")
+    });
+    step(&mut rt, "row", border("position"), json!("outside"), |rt| {
+        click(rt, "prop-border-position-outside")
+    });
     for (field, key, text, want) in [
         ("x", "x", "7", json!(7.0)),
         ("y", "y", "6", json!(6.0)),
@@ -288,30 +401,54 @@ fn the_border_width_colour_and_position_and_the_shadow_x_y_spread_blur_and_colou
 #[test]
 fn a_text_the_font_size_and_the_height_and_y_of_a_node_that_is_free() {
     let mut rt = open("txt");
-    step(&mut rt, "txt", at("h"), json!(50.0), |rt| type_in(rt, "prop-h", "50"));
-    step(&mut rt, "txt", at("y"), json!(260.0), |rt| type_in(rt, "prop-y", "260"));
-    step(&mut rt, "txt", at("fontSize"), json!(30.0), |rt| type_in(rt, "prop-fontSize", "30"));
+    step(&mut rt, "txt", at("h"), json!(50.0), |rt| {
+        type_in(rt, "prop-h", "50")
+    });
+    step(&mut rt, "txt", at("y"), json!(260.0), |rt| {
+        type_in(rt, "prop-y", "260")
+    });
+    step(&mut rt, "txt", at("fontSize"), json!(30.0), |rt| {
+        type_in(rt, "prop-fontSize", "30")
+    });
 }
 
 #[test]
-fn the_bind_buttons_of_the_opacity_and_the_radius_bind_through_a_row_of_the_picker_and_one_undo_frees_the_field() {
+fn the_bind_buttons_of_the_opacity_and_the_radius_bind_through_a_row_of_the_picker_and_one_undo_frees_the_field()
+ {
     let mut rt = open("kid");
     for field in ["opacity", "radius"] {
-        step(&mut rt, "kid", move |v| json!(v[field].is_object()), json!(true), |rt| {
-            click(rt, &format!("prop-{field}-bind"));
-            click(rt, "picker-row-round");
-        });
+        step(
+            &mut rt,
+            "kid",
+            move |v| json!(v[field].is_object()),
+            json!(true),
+            |rt| {
+                click(rt, &format!("prop-{field}-bind"));
+                click(rt, "picker-row-round");
+            },
+        );
     }
 }
 
 #[test]
-fn detach_on_the_opacity_chip_and_on_the_radius_chip_makes_the_value_a_literal_and_one_undo_binds_it_again() {
+fn detach_on_the_opacity_chip_and_on_the_radius_chip_makes_the_value_a_literal_and_one_undo_binds_it_again()
+ {
     let mut rt = open("bnd");
-    assert!(element(&rt, "prop-opacity-bound").is_some(), "the opacity is a chip");
-    assert!(element(&rt, "prop-radius-bound").is_some(), "the corner radius is a chip");
+    assert!(
+        element(&rt, "prop-opacity-bound").is_some(),
+        "the opacity is a chip"
+    );
+    assert!(
+        element(&rt, "prop-radius-bound").is_some(),
+        "the corner radius is a chip"
+    );
     for field in ["opacity", "radius"] {
-        step(&mut rt, "bnd", move |v| json!(v[field].is_object()), json!(false), |rt| {
-            click(rt, &format!("prop-{field}-detach"))
-        });
+        step(
+            &mut rt,
+            "bnd",
+            move |v| json!(v[field].is_object()),
+            json!(false),
+            |rt| click(rt, &format!("prop-{field}-detach")),
+        );
     }
 }
