@@ -216,17 +216,48 @@ fn export_vocabulary() -> Vocabulary {
     (fixed, named)
 }
 
+/// What the export writes for a grid (E3.6 slice 3): the importer reads none of it until E4.4 slice 8.
+fn is_grid(prop: &str, value: &str) -> bool {
+    prop.starts_with("grid-")
+        || matches!(prop, "justify-items" | "justify-self")
+        || (prop == "display" && value == "grid")
+}
+
 #[test]
 fn the_vocabulary_is_still_the_exports() {
-    let (fixed, named) = export_vocabulary();
+    let (all_fixed, all_named) = export_vocabulary();
+    let (grid_fixed, fixed): (Vec<_>, Vec<_>) = all_fixed
+        .into_iter()
+        .partition(|(prop, value, _)| is_grid(prop, value));
+    let (grid_named, named): (Vec<_>, Vec<_>) = all_named
+        .into_iter()
+        .partition(|(prop, _)| is_grid(prop, ""));
     // The export writes 19 fixed utilities besides the position and `content-['']` (a quote in it that the line
-    // parser cannot cut, so it is looked at below), and 19 prefixes.
+    // parser cannot cut, so it is looked at below), and 19 prefixes, and for a grid 4 and 4 more.
     assert!(
         fixed.len() == 19 && named.len() == 19,
         "{} fixed, {} named",
         fixed.len(),
         named.len()
     );
+    assert!(
+        grid_fixed.len() == 4 && grid_named.len() == 4,
+        "{} grid fixed, {} grid named",
+        grid_fixed.len(),
+        grid_named.len()
+    );
+    // Known gap, closed by E4.4 slice 8: the importer does not read a grid utility, so each is listed, not read.
+    // When the importer learns them this fails: move the entries into the loops below.
+    for (_, _, class) in &grid_fixed {
+        assert_eq!(why(class), "not_in_vocabulary", "{class}");
+    }
+    for (_, prefix) in &grid_named {
+        assert_eq!(
+            why(&format!("{prefix}[VALUE]")),
+            "not_in_vocabulary",
+            "{prefix}"
+        );
+    }
     for (prop, value, class) in &fixed {
         assert_eq!(dec(class).decls, [(prop.clone(), value.clone())], "{class}");
     }
