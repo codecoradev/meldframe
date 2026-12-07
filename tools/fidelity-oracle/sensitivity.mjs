@@ -25,7 +25,14 @@ export const MUTATIONS = {
   'a fill column is written as a bare fr': (form, e) => both(e, (t) => t.replaceAll('minmax(0,', '').replaceAll('minmax(0,', '')),
   'a hug column is written as auto': (form, e) => both(e, (t) => t.replace(/grid-template-columns:([^;}]*?)max-content/g, '$1auto').replace(/grid-cols-\[([^\]]*?)max-content/g, 'grid-cols-[$1auto')),
   'safe center loses its safe': (form, e) => ({ ...e, html: e.html.replaceAll('justify-items:safe_center', 'justify-items:center').replaceAll('align-items:safe_center', 'align-items:center').replaceAll('justify-items:center', 'justify-items:center'), css: e.css.replaceAll('safe center', 'center') }),
-  'the span of a cell is dropped': (form, e) => both(e, (t) => t.replace(/(grid-column:|grid-row:)(\d+) \/ span \d+/g, '$1$2').replace(/(col-\[|row-\[)(\d+)_\/_span_\d+\]/g, '$1$2]')),
+  'the span of a cell is dropped': (form, e) =>
+    both(e, (t) =>
+      t
+        .replace(/(grid-column:|grid-row:)(\d+) \/ span \d+/g, '$1$2')
+        .replace(/(col-\[|row-\[)(\d+)_\/_span_\d+\]/g, '$1$2]')
+        .replace(/(grid-column:)span \d+/g, '$1auto')
+        .replace(/(grid-row:)span \d+/g, '$1auto')
+        .replace(/(col-\[|row-\[)span_\d+\]/g, '$1auto]')),
   'a fill child of a grid is not stretched': (form, e) => both(e, (t) => t.replace('justify-self:stretch;', '').replace('justify-self-stretch ', '')),
 };
 
