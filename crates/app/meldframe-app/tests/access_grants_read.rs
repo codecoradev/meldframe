@@ -2,6 +2,8 @@
 //! keeps the rows and says its code, the forms the server writes (a bare list, a cap as text, a word nobody here knows) read
 //! alike, and a body that is not the server's is a failed read that changes nothing.
 
+#![cfg(feature = "access")]
+
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;

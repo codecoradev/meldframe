@@ -16,31 +16,53 @@
 //! - the reading of every answer (`answer`): the status and the text as the network gave them, with every text made safe
 //!   and capped where it enters (rule U9), a body that is not the server's a failed read with the code `unavailable`.
 //!
+//! The cargo feature `access` (on by default) is all of this except `error_code` and `is_code`, which every answer of the
+//! app layer reads. Without it the crate is those two functions: the Rune front end, which draws no access screen yet,
+//! builds it that way and carries none of the readers.
+//!
 //! The request side (paths and bodies) stays in the shell: `AccessRequest` says what to ask for and the shell hands
 //! the answer back as `Wire::Access`.
 
+#[cfg(feature = "access")]
 mod answer;
+#[cfg(feature = "access")]
 mod approvals;
+#[cfg(feature = "access")]
 mod clock;
 mod code;
+#[cfg(feature = "access")]
 mod grants;
+#[cfg(feature = "access")]
 mod ids;
+#[cfg(feature = "access")]
 mod json;
+#[cfg(feature = "access")]
 mod order;
+#[cfg(feature = "access")]
 mod out;
+#[cfg(feature = "access")]
 mod session;
+#[cfg(feature = "access")]
 mod step;
+#[cfg(feature = "access")]
 mod words;
 
+#[cfg(feature = "access")]
 pub use approvals::MAX_ROWS as MAX_APPROVALS;
+#[cfg(feature = "access")]
 pub use clock::POLL_MS;
 pub use code::{error_code, is_code};
+#[cfg(feature = "access")]
 pub use grants::MAX_ROWS as MAX_GRANTS;
+#[cfg(feature = "access")]
 pub use ids::{is_approval_id, is_grant_id, is_person_id, is_workspace_id};
 
+#[cfg(feature = "access")]
 use meldframe_app_model::{AccessOp, AccessRequest, AccessState, Effect, Event};
+#[cfg(feature = "access")]
 use out::Out;
 
+#[cfg(feature = "access")]
 /// Apply one step: the effects are for the shell, and the events are added to `events` for the front end
 /// (`Event::AccessChanged` when what a front end reads changed; the timers are not that).
 pub fn apply(state: &mut AccessState, op: AccessOp, events: &mut Vec<Event>) -> Vec<Effect> {

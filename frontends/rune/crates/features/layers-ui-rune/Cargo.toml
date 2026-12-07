@@ -15,7 +15,7 @@ workspace = true
 [dependencies]
 rune = { workspace = true }
 meldframe-ui-rune = { path = "../../ui/meldframe-ui-rune" }
-meldframe-app = { path = "../../../../../crates/app/meldframe-app" }
+meldframe-app = { path = "../../../../../crates/app/meldframe-app", default-features = false }
 meldframe-app-model = { path = "../../../../../crates/core/meldframe-app-model" }
 meldframe-protocol = { path = "../../../../../crates/core/meldframe-protocol" }
 

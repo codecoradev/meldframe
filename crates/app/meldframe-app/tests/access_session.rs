@@ -2,6 +2,8 @@
 //! that is not the server's, and the screens that wait for a person to be signed in. The shell hands over the status and
 //! the text; the app layer reads them.
 
+#![cfg(feature = "access")]
+
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
