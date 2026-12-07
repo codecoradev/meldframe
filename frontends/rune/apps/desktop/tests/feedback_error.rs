@@ -216,3 +216,36 @@ fn a_reload_the_app_refuses_is_not_a_file_that_opened() {
     );
     assert!(page_shown(&rt), "the page stays: nothing opened");
 }
+
+/// The web script reads the focus on the page's heading when the page shows (`feedback-e2e.mjs`, the alert with the heading focused)
+/// and presses Space on Try again. The shell does not move the focus to the page (`feedback-ui-rune` offers `ERROR_TITLE_KEY` for a
+/// host that does and this one does not), so Try again needs a Tab; with the focus there Space asks again at once. This pins the
+/// gap and fails when the shell takes the focus to the page: then the answer is the heading's, as in the web script.
+#[test]
+fn known_gap_the_error_page_does_not_take_the_focus_and_try_again_needs_a_tab_and_then_space() {
+    use rune::Key;
+    let server = stand(500);
+    let mut rt = window(&server.url);
+    pump(&mut rt, "the error page", page_shown);
+    let on = |rt: &Runtime<State>| {
+        rt.elements()
+            .into_iter()
+            .find(|e| e.focused)
+            .and_then(|e| e.key)
+    };
+    assert_eq!(on(&rt), None, "nothing on the page has the focus");
+    rt.key(rune::KeyEvent::from(Key::Tab));
+    rt.frame(0.0);
+    assert_eq!(
+        on(&rt).as_deref(),
+        Some(keys::ERROR_AGAIN),
+        "one Tab reaches Try again"
+    );
+    let asked = server.hits.load(Ordering::SeqCst);
+    server.status.store(404, Ordering::SeqCst);
+    rt.key(rune::KeyEvent::from(Key::Text(" ".into())));
+    rt.frame(0.0);
+    pump(&mut rt, "a new request", |_| {
+        server.hits.load(Ordering::SeqCst) > asked
+    });
+}
