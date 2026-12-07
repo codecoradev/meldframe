@@ -45,11 +45,13 @@ fn track() -> Track {
     }
 }
 
+/// Column 1, row 1: on the grid of `flow`, whose columns are the default one fill column, it puts both children in one
+/// cell, which moves the second (a cell that reached past the last column would be auto-placed and change nothing).
 fn cell() -> Cell {
     Cell {
         col: Some(1),
         row: Some(1),
-        col_span: 2,
+        col_span: 1,
         row_span: 1,
     }
 }
@@ -197,15 +199,16 @@ fn laid_out(nodes: &[Node]) -> Vec<PaintedBox> {
     )
 }
 
-/// A column frame with two children, in two forms so that every layout field has room to show. Fixed: the frame is
-/// bigger than what is in it, so the children are narrower than it (align) and it is taller than they are (justify).
-/// Hug: the frame is as big as its content, so the padding on the far sides and the margins give it its size.
-fn column(hug: bool) -> Vec<Node> {
+/// A frame with two children, laid out as `layout` (a column, or a grid for the fields of a grid), in two forms so that
+/// every layout field has room to show. Fixed: the frame is bigger than what is in it, so the children are narrower
+/// than it (align) and it is taller than they are (justify). Hug: the frame is as big as its content, so the padding on
+/// the far sides and the margins give it its size.
+fn flow(layout: &str, hug: bool) -> Vec<Node> {
     let n = |v: Value| -> Node { serde_json::from_value(v).unwrap() };
     let frame = if hug {
-        json!({"id": "p", "type": "frame", "layout": "column", "sw": "hug", "sh": "hug"})
+        json!({"id": "p", "type": "frame", "layout": layout, "sw": "hug", "sh": "hug"})
     } else {
-        json!({"id": "p", "type": "frame", "layout": "column", "w": 200, "h": 200})
+        json!({"id": "p", "type": "frame", "layout": layout, "w": 200, "h": 200})
     };
     vec![
         n(frame),
@@ -224,17 +227,27 @@ fn the_layout_fields_the_canvas_does_not_render_by_default_are_rendered_by_resol
         .iter()
         .filter(|f| f.canvas == FROM_LAYOUT)
         .collect();
-    assert_eq!(rows.len(), 16, "the layout inputs of the table");
+    assert_eq!(
+        rows.len(),
+        19,
+        "the layout inputs of the table: sixteen of a flow and the three of a grid"
+    );
     for f in rows {
+        // The fields of a grid only show on a grid frame; the others on a column, as before.
+        let layout = if ["columns", "rows", "cell"].contains(&f.field) {
+            "grid"
+        } else {
+            "column"
+        };
         let mut shown = false;
         for hug in [false, true] {
-            let mut nodes = column(hug);
+            let mut nodes = flow(layout, hug);
             for (i, n) in nodes.iter_mut().enumerate() {
                 change(f.field, i, n);
             }
-            shown |= laid_out(&nodes) != laid_out(&column(hug));
+            shown |= laid_out(&nodes) != laid_out(&flow(layout, hug));
             assert!(
-                resolve(&nodes) == resolve(&column(hug)),
+                resolve(&nodes) == resolve(&flow(layout, hug)),
                 "`{}` is marked unsupported by the canvas: resolve must still ignore it",
                 f.field
             );

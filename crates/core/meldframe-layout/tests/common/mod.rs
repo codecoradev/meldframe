@@ -26,3 +26,16 @@ pub fn rect_of(nodes: &[Node], id: &str) -> Rect {
 pub fn r(x: f64, y: f64, w: f64, h: f64) -> Rect {
     Rect { x, y, w, h }
 }
+
+/// Asserts that `got` is the box (x, y, w, h) up to rounding of the last bits, and says which box differs.
+pub fn assert_box(what: &str, got: Rect, x: f64, y: f64, w: f64, h: f64) {
+    let near = |a: f64, b: f64| (a - b).abs() < 1e-9;
+    assert!(
+        near(got.x, x) && near(got.y, y) && near(got.w, w) && near(got.h, h),
+        "{what}: got ({}, {}, {}, {}), want ({x}, {y}, {w}, {h})",
+        got.x,
+        got.y,
+        got.w,
+        got.h
+    );
+}

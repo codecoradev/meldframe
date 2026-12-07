@@ -37,7 +37,7 @@ pub struct FieldSupport {
     pub bindable: Option<VarType>,
 }
 
-/// The mark of the sixteen inputs of layout. `resolve` reads the stored box, so the default canvas ignores them;
+/// The mark of the nineteen inputs of layout. `resolve` reads the stored box, so the default canvas ignores them;
 /// `resolve_laid_out` applies them, and `tests/coverage.rs` proves it for every row that carries this mark.
 pub const FROM_LAYOUT: Support = Support::Unsupported(
     "an input of layout; resolve reads the stored box, so the canvas ignores it unless the host turns on layout_on_canvas (resolve_laid_out)",
@@ -46,11 +46,11 @@ pub const FROM_LAYOUT: Support = Support::Unsupported(
 /// the MCP tests of `meldframe-server` (`apps/server/tests/skill.rs`).
 pub const NOT_DRAWN: Support = Support::Unsupported("the canvas does not draw it yet");
 
-/// The mark of a field of the grid model (`columns`, `rows`, `cell`) before the layout core and the export read it. The
-/// slice of `docs/grid-layout.md` that does so changes the mark: slice 2a (the canvas, to [`FROM_LAYOUT`]) and slice 3
-/// (the export, to rendered with a proof).
+/// The mark of a field of the grid model (`columns`, `rows`, `cell`) in the export column, before the export reads it:
+/// slice 3 of `docs/grid-layout.md` changes it to rendered with a proof. The canvas column became [`FROM_LAYOUT`] in
+/// slice 2a, when the layout core placed a grid.
 pub const NOT_LAID_OUT: Support = Support::Unsupported(
-    "not laid out yet: the layout core and the export do not read the grid fields until slices 2a and 3 of docs/grid-layout.md",
+    "not laid out yet: the export does not read the grid fields until slice 3 of docs/grid-layout.md",
 );
 
 const fn row(field: &'static str, canvas: Support) -> FieldSupport {
@@ -70,11 +70,12 @@ const fn bound(field: &'static str, canvas: Support, to: VarType) -> FieldSuppor
     }
 }
 
-/// A row for a field of the grid model: laid out by neither consumer yet ([`NOT_LAID_OUT`]).
+/// A row for a field of the grid model: an input of layout for the canvas (the layout core places a grid), and not laid
+/// out by the export yet ([`NOT_LAID_OUT`]).
 const fn grid_row(field: &'static str) -> FieldSupport {
     FieldSupport {
         export: NOT_LAID_OUT,
-        ..row(field, NOT_LAID_OUT)
+        ..row(field, FROM_LAYOUT)
     }
 }
 
