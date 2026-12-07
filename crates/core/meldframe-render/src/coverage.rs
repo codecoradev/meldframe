@@ -46,6 +46,13 @@ pub const FROM_LAYOUT: Support = Support::Unsupported(
 /// the MCP tests of `meldframe-server` (`apps/server/tests/skill.rs`).
 pub const NOT_DRAWN: Support = Support::Unsupported("the canvas does not draw it yet");
 
+/// The mark of a field of the grid model (`columns`, `rows`, `cell`) before the layout core and the export read it. The
+/// slice of `docs/grid-layout.md` that does so changes the mark: slice 2a (the canvas, to [`FROM_LAYOUT`]) and slice 3
+/// (the export, to rendered with a proof).
+pub const NOT_LAID_OUT: Support = Support::Unsupported(
+    "not laid out yet: the layout core and the export do not read the grid fields until slices 2a and 3 of docs/grid-layout.md",
+);
+
 const fn row(field: &'static str, canvas: Support) -> FieldSupport {
     FieldSupport {
         field,
@@ -60,6 +67,14 @@ const fn bound(field: &'static str, canvas: Support, to: VarType) -> FieldSuppor
     FieldSupport {
         bindable: Some(to),
         ..row(field, canvas)
+    }
+}
+
+/// A row for a field of the grid model: laid out by neither consumer yet ([`NOT_LAID_OUT`]).
+const fn grid_row(field: &'static str) -> FieldSupport {
+    FieldSupport {
+        export: NOT_LAID_OUT,
+        ..row(field, NOT_LAID_OUT)
     }
 }
 
@@ -119,4 +134,7 @@ pub const NODE_FIELDS: &[FieldSupport] = &[
     bound("opacity", R, VarType::Number),
     row("gradient", R),
     row("image", R),
+    grid_row("columns"),
+    grid_row("rows"),
+    grid_row("cell"),
 ];

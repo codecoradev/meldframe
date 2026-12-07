@@ -2,6 +2,7 @@
 
 use crate::decoration::{Border, Gradient, ImageFill, Shadow};
 use crate::enums::{Align, Justify, LayoutMode, ShaderPreset, SizeMode, TextAlign};
+use crate::grid::{Cell, Track};
 use crate::node::Node;
 use crate::variables::Bind;
 use serde::{Deserialize, Serialize};
@@ -166,6 +167,23 @@ pub struct NodePatch {
     )]
     #[ts(optional = nullable, as = "Option<Gradient>")]
     pub gradient: Option<Option<Gradient>>,
+    /// Replaces the whole `columns` list (at most 24 tracks; `[]` clears).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub columns: Option<Vec<Track>>,
+    /// Replaces the whole `rows` list (at most 24 tracks; `[]` clears).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub rows: Option<Vec<Track>>,
+    /// Three states, as `image`: key absent = unchanged; `null` = remove the cell (the child is auto-placed again);
+    /// object = set it.
+    #[serde(
+        default,
+        deserialize_with = "de_double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    #[ts(optional = nullable, as = "Option<Cell>")]
+    pub cell: Option<Option<Cell>>,
 }
 
 impl Node {
@@ -175,6 +193,9 @@ impl Node {
         }
         if let Some(v) = &p.gradient {
             self.gradient = v.clone();
+        }
+        if let Some(v) = &p.cell {
+            self.cell = *v;
         }
         for (side, v) in [
             (&mut self.pad_t, &p.pad_t),
@@ -218,7 +239,9 @@ impl Node {
             opacity,
             text_align,
             border,
-            shadows
+            shadows,
+            columns,
+            rows
         );
     }
 }

@@ -7,7 +7,9 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 
 use meldframe_layout::StubMeasurer;
 use meldframe_protocol::Variables;
-use meldframe_protocol::{Gradient, GradientStop, ImageFill, Node, NodeKind};
+use meldframe_protocol::{
+    Cell, Gradient, GradientStop, ImageFill, Node, NodeKind, Track, TrackKind,
+};
 use meldframe_render::coverage::{FROM_LAYOUT, NODE_FIELDS, Support};
 use meldframe_render::{ModeChoice, PaintedBox, resolve, resolve_laid_out};
 use serde_json::{Value, json};
@@ -30,7 +32,26 @@ fn full_node() -> Node {
         asset_id: "a".into(),
         fit: Default::default(),
     });
+    n.columns = vec![track()];
+    n.rows = vec![track()];
+    n.cell = Some(cell());
     n
+}
+
+fn track() -> Track {
+    Track {
+        kind: TrackKind::Fixed,
+        size: Some(10.0),
+    }
+}
+
+fn cell() -> Cell {
+    Cell {
+        col: Some(1),
+        row: Some(1),
+        col_span: 2,
+        row_span: 1,
+    }
 }
 
 #[test]
@@ -119,6 +140,9 @@ fn change(field: &str, i: usize, n: &mut Node) {
                 fit: Default::default(),
             })
         }
+        "columns" => n.columns = vec![track(), track()],
+        "rows" => n.rows = vec![track(), track()],
+        "cell" => n.cell = Some(cell()),
         other => panic!("no change is defined for the node field `{other}`: add one to this test"),
     }
 }

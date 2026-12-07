@@ -37,10 +37,11 @@ fn index(e: &ApplyError) -> usize {
         ApplyError::InvalidGradient(_) => 19,
         ApplyError::GradientOnText => 20,
         ApplyError::Variable(_) => 21,
+        ApplyError::InvalidGrid(_) => 22,
     }
 }
 
-const VARIANTS: usize = 22;
+const VARIANTS: usize = 23;
 
 /// The same for `LoadError`. Its `Node` variant carries an `ApplyError` and has that error's code, so it
 /// adds no row of its own; every other variant needs one.
@@ -96,6 +97,7 @@ fn samples() -> Vec<ApplyError> {
         ApplyError::InvalidGradient("gradient.stops needs at least 2 stops"),
         ApplyError::GradientOnText,
         ApplyError::Variable(VarError::NoVariables),
+        ApplyError::InvalidGrid("a hug track takes no size"),
     ]
 }
 

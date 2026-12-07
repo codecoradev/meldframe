@@ -4,7 +4,8 @@ use crate::{ApplyError, Limits};
 use meldframe_css::color::is_hex;
 use meldframe_order::fracindex;
 use meldframe_protocol::{
-    Bind, Border, Gradient, ImageFill, Node, NodeKind, NodePatch, Shadow, is_asset_id, valid_id,
+    Bind, Border, Cell, Gradient, ImageFill, LayoutMode, Node, NodeKind, NodePatch, Shadow, Track,
+    TrackKind, is_asset_id, valid_id,
 };
 
 fn num(field: &'static str, v: f64, lo: f64, hi: f64) -> Result<(), ApplyError> {
@@ -103,6 +104,66 @@ fn check_gradient(g: &Gradient, l: &Limits) -> Result<(), ApplyError> {
     Ok(())
 }
 
+/// `layout: grid` is not available yet: the layout core and the export do not know it, so the model would accept a grid
+/// that the canvas lays out as a column. Slice 3 of `docs/grid-layout.md` removes this check.
+fn grid_not_yet(layout: Option<LayoutMode>) -> Result<(), ApplyError> {
+    if layout == Some(LayoutMode::Grid) {
+        return Err(ApplyError::InvalidGrid("grid layout is not available yet"));
+    }
+    Ok(())
+}
+
+/// The tracks of one axis: at most `max_grid_tracks`; a fixed track has a size from 0 to `max_size`, a fill track an
+/// optional share from 1 to `max_grid_share`, a hug track none.
+fn check_tracks(
+    field: &'static str,
+    size_field: &'static str,
+    v: &[Track],
+    l: &Limits,
+) -> Result<(), ApplyError> {
+    if v.len() > l.max_grid_tracks {
+        return Err(ApplyError::TooMany {
+            field,
+            max: l.max_grid_tracks,
+        });
+    }
+    for t in v {
+        match (t.kind, t.size) {
+            (TrackKind::Fixed, None) => {
+                return Err(ApplyError::InvalidGrid("a fixed track needs a size"));
+            }
+            (TrackKind::Fixed, Some(s)) => num(size_field, s, 0.0, l.max_size)?,
+            (TrackKind::Fill, Some(s)) => num(size_field, s, 1.0, l.max_grid_share)?,
+            (TrackKind::Hug, Some(_)) => {
+                return Err(ApplyError::InvalidGrid("a hug track takes no size"));
+            }
+            (TrackKind::Fill, None) | (TrackKind::Hug, None) => {}
+        }
+    }
+    Ok(())
+}
+
+/// A cell: `col` and `row` together or not at all, and every number from 1 to `max_grid_cell`.
+fn check_cell(c: &Cell, l: &Limits) -> Result<(), ApplyError> {
+    if c.col.is_some() != c.row.is_some() {
+        return Err(ApplyError::InvalidGrid(
+            "a cell needs col and row together, or neither",
+        ));
+    }
+    let max = f64::from(l.max_grid_cell);
+    for (field, v) in [
+        ("cell.col", c.col),
+        ("cell.row", c.row),
+        ("cell.colSpan", Some(c.col_span)),
+        ("cell.rowSpan", Some(c.row_span)),
+    ] {
+        if let Some(v) = v {
+            num(field, f64::from(v), 1.0, max)?;
+        }
+    }
+    Ok(())
+}
+
 fn check_border(b: &Border, l: &Limits) -> Result<(), ApplyError> {
     num("border.width", b.width, 0.0, l.max_size)?;
     color("border.color", &b.color)
@@ -155,6 +216,12 @@ fn check_numbers(
 
 /// Validate a whole node (as sent by `AddNode`).
 pub fn check_node(n: &Node, l: &Limits) -> Result<(), ApplyError> {
+    grid_not_yet(Some(n.layout))?;
+    check_tracks("columns", "columns.size", &n.columns, l)?;
+    check_tracks("rows", "rows.size", &n.rows, l)?;
+    if let Some(c) = &n.cell {
+        check_cell(c, l)?;
+    }
     if let Some(g) = &n.gradient {
         check_gradient(g, l)?;
         if n.kind == NodeKind::Text {
@@ -204,6 +271,16 @@ pub fn check_node(n: &Node, l: &Limits) -> Result<(), ApplyError> {
 
 /// Validate a patch: only the fields present are checked.
 pub fn check_patch(p: &NodePatch, l: &Limits) -> Result<(), ApplyError> {
+    grid_not_yet(p.layout)?;
+    if let Some(v) = &p.columns {
+        check_tracks("columns", "columns.size", v, l)?;
+    }
+    if let Some(v) = &p.rows {
+        check_tracks("rows", "rows.size", v, l)?;
+    }
+    if let Some(Some(c)) = &p.cell {
+        check_cell(c, l)?;
+    }
     if let Some(Some(im)) = &p.image {
         check_image(im)?;
     }

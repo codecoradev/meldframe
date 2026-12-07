@@ -10,6 +10,7 @@
 mod command;
 mod decoration;
 mod enums;
+mod grid;
 mod ids;
 mod node;
 mod patch;
@@ -25,6 +26,7 @@ pub use enums::{
     Align, BorderPosition, GradientKind, ImageFit, Justify, LayoutMode, NodeKind, ShaderPreset,
     SizeMode, TextAlign,
 };
+pub use grid::{Cell, Track, TrackKind};
 pub use ids::{ASSET_ID_LEN, MAX_ASSET_BYTES, is_asset_id, is_lower_hex, valid_id};
 pub use node::{DEFAULT_FILL, DEFAULT_OPACITY, DEFAULT_RADIUS, Node, Pad};
 pub use patch::NodePatch;

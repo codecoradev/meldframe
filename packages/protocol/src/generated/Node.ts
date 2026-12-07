@@ -2,6 +2,7 @@
 import type { Align } from "./Align";
 import type { Bind } from "./Bind";
 import type { Border } from "./Border";
+import type { Cell } from "./Cell";
 import type { Gradient } from "./Gradient";
 import type { ImageFill } from "./ImageFill";
 import type { Justify } from "./Justify";
@@ -11,6 +12,7 @@ import type { ShaderPreset } from "./ShaderPreset";
 import type { Shadow } from "./Shadow";
 import type { SizeMode } from "./SizeMode";
 import type { TextAlign } from "./TextAlign";
+import type { Track } from "./Track";
 
 /**
  * One node of a file's tree (same shape as the node objects in the web client).
@@ -72,4 +74,18 @@ gradient?: Gradient,
 /**
  * image over `fill`. Absent = no image (old files stay valid).
  */
-image?: ImageFill, };
+image?: ImageFill, 
+/**
+ * The columns of a grid frame, in order. Empty = one fill column. A frame that is not a grid keeps them and ignores
+ * them. A patch replaces the whole list. At most 24.
+ */
+columns?: Array<Track>, 
+/**
+ * The rows of a grid frame, in order. Rows past the list are hug. As `columns`.
+ */
+rows?: Array<Track>, 
+/**
+ * The place of a child of a grid frame. Absent = auto-placed, one cell. A node whose parent is not a grid keeps it
+ * and ignores it.
+ */
+cell?: Cell, };
