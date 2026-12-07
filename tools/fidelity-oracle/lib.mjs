@@ -37,7 +37,9 @@ export function serve() {
   const server = http.createServer((req, res) => {
     let u;
     try { u = decodeURIComponent((req.url ?? '/').split('?')[0]); } catch { return res.writeHead(400).end('bad url'); }
-    const send = (body, type) => res.writeHead(200, { 'content-type': type }).end(body);
+    // The pages are rewritten in place between the runs of a session (the sensitivity check loads the same URL
+    // with a different export in it): no store, so the browser always reads what was written last.
+    const send = (body, type) => res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store' }).end(body);
     if (u.endsWith('/inter.woff2')) return send(fs.readFileSync(FONT), MIME['.woff2']);
     if (/\/assets\/[0-9a-f]{64}$/.test(u)) return send(PNG, MIME['.png']);
     if (u === '/vendor/pixi.min.js') return send(fs.readFileSync(PIXI), MIME['.js']);
