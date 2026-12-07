@@ -17,7 +17,8 @@ use crate::panels::{Confirm, RightTab};
 use crate::pointer::PointerState;
 use crate::text_edit::TextEdit;
 use meldframe_protocol::{
-    Align, Border, Gradient, ImageFill, Justify, LayoutMode, NodeKind, Shadow, SizeMode, TextAlign,
+    Align, Border, Cell, Gradient, ImageFill, Justify, LayoutMode, NodeKind, Shadow, SizeMode,
+    TextAlign, Track,
 };
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -287,6 +288,17 @@ pub struct Properties {
     pub justify: Justify,
     /// The node leaves the flow of an auto layout parent and sits at its own position.
     pub absolute: bool,
+    /// The tracks of a grid frame's columns and rows, as the file holds them (a frame that is not a grid: empty).
+    #[serde(default)]
+    pub columns: Vec<Track>,
+    #[serde(default)]
+    pub rows: Vec<Track>,
+    /// The cell of the node in its grid parent, as the file holds it (no grid parent, or no cell written: none).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub cell: Option<Cell>,
+    /// The most tracks one axis of a grid may hold (`Limits::max_grid_tracks`): the panel disables Add there.
+    pub max_tracks: usize,
     /// The parent is a frame with auto layout: the margin and the fill sizing mean something there.
     pub in_layout: bool,
     /// `x` and `y` are where the auto layout of the parent puts the node, not values of the node: the panel shows them

@@ -3,7 +3,13 @@
 
 use meldframe_app_model::{Axis, LayoutNote, Sides};
 use meldframe_layout::is_layout_frame;
-use meldframe_protocol::{Node, NodeKind, Pad, SizeMode};
+use meldframe_protocol::{LayoutMode, Node, NodeKind, Pad, SizeMode, Track, TrackKind};
+
+/// The implicit track a span meets when it runs past the written rows (an auto row hugs).
+const HUG_TRACK: Track = Track {
+    kind: TrackKind::Hug,
+    size: None,
+};
 
 pub fn sides(p: Pad) -> Sides {
     Sides {
@@ -52,6 +58,73 @@ pub fn layout_notes(n: &Node, parent: Option<&Node>) -> Vec<LayoutNote> {
     }
     if n.absolute && !flows {
         out.push(LayoutNote::AbsoluteIgnored {});
+    }
+    if n.absolute {
+        return out;
+    }
+    // The grid notes: a cell names a place only in a grid frame; `between` counts as `start` there; and a fill child
+    // whose span holds a hug track (an auto row hugs too) keeps its own size (rule G6 b of `docs/grid-layout.md`).
+    if n.cell.is_some() && !parent.is_some_and(|p| p.layout == LayoutMode::Grid) {
+        out.push(LayoutNote::CellOnFlowParent {});
+    }
+    // `between` spreads children along the main axis; a grid places every child in its cell, so it counts as `start`.
+    if n.layout == LayoutMode::Grid && n.justify == meldframe_protocol::Justify::Between {
+        out.push(LayoutNote::BetweenIgnoredInGrid {});
+    }
+    let p = match parent {
+        Some(p) if p.layout == LayoutMode::Grid => p,
+        _ => return out,
+    };
+    if p.justify == meldframe_protocol::Justify::Between {
+        out.push(LayoutNote::BetweenIgnoredInGrid {});
+    }
+    let written: &[meldframe_protocol::Track] = if n.sw == SizeMode::Fill || n.sh == SizeMode::Fill
+    {
+        &p.rows
+    } else {
+        &[]
+    };
+    let _ = written;
+    for (axis, mode, tracks) in [
+        (Axis::Width, n.sw, &p.columns),
+        (Axis::Height, n.sh, &p.rows),
+    ] {
+        if mode != SizeMode::Fill {
+            continue;
+        }
+        let hug_axis = (if axis == Axis::Width { p.sw } else { p.sh }) == SizeMode::Hug;
+        let cell = n.cell;
+        let (line, count) = match (axis, cell.as_ref()) {
+            (Axis::Width, Some(c)) => (c.col, c.col_span.max(1)),
+            (Axis::Height, Some(c)) => (c.row, c.row_span.max(1)),
+            _ => (None, 1),
+        };
+        let mut span: Vec<&meldframe_protocol::Track> = Vec::new();
+        if let Some(line) = line {
+            let start = (line as usize).saturating_sub(1);
+            span.extend(tracks.iter().skip(start).take(count as usize));
+            if axis == Axis::Height {
+                // Rows past the explicit list are auto rows, and an auto row hugs (`grid-auto-rows:max-content`).
+                let end = start + count as usize;
+                let implicit = end.saturating_sub(tracks.len());
+                for _ in 0..implicit {
+                    span.push(&HUG_TRACK);
+                }
+            }
+        } else {
+            // An auto-placed child: the spot comes from the cursor; be conservative and note only when every
+            // track of the axis hugs or is a fill of a hugging frame.
+            span.extend(tracks.iter());
+            if axis == Axis::Height {
+                span.push(&HUG_TRACK);
+            }
+        }
+        let holds = span
+            .iter()
+            .any(|t| t.kind == TrackKind::Hug || (t.kind == TrackKind::Fill && hug_axis));
+        if holds {
+            out.push(LayoutNote::FillChildFixedInHugTrack { axis });
+        }
     }
     out
 }
