@@ -14,6 +14,11 @@ impl Sim {
         let p = self.person();
         let client = CLIENTS[usize::try_from(self.rng.below(4)).unwrap()];
         let iat = (self.now + self.rng.below(2 * 60_000)).saturating_sub(self.rng.below(3 * HOUR));
+        self.token_with(p, client, iat);
+    }
+
+    /// A token of person `p` for `client`, issued at `iat`, judged now.
+    pub(crate) fn token_with(&mut self, p: usize, client: &str, iat: u64) {
         let claim = TokenClaim {
             subject: self.people[p].person.subject.clone(),
             client: ClientId::new(client).unwrap(),
@@ -154,38 +159,49 @@ impl Sim {
             } else {
                 RevokeAnswer::NotConfirmed
             };
-            let done = self.store.record_revoke(&id, answer, self.now).unwrap();
-            match done.idp_revoke {
-                IdpRevoke::Confirmed => self.hit("confirmed"),
-                IdpRevoke::Failed => self.hit("failed"),
-                _ => {}
-            }
+            self.record_with(&id, answer);
         }
+    }
+
+    /// The provider's answer to the call of grant `id`, recorded now.
+    pub(crate) fn record_with(&mut self, id: &GrantId, answer: RevokeAnswer) -> Grant {
+        let done = self.store.record_revoke(id, answer, self.now).unwrap();
+        match done.idp_revoke {
+            IdpRevoke::Confirmed => self.hit("confirmed"),
+            IdpRevoke::Failed => self.hit("failed"),
+            _ => {}
+        }
+        done
     }
 
     pub(crate) fn allow_again(&mut self) {
         let p = self.person();
         if let Some(g) = self.pick_grant(p) {
-            let id = self.people[p].person.id.clone();
-            let ticket = self.ticket();
-            let cap = TierCap::read_only();
-            if self
-                .store
-                .allow_again(&id, &g.id, cap, &ticket, self.now)
-                .is_ok()
-            {
-                self.hit("allow_again");
-                let queued =
-                    |x: &Grant| matches!(x.idp_revoke, IdpRevoke::Queued | IdpRevoke::Failed);
-                let owed = self
-                    .grants(p)
-                    .iter()
-                    .any(|x| x.client == g.client && queued(x));
-                if owed {
-                    self.fail("a call is still owed for a pair that was allowed again");
-                }
+            self.allow_again_of(p, &g);
+        }
+    }
+
+    /// Person `p` presses Allow again on grant `g`; true when the store allowed it.
+    pub(crate) fn allow_again_of(&mut self, p: usize, g: &Grant) -> bool {
+        let id = self.people[p].person.id.clone();
+        let ticket = self.ticket();
+        let cap = TierCap::read_only();
+        let allowed = self
+            .store
+            .allow_again(&id, &g.id, cap, &ticket, self.now)
+            .is_ok();
+        if allowed {
+            self.hit("allow_again");
+            let queued = |x: &Grant| matches!(x.idp_revoke, IdpRevoke::Queued | IdpRevoke::Failed);
+            let owed = self
+                .grants(p)
+                .iter()
+                .any(|x| x.client == g.client && queued(x));
+            if owed {
+                self.fail("a call is still owed for a pair that was allowed again");
             }
         }
+        allowed
     }
 
     pub(crate) fn retry(&mut self) {
