@@ -1306,74 +1306,86 @@
                                 "bounds": [
                                   16.0,
                                   904.0,
-                                  256.0,
+                                  224.0,
                                   56.0
                                 ],
                                 "children": [
                                   {
                                     "bounds": [
-                                      40.0,
+                                      16.0,
                                       904.0,
-                                      232.0,
+                                      224.0,
                                       56.0
                                     ],
                                     "children": [
                                       {
                                         "bounds": [
                                           40.0,
-                                          928.0,
-                                          232.0,
-                                          32.0
+                                          904.0,
+                                          200.0,
+                                          56.0
                                         ],
                                         "children": [
                                           {
                                             "bounds": [
                                               40.0,
                                               928.0,
-                                              220.0,
+                                              200.0,
                                               32.0
                                             ],
                                             "children": [
                                               {
-                                                "actions": [
-                                                  "click",
-                                                  "focus",
-                                                  "set-value",
-                                                  "replace-selected-text",
-                                                  "set-text-selection"
-                                                ],
                                                 "bounds": [
-                                                  52.0,
-                                                  935.5,
-                                                  208.0,
-                                                  17.0
+                                                  40.0,
+                                                  928.0,
+                                                  188.0,
+                                                  32.0
                                                 ],
-                                                "key": "input",
-                                                "name": "Shadow 1 colour",
-                                                "role": "text-input",
-                                                "selection": [
-                                                  1,
-                                                  9,
-                                                  1,
-                                                  9
+                                                "children": [
+                                                  {
+                                                    "actions": [
+                                                      "click",
+                                                      "focus",
+                                                      "set-value",
+                                                      "replace-selected-text",
+                                                      "set-text-selection"
+                                                    ],
+                                                    "bounds": [
+                                                      52.0,
+                                                      935.5,
+                                                      176.0,
+                                                      17.0
+                                                    ],
+                                                    "key": "input",
+                                                    "name": "Shadow 1 colour",
+                                                    "role": "text-input",
+                                                    "selection": [
+                                                      1,
+                                                      9,
+                                                      1,
+                                                      9
+                                                    ],
+                                                    "value": "#00000040"
+                                                  }
                                                 ],
-                                                "value": "#00000040"
+                                                "key": "value",
+                                                "role": "group"
                                               }
                                             ],
-                                            "key": "value",
+                                            "key": "box",
                                             "role": "group"
                                           }
                                         ],
-                                        "key": "box",
+                                        "key": "prop-shadow-0-color",
+                                        "name": "Shadow 1 colour",
                                         "role": "group"
                                       }
                                     ],
-                                    "key": "prop-shadow-0-color",
-                                    "name": "Shadow 1 colour",
+                                    "key": "shadow-0-color-row",
                                     "role": "group"
                                   }
                                 ],
-                                "key": "shadow-0-color-row",
+                                "key": "shadow-colour-box",
                                 "role": "group"
                               },
                               {
@@ -1382,7 +1394,7 @@
                                   "focus"
                                 ],
                                 "bounds": [
-                                  280.0,
+                                  248.0,
                                   936.0,
                                   24.0,
                                   24.0
@@ -1680,74 +1692,86 @@
                                 "bounds": [
                                   16.0,
                                   1100.0,
-                                  256.0,
+                                  224.0,
                                   56.0
                                 ],
                                 "children": [
                                   {
                                     "bounds": [
-                                      40.0,
+                                      16.0,
                                       1100.0,
-                                      232.0,
+                                      224.0,
                                       56.0
                                     ],
                                     "children": [
                                       {
                                         "bounds": [
                                           40.0,
-                                          1124.0,
-                                          232.0,
-                                          32.0
+                                          1100.0,
+                                          200.0,
+                                          56.0
                                         ],
                                         "children": [
                                           {
                                             "bounds": [
                                               40.0,
                                               1124.0,
-                                              220.0,
+                                              200.0,
                                               32.0
                                             ],
                                             "children": [
                                               {
-                                                "actions": [
-                                                  "click",
-                                                  "focus",
-                                                  "set-value",
-                                                  "replace-selected-text",
-                                                  "set-text-selection"
-                                                ],
                                                 "bounds": [
-                                                  52.0,
-                                                  1131.5,
-                                                  208.0,
-                                                  17.0
+                                                  40.0,
+                                                  1124.0,
+                                                  188.0,
+                                                  32.0
                                                 ],
-                                                "key": "input",
-                                                "name": "Shadow 2 colour",
-                                                "role": "text-input",
-                                                "selection": [
-                                                  1,
-                                                  9,
-                                                  1,
-                                                  9
+                                                "children": [
+                                                  {
+                                                    "actions": [
+                                                      "click",
+                                                      "focus",
+                                                      "set-value",
+                                                      "replace-selected-text",
+                                                      "set-text-selection"
+                                                    ],
+                                                    "bounds": [
+                                                      52.0,
+                                                      1131.5,
+                                                      176.0,
+                                                      17.0
+                                                    ],
+                                                    "key": "input",
+                                                    "name": "Shadow 2 colour",
+                                                    "role": "text-input",
+                                                    "selection": [
+                                                      1,
+                                                      9,
+                                                      1,
+                                                      9
+                                                    ],
+                                                    "value": "#00000040"
+                                                  }
                                                 ],
-                                                "value": "#00000040"
+                                                "key": "value",
+                                                "role": "group"
                                               }
                                             ],
-                                            "key": "value",
+                                            "key": "box",
                                             "role": "group"
                                           }
                                         ],
-                                        "key": "box",
+                                        "key": "prop-shadow-1-color",
+                                        "name": "Shadow 2 colour",
                                         "role": "group"
                                       }
                                     ],
-                                    "key": "prop-shadow-1-color",
-                                    "name": "Shadow 2 colour",
+                                    "key": "shadow-1-color-row",
                                     "role": "group"
                                   }
                                 ],
-                                "key": "shadow-1-color-row",
+                                "key": "shadow-colour-box",
                                 "role": "group"
                               },
                               {
@@ -1756,7 +1780,7 @@
                                   "focus"
                                 ],
                                 "bounds": [
-                                  280.0,
+                                  248.0,
                                   1132.0,
                                   24.0,
                                   24.0
@@ -2054,74 +2078,86 @@
                                 "bounds": [
                                   16.0,
                                   1296.0,
-                                  256.0,
+                                  224.0,
                                   56.0
                                 ],
                                 "children": [
                                   {
                                     "bounds": [
-                                      40.0,
+                                      16.0,
                                       1296.0,
-                                      232.0,
+                                      224.0,
                                       56.0
                                     ],
                                     "children": [
                                       {
                                         "bounds": [
                                           40.0,
-                                          1320.0,
-                                          232.0,
-                                          32.0
+                                          1296.0,
+                                          200.0,
+                                          56.0
                                         ],
                                         "children": [
                                           {
                                             "bounds": [
                                               40.0,
                                               1320.0,
-                                              220.0,
+                                              200.0,
                                               32.0
                                             ],
                                             "children": [
                                               {
-                                                "actions": [
-                                                  "click",
-                                                  "focus",
-                                                  "set-value",
-                                                  "replace-selected-text",
-                                                  "set-text-selection"
-                                                ],
                                                 "bounds": [
-                                                  52.0,
-                                                  1327.5,
-                                                  208.0,
-                                                  17.0
+                                                  40.0,
+                                                  1320.0,
+                                                  188.0,
+                                                  32.0
                                                 ],
-                                                "key": "input",
-                                                "name": "Shadow 3 colour",
-                                                "role": "text-input",
-                                                "selection": [
-                                                  1,
-                                                  9,
-                                                  1,
-                                                  9
+                                                "children": [
+                                                  {
+                                                    "actions": [
+                                                      "click",
+                                                      "focus",
+                                                      "set-value",
+                                                      "replace-selected-text",
+                                                      "set-text-selection"
+                                                    ],
+                                                    "bounds": [
+                                                      52.0,
+                                                      1327.5,
+                                                      176.0,
+                                                      17.0
+                                                    ],
+                                                    "key": "input",
+                                                    "name": "Shadow 3 colour",
+                                                    "role": "text-input",
+                                                    "selection": [
+                                                      1,
+                                                      9,
+                                                      1,
+                                                      9
+                                                    ],
+                                                    "value": "#00000040"
+                                                  }
                                                 ],
-                                                "value": "#00000040"
+                                                "key": "value",
+                                                "role": "group"
                                               }
                                             ],
-                                            "key": "value",
+                                            "key": "box",
                                             "role": "group"
                                           }
                                         ],
-                                        "key": "box",
+                                        "key": "prop-shadow-2-color",
+                                        "name": "Shadow 3 colour",
                                         "role": "group"
                                       }
                                     ],
-                                    "key": "prop-shadow-2-color",
-                                    "name": "Shadow 3 colour",
+                                    "key": "shadow-2-color-row",
                                     "role": "group"
                                   }
                                 ],
-                                "key": "shadow-2-color-row",
+                                "key": "shadow-colour-box",
                                 "role": "group"
                               },
                               {
@@ -2130,7 +2166,7 @@
                                   "focus"
                                 ],
                                 "bounds": [
-                                  280.0,
+                                  248.0,
                                   1328.0,
                                   24.0,
                                   24.0
@@ -2428,74 +2464,86 @@
                                 "bounds": [
                                   16.0,
                                   1492.0,
-                                  256.0,
+                                  224.0,
                                   56.0
                                 ],
                                 "children": [
                                   {
                                     "bounds": [
-                                      40.0,
+                                      16.0,
                                       1492.0,
-                                      232.0,
+                                      224.0,
                                       56.0
                                     ],
                                     "children": [
                                       {
                                         "bounds": [
                                           40.0,
-                                          1516.0,
-                                          232.0,
-                                          32.0
+                                          1492.0,
+                                          200.0,
+                                          56.0
                                         ],
                                         "children": [
                                           {
                                             "bounds": [
                                               40.0,
                                               1516.0,
-                                              220.0,
+                                              200.0,
                                               32.0
                                             ],
                                             "children": [
                                               {
-                                                "actions": [
-                                                  "click",
-                                                  "focus",
-                                                  "set-value",
-                                                  "replace-selected-text",
-                                                  "set-text-selection"
-                                                ],
                                                 "bounds": [
-                                                  52.0,
-                                                  1523.5,
-                                                  208.0,
-                                                  17.0
+                                                  40.0,
+                                                  1516.0,
+                                                  188.0,
+                                                  32.0
                                                 ],
-                                                "key": "input",
-                                                "name": "Shadow 4 colour",
-                                                "role": "text-input",
-                                                "selection": [
-                                                  1,
-                                                  9,
-                                                  1,
-                                                  9
+                                                "children": [
+                                                  {
+                                                    "actions": [
+                                                      "click",
+                                                      "focus",
+                                                      "set-value",
+                                                      "replace-selected-text",
+                                                      "set-text-selection"
+                                                    ],
+                                                    "bounds": [
+                                                      52.0,
+                                                      1523.5,
+                                                      176.0,
+                                                      17.0
+                                                    ],
+                                                    "key": "input",
+                                                    "name": "Shadow 4 colour",
+                                                    "role": "text-input",
+                                                    "selection": [
+                                                      1,
+                                                      9,
+                                                      1,
+                                                      9
+                                                    ],
+                                                    "value": "#00000040"
+                                                  }
                                                 ],
-                                                "value": "#00000040"
+                                                "key": "value",
+                                                "role": "group"
                                               }
                                             ],
-                                            "key": "value",
+                                            "key": "box",
                                             "role": "group"
                                           }
                                         ],
-                                        "key": "box",
+                                        "key": "prop-shadow-3-color",
+                                        "name": "Shadow 4 colour",
                                         "role": "group"
                                       }
                                     ],
-                                    "key": "prop-shadow-3-color",
-                                    "name": "Shadow 4 colour",
+                                    "key": "shadow-3-color-row",
                                     "role": "group"
                                   }
                                 ],
-                                "key": "shadow-3-color-row",
+                                "key": "shadow-colour-box",
                                 "role": "group"
                               },
                               {
@@ -2504,7 +2552,7 @@
                                   "focus"
                                 ],
                                 "bounds": [
-                                  280.0,
+                                  248.0,
                                   1524.0,
                                   24.0,
                                   24.0
@@ -5825,16 +5873,38 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "shadow-0-color-row",
+          "key": "shadow-colour-box",
           "label": null,
           "opacity": 1.0,
           "parent": 135,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row",
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box",
           "radius": 0.0,
           "rect": [
             16.0,
             904.0,
-            256.0,
+            224.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "shadow-0-color-row",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 136,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            904.0,
+            224.0,
             56.0
           ],
           "role": "group",
@@ -5850,8 +5920,8 @@
           "key": "swatch",
           "label": null,
           "opacity": 1.0,
-          "parent": 136,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/swatch",
+          "parent": 137,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/swatch",
           "radius": 4.0,
           "rect": [
             16.0,
@@ -5872,13 +5942,13 @@
           "key": "prop-shadow-0-color",
           "label": "Shadow 1 colour",
           "opacity": 1.0,
-          "parent": 136,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color",
+          "parent": 137,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color",
           "radius": 0.0,
           "rect": [
             40.0,
             904.0,
-            232.0,
+            200.0,
             56.0
           ],
           "role": "group",
@@ -5894,13 +5964,13 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 138,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/label",
+          "parent": 139,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/label",
           "radius": 0.0,
           "rect": [
             40.0,
             904.0,
-            232.0,
+            200.0,
             16.0
           ],
           "role": "group",
@@ -5916,8 +5986,8 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 139,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/label/text",
+          "parent": 140,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/label/text",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -5938,13 +6008,13 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 138,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/box",
+          "parent": 139,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/box",
           "radius": 8.0,
           "rect": [
             40.0,
             928.0,
-            232.0,
+            200.0,
             32.0
           ],
           "role": "textbox",
@@ -5960,13 +6030,13 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 141,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/box/value",
+          "parent": 142,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/box/value",
           "radius": 0.0,
           "rect": [
             40.0,
             928.0,
-            220.0,
+            188.0,
             32.0
           ],
           "role": "group",
@@ -5982,8 +6052,8 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 142,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/box/value/#0",
+          "parent": 143,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/box/value/#0",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -6004,13 +6074,13 @@
           "key": "input",
           "label": "Shadow 1 colour",
           "opacity": 1.0,
-          "parent": 142,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/box/value/input",
+          "parent": 143,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/box/value/input",
           "radius": 0.0,
           "rect": [
             52.0,
             935.5,
-            208.0,
+            176.0,
             17.0
           ],
           "role": "textbox",
@@ -6030,7 +6100,7 @@
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/prop-shadow-0-remove",
           "radius": 8.0,
           "rect": [
-            280.0,
+            248.0,
             936.0,
             24.0,
             24.0
@@ -6048,11 +6118,11 @@
           "key": "icon",
           "label": null,
           "opacity": 1.0,
-          "parent": 145,
+          "parent": 146,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/prop-shadow-0-remove/icon",
           "radius": 0.0,
           "rect": [
-            284.0,
+            252.0,
             940.0,
             16.0,
             16.0
@@ -6092,7 +6162,7 @@
           "key": "prop-shadow-0-x",
           "label": "Shadow 1 x",
           "opacity": 1.0,
-          "parent": 147,
+          "parent": 148,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x",
           "radius": 0.0,
           "rect": [
@@ -6114,7 +6184,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 148,
+          "parent": 149,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/label",
           "radius": 0.0,
           "rect": [
@@ -6136,7 +6206,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 149,
+          "parent": 150,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/label/text",
           "radius": 0.0,
           "rect": [
@@ -6158,7 +6228,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 148,
+          "parent": 149,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/box",
           "radius": 8.0,
           "rect": [
@@ -6180,7 +6250,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 151,
+          "parent": 152,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/box/value",
           "radius": 0.0,
           "rect": [
@@ -6202,7 +6272,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 152,
+          "parent": 153,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -6224,7 +6294,7 @@
           "key": "input",
           "label": "Shadow 1 x",
           "opacity": 1.0,
-          "parent": 152,
+          "parent": 153,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -6246,7 +6316,7 @@
           "key": "prop-shadow-0-y",
           "label": "Shadow 1 y",
           "opacity": 1.0,
-          "parent": 147,
+          "parent": 148,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y",
           "radius": 0.0,
           "rect": [
@@ -6268,7 +6338,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 155,
+          "parent": 156,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/label",
           "radius": 0.0,
           "rect": [
@@ -6290,7 +6360,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 156,
+          "parent": 157,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/label/text",
           "radius": 0.0,
           "rect": [
@@ -6312,7 +6382,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 155,
+          "parent": 156,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/box",
           "radius": 8.0,
           "rect": [
@@ -6334,7 +6404,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 158,
+          "parent": 159,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/box/value",
           "radius": 0.0,
           "rect": [
@@ -6356,7 +6426,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 159,
+          "parent": 160,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -6378,7 +6448,7 @@
           "key": "input",
           "label": "Shadow 1 y",
           "opacity": 1.0,
-          "parent": 159,
+          "parent": 160,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -6400,7 +6470,7 @@
           "key": "prop-shadow-0-blur",
           "label": "Shadow 1 blur",
           "opacity": 1.0,
-          "parent": 147,
+          "parent": 148,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur",
           "radius": 0.0,
           "rect": [
@@ -6422,7 +6492,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 162,
+          "parent": 163,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/label",
           "radius": 0.0,
           "rect": [
@@ -6444,7 +6514,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 163,
+          "parent": 164,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/label/text",
           "radius": 0.0,
           "rect": [
@@ -6466,7 +6536,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 162,
+          "parent": 163,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/box",
           "radius": 8.0,
           "rect": [
@@ -6488,7 +6558,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 165,
+          "parent": 166,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/box/value",
           "radius": 0.0,
           "rect": [
@@ -6510,7 +6580,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 166,
+          "parent": 167,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -6532,7 +6602,7 @@
           "key": "input",
           "label": "Shadow 1 blur",
           "opacity": 1.0,
-          "parent": 166,
+          "parent": 167,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -6554,7 +6624,7 @@
           "key": "prop-shadow-0-spread",
           "label": "Shadow 1 spread",
           "opacity": 1.0,
-          "parent": 147,
+          "parent": 148,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread",
           "radius": 0.0,
           "rect": [
@@ -6576,7 +6646,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 169,
+          "parent": 170,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/label",
           "radius": 0.0,
           "rect": [
@@ -6598,7 +6668,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 170,
+          "parent": 171,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/label/text",
           "radius": 0.0,
           "rect": [
@@ -6620,7 +6690,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 169,
+          "parent": 170,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/box",
           "radius": 8.0,
           "rect": [
@@ -6642,7 +6712,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 172,
+          "parent": 173,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/box/value",
           "radius": 0.0,
           "rect": [
@@ -6664,7 +6734,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 173,
+          "parent": 174,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -6686,7 +6756,7 @@
           "key": "input",
           "label": "Shadow 1 spread",
           "opacity": 1.0,
-          "parent": 173,
+          "parent": 174,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -6730,7 +6800,7 @@
           "key": "shadow-colour-row",
           "label": null,
           "opacity": 1.0,
-          "parent": 176,
+          "parent": 177,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row",
           "radius": 0.0,
           "rect": [
@@ -6749,16 +6819,38 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "shadow-1-color-row",
+          "key": "shadow-colour-box",
           "label": null,
           "opacity": 1.0,
-          "parent": 177,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row",
+          "parent": 178,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box",
           "radius": 0.0,
           "rect": [
             16.0,
             1100.0,
-            256.0,
+            224.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "shadow-1-color-row",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 179,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            1100.0,
+            224.0,
             56.0
           ],
           "role": "group",
@@ -6774,8 +6866,8 @@
           "key": "swatch",
           "label": null,
           "opacity": 1.0,
-          "parent": 178,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/swatch",
+          "parent": 180,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/swatch",
           "radius": 4.0,
           "rect": [
             16.0,
@@ -6796,13 +6888,13 @@
           "key": "prop-shadow-1-color",
           "label": "Shadow 2 colour",
           "opacity": 1.0,
-          "parent": 178,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color",
+          "parent": 180,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color",
           "radius": 0.0,
           "rect": [
             40.0,
             1100.0,
-            232.0,
+            200.0,
             56.0
           ],
           "role": "group",
@@ -6818,13 +6910,13 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 180,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/label",
+          "parent": 182,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/label",
           "radius": 0.0,
           "rect": [
             40.0,
             1100.0,
-            232.0,
+            200.0,
             16.0
           ],
           "role": "group",
@@ -6840,8 +6932,8 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 181,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/label/text",
+          "parent": 183,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/label/text",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -6862,13 +6954,13 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 180,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/box",
+          "parent": 182,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/box",
           "radius": 8.0,
           "rect": [
             40.0,
             1124.0,
-            232.0,
+            200.0,
             32.0
           ],
           "role": "textbox",
@@ -6884,13 +6976,13 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 183,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/box/value",
+          "parent": 185,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/box/value",
           "radius": 0.0,
           "rect": [
             40.0,
             1124.0,
-            220.0,
+            188.0,
             32.0
           ],
           "role": "group",
@@ -6906,8 +6998,8 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 184,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/box/value/#0",
+          "parent": 186,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/box/value/#0",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -6928,13 +7020,13 @@
           "key": "input",
           "label": "Shadow 2 colour",
           "opacity": 1.0,
-          "parent": 184,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/box/value/input",
+          "parent": 186,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/box/value/input",
           "radius": 0.0,
           "rect": [
             52.0,
             1131.5,
-            208.0,
+            176.0,
             17.0
           ],
           "role": "textbox",
@@ -6950,11 +7042,11 @@
           "key": "prop-shadow-1-remove",
           "label": "Remove shadow 2",
           "opacity": 1.0,
-          "parent": 177,
+          "parent": 178,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/prop-shadow-1-remove",
           "radius": 8.0,
           "rect": [
-            280.0,
+            248.0,
             1132.0,
             24.0,
             24.0
@@ -6972,11 +7064,11 @@
           "key": "icon",
           "label": null,
           "opacity": 1.0,
-          "parent": 187,
+          "parent": 189,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/prop-shadow-1-remove/icon",
           "radius": 0.0,
           "rect": [
-            284.0,
+            252.0,
             1136.0,
             16.0,
             16.0
@@ -6994,7 +7086,7 @@
           "key": "shadow-numbers",
           "label": null,
           "opacity": 1.0,
-          "parent": 176,
+          "parent": 177,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers",
           "radius": 0.0,
           "rect": [
@@ -7016,7 +7108,7 @@
           "key": "prop-shadow-1-x",
           "label": "Shadow 2 x",
           "opacity": 1.0,
-          "parent": 189,
+          "parent": 191,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x",
           "radius": 0.0,
           "rect": [
@@ -7038,7 +7130,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 190,
+          "parent": 192,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/label",
           "radius": 0.0,
           "rect": [
@@ -7060,7 +7152,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 191,
+          "parent": 193,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/label/text",
           "radius": 0.0,
           "rect": [
@@ -7082,7 +7174,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 190,
+          "parent": 192,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/box",
           "radius": 8.0,
           "rect": [
@@ -7104,7 +7196,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 193,
+          "parent": 195,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/box/value",
           "radius": 0.0,
           "rect": [
@@ -7126,7 +7218,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 194,
+          "parent": 196,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -7148,7 +7240,7 @@
           "key": "input",
           "label": "Shadow 2 x",
           "opacity": 1.0,
-          "parent": 194,
+          "parent": 196,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -7170,7 +7262,7 @@
           "key": "prop-shadow-1-y",
           "label": "Shadow 2 y",
           "opacity": 1.0,
-          "parent": 189,
+          "parent": 191,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y",
           "radius": 0.0,
           "rect": [
@@ -7192,7 +7284,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 197,
+          "parent": 199,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/label",
           "radius": 0.0,
           "rect": [
@@ -7214,7 +7306,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 198,
+          "parent": 200,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/label/text",
           "radius": 0.0,
           "rect": [
@@ -7236,7 +7328,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 197,
+          "parent": 199,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/box",
           "radius": 8.0,
           "rect": [
@@ -7258,7 +7350,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 200,
+          "parent": 202,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/box/value",
           "radius": 0.0,
           "rect": [
@@ -7280,7 +7372,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 201,
+          "parent": 203,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -7302,7 +7394,7 @@
           "key": "input",
           "label": "Shadow 2 y",
           "opacity": 1.0,
-          "parent": 201,
+          "parent": 203,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -7324,7 +7416,7 @@
           "key": "prop-shadow-1-blur",
           "label": "Shadow 2 blur",
           "opacity": 1.0,
-          "parent": 189,
+          "parent": 191,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur",
           "radius": 0.0,
           "rect": [
@@ -7346,7 +7438,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 204,
+          "parent": 206,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/label",
           "radius": 0.0,
           "rect": [
@@ -7368,7 +7460,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 205,
+          "parent": 207,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/label/text",
           "radius": 0.0,
           "rect": [
@@ -7390,7 +7482,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 204,
+          "parent": 206,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/box",
           "radius": 8.0,
           "rect": [
@@ -7412,7 +7504,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 207,
+          "parent": 209,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/box/value",
           "radius": 0.0,
           "rect": [
@@ -7434,7 +7526,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 208,
+          "parent": 210,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -7456,7 +7548,7 @@
           "key": "input",
           "label": "Shadow 2 blur",
           "opacity": 1.0,
-          "parent": 208,
+          "parent": 210,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -7478,7 +7570,7 @@
           "key": "prop-shadow-1-spread",
           "label": "Shadow 2 spread",
           "opacity": 1.0,
-          "parent": 189,
+          "parent": 191,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread",
           "radius": 0.0,
           "rect": [
@@ -7500,7 +7592,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 211,
+          "parent": 213,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/label",
           "radius": 0.0,
           "rect": [
@@ -7522,7 +7614,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 212,
+          "parent": 214,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/label/text",
           "radius": 0.0,
           "rect": [
@@ -7544,7 +7636,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 211,
+          "parent": 213,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/box",
           "radius": 8.0,
           "rect": [
@@ -7566,7 +7658,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 214,
+          "parent": 216,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/box/value",
           "radius": 0.0,
           "rect": [
@@ -7588,7 +7680,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 215,
+          "parent": 217,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -7610,7 +7702,7 @@
           "key": "input",
           "label": "Shadow 2 spread",
           "opacity": 1.0,
-          "parent": 215,
+          "parent": 217,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -7654,7 +7746,7 @@
           "key": "shadow-colour-row",
           "label": null,
           "opacity": 1.0,
-          "parent": 218,
+          "parent": 220,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row",
           "radius": 0.0,
           "rect": [
@@ -7673,16 +7765,38 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "shadow-2-color-row",
+          "key": "shadow-colour-box",
           "label": null,
           "opacity": 1.0,
-          "parent": 219,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row",
+          "parent": 221,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box",
           "radius": 0.0,
           "rect": [
             16.0,
             1296.0,
-            256.0,
+            224.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "shadow-2-color-row",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 222,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            1296.0,
+            224.0,
             56.0
           ],
           "role": "group",
@@ -7698,8 +7812,8 @@
           "key": "swatch",
           "label": null,
           "opacity": 1.0,
-          "parent": 220,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/swatch",
+          "parent": 223,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/swatch",
           "radius": 4.0,
           "rect": [
             16.0,
@@ -7720,13 +7834,13 @@
           "key": "prop-shadow-2-color",
           "label": "Shadow 3 colour",
           "opacity": 1.0,
-          "parent": 220,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color",
+          "parent": 223,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color",
           "radius": 0.0,
           "rect": [
             40.0,
             1296.0,
-            232.0,
+            200.0,
             56.0
           ],
           "role": "group",
@@ -7742,13 +7856,13 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 222,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/label",
+          "parent": 225,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/label",
           "radius": 0.0,
           "rect": [
             40.0,
             1296.0,
-            232.0,
+            200.0,
             16.0
           ],
           "role": "group",
@@ -7764,8 +7878,8 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 223,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/label/text",
+          "parent": 226,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/label/text",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -7786,13 +7900,13 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 222,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/box",
+          "parent": 225,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/box",
           "radius": 8.0,
           "rect": [
             40.0,
             1320.0,
-            232.0,
+            200.0,
             32.0
           ],
           "role": "textbox",
@@ -7808,13 +7922,13 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 225,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/box/value",
+          "parent": 228,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/box/value",
           "radius": 0.0,
           "rect": [
             40.0,
             1320.0,
-            220.0,
+            188.0,
             32.0
           ],
           "role": "group",
@@ -7830,8 +7944,8 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 226,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/box/value/#0",
+          "parent": 229,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/box/value/#0",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -7852,13 +7966,13 @@
           "key": "input",
           "label": "Shadow 3 colour",
           "opacity": 1.0,
-          "parent": 226,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/box/value/input",
+          "parent": 229,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/box/value/input",
           "radius": 0.0,
           "rect": [
             52.0,
             1327.5,
-            208.0,
+            176.0,
             17.0
           ],
           "role": "textbox",
@@ -7874,11 +7988,11 @@
           "key": "prop-shadow-2-remove",
           "label": "Remove shadow 3",
           "opacity": 1.0,
-          "parent": 219,
+          "parent": 221,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/prop-shadow-2-remove",
           "radius": 8.0,
           "rect": [
-            280.0,
+            248.0,
             1328.0,
             24.0,
             24.0
@@ -7896,11 +8010,11 @@
           "key": "icon",
           "label": null,
           "opacity": 1.0,
-          "parent": 229,
+          "parent": 232,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/prop-shadow-2-remove/icon",
           "radius": 0.0,
           "rect": [
-            284.0,
+            252.0,
             1332.0,
             16.0,
             16.0
@@ -7918,7 +8032,7 @@
           "key": "shadow-numbers",
           "label": null,
           "opacity": 1.0,
-          "parent": 218,
+          "parent": 220,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers",
           "radius": 0.0,
           "rect": [
@@ -7940,7 +8054,7 @@
           "key": "prop-shadow-2-x",
           "label": "Shadow 3 x",
           "opacity": 1.0,
-          "parent": 231,
+          "parent": 234,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x",
           "radius": 0.0,
           "rect": [
@@ -7962,7 +8076,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 232,
+          "parent": 235,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/label",
           "radius": 0.0,
           "rect": [
@@ -7984,7 +8098,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 233,
+          "parent": 236,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/label/text",
           "radius": 0.0,
           "rect": [
@@ -8006,7 +8120,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 232,
+          "parent": 235,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/box",
           "radius": 8.0,
           "rect": [
@@ -8028,7 +8142,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 235,
+          "parent": 238,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/box/value",
           "radius": 0.0,
           "rect": [
@@ -8050,7 +8164,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 236,
+          "parent": 239,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -8072,7 +8186,7 @@
           "key": "input",
           "label": "Shadow 3 x",
           "opacity": 1.0,
-          "parent": 236,
+          "parent": 239,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -8094,7 +8208,7 @@
           "key": "prop-shadow-2-y",
           "label": "Shadow 3 y",
           "opacity": 1.0,
-          "parent": 231,
+          "parent": 234,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y",
           "radius": 0.0,
           "rect": [
@@ -8116,7 +8230,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 239,
+          "parent": 242,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/label",
           "radius": 0.0,
           "rect": [
@@ -8138,7 +8252,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 240,
+          "parent": 243,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/label/text",
           "radius": 0.0,
           "rect": [
@@ -8160,7 +8274,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 239,
+          "parent": 242,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/box",
           "radius": 8.0,
           "rect": [
@@ -8182,7 +8296,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 242,
+          "parent": 245,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/box/value",
           "radius": 0.0,
           "rect": [
@@ -8204,7 +8318,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 243,
+          "parent": 246,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -8226,7 +8340,7 @@
           "key": "input",
           "label": "Shadow 3 y",
           "opacity": 1.0,
-          "parent": 243,
+          "parent": 246,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -8248,7 +8362,7 @@
           "key": "prop-shadow-2-blur",
           "label": "Shadow 3 blur",
           "opacity": 1.0,
-          "parent": 231,
+          "parent": 234,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur",
           "radius": 0.0,
           "rect": [
@@ -8270,7 +8384,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 246,
+          "parent": 249,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/label",
           "radius": 0.0,
           "rect": [
@@ -8292,7 +8406,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 247,
+          "parent": 250,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/label/text",
           "radius": 0.0,
           "rect": [
@@ -8314,7 +8428,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 246,
+          "parent": 249,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/box",
           "radius": 8.0,
           "rect": [
@@ -8336,7 +8450,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 249,
+          "parent": 252,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/box/value",
           "radius": 0.0,
           "rect": [
@@ -8358,7 +8472,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 250,
+          "parent": 253,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -8380,7 +8494,7 @@
           "key": "input",
           "label": "Shadow 3 blur",
           "opacity": 1.0,
-          "parent": 250,
+          "parent": 253,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -8402,7 +8516,7 @@
           "key": "prop-shadow-2-spread",
           "label": "Shadow 3 spread",
           "opacity": 1.0,
-          "parent": 231,
+          "parent": 234,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread",
           "radius": 0.0,
           "rect": [
@@ -8424,7 +8538,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 253,
+          "parent": 256,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/label",
           "radius": 0.0,
           "rect": [
@@ -8446,7 +8560,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 254,
+          "parent": 257,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/label/text",
           "radius": 0.0,
           "rect": [
@@ -8468,7 +8582,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 253,
+          "parent": 256,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/box",
           "radius": 8.0,
           "rect": [
@@ -8490,7 +8604,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 256,
+          "parent": 259,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/box/value",
           "radius": 0.0,
           "rect": [
@@ -8512,7 +8626,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 257,
+          "parent": 260,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -8534,7 +8648,7 @@
           "key": "input",
           "label": "Shadow 3 spread",
           "opacity": 1.0,
-          "parent": 257,
+          "parent": 260,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -8578,7 +8692,7 @@
           "key": "shadow-colour-row",
           "label": null,
           "opacity": 1.0,
-          "parent": 260,
+          "parent": 263,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row",
           "radius": 0.0,
           "rect": [
@@ -8597,16 +8711,38 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "shadow-3-color-row",
+          "key": "shadow-colour-box",
           "label": null,
           "opacity": 1.0,
-          "parent": 261,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row",
+          "parent": 264,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box",
           "radius": 0.0,
           "rect": [
             16.0,
             1492.0,
-            256.0,
+            224.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "shadow-3-color-row",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 265,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            1492.0,
+            224.0,
             56.0
           ],
           "role": "group",
@@ -8622,8 +8758,8 @@
           "key": "swatch",
           "label": null,
           "opacity": 1.0,
-          "parent": 262,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/swatch",
+          "parent": 266,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/swatch",
           "radius": 4.0,
           "rect": [
             16.0,
@@ -8644,13 +8780,13 @@
           "key": "prop-shadow-3-color",
           "label": "Shadow 4 colour",
           "opacity": 1.0,
-          "parent": 262,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color",
+          "parent": 266,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color",
           "radius": 0.0,
           "rect": [
             40.0,
             1492.0,
-            232.0,
+            200.0,
             56.0
           ],
           "role": "group",
@@ -8666,13 +8802,13 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 264,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/label",
+          "parent": 268,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/label",
           "radius": 0.0,
           "rect": [
             40.0,
             1492.0,
-            232.0,
+            200.0,
             16.0
           ],
           "role": "group",
@@ -8688,8 +8824,8 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 265,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/label/text",
+          "parent": 269,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/label/text",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -8710,13 +8846,13 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 264,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/box",
+          "parent": 268,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/box",
           "radius": 8.0,
           "rect": [
             40.0,
             1516.0,
-            232.0,
+            200.0,
             32.0
           ],
           "role": "textbox",
@@ -8732,13 +8868,13 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 267,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/box/value",
+          "parent": 271,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/box/value",
           "radius": 0.0,
           "rect": [
             40.0,
             1516.0,
-            220.0,
+            188.0,
             32.0
           ],
           "role": "group",
@@ -8754,8 +8890,8 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 268,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/box/value/#0",
+          "parent": 272,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/box/value/#0",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -8776,13 +8912,13 @@
           "key": "input",
           "label": "Shadow 4 colour",
           "opacity": 1.0,
-          "parent": 268,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/box/value/input",
+          "parent": 272,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/box/value/input",
           "radius": 0.0,
           "rect": [
             52.0,
             1523.5,
-            208.0,
+            176.0,
             17.0
           ],
           "role": "textbox",
@@ -8798,11 +8934,11 @@
           "key": "prop-shadow-3-remove",
           "label": "Remove shadow 4",
           "opacity": 1.0,
-          "parent": 261,
+          "parent": 264,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/prop-shadow-3-remove",
           "radius": 8.0,
           "rect": [
-            280.0,
+            248.0,
             1524.0,
             24.0,
             24.0
@@ -8820,11 +8956,11 @@
           "key": "icon",
           "label": null,
           "opacity": 1.0,
-          "parent": 271,
+          "parent": 275,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/prop-shadow-3-remove/icon",
           "radius": 0.0,
           "rect": [
-            284.0,
+            252.0,
             1528.0,
             16.0,
             16.0
@@ -8842,7 +8978,7 @@
           "key": "shadow-numbers",
           "label": null,
           "opacity": 1.0,
-          "parent": 260,
+          "parent": 263,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers",
           "radius": 0.0,
           "rect": [
@@ -8864,7 +9000,7 @@
           "key": "prop-shadow-3-x",
           "label": "Shadow 4 x",
           "opacity": 1.0,
-          "parent": 273,
+          "parent": 277,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x",
           "radius": 0.0,
           "rect": [
@@ -8886,7 +9022,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 274,
+          "parent": 278,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/label",
           "radius": 0.0,
           "rect": [
@@ -8908,7 +9044,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 275,
+          "parent": 279,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/label/text",
           "radius": 0.0,
           "rect": [
@@ -8930,7 +9066,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 274,
+          "parent": 278,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/box",
           "radius": 8.0,
           "rect": [
@@ -8952,7 +9088,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 277,
+          "parent": 281,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/box/value",
           "radius": 0.0,
           "rect": [
@@ -8974,7 +9110,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 278,
+          "parent": 282,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -8996,7 +9132,7 @@
           "key": "input",
           "label": "Shadow 4 x",
           "opacity": 1.0,
-          "parent": 278,
+          "parent": 282,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -9018,7 +9154,7 @@
           "key": "prop-shadow-3-y",
           "label": "Shadow 4 y",
           "opacity": 1.0,
-          "parent": 273,
+          "parent": 277,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y",
           "radius": 0.0,
           "rect": [
@@ -9040,7 +9176,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 281,
+          "parent": 285,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/label",
           "radius": 0.0,
           "rect": [
@@ -9062,7 +9198,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 282,
+          "parent": 286,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/label/text",
           "radius": 0.0,
           "rect": [
@@ -9084,7 +9220,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 281,
+          "parent": 285,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/box",
           "radius": 8.0,
           "rect": [
@@ -9106,7 +9242,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 284,
+          "parent": 288,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/box/value",
           "radius": 0.0,
           "rect": [
@@ -9128,7 +9264,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 285,
+          "parent": 289,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -9150,7 +9286,7 @@
           "key": "input",
           "label": "Shadow 4 y",
           "opacity": 1.0,
-          "parent": 285,
+          "parent": 289,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -9172,7 +9308,7 @@
           "key": "prop-shadow-3-blur",
           "label": "Shadow 4 blur",
           "opacity": 1.0,
-          "parent": 273,
+          "parent": 277,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur",
           "radius": 0.0,
           "rect": [
@@ -9194,7 +9330,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 288,
+          "parent": 292,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/label",
           "radius": 0.0,
           "rect": [
@@ -9216,7 +9352,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 289,
+          "parent": 293,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/label/text",
           "radius": 0.0,
           "rect": [
@@ -9238,7 +9374,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 288,
+          "parent": 292,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/box",
           "radius": 8.0,
           "rect": [
@@ -9260,7 +9396,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 291,
+          "parent": 295,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/box/value",
           "radius": 0.0,
           "rect": [
@@ -9282,7 +9418,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 292,
+          "parent": 296,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -9304,7 +9440,7 @@
           "key": "input",
           "label": "Shadow 4 blur",
           "opacity": 1.0,
-          "parent": 292,
+          "parent": 296,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -9326,7 +9462,7 @@
           "key": "prop-shadow-3-spread",
           "label": "Shadow 4 spread",
           "opacity": 1.0,
-          "parent": 273,
+          "parent": 277,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread",
           "radius": 0.0,
           "rect": [
@@ -9348,7 +9484,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 295,
+          "parent": 299,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/label",
           "radius": 0.0,
           "rect": [
@@ -9370,7 +9506,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 296,
+          "parent": 300,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/label/text",
           "radius": 0.0,
           "rect": [
@@ -9392,7 +9528,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 295,
+          "parent": 299,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/box",
           "radius": 8.0,
           "rect": [
@@ -9414,7 +9550,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 298,
+          "parent": 302,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/box/value",
           "radius": 0.0,
           "rect": [
@@ -9436,7 +9572,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 299,
+          "parent": 303,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -9458,7 +9594,7 @@
           "key": "input",
           "label": "Shadow 4 spread",
           "opacity": 1.0,
-          "parent": 299,
+          "parent": 303,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -9502,7 +9638,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 302,
+          "parent": 306,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-add/label",
           "radius": 0.0,
           "rect": [
@@ -10826,74 +10962,86 @@
                                 "bounds": [
                                   16.0,
                                   904.0,
-                                  256.0,
+                                  224.0,
                                   56.0
                                 ],
                                 "children": [
                                   {
                                     "bounds": [
-                                      40.0,
+                                      16.0,
                                       904.0,
-                                      232.0,
+                                      224.0,
                                       56.0
                                     ],
                                     "children": [
                                       {
                                         "bounds": [
                                           40.0,
-                                          928.0,
-                                          232.0,
-                                          32.0
+                                          904.0,
+                                          200.0,
+                                          56.0
                                         ],
                                         "children": [
                                           {
                                             "bounds": [
                                               40.0,
                                               928.0,
-                                              220.0,
+                                              200.0,
                                               32.0
                                             ],
                                             "children": [
                                               {
-                                                "actions": [
-                                                  "click",
-                                                  "focus",
-                                                  "set-value",
-                                                  "replace-selected-text",
-                                                  "set-text-selection"
-                                                ],
                                                 "bounds": [
-                                                  52.0,
-                                                  935.5,
-                                                  208.0,
-                                                  17.0
+                                                  40.0,
+                                                  928.0,
+                                                  188.0,
+                                                  32.0
                                                 ],
-                                                "key": "input",
-                                                "name": "Shadow 1 colour",
-                                                "role": "text-input",
-                                                "selection": [
-                                                  1,
-                                                  9,
-                                                  1,
-                                                  9
+                                                "children": [
+                                                  {
+                                                    "actions": [
+                                                      "click",
+                                                      "focus",
+                                                      "set-value",
+                                                      "replace-selected-text",
+                                                      "set-text-selection"
+                                                    ],
+                                                    "bounds": [
+                                                      52.0,
+                                                      935.5,
+                                                      176.0,
+                                                      17.0
+                                                    ],
+                                                    "key": "input",
+                                                    "name": "Shadow 1 colour",
+                                                    "role": "text-input",
+                                                    "selection": [
+                                                      1,
+                                                      9,
+                                                      1,
+                                                      9
+                                                    ],
+                                                    "value": "#00000040"
+                                                  }
                                                 ],
-                                                "value": "#00000040"
+                                                "key": "value",
+                                                "role": "group"
                                               }
                                             ],
-                                            "key": "value",
+                                            "key": "box",
                                             "role": "group"
                                           }
                                         ],
-                                        "key": "box",
+                                        "key": "prop-shadow-0-color",
+                                        "name": "Shadow 1 colour",
                                         "role": "group"
                                       }
                                     ],
-                                    "key": "prop-shadow-0-color",
-                                    "name": "Shadow 1 colour",
+                                    "key": "shadow-0-color-row",
                                     "role": "group"
                                   }
                                 ],
-                                "key": "shadow-0-color-row",
+                                "key": "shadow-colour-box",
                                 "role": "group"
                               },
                               {
@@ -10902,7 +11050,7 @@
                                   "focus"
                                 ],
                                 "bounds": [
-                                  280.0,
+                                  248.0,
                                   936.0,
                                   24.0,
                                   24.0
@@ -11200,74 +11348,86 @@
                                 "bounds": [
                                   16.0,
                                   1100.0,
-                                  256.0,
+                                  224.0,
                                   56.0
                                 ],
                                 "children": [
                                   {
                                     "bounds": [
-                                      40.0,
+                                      16.0,
                                       1100.0,
-                                      232.0,
+                                      224.0,
                                       56.0
                                     ],
                                     "children": [
                                       {
                                         "bounds": [
                                           40.0,
-                                          1124.0,
-                                          232.0,
-                                          32.0
+                                          1100.0,
+                                          200.0,
+                                          56.0
                                         ],
                                         "children": [
                                           {
                                             "bounds": [
                                               40.0,
                                               1124.0,
-                                              220.0,
+                                              200.0,
                                               32.0
                                             ],
                                             "children": [
                                               {
-                                                "actions": [
-                                                  "click",
-                                                  "focus",
-                                                  "set-value",
-                                                  "replace-selected-text",
-                                                  "set-text-selection"
-                                                ],
                                                 "bounds": [
-                                                  52.0,
-                                                  1131.5,
-                                                  208.0,
-                                                  17.0
+                                                  40.0,
+                                                  1124.0,
+                                                  188.0,
+                                                  32.0
                                                 ],
-                                                "key": "input",
-                                                "name": "Shadow 2 colour",
-                                                "role": "text-input",
-                                                "selection": [
-                                                  1,
-                                                  9,
-                                                  1,
-                                                  9
+                                                "children": [
+                                                  {
+                                                    "actions": [
+                                                      "click",
+                                                      "focus",
+                                                      "set-value",
+                                                      "replace-selected-text",
+                                                      "set-text-selection"
+                                                    ],
+                                                    "bounds": [
+                                                      52.0,
+                                                      1131.5,
+                                                      176.0,
+                                                      17.0
+                                                    ],
+                                                    "key": "input",
+                                                    "name": "Shadow 2 colour",
+                                                    "role": "text-input",
+                                                    "selection": [
+                                                      1,
+                                                      9,
+                                                      1,
+                                                      9
+                                                    ],
+                                                    "value": "#00000040"
+                                                  }
                                                 ],
-                                                "value": "#00000040"
+                                                "key": "value",
+                                                "role": "group"
                                               }
                                             ],
-                                            "key": "value",
+                                            "key": "box",
                                             "role": "group"
                                           }
                                         ],
-                                        "key": "box",
+                                        "key": "prop-shadow-1-color",
+                                        "name": "Shadow 2 colour",
                                         "role": "group"
                                       }
                                     ],
-                                    "key": "prop-shadow-1-color",
-                                    "name": "Shadow 2 colour",
+                                    "key": "shadow-1-color-row",
                                     "role": "group"
                                   }
                                 ],
-                                "key": "shadow-1-color-row",
+                                "key": "shadow-colour-box",
                                 "role": "group"
                               },
                               {
@@ -11276,7 +11436,7 @@
                                   "focus"
                                 ],
                                 "bounds": [
-                                  280.0,
+                                  248.0,
                                   1132.0,
                                   24.0,
                                   24.0
@@ -11574,74 +11734,86 @@
                                 "bounds": [
                                   16.0,
                                   1296.0,
-                                  256.0,
+                                  224.0,
                                   56.0
                                 ],
                                 "children": [
                                   {
                                     "bounds": [
-                                      40.0,
+                                      16.0,
                                       1296.0,
-                                      232.0,
+                                      224.0,
                                       56.0
                                     ],
                                     "children": [
                                       {
                                         "bounds": [
                                           40.0,
-                                          1320.0,
-                                          232.0,
-                                          32.0
+                                          1296.0,
+                                          200.0,
+                                          56.0
                                         ],
                                         "children": [
                                           {
                                             "bounds": [
                                               40.0,
                                               1320.0,
-                                              220.0,
+                                              200.0,
                                               32.0
                                             ],
                                             "children": [
                                               {
-                                                "actions": [
-                                                  "click",
-                                                  "focus",
-                                                  "set-value",
-                                                  "replace-selected-text",
-                                                  "set-text-selection"
-                                                ],
                                                 "bounds": [
-                                                  52.0,
-                                                  1327.5,
-                                                  208.0,
-                                                  17.0
+                                                  40.0,
+                                                  1320.0,
+                                                  188.0,
+                                                  32.0
                                                 ],
-                                                "key": "input",
-                                                "name": "Shadow 3 colour",
-                                                "role": "text-input",
-                                                "selection": [
-                                                  1,
-                                                  9,
-                                                  1,
-                                                  9
+                                                "children": [
+                                                  {
+                                                    "actions": [
+                                                      "click",
+                                                      "focus",
+                                                      "set-value",
+                                                      "replace-selected-text",
+                                                      "set-text-selection"
+                                                    ],
+                                                    "bounds": [
+                                                      52.0,
+                                                      1327.5,
+                                                      176.0,
+                                                      17.0
+                                                    ],
+                                                    "key": "input",
+                                                    "name": "Shadow 3 colour",
+                                                    "role": "text-input",
+                                                    "selection": [
+                                                      1,
+                                                      9,
+                                                      1,
+                                                      9
+                                                    ],
+                                                    "value": "#00000040"
+                                                  }
                                                 ],
-                                                "value": "#00000040"
+                                                "key": "value",
+                                                "role": "group"
                                               }
                                             ],
-                                            "key": "value",
+                                            "key": "box",
                                             "role": "group"
                                           }
                                         ],
-                                        "key": "box",
+                                        "key": "prop-shadow-2-color",
+                                        "name": "Shadow 3 colour",
                                         "role": "group"
                                       }
                                     ],
-                                    "key": "prop-shadow-2-color",
-                                    "name": "Shadow 3 colour",
+                                    "key": "shadow-2-color-row",
                                     "role": "group"
                                   }
                                 ],
-                                "key": "shadow-2-color-row",
+                                "key": "shadow-colour-box",
                                 "role": "group"
                               },
                               {
@@ -11650,7 +11822,7 @@
                                   "focus"
                                 ],
                                 "bounds": [
-                                  280.0,
+                                  248.0,
                                   1328.0,
                                   24.0,
                                   24.0
@@ -11948,74 +12120,86 @@
                                 "bounds": [
                                   16.0,
                                   1492.0,
-                                  256.0,
+                                  224.0,
                                   56.0
                                 ],
                                 "children": [
                                   {
                                     "bounds": [
-                                      40.0,
+                                      16.0,
                                       1492.0,
-                                      232.0,
+                                      224.0,
                                       56.0
                                     ],
                                     "children": [
                                       {
                                         "bounds": [
                                           40.0,
-                                          1516.0,
-                                          232.0,
-                                          32.0
+                                          1492.0,
+                                          200.0,
+                                          56.0
                                         ],
                                         "children": [
                                           {
                                             "bounds": [
                                               40.0,
                                               1516.0,
-                                              220.0,
+                                              200.0,
                                               32.0
                                             ],
                                             "children": [
                                               {
-                                                "actions": [
-                                                  "click",
-                                                  "focus",
-                                                  "set-value",
-                                                  "replace-selected-text",
-                                                  "set-text-selection"
-                                                ],
                                                 "bounds": [
-                                                  52.0,
-                                                  1523.5,
-                                                  208.0,
-                                                  17.0
+                                                  40.0,
+                                                  1516.0,
+                                                  188.0,
+                                                  32.0
                                                 ],
-                                                "key": "input",
-                                                "name": "Shadow 4 colour",
-                                                "role": "text-input",
-                                                "selection": [
-                                                  1,
-                                                  9,
-                                                  1,
-                                                  9
+                                                "children": [
+                                                  {
+                                                    "actions": [
+                                                      "click",
+                                                      "focus",
+                                                      "set-value",
+                                                      "replace-selected-text",
+                                                      "set-text-selection"
+                                                    ],
+                                                    "bounds": [
+                                                      52.0,
+                                                      1523.5,
+                                                      176.0,
+                                                      17.0
+                                                    ],
+                                                    "key": "input",
+                                                    "name": "Shadow 4 colour",
+                                                    "role": "text-input",
+                                                    "selection": [
+                                                      1,
+                                                      9,
+                                                      1,
+                                                      9
+                                                    ],
+                                                    "value": "#00000040"
+                                                  }
                                                 ],
-                                                "value": "#00000040"
+                                                "key": "value",
+                                                "role": "group"
                                               }
                                             ],
-                                            "key": "value",
+                                            "key": "box",
                                             "role": "group"
                                           }
                                         ],
-                                        "key": "box",
+                                        "key": "prop-shadow-3-color",
+                                        "name": "Shadow 4 colour",
                                         "role": "group"
                                       }
                                     ],
-                                    "key": "prop-shadow-3-color",
-                                    "name": "Shadow 4 colour",
+                                    "key": "shadow-3-color-row",
                                     "role": "group"
                                   }
                                 ],
-                                "key": "shadow-3-color-row",
+                                "key": "shadow-colour-box",
                                 "role": "group"
                               },
                               {
@@ -12024,7 +12208,7 @@
                                   "focus"
                                 ],
                                 "bounds": [
-                                  280.0,
+                                  248.0,
                                   1524.0,
                                   24.0,
                                   24.0
@@ -15345,16 +15529,38 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "shadow-0-color-row",
+          "key": "shadow-colour-box",
           "label": null,
           "opacity": 1.0,
           "parent": 135,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row",
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box",
           "radius": 0.0,
           "rect": [
             16.0,
             904.0,
-            256.0,
+            224.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "shadow-0-color-row",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 136,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            904.0,
+            224.0,
             56.0
           ],
           "role": "group",
@@ -15370,8 +15576,8 @@
           "key": "swatch",
           "label": null,
           "opacity": 1.0,
-          "parent": 136,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/swatch",
+          "parent": 137,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/swatch",
           "radius": 4.0,
           "rect": [
             16.0,
@@ -15392,13 +15598,13 @@
           "key": "prop-shadow-0-color",
           "label": "Shadow 1 colour",
           "opacity": 1.0,
-          "parent": 136,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color",
+          "parent": 137,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color",
           "radius": 0.0,
           "rect": [
             40.0,
             904.0,
-            232.0,
+            200.0,
             56.0
           ],
           "role": "group",
@@ -15414,13 +15620,13 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 138,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/label",
+          "parent": 139,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/label",
           "radius": 0.0,
           "rect": [
             40.0,
             904.0,
-            232.0,
+            200.0,
             16.0
           ],
           "role": "group",
@@ -15436,8 +15642,8 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 139,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/label/text",
+          "parent": 140,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/label/text",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -15458,13 +15664,13 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 138,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/box",
+          "parent": 139,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/box",
           "radius": 8.0,
           "rect": [
             40.0,
             928.0,
-            232.0,
+            200.0,
             32.0
           ],
           "role": "textbox",
@@ -15480,13 +15686,13 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 141,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/box/value",
+          "parent": 142,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/box/value",
           "radius": 0.0,
           "rect": [
             40.0,
             928.0,
-            220.0,
+            188.0,
             32.0
           ],
           "role": "group",
@@ -15502,8 +15708,8 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 142,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/box/value/#0",
+          "parent": 143,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/box/value/#0",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -15524,13 +15730,13 @@
           "key": "input",
           "label": "Shadow 1 colour",
           "opacity": 1.0,
-          "parent": 142,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-0-color-row/prop-shadow-0-color/box/value/input",
+          "parent": 143,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/shadow-colour-box/shadow-0-color-row/prop-shadow-0-color/box/value/input",
           "radius": 0.0,
           "rect": [
             52.0,
             935.5,
-            208.0,
+            176.0,
             17.0
           ],
           "role": "textbox",
@@ -15550,7 +15756,7 @@
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/prop-shadow-0-remove",
           "radius": 8.0,
           "rect": [
-            280.0,
+            248.0,
             936.0,
             24.0,
             24.0
@@ -15568,11 +15774,11 @@
           "key": "icon",
           "label": null,
           "opacity": 1.0,
-          "parent": 145,
+          "parent": 146,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-colour-row/prop-shadow-0-remove/icon",
           "radius": 0.0,
           "rect": [
-            284.0,
+            252.0,
             940.0,
             16.0,
             16.0
@@ -15612,7 +15818,7 @@
           "key": "prop-shadow-0-x",
           "label": "Shadow 1 x",
           "opacity": 1.0,
-          "parent": 147,
+          "parent": 148,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x",
           "radius": 0.0,
           "rect": [
@@ -15634,7 +15840,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 148,
+          "parent": 149,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/label",
           "radius": 0.0,
           "rect": [
@@ -15656,7 +15862,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 149,
+          "parent": 150,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/label/text",
           "radius": 0.0,
           "rect": [
@@ -15678,7 +15884,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 148,
+          "parent": 149,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/box",
           "radius": 8.0,
           "rect": [
@@ -15700,7 +15906,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 151,
+          "parent": 152,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/box/value",
           "radius": 0.0,
           "rect": [
@@ -15722,7 +15928,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 152,
+          "parent": 153,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -15744,7 +15950,7 @@
           "key": "input",
           "label": "Shadow 1 x",
           "opacity": 1.0,
-          "parent": 152,
+          "parent": 153,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-x/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -15766,7 +15972,7 @@
           "key": "prop-shadow-0-y",
           "label": "Shadow 1 y",
           "opacity": 1.0,
-          "parent": 147,
+          "parent": 148,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y",
           "radius": 0.0,
           "rect": [
@@ -15788,7 +15994,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 155,
+          "parent": 156,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/label",
           "radius": 0.0,
           "rect": [
@@ -15810,7 +16016,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 156,
+          "parent": 157,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/label/text",
           "radius": 0.0,
           "rect": [
@@ -15832,7 +16038,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 155,
+          "parent": 156,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/box",
           "radius": 8.0,
           "rect": [
@@ -15854,7 +16060,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 158,
+          "parent": 159,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/box/value",
           "radius": 0.0,
           "rect": [
@@ -15876,7 +16082,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 159,
+          "parent": 160,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -15898,7 +16104,7 @@
           "key": "input",
           "label": "Shadow 1 y",
           "opacity": 1.0,
-          "parent": 159,
+          "parent": 160,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-y/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -15920,7 +16126,7 @@
           "key": "prop-shadow-0-blur",
           "label": "Shadow 1 blur",
           "opacity": 1.0,
-          "parent": 147,
+          "parent": 148,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur",
           "radius": 0.0,
           "rect": [
@@ -15942,7 +16148,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 162,
+          "parent": 163,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/label",
           "radius": 0.0,
           "rect": [
@@ -15964,7 +16170,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 163,
+          "parent": 164,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/label/text",
           "radius": 0.0,
           "rect": [
@@ -15986,7 +16192,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 162,
+          "parent": 163,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/box",
           "radius": 8.0,
           "rect": [
@@ -16008,7 +16214,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 165,
+          "parent": 166,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/box/value",
           "radius": 0.0,
           "rect": [
@@ -16030,7 +16236,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 166,
+          "parent": 167,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -16052,7 +16258,7 @@
           "key": "input",
           "label": "Shadow 1 blur",
           "opacity": 1.0,
-          "parent": 166,
+          "parent": 167,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-blur/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -16074,7 +16280,7 @@
           "key": "prop-shadow-0-spread",
           "label": "Shadow 1 spread",
           "opacity": 1.0,
-          "parent": 147,
+          "parent": 148,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread",
           "radius": 0.0,
           "rect": [
@@ -16096,7 +16302,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 169,
+          "parent": 170,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/label",
           "radius": 0.0,
           "rect": [
@@ -16118,7 +16324,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 170,
+          "parent": 171,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/label/text",
           "radius": 0.0,
           "rect": [
@@ -16140,7 +16346,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 169,
+          "parent": 170,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/box",
           "radius": 8.0,
           "rect": [
@@ -16162,7 +16368,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 172,
+          "parent": 173,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/box/value",
           "radius": 0.0,
           "rect": [
@@ -16184,7 +16390,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 173,
+          "parent": 174,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -16206,7 +16412,7 @@
           "key": "input",
           "label": "Shadow 1 spread",
           "opacity": 1.0,
-          "parent": 173,
+          "parent": 174,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-0/shadow-numbers/prop-shadow-0-spread/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -16250,7 +16456,7 @@
           "key": "shadow-colour-row",
           "label": null,
           "opacity": 1.0,
-          "parent": 176,
+          "parent": 177,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row",
           "radius": 0.0,
           "rect": [
@@ -16269,16 +16475,38 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "shadow-1-color-row",
+          "key": "shadow-colour-box",
           "label": null,
           "opacity": 1.0,
-          "parent": 177,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row",
+          "parent": 178,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box",
           "radius": 0.0,
           "rect": [
             16.0,
             1100.0,
-            256.0,
+            224.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "shadow-1-color-row",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 179,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            1100.0,
+            224.0,
             56.0
           ],
           "role": "group",
@@ -16294,8 +16522,8 @@
           "key": "swatch",
           "label": null,
           "opacity": 1.0,
-          "parent": 178,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/swatch",
+          "parent": 180,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/swatch",
           "radius": 4.0,
           "rect": [
             16.0,
@@ -16316,13 +16544,13 @@
           "key": "prop-shadow-1-color",
           "label": "Shadow 2 colour",
           "opacity": 1.0,
-          "parent": 178,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color",
+          "parent": 180,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color",
           "radius": 0.0,
           "rect": [
             40.0,
             1100.0,
-            232.0,
+            200.0,
             56.0
           ],
           "role": "group",
@@ -16338,13 +16566,13 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 180,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/label",
+          "parent": 182,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/label",
           "radius": 0.0,
           "rect": [
             40.0,
             1100.0,
-            232.0,
+            200.0,
             16.0
           ],
           "role": "group",
@@ -16360,8 +16588,8 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 181,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/label/text",
+          "parent": 183,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/label/text",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -16382,13 +16610,13 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 180,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/box",
+          "parent": 182,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/box",
           "radius": 8.0,
           "rect": [
             40.0,
             1124.0,
-            232.0,
+            200.0,
             32.0
           ],
           "role": "textbox",
@@ -16404,13 +16632,13 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 183,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/box/value",
+          "parent": 185,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/box/value",
           "radius": 0.0,
           "rect": [
             40.0,
             1124.0,
-            220.0,
+            188.0,
             32.0
           ],
           "role": "group",
@@ -16426,8 +16654,8 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 184,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/box/value/#0",
+          "parent": 186,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/box/value/#0",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -16448,13 +16676,13 @@
           "key": "input",
           "label": "Shadow 2 colour",
           "opacity": 1.0,
-          "parent": 184,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-1-color-row/prop-shadow-1-color/box/value/input",
+          "parent": 186,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/shadow-colour-box/shadow-1-color-row/prop-shadow-1-color/box/value/input",
           "radius": 0.0,
           "rect": [
             52.0,
             1131.5,
-            208.0,
+            176.0,
             17.0
           ],
           "role": "textbox",
@@ -16470,11 +16698,11 @@
           "key": "prop-shadow-1-remove",
           "label": "Remove shadow 2",
           "opacity": 1.0,
-          "parent": 177,
+          "parent": 178,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/prop-shadow-1-remove",
           "radius": 8.0,
           "rect": [
-            280.0,
+            248.0,
             1132.0,
             24.0,
             24.0
@@ -16492,11 +16720,11 @@
           "key": "icon",
           "label": null,
           "opacity": 1.0,
-          "parent": 187,
+          "parent": 189,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-colour-row/prop-shadow-1-remove/icon",
           "radius": 0.0,
           "rect": [
-            284.0,
+            252.0,
             1136.0,
             16.0,
             16.0
@@ -16514,7 +16742,7 @@
           "key": "shadow-numbers",
           "label": null,
           "opacity": 1.0,
-          "parent": 176,
+          "parent": 177,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers",
           "radius": 0.0,
           "rect": [
@@ -16536,7 +16764,7 @@
           "key": "prop-shadow-1-x",
           "label": "Shadow 2 x",
           "opacity": 1.0,
-          "parent": 189,
+          "parent": 191,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x",
           "radius": 0.0,
           "rect": [
@@ -16558,7 +16786,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 190,
+          "parent": 192,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/label",
           "radius": 0.0,
           "rect": [
@@ -16580,7 +16808,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 191,
+          "parent": 193,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/label/text",
           "radius": 0.0,
           "rect": [
@@ -16602,7 +16830,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 190,
+          "parent": 192,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/box",
           "radius": 8.0,
           "rect": [
@@ -16624,7 +16852,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 193,
+          "parent": 195,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/box/value",
           "radius": 0.0,
           "rect": [
@@ -16646,7 +16874,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 194,
+          "parent": 196,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -16668,7 +16896,7 @@
           "key": "input",
           "label": "Shadow 2 x",
           "opacity": 1.0,
-          "parent": 194,
+          "parent": 196,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-x/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -16690,7 +16918,7 @@
           "key": "prop-shadow-1-y",
           "label": "Shadow 2 y",
           "opacity": 1.0,
-          "parent": 189,
+          "parent": 191,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y",
           "radius": 0.0,
           "rect": [
@@ -16712,7 +16940,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 197,
+          "parent": 199,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/label",
           "radius": 0.0,
           "rect": [
@@ -16734,7 +16962,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 198,
+          "parent": 200,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/label/text",
           "radius": 0.0,
           "rect": [
@@ -16756,7 +16984,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 197,
+          "parent": 199,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/box",
           "radius": 8.0,
           "rect": [
@@ -16778,7 +17006,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 200,
+          "parent": 202,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/box/value",
           "radius": 0.0,
           "rect": [
@@ -16800,7 +17028,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 201,
+          "parent": 203,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -16822,7 +17050,7 @@
           "key": "input",
           "label": "Shadow 2 y",
           "opacity": 1.0,
-          "parent": 201,
+          "parent": 203,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-y/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -16844,7 +17072,7 @@
           "key": "prop-shadow-1-blur",
           "label": "Shadow 2 blur",
           "opacity": 1.0,
-          "parent": 189,
+          "parent": 191,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur",
           "radius": 0.0,
           "rect": [
@@ -16866,7 +17094,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 204,
+          "parent": 206,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/label",
           "radius": 0.0,
           "rect": [
@@ -16888,7 +17116,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 205,
+          "parent": 207,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/label/text",
           "radius": 0.0,
           "rect": [
@@ -16910,7 +17138,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 204,
+          "parent": 206,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/box",
           "radius": 8.0,
           "rect": [
@@ -16932,7 +17160,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 207,
+          "parent": 209,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/box/value",
           "radius": 0.0,
           "rect": [
@@ -16954,7 +17182,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 208,
+          "parent": 210,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -16976,7 +17204,7 @@
           "key": "input",
           "label": "Shadow 2 blur",
           "opacity": 1.0,
-          "parent": 208,
+          "parent": 210,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-blur/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -16998,7 +17226,7 @@
           "key": "prop-shadow-1-spread",
           "label": "Shadow 2 spread",
           "opacity": 1.0,
-          "parent": 189,
+          "parent": 191,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread",
           "radius": 0.0,
           "rect": [
@@ -17020,7 +17248,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 211,
+          "parent": 213,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/label",
           "radius": 0.0,
           "rect": [
@@ -17042,7 +17270,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 212,
+          "parent": 214,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/label/text",
           "radius": 0.0,
           "rect": [
@@ -17064,7 +17292,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 211,
+          "parent": 213,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/box",
           "radius": 8.0,
           "rect": [
@@ -17086,7 +17314,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 214,
+          "parent": 216,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/box/value",
           "radius": 0.0,
           "rect": [
@@ -17108,7 +17336,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 215,
+          "parent": 217,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -17130,7 +17358,7 @@
           "key": "input",
           "label": "Shadow 2 spread",
           "opacity": 1.0,
-          "parent": 215,
+          "parent": 217,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-1/shadow-numbers/prop-shadow-1-spread/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -17174,7 +17402,7 @@
           "key": "shadow-colour-row",
           "label": null,
           "opacity": 1.0,
-          "parent": 218,
+          "parent": 220,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row",
           "radius": 0.0,
           "rect": [
@@ -17193,16 +17421,38 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "shadow-2-color-row",
+          "key": "shadow-colour-box",
           "label": null,
           "opacity": 1.0,
-          "parent": 219,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row",
+          "parent": 221,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box",
           "radius": 0.0,
           "rect": [
             16.0,
             1296.0,
-            256.0,
+            224.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "shadow-2-color-row",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 222,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            1296.0,
+            224.0,
             56.0
           ],
           "role": "group",
@@ -17218,8 +17468,8 @@
           "key": "swatch",
           "label": null,
           "opacity": 1.0,
-          "parent": 220,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/swatch",
+          "parent": 223,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/swatch",
           "radius": 4.0,
           "rect": [
             16.0,
@@ -17240,13 +17490,13 @@
           "key": "prop-shadow-2-color",
           "label": "Shadow 3 colour",
           "opacity": 1.0,
-          "parent": 220,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color",
+          "parent": 223,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color",
           "radius": 0.0,
           "rect": [
             40.0,
             1296.0,
-            232.0,
+            200.0,
             56.0
           ],
           "role": "group",
@@ -17262,13 +17512,13 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 222,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/label",
+          "parent": 225,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/label",
           "radius": 0.0,
           "rect": [
             40.0,
             1296.0,
-            232.0,
+            200.0,
             16.0
           ],
           "role": "group",
@@ -17284,8 +17534,8 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 223,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/label/text",
+          "parent": 226,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/label/text",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -17306,13 +17556,13 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 222,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/box",
+          "parent": 225,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/box",
           "radius": 8.0,
           "rect": [
             40.0,
             1320.0,
-            232.0,
+            200.0,
             32.0
           ],
           "role": "textbox",
@@ -17328,13 +17578,13 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 225,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/box/value",
+          "parent": 228,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/box/value",
           "radius": 0.0,
           "rect": [
             40.0,
             1320.0,
-            220.0,
+            188.0,
             32.0
           ],
           "role": "group",
@@ -17350,8 +17600,8 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 226,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/box/value/#0",
+          "parent": 229,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/box/value/#0",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -17372,13 +17622,13 @@
           "key": "input",
           "label": "Shadow 3 colour",
           "opacity": 1.0,
-          "parent": 226,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-2-color-row/prop-shadow-2-color/box/value/input",
+          "parent": 229,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/shadow-colour-box/shadow-2-color-row/prop-shadow-2-color/box/value/input",
           "radius": 0.0,
           "rect": [
             52.0,
             1327.5,
-            208.0,
+            176.0,
             17.0
           ],
           "role": "textbox",
@@ -17394,11 +17644,11 @@
           "key": "prop-shadow-2-remove",
           "label": "Remove shadow 3",
           "opacity": 1.0,
-          "parent": 219,
+          "parent": 221,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/prop-shadow-2-remove",
           "radius": 8.0,
           "rect": [
-            280.0,
+            248.0,
             1328.0,
             24.0,
             24.0
@@ -17416,11 +17666,11 @@
           "key": "icon",
           "label": null,
           "opacity": 1.0,
-          "parent": 229,
+          "parent": 232,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-colour-row/prop-shadow-2-remove/icon",
           "radius": 0.0,
           "rect": [
-            284.0,
+            252.0,
             1332.0,
             16.0,
             16.0
@@ -17438,7 +17688,7 @@
           "key": "shadow-numbers",
           "label": null,
           "opacity": 1.0,
-          "parent": 218,
+          "parent": 220,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers",
           "radius": 0.0,
           "rect": [
@@ -17460,7 +17710,7 @@
           "key": "prop-shadow-2-x",
           "label": "Shadow 3 x",
           "opacity": 1.0,
-          "parent": 231,
+          "parent": 234,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x",
           "radius": 0.0,
           "rect": [
@@ -17482,7 +17732,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 232,
+          "parent": 235,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/label",
           "radius": 0.0,
           "rect": [
@@ -17504,7 +17754,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 233,
+          "parent": 236,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/label/text",
           "radius": 0.0,
           "rect": [
@@ -17526,7 +17776,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 232,
+          "parent": 235,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/box",
           "radius": 8.0,
           "rect": [
@@ -17548,7 +17798,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 235,
+          "parent": 238,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/box/value",
           "radius": 0.0,
           "rect": [
@@ -17570,7 +17820,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 236,
+          "parent": 239,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -17592,7 +17842,7 @@
           "key": "input",
           "label": "Shadow 3 x",
           "opacity": 1.0,
-          "parent": 236,
+          "parent": 239,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-x/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -17614,7 +17864,7 @@
           "key": "prop-shadow-2-y",
           "label": "Shadow 3 y",
           "opacity": 1.0,
-          "parent": 231,
+          "parent": 234,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y",
           "radius": 0.0,
           "rect": [
@@ -17636,7 +17886,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 239,
+          "parent": 242,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/label",
           "radius": 0.0,
           "rect": [
@@ -17658,7 +17908,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 240,
+          "parent": 243,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/label/text",
           "radius": 0.0,
           "rect": [
@@ -17680,7 +17930,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 239,
+          "parent": 242,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/box",
           "radius": 8.0,
           "rect": [
@@ -17702,7 +17952,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 242,
+          "parent": 245,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/box/value",
           "radius": 0.0,
           "rect": [
@@ -17724,7 +17974,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 243,
+          "parent": 246,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -17746,7 +17996,7 @@
           "key": "input",
           "label": "Shadow 3 y",
           "opacity": 1.0,
-          "parent": 243,
+          "parent": 246,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-y/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -17768,7 +18018,7 @@
           "key": "prop-shadow-2-blur",
           "label": "Shadow 3 blur",
           "opacity": 1.0,
-          "parent": 231,
+          "parent": 234,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur",
           "radius": 0.0,
           "rect": [
@@ -17790,7 +18040,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 246,
+          "parent": 249,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/label",
           "radius": 0.0,
           "rect": [
@@ -17812,7 +18062,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 247,
+          "parent": 250,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/label/text",
           "radius": 0.0,
           "rect": [
@@ -17834,7 +18084,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 246,
+          "parent": 249,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/box",
           "radius": 8.0,
           "rect": [
@@ -17856,7 +18106,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 249,
+          "parent": 252,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/box/value",
           "radius": 0.0,
           "rect": [
@@ -17878,7 +18128,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 250,
+          "parent": 253,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -17900,7 +18150,7 @@
           "key": "input",
           "label": "Shadow 3 blur",
           "opacity": 1.0,
-          "parent": 250,
+          "parent": 253,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-blur/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -17922,7 +18172,7 @@
           "key": "prop-shadow-2-spread",
           "label": "Shadow 3 spread",
           "opacity": 1.0,
-          "parent": 231,
+          "parent": 234,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread",
           "radius": 0.0,
           "rect": [
@@ -17944,7 +18194,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 253,
+          "parent": 256,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/label",
           "radius": 0.0,
           "rect": [
@@ -17966,7 +18216,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 254,
+          "parent": 257,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/label/text",
           "radius": 0.0,
           "rect": [
@@ -17988,7 +18238,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 253,
+          "parent": 256,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/box",
           "radius": 8.0,
           "rect": [
@@ -18010,7 +18260,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 256,
+          "parent": 259,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/box/value",
           "radius": 0.0,
           "rect": [
@@ -18032,7 +18282,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 257,
+          "parent": 260,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -18054,7 +18304,7 @@
           "key": "input",
           "label": "Shadow 3 spread",
           "opacity": 1.0,
-          "parent": 257,
+          "parent": 260,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-2/shadow-numbers/prop-shadow-2-spread/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -18098,7 +18348,7 @@
           "key": "shadow-colour-row",
           "label": null,
           "opacity": 1.0,
-          "parent": 260,
+          "parent": 263,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row",
           "radius": 0.0,
           "rect": [
@@ -18117,16 +18367,38 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "shadow-3-color-row",
+          "key": "shadow-colour-box",
           "label": null,
           "opacity": 1.0,
-          "parent": 261,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row",
+          "parent": 264,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box",
           "radius": 0.0,
           "rect": [
             16.0,
             1492.0,
-            256.0,
+            224.0,
+            56.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "shadow-3-color-row",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 265,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            1492.0,
+            224.0,
             56.0
           ],
           "role": "group",
@@ -18142,8 +18414,8 @@
           "key": "swatch",
           "label": null,
           "opacity": 1.0,
-          "parent": 262,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/swatch",
+          "parent": 266,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/swatch",
           "radius": 4.0,
           "rect": [
             16.0,
@@ -18164,13 +18436,13 @@
           "key": "prop-shadow-3-color",
           "label": "Shadow 4 colour",
           "opacity": 1.0,
-          "parent": 262,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color",
+          "parent": 266,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color",
           "radius": 0.0,
           "rect": [
             40.0,
             1492.0,
-            232.0,
+            200.0,
             56.0
           ],
           "role": "group",
@@ -18186,13 +18458,13 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 264,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/label",
+          "parent": 268,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/label",
           "radius": 0.0,
           "rect": [
             40.0,
             1492.0,
-            232.0,
+            200.0,
             16.0
           ],
           "role": "group",
@@ -18208,8 +18480,8 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 265,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/label/text",
+          "parent": 269,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/label/text",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -18230,13 +18502,13 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 264,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/box",
+          "parent": 268,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/box",
           "radius": 8.0,
           "rect": [
             40.0,
             1516.0,
-            232.0,
+            200.0,
             32.0
           ],
           "role": "textbox",
@@ -18252,13 +18524,13 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 267,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/box/value",
+          "parent": 271,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/box/value",
           "radius": 0.0,
           "rect": [
             40.0,
             1516.0,
-            220.0,
+            188.0,
             32.0
           ],
           "role": "group",
@@ -18274,8 +18546,8 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 268,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/box/value/#0",
+          "parent": 272,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/box/value/#0",
           "radius": 0.0,
           "rect": [
             40.0,
@@ -18296,13 +18568,13 @@
           "key": "input",
           "label": "Shadow 4 colour",
           "opacity": 1.0,
-          "parent": 268,
-          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-3-color-row/prop-shadow-3-color/box/value/input",
+          "parent": 272,
+          "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/shadow-colour-box/shadow-3-color-row/prop-shadow-3-color/box/value/input",
           "radius": 0.0,
           "rect": [
             52.0,
             1523.5,
-            208.0,
+            176.0,
             17.0
           ],
           "role": "textbox",
@@ -18318,11 +18590,11 @@
           "key": "prop-shadow-3-remove",
           "label": "Remove shadow 4",
           "opacity": 1.0,
-          "parent": 261,
+          "parent": 264,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/prop-shadow-3-remove",
           "radius": 8.0,
           "rect": [
-            280.0,
+            248.0,
             1524.0,
             24.0,
             24.0
@@ -18340,11 +18612,11 @@
           "key": "icon",
           "label": null,
           "opacity": 1.0,
-          "parent": 271,
+          "parent": 275,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-colour-row/prop-shadow-3-remove/icon",
           "radius": 0.0,
           "rect": [
-            284.0,
+            252.0,
             1528.0,
             16.0,
             16.0
@@ -18362,7 +18634,7 @@
           "key": "shadow-numbers",
           "label": null,
           "opacity": 1.0,
-          "parent": 260,
+          "parent": 263,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers",
           "radius": 0.0,
           "rect": [
@@ -18384,7 +18656,7 @@
           "key": "prop-shadow-3-x",
           "label": "Shadow 4 x",
           "opacity": 1.0,
-          "parent": 273,
+          "parent": 277,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x",
           "radius": 0.0,
           "rect": [
@@ -18406,7 +18678,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 274,
+          "parent": 278,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/label",
           "radius": 0.0,
           "rect": [
@@ -18428,7 +18700,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 275,
+          "parent": 279,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/label/text",
           "radius": 0.0,
           "rect": [
@@ -18450,7 +18722,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 274,
+          "parent": 278,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/box",
           "radius": 8.0,
           "rect": [
@@ -18472,7 +18744,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 277,
+          "parent": 281,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/box/value",
           "radius": 0.0,
           "rect": [
@@ -18494,7 +18766,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 278,
+          "parent": 282,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -18516,7 +18788,7 @@
           "key": "input",
           "label": "Shadow 4 x",
           "opacity": 1.0,
-          "parent": 278,
+          "parent": 282,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-x/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -18538,7 +18810,7 @@
           "key": "prop-shadow-3-y",
           "label": "Shadow 4 y",
           "opacity": 1.0,
-          "parent": 273,
+          "parent": 277,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y",
           "radius": 0.0,
           "rect": [
@@ -18560,7 +18832,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 281,
+          "parent": 285,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/label",
           "radius": 0.0,
           "rect": [
@@ -18582,7 +18854,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 282,
+          "parent": 286,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/label/text",
           "radius": 0.0,
           "rect": [
@@ -18604,7 +18876,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 281,
+          "parent": 285,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/box",
           "radius": 8.0,
           "rect": [
@@ -18626,7 +18898,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 284,
+          "parent": 288,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/box/value",
           "radius": 0.0,
           "rect": [
@@ -18648,7 +18920,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 285,
+          "parent": 289,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -18670,7 +18942,7 @@
           "key": "input",
           "label": "Shadow 4 y",
           "opacity": 1.0,
-          "parent": 285,
+          "parent": 289,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-y/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -18692,7 +18964,7 @@
           "key": "prop-shadow-3-blur",
           "label": "Shadow 4 blur",
           "opacity": 1.0,
-          "parent": 273,
+          "parent": 277,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur",
           "radius": 0.0,
           "rect": [
@@ -18714,7 +18986,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 288,
+          "parent": 292,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/label",
           "radius": 0.0,
           "rect": [
@@ -18736,7 +19008,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 289,
+          "parent": 293,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/label/text",
           "radius": 0.0,
           "rect": [
@@ -18758,7 +19030,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 288,
+          "parent": 292,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/box",
           "radius": 8.0,
           "rect": [
@@ -18780,7 +19052,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 291,
+          "parent": 295,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/box/value",
           "radius": 0.0,
           "rect": [
@@ -18802,7 +19074,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 292,
+          "parent": 296,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -18824,7 +19096,7 @@
           "key": "input",
           "label": "Shadow 4 blur",
           "opacity": 1.0,
-          "parent": 292,
+          "parent": 296,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-blur/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -18846,7 +19118,7 @@
           "key": "prop-shadow-3-spread",
           "label": "Shadow 4 spread",
           "opacity": 1.0,
-          "parent": 273,
+          "parent": 277,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread",
           "radius": 0.0,
           "rect": [
@@ -18868,7 +19140,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 295,
+          "parent": 299,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/label",
           "radius": 0.0,
           "rect": [
@@ -18890,7 +19162,7 @@
           "key": "text",
           "label": null,
           "opacity": 1.0,
-          "parent": 296,
+          "parent": 300,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/label/text",
           "radius": 0.0,
           "rect": [
@@ -18912,7 +19184,7 @@
           "key": "box",
           "label": null,
           "opacity": 1.0,
-          "parent": 295,
+          "parent": 299,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/box",
           "radius": 8.0,
           "rect": [
@@ -18934,7 +19206,7 @@
           "key": "value",
           "label": null,
           "opacity": 1.0,
-          "parent": 298,
+          "parent": 302,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/box/value",
           "radius": 0.0,
           "rect": [
@@ -18956,7 +19228,7 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 299,
+          "parent": 303,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/box/value/#0",
           "radius": 0.0,
           "rect": [
@@ -18978,7 +19250,7 @@
           "key": "input",
           "label": "Shadow 4 spread",
           "opacity": 1.0,
-          "parent": 299,
+          "parent": 303,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-3/shadow-numbers/prop-shadow-3-spread/box/value/input",
           "radius": 0.0,
           "rect": [
@@ -19022,7 +19294,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 302,
+          "parent": 306,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-add/label",
           "radius": 0.0,
           "rect": [

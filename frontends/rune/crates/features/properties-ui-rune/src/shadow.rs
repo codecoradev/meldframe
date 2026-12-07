@@ -7,7 +7,7 @@ use crate::words::round2;
 use meldframe_app_model::{Property, ShadowPart, TextField};
 use meldframe_ui_rune::bound::space;
 use meldframe_ui_rune::controls::{Button, IconButton, Size};
-use rune::{El, col, row};
+use rune::{El, col, el, row};
 
 pub(crate) fn shadow<S: 'static>(ctx: &Ctx<S>) -> El {
     let p = ctx.p;
@@ -56,7 +56,14 @@ pub(crate) fn shadow<S: 'static>(ctx: &Ctx<S>) -> El {
                         .w_full()
                         .gap(space::S2)
                         .items_end()
-                        .child(colour)
+                        // The colour row is as wide as its parent (`w_full`), so it goes in a box that takes what the button leaves;
+                        // beside the button directly it would take the whole row and push the button out of the card, which clips it.
+                        .child(
+                            el().key("shadow-colour-box")
+                                .grow(1.0)
+                                .min_w(0.0)
+                                .child(colour),
+                        )
                         .child(remove),
                 )
                 .child(pair("shadow-numbers", numbers.into())),

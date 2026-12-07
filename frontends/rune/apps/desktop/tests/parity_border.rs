@@ -55,21 +55,11 @@ fn border_of(rt: &Rt, id: &str) -> Value {
     serde_json::to_value(node(rt, id).expect("the node")).expect("data")["border"].clone()
 }
 
-/// A press and a release on the part of the button that the right card shows: the button's own middle is outside the card (the
-/// known gap below), and the card clips what is outside it, so a press there meets nothing.
+/// A press and a release on the middle of the button: the whole button is inside the right card, so nothing clips it.
 #[track_caller]
 fn press_remove(rt: &mut Rt) {
-    let (b, card) = (
-        must(rt, "prop-border-remove").rect,
-        must(rt, "right-card").rect,
-    );
-    let right = b[0] + b[2];
-    let (lo, hi) = (b[0], right.min(card[0] + card[2]));
-    assert!(
-        hi > lo,
-        "no part of the button is inside the card: {b:?} in {card:?}"
-    );
-    let (x, y) = ((lo + hi) / 2.0, b[1] + b[3] / 2.0);
+    let b = must(rt, "prop-border-remove").rect;
+    let (x, y) = (b[0] + b[2] / 2.0, b[1] + b[3] / 2.0);
     rt.pointer_down(x, y);
     rt.pointer_up(x, y);
     settle(rt);
@@ -262,28 +252,46 @@ fn an_agents_op_with_the_command_of_the_button_aimed_at_a_twin_gives_the_same_no
 }
 
 #[test]
-fn known_gap_the_remove_button_sticks_out_of_the_right_card_and_the_card_clips_it() {
-    // The row of the position control and the button is wider than the card's 288 points: the button's 24 points start 8 before the
-    // card's right edge, so its middle, where a person aims, is outside the card and meets nothing (the web copy's button is inside
-    // its card). `properties-ui-rune` tests the panel in a window of its own width, where the button fits, so only the shell shows it.
-    // This test pins the gap and fails when it closes: then `press_remove` aims at the middle, and this test goes.
-    let mut rt = window_with(file(), &["bord"]);
-    let (b, card) = (
-        must(&rt, "prop-border-remove").rect,
-        must(&rt, "right-card").rect,
-    );
-    let outside = (b[0] + b[2]) - (card[0] + card[2]);
-    assert!(
-        outside > 0.0,
-        "the button is inside the card now: {b:?} in {card:?}"
-    );
-    let middle = (b[0] + b[2] / 2.0, b[1] + b[3] / 2.0);
-    rt.pointer_down(middle.0, middle.1);
-    rt.pointer_up(middle.0, middle.1);
-    settle(&mut rt);
-    assert!(
-        ops(&rt).is_empty(),
-        "a press on the middle of the button reaches it"
-    );
-    assert_eq!(width_of(&rt, "bord"), 2.0);
+fn the_whole_button_is_inside_the_right_card_and_a_press_at_each_edge_of_its_hit_area_removes_the_border_with_one_op()
+ {
+    let probe = |dx: f32, dy: f32| {
+        let mut rt = window_with(file(), &["bord"]);
+        let (b, card) = (
+            must(&rt, "prop-border-remove").rect,
+            must(&rt, "right-card").rect,
+        );
+        assert!(
+            b[0] >= card[0] - 0.01
+                && b[0] + b[2] <= card[0] + card[2] + 0.01
+                && b[1] >= card[1] - 0.01
+                && b[1] + b[3] <= card[1] + card[3] + 0.01,
+            "the button is not whole inside the card: {b:?} in {card:?}"
+        );
+        assert!(b[2] >= 24.0 && b[3] >= 24.0, "the hit area: {b:?}");
+        // One point inside each edge (the edge itself belongs to the next box).
+        let (x, y) = (b[0] + b[2] * dx, b[1] + b[3] * dy);
+        let (x, y) = (
+            x.clamp(b[0] + 1.0, b[0] + b[2] - 1.0),
+            y.clamp(b[1] + 1.0, b[1] + b[3] - 1.0),
+        );
+        rt.pointer_down(x, y);
+        rt.pointer_up(x, y);
+        settle(&mut rt);
+        let _ = the_op(&rt);
+        assert_eq!(width_of(&rt, "bord"), 0.0, "at {dx},{dy}");
+        assert_eq!(width_of(&rt, "twin"), 2.0);
+    };
+    // The corners and the four edge midpoints.
+    for (dx, dy) in [
+        (0.0, 0.0),
+        (1.0, 0.0),
+        (0.0, 1.0),
+        (1.0, 1.0),
+        (0.0, 0.5),
+        (1.0, 0.5),
+        (0.5, 0.0),
+        (0.5, 1.0),
+    ] {
+        probe(dx, dy);
+    }
 }

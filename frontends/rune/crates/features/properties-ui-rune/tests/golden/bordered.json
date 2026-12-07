@@ -1274,73 +1274,85 @@
                             "bounds": [
                               16.0,
                               853.0,
-                              256.0,
+                              224.0,
                               36.0
                             ],
                             "children": [
                               {
-                                "actions": [
-                                  "click",
-                                  "focus"
-                                ],
                                 "bounds": [
-                                  20.0,
-                                  857.0,
-                                  82.7,
-                                  28.0
+                                  16.0,
+                                  853.0,
+                                  224.0,
+                                  36.0
                                 ],
-                                "key": "prop-border-position-inside",
-                                "name": "Inside",
-                                "position": 1,
-                                "role": "radio-button",
-                                "states": [
-                                  "unchecked"
-                                ]
-                              },
-                              {
-                                "actions": [
-                                  "click",
-                                  "focus"
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      20.0,
+                                      857.0,
+                                      72.0,
+                                      28.0
+                                    ],
+                                    "key": "prop-border-position-inside",
+                                    "name": "Inside",
+                                    "position": 1,
+                                    "role": "radio-button",
+                                    "states": [
+                                      "unchecked"
+                                    ]
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      92.0,
+                                      857.0,
+                                      72.0,
+                                      28.0
+                                    ],
+                                    "key": "prop-border-position-center",
+                                    "name": "Center",
+                                    "position": 2,
+                                    "role": "radio-button",
+                                    "states": [
+                                      "checked"
+                                    ]
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      164.0,
+                                      857.0,
+                                      72.0,
+                                      28.0
+                                    ],
+                                    "key": "prop-border-position-outside",
+                                    "name": "Outside",
+                                    "position": 3,
+                                    "role": "radio-button",
+                                    "states": [
+                                      "unchecked"
+                                    ]
+                                  }
                                 ],
-                                "bounds": [
-                                  102.7,
-                                  857.0,
-                                  82.7,
-                                  28.0
-                                ],
-                                "key": "prop-border-position-center",
-                                "name": "Center",
-                                "position": 2,
-                                "role": "radio-button",
-                                "states": [
-                                  "checked"
-                                ]
-                              },
-                              {
-                                "actions": [
-                                  "click",
-                                  "focus"
-                                ],
-                                "bounds": [
-                                  185.3,
-                                  857.0,
-                                  82.7,
-                                  28.0
-                                ],
-                                "key": "prop-border-position-outside",
-                                "name": "Outside",
-                                "position": 3,
-                                "role": "radio-button",
-                                "states": [
-                                  "unchecked"
-                                ]
+                                "key": "prop-border-position",
+                                "name": "Border position",
+                                "orientation": "horizontal",
+                                "role": "radio-group",
+                                "setSize": 3
                               }
                             ],
-                            "key": "prop-border-position",
-                            "name": "Border position",
-                            "orientation": "horizontal",
-                            "role": "radio-group",
-                            "setSize": 3
+                            "key": "border-position-box",
+                            "role": "group"
                           },
                           {
                             "actions": [
@@ -1348,7 +1360,7 @@
                               "focus"
                             ],
                             "bounds": [
-                              280.0,
+                              248.0,
                               859.0,
                               24.0,
                               24.0
@@ -4359,6 +4371,28 @@
         {
           "border": null,
           "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "border-position-box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 132,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            853.0,
+            224.0,
+            36.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
           "fill": "#26262aff",
           "focusable": false,
           "inert": false,
@@ -4366,13 +4400,13 @@
           "key": "prop-border-position",
           "label": "Border position",
           "opacity": 1.0,
-          "parent": 132,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position",
+          "parent": 133,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position",
           "radius": 8.0,
           "rect": [
             16.0,
             853.0,
-            256.0,
+            224.0,
             36.0
           ],
           "role": "radiogroup",
@@ -4388,13 +4422,13 @@
           "key": "prop-border-position-inside",
           "label": "Inside",
           "opacity": 1.0,
-          "parent": 133,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-inside",
+          "parent": 134,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-inside",
           "radius": 6.0,
           "rect": [
             20.0,
             857.0,
-            82.67,
+            72.0,
             28.0
           ],
           "role": "radio",
@@ -4410,11 +4444,11 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 134,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-inside/label",
+          "parent": 135,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-inside/label",
           "radius": 0.0,
           "rect": [
-            44.11,
+            38.78,
             862.5,
             34.45,
             17.0
@@ -4432,13 +4466,13 @@
           "key": "prop-border-position-center",
           "label": "Center",
           "opacity": 1.0,
-          "parent": 133,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-center",
+          "parent": 134,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-center",
           "radius": 6.0,
           "rect": [
-            102.67,
+            92.0,
             857.0,
-            82.67,
+            72.0,
             28.0
           ],
           "role": "radio",
@@ -4454,11 +4488,11 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 136,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-center/label",
+          "parent": 137,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-center/label",
           "radius": 0.0,
           "rect": [
-            124.38,
+            108.38,
             862.5,
             39.27,
             17.0
@@ -4476,13 +4510,13 @@
           "key": "prop-border-position-outside",
           "label": "Outside",
           "opacity": 1.0,
-          "parent": 133,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-outside",
+          "parent": 134,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-outside",
           "radius": 6.0,
           "rect": [
-            185.33,
+            164.0,
             857.0,
-            82.67,
+            72.0,
             28.0
           ],
           "role": "radio",
@@ -4498,11 +4532,11 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 138,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-outside/label",
+          "parent": 139,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-outside/label",
           "radius": 0.0,
           "rect": [
-            204.48,
+            177.83,
             862.5,
             44.36,
             17.0
@@ -4524,7 +4558,7 @@
           "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-remove",
           "radius": 8.0,
           "rect": [
-            280.0,
+            248.0,
             859.0,
             24.0,
             24.0
@@ -4542,11 +4576,11 @@
           "key": "icon",
           "label": null,
           "opacity": 1.0,
-          "parent": 140,
+          "parent": 141,
           "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-remove/icon",
           "radius": 0.0,
           "rect": [
-            284.0,
+            252.0,
             863.0,
             16.0,
             16.0
@@ -4586,7 +4620,7 @@
           "key": "title",
           "label": null,
           "opacity": 1.0,
-          "parent": 142,
+          "parent": 143,
           "path": "kit-root/#0/properties/section-shadow/title",
           "radius": 0.0,
           "rect": [
@@ -4608,7 +4642,7 @@
           "key": "prop-shadow-add",
           "label": "Add shadow",
           "opacity": 1.0,
-          "parent": 142,
+          "parent": 143,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-add",
           "radius": 8.0,
           "rect": [
@@ -4630,7 +4664,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 144,
+          "parent": 145,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-add/label",
           "radius": 0.0,
           "rect": [
@@ -5922,73 +5956,85 @@
                             "bounds": [
                               16.0,
                               853.0,
-                              256.0,
+                              224.0,
                               36.0
                             ],
                             "children": [
                               {
-                                "actions": [
-                                  "click",
-                                  "focus"
-                                ],
                                 "bounds": [
-                                  20.0,
-                                  857.0,
-                                  82.7,
-                                  28.0
+                                  16.0,
+                                  853.0,
+                                  224.0,
+                                  36.0
                                 ],
-                                "key": "prop-border-position-inside",
-                                "name": "Inside",
-                                "position": 1,
-                                "role": "radio-button",
-                                "states": [
-                                  "unchecked"
-                                ]
-                              },
-                              {
-                                "actions": [
-                                  "click",
-                                  "focus"
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      20.0,
+                                      857.0,
+                                      72.0,
+                                      28.0
+                                    ],
+                                    "key": "prop-border-position-inside",
+                                    "name": "Inside",
+                                    "position": 1,
+                                    "role": "radio-button",
+                                    "states": [
+                                      "unchecked"
+                                    ]
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      92.0,
+                                      857.0,
+                                      72.0,
+                                      28.0
+                                    ],
+                                    "key": "prop-border-position-center",
+                                    "name": "Center",
+                                    "position": 2,
+                                    "role": "radio-button",
+                                    "states": [
+                                      "checked"
+                                    ]
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      164.0,
+                                      857.0,
+                                      72.0,
+                                      28.0
+                                    ],
+                                    "key": "prop-border-position-outside",
+                                    "name": "Outside",
+                                    "position": 3,
+                                    "role": "radio-button",
+                                    "states": [
+                                      "unchecked"
+                                    ]
+                                  }
                                 ],
-                                "bounds": [
-                                  102.7,
-                                  857.0,
-                                  82.7,
-                                  28.0
-                                ],
-                                "key": "prop-border-position-center",
-                                "name": "Center",
-                                "position": 2,
-                                "role": "radio-button",
-                                "states": [
-                                  "checked"
-                                ]
-                              },
-                              {
-                                "actions": [
-                                  "click",
-                                  "focus"
-                                ],
-                                "bounds": [
-                                  185.3,
-                                  857.0,
-                                  82.7,
-                                  28.0
-                                ],
-                                "key": "prop-border-position-outside",
-                                "name": "Outside",
-                                "position": 3,
-                                "role": "radio-button",
-                                "states": [
-                                  "unchecked"
-                                ]
+                                "key": "prop-border-position",
+                                "name": "Border position",
+                                "orientation": "horizontal",
+                                "role": "radio-group",
+                                "setSize": 3
                               }
                             ],
-                            "key": "prop-border-position",
-                            "name": "Border position",
-                            "orientation": "horizontal",
-                            "role": "radio-group",
-                            "setSize": 3
+                            "key": "border-position-box",
+                            "role": "group"
                           },
                           {
                             "actions": [
@@ -5996,7 +6042,7 @@
                               "focus"
                             ],
                             "bounds": [
-                              280.0,
+                              248.0,
                               859.0,
                               24.0,
                               24.0
@@ -9007,6 +9053,28 @@
         {
           "border": null,
           "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "border-position-box",
+          "label": null,
+          "opacity": 1.0,
+          "parent": 132,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box",
+          "radius": 0.0,
+          "rect": [
+            16.0,
+            853.0,
+            224.0,
+            36.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
           "fill": "#f4f4f5ff",
           "focusable": false,
           "inert": false,
@@ -9014,13 +9082,13 @@
           "key": "prop-border-position",
           "label": "Border position",
           "opacity": 1.0,
-          "parent": 132,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position",
+          "parent": 133,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position",
           "radius": 8.0,
           "rect": [
             16.0,
             853.0,
-            256.0,
+            224.0,
             36.0
           ],
           "role": "radiogroup",
@@ -9036,13 +9104,13 @@
           "key": "prop-border-position-inside",
           "label": "Inside",
           "opacity": 1.0,
-          "parent": 133,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-inside",
+          "parent": 134,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-inside",
           "radius": 6.0,
           "rect": [
             20.0,
             857.0,
-            82.67,
+            72.0,
             28.0
           ],
           "role": "radio",
@@ -9058,11 +9126,11 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 134,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-inside/label",
+          "parent": 135,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-inside/label",
           "radius": 0.0,
           "rect": [
-            44.11,
+            38.78,
             862.5,
             34.45,
             17.0
@@ -9080,13 +9148,13 @@
           "key": "prop-border-position-center",
           "label": "Center",
           "opacity": 1.0,
-          "parent": 133,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-center",
+          "parent": 134,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-center",
           "radius": 6.0,
           "rect": [
-            102.67,
+            92.0,
             857.0,
-            82.67,
+            72.0,
             28.0
           ],
           "role": "radio",
@@ -9102,11 +9170,11 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 136,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-center/label",
+          "parent": 137,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-center/label",
           "radius": 0.0,
           "rect": [
-            124.38,
+            108.38,
             862.5,
             39.27,
             17.0
@@ -9124,13 +9192,13 @@
           "key": "prop-border-position-outside",
           "label": "Outside",
           "opacity": 1.0,
-          "parent": 133,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-outside",
+          "parent": 134,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-outside",
           "radius": 6.0,
           "rect": [
-            185.33,
+            164.0,
             857.0,
-            82.67,
+            72.0,
             28.0
           ],
           "role": "radio",
@@ -9146,11 +9214,11 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 138,
-          "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-position/prop-border-position-outside/label",
+          "parent": 139,
+          "path": "kit-root/#0/properties/section-border/border-position-row/border-position-box/prop-border-position/prop-border-position-outside/label",
           "radius": 0.0,
           "rect": [
-            204.48,
+            177.83,
             862.5,
             44.36,
             17.0
@@ -9172,7 +9240,7 @@
           "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-remove",
           "radius": 8.0,
           "rect": [
-            280.0,
+            248.0,
             859.0,
             24.0,
             24.0
@@ -9190,11 +9258,11 @@
           "key": "icon",
           "label": null,
           "opacity": 1.0,
-          "parent": 140,
+          "parent": 141,
           "path": "kit-root/#0/properties/section-border/border-position-row/prop-border-remove/icon",
           "radius": 0.0,
           "rect": [
-            284.0,
+            252.0,
             863.0,
             16.0,
             16.0
@@ -9234,7 +9302,7 @@
           "key": "title",
           "label": null,
           "opacity": 1.0,
-          "parent": 142,
+          "parent": 143,
           "path": "kit-root/#0/properties/section-shadow/title",
           "radius": 0.0,
           "rect": [
@@ -9256,7 +9324,7 @@
           "key": "prop-shadow-add",
           "label": "Add shadow",
           "opacity": 1.0,
-          "parent": 142,
+          "parent": 143,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-add",
           "radius": 8.0,
           "rect": [
@@ -9278,7 +9346,7 @@
           "key": "label",
           "label": null,
           "opacity": 1.0,
-          "parent": 144,
+          "parent": 145,
           "path": "kit-root/#0/properties/section-shadow/prop-shadow-add/label",
           "radius": 0.0,
           "rect": [
