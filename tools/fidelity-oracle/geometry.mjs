@@ -2,7 +2,7 @@
 // against the plain CSS form.
 import { diffRects, domRects, fontsReady, SETTINGS, solve, writePage } from './lib.mjs';
 import fixtures from './fixtures.mjs';
-import { fuzzFixtures } from './fuzz.mjs';
+import { fuzzFixtures, fuzzGridFixtures } from './fuzz.mjs';
 import { againRecord, backRecord } from './import.mjs';
 
 /** Rule G3 (docs/fidelity-contract.md section 5), judged from the core's rects: a layout frame smaller than its own padding, children
@@ -14,6 +14,43 @@ export function overflowing(nodes, rects) {
   for (const n of nodes) if (n.parentId) (kids.get(n.parentId) ?? kids.set(n.parentId, []).get(n.parentId)).push(n);
   for (const n of nodes) {
     if (n.type !== 'frame' || !n.layout || n.layout === 'none' || !rects[n.id]) continue;
+    if (n.layout === 'grid') {
+      // The grid rows of rule G3 (docs/grid-layout.md section 5.5): a frame smaller than its padding, a child
+      // smaller than its padding in a zero track, a fill that resolves under 1 px, a span over two or more hug
+      // tracks. Fixed tracks wider than the frame are inside the contract (the frame clips, row f28 exercises it).
+      const r = rects[n.id];
+      const side = (k) => n[`pad${k}`] ?? n.padding ?? 16;
+      const padH = side('L') + side('R'), padV = side('T') + side('B');
+      if (r.w < padH || r.h < padV) return true;
+      const flow = (kids.get(n.id) ?? []).filter((c) => !c.absolute);
+      const tracks = (list, fallback) => (list && list.length ? list : fallback);
+      const cols = tracks(n.columns, [{ kind: 'fill' }]);
+      const rows = n.rows ?? [];
+      const hugAxis = (axis) => axis === 'hug';
+      for (const c of flow) {
+        const cell = c.cell ?? {};
+        const spanOf = (axis, kind) => {
+          const line = axis === 'col' ? cell.col ?? null : cell.row ?? null;
+          const count = axis === 'col' ? cell.colSpan ?? 1 : cell.rowSpan ?? 1;
+          const list = axis === 'col' ? cols : rows;
+          const span = line ? list.slice(line - 1, line - 1 + count) : list;
+          return { count, span, hits: span.some((t) => t && (t.kind === 'hug' || (t.kind === 'fill' && hugAxis(axis === 'col' ? n.sw : n.sh)))) };
+        };
+        const cw = spanOf('col'), ch = spanOf('row');
+        // a span over two or more hug tracks and no fill track (section 5.5)
+        const overHug = (list, sp) => sp.count >= 2 && sp.span.length >= 2 && sp.span.every((t) => t && t.kind === 'hug');
+        if (overHug(cols, cw) || (rows.length && overHug(rows, ch))) return true;
+        const box = rects[c.id];
+        if (!box) continue;
+        if (((c.sw ?? 'fixed') === 'fill' && box.w < 1) || ((c.sh ?? 'fixed') === 'fill' && box.h < 1)) return true;
+        // a child smaller than its padding in a zero track: the track resolved to 0 and the child has padding
+        if (box.w <= 0 || box.h <= 0) {
+          const pad = (c.padding ?? 0) + (c.marL ?? 0) + (c.marR ?? 0) + (c.marT ?? 0) + (c.marB ?? 0);
+          if (pad > 0) return true;
+        }
+      }
+      continue;
+    }
     const r = rects[n.id], row = n.layout === 'row';
     const side = (k) => n[`pad${k}`] ?? n.padding ?? 16;
     const padH = side('L') + side('R'), padV = side('T') + side('B');
@@ -51,7 +88,7 @@ function subtree(nodes, root) {
 /** `mutate(form, exported)` may change an export before it is loaded: the sensitivity check (sensitivity.mjs) uses it to prove that the gate fails on a wrong export. */
 /** `mutateBack(form, back)` does the same to what the importer made of an export (import.mjs). */
 export async function geometry({ browser, base, mp, seeds, only = [], log = () => {}, mutate = (_form, e) => e, mutateBack = (_form, b) => b }) {
-  const docs = [...fixtures, ...fuzzFixtures(seeds)].filter((d) => !only.length || only.includes(d.name));
+  const docs = [...fixtures, ...fuzzFixtures(seeds), ...fuzzGridFixtures(seeds)].filter((d) => !only.length || only.includes(d.name));
   const { out, table, rounds } = await solve(docs.map(({ name, nodes, variables, modes }) => ({ name, nodes, variables, modes })), mp);
   log(`text table settled in ${rounds} runs, ${table.size} measurements`);
   const contexts = await Promise.all(SETTINGS.map(async ([label, viewport, dpr]) => ({ label, ctx: await browser.newContext({ viewport, deviceScaleFactor: dpr }) })));
@@ -103,8 +140,9 @@ export async function geometry({ browser, base, mp, seeds, only = [], log = () =
       }
     }
     rec.warnings = [...new Set(rec.warnings)];
-    // a fuzz file has had rule G1 applied (fuzz.mjs): the export's fill_under_hug warning on one is a failure the gate reports
-    rec.fillUnderHug = rec.warnings.some((w) => w.startsWith('fill_under_hug:'));
+    // a flow fuzz file has had rule G1 applied (fuzz.mjs): the export's fill_under_hug warning on one is a failure the
+    // gate reports. On a grid fuzz file the same finding is rule G6 b in the contract's own words, not a missed G1.
+    rec.fillUnderHug = rec.name.startsWith('fz-') && rec.warnings.some((w) => w.startsWith('fill_under_hug:'));
     // outside the contract: rule G3, judged from the core's rects
     rec.g3 = overflowing(doc.nodes, ans.rects);
     rec.unspecified = rec.g3;

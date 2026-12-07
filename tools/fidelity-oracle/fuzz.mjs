@@ -54,3 +54,59 @@ export function normaliseG1(nodes) {
 
 /** `count` seeded files; seed k is `1000 + k`, and a failing one is printed under that name. */
 export const fuzzFixtures = (count) => Array.from({ length: count }, (_, i) => ({ name: `fz-${String(i).padStart(3, '0')}`, desc: `seeded fuzz ${i}`, nodes: normaliseG1(fuzz(1000 + i)), fuzz: true }));
+
+/** Seeded grid fuzz: random grids (tracks, spans, explicit and auto cells, alignment, margins, texts, nested frames),
+ *  over the subset of docs/grid-layout.md section 3. Its own generator and seed range: a failing seed is printed as
+ *  `fg-NNN` and added to the fixtures, and `fuzz` itself never changes (what an old seed means must not move). */
+export function fuzzGrid(seed) {
+  const R = rng(seed ^ 0x5eed);
+  const pick = (a) => a[Math.floor(R() * a.length)];
+  const int = (lo, hi) => lo + Math.floor(R() * (hi - lo + 1));
+  const nodes = [];
+  let id = 0;
+  const tracks = (axis) => Array.from({ length: int(1, axis === 'cols' ? 4 : 3) }, () => {
+    const r = R();
+    if (r < 0.4) return { kind: 'fixed', size: int(20, 160) };
+    if (r < 0.75) return { kind: 'fill', size: pick([1, 1, 2, 3]) };
+    return { kind: 'hug' };
+  });
+  const cell = (cols) => {
+    const r = R();
+    if (r < 0.35) return undefined;
+    const c = { colSpan: pick([1, 1, 1, 2, 3]), rowSpan: pick([1, 1, 2]) };
+    if (r < 0.8) { c.col = int(1, cols + 1); c.row = int(1, 4); }
+    return c;
+  };
+  const gen = (parent, depth, cols) => {
+    const kids = depth >= 3 ? 0 : int(1, 5);
+    for (let i = 0; i < kids; i++) {
+      const nid = `n${id++}`;
+      const r = R();
+      if (r < 0.25 && depth < 3) {
+        nodes.push(frame(nid, parent, { w: int(60, 300), h: int(40, 200), sw: pick(['fixed', 'fixed', 'hug']), sh: pick(['fixed', 'fixed', 'hug']), layout: pick(['grid', 'grid', 'row']), padding: int(0, 3) * 4, gap: int(0, 3) * 4, justify: pick(['start', 'center', 'end']), align: pick(['start', 'center', 'end']), fill: pick(['#e4e4e7', '#dbeafe', '#fee2e2']), clip: R() < 0.3 }));
+        const n = nodes[nodes.length - 1];
+        if (n.layout === 'grid') { n.columns = tracks('cols'); if (R() < 0.5) n.rows = tracks('rows'); }
+        gen(nid, depth + 1, n.layout === 'grid' ? n.columns.length : 2);
+      } else if (r < 0.6) {
+        const words = Array.from({ length: int(1, 12) }, () => pick(WORDS)).join(' ');
+        nodes.push(text(nid, parent, words, { fontSize: pick([11, 13, 16, 20]), sw: pick(['hug', 'fill']), sh: 'hug', w: int(40, 200), h: int(16, 60), ...(R() < 0.4 ? { cell: cell(cols) } : {}), ...(R() < 0.3 ? { marT: int(0, 8), marL: int(0, 8) } : {}) }));
+      } else {
+        const k = { w: int(10, 120), h: int(10, 100), sw: pick(['fixed', 'fixed', 'fill']), sh: pick(['fixed', 'fill']), fill: pick(['#f87171', '#60a5fa', '#34d399', '#fbbf24']) };
+        if (R() < 0.5) k.cell = cell(cols);
+        if (R() < 0.3) { k.marT = int(0, 8); k.marL = int(0, 8); }
+        nodes.push((R() < 0.8 ? rect : ell)(nid, parent, k));
+      }
+    }
+  };
+  const cols = [[{ kind: 'fixed', size: int(60, 140) }, { kind: 'fill', size: 1 }], [{ kind: 'hug' }, { kind: 'fill', size: 2 }], [{ kind: 'fill', size: 1 }], [{ kind: 'fixed', size: int(40, 120) }, { kind: 'fixed', size: int(40, 120) }, { kind: 'hug' }]];
+  const columns = pick(cols);
+  const sw = pick(['fixed', 'fixed', 'hug']);
+  nodes.push(frame('root', null, { x: 10, y: 10, w: int(300, 700), h: int(200, 600), sw, sh: pick(['fixed', 'hug']), layout: 'grid', padding: int(0, 4) * 4, gap: int(0, 3) * 4, justify: pick(['start', 'center', 'end']), align: pick(['start', 'center', 'end']), fill: '#ffffff', columns }));
+  gen('root', 1, columns.length);
+  return nodes;
+}
+
+/** `count` seeded grid files; seed k is `90 000 + k`, and a failing one is printed under that name. Rule G6 is not
+ *  normalised away as G1 is: the core lays a fill child in a hug span out at its stored size (G6 b), the same value
+ *  the export writes, so the two agree and the finding the export reports is the contract's own words. */
+export const fuzzGridFixtures = (count) => Array.from({ length: count }, (_, i) => ({ name: `fg-${String(i).padStart(3, '0')}`, desc: `seeded grid fuzz ${i}`, nodes: fuzzGrid(90000 + i), fuzz: true }));

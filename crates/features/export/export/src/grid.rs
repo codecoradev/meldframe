@@ -107,7 +107,7 @@ pub(crate) fn holds_hug(parent: &Node, spot: Spot, horizontal: bool) -> bool {
     } else {
         &parent.rows
     };
-    let tracks: Vec<Track> = if horizontal && written.is_empty() {
+    let mut tracks: Vec<Track> = if horizontal && written.is_empty() {
         vec![Track {
             kind: TrackKind::Fill,
             size: None,
@@ -120,6 +120,20 @@ pub(crate) fn holds_hug(parent: &Node, spot: Spot, horizontal: bool) -> bool {
     } else {
         (spot.1, spot.3)
     };
+    if !horizontal {
+        // Rows past the explicit list are auto rows, and `grid-auto-rows:max-content` makes each one hug
+        // (section 7.1): a fill child in them keeps its stored size (G6 b), as in a hug track.
+        let end = start - 1 + count.max(1);
+        if end > tracks.len() {
+            tracks.resize(
+                end,
+                Track {
+                    kind: TrackKind::Hug,
+                    size: None,
+                },
+            );
+        }
+    }
     tracks
         .iter()
         .skip(start - 1)

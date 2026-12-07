@@ -8,7 +8,7 @@ import { OUT } from './lib.mjs';
 
 export const LIMITS = { geometry: 0.05, tailwind: 0.001, ink: 1, blur: 20 };
 /** A run that checks less than this is not a run of the oracle: the hand-written fixtures, and the share of the seeds the gate must hold. */
-export const FLOORS = { fixtures: 22, gatedShare: 0.3 };
+export const FLOORS = { fixtures: 28, gatedShare: 0.3 };
 /** The fixtures the paint oracle must probe (probes.mjs): a run without a probe in each form for one, or without the pixel comparison of its two
  *  forms, is not a run of the oracle. The fills of the contract: solid and image (f07, f08), opacity (f18), gradients (f19), a fill
  *  bound to a variable in the default mode and in a picked one (f20, f21), no fill (f22) and the alpha of a fill's colour (f23). */
@@ -22,10 +22,14 @@ export function evaluate(results) {
   if (!(results.seeds >= 1)) fail.push('the run has no fuzz seeds (--seeds must be 1 or more)');
   if (!results.only) {
     const fixtures = files.filter((d) => !d.fuzz), fuzz = files.filter((d) => d.fuzz);
+    // the flow fuzz (`fz`) and the grid fuzz (`fg`) each run `seeds` files (E3.6 slice 4)
+    const flow = fuzz.filter((d) => d.name.startsWith('fz-'));
+    const grid = fuzz.filter((d) => d.name.startsWith('fg-'));
     if (fixtures.length < FLOORS.fixtures) fail.push(`only ${fixtures.length} fixtures ran (at least ${FLOORS.fixtures})`);
-    if (fuzz.length !== results.seeds) fail.push(`${fuzz.length} fuzz files ran for ${results.seeds} seeds`);
-    const gated = fuzz.filter((d) => !d.unspecified).length;
-    if (gated < Math.floor(results.seeds * FLOORS.gatedShare)) fail.push(`only ${gated} of ${results.seeds} fuzz files are inside the contract and gated (at least ${FLOORS.gatedShare * 100}%): the generator or rule G3 changed`);
+    if (flow.length !== results.seeds) fail.push(`${flow.length} flow fuzz files ran for ${results.seeds} seeds`);
+    if (grid.length !== results.seeds) fail.push(`${grid.length} grid fuzz files ran for ${results.seeds} seeds`);
+    const gated = flow.filter((d) => !d.unspecified).length;
+    if (gated < Math.floor(results.seeds * FLOORS.gatedShare)) fail.push(`only ${gated} of ${results.seeds} flow fuzz files are inside the contract and gated (at least ${FLOORS.gatedShare * 100}%): the generator or rule G3 changed`);
     for (const gap of Object.keys(KNOWN_GAPS)) if (!names.has(gap)) fail.push(`known gap ${gap} is not a fixture any more: remove it from known-gaps.mjs`);
     for (const name of Object.keys(IMPORT_LOSSES)) if (!names.has(name)) fail.push(`known import loss ${name} is not a fixture any more: remove it from known-gaps.mjs`);
   }
@@ -88,11 +92,13 @@ export function report(results, failures, log) {
   const docs = results.geometry?.files ?? [];
   const max = (list, f) => list.reduce((m, d) => Math.max(m, ...Object.values(d.runs).map(f)), 0);
   const fixtures = docs.filter((d) => !d.fuzz), fuzz = docs.filter((d) => d.fuzz);
-  const gated = fuzz.filter((d) => !d.unspecified);
+  const flow = fuzz.filter((d) => d.name.startsWith('fz-')), grid = fuzz.filter((d) => d.name.startsWith('fg-'));
+  const gated = flow.filter((d) => !d.unspecified);
   log(`fixtures ${fixtures.length} (${fixtures.reduce((n, d) => n + d.nodes, 0)} nodes), known gaps ${fixtures.filter((d) => KNOWN_GAPS[d.name]).length}`);
   log(`  max box delta outside the known gaps: ${max(fixtures.filter((d) => !KNOWN_GAPS[d.name]), (r) => r.max).toFixed(4)} px`);
-  log(`fuzz ${fuzz.length} seeds (${fuzz.reduce((n, d) => n + d.nodes, 0)} nodes), gated ${gated.length}, outside the contract (rule G3) ${fuzz.length - gated.length}, of which the export did not warn ${fuzz.filter((d) => d.silentG3).length}`);
-  log(`  max box delta in the gated seeds: ${max(gated, (r) => r.max).toFixed(4)} px`);
+  log(`fuzz ${flow.length} + grid ${grid.length} seeds (${fuzz.reduce((n, d) => n + d.nodes, 0)} nodes), flow gated ${gated.length}, outside the contract (rule G3) ${flow.length - gated.length}, of which the export did not warn ${flow.filter((d) => d.silentG3).length}`);
+  log(`  max box delta in the gated flow seeds: ${max(gated, (r) => r.max).toFixed(4)} px`);
+  if (grid.length) log(`  max box delta in the grid seeds: ${max(grid, (r) => r.max).toFixed(4)} px`);
   log(`  max tailwind vs css delta: ${Math.max(0, ...docs.filter((d) => !KNOWN_GAPS[d.name] && d.twVsCss).map((d) => d.twVsCss.max)).toFixed(4)} px`);
   // the numbers of the files the gate judges: not the known gaps, and no page of a fuzz file under rule G3
   const judged = docs.filter((d) => !KNOWN_GAPS[d.name]);
