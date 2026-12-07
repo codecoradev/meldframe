@@ -191,8 +191,8 @@ fn fixed_tracks_wider_than_the_frame_overflow_it_on_the_right_and_the_bottom() {
 
 #[test]
 fn fill_tracks_go_to_zero_when_the_fixed_ones_use_all_the_room() {
-    // A fixed column of 400 in a frame of 300 leaves nothing: the fill column is 0 wide at 400 + 10, and a fill child in it
-    // is 0 wide, not negative, even with margins.
+    // A fixed column of 400 in a frame of 300 leaves nothing: the fill column is 0 wide at 400 + 10, a fixed column of
+    // 50 follows it, and a fill child in the fill column is 0 wide, not negative, even with margins.
     let nodes = [
         node(
             "g",
@@ -200,7 +200,11 @@ fn fill_tracks_go_to_zero_when_the_fixed_ones_use_all_the_room() {
             None,
             json!({
                 "layout": "grid", "padding": 0, "gap": 10, "w": 300, "h": 100,
-                "columns": [{ "kind": "fixed", "size": 400 }, { "kind": "fill" }]
+                "columns": [
+                    { "kind": "fixed", "size": 400 },
+                    { "kind": "fill" },
+                    { "kind": "fixed", "size": 50 }
+                ]
             }),
         ),
         node(
@@ -215,8 +219,16 @@ fn fill_tracks_go_to_zero_when_the_fixed_ones_use_all_the_room() {
             Some("g"),
             json!({ "pos": "b", "sw": "fill", "h": 10, "marL": 5, "marR": 5 }),
         ),
+        node(
+            "c",
+            "rect",
+            Some("g"),
+            json!({ "pos": "c", "sw": "fill", "h": 10 }),
+        ),
     ];
     assert_box("b", rect_of(&nodes, "b"), 415.0, 0.0, 0.0, 10.0);
+    // The track is 0 wide, not negative: the next one starts at 410 + 0 + 10.
+    assert_box("c", rect_of(&nodes, "c"), 420.0, 0.0, 50.0, 10.0);
 }
 
 #[test]
