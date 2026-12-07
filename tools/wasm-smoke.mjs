@@ -210,6 +210,37 @@ assert.deepEqual(JSON.parse(ck.takeEventsJson()), [{ type: 'refused', code: 'for
 assert.throws(() => runCk({ type: 'checkpointsLoaded', canCreate: true, checkpoints: [{ n: 1, seq: 0, kind: 'snapshot', atMs: 1 }] }), (e) => typeof e === 'string' && e.startsWith('action:'));
 assert.throws(() => runCk({ type: 'frame', nowMs: T, frame: { type: 'checkpoint', checkpoint: { n: 1 } } }), (e) => typeof e === 'string' && e.startsWith('action:'));
 
+// The access screens (ADR-0022, slice 18): a sign-in answered as the shell hands it over, a pending grant approved with a
+// cap, an approval answered with Approve once, and a word outside the types refused at the boundary, through the real wasm.
+const ac = new WasmApp('person:x', 'web', 12, '[]', 0);
+const runAc = (action) => JSON.parse(ac.dispatch(JSON.stringify(action)));
+const wireAc = (answer) => runAc({ type: 'wire', wire: { kind: 'access', answer } });
+const accessAc = (op) => runAc({ type: 'access', op });
+const stateAc = () => JSON.parse(ac.stateJson()).access;
+const askedAc = (fx) => fx.filter((e) => e.type === 'access').map((e) => e.request);
+runAc({ type: 'start', nowMs: T });
+runAc({ type: 'connected', nowMs: T + 1 });
+assert.deepEqual(askedAc(accessAc({ type: 'checkSession' })), [{ type: 'fetchSession' }]);
+const acGrant = 'gr_aaaaaaaaaaaaaaaaaaaa';
+const acApproval = 'apr_00000000000000000000000000000001';
+wireAc({ route: 'session', status: 200, body: JSON.stringify({ workspace: 'ws_aaaaaaaaaaaaaaaaaaaa', actor: 'person:per_aaaaaaaaaaaaaaaaaaaa', tiers: ['read', 'change', 'delete'] }) });
+assert.equal(stateAc().session.state, 'signedIn');
+assert.equal(stateAc().session.workspaceName, 'ws_aaaaaaaaaaaaaaaaaaaa', 'the session has no names, so the workspace shows its id');
+assert.deepEqual(askedAc(accessAc({ type: 'show', screen: 'agents' })), [{ type: 'fetchGrants' }]);
+wireAc({ route: 'grants', status: 200, body: JSON.stringify({ grants: [{ id: acGrant, label: 'Cl‮aude', state: 'pending', cap: ['read', 'change'], createdAt: T }] }) });
+assert.equal(stateAc().agents.rows[0].label, 'Claude', 'a label is made safe where it enters');
+accessAc({ type: 'pickTier', id: acGrant, tier: 'change', on: true });
+assert.deepEqual(askedAc(accessAc({ type: 'grant', id: acGrant, action: 'approve' })), [{ type: 'grant', id: acGrant, action: 'approve', cap: ['read', 'change'] }]);
+accessAc({ type: 'show', screen: 'approvals' });
+accessAc({ type: 'tick', nowMs: T });
+wireAc({ route: 'approvals', nowMs: T, status: 200, body: JSON.stringify({ approvals: [{ id: acApproval, actor: `agent:${acGrant}`, file: 'file_dev', kind: 'remove_node', nodeId: 'f1', state: 'pending', createdAt: T, expiresAt: T + 900000 }] }) });
+assert.deepEqual(stateAc().approvals.rows[0].can, ['approve', 'deny']);
+assert.throws(() => accessAc({ type: 'decide', id: acApproval, decision: 'always' }), (e) => typeof e === 'string' && e.startsWith('action:'), 'there is no approve always');
+assert.deepEqual(askedAc(accessAc({ type: 'decide', id: acApproval, decision: 'approve' })), [{ type: 'decide', id: acApproval, decision: 'approve' }]);
+wireAc({ route: 'grants', status: 401, body: '' });
+assert.equal(stateAc().session.state, 'signedOut', 'a 401 signs the person out');
+assert.deepEqual(stateAc().agents.rows, []);
+
 // Errors are thrown as strings, not as a trap.
 assert.throws(() => app.dispatch('not json'), (e) => typeof e === 'string' && e.startsWith('action:'));
 assert.throws(() => new WasmApp('usr_me', 'web', 1, '{', 0), (e) => typeof e === 'string' && e.startsWith('nodes:'));

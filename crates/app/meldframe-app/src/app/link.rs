@@ -106,6 +106,7 @@ impl App {
 
     /// The shell's timer: a silent connection or a stuck attempt counts as dropped; due retries go out.
     pub(crate) fn tick(&mut self, now_ms: u64, fx: &mut Vec<Effect>) {
+        fx.extend(self.access(meldframe_app_model::AccessOp::Tick { now_ms }));
         self.captures_moved(Some(now_ms), fx);
         self.fetched(|f, live| f.tick(now_ms, live), fx);
         self.link.seen(now_ms);

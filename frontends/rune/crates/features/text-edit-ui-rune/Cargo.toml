@@ -16,7 +16,7 @@ workspace = true
 rune = { workspace = true }
 rune-kit = { workspace = true }
 meldframe-ui-rune = { path = "../../ui/meldframe-ui-rune" }
-meldframe-app = { path = "../../../../../crates/app/meldframe-app" }
+meldframe-app = { path = "../../../../../crates/app/meldframe-app", default-features = false }
 meldframe-camera = { path = "../../../../../crates/core/meldframe-camera" }
 
 [dev-dependencies]

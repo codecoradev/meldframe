@@ -1,0 +1,101 @@
+# The access screens (ADR-0022, slice 18) through the harness: a second front end with no window and no network. It sends
+# `Action::Access` and answers each `Effect::Access` as a shell would, with the status and the text of the server as
+# `Wire::Access` (the harness answers no access request by itself, so every answer is a line here). Every rule is the app
+# layer's (`meldframe-app-access`); a script that needed one written here would be a gap in the app layer (U8).
+open nodes.json
+strict
+
+# Nobody is signed in yet: a screen does not open, and nothing is asked.
+action {"type":"access","op":{"type":"show","screen":"agents"}}
+expect refused not_signed_in
+
+# The shell asks who is signed in and is told.
+action {"type":"access","op":{"type":"checkSession"}}
+expect effect access request {"type":"fetchSession"}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"session","status":200,"body":"{\"workspace\":\"ws_aaaaaaaaaaaaaaaaaaaa\",\"actor\":\"person:per_aaaaaaaaaaaaaaaaaaaa\",\"tiers\":[\"read\",\"change\",\"delete\"]}"}}}
+expect state /access/session/state "signedIn"
+expect state /access/session/name "per_aaaaaaaaaaaaaaaaaaaa"
+expect state /access/session/actor "person:per_aaaaaaaaaaaaaaaaaaaa"
+
+# The Connected agents screen: one grant waits, and what it asked for is the cap it holds; the person starts at Read only.
+action {"type":"access","op":{"type":"show","screen":"agents"}}
+expect effect access request {"type":"fetchGrants"}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"pending\",\"cap\":[\"read\",\"change\",\"delete\"],\"createdAt\":1700000000000}]}"}}}
+expect state /access/agents/rows/0/status "pending"
+expect state /access/agents/rows/0/chosen ["read"]
+expect state /access/agents/rows/0/can ["approve","deny"]
+expect state /access/agents/rows/0/lines/0/text "See your designs (Read)"
+
+# The person picks Change (Delete stays off: the tiers are a set) and approves: one request that carries the cap.
+action {"type":"access","op":{"type":"pickTier","id":"gr_aaaaaaaaaaaaaaaaaaaa","tier":"change","on":true}}
+expect state /access/agents/rows/0/chosen ["read","change"]
+action {"type":"access","op":{"type":"grant","id":"gr_aaaaaaaaaaaaaaaaaaaa","action":"approve"}}
+expect effect access request {"type":"grant","id":"gr_aaaaaaaaaaaaaaaaaaaa","action":"approve","cap":["read","change"]}
+expect state /access/agents/rows/0/busy true
+expect state /access/agents/rows/0/can []
+
+# The server says yes; the list is read again and shows the grant active, with its cap locked.
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grant","id":"gr_aaaaaaaaaaaaaaaaaaaa","action":"approve","status":200,"body":"{}"}}}
+expect effect access request {"type":"fetchGrants"}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"active\",\"cap\":[\"read\",\"change\"],\"createdAt\":1700000000000}]}"}}}
+expect state /access/agents/rows/0/status "active"
+expect state /access/agents/rows/0/can ["revoke"]
+expect state /access/agents/rows/0/lines/1/granted true
+expect state /access/agents/rows/0/lines/2/granted false
+
+# The approvals panel opens and shows the one that waits.
+action {"type":"access","op":{"type":"show","screen":"approvals"}}
+expect effect access request {"type":"fetchApprovals"}
+action {"type":"access","op":{"type":"tick","nowMs":1700000000000}}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"approvals","nowMs":1700000000000,"status":200,"body":"{\"approvals\":[{\"id\":\"apr_00000000000000000000000000000001\",\"actor\":\"agent:gr_aaaaaaaaaaaaaaaaaaaa\",\"file\":\"file_dev\",\"kind\":\"remove_node\",\"nodeId\":\"f1\",\"state\":\"pending\",\"createdAt\":1700000000000,\"expiresAt\":1700000900000}]}"}}}
+expect state /access/approvals/rows/0/id "apr_00000000000000000000000000000001"
+expect state /access/approvals/rows/0/can ["approve","deny"]
+
+# It is answered: Approve once. The row waits, then goes, and the approvals are read again.
+action {"type":"access","op":{"type":"decide","id":"apr_00000000000000000000000000000001","decision":"approve"}}
+expect effect access request {"type":"decide","id":"apr_00000000000000000000000000000001","decision":"approve"}
+expect state /access/approvals/rows/0/busy true
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"approval","id":"apr_00000000000000000000000000000001","decision":"approve","status":200,"body":"{}"}}}
+expect effect access request {"type":"fetchApprovals"}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"approvals","nowMs":1700000001000,"status":200,"body":"{\"approvals\":[]}"}}}
+expect state /access/approvals/rows []
+
+# A second approval is asked while the screen is open (an op was refused as approval_required), and the person denies it.
+action {"type":"access","op":{"type":"approvalRequired"}}
+expect effect access request {"type":"fetchApprovals"}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"approvals","nowMs":1700000002000,"status":200,"body":"{\"approvals\":[{\"id\":\"apr_00000000000000000000000000000002\",\"actor\":\"agent:gr_aaaaaaaaaaaaaaaaaaaa\",\"file\":\"file_dev\",\"kind\":\"remove_node\",\"nodeId\":\"f1\",\"state\":\"pending\",\"createdAt\":1700000002000,\"expiresAt\":1700000900000}]}"}}}
+expect state /access/approvals/rows/0/id "apr_00000000000000000000000000000002"
+action {"type":"access","op":{"type":"decide","id":"apr_00000000000000000000000000000002","decision":"deny"}}
+expect effect access request {"type":"decide","id":"apr_00000000000000000000000000000002","decision":"deny"}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"approval","id":"apr_00000000000000000000000000000002","decision":"deny","status":200,"body":"{}"}}}
+expect effect access request {"type":"fetchApprovals"}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"approvals","nowMs":1700000003000,"status":200,"body":"{\"approvals\":[]}"}}}
+expect state /access/approvals/rows []
+
+# An approval that nobody answers goes at its time without the server saying so.
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"approvals","nowMs":1700000004000,"status":200,"body":"{\"approvals\":[{\"id\":\"apr_00000000000000000000000000000003\",\"actor\":\"agent:gr_aaaaaaaaaaaaaaaaaaaa\",\"file\":\"file_dev\",\"kind\":\"remove_node\",\"nodeId\":\"f1\",\"state\":\"pending\",\"createdAt\":1700000004000,\"expiresAt\":1700000010000}]}"}}}
+expect state /access/approvals/rows/0/id "apr_00000000000000000000000000000003"
+action {"type":"access","op":{"type":"tick","nowMs":1700000010000}}
+expect state /access/approvals/rows []
+
+# That tick is also the five seconds of the open screens: both are read again, and the shell answers both.
+expect effect access request {"type":"fetchGrants"}
+expect effect access request {"type":"fetchApprovals"}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"active\",\"cap\":[\"read\",\"change\"],\"createdAt\":1700000000000}]}"}}}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"approvals","nowMs":1700000010000,"status":200,"body":"{\"approvals\":[]}"}}}
+
+# Revoke: one request, and because the server denies the pending approvals of the grant the app reads them again.
+action {"type":"access","op":{"type":"grant","id":"gr_aaaaaaaaaaaaaaaaaaaa","action":"revoke"}}
+expect effect access request {"type":"grant","id":"gr_aaaaaaaaaaaaaaaaaaaa","action":"revoke"}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grant","id":"gr_aaaaaaaaaaaaaaaaaaaa","action":"revoke","status":200,"body":"{}"}}}
+expect effect access request {"type":"fetchGrants"}
+expect effect access request {"type":"fetchApprovals"}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"revoked\",\"cap\":[\"read\",\"change\"],\"createdAt\":1700000000000,\"revokedAt\":1700000000005,\"revokeReason\":\"revoked\",\"idpRevoke\":\"failed\"}]}"}}}
+expect state /access/agents/rows/0/status "revoked"
+expect state /access/agents/rows/0/can ["allowAgain","retryRevoke"]
+
+# The sign-in session ends (a 401 on any route): what the screens held goes.
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":401,"body":""}}}
+expect state /access/session/state "signedOut"
+expect state /access/agents/rows []
+expect clean

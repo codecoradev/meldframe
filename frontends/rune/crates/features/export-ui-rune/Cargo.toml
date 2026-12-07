@@ -20,6 +20,6 @@ meldframe-io-core = { path = "../../core/meldframe-io-core" }
 meldframe-app-model = { path = "../../../../../crates/core/meldframe-app-model" }
 
 [dev-dependencies]
-meldframe-app = { path = "../../../../../crates/app/meldframe-app" }
+meldframe-app = { path = "../../../../../crates/app/meldframe-app", default-features = false }
 meldframe-protocol = { path = "../../../../../crates/core/meldframe-protocol" }
 serde_json = "1"

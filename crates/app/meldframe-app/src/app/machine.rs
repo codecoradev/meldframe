@@ -164,6 +164,9 @@ impl App {
         if let Action::Camera { op } = action {
             return self.camera_op(op);
         }
+        if let Action::Access { op } = action {
+            return self.access(op);
+        }
         let ui = level::is_view(&action);
         let reload = matches!(action, Action::Reload { .. });
         if self.state.connection == Connection::Halted && !ui && !reload {

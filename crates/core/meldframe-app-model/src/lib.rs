@@ -7,6 +7,7 @@
 //! and the one real rule set, the transitions of the image picker's list (`AssetsState`: which answer is taken, what a
 //! page has to look like, the cap on the list). The rules of the other screens are in `meldframe-app`.
 
+pub mod access;
 pub mod action;
 mod action_new;
 pub mod activity;
@@ -38,6 +39,7 @@ pub mod wire;
 
 pub use meldframe_app_export_model::{export, raster};
 
+pub use access::{AccessState, AgentsState, ApprovalRow, ApprovalsState, GrantRow};
 pub use action::{Action, CreateKind, Frame, FramePreset, Property};
 pub use activity::{
     ActivityLane, ActivityRun, ActivityState, BatchHeader, BatchPage, BatchRef, BatchRow,
@@ -61,6 +63,7 @@ pub use manage::{
     MODE_NAME_MAX, ManageDrafts, ManageLimits, ManageOp, ManageState, ManageTarget, NameCheck,
     NameDraft, NameError, NameWarning, Removal, RenameField,
 };
+pub use meldframe_app_access_model::{ops::*, vocab::*};
 pub use meldframe_camera::{Camera, CameraOp, Viewport, Wheel, WheelUnit, ZoomCommand};
 pub use overlay::{Overlay, OverlayOp};
 pub use pointer::{
