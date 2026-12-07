@@ -139,23 +139,35 @@
                                 "bounds": [
                                   24.0,
                                   168.0,
-                                  43.9,
+                                  312.0,
                                   17.0
                                 ],
-                                "key": "heading@12.agent:claude.b3",
-                                "name": "Batch 3",
-                                "role": "label"
-                              },
-                              {
-                                "bounds": [
-                                  289.5,
-                                  168.0,
-                                  46.5,
-                                  17.0
+                                "children": [
+                                  {
+                                    "bounds": [
+                                      24.0,
+                                      168.0,
+                                      43.9,
+                                      17.0
+                                    ],
+                                    "key": "heading@12.agent:claude.b3",
+                                    "name": "Batch 3",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "bounds": [
+                                      289.5,
+                                      168.0,
+                                      46.5,
+                                      17.0
+                                    ],
+                                    "key": "clock@12.agent:claude.b3",
+                                    "name": "22:13:20",
+                                    "role": "label"
+                                  }
                                 ],
-                                "key": "clock@12.agent:claude.b3",
-                                "name": "22:13:20",
-                                "role": "label"
+                                "key": "head@12.agent:claude.b3",
+                                "role": "group"
                               },
                               {
                                 "bounds": [
@@ -172,34 +184,46 @@
                                 "bounds": [
                                   24.0,
                                   218.0,
-                                  88.4,
+                                  312.0,
                                   16.0
                                 ],
                                 "children": [
                                   {
                                     "bounds": [
-                                      32.0,
+                                      24.0,
                                       218.0,
-                                      72.4,
+                                      88.4,
                                       16.0
                                     ],
-                                    "name": "Needs review",
+                                    "children": [
+                                      {
+                                        "bounds": [
+                                          32.0,
+                                          218.0,
+                                          72.4,
+                                          16.0
+                                        ],
+                                        "name": "Needs review",
+                                        "role": "label"
+                                      }
+                                    ],
+                                    "key": "review@12.agent:claude.b3",
+                                    "role": "group"
+                                  },
+                                  {
+                                    "bounds": [
+                                      120.4,
+                                      218.0,
+                                      212.5,
+                                      16.0
+                                    ],
+                                    "key": "review-by@12.agent:claude.b3",
+                                    "name": "Last changed by person:ada at 22:12:50",
                                     "role": "label"
                                   }
                                 ],
-                                "key": "review@12.agent:claude.b3",
+                                "key": "meta@12.agent:claude.b3",
                                 "role": "group"
-                              },
-                              {
-                                "bounds": [
-                                  120.4,
-                                  218.0,
-                                  212.5,
-                                  16.0
-                                ],
-                                "key": "review-by@12.agent:claude.b3",
-                                "name": "Last changed by person:ada at 22:12:50",
-                                "role": "label"
                               },
                               {
                                 "bounds": [
@@ -248,34 +272,46 @@
                                 "role": "figure"
                               },
                               {
-                                "actions": [
-                                  "click",
-                                  "focus"
-                                ],
                                 "bounds": [
                                   24.0,
                                   329.0,
-                                  56.0,
+                                  312.0,
                                   28.0
                                 ],
-                                "key": "show@12.agent:claude.b3",
-                                "name": "Show",
-                                "role": "button"
-                              },
-                              {
-                                "actions": [
-                                  "click",
-                                  "focus"
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      24.0,
+                                      329.0,
+                                      56.0,
+                                      28.0
+                                    ],
+                                    "key": "show@12.agent:claude.b3",
+                                    "name": "Show",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      88.0,
+                                      329.0,
+                                      61.1,
+                                      28.0
+                                    ],
+                                    "key": "revert@12.agent:claude.b3",
+                                    "name": "Revert",
+                                    "role": "button"
+                                  }
                                 ],
-                                "bounds": [
-                                  88.0,
-                                  329.0,
-                                  61.1,
-                                  28.0
-                                ],
-                                "key": "revert@12.agent:claude.b3",
-                                "name": "Revert",
-                                "role": "button"
+                                "key": "actions@12.agent:claude.b3",
+                                "role": "group"
                               },
                               {
                                 "bounds": [
@@ -337,23 +373,35 @@
                                 "bounds": [
                                   24.0,
                                   417.0,
-                                  43.8,
+                                  312.0,
                                   17.0
                                 ],
-                                "key": "heading@12.agent:claude.b2",
-                                "name": "Batch 2",
-                                "role": "label"
-                              },
-                              {
-                                "bounds": [
-                                  289.5,
-                                  417.0,
-                                  46.5,
-                                  17.0
+                                "children": [
+                                  {
+                                    "bounds": [
+                                      24.0,
+                                      417.0,
+                                      43.8,
+                                      17.0
+                                    ],
+                                    "key": "heading@12.agent:claude.b2",
+                                    "name": "Batch 2",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "bounds": [
+                                      289.5,
+                                      417.0,
+                                      46.5,
+                                      17.0
+                                    ],
+                                    "key": "clock@12.agent:claude.b2",
+                                    "name": "22:13:20",
+                                    "role": "label"
+                                  }
                                 ],
-                                "key": "clock@12.agent:claude.b2",
-                                "name": "22:13:20",
-                                "role": "label"
+                                "key": "head@12.agent:claude.b2",
+                                "role": "group"
                               },
                               {
                                 "bounds": [
@@ -381,22 +429,34 @@
                                 "bounds": [
                                   24.0,
                                   492.0,
-                                  86.3,
+                                  312.0,
                                   16.0
                                 ],
                                 "children": [
                                   {
                                     "bounds": [
-                                      32.0,
+                                      24.0,
                                       492.0,
-                                      70.3,
+                                      86.3,
                                       16.0
                                     ],
-                                    "name": "Not reviewed",
-                                    "role": "label"
+                                    "children": [
+                                      {
+                                        "bounds": [
+                                          32.0,
+                                          492.0,
+                                          70.3,
+                                          16.0
+                                        ],
+                                        "name": "Not reviewed",
+                                        "role": "label"
+                                      }
+                                    ],
+                                    "key": "review@12.agent:claude.b2",
+                                    "role": "group"
                                   }
                                 ],
-                                "key": "review@12.agent:claude.b2",
+                                "key": "meta@12.agent:claude.b2",
                                 "role": "group"
                               },
                               {
@@ -411,34 +471,46 @@
                                 "role": "label"
                               },
                               {
-                                "actions": [
-                                  "click",
-                                  "focus"
-                                ],
                                 "bounds": [
                                   24.0,
                                   541.0,
-                                  56.0,
+                                  312.0,
                                   28.0
                                 ],
-                                "key": "show@12.agent:claude.b2",
-                                "name": "Show",
-                                "role": "button"
-                              },
-                              {
-                                "actions": [
-                                  "click",
-                                  "focus"
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      24.0,
+                                      541.0,
+                                      56.0,
+                                      28.0
+                                    ],
+                                    "key": "show@12.agent:claude.b2",
+                                    "name": "Show",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus"
+                                    ],
+                                    "bounds": [
+                                      88.0,
+                                      541.0,
+                                      61.1,
+                                      28.0
+                                    ],
+                                    "key": "revert@12.agent:claude.b2",
+                                    "name": "Revert",
+                                    "role": "button"
+                                  }
                                 ],
-                                "bounds": [
-                                  88.0,
-                                  541.0,
-                                  61.1,
-                                  28.0
-                                ],
-                                "key": "revert@12.agent:claude.b2",
-                                "name": "Revert",
-                                "role": "button"
+                                "key": "actions@12.agent:claude.b2",
+                                "role": "group"
                               },
                               {
                                 "bounds": [
@@ -501,23 +573,35 @@
                                 "bounds": [
                                   24.0,
                                   629.0,
-                                  41.4,
+                                  312.0,
                                   17.0
                                 ],
-                                "key": "heading@12.agent:claude.b1",
-                                "name": "Batch 1",
-                                "role": "label"
-                              },
-                              {
-                                "bounds": [
-                                  289.5,
-                                  629.0,
-                                  46.5,
-                                  17.0
+                                "children": [
+                                  {
+                                    "bounds": [
+                                      24.0,
+                                      629.0,
+                                      41.4,
+                                      17.0
+                                    ],
+                                    "key": "heading@12.agent:claude.b1",
+                                    "name": "Batch 1",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "bounds": [
+                                      289.5,
+                                      629.0,
+                                      46.5,
+                                      17.0
+                                    ],
+                                    "key": "clock@12.agent:claude.b1",
+                                    "name": "22:13:20",
+                                    "role": "label"
+                                  }
                                 ],
-                                "key": "clock@12.agent:claude.b1",
-                                "name": "22:13:20",
-                                "role": "label"
+                                "key": "head@12.agent:claude.b1",
+                                "role": "group"
                               },
                               {
                                 "bounds": [
@@ -534,48 +618,72 @@
                                 "bounds": [
                                   24.0,
                                   679.0,
-                                  67.2,
+                                  312.0,
                                   16.0
                                 ],
                                 "children": [
                                   {
                                     "bounds": [
-                                      32.0,
+                                      24.0,
                                       679.0,
-                                      51.2,
+                                      67.2,
                                       16.0
                                     ],
-                                    "name": "Accepted",
-                                    "role": "label"
+                                    "children": [
+                                      {
+                                        "bounds": [
+                                          32.0,
+                                          679.0,
+                                          51.2,
+                                          16.0
+                                        ],
+                                        "name": "Accepted",
+                                        "role": "label"
+                                      }
+                                    ],
+                                    "key": "review@12.agent:claude.b1",
+                                    "role": "group"
                                   }
                                 ],
-                                "key": "review@12.agent:claude.b1",
+                                "key": "meta@12.agent:claude.b1",
                                 "role": "group"
                               },
                               {
                                 "bounds": [
                                   24.0,
                                   703.0,
-                                  56.0,
+                                  312.0,
                                   28.0
                                 ],
-                                "key": "show@12.agent:claude.b1",
-                                "name": "Show",
-                                "role": "button",
-                                "states": [
-                                  "disabled"
-                                ]
-                              },
-                              {
-                                "bounds": [
-                                  88.0,
-                                  709.0,
-                                  185.3,
-                                  16.0
+                                "children": [
+                                  {
+                                    "bounds": [
+                                      24.0,
+                                      703.0,
+                                      56.0,
+                                      28.0
+                                    ],
+                                    "key": "show@12.agent:claude.b1",
+                                    "name": "Show",
+                                    "role": "button",
+                                    "states": [
+                                      "disabled"
+                                    ]
+                                  },
+                                  {
+                                    "bounds": [
+                                      88.0,
+                                      709.0,
+                                      185.3,
+                                      16.0
+                                    ],
+                                    "key": "not-revertable@12.agent:claude.b1",
+                                    "name": "Cannot be reverted from this page.",
+                                    "role": "label"
+                                  }
                                 ],
-                                "key": "not-revertable@12.agent:claude.b1",
-                                "name": "Cannot be reverted from this page.",
-                                "role": "label"
+                                "key": "actions@12.agent:claude.b1",
+                                "role": "group"
                               },
                               {
                                 "bounds": [
@@ -1377,11 +1485,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": null,
+      "key": "head@12.agent:claude.b3",
       "label": null,
       "opacity": 1.0,
       "parent": 18,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/head@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1403,7 +1511,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 19,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#0/heading@12.agent:claude.b3",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/head@12.agent:claude.b3/heading@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1425,7 +1533,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 19,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#0/clock@12.agent:claude.b3",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/head@12.agent:claude.b3/clock@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         289.52,
@@ -1465,11 +1573,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": null,
+      "key": "meta@12.agent:claude.b3",
       "label": null,
       "opacity": 1.0,
       "parent": 18,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#2",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/meta@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1491,7 +1599,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 23,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#2/review@12.agent:claude.b3",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/meta@12.agent:claude.b3/review@12.agent:claude.b3",
       "radius": 999.0,
       "rect": [
         24.0,
@@ -1513,7 +1621,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 24,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#2/review@12.agent:claude.b3/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/meta@12.agent:claude.b3/review@12.agent:claude.b3/#0",
       "radius": 0.0,
       "rect": [
         32.0,
@@ -1535,7 +1643,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 23,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#2/review-by@12.agent:claude.b3",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/meta@12.agent:claude.b3/review-by@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         120.38,
@@ -1641,11 +1749,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": null,
+      "key": "actions@12.agent:claude.b3",
       "label": null,
       "opacity": 1.0,
       "parent": 18,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#5",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/actions@12.agent:claude.b3",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1667,7 +1775,7 @@
       "label": "Show",
       "opacity": 1.0,
       "parent": 31,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#5/show@12.agent:claude.b3",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/actions@12.agent:claude.b3/show@12.agent:claude.b3",
       "radius": 8.0,
       "rect": [
         24.0,
@@ -1689,7 +1797,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 32,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#5/show@12.agent:claude.b3/label",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/actions@12.agent:claude.b3/show@12.agent:claude.b3/label",
       "radius": 0.0,
       "rect": [
         36.0,
@@ -1711,7 +1819,7 @@
       "label": "Revert",
       "opacity": 1.0,
       "parent": 31,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#5/revert@12.agent:claude.b3",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/actions@12.agent:claude.b3/revert@12.agent:claude.b3",
       "radius": 8.0,
       "rect": [
         87.97,
@@ -1733,7 +1841,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 34,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/#5/revert@12.agent:claude.b3/label",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b3/actions@12.agent:claude.b3/revert@12.agent:claude.b3/label",
       "radius": 0.0,
       "rect": [
         99.97,
@@ -1883,11 +1991,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": null,
+      "key": "head@12.agent:claude.b2",
       "label": null,
       "opacity": 1.0,
       "parent": 41,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/head@12.agent:claude.b2",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1909,7 +2017,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 42,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/#0/heading@12.agent:claude.b2",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/head@12.agent:claude.b2/heading@12.agent:claude.b2",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -1931,7 +2039,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 42,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/#0/clock@12.agent:claude.b2",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/head@12.agent:claude.b2/clock@12.agent:claude.b2",
       "radius": 0.0,
       "rect": [
         289.52,
@@ -1993,11 +2101,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": null,
+      "key": "meta@12.agent:claude.b2",
       "label": null,
       "opacity": 1.0,
       "parent": 41,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/#3",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/meta@12.agent:claude.b2",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -2019,7 +2127,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 47,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/#3/review@12.agent:claude.b2",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/meta@12.agent:claude.b2/review@12.agent:claude.b2",
       "radius": 999.0,
       "rect": [
         24.0,
@@ -2041,7 +2149,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 48,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/#3/review@12.agent:claude.b2/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/meta@12.agent:claude.b2/review@12.agent:claude.b2/#0",
       "radius": 0.0,
       "rect": [
         32.0,
@@ -2081,11 +2189,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": null,
+      "key": "actions@12.agent:claude.b2",
       "label": null,
       "opacity": 1.0,
       "parent": 41,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/#5",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/actions@12.agent:claude.b2",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -2107,7 +2215,7 @@
       "label": "Show",
       "opacity": 1.0,
       "parent": 51,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/#5/show@12.agent:claude.b2",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/actions@12.agent:claude.b2/show@12.agent:claude.b2",
       "radius": 8.0,
       "rect": [
         24.0,
@@ -2129,7 +2237,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 52,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/#5/show@12.agent:claude.b2/label",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/actions@12.agent:claude.b2/show@12.agent:claude.b2/label",
       "radius": 0.0,
       "rect": [
         36.0,
@@ -2151,7 +2259,7 @@
       "label": "Revert",
       "opacity": 1.0,
       "parent": 51,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/#5/revert@12.agent:claude.b2",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/actions@12.agent:claude.b2/revert@12.agent:claude.b2",
       "radius": 8.0,
       "rect": [
         87.97,
@@ -2173,7 +2281,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 54,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/#5/revert@12.agent:claude.b2/label",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b2/actions@12.agent:claude.b2/revert@12.agent:claude.b2/label",
       "radius": 0.0,
       "rect": [
         99.97,
@@ -2323,11 +2431,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": null,
+      "key": "head@12.agent:claude.b1",
       "label": null,
       "opacity": 1.0,
       "parent": 61,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/head@12.agent:claude.b1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -2349,7 +2457,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 62,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#0/heading@12.agent:claude.b1",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/head@12.agent:claude.b1/heading@12.agent:claude.b1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -2371,7 +2479,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 62,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#0/clock@12.agent:claude.b1",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/head@12.agent:claude.b1/clock@12.agent:claude.b1",
       "radius": 0.0,
       "rect": [
         289.52,
@@ -2411,11 +2519,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": null,
+      "key": "meta@12.agent:claude.b1",
       "label": null,
       "opacity": 1.0,
       "parent": 61,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#2",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/meta@12.agent:claude.b1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -2437,7 +2545,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 66,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#2/review@12.agent:claude.b1",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/meta@12.agent:claude.b1/review@12.agent:claude.b1",
       "radius": 999.0,
       "rect": [
         24.0,
@@ -2459,7 +2567,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 67,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#2/review@12.agent:claude.b1/#0",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/meta@12.agent:claude.b1/review@12.agent:claude.b1/#0",
       "radius": 0.0,
       "rect": [
         32.0,
@@ -2477,11 +2585,11 @@
       "focusable": false,
       "inert": false,
       "ink": null,
-      "key": null,
+      "key": "actions@12.agent:claude.b1",
       "label": null,
       "opacity": 1.0,
       "parent": 61,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#3",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1",
       "radius": 0.0,
       "rect": [
         24.0,
@@ -2503,7 +2611,7 @@
       "label": "Show",
       "opacity": 1.0,
       "parent": 69,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#3/show@12.agent:claude.b1",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1/show@12.agent:claude.b1",
       "radius": 8.0,
       "rect": [
         24.0,
@@ -2525,7 +2633,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 70,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#3/show@12.agent:claude.b1/label",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1/show@12.agent:claude.b1/label",
       "radius": 0.0,
       "rect": [
         36.0,
@@ -2547,7 +2655,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 69,
-      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#3/not-revertable@12.agent:claude.b1",
+      "path": "kit-root/#0/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1/not-revertable@12.agent:claude.b1",
       "radius": 0.0,
       "rect": [
         87.97,
