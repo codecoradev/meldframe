@@ -25,6 +25,16 @@ fn base() -> Vec<Node> {
         n(json!({"id": "r", "type": "rect", "parentId": "p", "pos": "b", "w": 20, "h": 20})),
         n(json!({"id": "t", "type": "text", "parentId": "p", "pos": "a", "text": "x"})),
         n(json!({"id": "s", "type": "shader", "parentId": "p", "pos": "c"})),
+        // A grid frame with a child that names a cell: the fixtures the fields of the grid model render in.
+        n(json!({
+            "id": "g", "type": "frame", "layout": "grid", "parentId": "p", "pos": "d",
+            "w": 300, "h": 100, "padding": 4, "gap": 4,
+            "columns": [{"kind": "fixed", "size": 40}, {"kind": "fill"}]
+        })),
+        n(json!({
+            "id": "gc", "type": "rect", "parentId": "g", "pos": "a", "w": 20, "h": 20,
+            "cell": {"col": 2, "row": 1}
+        })),
     ]
 }
 
@@ -94,12 +104,16 @@ fn change(field: &str, i: usize, n: &mut Node) {
         "columns" | "rows" => {
             let tracks = vec![
                 Track {
-                    kind: TrackKind::Fixed,
-                    size: Some(10.0),
+                    kind: TrackKind::Fill,
+                    size: Some(2.0),
                 },
                 Track {
                     kind: TrackKind::Hug,
                     size: None,
+                },
+                Track {
+                    kind: TrackKind::Fixed,
+                    size: Some(10.0),
                 },
             ];
             if field == "columns" {
@@ -110,7 +124,7 @@ fn change(field: &str, i: usize, n: &mut Node) {
         }
         "cell" => {
             n.cell = Some(Cell {
-                col: Some(2),
+                col: Some(1),
                 row: Some(1),
                 col_span: 2,
                 row_span: 1,
@@ -161,6 +175,9 @@ fn proof(field: &str) -> Option<(usize, Proof)> {
         "layout" => (0, Prop("flex-direction")),
         "gap" => (0, Prop("gap")),
         "padding" | "padT" | "padR" | "padB" | "padL" => (0, Prop("padding")),
+        "columns" => (4, Prop("grid-template-columns")),
+        "rows" => (4, Prop("grid-template-rows")),
+        "cell" => (5, Prop("grid-column")),
         "align" => (0, Prop("align-items")),
         "justify" => (0, Prop("justify-content")),
         "clip" => (0, Prop("overflow")),
@@ -263,7 +280,7 @@ fn an_exported_field_changes_the_export_and_an_unsupported_one_does_not() {
             // The frame `p` is the exported root: a change of `parentId` or `type` on it would remove it, so change the
             // children and the frame in turn.
             let mut moved = false;
-            for target in 0..4 {
+            for target in 0..6 {
                 let mut nodes = base();
                 change(f.field, target, &mut nodes[target]);
                 let o = ExportOptions::new(format, &StubMeasurer);
@@ -307,13 +324,13 @@ fn a_field_that_one_consumer_renders_and_the_other_does_not_says_so_with_a_reaso
 #[test]
 fn every_field_the_export_marks_unsupported_is_named_in_a_report_or_has_a_reason_a_person_can_read()
 {
-    // The one field the export leaves out whole is the shader preset; a shader is reported as approximated. The three
-    // fields of the grid model are not laid out yet (`NOT_LAID_OUT`); slice 3 of `docs/grid-layout.md`, which writes the
-    // grid and removes the guard that refuses `layout: grid`, takes them off this list.
+    // The one field the export leaves out whole is the shader preset; a shader is reported as approximated. The
+    // fields of the grid model left this list in slice 3 of `docs/grid-layout.md`, which wrote the grid and
+    // removed the guard that refused `layout: grid`.
     let unsupported: Vec<&str> = NODE_FIELDS
         .iter()
         .filter(|f| matches!(f.export, Support::Unsupported(_)))
         .map(|f| f.field)
         .collect();
-    assert_eq!(unsupported, ["shader", "columns", "rows", "cell"]);
+    assert_eq!(unsupported, ["shader"]);
 }

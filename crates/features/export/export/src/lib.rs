@@ -14,7 +14,9 @@
 
 mod decl;
 mod emit;
+mod grid;
 mod names;
+mod paint;
 mod report;
 mod tw;
 mod vars;

@@ -1,6 +1,6 @@
 //! One layout pass over a flat node list: the memoised sizes and the boxes, parents before children.
 
-use super::{Rect, TextMeasurer, tree};
+use super::{Rect, StubMeasurer, TextMeasurer, tree};
 use meldframe_protocol::Node;
 use std::collections::HashMap;
 
@@ -55,5 +55,23 @@ pub fn compute_rects(nodes: &[Node], measurer: &dyn TextMeasurer) -> Vec<(String
     compute_rects_indexed(nodes, measurer)
         .into_iter()
         .map(|(i, r)| (nodes[i].id.clone(), r))
+        .collect()
+}
+
+/// Where the flow children of grid frame `frame` sit: `(id, column, row, columns, rows)`, the lines from 1 and the
+/// counts at least 1, in sibling order. Pure: the same placement rule the layout and the browser apply
+/// (`docs/grid-layout.md` section 5.1, step 1), for the export, which writes a child's span from it and must agree
+/// with the core (E3.6 slice 3). A node that is not a frame, or a frame that is not a grid, gives an empty list.
+pub fn grid_spots(nodes: &[Node], frame: &str) -> Vec<(String, usize, usize, usize, usize)> {
+    let Some(i) = nodes.iter().position(|n| n.id == frame) else {
+        return Vec::new();
+    };
+    let layout = Layout::new(nodes, &StubMeasurer);
+    let shape = layout.grid_shape(i);
+    shape
+        .kids
+        .iter()
+        .zip(shape.spots.iter())
+        .map(|(&c, s)| (nodes[c].id.clone(), s.col + 1, s.row + 1, s.cols, s.rows))
         .collect()
 }
