@@ -4,7 +4,8 @@
 //! under a hug parent is a fixed size, rule G1; `safe` alignment, rule G2). Paint comes from the painted box of the
 //! render step, except where the field is bound: a bound fill, radius or opacity is `var(--...)`.
 
-use crate::names::{css_escape, escape, hex_alpha, hex_colour, num, px};
+pub(crate) use crate::names::px;
+use crate::names::{css_escape, escape, hex_alpha, hex_colour, num};
 use crate::report::Report;
 use meldframe_layout::{
     Rect, TEXT_OUTSIDE_CONTRACT_MESSAGE, TextMeasurer, is_layout_frame, text_outside_contract,
@@ -40,6 +41,8 @@ pub(crate) struct Cx<'a> {
     pub rects: &'a HashMap<String, Rect>,
     pub measurer: &'a dyn TextMeasurer,
     pub asset_base: &'a str,
+    /// The spot of every flow child of every grid frame of the export, from the core (`grid_spots`).
+    pub spots: &'a HashMap<String, crate::grid::Spot>,
 }
 
 /// The place of a node in its parent, worked out by the caller.
@@ -53,11 +56,16 @@ pub(crate) struct Place<'a> {
     pub basis: Option<f64>,
 }
 
-fn d(prop: &'static str, value: impl Into<String>) -> Decl {
+pub(crate) fn d(prop: &'static str, value: impl Into<String>) -> Decl {
     Decl {
         prop,
         value: value.into(),
     }
+}
+
+/// [`sides`] for the grid module.
+pub(crate) fn sides_pub(t: f64, r: f64, b: f64, l: f64) -> Option<String> {
+    sides(t, r, b, l)
 }
 
 /// The four sides as one CSS value (`a`, or `t r b l`); `None` when all are zero.
@@ -77,16 +85,27 @@ enum Axis {
     Hug,
     FillMain,
     FillCross,
+    /// A fill child of a grid frame: stretched in its cell, no `flex` (`docs/grid-layout.md` section 7.1).
+    FillCell,
 }
 
 /// How a size is exported: rule G1 makes a fill that has no layout parent to share from, or whose parent hugs on
 /// that axis, a fixed size; a hug that is not a layout frame or a text is fixed too, as in the core.
-fn axis(n: &Node, mode: SizeMode, place: &Place, horizontal: bool) -> Axis {
+fn axis(cx: &Cx, n: &Node, mode: SizeMode, place: &Place, horizontal: bool) -> Axis {
     match mode {
         SizeMode::Fixed => Axis::Fixed,
         SizeMode::Hug if n.kind == NodeKind::Text || is_layout_frame(n) => Axis::Hug,
         SizeMode::Hug => Axis::Fixed,
         SizeMode::Fill => match place.parent.filter(|p| is_layout_frame(p) && !n.absolute) {
+            Some(p) if crate::grid::is_grid(p) => {
+                // Rule G6 b: a fill child whose span holds a hug track keeps its stored size.
+                let spot = cx.spots.get(n.id.as_str()).copied().unwrap_or((1, 1, 1, 1));
+                if crate::grid::holds_hug(p, spot, horizontal) {
+                    Axis::Fixed
+                } else {
+                    Axis::FillCell
+                }
+            }
             Some(p) if (if horizontal { p.sw } else { p.sh }) != SizeMode::Hug => {
                 if (p.layout == LayoutMode::Row) == horizontal {
                     Axis::FillMain
@@ -188,6 +207,7 @@ pub(crate) fn style(cx: &Cx, n: &Node, b: &PaintedBox, place: &Place, rep: &mut 
     let mut s = Style::default();
     let text = n.kind == NodeKind::Text;
     let parent_layout = place.parent.filter(|p| is_layout_frame(p));
+    let grid_parent = place.parent.is_some_and(crate::grid::is_grid);
     let in_flow = parent_layout.is_some() && !n.absolute;
     let at_own_place = place.root.is_some() || (!in_flow && place.parent.is_some());
     let border = !text && n.border.width > 0.0;
@@ -208,7 +228,10 @@ pub(crate) fn style(cx: &Cx, n: &Node, b: &PaintedBox, place: &Place, rep: &mut 
     }
 
     // Size.
-    let (aw, ah) = (axis(n, n.sw, place, true), axis(n, n.sh, place, false));
+    let (aw, ah) = (
+        axis(cx, n, n.sw, place, true),
+        axis(cx, n, n.sh, place, false),
+    );
     let row = parent_layout.is_some_and(|p| p.layout == LayoutMode::Row);
     let mut item = Vec::new();
     for (horizontal, a, size) in [(true, &aw, n.w), (false, &ah, n.h)] {
@@ -220,7 +243,7 @@ pub(crate) fn style(cx: &Cx, n: &Node, b: &PaintedBox, place: &Place, rep: &mut 
         match a {
             Axis::Fixed => {
                 s.main.push(d(prop, px(size)));
-                if in_flow && row == horizontal {
+                if in_flow && !grid_parent && row == horizontal {
                     item.push(d("flex-shrink", "0"));
                 }
             }
@@ -235,15 +258,31 @@ pub(crate) fn style(cx: &Cx, n: &Node, b: &PaintedBox, place: &Place, rep: &mut 
                 item.extend([d("flex", format!("1 1 {basis}")), d(min, "0")]);
             }
             Axis::FillCross => item.push(d("align-self", "stretch")),
+            // A fill child of a grid frame is stretched into its cell: no size, no flex.
+            Axis::FillCell => item.push(if horizontal {
+                d("justify-self", "stretch")
+            } else {
+                d("align-self", "stretch")
+            }),
         }
     }
     s.main.append(&mut item);
     if in_flow && let Some(m) = sides(n.mar_t, n.mar_r, n.mar_b, n.mar_l) {
         s.main.push(d("margin", m));
     }
+    if grid_parent && !n.absolute {
+        let spot = cx.spots.get(n.id.as_str()).copied();
+        if let Some(spot) = spot {
+            let cols = crate::grid::column_count(place.parent.expect("grid_parent names a parent"));
+            s.main
+                .extend(crate::grid::child_decls(n.cell.as_ref(), spot, cols));
+        }
+    }
 
     // Layout container.
-    if is_layout_frame(n) {
+    if crate::grid::is_grid(n) {
+        s.main.extend(crate::grid::frame_decls(n));
+    } else if is_layout_frame(n) {
         let dir = if n.layout == LayoutMode::Row {
             "row"
         } else {

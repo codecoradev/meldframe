@@ -14,6 +14,7 @@
 
 mod decl;
 mod emit;
+mod grid;
 mod names;
 mod report;
 mod tw;
