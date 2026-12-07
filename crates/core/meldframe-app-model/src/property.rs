@@ -2,7 +2,9 @@
 
 use crate::layout::{Axis, Side};
 use crate::state::FillKind;
-use meldframe_protocol::{Align, BorderPosition, Justify, LayoutMode, Shadow, SizeMode, TextAlign};
+use meldframe_protocol::{
+    Align, BorderPosition, Justify, LayoutMode, Shadow, SizeMode, TextAlign, Track,
+};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -78,6 +80,32 @@ pub enum Property {
     Sizing {
         axis: Axis,
         mode: SizeMode,
+    },
+    /// Replace one track of a grid frame, as one undo step. Refused as `not_found` past the end, `invalid` when the
+    /// node is not a grid frame.
+    SetTrack {
+        axis: Axis,
+        index: usize,
+        track: Track,
+    },
+    /// Append a fill track to a grid frame (drawn last). Refused as `limit` at `Limits::max_grid_tracks`, `invalid`
+    /// when the node is not a grid frame.
+    AddTrack {
+        axis: Axis,
+    },
+    /// Remove one track of a grid frame. Refused as `not_found` past the end, `min_tracks` when it is the only
+    /// column, `invalid` when the node is not a grid frame.
+    RemoveTrack {
+        axis: Axis,
+        index: usize,
+    },
+    /// Set or clear the cell of the node in its grid parent. `col` and `row` together or not at all; clearing makes
+    /// the child auto again (the spans come back to one).
+    SetCell {
+        col: Option<u32>,
+        row: Option<u32>,
+        col_span: u32,
+        row_span: u32,
     },
     /// Where the children sit across the layout (a frame only: refused as `invalid` on any other node).
     Align(Align),

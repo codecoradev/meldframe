@@ -35,6 +35,11 @@ pub fn app() -> App {
     App::new("user:me", "c0", 1, doc(), 0).unwrap()
 }
 
+/// An app over the nodes given, as `app` is over the small file.
+pub fn app_with(nodes: Vec<Node>) -> App {
+    App::new("user:me", "c0", 1, nodes, 0).unwrap()
+}
+
 pub fn get(app: &App, id: &str) -> Node {
     app.nodes().iter().find(|n| n.id == id).cloned().unwrap()
 }
@@ -60,6 +65,17 @@ pub struct Loopback {
 impl Loopback {
     pub fn live() -> Self {
         let mut app = app();
+        app.dispatch(Action::Connected { now_ms: 0 });
+        Loopback {
+            app,
+            seq: 0,
+            events: vec![],
+        }
+    }
+
+    /// The same over the nodes given (a test that needs a grid or other fields the small file does not carry).
+    pub fn with(nodes: Vec<Node>) -> Self {
+        let mut app = app_with(nodes);
         app.dispatch(Action::Connected { now_ms: 0 });
         Loopback {
             app,
