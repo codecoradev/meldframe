@@ -6,7 +6,8 @@
 //!
 //! [`FakeIdp::start`] listens on `127.0.0.1` and nowhere else, on a port the system picks; the address is not a setting.
 //! It signs with two fixed test keys that secure nothing ([`Key`]), which are the fixtures of `meldframe-oidc`. It is a
-//! crate of kind `tool` and a library with no binary: "for tests and development" means a dev-dependency of the tests of
+//! crate of kind `tool` and a library whose one binary is `meldframe-fake-idp-serve` (`src/serve.rs`, which runs it as a
+//! process for `just dev-signin` and the browser check): "for tests and development" means a dev-dependency of the tests of
 //! other crates, nothing in a product depends on it, and no binary of a release build holds it. The tokens it
 //! writes are for the rules of `meldframe-oidc` to judge, and its own tests do that: a good token verifies, and each
 //! [`Fault`] makes a verifier refuse what it writes, for the rule it is meant to break.
