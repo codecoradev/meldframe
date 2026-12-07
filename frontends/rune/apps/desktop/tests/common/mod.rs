@@ -12,6 +12,12 @@ pub mod design;
 // Only the parity tests of the editor root (E8.3.12).
 #[allow(dead_code)]
 pub mod parity;
+// What the parity tests of the Activity tab share.
+#[allow(dead_code)]
+pub mod activity;
+// The parity tests of the Activity tab answer the transport with it.
+#[allow(dead_code)]
+pub mod server;
 
 /// A page with a card and a rectangle in it, and a second rectangle beside the card with a rounded corner and a border.
 pub fn fixture_nodes() -> Vec<Node> {
