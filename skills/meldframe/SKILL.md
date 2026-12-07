@@ -18,8 +18,8 @@ shown to them as it lands. Work so that each step is small, safe to repeat, and 
    allows: do not retry either, tell the person.
 2. **Read before you write.** Call `get_tree` on the file. Keep its `seq`: you pass it as `ifSeq` with your next
    change. Read the full data of the nodes you will change with `get_nodes`. Read the `warnings` too: default layer
-   names and layout problems (`overflow`, `fill_under_hug`, `zero_fill`, `smaller_than_padding`, and in a grid
-   `grid_cell_outside`, `fill_track_under_hug`, `span_over_hug`) are yours to fix.
+   names and layout problems (`overflow`, `fill_under_hug`, `zero_fill`, `smaller_than_padding`, and for a grid
+   `grid_cell_outside`, `fill_track_under_hug` and `span_over_hug`) are yours to fix.
 3. **Change in small, top-down batches.** Call `apply_commands` with one logical step at a time: a section frame, then
    its children, then their content. A batch that adds a frame and its children in one call is fine; a batch that
    rebuilds a whole page is not. Small batches show the person what you are doing and are cheap to undo. Send one
@@ -32,14 +32,6 @@ shown to them as it lands. Work so that each step is small, safe to repeat, and 
    free, or the call timed out): send the same call again with the same key and
    nothing is written twice. A call that stopped part way after writing some commands says `error.batch` with the
    number and how many were written. A server that keeps no notes refuses a call with a `note` as `invalid`.
-   A frame lays its children out with `layout` (`none`, `row`, `column` or `grid`), `gap`, `sw` and `sh` (`fixed`,
-   `hug` or `fill`), `align` and `justify`. In a grid frame, `columns` and `rows` are lists of tracks —
-   `{"kind": "fixed", "size": 120}`, `{"kind": "fill"}` (an optional `size` is the share) or `{"kind": "hug"}` — and
-   a child sits where its `cell` (`col`, `row`, `colSpan`, `rowSpan`) says, or takes the next free cell, row by row.
-   A card grid of two columns and one gap: a frame with `layout: "grid"`,
-   `columns: [{"kind": "fill"}, {"kind": "fill"}]`, `gap: 16`, `padding: 24`, then one card frame per cell, each
-   `sw: "fill"`; with no cell written the cards flow into the cells row by row. `updateNode` replaces the whole
-   `columns` or `rows` list, and a patch of `cell: null` removes a cell.
 4. **Keep each call atomic.** Leave `atomic` at its default (true) for a call of several commands: it is checked as a
    whole, and if one command would fail, none is written and the error names it by index. Fix that command and send
    the call again. In two rare cases (the store fails part way, or `ifSeq` is older than the snapshot the file was
@@ -64,6 +56,47 @@ shown to them as it lands. Work so that each step is small, safe to repeat, and 
 Give every layer a semantic name that says what it is: "Hero heading", "Pricing card", "Primary button label". A
 default name ("Frame 3", "Rectangle", "Text", the node's id) does not fail a call, but it comes back under `warnings`
 and makes the layers panel useless to the person. Rename such layers when you see them.
+
+## Layout and grids
+
+A frame lays its children out when its `layout` is `row`, `column` or `grid` (`none` leaves them where they are). Set
+`gap` (px between children), `sw` and `sh` (`fixed`, `hug` or `fill` along the width and the height), `align` and
+`justify`. In a row or column frame `justify` spreads the children along the direction and `align` places them across it.
+
+A grid frame has `columns` and `rows`: lists of tracks, up to 24 each, each track `{kind: fixed}` with a `size` in px,
+`{kind: fill}` with an optional `size` that is its share (1 to 100) of the room that is left, or `{kind: hug}` (as large
+as what is in it). No `columns` is one fill column, and rows past the list are hug rows, as many as the children need. A
+child of a grid frame says where it sits with `cell`: `{col, row, colSpan, rowSpan}`, numbers from 1 to 256, `col` and `row`
+together or not at all, the spans 1 when left out. A child with no `col` and `row` takes the next free cell, row by row;
+children with a whole `cell` are placed first. In a grid frame `justify` places a child inside its cell horizontally and
+`align` vertically (`start`, `center` or `end`); a child that is `fill` on an axis takes the whole cell there. A fill child
+whose cell covers a hug track keeps its own size (it is treated as fixed), and a fill track of a frame that hugs that axis
+is sized as hug. Tracks never shrink: fixed tracks wider than the frame overflow it.
+
+This is a card grid with a header tile across all three columns; copy its shape. `head` is placed first, in row 1; `a`
+has no `cell`, so it takes the first free cell, row 2 and column 1, in a hug row that is as tall as it is (120):
+
+```json
+{"file": "pricing", "idempotencyKey": "plan-grid-1", "note": "Plan grid with a header tile", "commands": [
+  {"type": "addNode", "node": {"id": "g", "type": "frame", "name": "Plan grid", "layout": "grid", "w": 600, "sh": "hug",
+    "padding": 16, "gap": 12,
+    "columns": [{"kind": "fill"}, {"kind": "fill"}, {"kind": "fixed", "size": 160}],
+    "rows": [{"kind": "fixed", "size": 64}]}},
+  {"type": "addNode", "node": {"id": "head", "type": "rect", "name": "Header tile", "parentId": "g",
+    "sw": "fill", "sh": "fill", "cell": {"col": 1, "row": 1, "colSpan": 3}}},
+  {"type": "addNode", "node": {"id": "a", "type": "frame", "name": "Starter card", "parentId": "g",
+    "sw": "fill", "h": 120}}]}
+```
+
+To change the tracks, send the whole list again: `updateNode` with `patch {columns: [...]}` replaces every column, and an
+empty list takes them away. `cell` set to `null` removes a child's cell, so it is placed by the next free cell again.
+A frame that is not a grid keeps its `columns`, `rows` and `cell` and ignores them, so switching the layout and back loses
+nothing. A malformed track or cell is refused as `E_INVALID_GRID` (a `fixed` track with no `size`, a `size` on a `hug` track,
+a `cell` with only one of `col` and `row`), a number out of its range as `E_OUT_OF_RANGE` and more than 24 tracks as
+`E_TOO_MANY_ENTRIES`. Nothing refuses a cell past the last column, two children in one cell or a fill in a hug track: they
+come back from `get_tree` as `grid_cell_outside`, `fill_under_hug` and `span_over_hug` (a child that spans two or more hug
+tracks, whose growth a browser may lay out differently), and a fill track in a frame that hugs is `fill_track_under_hug`.
+`export_frame` writes a grid frame as `display: grid`.
 
 ## Images
 

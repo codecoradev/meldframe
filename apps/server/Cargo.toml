@@ -201,6 +201,10 @@ name = "grid_model"
 required-features = ["mcp"]
 
 [[test]]
+name = "grid_agent"
+required-features = ["mcp", "export"]
+
+[[test]]
 name = "hardening"
 required-features = ["mcp"]
 
