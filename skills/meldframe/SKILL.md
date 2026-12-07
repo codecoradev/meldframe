@@ -18,7 +18,8 @@ shown to them as it lands. Work so that each step is small, safe to repeat, and 
    allows: do not retry either, tell the person.
 2. **Read before you write.** Call `get_tree` on the file. Keep its `seq`: you pass it as `ifSeq` with your next
    change. Read the full data of the nodes you will change with `get_nodes`. Read the `warnings` too: default layer
-   names and layout problems (`overflow`, `fill_under_hug`, `zero_fill`, `smaller_than_padding`) are yours to fix.
+   names and layout problems (`overflow`, `fill_under_hug`, `zero_fill`, `smaller_than_padding`, and in a grid
+   `grid_cell_outside`, `fill_track_under_hug`, `span_over_hug`) are yours to fix.
 3. **Change in small, top-down batches.** Call `apply_commands` with one logical step at a time: a section frame, then
    its children, then their content. A batch that adds a frame and its children in one call is fine; a batch that
    rebuilds a whole page is not. Small batches show the person what you are doing and are cheap to undo. Send one
@@ -31,6 +32,14 @@ shown to them as it lands. Work so that each step is small, safe to repeat, and 
    free, or the call timed out): send the same call again with the same key and
    nothing is written twice. A call that stopped part way after writing some commands says `error.batch` with the
    number and how many were written. A server that keeps no notes refuses a call with a `note` as `invalid`.
+   A frame lays its children out with `layout` (`none`, `row`, `column` or `grid`), `gap`, `sw` and `sh` (`fixed`,
+   `hug` or `fill`), `align` and `justify`. In a grid frame, `columns` and `rows` are lists of tracks —
+   `{"kind": "fixed", "size": 120}`, `{"kind": "fill"}` (an optional `size` is the share) or `{"kind": "hug"}` — and
+   a child sits where its `cell` (`col`, `row`, `colSpan`, `rowSpan`) says, or takes the next free cell, row by row.
+   A card grid of two columns and one gap: a frame with `layout: "grid"`,
+   `columns: [{"kind": "fill"}, {"kind": "fill"}]`, `gap: 16`, `padding: 24`, then one card frame per cell, each
+   `sw: "fill"`; with no cell written the cards flow into the cells row by row. `updateNode` replaces the whole
+   `columns` or `rows` list, and a patch of `cell: null` removes a cell.
 4. **Keep each call atomic.** Leave `atomic` at its default (true) for a call of several commands: it is checked as a
    whole, and if one command would fail, none is written and the error names it by index. Fix that command and send
    the call again. In two rare cases (the store fails part way, or `ifSeq` is older than the snapshot the file was

@@ -101,3 +101,37 @@ async fn a_malformed_track_is_refused_with_its_code_and_a_grid_passes() {
     assert!(r.is_error, "{}", r.body);
     assert_eq!(r.body["error"]["code"], "E_INVALID_GRID", "{}", r.body);
 }
+
+#[tokio::test]
+async fn get_tree_names_the_grid_findings_and_get_nodes_carries_the_grid_fields() {
+    let h = start().await;
+    let c = connect(&h, AGENT).await;
+    // A grid frame whose child names a cell past the last column: the finding `grid_cell_outside`.
+    let r = call(
+        &c,
+        "apply_commands",
+        json!({"file": "f1", "idempotencyKey": "kw", "commands": [
+            {"type": "addNode", "node": {"id": "gf", "name": "Grid", "type": "frame", "layout": "grid",
+             "w": 300, "h": 200,
+             "columns": [{"kind": "fixed", "size": 80}, {"kind": "fill"}]}},
+            {"type": "addNode", "node": {"id": "out", "name": "Outside", "type": "rect", "parentId": "gf",
+             "w": 30, "h": 20, "cell": {"col": 5, "row": 1}}}]}),
+    )
+    .await;
+    assert!(!r.is_error, "{}", r.body);
+    let t = call(&c, "get_tree", json!({"file": "f1"})).await;
+    assert!(!t.is_error, "{}", t.body);
+    let warnings = format!("{:?}", t.body["warnings"]);
+    assert!(
+        warnings.contains("grid_cell_outside"),
+        "get_tree names the grid findings: {warnings}"
+    );
+    // get_nodes carries the grid fields of both nodes.
+    let n = call(&c, "get_nodes", json!({"file": "f1", "ids": ["gf", "out"]})).await;
+    assert_eq!(n.body["nodes"][0]["layout"], json!("grid"), "{}", n.body);
+    assert_eq!(
+        n.body["nodes"][0]["columns"].as_array().map(|a| a.len()),
+        Some(2)
+    );
+    assert_eq!(n.body["nodes"][1]["cell"]["col"], json!(5));
+}
