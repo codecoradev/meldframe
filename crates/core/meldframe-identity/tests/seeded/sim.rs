@@ -172,6 +172,11 @@ impl Sim {
             _ => 5 * 60_000,
         };
         let by = self.rng.below(span);
+        self.move_clock(back, by);
+    }
+
+    /// Move the clock by `by`, forward or back (never earlier than an hour before the start).
+    pub(crate) fn move_clock(&mut self, back: bool, by: u64) {
         if back {
             self.hit("clock_back");
         }
@@ -267,6 +272,11 @@ impl Sim {
             1 => (None, Some(sid.as_str())),
             _ => (Some(sub.as_str()), Some(sid.as_str())),
         };
+        self.logout_with(sub, sid);
+    }
+
+    /// A back-channel logout of the provider for a subject, a session of the provider, or both.
+    pub(crate) fn logout_with(&mut self, sub: Option<&str>, sid: Option<&str>) {
         let ended = self
             .store
             .end_for_logout("https://id.example/", sub, sid, self.now)
@@ -282,6 +292,10 @@ impl Sim {
         if self.rng.below(8) != 0 {
             return;
         }
+        self.disable_third();
+    }
+
+    pub(crate) fn disable_third(&mut self) {
         let done = self
             .store
             .disable(&self.people[2].person.id, self.now)
