@@ -72,7 +72,7 @@ Each item is decided in decision 40 (owner approval, 24 Nov 2026), and each that
 
 | Not in the panel | Why | What it would take |
 |---|---|---|
-| Grid layout (flow "grid", columns, rows) | `layout` is free, row or column; the layout core and the export have no grid, and the fidelity contract lists CSS grid as unsupported until the core and oracle fixtures exist | Its own epic box after W1: model fields, layout core, canvas, export rows and oracle fixtures (#271) |
+| Grid layout (flow "grid", columns, rows) | `layout` is free, row or column; the layout core and the export have no grid, and the fidelity contract lists CSS grid as unsupported until the core and oracle fixtures exist | E3.6, `docs/grid-layout.md` (approved 6 Dec 2026, decision 56): model fields, layout core, canvas, export rows and oracle fixtures, then the panel in slice 7 (#271) |
 | Border per side, and the "sides" field | The border is one uniform width, colour and position; per-side border is unsupported in the fidelity contract | A contract change first, then model, canvas, export and oracle (#270) |
 | A visibility switch on a node, a border or a shadow, and a page-level visibility | The model has no visible field on a node, a border or a shadow, and no page-level fields | A model field with render, layout and export meaning: an ADR first (#269) |
 | A file name field in Export | The file is named from the frame's name (rename the frame), the Tailwind style sheet has the name the HTML links, and the browser may offer its own name at save | Not planned |
