@@ -1,6 +1,6 @@
 //! The activity panel in the app layer (E5.1, ADR-0021): what feeds the reducer, the fetches it asks for, the state.
 use crate::app::{App, document::refuse};
-use crate::{action::Action, action::Frame};
+use crate::{Frame, action::Action};
 use crate::{effect::Effect, event::Event, state::Connection};
 use meldframe_activity::{Feed, Fetch};
 impl App {

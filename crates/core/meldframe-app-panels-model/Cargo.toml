@@ -1,0 +1,23 @@
+[package]
+name = "meldframe-app-panels-model"
+description = "The panels' plain data of the app layer: the activity feed, the checkpoints and their confirmations, the variables panel and its io, the manage and access screens, with Frame, ActorView and the wire numbers they share. Split from meldframe-app-model (E3.6 slice 6) to keep it under the size ceiling; meldframe-app-model re-exports all of it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "core"
+
+[dependencies]
+meldframe-activity = { path = "../meldframe-activity" }
+meldframe-app-access-model = { path = "../meldframe-app-access-model" }
+meldframe-app-export-model = { path = "../meldframe-app-export-model" }
+meldframe-check = { path = "../meldframe-check" }
+meldframe-protocol = { path = "../meldframe-protocol" }
+meldframe-revert = { path = "../meldframe-revert" }
+serde = { version = "1", features = ["derive"] }
+ts-rs = { version = "12.0.1", features = ["no-serde-warnings"] }
+
+[lints]
+workspace = true

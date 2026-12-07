@@ -1,7 +1,7 @@
 //! Work only the platform can do. The shell carries it out and reports the result as an action.
 
-use crate::activity::ReviewState;
-use crate::checkpoint::CheckpointKind;
+use crate::panels::CheckpointKind;
+use crate::panels::ReviewState;
 use crate::raster::{RasterRect, RasterSink};
 use meldframe_app_access_model::ops::AccessRequest;
 use meldframe_protocol::Command;

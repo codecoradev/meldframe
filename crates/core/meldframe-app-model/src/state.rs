@@ -1,21 +1,21 @@
 //! Everything a front end needs to draw the editor.
 
-use crate::access::AccessState;
-use crate::activity::ActivityState;
 use crate::assets::AssetsState;
 use crate::camera::{Camera, Viewport};
-use crate::checkpoint::{Checkpoint, CheckpointsStatus};
-use crate::confirm::{Confirm, RightTab};
 use crate::export::ExportState;
 use crate::layers::LayerRow;
 use crate::layout::{LayoutNote, Sides};
 use crate::limits::AppLimits;
-use crate::manage::ManageState;
 use crate::overlay::Overlay;
+use crate::panels::AccessState;
+use crate::panels::ActivityState;
+use crate::panels::ManageState;
+use crate::panels::VariablesIo;
+use crate::panels::{BindField, Picker, VariablesPanel};
+use crate::panels::{Checkpoint, CheckpointsStatus};
+use crate::panels::{Confirm, RightTab};
 use crate::pointer::PointerState;
 use crate::text_edit::TextEdit;
-use crate::variables::{BindField, Picker, VariablesPanel};
-use crate::variables_io::VariablesIo;
 use meldframe_protocol::{
     Align, Border, Gradient, ImageFill, Justify, LayoutMode, NodeKind, Shadow, SizeMode, TextAlign,
 };

@@ -1,7 +1,8 @@
 //! Changes of [`AppState`](crate::AppState), one per change, for a front end that redraws only what moved.
 
-use crate::confirm::RightTab;
 use crate::overlay::Overlay;
+use crate::panels::RightTab;
+use crate::panels::VariableEntity;
 use crate::state::{Connection, Panel, Tool};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -176,14 +177,4 @@ pub enum RevertSkipReason {
     ChangedSince,
     /// It no longer applies to the file.
     NotApplicable,
-}
-
-/// What `Event::EntityAdded` names: a thing the app made with an id of its own.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
-#[ts(export)]
-#[serde(rename_all = "camelCase")]
-pub enum VariableEntity {
-    Collection,
-    Mode,
-    Variable,
 }

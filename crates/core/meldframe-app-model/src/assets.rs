@@ -5,7 +5,7 @@
 //! network, so the app checks it too (`AssetPage::is_valid`): a front end may check it as well, and none has to.
 
 use crate::action::Action;
-use crate::wire::MAX_SAFE_INT;
+use crate::panels::MAX_SAFE_INT;
 use meldframe_protocol::is_asset_id;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
