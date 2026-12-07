@@ -13,7 +13,6 @@
 
 use feedback_ui_rune::keys;
 use meldframe_app::{Action, Connection};
-use meldframe_desktop::State;
 use meldframe_desktop::editor::Root;
 use meldframe_desktop::headless;
 use serde_json::json;
