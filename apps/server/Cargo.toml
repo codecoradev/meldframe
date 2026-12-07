@@ -92,7 +92,11 @@ meldframe-store-pg = { path = "../../crates/integrations/meldframe-store-pg" }
 meldframe-http-oidc = { path = "../../crates/integrations/meldframe-http-oidc" }
 # The assembly of sign-in, sign-out, grants, approvals and the one authenticator (ADR-0022, slice 13a).
 meldframe-identity-wire = { path = "../../crates/integrations/meldframe-identity-wire" }
+# The built editor, served from the API origin (ADR-0022, slice 13c).
+meldframe-http-web = { path = "../../crates/integrations/meldframe-http-web" }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+# `oneshot`: the fallback of the router hands a request to the API's own fallback or to the site.
+tower = { version = "0.5", default-features = false, features = ["util"] }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "signal"] }
 
 # What the tests in `tests/` use beyond the dependencies above: the `json` and `ws` features of axum, the `io-util`,
@@ -446,6 +450,11 @@ required-features = ["dev-tokens"]
 [[test]]
 name = "start_order"
 required-features = ["dev-tokens"]
+
+# ADR-0022, slice 13c: the editor mounted on the server's own origin, through the real binary.
+[[test]]
+name = "web_mount"
+required-features = ["mcp", "dev-tokens"]
 
 [[test]]
 name = "shutdown_process"

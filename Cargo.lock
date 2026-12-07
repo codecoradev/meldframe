@@ -1724,6 +1724,7 @@ dependencies = [
  "meldframe-http-approvals",
  "meldframe-http-grants",
  "meldframe-http-oidc",
+ "meldframe-http-web",
  "meldframe-identity",
  "meldframe-identity-wire",
  "meldframe-module",
