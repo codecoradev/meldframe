@@ -553,11 +553,11 @@
   {
     "fill": "#00000000",
     "focusable": false,
-    "key": null,
+    "key": "head@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
     "parent": 89,
-    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#0",
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/head@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
       1092.0,
@@ -576,7 +576,7 @@
     "label": null,
     "opacity": 1.0,
     "parent": 90,
-    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#0/heading@12.agent:claude.b1",
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/head@12.agent:claude.b1/heading@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
       1092.0,
@@ -595,7 +595,7 @@
     "label": null,
     "opacity": 1.0,
     "parent": 90,
-    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#0/clock@12.agent:claude.b1",
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/head@12.agent:claude.b1/clock@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
       1357.52,
@@ -629,11 +629,11 @@
   {
     "fill": "#00000000",
     "focusable": false,
-    "key": null,
+    "key": "meta@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
     "parent": 89,
-    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#2",
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/meta@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
       1092.0,
@@ -652,7 +652,7 @@
     "label": null,
     "opacity": 1.0,
     "parent": 94,
-    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#2/review@12.agent:claude.b1",
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/meta@12.agent:claude.b1/review@12.agent:claude.b1",
     "radius": 999.0,
     "rect": [
       1092.0,
@@ -671,7 +671,7 @@
     "label": null,
     "opacity": 1.0,
     "parent": 95,
-    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#2/review@12.agent:claude.b1/#0",
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/meta@12.agent:claude.b1/review@12.agent:claude.b1/#0",
     "radius": 0.0,
     "rect": [
       1100.0,
@@ -762,11 +762,11 @@
   {
     "fill": "#00000000",
     "focusable": false,
-    "key": null,
+    "key": "actions@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
     "parent": 89,
-    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#5",
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
       1092.0,
@@ -785,7 +785,7 @@
     "label": "Show",
     "opacity": 1.0,
     "parent": 101,
-    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#5/show@12.agent:claude.b1",
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1/show@12.agent:claude.b1",
     "radius": 8.0,
     "rect": [
       1092.0,
@@ -804,7 +804,7 @@
     "label": null,
     "opacity": 1.0,
     "parent": 102,
-    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#5/show@12.agent:claude.b1/label",
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1/show@12.agent:claude.b1/label",
     "radius": 0.0,
     "rect": [
       1104.0,
@@ -823,7 +823,7 @@
     "label": "Revert",
     "opacity": 1.0,
     "parent": 101,
-    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#5/revert@12.agent:claude.b1",
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1/revert@12.agent:claude.b1",
     "radius": 8.0,
     "rect": [
       1155.97,
@@ -842,7 +842,7 @@
     "label": null,
     "opacity": 1.0,
     "parent": 104,
-    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/#5/revert@12.agent:claude.b1/label",
+    "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1/revert@12.agent:claude.b1/label",
     "radius": 0.0,
     "rect": [
       1167.97,

@@ -3119,11 +3119,11 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "bind-popover-trigger",
+      "key": "bind-popover-opacity-trigger",
       "label": null,
       "opacity": 1.0,
       "parent": 152,
-      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-trigger",
+      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-opacity-trigger",
       "radius": 0.0,
       "rect": [
         1218.42,
@@ -3142,7 +3142,7 @@
       "label": "Bind Opacity to a variable",
       "opacity": 1.0,
       "parent": 160,
-      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-trigger/prop-opacity-bind",
+      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-opacity-trigger/prop-opacity-bind",
       "radius": 8.0,
       "rect": [
         1218.42,
@@ -3161,7 +3161,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 161,
-      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-trigger/prop-opacity-bind/label",
+      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-opacity-trigger/prop-opacity-bind/label",
       "radius": 0.0,
       "rect": [
         1230.42,
@@ -3328,11 +3328,11 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "bind-popover-trigger",
+      "key": "bind-popover-radius-trigger",
       "label": null,
       "opacity": 1.0,
       "parent": 163,
-      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-trigger",
+      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-radius-trigger",
       "radius": 0.0,
       "rect": [
         1362.45,
@@ -3351,7 +3351,7 @@
       "label": "Bind Radius to a variable",
       "opacity": 1.0,
       "parent": 171,
-      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-trigger/prop-radius-bind",
+      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-radius-trigger/prop-radius-bind",
       "radius": 8.0,
       "rect": [
         1362.45,
@@ -3370,7 +3370,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 172,
-      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-trigger/prop-radius-bind/label",
+      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-radius-trigger/prop-radius-bind/label",
       "radius": 0.0,
       "rect": [
         1374.45,
@@ -3822,11 +3822,11 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "bind-popover-trigger",
+      "key": "bind-popover-fill-trigger",
       "label": null,
       "opacity": 1.0,
       "parent": 187,
-      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/bind-popover-trigger",
+      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/bind-popover-fill-trigger",
       "radius": 0.0,
       "rect": [
         1362.45,
@@ -3845,7 +3845,7 @@
       "label": "Bind Fill to a variable",
       "opacity": 1.0,
       "parent": 197,
-      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/bind-popover-trigger/prop-fill-bind",
+      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind",
       "radius": 8.0,
       "rect": [
         1362.45,
@@ -3864,7 +3864,7 @@
       "label": null,
       "opacity": 1.0,
       "parent": 198,
-      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/bind-popover-trigger/prop-fill-bind/label",
+      "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind/label",
       "radius": 0.0,
       "rect": [
         1374.45,

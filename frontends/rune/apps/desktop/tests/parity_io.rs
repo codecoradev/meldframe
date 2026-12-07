@@ -73,7 +73,7 @@ fn the_header_has_the_two_buttons_named_and_the_export_one_is_off_because_no_vie
 }
 
 #[test]
-fn import_opens_with_the_focus_in_its_dialog_and_waits_for_a_text() {
+fn import_opens_with_the_focus_in_its_field_and_waits_for_a_text() {
     let mut rt = opened();
     let dialog = must(&rt, "import-dialog-dialog");
     let field = must(&rt, "import-text");
@@ -86,12 +86,11 @@ fn import_opens_with_the_focus_in_its_dialog_and_waits_for_a_text() {
         inside(&first, &dialog),
         "the focus starts inside the dialog"
     );
-    // Known gap, pinned: the legacy dialog starts with the focus in its text field; here the first stop is the Close button of the
-    // header, and the field is the next Tab. When it is the field, the gap closed.
-    assert_eq!(
-        first.key.as_deref(),
-        Some("close"),
-        "the gap closed: the focus starts in the field"
+    // As the legacy dialog does, the focus starts in its text field and not on the Close button of the header.
+    assert!(
+        inside(&first, &field),
+        "the focus starts in the field, not on {:?}",
+        first.key
     );
     assert!(inside(&field, &dialog));
     assert!(disabled(&rt, "import-run") && disabled(&rt, "import-clear"));
