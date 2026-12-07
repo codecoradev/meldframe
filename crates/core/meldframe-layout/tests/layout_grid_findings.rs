@@ -1,5 +1,6 @@
 //! Grid layout core, findings (E3.6 slice 2a, `docs/grid-layout.md` section 5.6): `overflow`, `zero_fill` and
-//! `grid_cell_outside`. They only report; the layout of a grid is the same with or without them.
+//! `grid_cell_outside`. They only report; the layout of a grid is the same with or without them. The findings of hug are
+//! in `layout_grid_hug_findings.rs`.
 
 // Under WASM the same tests run through wasm-bindgen-test (`just wasm-test`).
 #[cfg(target_arch = "wasm32")]
@@ -134,12 +135,13 @@ fn a_fill_row_that_resolves_to_nothing_is_reported() {
 
 #[test]
 fn a_fill_child_that_a_hug_track_does_not_stretch_is_not_a_zero_fill() {
-    // The child is fill on the width in a hug column: it keeps its own width, 0 here, and no fill resolved to nothing.
+    // The child is fill on the width in a hug column: it keeps its own width, 0 here, and no fill resolved to nothing. What
+    // is reported is the fill that was not stretched (G6 b), once, and not as a zero fill.
     let nodes = grid(
         json!({ "columns": [{ "kind": "hug" }] }),
         &[("a", json!({ "sw": "fill", "w": 0 }))],
     );
-    assert!(codes(&nodes).is_empty());
+    assert_eq!(codes(&nodes), [("a".to_string(), "fill_under_hug")]);
 }
 
 #[test]
@@ -209,8 +211,10 @@ fn a_hug_text_among_the_children_leaves_the_frame_out_of_the_size_rules_but_not_
 }
 
 #[test]
-fn a_fill_child_of_a_hug_grid_is_not_reported_as_fill_under_hug_yet() {
-    // The rules of a hug grid frame are slice 2b's (G6); a row would report this child.
+fn a_fill_child_in_a_fixed_track_of_a_hug_grid_is_not_a_fill_under_hug() {
+    // A row would report this child (its parent hugs). In a grid the rule is about the span of the child (G6 b): a fixed
+    // track gives a stretch its size, so there is nothing to report. `layout_grid_hug_findings.rs` has the spans that
+    // hold a hug track.
     let nodes = grid(
         json!({ "sw": "hug", "columns": [{ "kind": "fixed", "size": 100 }] }),
         &[("a", json!({ "sw": "fill" }))],

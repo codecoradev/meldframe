@@ -201,18 +201,33 @@ fn a_grid_frame_is_never_laid_out_as_a_column() {
 }
 
 #[test]
-fn a_grid_frame_that_hugs_keeps_its_stored_size_until_slice_2b_sizes_it_from_its_tracks() {
-    // Not the sum of a column (what the code would read if grid fell into the column branch): the stored 200 by 100.
+fn a_grid_frame_that_hugs_is_sized_from_its_tracks_not_read_as_a_column() {
+    // Two hug columns: 10 + 30 = 40 wide and 10 high. Not the stored 200 by 100, and not what a column would give (30 wide,
+    // 20 high).
     let nodes = [
         node(
             "g",
             "frame",
             None,
-            json!({ "layout": "grid", "padding": 0, "sw": "hug", "sh": "hug", "w": 200, "h": 100 }),
+            json!({
+                "layout": "grid", "padding": 0, "gap": 0, "sw": "hug", "sh": "hug", "w": 200, "h": 100,
+                "columns": [{ "kind": "hug" }, { "kind": "hug" }]
+            }),
         ),
-        node("a", "rect", Some("g"), json!({ "w": 10, "h": 10 })),
+        node(
+            "a",
+            "rect",
+            Some("g"),
+            json!({ "pos": "a", "w": 10, "h": 10 }),
+        ),
+        node(
+            "b",
+            "rect",
+            Some("g"),
+            json!({ "pos": "b", "w": 30, "h": 10 }),
+        ),
     ];
-    assert_box("g", rect_of(&nodes, "g"), 0.0, 0.0, 200.0, 100.0);
+    assert_box("g", rect_of(&nodes, "g"), 0.0, 0.0, 40.0, 10.0);
 }
 
 #[test]
