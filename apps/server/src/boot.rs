@@ -5,6 +5,7 @@
 use crate::access::{self, Access, Decided};
 use crate::dev::Dev;
 use crate::routes::{self, Parts, Policies, Stores};
+use crate::web;
 use meldframe_http::{CappedListener, Config, Shutdown, serve_with_shutdown};
 use meldframe_identity_wire::Config as SignIn;
 use meldframe_server::signals::{Signals, drive};
@@ -21,6 +22,8 @@ pub(crate) struct Env {
     pub(crate) sign_in: Option<SignIn>,
     pub(crate) dev: Dev,
     pub(crate) trusted: Vec<std::net::IpAddr>,
+    /// The value of `MELDFRAME_WEB_DIR` as it was set (checked in [`plan`]).
+    pub(crate) web: Option<std::ffi::OsString>,
 }
 
 /// What start decided before it opened anything: the address, the credentials and the assets directory.
@@ -29,6 +32,8 @@ pub(crate) struct Plan {
     addr: SocketAddr,
     decided: Decided,
     trusted: Vec<std::net::IpAddr>,
+    /// The editor's build, when the server serves pages.
+    site: Option<meldframe_http_web::Site>,
     #[cfg(feature = "assets")]
     disk: crate::assets_dir::Disk,
 }
@@ -44,18 +49,27 @@ pub(crate) fn plan(listen: &str, env: Env) -> Result<Plan, Box<dyn std::error::E
         sign_in,
         dev,
         trusted,
+        web,
     } = env;
+    // The scheme of the public origin says whether the pages are served over https (HSTS), directly or behind a proxy.
+    let https = sign_in.as_ref().is_some_and(|c| c.origin.is_secure());
     // A release build keeps the assets under an explicit directory and refuses development tokens.
     let release = !cfg!(debug_assertions);
     let decided = access::decide(sign_in, &dev, addr, release)?;
     // The directory is checked now, so a bad one is an error at start and not a 503 on the first upload.
     #[cfg(feature = "assets")]
     let disk = crate::assets_dir::Disk::open(release)?;
+    // The editor's directory, for the same reason: a missing build is an error at start and not a 404 on the first visit.
+    let site = web::open(web, https)?;
+    if let Some(site) = &site {
+        println!("editor in {}", site.root().display());
+    }
     Ok(Plan {
         settings,
         addr,
         decided,
         trusted,
+        site,
         #[cfg(feature = "assets")]
         disk,
     })
@@ -72,6 +86,7 @@ pub(crate) fn serve(
         addr,
         decided,
         trusted,
+        site,
         #[cfg(feature = "assets")]
         disk,
     } = plan;
@@ -115,6 +130,11 @@ pub(crate) fn serve(
         #[cfg(feature = "mcp")]
         protected,
     });
+    // The editor is what no route took, so it goes on last.
+    let app = match &site {
+        Some(site) => web::mount(app, site),
+        None => app,
+    };
     let rt = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()?;
