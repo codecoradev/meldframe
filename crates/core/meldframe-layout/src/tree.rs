@@ -21,3 +21,9 @@ pub(super) fn children_by_parent(nodes: &[Node]) -> HashMap<Option<&str>, Vec<us
     }
     kids
 }
+
+/// Whether `n` is a grid frame (`docs/grid-layout.md`): the export and the conformance suite ask it.
+pub fn is_grid_frame(n: &meldframe_protocol::Node) -> bool {
+    n.kind == meldframe_protocol::NodeKind::Frame
+        && n.layout == meldframe_protocol::LayoutMode::Grid
+}

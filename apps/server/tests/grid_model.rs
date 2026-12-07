@@ -49,12 +49,11 @@ async fn an_agent_sets_the_grid_fields_and_reads_them_back() {
 }
 
 #[tokio::test]
-async fn a_malformed_track_a_25th_track_and_layout_grid_are_refused_with_their_codes() {
+async fn a_malformed_track_is_refused_with_its_code_and_a_grid_passes() {
     let h = start().await;
     let c = connect(&h, AGENT).await;
     let many: Vec<_> = (0..25).map(|_| json!({"kind": "fill"})).collect();
     let cases = [
-        (json!({"layout": "grid"}), "E_INVALID_GRID"),
         (json!({"columns": [{"kind": "fixed"}]}), "E_INVALID_GRID"),
         (
             json!({"rows": [{"kind": "hug", "size": 4}]}),
@@ -81,11 +80,22 @@ async fn a_malformed_track_a_25th_track_and_layout_grid_are_refused_with_their_c
         assert!(r.is_error, "{fields}: {}", r.body);
         assert_eq!(r.body["error"]["code"], code, "{fields}: {}", r.body);
     }
+    // `layout: grid` itself passes now: the core lays it out and the export writes it (E3.6 slice 3).
+    let r = call(
+        &c,
+        "apply_commands",
+        json!({"file": "f1", "idempotencyKey": "kg", "commands": [
+            {"type": "addNode", "node": {"id": "gf", "name": "G", "type": "frame", "layout": "grid",
+             "columns": [{"kind": "fixed", "size": 40}, {"kind": "fill"}]}}]}),
+    )
+    .await;
+    assert!(!r.is_error, "{}", r.body);
+    // The malformed cell of a child is still refused.
     let r = call(
         &c,
         "apply_commands",
         json!({"file": "f1", "idempotencyKey": "kc", "commands": [
-            {"type": "addNode", "node": {"id": "a", "name": "A", "type": "rect", "cell": {"col": 2}}}]}),
+            {"type": "addNode", "node": {"id": "a", "name": "A", "type": "rect", "parentId": "gf", "cell": {"col": 2}}}]}),
     )
     .await;
     assert!(r.is_error, "{}", r.body);

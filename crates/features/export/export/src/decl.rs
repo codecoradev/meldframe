@@ -4,16 +4,17 @@
 //! under a hug parent is a fixed size, rule G1; `safe` alignment, rule G2). Paint comes from the painted box of the
 //! render step, except where the field is bound: a bound fill, radius or opacity is `var(--...)`.
 
-use crate::names::{css_escape, escape, hex_alpha, hex_colour, num, px};
+pub(crate) use crate::names::px;
+use crate::names::{escape, hex_alpha, hex_colour, num};
+use crate::paint::{after, paint};
 use crate::report::Report;
 use meldframe_layout::{
     Rect, TEXT_OUTSIDE_CONTRACT_MESSAGE, TextMeasurer, is_layout_frame, text_outside_contract,
 };
 use meldframe_protocol::{
-    Align, Bind, BorderPosition, ImageFit, Justify, LayoutMode, Node, NodeKind, SizeMode,
-    TextAlign, is_asset_id,
+    Align, Bind, BorderPosition, Justify, LayoutMode, Node, NodeKind, SizeMode, TextAlign,
 };
-use meldframe_render::{Paint, PaintedBox, PaintedGradient};
+use meldframe_render::{Paint, PaintedBox};
 use std::collections::HashMap;
 
 /// One CSS declaration.
@@ -40,6 +41,8 @@ pub(crate) struct Cx<'a> {
     pub rects: &'a HashMap<String, Rect>,
     pub measurer: &'a dyn TextMeasurer,
     pub asset_base: &'a str,
+    /// The spot of every flow child of every grid frame of the export, from the core (`grid_spots`).
+    pub spots: &'a HashMap<String, crate::grid::Spot>,
 }
 
 /// The place of a node in its parent, worked out by the caller.
@@ -53,11 +56,16 @@ pub(crate) struct Place<'a> {
     pub basis: Option<f64>,
 }
 
-fn d(prop: &'static str, value: impl Into<String>) -> Decl {
+pub(crate) fn d(prop: &'static str, value: impl Into<String>) -> Decl {
     Decl {
         prop,
         value: value.into(),
     }
+}
+
+/// [`sides`] for the grid module.
+pub(crate) fn sides_pub(t: f64, r: f64, b: f64, l: f64) -> Option<String> {
+    sides(t, r, b, l)
 }
 
 /// The four sides as one CSS value (`a`, or `t r b l`); `None` when all are zero.
@@ -77,16 +85,27 @@ enum Axis {
     Hug,
     FillMain,
     FillCross,
+    /// A fill child of a grid frame: stretched in its cell, no `flex` (`docs/grid-layout.md` section 7.1).
+    FillCell,
 }
 
 /// How a size is exported: rule G1 makes a fill that has no layout parent to share from, or whose parent hugs on
 /// that axis, a fixed size; a hug that is not a layout frame or a text is fixed too, as in the core.
-fn axis(n: &Node, mode: SizeMode, place: &Place, horizontal: bool) -> Axis {
+fn axis(cx: &Cx, n: &Node, mode: SizeMode, place: &Place, horizontal: bool) -> Axis {
     match mode {
         SizeMode::Fixed => Axis::Fixed,
         SizeMode::Hug if n.kind == NodeKind::Text || is_layout_frame(n) => Axis::Hug,
         SizeMode::Hug => Axis::Fixed,
         SizeMode::Fill => match place.parent.filter(|p| is_layout_frame(p) && !n.absolute) {
+            Some(p) if crate::grid::is_grid(p) => {
+                // Rule G6 b: a fill child whose span holds a hug track keeps its stored size.
+                let spot = cx.spots.get(n.id.as_str()).copied().unwrap_or((1, 1, 1, 1));
+                if crate::grid::holds_hug(p, spot, horizontal) {
+                    Axis::Fixed
+                } else {
+                    Axis::FillCell
+                }
+            }
             Some(p) if (if horizontal { p.sw } else { p.sh }) != SizeMode::Hug => {
                 if (p.layout == LayoutMode::Row) == horizontal {
                     Axis::FillMain
@@ -100,7 +119,7 @@ fn axis(n: &Node, mode: SizeMode, place: &Place, horizontal: bool) -> Axis {
 }
 
 /// The color of a bound or literal fill: `var(--x)` when the variable is in the export, else what was painted.
-fn colour(
+pub(crate) fn colour(
     cx: &Cx,
     bind: &Bind<String>,
     painted: Option<(u32, f64)>,
@@ -124,7 +143,7 @@ fn colour(
 }
 
 /// A number that is a length: `calc(var(--x) * 1px)` when bound, else the painted value in px.
-fn length(
+pub(crate) fn length(
     cx: &Cx,
     bind: &Bind<f64>,
     painted: f64,
@@ -148,28 +167,9 @@ fn length(
     px(painted)
 }
 
-fn gradient_css(g: &PaintedGradient) -> String {
-    let stops: Vec<String> = g
-        .stops
-        .iter()
-        .map(|(pos, c)| format!("{c} {}%", num((pos * 100.0 * 1e4).round() / 1e4)))
-        .collect();
-    match g.kind {
-        meldframe_protocol::GradientKind::Linear => {
-            format!("linear-gradient({}deg,{})", num(g.angle), stops.join(","))
-        }
-        meldframe_protocol::GradientKind::Radial => {
-            format!(
-                "radial-gradient(circle farthest-corner,{})",
-                stops.join(",")
-            )
-        }
-    }
-}
-
 /// A colour field that a stylesheet may carry: the hex text as it is, else `transparent` and an `invalid_colour`
 /// finding (the text is never copied: a stylesheet takes hex colours only).
-fn safe_colour(text: &str, field: &str, id: &str, rep: &mut Report) -> String {
+pub(crate) fn safe_colour(text: &str, field: &str, id: &str, rep: &mut Report) -> String {
     match hex_colour(text) {
         Some(c) => c.to_owned(),
         None => {
@@ -188,6 +188,7 @@ pub(crate) fn style(cx: &Cx, n: &Node, b: &PaintedBox, place: &Place, rep: &mut 
     let mut s = Style::default();
     let text = n.kind == NodeKind::Text;
     let parent_layout = place.parent.filter(|p| is_layout_frame(p));
+    let grid_parent = place.parent.is_some_and(crate::grid::is_grid);
     let in_flow = parent_layout.is_some() && !n.absolute;
     let at_own_place = place.root.is_some() || (!in_flow && place.parent.is_some());
     let border = !text && n.border.width > 0.0;
@@ -208,7 +209,10 @@ pub(crate) fn style(cx: &Cx, n: &Node, b: &PaintedBox, place: &Place, rep: &mut 
     }
 
     // Size.
-    let (aw, ah) = (axis(n, n.sw, place, true), axis(n, n.sh, place, false));
+    let (aw, ah) = (
+        axis(cx, n, n.sw, place, true),
+        axis(cx, n, n.sh, place, false),
+    );
     let row = parent_layout.is_some_and(|p| p.layout == LayoutMode::Row);
     let mut item = Vec::new();
     for (horizontal, a, size) in [(true, &aw, n.w), (false, &ah, n.h)] {
@@ -220,7 +224,7 @@ pub(crate) fn style(cx: &Cx, n: &Node, b: &PaintedBox, place: &Place, rep: &mut 
         match a {
             Axis::Fixed => {
                 s.main.push(d(prop, px(size)));
-                if in_flow && row == horizontal {
+                if in_flow && !grid_parent && row == horizontal {
                     item.push(d("flex-shrink", "0"));
                 }
             }
@@ -235,15 +239,31 @@ pub(crate) fn style(cx: &Cx, n: &Node, b: &PaintedBox, place: &Place, rep: &mut 
                 item.extend([d("flex", format!("1 1 {basis}")), d(min, "0")]);
             }
             Axis::FillCross => item.push(d("align-self", "stretch")),
+            // A fill child of a grid frame is stretched into its cell: no size, no flex.
+            Axis::FillCell => item.push(if horizontal {
+                d("justify-self", "stretch")
+            } else {
+                d("align-self", "stretch")
+            }),
         }
     }
     s.main.append(&mut item);
     if in_flow && let Some(m) = sides(n.mar_t, n.mar_r, n.mar_b, n.mar_l) {
         s.main.push(d("margin", m));
     }
+    if grid_parent && !n.absolute {
+        let spot = cx.spots.get(n.id.as_str()).copied();
+        if let Some(spot) = spot {
+            let cols = crate::grid::column_count(place.parent.expect("grid_parent names a parent"));
+            s.main
+                .extend(crate::grid::child_decls(n.cell.as_ref(), spot, cols));
+        }
+    }
 
     // Layout container.
-    if is_layout_frame(n) {
+    if crate::grid::is_grid(n) {
+        s.main.extend(crate::grid::frame_decls(n));
+    } else if is_layout_frame(n) {
         let dir = if n.layout == LayoutMode::Row {
             "row"
         } else {
@@ -349,119 +369,6 @@ pub(crate) fn style(cx: &Cx, n: &Node, b: &PaintedBox, place: &Place, rep: &mut 
         after(cx, n, b, rect, &mut s, rep);
     }
     s
-}
-
-/// Fill, gradient, image, radius, shadows and opacity of a box that is not text.
-fn paint(cx: &Cx, n: &Node, b: &PaintedBox, s: &mut Style, rep: &mut Report) {
-    let id = &n.id;
-    let fill = colour(cx, &n.fill, b.painted_fill(), id, rep);
-    let mut layers: Vec<(String, &str)> = Vec::new();
-    let mut image = b.image.as_ref();
-    if let Some(img) = image
-        && !is_asset_id(&img.asset_id)
-    {
-        rep.unsupported(
-            "invalid_asset",
-            id,
-            "the image is not an asset id (64 hex digits); it was left out",
-        );
-        image = None;
-    }
-    if let Some(img) = image {
-        rep.asset(&img.asset_id);
-        let size = match img.fit {
-            ImageFit::Cover => "cover",
-            ImageFit::Contain => "contain",
-            ImageFit::Fill => "100% 100%",
-        };
-        let base = css_escape(cx.asset_base, "-_./:");
-        layers.push((format!("url({base}{})", img.asset_id), size));
-    }
-    if let Some(g) = &b.gradient {
-        layers.push((gradient_css(g), "100% 100%"));
-    }
-    if n.kind == NodeKind::Shader {
-        let c1 = fill.clone().unwrap_or_else(|| "transparent".into());
-        let c2 = safe_colour(&n.fill2, "fill2", id, rep);
-        layers.push((format!("linear-gradient(135deg,{c1},{c2})"), "100% 100%"));
-        rep.unsupported("shader_approximated", id, "a shader has no CSS form: it is exported as a gradient from fill to fill2, whatever its preset");
-    } else if let Some(c) = fill {
-        s.main.push(d("background-color", c));
-    }
-    if !layers.is_empty() {
-        let urls: Vec<&str> = layers.iter().map(|l| l.0.as_str()).collect();
-        s.main.push(d("background-image", urls.join(",")));
-        if image.is_some() {
-            let size: Vec<&str> = layers.iter().map(|l| l.1).collect();
-            s.main.extend([
-                d("background-size", size.join(",")),
-                d("background-position", "center"),
-                d("background-repeat", "no-repeat"),
-            ]);
-        }
-    }
-    if n.kind == NodeKind::Ellipse {
-        s.main.push(d("border-radius", "50%"));
-    } else if b.radius > 0.0 || matches!(n.radius, Bind::Var(_)) {
-        let v = length(cx, &n.radius, b.radius, "radius", id, rep);
-        if v != "0px" {
-            s.main.push(d("border-radius", v));
-        }
-    }
-    if !n.shadows.is_empty() {
-        // The model draws the first shadow at the bottom; CSS draws the first at the top.
-        let list: Vec<String> = n
-            .shadows
-            .iter()
-            .rev()
-            .map(|w| {
-                format!(
-                    "{} {} {} {} {}",
-                    px(w.x),
-                    px(w.y),
-                    px(w.blur),
-                    px(w.spread),
-                    safe_colour(&w.color, "shadows.color", id, rep)
-                )
-            })
-            .collect();
-        s.main.push(d("box-shadow", list.join(",")));
-    }
-}
-
-/// The border: paint only, as `::after` on the box, so that it takes no room (contract, section 4.2).
-fn after(cx: &Cx, n: &Node, b: &PaintedBox, rect: Rect, s: &mut Style, rep: &mut Report) {
-    let w = n.border.width;
-    let (inset, grow) = match n.border.position {
-        BorderPosition::Inside => (0.0, 0.0),
-        BorderPosition::Center => (-w / 2.0, w / 2.0),
-        BorderPosition::Outside => (-w, w),
-    };
-    let radius = if n.kind == NodeKind::Ellipse {
-        Some("50%".to_owned())
-    } else if let Some(name) = n.radius.var_id().and_then(|v| cx.names.get(v)) {
-        let (hw, hh) = (px(rect.w / 2.0), px(rect.h / 2.0));
-        Some(format!(
-            "calc(min(var({name}) * 1px, {hw}, {hh}) + {})",
-            px(grow)
-        ))
-    } else if b.radius > 0.0 {
-        Some(px(b.radius.min(rect.w / 2.0).min(rect.h / 2.0) + grow))
-    } else {
-        None
-    };
-    s.after.extend([
-        d("content", "\"\""),
-        d("position", "absolute"),
-        d("pointer-events", "none"),
-        d("inset", px(inset)),
-    ]);
-    let colour = safe_colour(&n.border.color, "border.color", &n.id, rep);
-    s.after
-        .push(d("border", format!("{} solid {colour}", px(w))));
-    if let Some(r) = radius {
-        s.after.push(d("border-radius", r));
-    }
 }
 
 /// The tag and the attributes that name a node, for the element.

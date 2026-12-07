@@ -98,11 +98,21 @@ pub(crate) fn export(
     for f in layout_findings(&sub, options.measurer) {
         report.warn(f.code, Some(&f.id), f.message);
     }
+    // The spot of every child of every grid frame of the subtree, from the core: one placement the walk reads.
+    let mut spots: HashMap<String, crate::grid::Spot> = HashMap::new();
+    for n in &sub {
+        if meldframe_layout::is_grid_frame(n) {
+            for (id, col, row, cols, rows) in meldframe_layout::grid_spots(&sub, &n.id) {
+                spots.insert(id, (col, row, cols, rows));
+            }
+        }
+    }
     let cx = Cx {
         names: &var_css.names,
         rects: &rects,
         measurer: options.measurer,
         asset_base: &options.asset_base,
+        spots: &spots,
     };
     let mut w = Walk {
         cx: &cx,
