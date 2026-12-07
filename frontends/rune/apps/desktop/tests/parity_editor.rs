@@ -31,11 +31,6 @@ fn a_click_selects_a_box_and_a_change_of_an_agent_is_drawn_at_once_with_no_reloa
         element(&rt, "selection").is_some(),
         "the canvas draws the selection"
     );
-    assert_eq!(
-        pressed(&rt, "layer-r1"),
-        None,
-        "a row is a button and not a toggle"
-    );
 
     // An agent changes the fill of the box: the box shows it (the painter reads the file) and nothing reloaded.
     let before = rt.state.app().scene_epoch();

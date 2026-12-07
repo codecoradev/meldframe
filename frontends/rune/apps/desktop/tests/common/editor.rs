@@ -7,16 +7,13 @@ use meldframe_desktop::headless;
 use meldframe_protocol::{Command, Node};
 use rune::{Key, KeyEvent, Mods, PhysicalKeyCode};
 use serde_json::{Value, json};
-use std::sync::atomic::{AtomicU64, Ordering};
 
 use super::design::*;
 use super::parity::*;
 
-/// The window's clock, which only a test moves.
-pub static NOW: AtomicU64 = AtomicU64::new(1_000);
-
+/// The window's wall clock for a test that does not move it: it stands still.
 pub fn clock() -> u64 {
-    NOW.load(Ordering::SeqCst)
+    1_000
 }
 
 /// The page frame of `design::file` with a colour and a text: a frame with a fill, a rectangle, its twin, a row frame and a text.
@@ -30,10 +27,15 @@ pub fn nodes() -> Vec<Node> {
     .expect("the nodes parse")
 }
 
-/// The editor over [`nodes`], live, with nothing selected and the test's clock.
+/// The editor over [`nodes`], live, with nothing selected and a clock that stands still.
 pub fn live() -> Rt {
-    NOW.store(1_000, Ordering::SeqCst);
-    let mut rt = headless::runtime_of(Root::Editor, WINDOW, || {
+    live_with(clock)
+}
+
+/// [`live`] with a clock of the test's own: a test that moves the clock keeps it in a static of its own, so that no other test of
+/// the binary, which runs beside it, shares it.
+pub fn live_with(clock: fn() -> u64) -> Rt {
+    let mut rt = headless::runtime_of(Root::Editor, WINDOW, move || {
         let mut s = state_of(nodes(), Vec::new());
         s.set_clock(clock);
         s

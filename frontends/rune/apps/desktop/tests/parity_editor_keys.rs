@@ -5,16 +5,23 @@
 //! Linux with the real app layer: no server (the answers of the server are handed to the app layer as the shell would hand them), no
 //! GPU, no macOS window, no Chromium.
 
-use meldframe_app::{Action, Effect, Overlay, Tool, Wire};
+use meldframe_app::{Action, Effect, Frame, Overlay, Tool, Wire};
 use rune::Key;
 use serde_json::{Value, json};
-use std::sync::atomic::Ordering;
+use std::sync::atomic::{AtomicU64, Ordering};
 
 #[allow(dead_code)]
 mod common;
 use common::design::*;
 use common::editor::*;
 use common::parity::*;
+
+/// The clock of the toast test, which only that test moves.
+static TOAST_NOW: AtomicU64 = AtomicU64::new(1_000);
+
+fn toast_clock() -> u64 {
+    TOAST_NOW.load(Ordering::SeqCst)
+}
 
 // ---- the keys against the focus ----------------------------------------------------------------------------------------------
 
@@ -112,7 +119,8 @@ fn enter_on_a_focused_tool_button_presses_it_and_starts_no_text_edit_and_from_th
 
 #[test]
 fn a_delete_the_server_refuses_is_put_back_and_said_in_a_toast_that_goes_by_itself() {
-    let mut rt = live();
+    TOAST_NOW.store(1_000, Ordering::SeqCst);
+    let mut rt = live_with(toast_clock);
     click(&mut rt, "layer-root");
     // A frame with content deleted on its own: the op goes out, and the answer is a refusal that needs the owner.
     act(
@@ -156,7 +164,7 @@ fn a_delete_the_server_refuses_is_put_back_and_said_in_a_toast_that_goes_by_itse
     // The notice goes by itself.
     let up = meldframe_ui_rune::bound::duration_of(meldframe_ui_rune::bound::duration::NOTICE)
         .as_millis() as u64;
-    NOW.store(1_000 + up, Ordering::SeqCst);
+    TOAST_NOW.store(1_000 + up, Ordering::SeqCst);
     settle(&mut rt);
     assert_eq!(rt.state.toast_text(), None);
 }
@@ -167,13 +175,18 @@ fn a_change_by_another_actor_is_drawn_at_once_and_its_row_carries_the_actor_wher
     let mut rt = live();
     act(
         &mut rt,
-        vec![from_another_actor(
-            1,
-            command(
-                json!({"type": "addNode", "node": {"id": "other", "name": "From claude", "type": "rect",
-                "parentId": "root", "x": 5, "y": 5, "w": 40, "h": 30, "fill": "#00aa88"}}),
-            ),
-        )],
+        vec![Action::Frame {
+            now_ms: 1,
+            frame: Frame::Event {
+                seq: 1,
+                actor: "agent:scout".into(),
+                key: Some("scout:1".into()),
+                command: command(
+                    json!({"type": "addNode", "node": {"id": "other", "name": "From the agent", "type": "rect",
+                    "parentId": "root", "x": 5, "y": 5, "w": 40, "h": 30, "fill": "#00aa88"}}),
+                ),
+            },
+        }],
     );
     assert!(node(&rt, "other").is_some(), "the node is in the file");
     assert!(
@@ -181,7 +194,7 @@ fn a_change_by_another_actor_is_drawn_at_once_and_its_row_carries_the_actor_wher
         "and in the Layers panel"
     );
     let name = must(&rt, "actor-name-other");
-    assert_eq!(name.text.as_deref().map(str::trim), Some("claude"));
+    assert_eq!(name.text.as_deref().map(str::trim), Some("scout"));
     assert!(
         element(&rt, "actor-r1").is_none(),
         "a node nobody else changed has no label"
