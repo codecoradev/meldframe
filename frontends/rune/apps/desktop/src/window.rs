@@ -97,6 +97,7 @@ pub(crate) fn spec_with(
         poll: Some(|state: &mut State, t: f64, tx: &mut rune::Tx| {
             let drained = state.drain_web();
             state.follow_layers(tx);
+            state.focus_dialogs(tx);
             state.poll_toast(t, tx) || drained
         }),
         ..spec
@@ -107,6 +108,7 @@ pub(crate) fn spec_with(
         poll: Some(|state: &mut State, t: f64, tx: &mut rune::Tx| {
             let drained = state.drain();
             state.follow_layers(tx);
+            state.focus_dialogs(tx);
             state.poll_toast(t, tx) || drained
         }),
         ..spec

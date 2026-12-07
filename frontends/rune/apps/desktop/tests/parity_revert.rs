@@ -166,28 +166,24 @@ fn restore_after_a_revert_appends_changes_touches_nothing_but_what_differs_and_o
     assert!(rt.state.app().state().confirm.is_none());
 }
 
-/// A known gap, pinned and not fixed here: the legacy page puts the focus back on Revert of the batch after the revert was confirmed
-/// (`activity-e2e.mjs`). The editor root puts it on the first review button of the same batch instead, though Revert is still on the
-/// card (the batch is only marked as no longer in effect) and a Restore, confirmed the same way, does give the focus back to its button.
-/// The focus stays inside the batch's own card, so it is not lost to the page. The follow-up is to find why the hand-back that works
-/// for a Cancel, an Escape and a confirmed Restore does not for a confirmed Revert.
+/// As the legacy page does (`activity-e2e.mjs`), the focus is back on Revert of the batch after the revert was confirmed, though Revert
+/// is still on the card (the batch is only marked as no longer in effect) and the card has a line more above it. Rune keeps the focus
+/// by the path of an element, and a row of the card that was not keyed was a number in that path: the new line moved it, and the focus
+/// that had come back to Revert went to the review button next to it.
 #[test]
-fn known_gap_after_a_confirmed_revert_the_focus_is_on_a_review_button_of_the_batch_and_not_on_revert()
- {
+fn after_a_confirmed_revert_the_focus_is_back_on_revert_of_the_batch() {
     let (mut rt, mut server) = with_the_person_and_a_third_batch();
     let revert = bk("revert", AGENT, "b");
     click(&mut rt, &revert);
     click(&mut rt, "question-yes");
     server.serve(&mut rt);
     assert!(
-        element(&rt, &revert).is_some(),
-        "Revert is still on the card"
+        element(&rt, &bk("not-in-effect", AGENT, "b")).is_some(),
+        "the card says the batch is no longer in effect"
     );
-    let focus = focused(&rt).expect("something has the focus");
-    assert_ne!(focus, revert, "the gap closed: the focus is back on Revert");
-    assert_eq!(focus, bk("review-accepted", AGENT, "b"));
-    assert!(
-        inside(&must(&rt, &focus), &must(&rt, &bk("batch", AGENT, "b"))),
-        "it is inside the card of the batch that was reverted"
+    assert_eq!(
+        focused(&rt).as_deref(),
+        Some(revert.as_str()),
+        "the focus is on Revert of the batch that was reverted"
     );
 }

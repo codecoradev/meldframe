@@ -12,6 +12,12 @@ pub mod design;
 // Only the parity tests of the editor root (E8.3.12).
 #[allow(dead_code)]
 pub mod parity;
+// What the parity tests of the editor (canvas, cards, keys, palette) share.
+#[allow(dead_code)]
+pub mod editor;
+// What the parity tests of a laid-out canvas share.
+#[allow(dead_code)]
+pub mod layout;
 // What the parity tests of the Activity tab share.
 #[allow(dead_code)]
 pub mod activity;

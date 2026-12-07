@@ -9,7 +9,7 @@ use crate::import_state::{FileRead, ImportUi, Ticket};
 use meldframe_app_model::{Action, AppState};
 use meldframe_protocol::VarType;
 use meldframe_ui_rune::drafts::{Draft, Drafts, HasDrafts};
-use rune::TextEdit;
+use rune::{TextEdit, Tx};
 use std::collections::BTreeMap;
 use std::rc::Rc;
 
@@ -87,6 +87,13 @@ impl PanelUi {
     pub fn sync(&mut self, state: &AppState) {
         self.apply(crate::fields::fields(state));
         self.import.sync(&state.variables_io);
+    }
+
+    /// Put the focus in the text field of the Import variables dialog when it has just opened, as the web copy's dialog does (Rune's
+    /// own first stop is the Close button of the header). A host calls it from the hook that runs after every handler and before the
+    /// view commits (Rune's `poll`), with the change's `Tx`; it asks once for each opening and does nothing at any other time.
+    pub fn focus_import_field(&mut self, tx: &mut Tx) {
+        self.import.focus_field(tx);
     }
 
     /// What the host read of the file the person chose in the Import variables dialog (`Out::ChooseImportFile`): the field takes the text

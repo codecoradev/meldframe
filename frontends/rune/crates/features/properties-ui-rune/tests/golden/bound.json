@@ -1019,7 +1019,7 @@
                                 ]
                               }
                             ],
-                            "key": "bind-popover-trigger",
+                            "key": "bind-popover-fill-trigger",
                             "role": "group"
                           }
                         ],
@@ -3518,11 +3518,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "bind-popover-trigger",
+          "key": "bind-popover-fill-trigger",
           "label": null,
           "opacity": 1.0,
           "parent": 92,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger",
           "radius": 0.0,
           "rect": [
             222.45,
@@ -3544,7 +3544,7 @@
           "label": "Bind Fill to a variable",
           "opacity": 1.0,
           "parent": 102,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger/prop-fill-bind",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind",
           "radius": 8.0,
           "rect": [
             222.45,
@@ -3566,7 +3566,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 103,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger/prop-fill-bind/label",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind/label",
           "radius": 0.0,
           "rect": [
             234.45,
@@ -5108,7 +5108,7 @@
                                 ]
                               }
                             ],
-                            "key": "bind-popover-trigger",
+                            "key": "bind-popover-fill-trigger",
                             "role": "group"
                           }
                         ],
@@ -7607,11 +7607,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "bind-popover-trigger",
+          "key": "bind-popover-fill-trigger",
           "label": null,
           "opacity": 1.0,
           "parent": 92,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger",
           "radius": 0.0,
           "rect": [
             222.45,
@@ -7633,7 +7633,7 @@
           "label": "Bind Fill to a variable",
           "opacity": 1.0,
           "parent": 102,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger/prop-fill-bind",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind",
           "radius": 8.0,
           "rect": [
             222.45,
@@ -7655,7 +7655,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 103,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger/prop-fill-bind/label",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind/label",
           "radius": 0.0,
           "rect": [
             234.45,

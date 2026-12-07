@@ -6,7 +6,7 @@
 
 use crate::import_words::{file_problem, file_read_note};
 use meldframe_app_model::{Action, ImportStatus, VariablesIo};
-use rune::TextEdit;
+use rune::{TextEdit, Tx};
 
 /// What the person is told about the file they chose: read, or why not.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -54,6 +54,8 @@ pub(crate) struct ImportUi {
     latest: u64,
     /// Whether the dialog was open at the last `sync`: a close is the end of a read that was under way.
     was_open: bool,
+    /// The dialog opened since the last [`ImportUi::focus_field`]: the field is to take the focus.
+    focus_pending: bool,
 }
 
 impl Default for ImportUi {
@@ -66,6 +68,7 @@ impl Default for ImportUi {
             applied_seen: false,
             latest: 0,
             was_open: false,
+            focus_pending: false,
         }
     }
 }
@@ -77,6 +80,8 @@ impl ImportUi {
         if self.was_open && !io.import_open {
             self.stale_tickets();
         }
+        self.focus_pending |= io.import_open && !self.was_open;
+        self.focus_pending &= io.import_open;
         self.was_open = io.import_open;
         self.stale = io.import.is_some() || io.import_source.is_some();
         match io.import.as_ref().map(|r| r.status) {
@@ -86,6 +91,15 @@ impl ImportUi {
             }
             None => self.applied_seen = false,
             Some(_) => {}
+        }
+    }
+
+    /// The first stop of a dialog is its Close button in the header, where the web copy's dialog starts in the text field. A dialog that
+    /// has just opened asks for the field to take the focus, once, however it was opened. A request made while the dialog is not drawn
+    /// yet waits until it is, and is dropped when the person presses a key or a pointer button or the focus is asked for elsewhere.
+    pub(crate) fn focus_field(&mut self, tx: &mut Tx) {
+        if std::mem::take(&mut self.focus_pending) {
+            tx.focus_when_shown("import-text", true);
         }
     }
 

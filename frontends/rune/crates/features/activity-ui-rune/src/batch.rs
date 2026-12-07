@@ -96,6 +96,7 @@ pub(crate) fn card<S: 'static>(
     }
     card = card.child(
         row()
+            .key(id("head"))
             .w_full()
             .gap(space::S2)
             .justify_between()
@@ -126,18 +127,24 @@ pub(crate) fn card<S: 'static>(
         } else {
             (Colour::Control, Colour::TextSecondary)
         };
-        let mut meta = row().w_full().gap(space::S2).center_y().flex_wrap().child(
-            row()
-                .key(id("review"))
-                .px(space::S2)
-                .radius(radius::PILL)
-                .fill(c(tone.0))
-                .child(
-                    text(review_words(r.review))
-                        .font(bound::caption())
-                        .color(c(tone.1)),
-                ),
-        );
+        let mut meta = row()
+            .key(id("meta"))
+            .w_full()
+            .gap(space::S2)
+            .center_y()
+            .flex_wrap()
+            .child(
+                row()
+                    .key(id("review"))
+                    .px(space::S2)
+                    .radius(radius::PILL)
+                    .fill(c(tone.0))
+                    .child(
+                        text(review_words(r.review))
+                            .font(bound::caption())
+                            .color(c(tone.1)),
+                    ),
+            );
         if let Some(by) = reviewed_by(r, utc_offset_min) {
             meta = meta.child(
                 text(by)
@@ -178,7 +185,11 @@ pub(crate) fn card<S: 'static>(
                 ),
         );
     }
+    // Keyed, like every row that comes after one that may or may not be there: Rune keeps the focus by the path of the element, an
+    // unkeyed child is a number in that path, and the line "Not in effect any more" appears above this row when a revert is done,
+    // so an unkeyed row moved one place and the focus that had come back to Revert was lost to the review button next to it.
     let mut actions = row()
+        .key(id("actions"))
         .w_full()
         .gap(space::S2)
         .center_y()

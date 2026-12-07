@@ -54,7 +54,14 @@ pub(crate) fn bind<S: 'static>(ctx: &Ctx<S>, field: BindField) -> El {
             send(s, Action::ClosePicker {});
         }
     };
-    let mut popover = Popover::new("bind-popover", trigger)
+    // One key for each field: the surface is anchored to its trigger and gives the focus back to it by that key, and three popovers with
+    // one key were anchored to, and returned the focus to, whichever of the three buttons the page kept.
+    // Placed as the web copy's: under the button, its end edge on the button's, 8 points away.
+    let mut popover = Popover::new(format!("bind-popover-{key}"), trigger)
+        .end_aligned()
+        .gutter(space::S2)
+        // The web's popover keeps Tab inside it (its content traps the focus).
+        .trapped()
         .title(format!("Bind {}", label(field)))
         .open(mine.is_some())
         .on_close(close);
