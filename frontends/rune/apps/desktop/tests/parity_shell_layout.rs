@@ -1,6 +1,6 @@
 //! The layout of the editor root through its window with the real panels inside (E8.3.12, the Rune counterpart of
 //! `packages/web-shell/scripts/layout-e2e.mjs`): at 1440 by 900 and 1280 by 800 the cards, the header, the tabs, the tool bar and the
-//! status strip are where the design puts them and nothing overlaps; the Activity tab widens the card; Option and 1 or 2 fold and open
+//! status line are where the design puts them and nothing overlaps; the Activity tab widens the card; Option and 1 or 2 fold and open
 //! the cards from the keyboard with the focus following the toggle; the question mark opens the sheet, which keeps the focus and gives
 //! it back; a control inside a card is 24 points or more. `editor-layout-rune/tests` ask the same of the layout with made-up content
 //! and `overlays.rs` and `keys.rs` of this crate walk the keys; what is new here is the real window. The web page's differences are
@@ -85,7 +85,7 @@ fn has_text(rt: &Rt, word: &str) -> bool {
 }
 
 #[test]
-fn at_both_sizes_the_cards_the_bar_and_the_strip_are_where_the_design_puts_them_with_the_real_panels_inside()
+fn at_both_sizes_the_cards_the_bar_and_the_status_line_are_where_the_design_puts_them_with_the_real_panels_inside()
  {
     for (w, h) in SIZES {
         let rt = open((w, h));
