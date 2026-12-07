@@ -9,6 +9,9 @@ pub mod rig;
 // Only the tests of the Design side of the right card.
 #[allow(dead_code)]
 pub mod design;
+// Only the parity tests of the editor root (E8.3.12).
+#[allow(dead_code)]
+pub mod parity;
 
 /// A page with a card and a rectangle in it, and a second rectangle beside the card with a rounded corner and a border.
 pub fn fixture_nodes() -> Vec<Node> {

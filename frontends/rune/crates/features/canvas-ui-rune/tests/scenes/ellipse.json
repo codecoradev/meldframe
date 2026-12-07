@@ -1,0 +1,4 @@
+[
+  {"id": "page", "type": "frame", "x": 0, "y": 0, "w": 400, "h": 300, "fill": "#ffffff", "clip": false},
+  {"id": "e", "type": "ellipse", "parentId": "page", "x": 100, "y": 100, "w": 200, "h": 120, "fill": "#3f3f46"}
+]
