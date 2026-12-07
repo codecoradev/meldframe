@@ -106,7 +106,8 @@ export function fuzzGrid(seed) {
   return nodes;
 }
 
-/** `count` seeded grid files; seed k is `90 000 + k`, and a failing one is printed under that name. Rule G6 is not
- *  normalised away as G1 is: the core lays a fill child in a hug span out at its stored size (G6 b), the same value
- *  the export writes, so the two agree and the finding the export reports is the contract's own words. */
-export const fuzzGridFixtures = (count) => Array.from({ length: count }, (_, i) => ({ name: `fg-${String(i).padStart(3, '0')}`, desc: `seeded grid fuzz ${i}`, nodes: fuzzGrid(90000 + i), fuzz: true }));
+/** `count` seeded grid files; seed k is `90 000 + k`, and a failing one is printed under that name. Rule G1 is
+ *  applied as on a flow file (a grid file can hold a flow frame whose fill is under a hug, exactly as a flow file
+ *  can). Rule G6 is not normalised away: the core lays a fill child in a hug span out at its stored size (G6 b), the
+ *  same value the export writes, so the two agree and the finding the export reports is the contract's own words. */
+export const fuzzGridFixtures = (count) => Array.from({ length: count }, (_, i) => ({ name: `fg-${String(i).padStart(3, '0')}`, desc: `seeded grid fuzz ${i}`, nodes: normaliseG1(fuzzGrid(90000 + i)), fuzz: true }));
