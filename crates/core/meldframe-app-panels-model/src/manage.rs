@@ -4,7 +4,7 @@
 //! the front end draws this and sends `Action::Manage`. The words are the front end's:
 //! this holds codes, names and counts.
 
-use crate::event::VariableEntity;
+use crate::variables::VariableEntity;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 

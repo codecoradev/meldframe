@@ -2,8 +2,8 @@
 //! open, and the result of the last import. The rules that fill them are in `meldframe-app`, the export in the `export`
 //! feature and the import in the `variables-import` feature; a front end draws them and sends the actions.
 
-use crate::event::VariableEntity;
-use crate::export::ExportFinding;
+use crate::variables::VariableEntity;
+use meldframe_app_export_model::export::ExportFinding;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 

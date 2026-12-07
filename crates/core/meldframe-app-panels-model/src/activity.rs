@@ -2,8 +2,8 @@
 //! back. The rules are in `meldframe-activity` (the reducer and `Feed::view`) and `meldframe-app` (what feeds them);
 //! this file only converts what `Feed::view` gives into serialisable data, and decides nothing.
 
-use crate::action::Frame;
 use crate::actor::ActorView;
+use crate::frame::Frame;
 use meldframe_activity as act;
 use meldframe_activity::{Feed, Fetch, InEffect, Page, ViewRing, ViewRow};
 use meldframe_protocol::Node;

@@ -1188,12 +1188,27 @@ dependencies = [
  "meldframe-activity",
  "meldframe-app-access-model",
  "meldframe-app-export-model",
+ "meldframe-app-panels-model",
  "meldframe-camera",
  "meldframe-check",
  "meldframe-protocol",
  "meldframe-revert",
  "serde",
  "serde_json",
+ "ts-rs",
+]
+
+[[package]]
+name = "meldframe-app-panels-model"
+version = "0.0.0"
+dependencies = [
+ "meldframe-activity",
+ "meldframe-app-access-model",
+ "meldframe-app-export-model",
+ "meldframe-check",
+ "meldframe-protocol",
+ "meldframe-revert",
+ "serde",
  "ts-rs",
 ]
 

@@ -1,6 +1,6 @@
 //! The frames the server sends: heartbeat, resync, batch and touch, acks, refusals and live events.
 
-use crate::action::Frame;
+use crate::Frame;
 use crate::app::App;
 use crate::document::level::Level;
 use crate::document::touched::{render_set, touched};

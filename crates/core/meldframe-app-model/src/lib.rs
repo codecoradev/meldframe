@@ -7,25 +7,18 @@
 //! and the one real rule set, the transitions of the image picker's list (`AssetsState`: which answer is taken, what a
 //! page has to look like, the cap on the list). The rules of the other screens are in `meldframe-app`.
 
-pub mod access;
 pub mod action;
 mod action_new;
-pub mod activity;
-pub mod actor;
 pub mod assets;
 pub use meldframe_camera as camera;
-pub mod checkpoint;
 mod classify;
-pub mod confirm;
 pub mod effect;
 pub mod event;
-pub mod frame;
 pub mod gesture;
 pub mod key;
 pub mod layers;
 pub mod layout;
 pub mod limits;
-pub mod manage;
 pub mod overlay;
 pub mod pointer;
 pub mod preset;
@@ -33,36 +26,24 @@ pub mod property;
 pub mod state;
 pub mod text_edit;
 pub mod text_field;
-pub mod variables;
-pub mod variables_io;
-pub mod wire;
 
 pub use meldframe_app_export_model::{export, raster};
+pub use meldframe_app_panels_model as panels;
+pub use meldframe_app_panels_model::{
+    access::*, activity::*, actor::*, checkpoint::*, confirm::*, frame::Frame, manage::*,
+    variables::*, variables_io::*, wire::*,
+};
 
-pub use access::{AccessState, AgentsState, ApprovalRow, ApprovalsState, GrantRow};
-pub use action::{Action, CreateKind, Frame, FramePreset, Property};
-pub use activity::{
-    ActivityLane, ActivityRun, ActivityState, BatchHeader, BatchPage, BatchRef, BatchRow,
-    BatchStatus, BatchSummary, LaneKind, LaneState, ReviewState, TouchRing,
-};
-pub use actor::{ActorTone, ActorView};
+pub use action::{Action, CreateKind, FramePreset, Property};
 pub use assets::{ASSET_LIST_MAX, ASSET_PAGE, ASSET_PAGE_MAX, AssetInfo, AssetPage, AssetsState};
-pub use checkpoint::{
-    Checkpoint, CheckpointKind, CheckpointRequest, CheckpointRow, CheckpointsStatus,
-};
-pub use confirm::{ActivityOp, Confirm, RightTab};
 pub use effect::{Effect, OutOp};
-pub use event::{Event, RevertSkip, RevertSkipReason, VariableEntity};
+pub use event::{Event, RevertSkip, RevertSkipReason};
 pub use export::{ExportDialog, ExportFinding, ExportFormat, ExportState, ExportTarget};
 pub use gesture::{GestureOp, Handle, Point};
 pub use key::{KeyFocus, KeyInput, Modifiers};
 pub use layers::LayerRow;
 pub use layout::{Axis, Direction, LayoutNote, Side, Sides};
 pub use limits::AppLimits;
-pub use manage::{
-    MODE_NAME_MAX, ManageDrafts, ManageLimits, ManageOp, ManageState, ManageTarget, NameCheck,
-    NameDraft, NameError, NameWarning, Removal, RenameField,
-};
 pub use meldframe_app_access_model::{ops::*, vocab::*};
 pub use meldframe_camera::{Camera, CameraOp, Viewport, Wheel, WheelUnit, ZoomCommand};
 pub use overlay::{Overlay, OverlayOp};
@@ -79,12 +60,3 @@ pub use state::{
 };
 pub use text_edit::{TextEdit, TextEditOp};
 pub use text_field::{ShadowPart, TextField, TypedText};
-pub use variables::{
-    BindField, BindOption, CollectionRow, ModeValue, Picker, PickerRow, TypeHeading, VariableRow,
-    VariableValue, VariablesPanel,
-};
-pub use variables_io::{
-    IMPORT_MAX_VARIABLES, ImportAt, ImportEntry, ImportEntryKind, ImportReport, ImportStatus,
-    VariablesExportDialog, VariablesImportResult, VariablesIo,
-};
-pub use wire::{MAX_SAFE_INT, Wire};
