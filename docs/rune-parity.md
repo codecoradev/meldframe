@@ -161,7 +161,7 @@ Outside the count of E8.3.12; listed so that none is dropped without a line. Eac
 
 | | covered | partly | not covered | n/a (proposed) |
 |---|---|---|---|---|
-| Desktop | 2 | 27 | 4 | 3 |
+| Desktop | 3 | 26 | 4 | 3 |
 | Web | 0 | 5 | 28 | 3 |
 
 n/a accepted by the owner: 0. No dagger row is `n/a (proposed)`.

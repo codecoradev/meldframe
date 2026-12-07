@@ -10,7 +10,7 @@ use crate::words::{BORDER_POSITIONS, round2};
 use meldframe_app_model::{Action, Property, TextField, TypedText};
 use meldframe_ui_rune::bound::space;
 use meldframe_ui_rune::controls::IconButton;
-use rune::{El, Tx, row};
+use rune::{El, Tx, el, row};
 
 pub(crate) fn border<S: 'static>(ctx: &Ctx<S>) -> El {
     let p = ctx.p;
@@ -60,14 +60,21 @@ pub(crate) fn border<S: 'static>(ctx: &Ctx<S>) -> El {
                 .w_full()
                 .gap(space::S2)
                 .items_center()
-                .child(segmented(
-                    ctx,
-                    "border-position",
-                    "Border position",
-                    &options,
-                    at,
-                    ctx.choose(at, |i| Property::BorderPosition(BORDER_POSITIONS[i].0)),
-                ))
+                // The group is as wide as its parent (`w_full`), so it goes in a box that takes what the button leaves; set beside the
+                // button directly it would take the whole row and push the button out of the card, which clips it.
+                .child(
+                    el().key("border-position-box")
+                        .grow(1.0)
+                        .min_w(0.0)
+                        .child(segmented(
+                            ctx,
+                            "border-position",
+                            "Border position",
+                            &options,
+                            at,
+                            ctx.choose(at, |i| Property::BorderPosition(BORDER_POSITIONS[i].0)),
+                        )),
+                )
                 .child(remove),
         );
     }
