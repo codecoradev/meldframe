@@ -2,6 +2,7 @@
 
 use crate::decoration::{Border, Gradient, ImageFill, Shadow};
 use crate::enums::{Align, Justify, LayoutMode, NodeKind, ShaderPreset, SizeMode, TextAlign};
+use crate::grid::{Cell, Track};
 use crate::variables::Bind;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -154,6 +155,20 @@ pub struct Node {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub image: Option<ImageFill>,
+    /// The columns of a grid frame, in order. Empty = one fill column. A frame that is not a grid keeps them and ignores
+    /// them. A patch replaces the whole list. At most 24.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[ts(as = "Option<Vec<Track>>", optional)]
+    pub columns: Vec<Track>,
+    /// The rows of a grid frame, in order. Rows past the list are hug. As `columns`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[ts(as = "Option<Vec<Track>>", optional)]
+    pub rows: Vec<Track>,
+    /// The place of a child of a grid frame. Absent = auto-placed, one cell. A node whose parent is not a grid keeps it
+    /// and ignores it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub cell: Option<Cell>,
 }
 
 /// The padding of a node on each side, in world units.

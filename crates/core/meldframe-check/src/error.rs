@@ -41,6 +41,10 @@ pub enum ApplyError {
     ImageOnText,
     /// A gradient that cannot be painted: the text says what is wrong with it.
     InvalidGradient(&'static str),
+    /// A grid that cannot be laid out or is not available: the text says what is wrong (a track without the size its
+    /// kind needs, a size on a hug track, a cell with only one of `col` and `row`, or `layout: grid` before the export
+    /// can write it).
+    InvalidGrid(&'static str),
     /// A gradient on a text node (text is painted with its `fill` colour).
     GradientOnText,
     /// A `pos` from a client has bad characters or a bad shape.
@@ -80,6 +84,7 @@ impl ApplyError {
             ApplyError::ImageOnText => "E_IMAGE_ON_TEXT",
             ApplyError::InvalidGradient(_) => "E_INVALID_GRADIENT",
             ApplyError::GradientOnText => "E_GRADIENT_ON_TEXT",
+            ApplyError::InvalidGrid(_) => "E_INVALID_GRID",
             ApplyError::Variable(e) => e.code(),
         }
     }
@@ -126,6 +131,7 @@ impl fmt::Display for ApplyError {
                 )
             }
             ApplyError::InvalidGradient(why) => write!(f, "invalid gradient: {why}"),
+            ApplyError::InvalidGrid(why) => write!(f, "invalid grid: {why}"),
             ApplyError::GradientOnText => {
                 write!(
                     f,

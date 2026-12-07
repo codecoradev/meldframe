@@ -1,0 +1,63 @@
+---
+status: accepted
+---
+# Grid layout is a fourth layout value with additive fields: whole-list tracks on a frame, a cell on a child, auto-placement left to CSS
+
+Accepted by owner decision on 6 Dec 2026 (decision 56 in `docs/decisions.md`; the work is epic E3.6 in `docs/epics.md`). The date of the decision is the date of this record. The owner approved `docs/grid-layout.md` and all eight recommendations of its section 15 as written. This record is slice 0 of that plan (section 11.3): it fixes the model and the rules that are hard to reverse, so the slices that build can be reviewed against it. Nothing in the model, the layout core, the canvas, the export or the tools changes with this file.
+
+## Context
+
+Meldframe has two flows (row and column) and the free frame. `LayoutMode` is `none`, `row` or `column`; a node has no list of columns or rows and no place for a child in a cell; the layout core and the export treat every layout that is not a row as a column (`docs/grid-layout.md` section 2 lists each place); and `docs/fidelity-contract.md` section 4.3 listed CSS grid as unsupported until a core implementation and oracle fixtures exist. Decision 40, item 1 kept grid out of W1 and asked for its own epic box and "a model round like ADR-0013". `docs/grid-layout.md` is that plan: it was written from the code and from CSS grid behaviour measured in Chromium 153 (its section 14 says what was and was not checked), and it is the reference for the algorithm, the export forms, the oracle and the panel. This ADR records only the decisions of it that are costly to change.
+
+## Decision
+
+1. **A grid is a frame with `layout: "grid"`.** `LayoutMode` gains a fourth value. The owner approved the subset of `docs/grid-layout.md` section 3: explicit columns and rows as lists of tracks, fixed, fill and hug tracks, one gap for both axes, a cell and spans for a child, auto-placement row by row, rows past the explicit ones as hug rows, `align` and `justify` as the place of a child in its cell, margins and absolute children as in a flow. Named areas, `subgrid`, `masonry`, `dense` and column auto-flow, a cell with only a column or only a row, `minmax` other than `minmax(0, <w>fr)`, `fit-content()`, `%` and `repeat(auto-fill)` tracks, and free space between tracks stay out. A child that spans two or more hug tracks is in the model and outside the promise.
+2. **The fields are additive** (the rule of ADR-0013), each with a default that reproduces today's behaviour:
+
+   | Where | Field | Shape | Default |
+   |---|---|---|---|
+   | frame | `layout` | gains `grid` | `none` |
+   | frame | `columns` | list of Tracks | `[]` (a grid with no columns has one fill column) |
+   | frame | `rows` | list of Tracks | `[]` (rows past the list are hug) |
+   | any node | `cell` | optional `{col?, row?, colSpan, rowSpan}` | absent: auto-placed, 1 by 1 |
+
+   A **Track** is `{kind, size?}` with `kind` one of `fixed` (`size` in px, required), `fill` (`size` is the share, optional, default 1, from 1 to 100) or `hug` (no `size`; a size on a hug track is refused). A **Cell** has `col` and `row` together or not at all, counted from 1; `colSpan` and `rowSpan` default to 1. `cell` is three-state in a patch (absent keeps, `null` removes, an object sets), as `image` and `gradient` are. A frame that is not a grid keeps `columns`, `rows` and `cell` if they were set and ignores them, so switching a frame from grid to a flow and back, and undo of either, lose nothing.
+3. **`SCHEMA_VERSION` stays 1 and no Postgres migration is needed.** A node with none of the new fields serialises as it does today (`columns` and `rows` are skipped when empty, `cell` when absent, the pattern of `padT` and `gradient`), so a stored file and a stored op from before load unchanged.
+4. **The compatibility point that is not purely additive, stated plainly.** `layout` gains a value of a closed enum, and `Node` and `NodePatch` are `deny_unknown_fields`. So an older server or wasm build **refuses** a node that has `columns` or `layout: "grid"`, and a build rolled back to before the first slice cannot read the stored files and the log that used the new fields. This is true of every field since ADR-0013, whose sentence "an old client reading a new file only loses what it never drew" does not describe the Rust types, and it matters only when a build is replaced by an older one after a file has used grid. The web client, the wasm bridge and the server therefore ship together. The owner chose not to bump `SCHEMA_VERSION` for the new enum value, as for the fields.
+5. **Tracks are written as whole lists.** There is no new `Command` variant (ADR-0001): a grid is edited with `UpdateNode`, so the canvas, the Properties panel, the agent tools and undo share one path. `columns` and `rows` are plain fields in `patch_fields!` and a patch replaces the whole list, as `shadows` does; the inverse holds the old list. The cost, accepted: two actors who edit the tracks of one frame at once are two writes of one field, the later list replaces the earlier, and per-actor undo drops the whole list when another actor also wrote it (`remote.rs`). `ifSeq` guards a write of `columns` through the frame and a write of `cell` through the child.
+6. **One `gap` first.** A grid uses the frame's `gap` for both axes. `colGap` and `rowGap` (absent follows `gap`, three states in a patch, as `padT`) are a later slice with its own decision.
+7. **A person sets a cell in the panel.** The canvas drop inside a grid is a reorder by cell order and a child with an explicit `cell` keeps it. Dragging a child into a cell and drawing track lines need the track rectangles from the core, which is a later slice with its own API.
+8. **CSS places the auto children.** The export writes `grid-column` and `grid-row` only for an explicit cell (and `span n` for an auto child with a span), so the HTML stays editable. The core's placement cursor must equal the browser's: the oracle's grid fuzz checks it, and if it finds a case where they differ, the export may write explicit lines for that case without changing the model.
+9. **Names.** The glossary terms are **Grid**, **Track** and **Cell**; the field names are `columns`, `rows`, `cell`, `colSpan` and `rowSpan`; the one new error code is `E_INVALID_GRID`.
+10. **Limits**, in `Limits` (`meldframe-check`): at most 24 tracks for columns and for rows each (`E_TOO_MANY_ENTRIES`); a fixed size from 0 to `max_size`; a fill share from 1 to 100; a cell column or row number and a span from 1 to 256 (each outside range is `E_OUT_OF_RANGE`, a number that is not finite `E_NOT_FINITE`). `E_INVALID_GRID` is for the structural errors only: a fixed track with no size, a size on a hug track, a `cell` with only one of `col` and `row`. Not refused at write, because it depends on another node or can change later: a `cell` on a child of a frame that is not a grid, a cell past the last column, two children in one cell; the core copes with each and the findings report them. The numbers are proposals the owner approved, not measurements.
+11. **The slice that adds the model refuses `layout: grid`** (`E_INVALID_GRID`, "grid layout is not available yet") until the export slice removes the line, so a window in which the model accepts a grid that the core would lay out as a column never exists on `develop`. Until the core and the export lay it out, the new coverage rows are marked "not laid out yet".
+12. **Fidelity.** The core stays the source of truth for geometry (ADR-0003). The grid rows of `docs/fidelity-contract.md` section 4.1 and rule G6 (a fill track of a frame that hugs on that axis is laid out as hug; a child that is `fill` over a span that holds a hug track is fixed) are written there as proposed in this slice, and a row becomes supported only with a fixture, a grid fuzz and a sensitivity check that pass (contract section 10, item 4; slice 4). G3 gains the grid regimes: fixed tracks wider than the frame and fill tracks at 0 are specified, a child smaller than its padding in a zero track and a span over two or more hug tracks are not.
+
+The layout algorithm, its determinism, the export declarations and Tailwind classes, the findings, the app layer and panel work, the tool text and the importer rows are in `docs/grid-layout.md` sections 5 to 13 and are not repeated here.
+
+## Options considered
+
+- **A `Command` for each track change** (add, set, remove a track). Rejected for v1: a new variant goes through history, sync and revert, and per-track merging is not needed until two actors edit one grid's tracks often. It can be added later without changing the stored fields.
+- **`columns` as one string (`"120px 1fr max-content"`).** Rejected: a second grammar to parse and validate in the core, and no field-level error for a bad track.
+- **Bump `SCHEMA_VERSION` to 2 for the new enum value.** Rejected: a bump needs a migration of every file and client at once, and the refusal by an older build is the same with or without it (point 4).
+- **Named areas for placement.** Rejected: a second way to say placement, with names to keep in step with the tracks; the numbers of `cell` say the same.
+- **Writing explicit lines for every child in the export.** Rejected as the default: the HTML would no longer be what a developer would write. Kept as the fallback of point 8.
+- **Grid after the importer.** Sound, and the importer's report of refused `grid-*` properties would be evidence of need, but the owner chose to start now beside the importer (decision 56).
+
+## Consequences
+
+- **Order.** Gatehouse (decisions 36 and 53) keeps its priority. Grid starts now, in step with the HTML importer (E4.4, decision 41); the importer's layout mapping maps grid at once if grid slice 4 has landed, and otherwise keeps its refusal of `display: grid` (`docs/import-html.md` section 3.4) until the rows of `docs/grid-layout.md` section 13 replace it. Grid slice 4 and E4.4 slice 8 both add oracle fixtures and contract text, so they are not open together.
+- **Files that several epics edit.** Grid slices 1, 4 and 5 edit files that importer slices 7 and 8 edit (`docs/mcp-tools.json`, `docs/error-codes.md`, `skills/meldframe/SKILL.md`, `tools/fidelity-oracle`, `docs/fidelity-contract.md`, `meldframe-mcp-defs`); the pull requests that touch them rebase in turn.
+- **Fixture names are provisional.** The plan calls the oracle fixtures `f24` to `f29`; ADR-0025 (proposed) names its visibility fixture `f24-visibility`. Slice 4 takes the next free numbers and `FLOORS.fixtures` in `gate.mjs` rises with them.
+- **`meldframe-app-model` is above 2,500 lines**, the point at which D1 calls a crate a candidate for a planned split; the app layer slice splits it first or at the same time.
+- **The grid rows of the contract are not supported by this record.** They stay "planned (model)" until slice 4. Nothing here promises that a grid exports faithfully; the oracle decides.
+- **Tool text and skill** gain one sentence for flows and grid together (slice 5), per `AGENTS.md` ("Skill for agents"), and `docs/error-codes.md` gains `E_INVALID_GRID` with the slice that adds the code.
+- **What is unmeasured.** The limits above, the speed of a 5,000 child grid against NFR-1, the cost of the grid fuzz in CI, Firefox and Safari, and whether real pages in the owner's test set use grid are not measured (`docs/grid-layout.md` section 14).
+
+## Plan
+
+The slices are those of `docs/grid-layout.md` section 11.3, tracked in `docs/epics.md` (E3.6) and issue #271: 0 this record, decision 56, the contract rows as proposed, the epic status and the glossary terms; 1 the model, the checks, undo, the generated types, the coverage rows marked not laid out yet and the guard; 2a and 2b the layout core (cells, fixed and fill tracks, then hug tracks, spans over hug tracks, G6 and its findings, the shuffle test and the 5,000 child timing); 3 the export, which removes the guard; 4 the oracle fixtures, the grid fuzz, the sensitivity checks and the contract rows set to supported; 5 the agent surface; 6 the app layer (split `meldframe-app-model` first); 7 the panel; 8 the importer rows; 9 later, each its own decision (`colGap` and `rowGap`, track rectangles from the core, `repeat()` in the panel). Each slice is one logical change with its failing test first; the sizes of the plan are estimates, and no numeric limit applies (decision 55).
+
+## Built
+
+- Slice 0 (this record, decision 56, the proposed rows and rule G6 of `docs/fidelity-contract.md`, the glossary terms Grid, Track and Cell, the E3.6 status in `docs/epics.md` and the roadmap): docs only, no code, no test. The gate for it is the repository's doc and size checks, run before the pull request.

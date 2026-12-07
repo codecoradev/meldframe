@@ -72,6 +72,9 @@ pub(super) fn blank(kind: NodeKind) -> Node {
         opacity: Bind::Lit(1.0),
         gradient: None,
         image: None,
+        columns: Vec::new(),
+        rows: Vec::new(),
+        cell: None,
     }
 }
 

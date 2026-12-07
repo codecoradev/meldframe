@@ -9,8 +9,8 @@ mod support;
 use export::{ExportOptions, Format};
 use meldframe_layout::StubMeasurer;
 use meldframe_protocol::{
-    Align, Gradient, GradientStop, ImageFill, Justify, LayoutMode, Node, NodeKind, ShaderPreset,
-    SizeMode, TextAlign, Variables,
+    Align, Cell, Gradient, GradientStop, ImageFill, Justify, LayoutMode, Node, NodeKind,
+    ShaderPreset, SizeMode, TextAlign, Track, TrackKind, Variables,
 };
 use meldframe_render::coverage::{NODE_FIELDS, Support};
 use serde_json::{Value, json};
@@ -89,6 +89,31 @@ fn change(field: &str, i: usize, n: &mut Node) {
             n.image = Some(ImageFill {
                 asset_id: "a".repeat(64),
                 fit: Default::default(),
+            })
+        }
+        "columns" | "rows" => {
+            let tracks = vec![
+                Track {
+                    kind: TrackKind::Fixed,
+                    size: Some(10.0),
+                },
+                Track {
+                    kind: TrackKind::Hug,
+                    size: None,
+                },
+            ];
+            if field == "columns" {
+                n.columns = tracks;
+            } else {
+                n.rows = tracks;
+            }
+        }
+        "cell" => {
+            n.cell = Some(Cell {
+                col: Some(2),
+                row: Some(1),
+                col_span: 2,
+                row_span: 1,
             })
         }
         other => panic!("no change is defined for the node field `{other}`: add one to this test"),
@@ -282,11 +307,13 @@ fn a_field_that_one_consumer_renders_and_the_other_does_not_says_so_with_a_reaso
 #[test]
 fn every_field_the_export_marks_unsupported_is_named_in_a_report_or_has_a_reason_a_person_can_read()
 {
-    // The one field the export leaves out whole is the shader preset; a shader is reported as approximated.
+    // The one field the export leaves out whole is the shader preset; a shader is reported as approximated. The three
+    // fields of the grid model are not laid out yet (`NOT_LAID_OUT`); slice 3 of `docs/grid-layout.md`, which writes the
+    // grid and removes the guard that refuses `layout: grid`, takes them off this list.
     let unsupported: Vec<&str> = NODE_FIELDS
         .iter()
         .filter(|f| matches!(f.export, Support::Unsupported(_)))
         .map(|f| f.field)
         .collect();
-    assert_eq!(unsupported, ["shader"]);
+    assert_eq!(unsupported, ["shader", "columns", "rows", "cell"]);
 }

@@ -26,6 +26,12 @@ pub struct Limits {
     pub max_shadows: usize,
     /// Most stops in one gradient.
     pub max_gradient_stops: usize,
+    /// Most tracks in the `columns` of a grid frame, and in its `rows`, each.
+    pub max_grid_tracks: usize,
+    /// Largest share of a fill track (the smallest is 1).
+    pub max_grid_share: f64,
+    /// Largest column or row number of a cell, and largest span (the smallest is 1).
+    pub max_grid_cell: u32,
     /// Most collections in a file.
     pub max_collections: usize,
     /// Most modes in one collection.
@@ -47,6 +53,9 @@ impl Default for Limits {
             max_pos: 64,
             max_shadows: 4,
             max_gradient_stops: 8,
+            max_grid_tracks: 24,
+            max_grid_share: 100.0,
+            max_grid_cell: 256,
             max_collections: 32,
             max_modes: 16,
             max_variables: 5_000,
