@@ -22,8 +22,8 @@ mod tree;
 pub use contract::{TEXT_OUTSIDE_CONTRACT_MESSAGE, text_outside_contract};
 pub use findings::{LayoutFinding, layout_findings};
 pub use measure::{MAX_MEASURE, StubMeasurer, TextMeasurer, is_size};
-pub use pass::{compute_rects, compute_rects_indexed};
+pub use pass::{compute_rects, compute_rects_indexed, grid_spots};
 pub use rect::Rect;
-pub use tree::is_layout_frame;
+pub use tree::{is_grid_frame, is_layout_frame};
 
 use pass::Layout;
