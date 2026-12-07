@@ -9,8 +9,11 @@
 //!   than its content box.
 //! - `zero_fill` (G3): a `fill` that resolves to less than 1 px.
 //! - `smaller_than_padding` (G3): a layout frame smaller than its own padding.
-//! - For a grid frame (`grid_findings.rs`): `overflow` and `zero_fill` as above, read from its tracks, and
-//!   `grid_cell_outside`, a cell that reaches past the last column.
+//! - For a grid frame (`grid_findings.rs`): `overflow` and `zero_fill` as above, read from its tracks;
+//!   `grid_cell_outside`, a cell that reaches past the last column; `fill_track_under_hug` (G6 a), a fill track of a frame
+//!   that hugs that axis, which is sized as hug; `fill_under_hug` as above for a fill child whose span holds a hug track
+//!   (G6 b), which keeps its own size; and `span_over_hug`, a child that spans two or more hug tracks, whose growth is
+//!   outside the contract (G3).
 //!
 //! A frame whose children include hug text, directly or through hugging layout frames, is left out of the size rules:
 //! the text measurer of the caller may not be the browser's, so the fit of such a frame cannot be told here.
@@ -24,7 +27,8 @@ use std::collections::HashMap;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LayoutFinding {
     pub id: String,
-    /// `fill_under_hug`, `overflow`, `zero_fill`, `smaller_than_padding` or `grid_cell_outside`.
+    /// `fill_under_hug`, `overflow`, `zero_fill`, `smaller_than_padding`, `grid_cell_outside`, `fill_track_under_hug` or
+    /// `span_over_hug`.
     pub code: &'static str,
     pub message: String,
 }
@@ -52,7 +56,8 @@ pub fn layout_findings(nodes: &[Node], measurer: &dyn TextMeasurer) -> Vec<Layou
             continue;
         };
         let parent = &nodes[pi];
-        // A grid frame gives no child a share of what it hugs: slice 2b writes its fill rules.
+        // A grid frame has no share of what it hugs to give a child: the fill rules of its children are about their spans
+        // (G6 b, `grid_findings.rs`).
         if parent.kind != NodeKind::Frame || n.absolute || parent.layout == LayoutMode::Grid {
             continue;
         }
@@ -92,6 +97,7 @@ pub fn layout_findings(nodes: &[Node], measurer: &dyn TextMeasurer) -> Vec<Layou
         let grid = n.layout == LayoutMode::Grid;
         if grid {
             grid_findings::cell_findings(&layout, n, &mut out);
+            grid_findings::hug_findings(&layout, i, &mut out);
         }
         if has_hug_text(&layout, nodes, &kids) {
             continue;

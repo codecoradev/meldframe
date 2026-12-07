@@ -5,6 +5,7 @@ mod boot;
 mod capture_cfg;
 mod dev;
 mod routes;
+mod web;
 
 use meldframe_identity_wire::{Config as SignIn, trusted_proxies_from_env};
 use meldframe_server::{Backing, Server, Settings, TOUCH_WINDOW_MS};
@@ -36,6 +37,7 @@ fn main() {
             sign_in,
             dev,
             trusted,
+            web: std::env::var_os(web::VAR),
         };
         boot::plan(listen, env).unwrap_or_else(|e| fail(&e))
     });

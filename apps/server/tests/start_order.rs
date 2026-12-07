@@ -3,7 +3,10 @@
 //! the database would fail on the connection, with other words than the refusal this test looks for; each case below
 //! has a control that does reach the connection and says so.
 
+mod web_build;
+
 use std::process::{Command, Output, Stdio};
+use web_build::Build;
 
 /// A database that is not there: nothing listens on port 1.
 const NO_DATABASE: &str = "postgres://nobody:nothing@127.0.0.1:1/none";
@@ -69,5 +72,57 @@ fn an_address_that_does_not_parse_is_refused_before_the_database() {
     assert!(
         err.to_lowercase().contains("invalid socket address"),
         "{err}"
+    );
+}
+
+const WEB_DIR: &str = "MELDFRAME_WEB_DIR";
+
+/// A refusal of the editor's directory names the variable and comes before the database.
+fn web_refused(value: &str) {
+    let out = run(&[
+        ("MELDFRAME_LISTEN", "127.0.0.1:0"),
+        TOKENS,
+        (WEB_DIR, value),
+    ]);
+    assert_eq!(out.status.code(), Some(1), "{value:?}");
+    let err = stderr(&out);
+    assert!(err.contains(WEB_DIR), "{value:?}: {err}");
+    assert!(
+        !err.to_lowercase().contains("connect"),
+        "{value:?} reached the database: {err}"
+    );
+    assert!(!String::from_utf8_lossy(&out.stdout).contains("listening on"));
+}
+
+#[test]
+fn an_editor_directory_that_cannot_be_served_is_refused_before_the_database() {
+    let build = Build::new();
+    let empty = Build::empty();
+    let a_file = build.dist.join("index.html");
+    web_refused("/nowhere/at/all/dist");
+    web_refused(a_file.to_str().unwrap());
+    // A directory with no index.html is not a build.
+    web_refused(empty.dir());
+    // Relative to the working directory of whoever started the server: refused.
+    web_refused("dist");
+    // Set and empty is a mistake to show, not a server with no pages.
+    web_refused("");
+    web_refused("   ");
+}
+
+#[test]
+fn the_control_with_a_good_editor_directory_reaches_the_database_and_fails_there() {
+    let build = Build::new();
+    let out = run(&[
+        ("MELDFRAME_LISTEN", "127.0.0.1:0"),
+        TOKENS,
+        (WEB_DIR, build.dir()),
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    let err = stderr(&out);
+    assert!(!err.contains(WEB_DIR), "{err}");
+    assert!(
+        err.to_lowercase().contains("connect"),
+        "the control did not fail on the connection: {err}"
     );
 }
