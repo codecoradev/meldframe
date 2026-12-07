@@ -34,9 +34,20 @@ impl Layout<'_> {
                 let wrap = if n.sw == SizeMode::Hug { None } else { Some(w) };
                 h = self.measurer.measure(n, wrap).1;
             }
-        } else if is_layout_frame(n) && n.layout != LayoutMode::Grid {
-            // A grid frame that hugs keeps its stored size until slice 2b sizes it from its tracks; `hug_width` and
-            // `hug_height` read a row or a column and are never asked about a grid.
+        } else if is_layout_frame(n) && n.layout == LayoutMode::Grid {
+            // A grid frame that hugs an axis is as large as its tracks there, the gaps and the padding; `hug_width` and
+            // `hug_height` read a row or a column and are never asked about a grid. The axes that do not hug are passed as
+            // they are, because the fill tracks and the wrapped texts of the plan depend on them.
+            if n.sw == SizeMode::Hug || n.sh == SizeMode::Hug {
+                let total = self.grid_plan(i, w, h).total;
+                if n.sw == SizeMode::Hug {
+                    w = total.0;
+                }
+                if n.sh == SizeMode::Hug {
+                    h = total.1;
+                }
+            }
+        } else if is_layout_frame(n) {
             if n.sw == SizeMode::Hug {
                 w = self.hug_width(i);
             }

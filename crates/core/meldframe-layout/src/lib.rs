@@ -9,6 +9,7 @@ mod fill;
 mod findings;
 mod grid;
 mod grid_findings;
+mod grid_hug;
 mod grid_place;
 mod grid_tracks;
 mod measure;
