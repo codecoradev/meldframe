@@ -4,11 +4,12 @@
 import { gzipSync } from 'node:zlib';
 
 /**
- * The budget of the box: 5.0 MB of gzip, with the app layer linked. It is read as 5,000,000 bytes (the decimal megabyte of
- * network speeds and download sizes), the stricter of the two readings: 5 MiB would be 5,242,880 bytes, 4.9% more. The number is
- * the epic's; a pull request cannot move it (a changed budget fails the check on its own).
+ * The budget of the box: 5.5 MB of gzip, with the app layer linked. It is read as 5,500,000 bytes (the decimal megabyte of
+ * network speeds and download sizes). The epic's own number was 5.0 MB (5,000,000 bytes); the owner raised it to 5,500,000 on
+ * 7 Dec 2026 (decision 57 in docs/decisions.md), because `develop` had grown past 5.0 MB with the grid model and the grid,
+ * access and panel slices still to come. A pull request cannot move it (a changed budget fails the check on its own).
  */
-export const BUDGET_BYTES = 5_000_000;
+export const BUDGET_BYTES = 5_500_000;
 /** The growth a pull request may add to the baseline of its base without saying why, in percent. */
 export const GROWTH_LIMIT_PERCENT = 5;
 /** The shortest text that counts as a reason on a `Size growth:` line. */
@@ -84,10 +85,10 @@ export function judge({ measured, base, head, reason }) {
     notes.push(`measured ${measured} bytes gzip; budget ${budget} bytes`);
 
     if (base && head && head.budgetBytes !== base.budgetBytes) {
-        failures.push(`the budget in the pull request (${head.budgetBytes}) is not the budget of the base (${base.budgetBytes}): the budget changed, and the base's one is used. The budget is the number of E8.4.4 in docs/epics.md, and moving it is the owner's decision, which a Size growth line does not make.`);
+        failures.push(`the budget in the pull request (${head.budgetBytes}) is not the budget of the base (${base.budgetBytes}): the budget changed, and the base's one is used. The budget is the number of E8.4.4 in docs/epics.md (5.5 MB since decision 57), and moving it is the owner's decision, which a Size growth line does not make.`);
     }
     if (measured > budget) {
-        failures.push(`the wasm is ${measured} bytes gzip, over the budget of ${budget} (5.0 MB read as 5,000,000 bytes). The budget has no escape: a reason cannot excuse it.`);
+        failures.push(`the wasm is ${measured} bytes gzip, over the budget of ${budget}. The budget has no escape: a reason cannot excuse it.`);
     }
 
     let growthPercent = null;
