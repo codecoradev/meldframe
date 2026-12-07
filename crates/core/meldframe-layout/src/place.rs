@@ -41,6 +41,12 @@ impl Layout<'_> {
             }
             return;
         }
+        if n.layout == LayoutMode::Grid {
+            // A grid places its flow children in cells (`grid_place.rs`), never along one axis.
+            boxes.extend(self.grid_boxes(i, r));
+            self.place_in_order(&all, boxes);
+            return;
+        }
         let kids = self.flow_children(&n.id);
         let row = n.layout == LayoutMode::Row;
         let pad = n.pad();
@@ -148,9 +154,14 @@ impl Layout<'_> {
             boxes.push((c, rect));
             pos += ms + if row { cw } else { ch } + me + n.gap + shift.extra_gap;
         }
-        // Drawing order is sibling order, whichever way a child got its box. Without an absolute child the boxes are
-        // already in that order, so the common case sorts nothing.
-        if all.iter().any(|&c| nodes[c].absolute) {
+        self.place_in_order(&all, boxes);
+    }
+
+    /// Place the children of a layout frame at their `boxes`, in sibling order (`all`), the drawing order, whichever way
+    /// a child got its box. Without an absolute child the boxes are already in that order, so the common case sorts
+    /// nothing.
+    fn place_in_order(&mut self, all: &[usize], mut boxes: Vec<(usize, Rect)>) {
+        if all.iter().any(|&c| self.nodes[c].absolute) {
             let order: std::collections::HashMap<usize, usize> =
                 all.iter().enumerate().map(|(k, &c)| (c, k)).collect();
             boxes.sort_by_key(|(c, _)| order[c]);

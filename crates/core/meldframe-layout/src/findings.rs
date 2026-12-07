@@ -1,5 +1,6 @@
-//! Layout findings: the validator rules of the fidelity contract (G1 to G3). They report, they never change the
-//! layout: the core lays a node out the same way with or without a finding on it.
+//! Layout findings: the validator rules of the fidelity contract (G1 to G3), which report and never change the layout.
+//!
+//! The core lays a node out the same way with or without a finding on it.
 //!
 //! - `fill_under_hug` (G1): `fill` on an axis where the parent hugs, or where the parent has no layout. The export
 //!   treats it as fixed. The canvas keeps the node's own size in a frame without layout, and sizes it from what a hug
@@ -8,12 +9,14 @@
 //!   than its content box.
 //! - `zero_fill` (G3): a `fill` that resolves to less than 1 px.
 //! - `smaller_than_padding` (G3): a layout frame smaller than its own padding.
+//! - For a grid frame (`grid_findings.rs`): `overflow` and `zero_fill` as above, read from its tracks, and
+//!   `grid_cell_outside`, a cell that reaches past the last column.
 //!
 //! A frame whose children include hug text, directly or through hugging layout frames, is left out of the size rules:
 //! the text measurer of the caller may not be the browser's, so the fit of such a frame cannot be told here.
 
 use super::tree::is_layout_frame;
-use super::{Layout, Rect, TextMeasurer};
+use super::{Layout, Rect, TextMeasurer, grid_findings};
 use meldframe_protocol::{LayoutMode, Node, NodeKind, SizeMode};
 use std::collections::HashMap;
 
@@ -21,12 +24,12 @@ use std::collections::HashMap;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LayoutFinding {
     pub id: String,
-    /// `fill_under_hug`, `overflow`, `zero_fill` or `smaller_than_padding`.
+    /// `fill_under_hug`, `overflow`, `zero_fill`, `smaller_than_padding` or `grid_cell_outside`.
     pub code: &'static str,
     pub message: String,
 }
 
-fn finding(n: &Node, code: &'static str, message: String) -> LayoutFinding {
+pub(super) fn finding(n: &Node, code: &'static str, message: String) -> LayoutFinding {
     LayoutFinding {
         id: n.id.clone(),
         code,
@@ -49,7 +52,8 @@ pub fn layout_findings(nodes: &[Node], measurer: &dyn TextMeasurer) -> Vec<Layou
             continue;
         };
         let parent = &nodes[pi];
-        if parent.kind != NodeKind::Frame || n.absolute {
+        // A grid frame gives no child a share of what it hugs: slice 2b writes its fill rules.
+        if parent.kind != NodeKind::Frame || n.absolute || parent.layout == LayoutMode::Grid {
             continue;
         }
         let layout = is_layout_frame(parent);
@@ -78,13 +82,17 @@ pub fn layout_findings(nodes: &[Node], measurer: &dyn TextMeasurer) -> Vec<Layou
             }
         }
     }
-    let layout = Layout::new(nodes, measurer);
+    let mut layout = Layout::new(nodes, measurer);
     for (i, n) in nodes.iter().enumerate() {
         if !is_layout_frame(n) {
             continue;
         }
         let Some(r) = rects.get(&i) else { continue };
         let kids = layout.flow_children(&n.id);
+        let grid = n.layout == LayoutMode::Grid;
+        if grid {
+            grid_findings::cell_findings(&layout, n, &mut out);
+        }
         if has_hug_text(&layout, nodes, &kids) {
             continue;
         }
@@ -102,6 +110,10 @@ pub fn layout_findings(nodes: &[Node], measurer: &dyn TextMeasurer) -> Vec<Layou
                     pad.vertical()
                 ),
             ));
+        }
+        if grid {
+            grid_findings::size_findings(&mut layout, i, *r, &mut out);
+            continue;
         }
         let row = n.layout == LayoutMode::Row;
         let hug_main = if row { n.sw } else { n.sh } == SizeMode::Hug;
