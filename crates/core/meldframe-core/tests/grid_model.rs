@@ -318,21 +318,18 @@ fn an_unknown_member_of_a_track_or_a_cell_is_refused_not_ignored() {
 }
 
 #[test]
-fn layout_grid_is_refused_by_the_guard_until_the_export_can_write_it() {
+fn a_grid_frame_passes_the_check_and_is_undoable() {
+    // Slice 3 of `docs/grid-layout.md` removed the guard that refused `layout: grid` until the core and the
+    // export could carry it: a grid now passes the same checks any layout does.
     let mut ns = doc();
-    let before = serde_json::to_string(&ns).unwrap();
-    let e = apply(&mut ns, update("g", json!({"layout": "grid"}))).unwrap_err();
-    assert_eq!(e.code(), "E_INVALID_GRID");
-    assert!(e.to_string().contains("not available yet"), "{e}");
+    apply(&mut ns, update("g", json!({"layout": "grid"}))).unwrap();
     let e = apply(
         &mut ns,
         json!({"type": "addNode", "node": {"id": "n", "type": "frame", "layout": "grid"}}),
-    )
-    .unwrap_err();
-    assert_eq!(e.code(), "E_INVALID_GRID");
-    assert_eq!(serde_json::to_string(&ns).unwrap(), before);
-    // The other layouts are untouched by the guard.
-    for layout in ["none", "row", "column"] {
+    );
+    assert!(e.is_ok(), "{e:?}");
+    // The invalid shapes of the tracks and the cell are still refused (the tests above), and every layout applies.
+    for layout in ["none", "row", "column", "grid"] {
         apply(&mut ns, update("g", json!({ "layout": layout }))).unwrap();
     }
 }
