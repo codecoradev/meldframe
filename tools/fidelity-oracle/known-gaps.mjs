@@ -51,6 +51,21 @@ export const IMPORT_GAPS = {
   },
 };
 
+
+// The grid fixtures (E3.6 slice 4) whose export the importer cannot read back yet: it refuses the grid declarations
+// (`docs/grid-layout.md` section 13 maps them in slice 8), so the imported file's boxes differ and the round trip is
+// excused until then. Each entry pins the cause; the gate fails the day the import stops refusing grid (slice 8
+// landed: take the entry away) or fails in any other way (a node the cause does not name).
+//   nodes  the ids allowed to be more than 0.05 px off in the imported file and on its page (everything grid places)
+export const GRID_ROUND_TRIP_GAPS = {
+  'f24-grid-fixed-fill': { nodes: ['g', 'a', 'b', 'c', 'd'] },
+  'f25-grid-hug': { nodes: ['g', 't1', 'a', 'n', 't2'] },
+  'f26-grid-cells': { nodes: ['g', 'a', 'b', 'c', 'd', 'e', 'f'] },
+  'f27-grid-align': { nodes: ['free', 'big', 'biga', 'mar', 'mara', ...Array.from({ length: 9 }, (_, i) => [`g${i}`, `g${i}a`, `g${i}b`]).flat()] },
+  'f28-grid-overflow': { nodes: ['g', 'a', 'b'] },
+  'f29-grid-nested': { nodes: ['g', 'mid', 'in', 'ina', 'inb', 'wrap', 'abs', 'deep', 'deepa'] },
+};
+
 // The losses of docs/import-html.md section 3.7 that the round trip of the oracle can see, as `node:from>to` of the kind of a node, by fixture. The
 // others of that section (the ids, a stored size of a hug or a fill, a variable that comes back as its value, the radius of an ellipse, a
 // shader) change no box and no kind of these files; the Rust round trip (crates/features/html-import/html-import/tests/import.rs) lists them. An entry

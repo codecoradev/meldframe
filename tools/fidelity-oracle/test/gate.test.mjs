@@ -42,7 +42,8 @@ const standing = (g, over = {}) => run(g, 5, { warnings: [`${KNOWN_GAPS[g].warni
 const fz = (i, over = {}) => run(`fz-${i}`, 0, { fuzz: true, unspecified: false, g3: false, ...over });
 /** A full run: the floor of fixtures, the standing gaps, and 10 seeds of which 7 are inside the contract. */
 const lossName = Object.keys(IMPORT_LOSSES)[0];
-const full = () => [...gaps.map((g) => standing(g)), ...Array.from({ length: FLOORS.fixtures - gaps.length }, (_, i) => (i === FLOORS.fixtures - gaps.length - 1 ? run(lossName, 0.01, { roundTrip: trips({ kindLost: IMPORT_LOSSES[lossName] }) }) : run(`f${i}`, 0.01))), ...Array.from({ length: 10 }, (_, i) => fz(i, i < 3 ? { unspecified: true, g3: true } : {}))];
+const fg = (i, over = {}) => run(`fg-${i}`, 0, { fuzz: true, unspecified: false, g3: false, ...over });
+const full = () => [...gaps.map((g) => standing(g)), ...Array.from({ length: FLOORS.fixtures - gaps.length }, (_, i) => (i === FLOORS.fixtures - gaps.length - 1 ? run(lossName, 0.01, { roundTrip: trips({ kindLost: IMPORT_LOSSES[lossName] }) }) : run(`f${i}`, 0.01))), ...Array.from({ length: 10 }, (_, i) => fz(i, i < 3 ? { unspecified: true, g3: true } : {})), ...Array.from({ length: 10 }, (_, i) => fg(i))];
 const without = (files, name) => files.filter((f) => f.name !== name);
 const swap = (files, name, over) => files.map((f) => (f.name === name ? { ...f, ...over } : f));
 

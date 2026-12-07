@@ -327,3 +327,75 @@ add('f23-fill-alpha', 'a half-transparent red over white, a fully transparent fi
 ]);
 
 export default fixtures;
+
+// 24. grid: fixed and weighted fill columns, a gap, padding, auto-placement across two rows (the first case of
+// docs/grid-layout.md section 11.2, the slice-2a test file)
+add('f24-grid-fixed-fill', 'grid frame, fixed 120 + fill 1 + fill 2 columns, gap 10, padding 8, four fixed children auto-placed over two rows', [
+  frame('g', null, { x: 20, y: 20, w: 400, h: 200, layout: 'grid', padding: 8, gap: 10, fill: '#eeeeee', columns: [{ kind: 'fixed', size: 120 }, { kind: 'fill', size: 1 }, { kind: 'fill', size: 2 }] }),
+  rect('a', 'g', { w: 100, h: 30, fill: '#f87171' }),
+  rect('b', 'g', { w: 100, h: 30, fill: '#60a5fa' }),
+  rect('c', 'g', { w: 100, h: 30, fill: '#34d399' }),
+  rect('d', 'g', { w: 100, h: 30, fill: '#fbbf24' }),
+]);
+
+// 25. grid hug: hug columns and rows with texts and a nested frame; a fill track of a hug frame (G6 a) and a fill
+// child whose span holds a hug track (G6 b)
+add('f25-grid-hug', 'grid hug/hug with hug columns (texts decide), a nested hug frame in a cell, a fill column on the hugging frame (G6 a) and a fill child spanning it (G6 b)', [
+  frame('g', null, { x: 20, y: 20, sw: 'hug', sh: 'hug', layout: 'grid', padding: 10, gap: 8, fill: '#eeeeee', columns: [{ kind: 'hug' }, { kind: 'fill', size: 1 }] }),
+  text('t1', 'g', 'Short', { fontSize: 16 }),
+  rect('a', 'g', { w: 60, h: 24, sw: 'fill', fill: '#f87171', cell: { colSpan: 2 } }),
+  frame('n', 'g', { sw: 'hug', sh: 'hug', layout: 'row', padding: 6, gap: 4, fill: '#d4d4d8' }),
+  text('t2', 'n', 'Nested', { fontSize: 14 }),
+]);
+
+// 26. grid cells: explicit cells, spans, an overlap, a cell past the last column (auto, span clamped), auto
+// children around explicit ones, rows past the explicit ones
+add('f26-grid-cells', 'explicit cells with spans, two children in one cell, a cell past the last column (clamped to auto), auto children, and a third row past the one explicit row', [
+  frame('g', null, { x: 20, y: 20, w: 400, h: 240, layout: 'grid', padding: 6, gap: 8, fill: '#eeeeee', columns: [{ kind: 'fixed', size: 90 }, { kind: 'fill', size: 1 }, { kind: 'fixed', size: 70 }], rows: [{ kind: 'fixed', size: 60 }] }),
+  rect('a', 'g', { w: 40, h: 20, fill: '#f87171', cell: { col: 2, row: 1 } }),
+  rect('b', 'g', { w: 50, h: 24, fill: '#60a5fa', cell: { col: 1, row: 1, colSpan: 2 } }),
+  rect('c', 'g', { w: 30, h: 20, fill: '#34d399', cell: { col: 3, row: 1 } }),
+  rect('d', 'g', { w: 36, h: 20, fill: '#fbbf24', cell: { col: 5, row: 1, colSpan: 2 } }),
+  rect('e', 'g', { w: 44, h: 18, fill: '#a78bfa' }),
+  rect('f', 'g', { w: 44, h: 18, fill: '#67e8f9', cell: { colSpan: 2 } }),
+]);
+
+// 27. grid align: the nine places of justify and align, a child larger than its cell (safe clamps at the start
+// edge), margins on a child
+add('f27-grid-align', 'three grid frames whose justify and align place one child in a 2x2 of cells; a child larger than its cell; a child with margins', [
+  frame('free', null, { x: 10, y: 10, w: 900, h: 420, layout: 'none', fill: '#fafafa' }),
+  ...['start', 'center', 'end'].flatMap((j, i) =>
+    ['start', 'center', 'end'].map((al, k) => {
+      const at = i * 3 + k;
+      return [
+        frame(`g${at}`, 'free', { x: 20 + i * 300, y: 20 + k * 130, w: 280, h: 110, layout: 'grid', padding: 4, gap: 6, justify: j, align: al, fill: '#e4e4e7', columns: [{ kind: 'fixed', size: 80 }, { kind: 'fill', size: 1 }], rows: [{ kind: 'fixed', size: 40 }, { kind: 'fill', size: 1 }] }),
+        rect(`g${at}a`, `g${at}`, { w: 30, h: 16, fill: '#f87171' }),
+        rect(`g${at}b`, `g${at}`, { w: 30, h: 16, fill: '#60a5fa' }),
+      ];
+    })).flat(2),
+  frame('big', null, { x: 20, y: 380, w: 420, h: 120, layout: 'grid', padding: 4, gap: 6, justify: 'center', align: 'center', fill: '#e4e4e7', columns: [{ kind: 'fixed', size: 60 }, { kind: 'fixed', size: 60 }], rows: [{ kind: 'fixed', size: 40 }] }),
+  rect('biga', 'big', { w: 140, h: 90, fill: '#f87171' }),
+  frame('mar', null, { x: 460, y: 380, w: 320, h: 120, layout: 'grid', padding: 4, gap: 6, fill: '#e4e4e7', columns: [{ kind: 'fill', size: 1 }, { kind: 'fill', size: 1 }] }),
+  rect('mara', 'mar', { w: 50, h: 30, marT: 6, marL: 10, marR: 4, fill: '#60a5fa' }),
+]);
+
+// 28. grid overflow: fixed tracks wider than the frame (not G3; the export writes them and the frame clips),
+// fill tracks that resolve to nothing, a zero-height row, clip on
+add('f28-grid-overflow', 'fixed tracks wider than the frame with clip on, a fill column that resolves under 1 px, and a row that hugs to nothing (a zero track)', [
+  frame('g', null, { x: 20, y: 20, w: 300, h: 140, layout: 'grid', padding: 4, gap: 4, clip: true, fill: '#eeeeee', columns: [{ kind: 'fixed', size: 200 }, { kind: 'fixed', size: 200 }], rows: [{ kind: 'fixed', size: 50 }] }),
+  rect('a', 'g', { w: 60, h: 30, fill: '#f87171' }),
+  rect('b', 'g', { w: 60, h: 30, fill: '#60a5fa' }),
+]);
+
+// 29. grid nested: a grid in a row in a grid, an absolute child of a grid, a hug text that wraps in a fill column
+add('f29-grid-nested', 'a grid frame inside a row inside another grid; an absolute child beside the cells; a wrap text in a fill column; a nested grid in a grid', [
+  frame('g', null, { x: 20, y: 20, w: 640, h: 320, layout: 'grid', padding: 8, gap: 10, fill: '#eeeeee', columns: [{ kind: 'fixed', size: 300 }, { kind: 'fill', size: 1 }] }),
+  frame('mid', 'g', { w: 280, h: 200, layout: 'row', padding: 6, gap: 8, fill: '#d4d4d8' }),
+  frame('in', 'mid', { sw: 'fill', sh: 'fill', layout: 'grid', padding: 4, gap: 6, fill: '#f4f4f5', columns: [{ kind: 'fill', size: 1 }, { kind: 'fill', size: 2 }] }),
+  rect('ina', 'in', { w: 30, h: 20, fill: '#f87171' }),
+  rect('inb', 'in', { w: 30, h: 20, fill: '#60a5fa' }),
+  text('wrap', 'g', 'A wrap text that fills its column and breaks over several lines as the column decides', { fontSize: 14, sw: 'fill' }),
+  rect('abs', 'g', { x: 250, y: 250, w: 40, h: 30, absolute: true, fill: '#fbbf24' }),
+  frame('deep', 'g', { w: 240, h: 100, layout: 'grid', padding: 4, gap: 4, fill: '#d4d4d8', columns: [{ kind: 'fixed', size: 60 }, { kind: 'fixed', size: 60 }], rows: [{ kind: 'fixed', size: 30 }] }),
+  rect('deepa', 'deep', { w: 20, h: 12, fill: '#34d399' }),
+]);

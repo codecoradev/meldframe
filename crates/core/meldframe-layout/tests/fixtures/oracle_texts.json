@@ -134,5 +134,23 @@
     {"id":"col","name":"col","type":"frame","parentId":null,"x":20,"y":220,"sw":"hug","sh":"hug","layout":"column","padT":10,"padR":2,"padB":6,"padL":14,"gap":4,"fill":"#eeeeee"},
     {"id":"t","name":"t","type":"text","parentId":"col","text":"Margin text","sw":"hug","sh":"hug","fill":"#111111","fontSize":14,"marT":3,"marL":7},
     {"id":"d","name":"d","type":"rect","parentId":"col","w":50,"h":20,"marB":5,"marT":1}
+  ]},
+  {"name":"f25-grid-hug","nodes":[
+    {"id":"g","name":"g","type":"frame","parentId":null,"x":20,"y":20,"sw":"hug","sh":"hug","layout":"grid","padding":10,"gap":8,"fill":"#eeeeee","columns":[{"kind":"hug"},{"kind":"fill","size":1}]},
+    {"id":"t1","name":"t1","type":"text","parentId":"g","text":"Short","sw":"hug","sh":"hug","fill":"#111111","fontSize":16},
+    {"id":"a","name":"a","type":"rect","parentId":"g","w":60,"h":24,"sw":"fill","fill":"#f87171","cell":{"colSpan":2}},
+    {"id":"n","name":"n","type":"frame","parentId":"g","sw":"hug","sh":"hug","layout":"row","padding":6,"gap":4,"fill":"#d4d4d8"},
+    {"id":"t2","name":"t2","type":"text","parentId":"n","text":"Nested","sw":"hug","sh":"hug","fill":"#111111","fontSize":14}
+  ]},
+  {"name":"f29-grid-nested","nodes":[
+    {"id":"g","name":"g","type":"frame","parentId":null,"x":20,"y":20,"w":640,"h":320,"layout":"grid","padding":8,"gap":10,"fill":"#eeeeee","columns":[{"kind":"fixed","size":300},{"kind":"fill","size":1}]},
+    {"id":"mid","name":"mid","type":"frame","parentId":"g","w":280,"h":200,"layout":"row","padding":6,"gap":8,"fill":"#d4d4d8"},
+    {"id":"in","name":"in","type":"frame","parentId":"mid","sw":"fill","sh":"fill","layout":"grid","padding":4,"gap":6,"fill":"#f4f4f5","columns":[{"kind":"fill","size":1},{"kind":"fill","size":2}]},
+    {"id":"ina","name":"ina","type":"rect","parentId":"in","w":30,"h":20,"fill":"#f87171"},
+    {"id":"inb","name":"inb","type":"rect","parentId":"in","w":30,"h":20,"fill":"#60a5fa"},
+    {"id":"wrap","name":"wrap","type":"text","parentId":"g","text":"A wrap text that fills its column and breaks over several lines as the column decides","sw":"fill","sh":"hug","fill":"#111111","fontSize":14},
+    {"id":"abs","name":"abs","type":"rect","parentId":"g","x":250,"y":250,"w":40,"h":30,"absolute":true,"fill":"#fbbf24"},
+    {"id":"deep","name":"deep","type":"frame","parentId":"g","w":240,"h":100,"layout":"grid","padding":4,"gap":4,"fill":"#d4d4d8","columns":[{"kind":"fixed","size":60},{"kind":"fixed","size":60}],"rows":[{"kind":"fixed","size":30}]},
+    {"id":"deepa","name":"deepa","type":"rect","parentId":"deep","w":20,"h":12,"fill":"#34d399"}
   ]}
 ]}

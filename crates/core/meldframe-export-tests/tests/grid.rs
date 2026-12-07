@@ -88,16 +88,27 @@ fn justify_and_align_in_a_grid_are_item_rules_with_safe() {
 }
 
 #[test]
-fn a_fill_child_of_a_grid_stretches_in_its_cell_and_takes_no_flex() {
-    // G6 does not turn this fill fixed: the span is all fill tracks of a frame fixed on the axis.
+fn a_fill_child_of_a_grid_stretches_across_fixed_tracks_and_takes_no_flex() {
+    // G6 does not turn this fill fixed on the width (the span is the fill column of a frame fixed on the axis);
+    // on the height it sits in an auto row, which hugs, so G6 b keeps the stored height (see the test below).
     let kids =
         vec![json!({"id": "a", "type": "rect", "w": 30, "h": 20, "sw": "fill", "sh": "fill"})];
-    let e = css(gridf(json!([{"kind": "fill"}]), json!(null), kids));
+    let e = css(gridf(json!([{"kind": "fill"}]), json!(null), kids.clone()));
+    let r = rule(&e, "a").unwrap();
+    assert!(r.contains("justify-self:stretch"), "{r}");
+    assert!(r.contains("height:20px"), "{r}");
+    assert!(!r.contains("align-self"), "{r}");
+    assert!(!r.contains("flex"), "{r}");
+    assert!(!r.contains("width:"), "{r}");
+    // With an explicit fill row the same child stretches on both axes.
+    let e = css(gridf(
+        json!([{"kind": "fill"}]),
+        json!([{"kind": "fill"}]),
+        kids,
+    ));
     let r = rule(&e, "a").unwrap();
     assert!(r.contains("justify-self:stretch"), "{r}");
     assert!(r.contains("align-self:stretch"), "{r}");
-    assert!(!r.contains("flex"), "{r}");
-    assert!(!r.contains("width:"), "{r}");
 }
 
 #[test]
@@ -252,4 +263,24 @@ fn the_guard_is_gone_a_grid_file_passes_the_check() {
         vec![json!({"id": "a", "type": "rect", "w": 30, "h": 20})],
     ));
     assert!(rule(&e, "f").unwrap().contains("display:grid"));
+}
+
+#[test]
+fn a_fill_child_in_an_auto_row_keeps_its_height() {
+    // Rows past the explicit list are auto rows and auto rows hug (`grid-auto-rows:max-content`), so a fill child
+    // there is G6 b: fixed at its stored height, not stretched. The fuzz caught the missing arm (fg-000).
+    let kids = vec![json!({
+        "id": "a", "type": "rect", "w": 20, "h": 99, "sw": "fill", "sh": "fill",
+        "cell": {"col": 1, "row": 2}
+    })];
+    let e = css(gridf(
+        json!([{"kind": "fill"}]),
+        json!([{"kind": "fixed", "size": 30}]),
+        kids,
+    ));
+    let r = rule(&e, "a").unwrap();
+    assert!(r.contains("height:99px"), "{r}");
+    assert!(!r.contains("align-self"), "{r}");
+    // The width stretches in the fill column of a frame fixed on the axis: G6 b is only the height here.
+    assert!(r.contains("justify-self:stretch"), "{r}");
 }
