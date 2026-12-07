@@ -34,7 +34,9 @@ impl Layout<'_> {
                 let wrap = if n.sw == SizeMode::Hug { None } else { Some(w) };
                 h = self.measurer.measure(n, wrap).1;
             }
-        } else if is_layout_frame(n) {
+        } else if is_layout_frame(n) && n.layout != LayoutMode::Grid {
+            // A grid frame that hugs keeps its stored size until slice 2b sizes it from its tracks; `hug_width` and
+            // `hug_height` read a row or a column and are never asked about a grid.
             if n.sw == SizeMode::Hug {
                 w = self.hug_width(i);
             }

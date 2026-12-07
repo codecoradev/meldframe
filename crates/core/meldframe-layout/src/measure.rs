@@ -1,4 +1,4 @@
-//! The text measurer seam. Layout asks it how large a text node is; adapters answer.
+//! The text measurer seam: layout asks it how large a text node is, and adapters answer.
 //!
 //! The browser adapter measures with the canvas, a recorded table replays measurements for
 //! non-browser targets, and [`StubMeasurer`] gives tests a deterministic answer. A front end that
