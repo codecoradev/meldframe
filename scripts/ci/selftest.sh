@@ -216,6 +216,15 @@ rm -rf "$tmp"
 # Who may build a person (principal-mint.sh; its own file too).
 . "$here/selftest-principal-mint.sh"
 
+# The release-binary check (release-binary.sh) needs a build, so CI runs it; here it must parse, and the texts it searches
+# the binary for must still be the ones the parse error of a development token list writes (a renamed message would make
+# the search blind).
+if sh -n "$here/release-binary.sh" 2>/dev/null; then echo "pass  release-binary.sh parses"; else echo "FAIL  release-binary.sh does not parse"; fail=1; fi
+dev_rs="$here/../../crates/core/meldframe-auth/src/dev.rs"
+for needle in 'invalid development token list' 'an entry is not token:workspace:actor' 'an entry has an empty part'; do
+  if grep -qF "$needle" "$here/release-binary.sh" && grep -qF "$needle" "$dev_rs"; then echo "pass  release-binary.sh searches for \"$needle\""; else echo "FAIL  release-binary.sh and dev.rs disagree on \"$needle\""; fail=1; fi
+done
+
 # the shell scripts keep to what a stock Mac has (a scan, and the port function of tools/dev-smoke.sh)
 portable=$(mktemp)
 if bash "$here/../portable-shell-test.sh" >"$portable" 2>&1; then echo "pass  portable shell scripts"; else echo "FAIL  portable shell scripts"; sed 's/^/      /' "$portable"; fail=1; fi

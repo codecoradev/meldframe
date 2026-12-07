@@ -142,22 +142,22 @@ impl fmt::Display for DevTokensRefused {
 
 impl std::error::Error for DevTokensRefused {}
 
-/// The start-up guard (E2.1): a release build refuses development tokens unless `allow` is `1`.
-pub fn check_dev_tokens_allowed(
-    release: bool,
-    allow: Option<&str>,
-) -> Result<(), DevTokensRefused> {
-    if !release || allow == Some("1") {
-        Ok(())
-    } else {
+/// The start-up guard (ADR-0022, slice 13a): a release build, that is a build without debug assertions, refuses
+/// development tokens, with **no override**. The cargo feature `dev-tokens` of the server keeps the code out of a release
+/// build that is made as the ADR says; this is the second line, for a release profile that was built with the feature
+/// by mistake: it stops at start and says so, and nothing in the environment can turn it off.
+pub fn check_dev_tokens_allowed(release: bool) -> Result<(), DevTokensRefused> {
+    if release {
         Err(DevTokensRefused(
-            "development tokens are off in release builds; set MELDFRAME_ALLOW_DEV_TOKENS=1 to allow them",
+            "development tokens are off in a release build, and nothing turns them back on: use the sign-in configuration (MELDFRAME_OIDC_*), or a development build",
         ))
+    } else {
+        Ok(())
     }
 }
 
 /// Plain HTTP carries the bearer token, so development tokens listen on loopback only, unless `allow_public`
-/// (`MELDFRAME_ALLOW_DEV_PUBLIC`) is `1`. This is separate from the release override.
+/// (`MELDFRAME_ALLOW_DEV_PUBLIC`) is `1`.
 pub fn check_dev_listen(
     addr: SocketAddr,
     allow_public: Option<&str>,
@@ -169,11 +169,4 @@ pub fn check_dev_listen(
             "development tokens send secrets over plain HTTP: listen on a loopback address, or set MELDFRAME_ALLOW_DEV_PUBLIC=1",
         ))
     }
-}
-
-/// The line to print when the override starts a release build with development tokens.
-pub fn dev_tokens_warning(release: bool, allow: Option<&str>) -> Option<&'static str> {
-    (release && allow == Some("1")).then_some(
-        "WARNING: development tokens are enabled in a release build (MELDFRAME_ALLOW_DEV_TOKENS=1); do not use this in production",
-    )
 }

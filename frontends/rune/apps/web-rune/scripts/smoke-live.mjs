@@ -14,7 +14,7 @@
 // `smoke-live-editor.mjs` is what only the editor has (its Layers panel, its banner and Retry, its empty state and Add a frame, its
 // error page and Try again).
 //
-//   bash apps/web-rune/build.sh && cargo build -p meldframe-server && node apps/web-rune/scripts/smoke-live.mjs [--dir DIR] [--root editor|bar|both]
+//   bash apps/web-rune/build.sh && cargo build -p meldframe-server --features dev && node apps/web-rune/scripts/smoke-live.mjs [--dir DIR] [--root editor|bar|both]
 //
 // Playwright is found through NODE_PATH (it is a tool of the machine, not a dependency of the repository). The server binary is
 // the main workspace's (`target/debug/meldframe-server`, or `MELDFRAME_SERVER_BIN`); the Rune workspace does not build it. It

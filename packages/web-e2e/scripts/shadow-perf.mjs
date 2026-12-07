@@ -4,7 +4,7 @@
 // (quality 4) on its own Graphics, and none is cached, so every redrawn frame runs one filter per card.
 //   node packages/web-e2e/scripts/shadow-perf.mjs
 // By hand, from the repository root, with Playwright on the global module path (as the other scripts). Needs the server binary
-// (`cargo build -p meldframe-server`; `MELDFRAME_SERVER_BIN` overrides `$CARGO_TARGET_DIR/debug/meldframe-server`), the WASM bridge built from this
+// (`cargo build -p meldframe-server --features dev`; `MELDFRAME_SERVER_BIN` overrides `$CARGO_TARGET_DIR/debug/meldframe-server`), the WASM bridge built from this
 // revision (`tools/build-wasm.sh`) and `npm ci` in apps/web. The script starts a fresh in-memory server and one Vite per N (the file the page opens is
 // fixed when Vite starts, so each N has its own file, with a name that is new for each run), seeds the cards over `apply_commands`, switches the
 // shadows of the cards with `updateNode` and stops everything at the end, on an error, and on SIGINT and SIGTERM. A child that dies early (a port that is

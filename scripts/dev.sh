@@ -8,6 +8,8 @@
 #     the actors whose development tokens are people (ADR-0022, slice 14), so the editor is a person: it can accept or
 #     flag a batch (ADR-0021) and make a checkpoint, which an agent never can. A list in .env is kept after it.
 #     The two lines that do it are in scripts/dev-env.sh, which scripts/dev-env-test.sh and a server test read.
+#   - The server is built with the cargo feature `dev-tokens` (ADR-0022, slice 13a), which is what lets it read
+#     MELDFRAME_DEV_TOKENS at all; a build without the feature, and every release build, refuses them.
 # Variables (or .env, see .env.example): DATABASE_URL, MELDFRAME_LISTEN (default 127.0.0.1:8080), MELDFRAME_REVIEWERS.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -37,4 +39,4 @@ echo "server on http://$MELDFRAME_LISTEN (database $SAFE_DB)"
 echo "health (no token): curl http://$MELDFRAME_LISTEN/v1/health"
 echo "tool call (token read from .dev-token, not from argv):"
 echo "  printf 'header = \"Authorization: Bearer %s\"\\n' \"\$(cat .dev-token)\" | curl --config - -d '{\"ops\":[]}' http://$MELDFRAME_LISTEN/v1/files/file_dev/tools/example_edit"
-exec cargo run -q -p meldframe-server
+exec cargo run -q -p meldframe-server --features dev

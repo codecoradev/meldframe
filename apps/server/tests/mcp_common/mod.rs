@@ -174,8 +174,13 @@ pub type Client = RunningService<RoleClient, ClientConfig>;
 
 /// A real MCP client over streamable HTTP, sending `token` as a Bearer header.
 pub async fn connect(h: &Harness, token: &str) -> Client {
+    connect_to(&h.addr.to_string(), token).await
+}
+
+/// The same for a server at `addr` (`host:port`), such as a binary run as a child process.
+pub async fn connect_to(addr: &str, token: &str) -> Client {
     let transport = StreamableHttpClientTransport::from_config(
-        StreamableHttpClientTransportConfig::with_uri(format!("http://{}/mcp", h.addr))
+        StreamableHttpClientTransportConfig::with_uri(format!("http://{addr}/mcp"))
             .auth_header(token),
     );
     ClientConfig::default()

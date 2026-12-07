@@ -55,7 +55,7 @@ pub use auth::{
     Denial, DevPersons, DevTokens, DevTokensRefused, Identity, LookupFuture, MAX_PERSONS,
     MIN_TOKEN_LEN, OriginError, PersonsError, PublicOrigin, RevocationBus, Revoked,
     SessionAuthenticator, SessionLimits, SessionLookup, SessionRecord, SessionRef, SpecError,
-    WallClock, bearer, check_dev_listen, check_dev_tokens_allowed, dev_tokens_warning,
+    WallClock, bearer, check_dev_listen, check_dev_tokens_allowed,
 };
 pub use challenge::{Challenger, Unauthenticated};
 #[cfg(feature = "mcp")]

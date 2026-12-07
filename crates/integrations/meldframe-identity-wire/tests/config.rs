@@ -1,0 +1,162 @@
+//! The configuration of the operator, read from a map: all or nothing, the secret from a variable or a file, and every
+//! error names a variable and repeats no value.
+
+use meldframe_identity::SignupPolicy;
+use meldframe_identity_wire::{
+    CLIENT_ID, CLIENT_SECRET, CLIENT_SECRET_FILE, Config, OPEN_SIGNUP_CAP, SIGNUP,
+};
+use std::collections::BTreeMap;
+
+const SECRET: &str = "test-secret-0123456789abcdef";
+
+fn map(pairs: &[(&str, &str)]) -> BTreeMap<String, String> {
+    pairs
+        .iter()
+        .map(|(k, v)| ((*k).to_owned(), (*v).to_owned()))
+        .collect()
+}
+
+fn base() -> Vec<(&'static str, &'static str)> {
+    vec![
+        ("MELDFRAME_PUBLIC_ORIGIN", "https://meldframe.example"),
+        ("MELDFRAME_OIDC_ISSUER", "http://127.0.0.1:9"),
+        (CLIENT_ID, "meldframe-web"),
+        (CLIENT_SECRET, SECRET),
+    ]
+}
+
+fn read(vars: &[(&str, &str)]) -> Result<Option<Config>, String> {
+    let vars = map(vars);
+    Config::from_lookup(|n| vars.get(n).cloned(), |_| Err(()))
+}
+
+fn read_with_file(vars: &[(&str, &str)], file: Result<&str, ()>) -> Result<Option<Config>, String> {
+    let vars = map(vars);
+    Config::from_lookup(|n| vars.get(n).cloned(), |_| file.map(str::to_owned))
+}
+
+fn without(drop: &str) -> Vec<(&'static str, &'static str)> {
+    base().into_iter().filter(|(k, _)| *k != drop).collect()
+}
+
+fn refused(vars: &[(&str, &str)], named: &str) {
+    let err = read(vars).expect_err("a bad configuration");
+    assert!(err.contains(named), "{named}: {err}");
+    assert!(!err.contains(SECRET), "{err}");
+}
+
+#[test]
+fn nothing_set_is_no_sign_in() {
+    assert!(read(&[]).unwrap().is_none());
+}
+
+#[test]
+fn the_whole_set_is_a_configuration_with_the_callback_the_provider_must_have_registered() {
+    let config = read(&base()).unwrap().expect("a configuration");
+    // And it can be wired: the host asks before it opens a database.
+    meldframe_identity_wire::check(&config).expect("the configuration can be wired");
+    assert_eq!(config.origin.as_str(), "https://meldframe.example");
+    assert_eq!(
+        config.oidc.redirect_uri(),
+        "https://meldframe.example/v1/auth/callback"
+    );
+    assert_eq!(config.signup, SignupPolicy::Allowlist, "closed by default");
+    let debug = format!("{config:?}");
+    assert!(!debug.contains(SECRET), "{debug}");
+}
+
+#[test]
+fn a_part_that_is_missing_stops_the_start_and_names_the_variable() {
+    refused(&without(CLIENT_ID), CLIENT_ID);
+    refused(&without(CLIENT_SECRET), CLIENT_SECRET);
+    refused(&without("MELDFRAME_OIDC_ISSUER"), "MELDFRAME_OIDC_ISSUER");
+    refused(
+        &without("MELDFRAME_PUBLIC_ORIGIN"),
+        "MELDFRAME_PUBLIC_ORIGIN",
+    );
+}
+
+#[test]
+fn a_sign_in_variable_without_the_origin_and_the_issuer_is_a_half_configuration() {
+    for name in [CLIENT_ID, CLIENT_SECRET, CLIENT_SECRET_FILE, SIGNUP] {
+        refused(&[(name, "x")], name);
+    }
+}
+
+#[test]
+fn an_https_issuer_is_refused_because_the_build_has_no_tls() {
+    let mut vars = without("MELDFRAME_OIDC_ISSUER");
+    vars.push(("MELDFRAME_OIDC_ISSUER", "https://gatehouse.example"));
+    refused(&vars, "MELDFRAME_OIDC_ISSUER");
+}
+
+#[test]
+fn the_secret_is_a_variable_or_a_file_and_never_both() {
+    let mut both = base();
+    both.push((CLIENT_SECRET_FILE, "/run/secrets/web"));
+    refused(&both, CLIENT_SECRET_FILE);
+
+    let mut file = without(CLIENT_SECRET);
+    file.push((CLIENT_SECRET_FILE, "/run/secrets/web"));
+    // One trailing line break is the editor's, not the secret's.
+    for text in [SECRET.to_owned() + "\n", SECRET.to_owned() + "\r\n"] {
+        assert!(read_with_file(&file, Ok(&text)).unwrap().is_some());
+    }
+    // Only one: a second line break stays in the secret, which the client refuses as a control character.
+    let two = SECRET.to_owned() + "\n\n";
+    assert!(read_with_file(&file, Ok(&two)).is_err());
+    let err = read_with_file(&file, Err(())).unwrap_err();
+    assert!(err.contains(CLIENT_SECRET_FILE), "{err}");
+    assert!(!err.contains("/run/secrets"), "{err}");
+
+    let mut empty = without(CLIENT_SECRET);
+    empty.push((CLIENT_SECRET_FILE, ""));
+    refused(&empty, CLIENT_SECRET_FILE);
+}
+
+#[test]
+fn a_file_that_holds_nothing_or_too_much_is_no_secret() {
+    let mut file = without(CLIENT_SECRET);
+    file.push((CLIENT_SECRET_FILE, "/run/secrets/web"));
+    assert!(read_with_file(&file, Ok("")).is_err());
+    assert!(read_with_file(&file, Ok(&"x".repeat(5000))).is_err());
+}
+
+#[test]
+fn sign_up_is_closed_by_default_and_open_is_capped() {
+    let mut vars = base();
+    vars.push((SIGNUP, "allow-list"));
+    assert_eq!(
+        read(&vars).unwrap().unwrap().signup,
+        SignupPolicy::Allowlist
+    );
+    let mut vars = base();
+    vars.push((SIGNUP, "open"));
+    assert_eq!(
+        read(&vars).unwrap().unwrap().signup,
+        SignupPolicy::Open {
+            max_people: OPEN_SIGNUP_CAP
+        }
+    );
+    let mut vars = base();
+    vars.push((SIGNUP, "everyone"));
+    let err = read(&vars).unwrap_err();
+    assert!(err.contains(SIGNUP), "{err}");
+    assert!(!err.contains("everyone"), "{err}");
+}
+
+#[test]
+fn an_unacceptable_secret_names_the_variable_it_came_from() {
+    // From the file: the file's variable, and not the one that was never set.
+    let mut vars = without(CLIENT_SECRET);
+    vars.push((CLIENT_SECRET_FILE, "/run/secrets/web"));
+    let err = read_with_file(&vars, Ok("a secret with a \u{7} control")).unwrap_err();
+    assert!(err.contains(CLIENT_SECRET_FILE), "{err}");
+    assert!(!err.contains(&format!("{CLIENT_SECRET}:")), "{err}");
+    // From the variable: the variable.
+    let mut vars = without(CLIENT_SECRET);
+    vars.push((CLIENT_SECRET, "a secret with a \u{7} control"));
+    let err = read(&vars).unwrap_err();
+    assert!(err.contains(CLIENT_SECRET), "{err}");
+    assert!(!err.contains(CLIENT_SECRET_FILE), "{err}");
+}

@@ -1,21 +1,34 @@
-//! ADR-0022, slice 15b: the real binary reads the protected resource from the environment at start, serves the document
-//! and the challenge it describes, and stops with a message that names the variable when the configuration is half or
-//! wrong. Real process, real socket; the environment of the process is cleared first.
+//! ADR-0022, slices 15b and 13a: the real binary reads the protected resource from the environment at start, serves the
+//! document and the challenge it describes, and stops with a message that names the variable when the configuration is
+//! half or wrong. Since slice 13a the resource comes with the sign-in client (`MELDFRAME_OIDC_CLIENT_ID` and a secret),
+//! and the provider's address is a loopback `http` one: this build has no TLS, so an `https` issuer is refused at start.
+//! Real process, real socket; the environment of the process is cleared first.
 
 mod server_process;
 
 use server_process::*;
 
 const DOC_PATH: &str = "/.well-known/oauth-protected-resource/mcp";
+/// The sign-in client the binary needs beside the origin and the issuer; nothing here is a real secret.
+const CLIENT: [(&str, &str); 2] = [
+    ("MELDFRAME_OIDC_CLIENT_ID", "meldframe-web"),
+    (
+        "MELDFRAME_OIDC_CLIENT_SECRET",
+        "test-secret-0123456789abcdef",
+    ),
+];
+const ISSUER: &str = "http://127.0.0.1:9";
 const SCOPES: &str = "offline_access meldframe:read meldframe:change meldframe:delete";
 
 #[tokio::test]
 async fn the_binary_serves_the_document_and_the_challenge_its_environment_describes() {
-    let run = start(&[
+    let mut vars = vec![
         ("MELDFRAME_PUBLIC_ORIGIN", "https://meldframe.example"),
-        ("MELDFRAME_OIDC_ISSUER", "https://gatehouse.example"),
+        ("MELDFRAME_OIDC_ISSUER", ISSUER),
         ("MELDFRAME_TIER_SCOPES", "required"),
-    ]);
+    ];
+    vars.extend(CLIENT);
+    let run = start(&vars);
     assert!(
         run.lines
             .contains(&"mcp resource https://meldframe.example/mcp".to_owned()),
@@ -40,10 +53,7 @@ async fn the_binary_serves_the_document_and_the_challenge_its_environment_descri
     assert_eq!(header(&headers, "content-type"), Some("application/json"));
     let doc: serde_json::Value = serde_json::from_str(&body).unwrap();
     assert_eq!(doc["resource"], "https://meldframe.example/mcp");
-    assert_eq!(
-        doc["authorization_servers"],
-        serde_json::json!(["https://gatehouse.example"])
-    );
+    assert_eq!(doc["authorization_servers"], serde_json::json!([ISSUER]));
     assert_eq!(
         doc["scopes_supported"],
         serde_json::json!([
@@ -85,6 +95,7 @@ async fn the_tiers_stay_out_of_the_scope_unless_asked_for() {
             ("MELDFRAME_PUBLIC_ORIGIN", "http://127.0.0.1:8080"),
             ("MELDFRAME_OIDC_ISSUER", "http://127.0.0.1:9000"),
         ];
+        vars.extend(CLIENT);
         if let Some(t) = tiers {
             vars.push(("MELDFRAME_TIER_SCOPES", t));
         }
@@ -198,4 +209,65 @@ fn a_half_or_wrong_configuration_stops_the_start_and_names_the_variable() {
             }
         }
     }
+}
+
+/// ADR-0022, slice 13a: the sign-in configuration is all or nothing, and what is wrong in it is named by variable and
+/// never repeated. An `https` issuer is refused because this build has no TLS stack for the call to the provider.
+#[test]
+fn the_sign_in_client_is_needed_and_an_https_issuer_is_refused() {
+    let origin = ("MELDFRAME_PUBLIC_ORIGIN", "https://meldframe.example");
+    let issuer = ("MELDFRAME_OIDC_ISSUER", ISSUER);
+    let id = ("MELDFRAME_OIDC_CLIENT_ID", "meldframe-web");
+    let secret = (
+        "MELDFRAME_OIDC_CLIENT_SECRET",
+        "test-secret-0123456789abcdef",
+    );
+    let https = ("MELDFRAME_OIDC_ISSUER", "https://gatehouse.example");
+    let file = ("MELDFRAME_OIDC_CLIENT_SECRET_FILE", "/no/such/file");
+    let cases: Vec<(Vec<(&str, &str)>, &str)> = vec![
+        (vec![origin, issuer], "MELDFRAME_OIDC_CLIENT_ID"),
+        (vec![origin, issuer, id], "MELDFRAME_OIDC_CLIENT_SECRET"),
+        (vec![origin, https, id, secret], "MELDFRAME_OIDC_ISSUER"),
+        (
+            vec![origin, issuer, id, secret, file],
+            "MELDFRAME_OIDC_CLIENT_SECRET_FILE",
+        ),
+        (
+            vec![origin, issuer, id, file],
+            "MELDFRAME_OIDC_CLIENT_SECRET_FILE",
+        ),
+        (
+            vec![origin, issuer, id, secret, ("MELDFRAME_SIGNUP", "everyone")],
+            "MELDFRAME_SIGNUP",
+        ),
+        // A client with no origin and no issuer is half a configuration too.
+        (vec![id, secret], "MELDFRAME_OIDC_CLIENT_ID"),
+        (vec![("MELDFRAME_SIGNUP", "open")], "MELDFRAME_SIGNUP"),
+    ];
+    for (vars, named) in cases {
+        let err = fails(&vars);
+        assert!(err.contains(named), "{vars:?}: {err}");
+        assert!(!err.contains("test-secret"), "{vars:?}: {err}");
+        assert!(!err.contains("everyone"), "{vars:?}: {err}");
+    }
+}
+
+/// With the whole configuration the binary starts, serves the sign-in route, and says nothing of the secret.
+#[tokio::test]
+async fn the_whole_configuration_starts_and_serves_the_sign_in_route() {
+    let mut vars = vec![
+        ("MELDFRAME_PUBLIC_ORIGIN", "http://127.0.0.1:8080"),
+        ("MELDFRAME_OIDC_ISSUER", ISSUER),
+        ("MELDFRAME_SIGNUP", "open"),
+    ];
+    vars.extend(CLIENT);
+    let run = start(&vars);
+    assert!(
+        run.lines.iter().all(|l| !l.contains("test-secret")),
+        "{:?}",
+        run.lines
+    );
+    // No cookie: the session route answers 401, which proves the route is mounted (an unknown route is not 401).
+    let (status, _, body) = get(&run, "/v1/session", &[]).await;
+    assert_eq!(status, 401, "{body}");
 }

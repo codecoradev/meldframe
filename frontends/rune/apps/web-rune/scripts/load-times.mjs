@@ -38,7 +38,7 @@
 // script starts with a token it makes up (never written to a file or argv). It prints the ratio Rune over legacy of the median
 // `interactive` next to the proposed bar of 1.5: the bar is for the OWNER to confirm; nothing here decides it.
 // Needs: Playwright on NODE_PATH, a Rune build (build.sh), `apps/web/dist` built (cd apps/web && MELDFRAME_WEB_FILE=file_loadtimes
-// npx vite build, with the wasm bridge `just wasm-build` and node_modules) and the server binary (`cargo build -p meldframe-server`,
+// npx vite build, with the wasm bridge `just wasm-build` and node_modules) and the server binary (`cargo build -p meldframe-server --features dev`,
 // found in $CARGO_TARGET_DIR/debug or target/debug). Everything it starts is stopped when it ends.
 import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -158,7 +158,7 @@ stops.push(() => rune.close());
 if (only !== 'legacy') clients.push({ kind: 'rune', url: rootUrl(rune.url, root) });
 
 if (only !== 'rune') {
-    for (const [what, path] of [['the server binary (cargo build -p meldframe-server)', serverBin], ['the legacy build (apps/web: MELDFRAME_WEB_FILE=file_loadtimes npx vite build)', join(legacyDir, 'index.html')]]) {
+    for (const [what, path] of [['the server binary (cargo build -p meldframe-server --features dev)', serverBin], ['the legacy build (apps/web: MELDFRAME_WEB_FILE=file_loadtimes npx vite build)', join(legacyDir, 'index.html')]]) {
         if (!existsSync(path)) throw new Error(`missing ${what}: ${path}`);
     }
     const token = randomBytes(24).toString('hex');

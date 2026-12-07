@@ -1,0 +1,38 @@
+[package]
+name = "meldframe-identity-wire"
+description = "The assembly of sign-in and agent grants for the server (ADR-0022, slice 13a): the OIDC settings of the environment, the one revocation bus, the one authenticator that tells a cookie, a bearer token and (in a development build) a development token apart, the sign-in, sign-out, grants and approvals routes over one identity store, and the janitor and the revoke worker the host spawns."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "bin"
+
+[dependencies]
+meldframe-auth = { path = "../../core/meldframe-auth" }
+meldframe-http = { path = "../meldframe-http" }
+# The OIDC client, the sign-in and sign-out routes, the janitor and the revoke worker.
+meldframe-http-oidc = { path = "../meldframe-http-oidc" }
+# `Protected` and the bearer resolver.
+meldframe-http-agents = { path = "../meldframe-http-agents" }
+meldframe-http-grants = { path = "../meldframe-http-grants" }
+meldframe-http-approvals = { path = "../meldframe-http-approvals" }
+meldframe-identity = { path = "../../core/meldframe-identity" }
+# The auth log's events and the Postgres adapter of the identity seam.
+meldframe-identity-pg = { path = "../meldframe-identity-pg" }
+meldframe-store-pg = { path = "../meldframe-store-pg" }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+# The operating system's randomness for the id of a grant.
+getrandom = "0.3"
+tokio = { version = "1", features = ["rt", "time"] }
+
+[dev-dependencies]
+meldframe-principal = { path = "../../core/meldframe-principal", features = ["test-support"] }
+meldframe-approvals = { path = "../../core/meldframe-approvals" }
+# The stand-in for the provider: a tool crate, so only a dev-dependency may name it (`cargo xtask deps-check`).
+meldframe-fake-idp = { path = "../../core/meldframe-fake-idp" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net"] }
+
+[lints]
+workspace = true
