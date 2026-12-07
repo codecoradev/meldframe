@@ -1,7 +1,8 @@
 //! Seeded random histories against the memory adapter: three people, four clients, ten-odd kinds of call and a clock that
 //! mostly moves forward and sometimes jumps back, with the invariants of ADR-0022 checked after every call. A failure
 //! prints its seed; `MELDFRAME_SEED=<n>` replays one and `MELDFRAME_SEEDS=<n>` sets how many run (300 natively, 20
-//! under WASM, where the environment does not reach a test).
+//! under WASM, where the environment does not reach a test). A written history (`seeded/script.rs`) reaches the rare states
+//! that a short random run can miss.
 
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.
 #[cfg(target_arch = "wasm32")]
@@ -9,6 +10,8 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 
 #[path = "seeded/grants.rs"]
 mod grants;
+#[path = "seeded/script.rs"]
+mod script;
 #[path = "seeded/sim.rs"]
 mod sim;
 
@@ -29,26 +32,58 @@ fn random_histories_keep_every_invariant() {
             *total.entry(what).or_default() += n;
         }
     }
-    // With the default number of seeds every one of these happens; a replay of one seed need not reach them.
-    let many = seeds().len() >= 20;
-    for what in [
-        "clock_back",
-        "evicted",
-        "logout_ended",
-        "pending",
-        "pending_after_revoke",
-        "refused_denied",
-        "refused_by_bound",
-        "active",
-        "active_after_revoke",
-        "allow_again",
-        "confirmed",
-        "failed",
-        "disabled",
-        "expired_or_unknown",
-    ] {
+    // A short run (20 seeds under WASM) reaches the common states; the rare ones, which need a chain of unlucky calls,
+    // are asked of the default run (300) only. `a_written_history_reaches_every_state` asks all of them at any count.
+    for (what, from) in COMMON
+        .iter()
+        .map(|w| (w, 20))
+        .chain(RARE.iter().map(|w| (w, 300)))
+    {
         let reached = total.get(what).copied().unwrap_or(0) > 0;
-        assert!(!many || reached, "no history reached {what}: {total:?}");
+        assert!(
+            seeds().len() < from || reached,
+            "no history reached {what}: {total:?}"
+        );
+    }
+}
+
+/// States that 20 seeds reach by a wide margin (the least frequent, `disabled`, was hit 10 times in the failed nightly run).
+const COMMON: [&str; 10] = [
+    "clock_back",
+    "evicted",
+    "logout_ended",
+    "pending",
+    "refused_denied",
+    "active",
+    "allow_again",
+    "confirmed",
+    "disabled",
+    "expired_or_unknown",
+];
+
+/// States that 20 seeds miss now and then (the call to the provider that fails 16 times running, a token held back by
+/// a bound): the written history reaches them without chance.
+const RARE: [&str; 4] = [
+    "failed",
+    "pending_after_revoke",
+    "active_after_revoke",
+    "refused_by_bound",
+];
+
+#[test]
+fn a_written_history_reaches_every_state() {
+    let mut sim = Sim::new(0);
+    sim.scripted();
+    let hits = sim.hits.borrow();
+    for what in COMMON
+        .iter()
+        .chain(&RARE)
+        .chain(&["refused_confirmed_early"])
+    {
+        assert!(
+            hits.get(what).copied().unwrap_or(0) > 0,
+            "the written history did not reach {what}: {hits:?}"
+        );
     }
 }
 

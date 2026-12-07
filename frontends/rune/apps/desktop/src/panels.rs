@@ -93,6 +93,11 @@ impl PanelsUi {
         });
     }
 
+    /// Ask the Import variables dialog's field to take the focus when the dialog has just opened (`poll`, after every handler).
+    pub(crate) fn focus_import(&mut self, tx: &mut rune::Tx) {
+        self.variables.focus_import_field(tx);
+    }
+
     /// What the events of one dispatch say to the Activity panel's status line (a refusal, a revert, a restore, a checkpoint made):
     /// only while the panel is on screen, and the line goes when the tab is left.
     pub(crate) fn saw(&mut self, app: &AppState, events: &[Event]) {

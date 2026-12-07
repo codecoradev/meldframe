@@ -723,7 +723,7 @@
                                     ]
                                   }
                                 ],
-                                "key": "bind-popover-trigger",
+                                "key": "bind-popover-opacity-trigger",
                                 "role": "group"
                               }
                             ],
@@ -828,7 +828,7 @@
                                     ]
                                   }
                                 ],
-                                "key": "bind-popover-trigger",
+                                "key": "bind-popover-radius-trigger",
                                 "role": "group"
                               }
                             ],
@@ -1083,7 +1083,7 @@
                                 ]
                               }
                             ],
-                            "key": "bind-popover-trigger",
+                            "key": "bind-popover-fill-trigger",
                             "role": "group"
                           }
                         ],
@@ -4487,11 +4487,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "bind-popover-trigger",
+          "key": "bind-popover-opacity-trigger",
           "label": null,
           "opacity": 1.0,
           "parent": 65,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-trigger",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-opacity-trigger",
           "radius": 0.0,
           "rect": [
             78.42,
@@ -4513,7 +4513,7 @@
           "label": "Bind Opacity to a variable",
           "opacity": 1.0,
           "parent": 73,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-trigger/prop-opacity-bind",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-opacity-trigger/prop-opacity-bind",
           "radius": 8.0,
           "rect": [
             78.42,
@@ -4535,7 +4535,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 74,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-trigger/prop-opacity-bind/label",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-opacity-trigger/prop-opacity-bind/label",
           "radius": 0.0,
           "rect": [
             90.42,
@@ -4729,11 +4729,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "bind-popover-trigger",
+          "key": "bind-popover-radius-trigger",
           "label": null,
           "opacity": 1.0,
           "parent": 76,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-trigger",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-radius-trigger",
           "radius": 0.0,
           "rect": [
             222.45,
@@ -4755,7 +4755,7 @@
           "label": "Bind Radius to a variable",
           "opacity": 1.0,
           "parent": 84,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-trigger/prop-radius-bind",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-radius-trigger/prop-radius-bind",
           "radius": 8.0,
           "rect": [
             222.45,
@@ -4777,7 +4777,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 85,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-trigger/prop-radius-bind/label",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-radius-trigger/prop-radius-bind/label",
           "radius": 0.0,
           "rect": [
             234.45,
@@ -5301,11 +5301,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "bind-popover-trigger",
+          "key": "bind-popover-fill-trigger",
           "label": null,
           "opacity": 1.0,
           "parent": 100,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger",
           "radius": 0.0,
           "rect": [
             222.45,
@@ -5327,7 +5327,7 @@
           "label": "Bind Fill to a variable",
           "opacity": 1.0,
           "parent": 110,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger/prop-fill-bind",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind",
           "radius": 8.0,
           "rect": [
             222.45,
@@ -5349,7 +5349,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 111,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger/prop-fill-bind/label",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind/label",
           "radius": 0.0,
           "rect": [
             234.45,
@@ -10379,7 +10379,7 @@
                                     ]
                                   }
                                 ],
-                                "key": "bind-popover-trigger",
+                                "key": "bind-popover-opacity-trigger",
                                 "role": "group"
                               }
                             ],
@@ -10484,7 +10484,7 @@
                                     ]
                                   }
                                 ],
-                                "key": "bind-popover-trigger",
+                                "key": "bind-popover-radius-trigger",
                                 "role": "group"
                               }
                             ],
@@ -10739,7 +10739,7 @@
                                 ]
                               }
                             ],
-                            "key": "bind-popover-trigger",
+                            "key": "bind-popover-fill-trigger",
                             "role": "group"
                           }
                         ],
@@ -14143,11 +14143,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "bind-popover-trigger",
+          "key": "bind-popover-opacity-trigger",
           "label": null,
           "opacity": 1.0,
           "parent": 65,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-trigger",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-opacity-trigger",
           "radius": 0.0,
           "rect": [
             78.42,
@@ -14169,7 +14169,7 @@
           "label": "Bind Opacity to a variable",
           "opacity": 1.0,
           "parent": 73,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-trigger/prop-opacity-bind",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-opacity-trigger/prop-opacity-bind",
           "radius": 8.0,
           "rect": [
             78.42,
@@ -14191,7 +14191,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 74,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-trigger/prop-opacity-bind/label",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-opacity/bind-popover-opacity-trigger/prop-opacity-bind/label",
           "radius": 0.0,
           "rect": [
             90.42,
@@ -14385,11 +14385,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "bind-popover-trigger",
+          "key": "bind-popover-radius-trigger",
           "label": null,
           "opacity": 1.0,
           "parent": 76,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-trigger",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-radius-trigger",
           "radius": 0.0,
           "rect": [
             222.45,
@@ -14411,7 +14411,7 @@
           "label": "Bind Radius to a variable",
           "opacity": 1.0,
           "parent": 84,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-trigger/prop-radius-bind",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-radius-trigger/prop-radius-bind",
           "radius": 8.0,
           "rect": [
             222.45,
@@ -14433,7 +14433,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 85,
-          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-trigger/prop-radius-bind/label",
+          "path": "kit-root/#0/properties/section-appearance/appearance-fields/bind-row-radius/bind-popover-radius-trigger/prop-radius-bind/label",
           "radius": 0.0,
           "rect": [
             234.45,
@@ -14957,11 +14957,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "bind-popover-trigger",
+          "key": "bind-popover-fill-trigger",
           "label": null,
           "opacity": 1.0,
           "parent": 100,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger",
           "radius": 0.0,
           "rect": [
             222.45,
@@ -14983,7 +14983,7 @@
           "label": "Bind Fill to a variable",
           "opacity": 1.0,
           "parent": 110,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger/prop-fill-bind",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind",
           "radius": 8.0,
           "rect": [
             222.45,
@@ -15005,7 +15005,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 111,
-          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-trigger/prop-fill-bind/label",
+          "path": "kit-root/#0/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind/label",
           "radius": 0.0,
           "rect": [
             234.45,

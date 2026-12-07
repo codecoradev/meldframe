@@ -7,8 +7,8 @@
 
 use canvas_ui_rune::paint;
 use meldframe_app::Action;
-use rune::Key;
 use rune::shape::Op;
+use rune::{Key, KeyEvent, Mods};
 use serde_json::{Value, json};
 use variables_ui_rune::keys;
 
@@ -311,58 +311,77 @@ fn a_press_outside_closes_the_picker_and_a_row_binds_the_field_closes_it_and_the
     assert!(element(&rt, "prop-fill-bound").is_none());
 }
 
-/// A known gap, pinned and not fixed here: the web picker keeps Tab inside it. Here Tab goes from the search to the row and on the next
-/// press out of the open picker into the Layers panel, which comes after it in the order of the page, and the picker stays open.
-#[test]
-fn known_gap_tab_leaves_the_open_picker_after_its_last_row() {
-    let mut rt = window(&["r1"]);
-    click(&mut rt, "prop-fill-bind");
-    press(&mut rt, Key::Tab);
-    assert_eq!(
-        focused(&rt).as_deref(),
-        Some("picker-row-bg"),
-        "the row follows the search"
-    );
-    press(&mut rt, Key::Tab);
-    assert!(element(&rt, "picker").is_some(), "the picker is still open");
-    assert!(
-        !focus_in(&rt, "picker"),
-        "the gap closed: Tab stays inside the picker"
-    );
-    assert_eq!(focused(&rt).as_deref(), Some("layers-toggle"));
+/// Shift and Tab.
+fn shift_tab(rt: &mut Rt) {
+    rt.key(KeyEvent {
+        key: Key::Tab,
+        mods: Mods {
+            shift: true,
+            ..Mods::default()
+        },
+    });
+    settle(rt);
 }
 
-/// A known gap, pinned and not fixed here: the focus goes back to the button that opened a picker in the web copy. Here it goes back to
-/// the Opacity button whichever button opened it, except Opacity's own: the three bind buttons of the Appearance section are not told
-/// apart by the path Rune keeps for the opener. A defect of the editor root, found by this row.
+/// As the web picker does, Tab stays inside the open picker: from the search to the row, to the Close button of its header and round
+/// to the search again, and Shift+Tab goes back the same way. The picker stays open and the page under it takes no focus.
 #[test]
-fn known_gap_after_a_picker_closes_the_focus_is_on_the_opacity_bind_button_and_not_on_the_opener() {
+fn tab_stays_inside_the_open_picker() {
+    let mut rt = window(&["r1"]);
+    click(&mut rt, "prop-fill-bind");
+    assert!(focus_in(&rt, "prop-picker-query"));
+    let mut seen = Vec::new();
+    for _ in 0..6 {
+        press(&mut rt, Key::Tab);
+        assert!(element(&rt, "picker").is_some(), "the picker is still open");
+        let now = focused(&rt).expect("a focus");
+        assert!(
+            focus_in(&rt, "picker") || now == "close",
+            "Tab left the picker for {now}"
+        );
+        seen.push(now);
+    }
+    assert!(seen.contains(&"picker-row-bg".to_owned()), "{seen:?}");
+    assert!(seen.contains(&"close".to_owned()), "{seen:?}");
+    assert!(
+        seen.iter().filter(|k| *k == "picker-row-bg").count() >= 2,
+        "the order comes round: {seen:?}"
+    );
+    shift_tab(&mut rt);
+    assert!(element(&rt, "picker").is_some());
+    assert_ne!(focused(&rt).as_deref(), Some("layers-toggle"));
+}
+
+/// As in the web copy, the focus goes back to the button that opened a picker, whichever of the three bind buttons of the Appearance
+/// section it was. Rune gives the focus back to the trigger of a popover by its key, and the three popovers had one key.
+#[test]
+fn after_a_picker_closes_the_focus_is_on_the_button_that_opened_it() {
     for opener in ["prop-fill-bind", "prop-radius-bind", "prop-opacity-bind"] {
         let mut rt = window(&["r1"]);
         click(&mut rt, opener);
         press(&mut rt, Key::Escape);
-        assert_eq!(
-            focused(&rt).as_deref(),
-            Some("prop-opacity-bind"),
-            "{opener}: the gap closed, or changed"
-        );
+        assert_eq!(focused(&rt).as_deref(), Some(opener), "{opener}: Escape");
     }
 }
 
-/// A known gap, pinned: the web copy of the picker sits 8 px under its button with its end aligned to the button's. The Rune popover
-/// places itself by its own rule, which this test only reads: when it is exactly that the gap closed.
+/// As the web copy's, the picker is 8 points under its button with its end edge on the button's, for each of the three buttons.
 #[test]
-fn known_gap_the_picker_is_not_placed_8_points_under_its_button() {
-    let mut rt = window(&["r1"]);
-    click(&mut rt, "prop-fill-bind");
-    let trigger = must(&rt, "prop-fill-bind");
-    let picker = must(&rt, "picker");
-    let gap = picker.rect[1] - (trigger.rect[1] + trigger.rect[3]);
-    let aligned = (picker.rect[0] + picker.rect[2]) - (trigger.rect[0] + trigger.rect[2]);
-    assert!(
-        (gap - 8.0).abs() > 1.5 || aligned.abs() > 1.5,
-        "the gap closed: the picker is 8 points under the button and end aligned"
-    );
+fn the_picker_is_placed_8_points_under_its_button_with_its_end_on_the_buttons() {
+    for (opener, surface) in [
+        ("prop-fill-bind", "bind-popover-fill-content"),
+        ("prop-radius-bind", "bind-popover-radius-content"),
+        ("prop-opacity-bind", "bind-popover-opacity-content"),
+    ] {
+        let mut rt = window(&["r1"]);
+        click(&mut rt, opener);
+        let trigger = must(&rt, opener);
+        // The surface of the popover, which has the title row and the body of the picker in it.
+        let picker = must(&rt, surface);
+        let gap = picker.rect[1] - (trigger.rect[1] + trigger.rect[3]);
+        let aligned = (picker.rect[0] + picker.rect[2]) - (trigger.rect[0] + trigger.rect[2]);
+        assert!((gap - 8.0).abs() <= 1.5, "{opener}: {gap} points under");
+        assert!(aligned.abs() <= 1.5, "{opener}: end edges {aligned} apart");
+    }
 }
 
 #[test]

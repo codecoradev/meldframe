@@ -245,6 +245,13 @@ impl State {
         false
     }
 
+    /// Ask the field of the Import variables dialog to take the focus when the dialog has just opened, however it was opened. The window
+    /// calls it from `poll`, as it does [`State::follow_layers`]. True never.
+    pub(crate) fn focus_dialogs(&mut self, tx: &mut rune::Tx) -> bool {
+        self.panels.focus_import(tx);
+        false
+    }
+
     /// Whether the platform is a Mac.
     pub fn mac(&self) -> bool {
         self.mac
