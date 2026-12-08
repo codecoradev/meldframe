@@ -9,7 +9,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod layout_fixture;
 use layout_fixture::*;
 use meldframe_app::{Action, Effect, Event, Frame};
-use meldframe_protocol::{Command, SizeMode};
+use meldframe_protocol::{Command, Node, SizeMode};
 use serde_json::json;
 
 // --- reorder inside the frame -------------------------------------------------------------------------------------
@@ -398,4 +398,29 @@ fn a_reorder_a_reparent_and_a_drop_out_of_the_flow_are_each_confirmed_by_the_ser
     assert_eq!(kids(&a, Some("r")), ["a", "r1", "r2"]);
     let a = confirmed_drop("c", (1500.0, 900.0), (0.0, 0.0));
     assert_eq!(node(&a, "c").parent_id, None);
+}
+
+// --- a drop in a grid is a reorder in cell order -------------------------------------------------------------------
+
+#[test]
+fn a_drop_in_a_grid_reorders_by_the_cell_the_pointer_is_over() {
+    // A grid of two columns and two rows; the boxes come from the layout.
+    let nodes: Vec<Node> = serde_json::from_value(json!([
+        {"id": "gg", "type": "frame", "pos": "a0", "w": 220, "h": 120, "layout": "grid", "padding": 10, "gap": 10,
+         "columns": [{"kind": "fixed", "size": 100}, {"kind": "fixed", "size": 100}],
+         "rows": [{"kind": "fixed", "size": 50}, {"kind": "fixed", "size": 50}]},
+        {"id": "p", "type": "rect", "parentId": "gg", "pos": "a0", "w": 30, "h": 20},
+        {"id": "q", "type": "rect", "parentId": "gg", "pos": "a1", "w": 30, "h": 20},
+        {"id": "s", "type": "rect", "parentId": "gg", "pos": "a2", "w": 30, "h": 20}
+    ])).unwrap();
+    let mut a = app_of(nodes, true);
+    // `s` sits in the second cell of the first row (x 120..220, y 10..60). Dropping it on `p`'s cell (first cell)
+    // reorders it before `p`, in the cell order (row by row), as one step.
+    let sent = drop_node(&mut a, "s", (25.0, 20.0), (0.0, 0.0));
+    assert!(matches!(
+        sent.as_slice(),
+        [Command::Reorder { id, before: Some(b), after: None, pos: None }] if id == "s" && b == "p"
+    ));
+    assert_eq!(kids(&a, Some("gg")), ["s", "p", "q"]);
+    assert_eq!(steps(&a), 1);
 }
