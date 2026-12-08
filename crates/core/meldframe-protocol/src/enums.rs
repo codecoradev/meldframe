@@ -33,8 +33,7 @@ pub enum LayoutMode {
     None,
     Row,
     Column,
-    /// Children sit in the cells of `columns` and `rows`. Refused at write until the export can write it (slice 3 of
-    /// `docs/grid-layout.md` removes the guard).
+    /// Children sit in the cells of `columns` and `rows` (`docs/grid-layout.md`).
     Grid,
 }
 
