@@ -68,4 +68,11 @@ pub enum LayoutNote {
     MarginIgnored {},
     /// `absolute` on a node whose parent has no auto layout: every child of such a frame sits at its own position.
     AbsoluteIgnored {},
+    /// A `cell` on a child of a frame that is not a grid: it names no place, the child takes the flow or its position.
+    CellOnFlowParent {},
+    /// `justify: between` on a grid frame: it has no meaning there and counts as `start`.
+    BetweenIgnoredInGrid {},
+    /// `fill` on an axis whose span in the grid parent holds a hug track: the core and the export keep the node's own
+    /// size there (rule G6 b of `docs/grid-layout.md`).
+    FillChildFixedInHugTrack { axis: Axis },
 }

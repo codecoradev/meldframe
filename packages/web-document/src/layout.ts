@@ -51,5 +51,11 @@ export function noteText(n: LayoutNote): string {
       return 'The margin takes no room here: this node is not in the flow of an auto layout parent (there is none, or the node is absolute), so it sits where its position says.';
     case 'absoluteIgnored':
       return 'Absolute has no effect here: the parent has no auto layout, so every child sits at its own position.';
+    case 'cellOnFlowParent':
+      return 'A cell names a place in a grid frame: this parent has no grid, so the cell is not read.';
+    case 'betweenIgnoredInGrid':
+      return 'Between has no meaning in a grid: it counts as start.';
+    case 'fillChildFixedInHugTrack':
+      return `Fill ${axisWord(n.axis)} spans a hug track: the grid and the export keep this ${axisWord(n.axis)} at its own size.`;
   }
 }

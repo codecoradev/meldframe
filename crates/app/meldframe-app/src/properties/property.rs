@@ -7,8 +7,8 @@ use super::values::fill_kind;
 use meldframe_app_model::{Axis, FillKind, Property, Side};
 use meldframe_check::Limits;
 use meldframe_protocol::{
-    Bind, Border, DEFAULT_FILL, Gradient, GradientKind, GradientStop, Node, NodeKind, NodePatch,
-    Shadow,
+    Bind, Border, Cell, DEFAULT_FILL, Gradient, GradientKind, GradientStop, LayoutMode, Node,
+    NodeKind, NodePatch, Shadow, Track, TrackKind,
 };
 
 /// The fewest stops of a gradient (the core refuses fewer as `E_INVALID_GRADIENT`); the most is the core's limit.
@@ -208,6 +208,70 @@ pub fn property_patch(
             Axis::Width => patch.sw = Some(mode),
             Axis::Height => patch.sh = Some(mode),
         },
+        Property::SetTrack { axis, index, track } => {
+            if node.layout != LayoutMode::Grid {
+                return Err("invalid");
+            }
+            let list = tracks(node, axis);
+            let mut list = list.to_vec();
+            let Some(slot) = list.get_mut(index) else {
+                return Err("not_found");
+            };
+            *slot = track;
+            set_tracks(&mut patch, axis, list);
+        }
+        Property::AddTrack { axis } => {
+            if node.layout != LayoutMode::Grid {
+                return Err("invalid");
+            }
+            let list = tracks(node, axis);
+            let mut list = list.to_vec();
+            if list.len() >= Limits::default().max_grid_tracks {
+                return Err("limit");
+            }
+            list.push(Track {
+                kind: TrackKind::Fill,
+                size: None,
+            });
+            set_tracks(&mut patch, axis, list);
+        }
+        Property::RemoveTrack { axis, index } => {
+            if node.layout != LayoutMode::Grid {
+                return Err("invalid");
+            }
+            let list = tracks(node, axis);
+            let mut list = list.to_vec();
+            if index >= list.len() {
+                return Err("not_found");
+            }
+            if axis == Axis::Width && list.len() == 1 {
+                return Err("min_tracks");
+            }
+            list.remove(index);
+            set_tracks(&mut patch, axis, list);
+        }
+        Property::SetCell {
+            col,
+            row,
+            col_span,
+            row_span,
+        } => {
+            match (col, row) {
+                (Some(_), Some(_)) | (None, None) => {}
+                _ => return Err("invalid"),
+            }
+            let cleared = col.is_none();
+            patch.cell = Some(if cleared {
+                None
+            } else {
+                Some(Cell {
+                    col,
+                    row,
+                    col_span: col_span.max(1),
+                    row_span: row_span.max(1),
+                })
+            });
+        }
         Property::Align(a) => patch.align = Some(a),
         Property::Justify(j) => patch.justify = Some(j),
         Property::Absolute(v) => patch.absolute = Some(v),
@@ -278,4 +342,22 @@ fn fill_type_patch(n: &Node, kind: FillKind, painted: &str) -> NodePatch {
         }
     }
     p
+}
+
+/// The tracks of one axis of a grid frame (the caller refuses a node that is not one).
+fn tracks(node: &Node, axis: Axis) -> &[Track] {
+    if axis == Axis::Width {
+        &node.columns
+    } else {
+        &node.rows
+    }
+}
+
+/// Write the whole track list of one axis into the patch, as the file does (a whole-list field).
+fn set_tracks(patch: &mut NodePatch, axis: Axis, list: Vec<Track>) {
+    if axis == Axis::Width {
+        patch.columns = Some(list);
+    } else {
+        patch.rows = Some(list);
+    }
 }

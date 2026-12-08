@@ -16,7 +16,7 @@ export const TEXT = { radius: false, clip: false, fontSize: true, layout: false,
 const base: Properties = {
   id: 'n', name: 'Hero', kind: 'frame', x: 10, y: 20, w: 300, h: 120,
   fill: FILL_A, fillKind: 'solid', gradientAllowed: true, imageAllowed: true, minStops: 2, maxStops: 8,
-  border: { width: 0, color: LINE_A, position: 'inside' }, shadows: [], maxShadows: 4,
+  border: { width: 0, color: LINE_A, position: 'inside' }, shadows: [], maxShadows: 4, columns: [], rows: [], cell: undefined, maxTracks: 24,
   radius: 8, layout: 'none', gap: 8, padding: zero, margin: zero, sw: 'fixed', sh: 'fixed', align: 'start', justify: 'start',
   absolute: false, inLayout: false, positionLocked: false, notes: [], sections: FRAME,
   text: '', fontSize: TEXT_SIZE, opacity: 0.5, clip: true, bound: [], bindings: [],

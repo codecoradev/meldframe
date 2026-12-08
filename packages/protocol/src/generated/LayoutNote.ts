@@ -5,4 +5,4 @@ import type { Axis } from "./Axis";
  * A setting of the selected node that has no effect where it is. Each one is a rule of `docs/fidelity-contract.md`
  * (G1 and the table of section 6); the front end words it.
  */
-export type LayoutNote = { "note": "fillUnderHug", axis: Axis, } | { "note": "absoluteFillIgnored", axis: Axis, } | { "note": "hugIgnored", axis: Axis, } | { "note": "marginIgnored", } | { "note": "absoluteIgnored", };
+export type LayoutNote = { "note": "fillUnderHug", axis: Axis, } | { "note": "absoluteFillIgnored", axis: Axis, } | { "note": "hugIgnored", axis: Axis, } | { "note": "marginIgnored", } | { "note": "absoluteIgnored", } | { "note": "cellOnFlowParent", } | { "note": "betweenIgnoredInGrid", } | { "note": "fillChildFixedInHugTrack", axis: Axis, };
