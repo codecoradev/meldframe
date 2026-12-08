@@ -115,6 +115,7 @@ pub fn properties(
         max_tracks: Limits::default().max_grid_tracks,
         absolute: n.absolute,
         in_layout: flows,
+        parent_grid: parent.is_some_and(|p| p.layout == meldframe_protocol::LayoutMode::Grid),
         position_locked: drawn.is_some() && flows && !n.absolute,
         notes: layout_notes(n, parent),
         sections: Sections {

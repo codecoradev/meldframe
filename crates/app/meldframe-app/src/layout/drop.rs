@@ -91,8 +91,9 @@ pub fn drop_slot(nodes: &[Node], rects: &[(String, Rect)], d: &Drag) -> Option<S
     match aim(nodes, rects, n, d) {
         Aim::Reorder(frame) | Aim::Into(frame) => {
             let sibs = flow_siblings(nodes, rects, frame, &HashSet::from([n.id.as_str()]));
-            let index = index_at(frame, &sibs, d.at);
-            let line = slot_line(rects, frame, &sibs, index);
+            let index = index_at(frame, &sibs, d.at, rects);
+            let boxes: HashMap<&str, Rect> = rects.iter().map(|(i, r)| (i.as_str(), *r)).collect();
+            let line = slot_line(rects, frame, &sibs, index, &boxes);
             Some(Slot {
                 frame: frame.id.clone(),
                 index,
@@ -155,7 +156,37 @@ pub(crate) fn slot_line(
     frame: &Node,
     sibs: &[(&Node, f64)],
     index: usize,
+    boxes: &HashMap<&str, Rect>,
 ) -> Rect {
+    if frame.layout == LayoutMode::Grid {
+        // The line before the cell the pointer is over: the left edge of the sibling at `index`, the right edge of the
+        // last one past it, and the inside of the frame when the cells end.
+        let at = sibs
+            .get(index)
+            .and_then(|(k, _)| boxes.get(k.id.as_str()))
+            .map(|r| r.x)
+            .unwrap_or_else(|| {
+                sibs.last()
+                    .and_then(|(k, _)| boxes.get(k.id.as_str()))
+                    .map_or(0.0, |r| r.x + r.w)
+            });
+        let top = sibs
+            .iter()
+            .filter_map(|(k, _)| boxes.get(k.id.as_str()))
+            .map(|r| r.y)
+            .fold(f64::INFINITY, f64::min);
+        let bottom = sibs
+            .iter()
+            .filter_map(|(k, _)| boxes.get(k.id.as_str()))
+            .map(|r| r.y + r.h)
+            .fold(f64::NEG_INFINITY, f64::max);
+        return Rect {
+            x: at - 2.0,
+            y: top,
+            w: 4.0,
+            h: bottom - top,
+        };
+    }
     let row = frame.layout == LayoutMode::Row;
     let of = |i: usize| sibs.get(i).and_then(|(k, _)| box_of(rects, &k.id));
     let (prev, next) = (index.checked_sub(1).and_then(of), of(index));
@@ -295,6 +326,7 @@ pub(crate) fn flow_siblings<'a>(
     skip: &HashSet<&str>,
 ) -> Vec<(&'a Node, f64)> {
     let row = frame.layout == LayoutMode::Row;
+    let grid = frame.layout == LayoutMode::Grid;
     let kids = children_map(nodes);
     let boxes: HashMap<&str, Rect> = rects.iter().map(|(i, r)| (i.as_str(), *r)).collect();
     let mut out = Vec::new();
@@ -306,7 +338,11 @@ pub(crate) fn flow_siblings<'a>(
         if let Some(r) = boxes.get(k.id.as_str()).copied() {
             out.push((
                 k,
-                if row {
+                if grid {
+                    // Cell order, row by row: the key packs the row and the column of the centre into one number
+                    // that grows like reading order (the plan of E3.6, section 6).
+                    cell_key(r)
+                } else if row {
                     r.x + r.w / 2.0
                 } else {
                     r.y + r.h / 2.0
@@ -317,8 +353,38 @@ pub(crate) fn flow_siblings<'a>(
     out
 }
 
+/// The reading-order key of a cell: the row the centre sits in, then the column, both in one number.
+fn cell_key(r: Rect) -> f64 {
+    (r.y + r.h / 2.0) * 1_000_000.0 + (r.x + r.w / 2.0)
+}
+
 /// How many of the flow siblings the pointer is past: the place it puts a node in the flow.
-pub(crate) fn index_at(frame: &Node, siblings: &[(&Node, f64)], at: (f64, f64)) -> usize {
+pub(crate) fn index_at(
+    frame: &Node,
+    siblings: &[(&Node, f64)],
+    at: (f64, f64),
+    rects: &[(String, Rect)],
+) -> usize {
+    if frame.layout == LayoutMode::Grid {
+        // The index of the cell the pointer is over, in the cell order (row by row): the sibling whose box holds the
+        // pointer names the cell; past every box, the reading-order key of the pointer counts on its own.
+        let boxes: HashMap<&str, Rect> = rects.iter().map(|(i, r)| (i.as_str(), *r)).collect();
+        let over = siblings
+            .iter()
+            .position(|(k, _)| boxes.get(k.id.as_str()).is_some_and(|r| contains(*r, at)));
+        return over.unwrap_or_else(|| {
+            // The pointer is between the boxes: count the siblings that read before it (row, then column).
+            siblings
+                .iter()
+                .filter(|(k, _)| {
+                    boxes.get(k.id.as_str()).is_some_and(|r| {
+                        let (ry, rx) = (r.y + r.h / 2.0, r.x + r.w / 2.0);
+                        (ry, rx) < (at.1, at.0)
+                    })
+                })
+                .count()
+        });
+    }
     let p = if frame.layout == LayoutMode::Row {
         at.0
     } else {
@@ -336,7 +402,7 @@ fn reorder(
     at: (f64, f64),
 ) -> Vec<Command> {
     let sibs = flow_siblings(nodes, rects, frame, &HashSet::from([n.id.as_str()]));
-    let idx = index_at(frame, &sibs, at);
+    let idx = index_at(frame, &sibs, at, rects);
     let now = sibs.iter().filter(|(s, _)| sib_cmp(s, n).is_lt()).count();
     if idx == now {
         return Vec::new();
@@ -363,7 +429,7 @@ fn into_flow(
     at: (f64, f64),
 ) -> Result<Vec<Command>, ApplyError> {
     let sibs = flow_siblings(nodes, rects, frame, &HashSet::from([n.id.as_str()]));
-    let idx = index_at(frame, &sibs, at);
+    let idx = index_at(frame, &sibs, at, rects);
     let (lo, hi) = slot_bounds(nodes, frame, &HashSet::from([n.id.as_str()]), &sibs, idx);
     let pos = fracindex::between(lo, hi).map_err(|e| ApplyError::InvalidPos(e.to_string()))?;
     Ok(vec![Command::Reparent {
