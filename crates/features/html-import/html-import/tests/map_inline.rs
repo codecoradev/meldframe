@@ -105,12 +105,12 @@ fn an_inline_child_of_a_column_flex_container_stretches_as_a_browser_does() {
 }
 
 #[test]
-fn a_grid_is_a_column_with_the_row_gap_between_its_children() {
+fn a_grid_of_one_column_has_the_row_gap_between_its_children() {
     let ns = import_nodes(
-        "<div id=g style=\"display:grid;grid-template-columns:1fr 1fr;row-gap:12px;width:300px\"><div style=\"height:5px\"></div><div style=\"height:5px\"></div></div>",
+        "<div id=g style=\"display:grid;grid-template-columns:1fr;row-gap:12px;width:300px\"><div style=\"height:5px\"></div><div style=\"height:5px\"></div></div>",
     );
     let g = named(&ns, "g");
-    assert_eq!((g.layout, g.gap), (LayoutMode::Column, 12.0));
+    assert_eq!((g.layout, g.gap), (LayoutMode::Grid, 12.0));
 }
 
 #[test]

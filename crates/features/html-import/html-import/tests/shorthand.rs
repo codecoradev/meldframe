@@ -353,3 +353,50 @@ fn a_word_that_is_not_a_colour_is_refused_and_never_put_in_the_colour_slot() {
         "border-left-color:CurrentColor"
     );
 }
+
+#[test]
+fn a_grid_placement_is_its_start_and_its_end_with_an_end_of_auto_when_there_is_one_word() {
+    assert_eq!(
+        longhands("grid-column").unwrap(),
+        ["grid-column-start", "grid-column-end"]
+    );
+    assert_eq!(
+        longhands("grid-row").unwrap(),
+        ["grid-row-start", "grid-row-end"]
+    );
+    assert_eq!(
+        ex("grid-column", "2"),
+        ["grid-column-start:2", "grid-column-end:auto"]
+    );
+    assert_eq!(
+        ex("grid-column", "span 2"),
+        ["grid-column-start:span 2", "grid-column-end:auto"]
+    );
+    assert_eq!(
+        ex("grid-row", "1 / span 3"),
+        ["grid-row-start:1", "grid-row-end:span 3"]
+    );
+    assert_eq!(
+        ex("grid-row", "1/3"),
+        ["grid-row-start:1", "grid-row-end:3"]
+    );
+    assert_eq!(
+        ex("grid-column", "  auto  /  4 "),
+        ["grid-column-start:auto", "grid-column-end:4"]
+    );
+    // A CSS-wide keyword goes to both.
+    assert_eq!(
+        ex("grid-row", "inherit"),
+        ["grid-row-start:inherit", "grid-row-end:inherit"]
+    );
+}
+
+#[test]
+fn a_grid_placement_of_more_than_two_parts_or_an_empty_part_is_refused_whole() {
+    assert_eq!(no("grid-column", "1 / 2 / 3"), "too_many_values");
+    assert_eq!(no("grid-row", "1 / 2 / 3 / 4"), "too_many_values");
+    assert_eq!(no("grid-column", "1 /"), "grid_line");
+    assert_eq!(no("grid-column", "/ 2"), "grid_line");
+    assert_eq!(no("grid-column", "/"), "grid_line");
+    assert_eq!(no("grid-row", ""), "grid_line");
+}

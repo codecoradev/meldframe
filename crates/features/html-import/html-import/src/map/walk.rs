@@ -197,11 +197,11 @@ impl<'a> Walk<'a> {
 
     /// What the declarations of a box say that no stage carried: the notes of the style stage, the properties the
     /// mapping does not read, and generated content.
-    pub(super) fn leftovers(&mut self, s: &Style, exported: bool, n: &mut Notes) {
+    pub(super) fn leftovers(&mut self, s: &Style, exported: bool, item: bool, n: &mut Notes) {
         for note in &s.notes {
             n.lose(&note.property, &note.value, note.code);
         }
-        refuse::scan(s, exported, n);
+        refuse::scan(s, exported, refuse::Grid::of(s, item), n);
         let content = |p: &crate::css::Props| p.get("content").map(|c| c.value.trim().to_owned());
         let real = |c: Option<String>, empty_ok: bool| {
             c.is_some_and(|c| {
@@ -273,7 +273,8 @@ impl<'a> Walk<'a> {
             has_children: !items.is_empty(),
         };
         let paint = self.read_paint(s, el, &ctx, &mut n);
-        self.leftovers(s, el.attr("data-node").is_some(), &mut n);
+        let item = p.grid.is_some() && !self.is_absolute(id);
+        self.leftovers(s, el.attr("data-node").is_some(), item, &mut n);
         let at = place(s, &mut n);
         let mut apad = authored_padding(s, &mut n);
         if control {
@@ -347,7 +348,7 @@ impl<'a> Walk<'a> {
 
         // A box with nothing in it: an ellipse, a rect, or a frame that hugs its padding.
         if items.is_empty() && !control {
-            let flex = display(s).contains("flex");
+            let flex = display(s).contains("flex") || display(s).contains("grid");
             // A rect has a size that content does not decide: each axis is a pixel size or a fill. An empty box that
             // hugs on an axis is a frame (the export writes a rect and an empty frame alike).
             let decided = |a: Axis| a.mode != SizeMode::Hug;
@@ -390,7 +391,7 @@ impl<'a> Walk<'a> {
             && items
                 .iter()
                 .all(|i| matches!(i, Item::Box(c) if self.is_absolute(*c)));
-        let fl: Flow = flow(s, &mut n, all_abs && !control, tag == "button");
+        let mut fl: Flow = flow(s, &mut n, all_abs && !control, tag == "button");
         let mut node = blank(NodeKind::Frame);
         paint.apply(&mut node);
         set_padding(&mut node, pad);
@@ -398,6 +399,8 @@ impl<'a> Walk<'a> {
         node.gap = fl.gap;
         node.align = fl.align;
         node.justify = fl.justify;
+        node.columns = std::mem::take(&mut fl.columns);
+        node.rows = std::mem::take(&mut fl.rows);
         node.clip = clip(s, &mut n);
         let g = grow_box(pad);
         set_size(&mut node, aw, ah, g);

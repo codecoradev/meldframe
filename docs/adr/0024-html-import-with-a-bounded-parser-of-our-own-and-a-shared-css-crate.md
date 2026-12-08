@@ -50,3 +50,5 @@ status: accepted
 ## Plan
 
 The slices are those of section 6 of `docs/import-html.md`, tracked in issue #272 and `docs/epics.md` (E4.4): 0 this record and the docs; 1 `meldframe-css`; 2 the tree builder with hostile tests; 3 the CSS reader and the Tailwind decoder; 4 the mapping of structure, layout, sizing and text; 5 the mapping of paint; 7 the tool; 8 the oracle extensions. Slice 6 of the note (the tests) is not a slice of its own: each slice lands with its tests, written first. Slice 9 (later decisions) is not scheduled. The order is the note's. The owner gave no timing; starting now, in parallel with other work, is the author's reading of the order and is reversible (decision 41).
+
+Built, 8 Dec 2026: the importer reads CSS grid (E3.6 slice 8; the Built note of ADR-0028 has what it reads, the choices where the plan was silent and what is not covered). The bounded parser, the limits and the shared CSS crate of this record are unchanged.

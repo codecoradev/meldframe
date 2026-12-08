@@ -251,16 +251,18 @@ fn overflow_decides_clip_and_the_model_default_is_never_left_to_chance() {
 }
 
 #[test]
-fn grid_is_a_column_of_its_children_and_each_grid_property_is_listed() {
+fn grid_is_a_grid_frame_and_only_what_the_model_has_no_field_for_is_listed() {
     let i = run(
         "<div id=a style=\"display:grid;grid-template-columns:1fr 1fr;grid-gap:4px;width:300px\"><div style=\"width:5px;height:5px\"></div><div style=\"width:5px;height:5px\"></div></div>",
     );
     let a = &nodes(&i)[0];
-    assert_eq!(a.layout, LayoutMode::Column);
+    assert_eq!(a.layout, LayoutMode::Grid);
+    assert_eq!(a.columns.len(), 2);
     let l = lost(&i, "a");
-    assert!(
-        l.contains(&"grid-template-columns".to_string()) && l.contains(&"grid-gap".to_string()),
-        "{l:?}"
+    assert_eq!(
+        l,
+        ["grid-gap"],
+        "the template is read and `grid-gap` is not"
     );
 }
 

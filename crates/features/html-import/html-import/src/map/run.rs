@@ -1,5 +1,6 @@
 //! The import itself: the text parsed, styled and walked, and the tree of nodes made a list of commands.
 
+use super::grid_settle::settle;
 use super::walk::Walk;
 use super::{
     AssetRef, ImportError, Imported, MAX_COMMANDS, MAX_INPUT_BYTES, NodeInfo, Options, Skipped,
@@ -26,7 +27,11 @@ pub fn import(html: &str, css: &str, options: &Options) -> Result<Imported, Impo
     let mut report = parsed.report;
     let styles = style_tree(&parsed.tree, css, &CssLimits::default(), &mut report);
     let mut walk = Walk::new(&parsed.tree, &styles, &mut report, options);
-    let root = walk.page();
+    let mut root = walk.page();
+    // The tree is made: a grid decides which of its items fill and which hug, by the tracks they land in.
+    if let Some(r) = root.as_mut() {
+        settle(r);
+    }
     // Past the cap the walk stopped early: the page makes at least that many nodes, and the call is refused.
     if walk.made() > MAX_COMMANDS {
         return Err(ImportError::TooMany {

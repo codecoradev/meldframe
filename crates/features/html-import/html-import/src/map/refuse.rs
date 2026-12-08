@@ -49,6 +49,39 @@ const READ: &[&str] = &[
     "list-style-position",
 ];
 
+/// What a grid container reads (each says its own refusals) and what an item of one reads.
+const GRID_BOX: &[&str] = &[
+    "grid-template-columns",
+    "grid-template-rows",
+    "justify-items",
+    "grid-auto-rows",
+    "grid-auto-columns",
+    "grid-auto-flow",
+];
+const GRID_ITEM: &[&str] = &[
+    "grid-column-start",
+    "grid-column-end",
+    "grid-row-start",
+    "grid-row-end",
+    "justify-self",
+];
+
+/// What the box is in a grid: a container reads the first list, an item of one the second.
+#[derive(Debug, Clone, Copy, Default)]
+pub(super) struct Grid {
+    pub container: bool,
+    pub item: bool,
+}
+
+impl Grid {
+    pub fn of(s: &Style, item: bool) -> Grid {
+        Grid {
+            container: super::node::display(s).contains("grid"),
+            item,
+        }
+    }
+}
+
 /// Values that mean nothing: the property is at its initial value.
 fn initial(name: &str, v: &str) -> bool {
     let zero = matches!(v, "0" | "0px");
@@ -58,6 +91,7 @@ fn initial(name: &str, v: &str) -> bool {
         "text-overflow" => v == "clip",
         "text-shadow" | "transform" | "rotate" | "scale" | "translate" | "float" | "max-width"
         | "max-height" | "columns" | "object-fit" => v == "none" || v == "normal" || v == "fill",
+        "align-content" => v == "normal",
         "clear" | "aspect-ratio" | "z-index" | "object-position" => v == "auto" || v == "0 0",
         "order" => v == "0",
         "vertical-align" => v == "baseline",
@@ -89,12 +123,14 @@ fn export_form(name: &str, v: &str) -> bool {
 }
 
 /// List the declarations of `s` that are neither read nor answered by the paint stage.
-pub(super) fn scan(s: &Style, exported: bool, n: &mut Notes) {
+pub(super) fn scan(s: &Style, exported: bool, grid: Grid, n: &mut Notes) {
     for (name, prop) in s.declared() {
         if !matches!(prop.source, Source::Author | Source::Inline) {
             continue;
         }
-        if READ.contains(&name) || crate::paint::handles(name) {
+        let read = (grid.container && GRID_BOX.contains(&name))
+            || (grid.item && GRID_ITEM.contains(&name));
+        if READ.contains(&name) || read || crate::paint::handles(name) {
             continue;
         }
         let v = prop.value.trim();

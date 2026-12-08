@@ -3,10 +3,10 @@
 //! back into the declarations the CSS reader produces, so that one cascade serves both:
 //!
 //! - the named utilities (`flex`, `flex-row`, `flex-col`, `shrink-0`, `overflow-hidden`, `self-stretch`,
-//!   `items-start|center|end`, `justify-start|between`, `text-center|right`, `whitespace-pre|pre-wrap`, `w-fit`,
+//!   `items-start|center|end`, `justify-start|between`, `grid`, `auto-rows-max`, `justify-items-start`, `justify-self-stretch`, `text-center|right`, `whitespace-pre|pre-wrap`, `w-fit`,
 //!   `w-auto`, `h-auto`, `absolute`, `relative`, `pointer-events-none`, `content-['']`);
 //! - the arbitrary-value utilities (`left-[..]`, `top-[..]`, `inset-[..]`, `w-[..]`, `h-[..]`, `min-w-[..]`,
-//!   `min-h-[..]`, `gap-[..]`, `p-[..]`, `m-[..]`, `flex-[..]`, `text-[length:..]`, `font-[..]`, `leading-[..]`,
+//!   `min-h-[..]`, `gap-[..]`, `grid-cols-[..]`, `grid-rows-[..]`, `col-[..]`, `row-[..]`, `p-[..]`, `m-[..]`, `flex-[..]`, `text-[length:..]`, `font-[..]`, `leading-[..]`,
 //!   `text-[color:..]`, `bg-[color:..]`, `rounded-[..]`, `opacity-[..]`, `shadow-[..]`);
 //! - the arbitrary property `[prop:value]` (also a custom property);
 //! - the `after:` variant, which is the `::after` box.
@@ -34,6 +34,10 @@ const FIXED: &[(&str, &str, &str)] = &[
     ("absolute", "position", "absolute"),
     ("relative", "position", "relative"),
     ("flex", "display", "flex"),
+    ("grid", "display", "grid"),
+    ("auto-rows-max", "grid-auto-rows", "max-content"),
+    ("justify-items-start", "justify-items", "start"),
+    ("justify-self-stretch", "justify-self", "stretch"),
     ("flex-row", "flex-direction", "row"),
     ("flex-col", "flex-direction", "column"),
     ("shrink-0", "flex-shrink", "0"),
@@ -65,6 +69,10 @@ const PREFIXED: &[(&str, &str)] = &[
     ("min-w-[", "min-width"),
     ("min-h-[", "min-height"),
     ("gap-[", "gap"),
+    ("grid-cols-[", "grid-template-columns"),
+    ("grid-rows-[", "grid-template-rows"),
+    ("col-[", "grid-column"),
+    ("row-[", "grid-row"),
     ("p-[", "padding"),
     ("m-[", "margin"),
     ("flex-[", "flex"),

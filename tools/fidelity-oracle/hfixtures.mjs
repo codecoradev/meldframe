@@ -53,3 +53,21 @@ add('h11-decor', 'a border, a radius, a shadow, an opacity and a gradient on bor
 add('h12-wrapper', 'wrapper divs that make no node, an inline style, a hidden element and nesting two levels deep',
   '.outer{width:500px;padding:10px;background:#eee}.gone{display:none}',
   '<div class="outer"><div><div style="display:flex;gap:6px"><div style="width:50px;height:50px;background:#f87171"></div><div class="gone"></div><div style="width:70px;height:30px;background:#60a5fa;margin-left:4px"></div></div></div><div style="margin-top:12px"><div style="width:200px;height:20px;background:#34d399"></div></div></div>');
+
+// Grid pages (docs/grid-layout.md section 9, docs/import-html.md section 13): the subset the importer reads as a grid. An item with no size
+// stretches to its cell in a browser and is read as fill; an item with a size keeps it.
+add('h13-grid-tracks', 'a grid of fixed, share and hug tracks with a gap and padding: items with no size stretch to their cell, the hug row is as tall as its tallest item',
+  '.g{display:grid;grid-template-columns:100px minmax(0,2fr) minmax(0,1fr);grid-template-rows:60px max-content;gap:10px;padding:10px;width:600px;background:#eee}.a{background:#f87171}.b{background:#60a5fa}.c{background:#34d399}.d{height:30px;background:#fbbf24}.e{height:50px;background:#a78bfa}.f{height:20px;background:#fb7185}',
+  '<div class="g"><div class="a"></div><div class="b"></div><div class="c"></div><div class="d"></div><div class="e"></div><div class="f"></div></div>');
+
+add('h14-grid-cells', 'children placed by line and by span: an item over two columns, one over two rows, and two placed by one line only',
+  '.g{display:grid;grid-template-columns:repeat(3,80px);grid-template-rows:50px 50px 50px;gap:8px;width:300px;background:#eee}.a{grid-column:1 / span 2;grid-row:1;background:#f87171}.b{grid-column:3;grid-row:1 / span 2;background:#60a5fa}.c{grid-column:2;grid-row:3;background:#34d399}.d{grid-column:1;grid-row:2;background:#fbbf24}',
+  '<div class="g"><div class="a"></div><div class="b"></div><div class="c"></div><div class="d"></div></div>');
+
+add('h15-grid-align', 'justify-items center and align-items end on sized items in fixed cells: each item is placed by the free space of its cell',
+  '.g{display:grid;grid-template-columns:140px 140px;grid-template-rows:90px 90px;justify-items:center;align-items:end;width:300px;background:#eee}.a{width:60px;height:30px;background:#f87171}.b{width:100px;height:50px;background:#60a5fa}.c{width:20px;height:20px;background:#34d399}.d{width:140px;height:90px;background:#fbbf24}',
+  '<div class="g"><div class="a"></div><div class="b"></div><div class="c"></div><div class="d"></div></div>');
+
+add('h16-grid-one-column', 'a one-column grid with a gap between its rows, an item that stretches by justify-self and rows that hug their items',
+  '.g{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:200px;background:#eee}.a{height:20px;background:#f87171}.b{height:30px;background:#60a5fa}.c{height:40px;justify-self:stretch;background:#34d399}',
+  '<div class="g"><div class="a"></div><div class="b"></div><div class="c"></div></div>');

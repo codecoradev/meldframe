@@ -1,12 +1,14 @@
 //! The fields of a node that the mapping decides: the blank node (every field written explicitly, section 3.1),
 //! the place of a box, its margins and padding, its flow (layout, alignment, gap) and what it is made of.
 
+use super::grid::{self, Items};
 use super::notes::Notes;
 use super::size::{Axis, Parent, converted};
 use crate::css::Style;
 use crate::paint::Asset;
 use meldframe_protocol::{
     Align, Bind, Border, Justify, LayoutMode, Node, NodeKind, ShaderPreset, SizeMode, TextAlign,
+    Track,
 };
 
 /// A node of the result before its id is known: the tree of the page, with what is said about each node.
@@ -189,7 +191,7 @@ pub(super) fn place(s: &Style, n: &mut Notes) -> Place {
 }
 
 /// How a box lays out its children, from its `display` and what is in it.
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone)]
 pub(super) struct Flow {
     pub layout: LayoutMode,
     pub flex: bool,
@@ -200,6 +202,11 @@ pub(super) struct Flow {
     pub align: Align,
     pub justify: Justify,
     pub gap: f64,
+    /// A grid container: how it places its items.
+    pub grid: Option<Items>,
+    /// The tracks of a grid container.
+    pub columns: Vec<Track>,
+    pub rows: Vec<Track>,
 }
 
 /// Is the element a flex or grid container? Its children are items of it, whatever their display was (blockified).
@@ -215,7 +222,7 @@ pub(super) fn display(s: &Style) -> String {
         .unwrap_or_default()
 }
 
-fn after_safe(v: &str) -> &str {
+pub(super) fn after_safe(v: &str) -> &str {
     v.strip_prefix("safe ")
         .or_else(|| v.strip_prefix("unsafe "))
         .unwrap_or(v)
@@ -238,16 +245,21 @@ pub(super) fn flow(s: &Style, n: &mut Notes, all_absolute: bool, button: bool) -
         align: Align::Start,
         justify: Justify::Start,
         gap: 0.0,
+        grid: None,
+        columns: Vec::new(),
+        rows: Vec::new(),
     };
     if grid {
-        n.change("display", &d, "layout column");
-        let gap = s
-            .len("row-gap")
-            .filter(|l| l.px >= 0.0)
-            .map_or(0.0, |l| l.px);
+        let g = grid::frame(s, n);
         return Flow {
-            gap,
+            layout: LayoutMode::Grid,
+            gap: g.gap,
             items: true,
+            align: g.align,
+            justify: g.justify,
+            grid: Some(g.items),
+            columns: g.columns,
+            rows: g.rows,
             ..plain
         };
     }
@@ -344,6 +356,9 @@ pub(super) fn flow(s: &Style, n: &mut Notes, all_absolute: bool, button: bool) -
         align,
         justify,
         gap,
+        grid: None,
+        columns: Vec::new(),
+        rows: Vec::new(),
     }
 }
 
@@ -380,10 +395,20 @@ pub(super) fn visible(node: &mut Node, s: &Style, n: &mut Notes) {
 
 /// A parent for the children of a box.
 pub(super) fn parent_of(f: &Flow, aw: Axis, ah: Axis, w: Option<f64>, h: Option<f64>) -> Parent {
+    // An item of a grid fills or hugs by its track, which is known only when the tree is made (`grid_settle`): what
+    // the frame itself does on the axis does not decide it, so the item is not told that its parent hugs.
+    let by_tracks = |a: Axis| {
+        if f.grid.is_some() {
+            SizeMode::Fixed
+        } else {
+            a.mode
+        }
+    };
     Parent {
         layout: f.layout,
-        sw: aw.mode,
-        sh: ah.mode,
+        sw: by_tracks(aw),
+        sh: by_tracks(ah),
+        grid: f.grid,
         stretch: f.stretch,
         flex: f.flex,
         blockified: f.items,
