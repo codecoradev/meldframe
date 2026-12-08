@@ -10,6 +10,7 @@ pub mod canvas;
 pub mod canvas_overlay;
 pub mod draw;
 pub mod drop;
+pub(crate) mod drop_order;
 pub mod handle;
 pub mod multi;
 pub mod nudge;
