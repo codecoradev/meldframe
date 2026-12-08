@@ -64,4 +64,4 @@ pub use state::{
     Properties, Sections, Tool,
 };
 pub use text_edit::{TextEdit, TextEditOp};
-pub use text_field::{ShadowPart, TextField, TypedText};
+pub use text_field::{CellPart, ShadowPart, TextField, TypedText};

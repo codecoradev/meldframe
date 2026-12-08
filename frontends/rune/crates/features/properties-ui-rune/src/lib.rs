@@ -33,10 +33,12 @@
 mod appearance;
 mod bind;
 mod border;
+mod cell;
 mod chip;
 mod ctx;
 mod fill;
 mod frame;
+mod grid;
 mod image;
 mod layout;
 mod panel;

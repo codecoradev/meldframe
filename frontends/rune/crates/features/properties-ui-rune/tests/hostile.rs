@@ -109,3 +109,38 @@ fn a_name_of_the_longest_length_stays_inside_its_field_and_the_panel_keeps_its_w
         "and the box inside the panel"
     );
 }
+
+#[test]
+fn a_hostile_name_on_a_child_of_a_grid_is_clean_and_a_long_number_in_a_track_keeps_the_panel_width()
+{
+    let file = nodes(
+        &json!([
+            {"id": "root", "type": "frame", "name": "Page", "x": 0, "y": 0, "w": 800, "h": 560},
+            {"id": "g", "type": "frame", "name": format!("Gr{RLO}id{ZWSP}"), "parentId": "root", "x": 0, "y": 0, "w": 400, "h": 300,
+             "layout": "grid", "columns": [{"kind": "fixed", "size": 100}]},
+            {"id": "evil", "type": "rect", "name": format!("He{RLO}ro x{ZWSP}"), "parentId": "g", "w": 30, "h": 40,
+             "cell": {"col": 1, "row": 1}}
+        ])
+        .to_string(),
+    );
+    let rt = window(file.clone(), &["evil"], Theme::Dark);
+    assert_eq!(shown(&rt, "name"), "Hero x");
+    assert!(element(&rt, "section-cell").is_some());
+    assert_clean(&rt);
+    let mut rt = window(file, &["g"], Theme::Dark);
+    assert_clean(&rt);
+    // What is typed in a track's size is sent as typed (the app layer parses it), and a very long text stays in the card.
+    let typed = format!("1{RLO}{}{ZWSP}", "9".repeat(300));
+    enter(&mut rt, "column-0-size", &typed);
+    press_key(&mut rt, Key::Enter);
+    let sent = sent_json(&rt);
+    assert_eq!(sent.len(), 1);
+    assert_eq!(sent[0]["entry"]["text"], typed.as_str());
+    assert_clean(&rt);
+    let panel = must(&rt, "properties").rect;
+    let editor = input(&rt, "column-0-size").rect;
+    assert!(
+        editor[0] + editor[2] <= panel[2],
+        "the editor is inside the panel: {editor:?} in {panel:?}"
+    );
+}

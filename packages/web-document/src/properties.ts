@@ -5,7 +5,7 @@
 import type { Action, BindField, FieldBinding, Properties, TextAlign, TextField } from '@meldframe/protocol';
 
 /** The fields that are named by their type alone (the others, a shadow part, a stop, a side, also say which one). */
-export type PlainField = Exclude<TextField, { index: number } | { side: unknown }>;
+export type PlainField = Exclude<TextField, { index: number } | { side: unknown } | { part: unknown }>;
 
 /** The text typed in a field of the panel, as typed: the app layer parses it, holds it to the range of the field and sends nothing when there is nothing to change. */
 export const textAction = (p: Properties, field: TextField, text: string): Action => ({ type: 'typed', entry: { type: 'property', id: p.id, field, text } });

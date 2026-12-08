@@ -8,8 +8,8 @@
 mod common;
 
 use common::{
-    FILE, click, golden, nodes, variables_removed, window, window_bound, window_laid, window_set,
-    window_shadowed, window_styled,
+    FILE, GRID_FILE, click, golden, nodes, variables_removed, window, window_bound, window_laid,
+    window_set, window_shadowed, window_styled,
 };
 use meldframe_app_model::{Action, BindField, FillKind, Property};
 use meldframe_protocol::Node;
@@ -182,5 +182,28 @@ fn the_image_picker_loading_with_tiles_failed_and_empty_and_the_fill_it_makes() 
         let mut rt = window_images(t, 7, false);
         click(&mut rt, "image-tile-3");
         rt
+    });
+}
+
+#[test]
+fn a_grid_frame_shows_its_tracks_and_the_fourth_direction_in_both_themes() {
+    golden("grid-frame", &|t| window(nodes(GRID_FILE), &["cards"], t));
+    golden("grid-bare", &|t| window(nodes(GRID_FILE), &["bare"], t));
+    golden("grid-between", &|t| {
+        window(nodes(GRID_FILE), &["between"], t)
+    });
+}
+
+#[test]
+fn a_child_of_a_grid_has_the_cell_group_and_the_notes_of_the_app_layer() {
+    golden("grid-cell-auto", &|t| window(nodes(GRID_FILE), &["kid"], t));
+    golden("grid-cell-placed", &|t| {
+        window(nodes(GRID_FILE), &["placed"], t)
+    });
+    golden("grid-cell-hug-note", &|t| {
+        window(nodes(GRID_FILE), &["stretch"], t)
+    });
+    golden("grid-cell-stray", &|t| {
+        window(nodes(GRID_FILE), &["stray"], t)
     });
 }

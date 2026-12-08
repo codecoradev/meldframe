@@ -1,12 +1,14 @@
-//! The Layout section of a frame: free, row or column; for a row or a column the gap, the padding (one value for all sides and
-//! each side) and where the children sit across the layout and along it.
+//! The Layout section of a frame: free, row, column or grid; for a row or a column the gap, the padding (one value for all sides and
+//! each side) and where the children sit across the layout and along it; for a grid the two lists of tracks (`grid.rs`), the same
+//! gap and padding, and where a child sits in its cell, horizontally and vertically.
 
 use crate::ctx::{Ctx, Opts};
+use crate::grid::tracks;
 use crate::section::{pair, section};
 use crate::segmented::segmented;
-use crate::words::{ALIGNS, JUSTIFIES, LAYOUT_MODES, SIDES, round2, side_of};
-use meldframe_app_model::{Property, TextField};
-use meldframe_protocol::LayoutMode;
+use crate::words::{ALIGNS, GRID_JUSTIFIES, JUSTIFIES, LAYOUT_MODES, SIDES, round2, side_of};
+use meldframe_app_model::{Axis, Property, TextField};
+use meldframe_protocol::{Justify, LayoutMode};
 use meldframe_ui_rune::bound::{Colour as C, space};
 use rune::{El, col};
 
@@ -21,6 +23,11 @@ pub(crate) fn layout<S: 'static>(ctx: &Ctx<S>) -> El {
         at,
         ctx.choose(at, |i| Property::Layout(LAYOUT_MODES[i].0)),
     )];
+    let grid = p.layout == LayoutMode::Grid;
+    if grid {
+        body.push(tracks(ctx, Axis::Width));
+        body.push(tracks(ctx, Axis::Height));
+    }
     if p.layout != LayoutMode::None {
         // The four sides can differ, and then there is no one value for all of them: the field is empty and says Mixed.
         let all = Opts {
@@ -59,30 +66,52 @@ pub(crate) fn layout<S: 'static>(ctx: &Ctx<S>) -> El {
             })
             .collect();
         body.push(pair("padding-sides", sides));
+        // In a grid the two settings place a child in its cell, so they are named by their direction and not as across and along.
+        let justifies: &[(Justify, &str)] = if grid { &GRID_JUSTIFIES } else { &JUSTIFIES };
+        let (align_words, justify_words) = if grid {
+            ("Align, vertical", "Justify, horizontal")
+        } else {
+            ("Align", "Justify")
+        };
         let align = ALIGNS.iter().position(|(a, _)| *a == p.align);
-        let justify = JUSTIFIES.iter().position(|(j, _)| *j == p.justify);
+        let justify = justifies.iter().position(|(j, _)| *j == p.justify);
+        let justify_options: Vec<(&str, &str)> = justifies.iter().map(|(_, n)| (*n, *n)).collect();
         body.push(
             col()
                 .key("layout-places")
                 .w_full()
                 .gap(space::S2)
-                .child(ctx.label("Align", C::TextMuted).key("align-caption"))
+                .child(ctx.label(align_words, C::TextMuted).key("align-caption"))
                 .child(segmented(
                     ctx,
                     "align",
-                    "Align children",
+                    if grid {
+                        "Align children, vertical"
+                    } else {
+                        "Align children"
+                    },
                     &ALIGNS.map(|(_, name)| (name, name)),
                     align,
                     ctx.choose(align, |i| Property::Align(ALIGNS[i].0)),
                 ))
-                .child(ctx.label("Justify", C::TextMuted).key("justify-caption"))
+                .child(
+                    ctx.label(justify_words, C::TextMuted)
+                        .key("justify-caption"),
+                )
                 .child(segmented(
                     ctx,
                     "justify",
-                    "Justify children",
-                    &JUSTIFIES.map(|(_, name)| (name, name)),
+                    if grid {
+                        "Justify children, horizontal"
+                    } else {
+                        "Justify children"
+                    },
+                    &justify_options,
                     justify,
-                    ctx.choose(justify, |i| Property::Justify(JUSTIFIES[i].0)),
+                    ctx.choose(justify, {
+                        let justifies = justifies.to_vec();
+                        move |i| Property::Justify(justifies[i].0)
+                    }),
                 )),
         );
     }

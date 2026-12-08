@@ -36,6 +36,7 @@ export type { Camera } from './Camera';
 export type { CameraOp } from './CameraOp';
 export type { CaptureAsk } from './CaptureAsk';
 export type { Cell } from './Cell';
+export type { CellPart } from './CellPart';
 export type { Checkpoint } from './Checkpoint';
 export type { CheckpointKind } from './CheckpointKind';
 export type { CheckpointRequest } from './CheckpointRequest';

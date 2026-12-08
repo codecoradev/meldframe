@@ -14,6 +14,10 @@ use meldframe_protocol::{
 /// The fewest stops of a gradient (the core refuses fewer as `E_INVALID_GRADIENT`); the most is the core's limit.
 pub const MIN_STOPS: usize = 2;
 
+/// The size in px a track takes when it is switched to fixed (`Property::TrackKind`): a track that was hug or fill has no
+/// pixel size of its own to keep, and a fixed track must have one.
+pub const DEFAULT_TRACK_SIZE: f64 = 100.0;
+
 /// A gradient angle as the file keeps it: within one turn, 0 up to 360, and never `-0.0`. A typed 360 over 0 is no
 /// change, because both are this one value.
 pub fn within_turn(angle: f64) -> f64 {
@@ -220,6 +224,23 @@ pub fn property_patch(
             *slot = track;
             set_tracks(&mut patch, axis, list);
         }
+        Property::TrackKind { axis, index, kind } => {
+            if node.layout != LayoutMode::Grid {
+                return Err("invalid");
+            }
+            let mut list = tracks(node, axis).to_vec();
+            let Some(slot) = list.get_mut(index) else {
+                return Err("not_found");
+            };
+            if slot.kind == kind {
+                return Ok(None);
+            }
+            *slot = Track {
+                kind,
+                size: (kind == TrackKind::Fixed).then_some(DEFAULT_TRACK_SIZE),
+            };
+            set_tracks(&mut patch, axis, list);
+        }
         Property::AddTrack { axis } => {
             if node.layout != LayoutMode::Grid {
                 return Err("invalid");
@@ -256,21 +277,19 @@ pub fn property_patch(
             col_span,
             row_span,
         } => {
-            match (col, row) {
-                (Some(_), Some(_)) | (None, None) => {}
-                _ => return Err("invalid"),
+            if col.is_some() != row.is_some() {
+                return Err("invalid");
             }
-            let cleared = col.is_none();
-            patch.cell = Some(if cleared {
-                None
-            } else {
-                Some(Cell {
-                    col,
-                    row,
-                    col_span: col_span.max(1),
-                    row_span: row_span.max(1),
-                })
-            });
+            let (col_span, row_span) = (col_span.max(1), row_span.max(1));
+            // No place and spans of one is no cell: the child is auto again. No place and a span above one is an auto
+            // child that spans, which the file holds.
+            let cleared = col.is_none() && col_span == 1 && row_span == 1;
+            patch.cell = Some((!cleared).then_some(Cell {
+                col,
+                row,
+                col_span,
+                row_span,
+            }));
         }
         Property::Align(a) => patch.align = Some(a),
         Property::Justify(j) => patch.justify = Some(j),

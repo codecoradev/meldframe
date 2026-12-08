@@ -3,7 +3,7 @@
 use crate::layout::{Axis, Side};
 use crate::state::FillKind;
 use meldframe_protocol::{
-    Align, BorderPosition, Justify, LayoutMode, Shadow, SizeMode, TextAlign, Track,
+    Align, BorderPosition, Justify, LayoutMode, Shadow, SizeMode, TextAlign, Track, TrackKind,
 };
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -88,6 +88,14 @@ pub enum Property {
         index: usize,
         track: Track,
     },
+    /// Switch one track of a grid frame to another kind, as one undo step: hug takes no size, fill takes no share written
+    /// (one share) and fixed takes `DEFAULT_TRACK_SIZE` px. A kind the track has already is not a change: no step and no
+    /// refusal. Refused as `not_found` past the end, `invalid` when the node is not a grid frame.
+    TrackKind {
+        axis: Axis,
+        index: usize,
+        kind: TrackKind,
+    },
     /// Append a fill track to a grid frame (drawn last). Refused as `limit` at `Limits::max_grid_tracks`, `invalid`
     /// when the node is not a grid frame.
     AddTrack {
@@ -99,8 +107,8 @@ pub enum Property {
         axis: Axis,
         index: usize,
     },
-    /// Set or clear the cell of the node in its grid parent. `col` and `row` together or not at all; clearing makes
-    /// the child auto again (the spans come back to one).
+    /// Set or clear the cell of the node in its grid parent. `col` and `row` together or not at all; no place and spans
+    /// of one clear the cell (the child is auto again), no place and a span above one is an auto child that spans.
     SetCell {
         col: Option<u32>,
         row: Option<u32>,

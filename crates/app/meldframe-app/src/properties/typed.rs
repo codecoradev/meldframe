@@ -5,7 +5,8 @@
 //! one is the core's to say, so every colour field refuses a bad text with the same code.
 
 use super::property::within_turn;
-use meldframe_app_model::{Properties, Property, ShadowPart, TextField};
+use meldframe_app_model::{Axis, CellPart, Properties, Property, ShadowPart, TextField};
+use meldframe_protocol::{Track, TrackKind};
 
 /// The smallest width or height a person can type, in px.
 pub const MIN_SIZE: f64 = 1.0;
@@ -34,6 +35,15 @@ fn number(trimmed: &str) -> Result<f64, &'static str> {
         Ok(v) if v.is_finite() => Ok(v + 0.0),
         _ => Err(INVALID),
     }
+}
+
+/// A whole number from 1, as a cell is addressed (the core holds the upper bound).
+fn whole(trimmed: &str) -> Result<u32, &'static str> {
+    let v = number(trimmed)?;
+    if v < 1.0 || v.fract() != 0.0 || v > f64::from(u32::MAX) {
+        return Err(INVALID);
+    }
+    Ok(v as u32)
 }
 
 /// A number that must be `min` or more (`strict`: above it).
@@ -184,6 +194,55 @@ pub fn typed(p: &Properties, field: &TextField, raw: &str) -> Result<Typed, &'st
             let v = at_least(t, 0.0, false)?;
             changed(side_of(&p.margin, *side), v, |value| {
                 prop(Property::Margin { side: *side, value })
+            })
+        }
+        TextField::TrackSize { axis, index } => {
+            let list = if *axis == Axis::Width {
+                &p.columns
+            } else {
+                &p.rows
+            };
+            let Some(track) = list.get(*index) else {
+                return Err(PART_GONE);
+            };
+            // A fixed track is 0 px or more and a fill track has a share of 1 or more (a hug track has neither); the core
+            // holds the upper bounds.
+            let (v, now) = match track.kind {
+                TrackKind::Fixed => (at_least(t, 0.0, false)?, track.size.unwrap_or(0.0)),
+                TrackKind::Fill => (at_least(t, 1.0, false)?, track.size.unwrap_or(1.0)),
+                TrackKind::Hug => return Err(INVALID),
+            };
+            changed(now, v, |size| {
+                prop(Property::SetTrack {
+                    axis: *axis,
+                    index: *index,
+                    track: Track {
+                        kind: track.kind,
+                        size: Some(size),
+                    },
+                })
+            })
+        }
+        TextField::Cell { part } => {
+            let n = whole(t)?;
+            let was = p.cell.map_or((None, None, 1, 1), |c| {
+                (c.col, c.row, c.col_span, c.row_span)
+            });
+            let (col, row, col_span, row_span) = was;
+            // The column and the row come together: typing one of them on an auto child puts the other at 1.
+            let next = match part {
+                CellPart::Col {} => (Some(n), Some(row.unwrap_or(1)), col_span, row_span),
+                CellPart::Row {} => (Some(col.unwrap_or(1)), Some(n), col_span, row_span),
+                CellPart::ColSpan {} => (col, row, n, row_span),
+                CellPart::RowSpan {} => (col, row, col_span, n),
+            };
+            changed(was, next, |(col, row, col_span, row_span)| {
+                prop(Property::SetCell {
+                    col,
+                    row,
+                    col_span,
+                    row_span,
+                })
             })
         }
     })
