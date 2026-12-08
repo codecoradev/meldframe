@@ -96,6 +96,16 @@ pub(crate) fn note(n: &LayoutNote) -> String {
         ),
         LayoutNote::MarginIgnored {} => "The margin takes no room here: this node is not in the flow of an auto layout parent (there is none, or the node is absolute), so it sits where its position says.".to_owned(),
         LayoutNote::AbsoluteIgnored {} => "Absolute has no effect here: the parent has no auto layout, so every child sits at its own position.".to_owned(),
+        LayoutNote::CellOnFlowParent {} => {
+            "A cell names a place in a grid frame: this parent has no grid, so the cell is not read.".to_owned()
+        }
+        LayoutNote::BetweenIgnoredInGrid {} => {
+            "Between has no meaning in a grid: it counts as start.".to_owned()
+        }
+        LayoutNote::FillChildFixedInHugTrack { axis: a } => format!(
+            "Fill {0} spans a hug track: the grid and the export keep this {0} at its own size.",
+            axis(a)
+        ),
     }
 }
 

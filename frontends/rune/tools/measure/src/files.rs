@@ -170,6 +170,6 @@ mod tests {
     #[test]
     fn the_fixtures_load() {
         assert_eq!(layout_trees().len(), 15);
-        assert_eq!(text_fixtures().len(), 9);
+        assert_eq!(text_fixtures().len(), 11);
     }
 }

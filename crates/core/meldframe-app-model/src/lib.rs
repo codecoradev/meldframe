@@ -33,6 +33,11 @@ pub use meldframe_app_panels_model::{
     access::*, activity::*, actor::*, checkpoint::*, confirm::*, frame::Frame, manage::*,
     variables::*, variables_io::*, wire::*,
 };
+// The module paths the Rune shells name (`meldframe_app_model::wire::Wire` and friends) keep working: the
+// modules themselves are re-exported, so a path through the old spelling finds the same items.
+pub use meldframe_app_panels_model::{
+    access, activity, actor, checkpoint, confirm, frame, manage, variables, variables_io, wire,
+};
 
 pub use action::{Action, CreateKind, FramePreset, Property};
 pub use assets::{ASSET_LIST_MAX, ASSET_PAGE, ASSET_PAGE_MAX, AssetInfo, AssetPage, AssetsState};
