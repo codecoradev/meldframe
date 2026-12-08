@@ -84,8 +84,13 @@ runSub({ type: 'start', nowMs: T });
 runSub({ type: 'connected', nowMs: T });
 assert.deepEqual(runSub({ type: 'frame', nowMs: T, frame: { type: 'resync', afterSeq: 0, latestSeq: 3 } }).filter((e) => e.type === 'subscribe'), [{ type: 'subscribe', afterSeq: 0 }]);
 const refusal = (code, extra = {}) => ({ type: 'wire', wire: { kind: 'subscribeRefused', nowMs: T, text: JSON.stringify({ type: 'error', id: 's1', message: 'm', retryable: true, code, ...extra }) } });
-assert.deepEqual(runSub(refusal('rate_limited', { retryAfterMs: 2000 })), [{ type: 'wakeAfter', afterMs: 2000 }]);
-assert.deepEqual(runSub({ type: 'tick', nowMs: T + 2000 }), [{ type: 'subscribe', afterSeq: 0 }], 'sent again after the wait the server named');
+// The wait the server named carries the app's jitter (named + up to a quarter of it, from the seed): the smoke
+// holds the range, not one value, and the tick below is past the whole window.
+const waited = runSub(refusal('rate_limited', { retryAfterMs: 2000 }));
+assert.equal(waited.length, 1);
+assert.equal(waited[0].type, 'wakeAfter');
+assert.ok(waited[0].afterMs >= 2000 && waited[0].afterMs <= 2500, `the wait is the named 2000 with the jitter of up to a quarter of it: ${waited[0].afterMs}`);
+assert.deepEqual(runSub({ type: 'tick', nowMs: T + 2500 }), [{ type: 'subscribe', afterSeq: 0 }], 'sent again after the wait the server named');
 assert.deepEqual(runSub(refusal('bad_request')), [], 'a subscribe before the marker waits for it');
 assert.equal(JSON.parse(sub.stateJson()).connection.type, 'live');
 runSub(refusal('forbidden'));
@@ -98,7 +103,11 @@ runOp({ type: 'start', nowMs: T });
 runOp({ type: 'connected', nowMs: T });
 const opKey = () => runOp({ type: 'createNode', kind: 'rectangle', x: 1, y: 2, parent: null }).find((e) => e.type === 'sendOps').ops[0].key;
 const k1 = opKey();
-assert.deepEqual(runOp({ type: 'wire', wire: { kind: 'opRefused', nowMs: T, key: k1, status: 502, body: '<html>bad gateway</html>' } }), [{ type: 'wakeAfter', afterMs: 1000 }], 'no error body: unavailable, and retryable');
+// The op retry is the doubling backoff with equal jitter: attempt 1 waits between half and the whole of 1 s.
+const opWait = runOp({ type: 'wire', wire: { kind: 'opRefused', nowMs: T, key: k1, status: 502, body: '<html>bad gateway</html>' } });
+assert.equal(opWait.length, 1);
+assert.equal(opWait[0].type, 'wakeAfter');
+assert.ok(opWait[0].afterMs >= 500 && opWait[0].afterMs <= 1000, `the op retry waits between 500 and 1000: ${opWait[0].afterMs}`);
 assert.ok(JSON.parse(opApp.takeEventsJson()).some((e) => e.type === 'opRetry' && e.key === k1));
 assert.equal(JSON.parse(opApp.nodesJson()).length, 1, 'the view keeps the node while the op waits');
 runOp({ type: 'wire', wire: { kind: 'opRefused', nowMs: T + 1, key: k1, status: 400, body: JSON.stringify({ error: { code: 'E_TOO_LONG', message: 'm', retryable: false } }) } });
