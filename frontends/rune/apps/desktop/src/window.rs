@@ -19,11 +19,11 @@ pub(crate) fn canvas(state: &State) -> El {
     let field = field(
         &state.text,
         &state.app,
-        THEME,
+        state.theme,
         |s: &mut State| s.text.edit_mut(),
         |s: &mut State, action| s.act(action),
     );
-    canvas_ui_rune::view_with(
+    canvas_ui_rune::view_themed(
         &state.app,
         &state.shape,
         |s: &mut State, actions| {
@@ -32,6 +32,7 @@ pub(crate) fn canvas(state: &State) -> El {
             }
         },
         field,
+        state.theme,
     )
 }
 

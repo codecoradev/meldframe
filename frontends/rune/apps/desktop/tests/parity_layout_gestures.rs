@@ -1,7 +1,7 @@
 //! The interaction on a laid-out canvas through the editor root's window, the second half (E8.3.12, the Rune counterpart of
 //! `packages/web-e2e/scripts/layout-interaction-e2e.mjs`): a north-west handle keeps the drawn origin, an arrow key along the flow
 //! moves one place, two children move as one block, a child dragged with a free node goes to the slot while the other moves, and the
-//! choice of the layout is not remembered. The first half is `parity_layout_interaction.rs`. Headless on Linux with the real app
+//! choice of the layout is not remembered, and the layout starts on. The first half is `parity_layout_interaction.rs`. Headless on Linux with the real app
 //! layer: no server, no GPU, no macOS window, and the app layer's stub text measurer.
 
 use meldframe_desktop::editor::Root;
@@ -202,25 +202,28 @@ fn a_child_dragged_with_a_node_that_is_not_in_a_flow_goes_to_the_slot_and_the_ot
 }
 
 #[test]
-fn known_gap_the_shell_never_turns_the_layout_on_by_itself_and_remembers_no_choice() {
-    // The web page starts laid out (the default is on), remembers the switch in the browser, and `?canvaslayout=0` or `1` forces it for
-    // a page. The Rune shell has none of that: the app layer's flag is off until a host sets it, nothing in `apps/desktop` or
-    // `apps/web-rune` calls `set_layout_on_canvas` outside tests, and a window made again, as a reload makes it, starts with it off
-    // whatever the person chose before. This test fails when the shell starts to decide: then the helper and the row change.
+fn the_shell_turns_the_layout_on_by_itself_as_the_web_page_does_and_remembers_no_choice() {
+    // The web page starts laid out (the default is on) and remembers the switch in the browser. The Rune shell starts with it on
+    // too, through the app layer's own flag (`State::of`), and says so in the palette; nothing stores the choice (no platform adapter
+    // for storage exists), so a window made again starts on again whatever the person chose before.
     let mut first = window_default();
     assert!(
-        !first.state.app().layout_on_canvas(),
-        "a shell that decides nothing starts with the flag off"
-    );
-    toggle_layout(&mut first);
-    assert!(
         first.state.app().layout_on_canvas(),
-        "the person turned it on"
+        "the shell starts with the flag on"
+    );
+    let shown = toggle_layout(&mut first);
+    assert!(
+        shown.contains("On: choose to turn off"),
+        "the palette says what is on: {shown}"
+    );
+    assert!(
+        !first.state.app().layout_on_canvas(),
+        "the person turned it off"
     );
     let second = window_default();
     assert!(
-        !second.state.app().layout_on_canvas(),
-        "a window made again does not keep the choice"
+        second.state.app().layout_on_canvas(),
+        "a window made again starts on again: the choice is not kept"
     );
 }
 

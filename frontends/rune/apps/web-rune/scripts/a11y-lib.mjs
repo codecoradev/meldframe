@@ -196,15 +196,15 @@ export async function pageTools(page, browser) {
             [a.toString('base64'), b.toString('base64')],
         );
     // For each side of `rect` ([x, y, w, h], in pixels), the share of the positions along the middle half of the side that have a pixel
-    // of the ring's colour (each channel within 40) in the five pixels outside it: a ring is there on all four sides, whatever else moved.
-    const ringSides = (png, rect) =>
+    // of the ring's colour (each channel within `tolerance`, 40 unless asked) in the five pixels outside it: a ring is there on all four sides, whatever else moved.
+    const ringSides = (png, rect, tolerance = 40) =>
         decoder.evaluate(
-            async ([s, [x, y, w, h], ring]) => {
+            async ([s, [x, y, w, h], ring, tol]) => {
                 const img = await globalThis.pixels(s);
                 const at = (px, py) => {
                     if (px < 0 || py < 0 || px >= img.width || py >= img.height) return false;
                     const i = (Math.floor(py) * img.width + Math.floor(px)) * 4;
-                    return [0, 1, 2].every((k) => Math.abs(img.data[i + k] - ring[k]) <= 40);
+                    return [0, 1, 2].every((k) => Math.abs(img.data[i + k] - ring[k]) <= tol);
                 };
                 const share = (len, from, test) => {
                     let hit = 0;
@@ -222,7 +222,7 @@ export async function pageTools(page, browser) {
                     right: share(h, y, (v, d) => at(x + w + d - 1, v)),
                 };
             },
-            [png.toString('base64'), rect, RING],
+            [png.toString('base64'), rect, RING, tolerance],
         );
     return { tree, until, has, mirror, focus, stop, stopId, cdp, ax, diffBox, ringSides };
 }

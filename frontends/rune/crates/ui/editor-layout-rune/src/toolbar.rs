@@ -1,63 +1,93 @@
-//! The tool bar at the bottom centre: the five tools, undo and redo, in a floating bar of the card's surface. Which tool is on,
-//! and whether undo and redo can go, are the app layer's (`AppState::tool`, `AppState::history`); a press sends `SetTool`,
-//! `Undo` or `Redo`.
+//! The tool bar at the bottom centre: the five tools, the New frame menu, undo and redo, in a floating bar of the card's surface,
+//! as 36 point icon buttons (`meldframe_ui_rune::controls::IconButton` with the glyphs of `meldframe_ui_rune::icons`), each named
+//! and with the key the app layer's table gives for it in its tooltip. Which tool is on, and whether undo and redo can go, are the
+//! app layer's (`AppState::tool`, `AppState::history`); a press sends `SetTool`, `Undo` or `Redo`, and the New frame menu runs an
+//! entry of the app layer's catalogue (`menus`).
 //!
-//! Waits for the kit: the design draws 36 point icon buttons with a tooltip that shows the shortcut, and a New frame menu with
-//! the presets between the tools and undo. The kit has an icon button but no icons to draw the tools with, and no tooltip and no
-//! menu, so the tools are its text buttons (the selected one in the chip colours, `aria-pressed`), and New frame is missing.
+//! Not drawn: the two panel toggles of the web bar (Layers panel and Right panel): the headers of the cards carry them, and the keys
+//! Option+1 and Option+2 are the app layer's.
 
-use crate::controls::{Send, pressing, toggle};
+use crate::controls::{Hooks, Send, glyph};
 use crate::measure::{BAR_BOTTOM, BAR_PADDING, BAR_SPACING};
-use meldframe_app::{Action, AppState, Tool};
-use meldframe_ui_rune::bound::{Colour, Effect, Theme, colour, radius, shadow, space};
-use rune::{El, el, row};
+use crate::menus::{self, MenuId};
+use meldframe_app::{Action, AppState, PaletteEntry, Tool};
+use meldframe_ui_rune::bound::{Colour, Effect, Theme, colour, radius, shadow, shared_kit, size};
+use meldframe_ui_rune::controls::{ControlSize, IconButton};
+use meldframe_ui_rune::icons;
+use rune::{El, Icon, el, row};
 
-/// The tools, in the order of the bar: the tool, the key of its button, the name a person and a screen reader get.
-const TOOLS: [(Tool, &str, &str); 5] = [
-    (Tool::Select, "tool-select", "Select"),
-    (Tool::Frame, "tool-frame", "Frame"),
-    (Tool::Rectangle, "tool-rectangle", "Rectangle"),
-    (Tool::Ellipse, "tool-ellipse", "Ellipse"),
-    (Tool::Text, "tool-text", "Text"),
+/// The tools, in the order of the bar: the tool, the key of its button, the name a person and a screen reader get, and the glyph.
+const TOOLS: [(Tool, &str, &str, &Icon); 5] = [
+    (Tool::Select, "tool-select", "Select", &icons::SELECT),
+    (Tool::Frame, "tool-frame", "Frame", &icons::FRAME),
+    (
+        Tool::Rectangle,
+        "tool-rectangle",
+        "Rectangle",
+        &icons::RECTANGLE,
+    ),
+    (Tool::Ellipse, "tool-ellipse", "Ellipse", &icons::ELLIPSE),
+    (Tool::Text, "tool-text", "Text", &icons::TEXT),
 ];
 
-/// The width of a button of the bar: two steps of the largest space token, as wide as the longest of the tool names takes, the
-/// same for each so the bar does not change width with the words. A bar of the kit's text buttons at their own widths and the
-/// spacing would be a different width for each name; this one is 493 points (seven buttons of 64, the divider, seven gaps of 4 and the padding of 8 on each side), inside the 504 the bar may take at 1280 wide with
-/// the Activity tab open; the 36 point icon button of the design would make it narrower.
-const BUTTON_WIDTH: f32 = 2.0 * space::S6;
+/// The side of a button of the bar: the largest icon button, 36 points.
+const BUTTON: f32 = size::CONTROL_XL;
 
 /// The width of the line between two groups of the bar, and of the border of the bar, in points.
 const DIVIDER_WIDTH: f32 = 1.0;
 const BAR_LINE: f32 = 1.0;
 
-/// The line between two groups: a divider of the table, as high as a button.
+/// The height of the line between two groups: 20 points, the web bar's `h-5`.
+const DIVIDER_HEIGHT: f32 = size::CONTROL_SM - 4.0;
+
+/// The line between two groups: a divider of the table.
 fn divider(theme: Theme) -> El {
     el().w(DIVIDER_WIDTH)
-        .h(meldframe_ui_rune::BUTTON_HEIGHT)
+        .h(DIVIDER_HEIGHT)
         .fill(colour(theme, Colour::Divider))
 }
 
 /// The height of the bar: a button and the padding around it. The border is drawn inside the bar and takes no room.
 pub(crate) fn bar_height() -> f32 {
-    meldframe_ui_rune::BUTTON_HEIGHT + 2.0 * BAR_PADDING
+    BUTTON + 2.0 * BAR_PADDING
+}
+
+/// The shortcut of the entry `id`, as the catalogue writes it for the platform.
+fn shortcut(entries: &[PaletteEntry], id: &str) -> Option<String> {
+    entries
+        .iter()
+        .find(|e| e.id == id)
+        .and_then(|e| e.shortcut.clone())
 }
 
 /// The bar, centred over the width it is given and `BAR_BOTTOM` points above the bottom edge. The strip it stands in takes no
-/// pointer: only the bar does.
-pub(crate) fn toolbar<S: 'static>(theme: Theme, state: &AppState, send: &Send<S>) -> El {
-    let tools = TOOLS.iter().map(|&(tool, key, label)| {
-        toggle(
+/// pointer: only the bar does. The surface of the New frame menu goes in `layer`.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn toolbar<S: 'static>(
+    theme: Theme,
+    state: &AppState,
+    entries: &[PaletteEntry],
+    open: Option<MenuId>,
+    hooks: Hooks<S>,
+    send: &Send<S>,
+    layer: &mut Vec<El>,
+) -> El {
+    let kit = shared_kit(theme);
+    let history = &state.history;
+    let button = |key, label, icon, on: Option<bool>, enabled, action: Action| {
+        glyph(
             send,
             theme,
             key,
             label,
-            state.tool == tool,
-            Action::SetTool { tool },
+            icon,
+            ControlSize::Large,
+            shortcut(entries, key).as_deref(),
+            on,
+            enabled,
+            action,
         )
-        .w(BUTTON_WIDTH)
-    });
-    let history = &state.history;
+    };
     let bar = row()
         .key("toolbar")
         .role("toolbar")
@@ -72,31 +102,47 @@ pub(crate) fn toolbar<S: 'static>(theme: Theme, state: &AppState, send: &Send<S>
         Some(s) => bar.box_shadow(s),
         None => bar,
     };
-    let bar = tools
-        .fold(bar, El::child)
+    let bar = TOOLS.iter().fold(bar, |bar, &(tool, key, label, icon)| {
+        bar.child(button(
+            key,
+            label,
+            icon,
+            Some(state.tool == tool),
+            true,
+            Action::SetTool { tool },
+        ))
+    });
+    // The trigger of the New frame menu is an icon button like the rest; a press opens the menu, or closes it when it is open.
+    let toggle = hooks.set_menu;
+    let next = if open == Some(MenuId::NewFrame) {
+        None
+    } else {
+        Some(MenuId::NewFrame)
+    };
+    let plus = IconButton::new("frame-presets", "New frame", &icons::PLUS)
+        .size(ControlSize::Large)
+        .on_press(move |s: &mut S| toggle(s, next))
+        .build(&kit);
+    let bar = bar
         .child(divider(theme))
-        .child(
-            pressing(
-                send,
-                theme,
-                "undo",
-                "Undo",
-                history.can_undo,
-                Action::Undo {},
-            )
-            .w(BUTTON_WIDTH),
-        )
-        .child(
-            pressing(
-                send,
-                theme,
-                "redo",
-                "Redo",
-                history.can_redo,
-                Action::Redo {},
-            )
-            .w(BUTTON_WIDTH),
-        );
+        .child(menus::new_frame(&kit, hooks, open, entries, plus, layer))
+        .child(divider(theme))
+        .child(button(
+            "undo",
+            "Undo",
+            &icons::UNDO,
+            None,
+            history.can_undo,
+            Action::Undo {},
+        ))
+        .child(button(
+            "redo",
+            "Redo",
+            &icons::REDO,
+            None,
+            history.can_redo,
+            Action::Redo {},
+        ));
     row()
         .key("toolbar-strip")
         .justify_center()

@@ -10,6 +10,7 @@ pub mod controls;
 pub mod drafts;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod gallery;
+pub mod icons;
 pub mod words;
 
 pub use bar::{

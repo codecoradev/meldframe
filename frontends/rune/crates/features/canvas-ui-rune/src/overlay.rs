@@ -7,16 +7,23 @@
 use crate::{gesture, hover, selection};
 use meldframe_app::{App, Camera};
 use meldframe_camera::Rect;
+use meldframe_ui_rune::THEME;
+use meldframe_ui_rune::bound::Theme;
 use rune::{El, el};
 
 /// The overlay element for the app's state: the hover, the selection box with its handles, and the gesture that is going on, in
 /// that order from the back. None when there is nothing to draw.
 pub fn overlay(app: &App) -> Option<El> {
+    overlay_themed(app, THEME)
+}
+
+/// [`overlay`] drawn in the colours of `theme`'s table.
+pub fn overlay_themed(app: &App, theme: Theme) -> Option<El> {
     let camera = app.state().camera;
-    let parts: Vec<El> = hover::elements(app, &camera)
+    let parts: Vec<El> = hover::elements(app, &camera, theme)
         .into_iter()
-        .chain(selection::elements(app, &camera))
-        .chain(gesture::elements(app, &camera))
+        .chain(selection::elements(app, &camera, theme))
+        .chain(gesture::elements(app, &camera, theme))
         .collect();
     (!parts.is_empty()).then(|| {
         el().key("overlay")

@@ -89,7 +89,12 @@ fn the_landmarks_and_the_status_are_named() {
         Some(("complementary", "Right panel".into()))
     );
     assert_eq!(named("toolbar"), Some(("toolbar", "Tools".into())));
-    assert_eq!(named("zoom"), Some(("text", "Zoom 100%".into())));
+    // The readout is a button now: it shows the percent, is named with it, and opens the zoom menu.
+    assert_eq!(named("zoom"), Some(("button", "Zoom 100%".into())));
+    assert_eq!(named("file-menu"), Some(("button", "File menu".into())));
+    assert_eq!(named("frame-presets"), Some(("button", "New frame".into())));
+    assert_eq!(named("shortcuts"), Some(("button", "Shortcuts".into())));
+    assert_eq!(named("theme"), Some(("button", "Light theme".into())));
     // The connection is a polite live region (role status) whose text is the words of the state.
     let connection = element(&rt, "connection").expect("the connection");
     assert_eq!(connection.role, "status");
@@ -104,9 +109,11 @@ fn the_landmarks_and_the_status_are_named() {
 #[test]
 fn the_keyboard_visits_the_controls_in_the_order_of_the_layout_and_the_ring_shows() {
     let mut rt = window(SIZES[0]);
-    // Undo and Redo cannot be used yet, so they are not stops; the Layers card comes first, then the right card (its toggle, then its
-    // tabs: the kit's tab list is one stop, the selected tab, and the arrows move over the others), then the bar.
+    // Undo and Redo cannot be used yet, so they are not stops; the Layers card comes first (its File menu, then its toggle), then the
+    // right card (its toggle, then its tabs: the kit's tab list is one stop, the selected tab, and the arrows move over the others),
+    // then the bar (the tools and the New frame menu), the Shortcuts button, the theme switch and the zoom readout, the web copy's order.
     let usable = [
+        "file-menu",
         "layers-toggle",
         "right-toggle",
         "tab-design",
@@ -116,8 +123,13 @@ fn the_keyboard_visits_the_controls_in_the_order_of_the_layout_and_the_ring_show
         "tool-rectangle",
         "tool-ellipse",
         "tool-text",
+        "frame-presets",
+        "shortcuts",
+        "theme",
+        "zoom",
     ];
     let want = [
+        "file-menu",
         "layers-toggle",
         "right-toggle",
         "tab-design",
@@ -126,6 +138,10 @@ fn the_keyboard_visits_the_controls_in_the_order_of_the_layout_and_the_ring_show
         "tool-rectangle",
         "tool-ellipse",
         "tool-text",
+        "frame-presets",
+        "shortcuts",
+        "theme",
+        "zoom",
     ];
     assert_eq!(
         focusable(&rt)
@@ -160,9 +176,10 @@ fn a_control_that_cannot_be_used_is_disabled_for_a_screen_reader_and_is_no_stop(
 #[test]
 fn the_strip_the_bar_stands_in_takes_no_pointer_so_the_canvas_under_it_does() {
     let mut rt = window(SIZES[0]);
-    // A point of the canvas beside the bar, inside the rows of the strip, and one over the bar's own button.
+    // A point of the canvas beside the bar, inside the rows of the strip (clear of the Shortcuts button and the theme switch, which
+    // stand at the left of the window), and one over the bar's own button.
     let bar = rect(&rt, "toolbar");
-    let (x, y) = (300.0, bar[1] + bar[3] / 2.0);
+    let (x, y) = (450.0, bar[1] + bar[3] / 2.0);
     rt.pointer_down(x, y);
     rt.pointer_up(x, y);
     settle(&mut rt);
@@ -178,20 +195,21 @@ fn the_strip_the_bar_stands_in_takes_no_pointer_so_the_canvas_under_it_does() {
 }
 
 /// The buttons of the bar, by key.
-const BAR: [&str; 7] = [
+const BAR: [&str; 8] = [
     "tool-select",
     "tool-frame",
     "tool-rectangle",
     "tool-ellipse",
     "tool-text",
+    "frame-presets",
     "undo",
     "redo",
 ];
 
 #[test]
-fn every_label_of_the_bar_stays_inside_its_button_with_two_points_to_spare() {
-    // The longest word, `Rectangle`, is 57 points in a 64 point button, a little wider in the strong face of a selected tool: each
-    // tool is selected in turn so that both faces are judged.
+fn every_button_of_the_bar_is_a_36_point_square_with_a_name_and_a_glyph_and_no_text() {
+    // The bar draws icons: each button is the largest icon button, named for a screen reader and for its tooltip, and holds no text of
+    // its own, so a label cannot overflow it. Each tool is selected in turn so that both looks are judged.
     let mut rt = window(SIZES[0]);
     for tool in [
         Tool::Select,
@@ -203,17 +221,17 @@ fn every_label_of_the_bar_stays_inside_its_button_with_two_points_to_spare() {
         act(&mut rt, Action::SetTool { tool });
         for key in BAR {
             let button = element(&rt, key).expect("a button of the bar");
-            let word = rt
-                .elements()
-                .into_iter()
-                .find(|e| e.path.starts_with(&format!("{}/", button.path)) && e.text.is_some())
-                .unwrap_or_else(|| panic!("{key} shows no text"));
-            let (b, w) = (button.rect, word.rect);
-            let (left, right) = (w[0] - b[0], b[0] + b[2] - (w[0] + w[2]));
+            assert_eq!(
+                (button.rect[2], button.rect[3]),
+                (36.0, 36.0),
+                "{tool:?} selected: {key}"
+            );
+            assert!(button.label.is_some(), "{key} has a name");
             assert!(
-                left >= 2.0 && right >= 2.0,
-                "{tool:?} selected: {key} has {left} and {right} points either side of {:?}",
-                word.text
+                !rt.elements()
+                    .into_iter()
+                    .any(|e| e.path.starts_with(&format!("{}/", button.path)) && e.text.is_some()),
+                "{key} shows no text"
             );
         }
     }

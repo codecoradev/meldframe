@@ -191,13 +191,14 @@ fn the_layout_flag_syncs_the_panel_it_changes_what_a_node_says_of_its_place() {
             .as_ref()
             .map(|p| p.position_locked)
     };
-    assert_eq!(locked(&rt), Some(false));
+    // The shell starts with "Auto layout on canvas" on, so the flow decides the place of a child from the start.
+    assert_eq!(locked(&rt), Some(true));
     let before = rt.state.panel_syncs().0;
-    rt.update(|s, _| s.set_layout_on_canvas(true));
+    rt.update(|s, _| s.set_layout_on_canvas(false));
     assert_eq!(
         locked(&rt),
-        Some(true),
-        "the flow decides the place of a child"
+        Some(false),
+        "the stored place is the child's own with the flag off"
     );
     assert_eq!(
         rt.state.panel_syncs().0,

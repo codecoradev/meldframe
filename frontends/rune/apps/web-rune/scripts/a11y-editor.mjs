@@ -48,6 +48,7 @@ const MIRROR_START = `- document:
     - alert
     - status
   - complementary "Left panel":
+    - button "File menu"
     - paragraph: Untitled
     - button "Layers" [pressed]
     - heading "Layers" [level=2]
@@ -85,18 +86,24 @@ const MIRROR_START = `- document:
     - button "Rectangle"
     - button "Ellipse"
     - button "Text"
+    - button "New frame"
     - button "Undo" [disabled]
     - button "Redo" [disabled]
+  - button "Shortcuts"
+  - button "Light theme"
   - status:
     - paragraph: "${STATUS}"
-  - paragraph: 100%`;
+  - button "Zoom 100%"`;
 // The Tab stops with nothing selected, in order. Undo, Redo and Export variables are disabled and are no stop; the Activity tab is
 // not one either (the tabs are a roving group: the arrows move between them).
 const STOPS_NONE = [
-    'button "Layers"', 'button "Collapse Page"', 'button "Page"', 'button "Pill"', 'button "Collapse Card"', 'button "Card"', 'button "Box"',
+    'button "File menu"', 'button "Layers"', 'button "Collapse Page"', 'button "Page"', 'button "Pill"', 'button "Collapse Card"', 'button "Card"', 'button "Box"',
     'button "Right panel"', 'tab "Design"', 'button "Variables"', 'field "Search variables"', 'button "Manage"', 'button "Import variables"',
-    'button "Select"', 'button "Frame"', 'button "Rectangle"', 'button "Ellipse"', 'button "Text"',
+    'button "Select"', 'button "Frame"', 'button "Rectangle"', 'button "Ellipse"', 'button "Text"', 'button "New frame"',
+    'button "Shortcuts"', 'button "Light theme"', 'button "Zoom 100%"',
 ];
+// The stops whose tooltip opens above them and dims the ring's colour: the tools, the New frame menu and the corner buttons.
+const TOOLTIP_ABOVE = new Set(['button "Select"', 'button "Frame"', 'button "Rectangle"', 'button "Ellipse"', 'button "Text"', 'button "New frame"', 'button "Shortcuts"', 'button "Light theme"']);
 // What a selected node adds between Import variables and the tool bar: the Properties panel's fields, radio groups and buttons.
 const STOPS_PROPERTIES = [
     'field "Name"', 'field "X"', 'field "Y"', 'field "Width"', 'field "Height"', 'radio "Fixed"', 'radio "Fixed"', 'field "Opacity"',
@@ -160,7 +167,7 @@ try {
 
     // The tree of the page, at the start.
     const m0 = (await t.mirror()).trim();
-    check(m0 === MIRROR, 'the accessibility mirror is the two cards, the tool bar, the status and the Canvas group, whole', m0 === MIRROR ? '' : `${CHANGED}\n${m0}`);
+    check(m0 === MIRROR, 'the accessibility mirror is the two cards, the tool bar, the corner buttons, the status and the Canvas group, whole', m0 === MIRROR ? '' : `${CHANGED}\n${m0}`);
     const ax0 = await t.ax();
     check(ax0[0]?.role === 'RootWebArea' && ax0[0].name.startsWith('Meldframe'), 'the page is named Meldframe', JSON.stringify(ax0[0]));
     for (const [role, name] of [['complementary', 'Left panel'], ['complementary', 'Right panel'], ['toolbar', 'Tools'], ['tablist', 'Panel sections'], ['list', 'Layers'], ['group', 'Canvas'], ['group', 'Variables'], ['group', 'Properties']])
@@ -194,16 +201,19 @@ try {
     check((await t.stopId()) === null, 'no control has the focus before a key or a click');
 
     // The Tab walk with nothing selected.
-    const w0 = await walk(ctx);
+    const w0 = await walk(ctx, { dimmed: TOOLTIP_ABOVE });
     const names0 = w0.stops.map((s) => s.stop);
     check(w0.cycle, 'Tab comes round to the first stop', names0.join(' > '));
-    check(JSON.stringify(names0) === JSON.stringify(STOPS_NONE), 'the Tab stops with nothing selected are, in order, the Layers panel, the right card, Variables and the tool bar', names0.join(' > '));
+    check(JSON.stringify(names0) === JSON.stringify(STOPS_NONE), 'the Tab stops with nothing selected are, in order, the Layers card, the right card, Variables, the tool bar and the corner controls', names0.join(' > '));
     check(repeats(names0).length === 0, 'no two stops have the same name');
+    // The tool bar and the corner buttons have a tooltip that a keyboard focus opens at once, above the control. It touches the ring and its
+    // shadow dims the ring's colour on those stops (about 50 off the token on a channel where the others are within 40), so they are
+    // looked at with a wider tolerance (TOOLTIP_ABOVE); the ring is whole on every one.
     const notFull = w0.stops.filter((s) => s.ring !== 'full').map((s) => `${s.stop} (${s.ring})`);
-    check(notFull.length === 0, `the focus ring is drawn whole around each of the ${w0.stops.length} stops`, notFull.join(', '));
+    check(notFull.length === 0, `the focus ring is drawn whole around each of the ${w0.stops.length} stops (the colour of those with a tooltip above is judged within a wider tolerance)`, notFull.join(', '));
     check(w0.stops.filter((s) => s.field).map((s) => s.stop).join() === 'field "Search variables"', 'the browser focus is on the text area only while the Variables search is the stop; on every other stop it is on the canvas');
     await page.keyboard.press('Shift+Tab');
-    check(await t.until(async () => (await t.stop()) === 'button "Text"'), 'Shift+Tab from the first stop goes to the last (Undo and Redo are skipped while disabled)', String(await t.stop()));
+    check(await t.until(async () => (await t.stop()) === 'button "Zoom 100%"'), 'Shift+Tab from the first stop goes to the last (Undo and Redo are skipped while disabled)', String(await t.stop()));
 
     await keysSection(ctx, c);
 
@@ -228,9 +238,9 @@ try {
     await page.mouse.click(canvas[0] + 135, canvas[1] + 130);
     check(await t.until(async () => (await t.has('selection'))), 'a second click on the box selects it again (the overlay is back) before the walk');
     await page.waitForTimeout(800);
-    const w1 = await walk(ctx);
+    const w1 = await walk(ctx, { dimmed: TOOLTIP_ABOVE });
     const names1 = w1.stops.map((s) => s.stop);
-    const expected1 = [...STOPS_NONE.slice(0, 13), ...STOPS_PROPERTIES, ...STOPS_NONE.slice(13)];
+    const expected1 = [...STOPS_NONE.slice(0, 14), ...STOPS_PROPERTIES, ...STOPS_NONE.slice(14)];
     check(w1.cycle && JSON.stringify(names1) === JSON.stringify(expected1), 'with a node selected the walk goes through the Properties panel, between Import variables and the tool bar', names1.join(' > '));
     const none1 = w1.stops.filter((s) => s.ring === 'none' || s.ring === null).map((s) => `${s.stop} (${s.ring})`);
     check(none1.length === 0, `the focus ring is drawn around each of the ${w1.stops.length} stops`, none1.join(', '));

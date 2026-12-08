@@ -1,6 +1,7 @@
 //! The state of the window: the app layer, the network half or what it has been asked to do, the notice about reaching the server and the cached shape of the canvas.
 
 use canvas_ui_rune::SceneShape;
+use editor_layout_rune::MenuId;
 use feedback_ui_rune::ToastUi;
 use layers_ui_rune::Follow;
 use meldframe_app::{Action, App, CameraOp, Connection, Effect, Event, LoadError};
@@ -9,6 +10,7 @@ use meldframe_net::{Config, ConfigError, Net as NativeNet, Problem};
 #[cfg(target_arch = "wasm32")]
 use meldframe_net_web::{Problem, WebNet as Net};
 use meldframe_protocol::Node;
+use meldframe_ui_rune::bound::Theme;
 use text_edit_ui_rune::TextUi;
 
 use crate::{overlay, panels};
@@ -92,6 +94,12 @@ pub struct State {
     /// Whether the file has been loaded since this app was made: the app layer says nothing of it (`Action::Reload` is the load, so the
     /// shell notes it in `apply`). Until it has, a problem of the network half is a failed load, which the error page says.
     pub(crate) loaded: bool,
+    /// The theme the window is drawn in. The app layer has no theme, so it is the shell's own choice, and nothing stores it: a window
+    /// made again starts dark.
+    pub(crate) theme: Theme,
+    /// The menu of the chrome that is open (the File menu, the New frame menu or the zoom menu), if any: menus stay with the component
+    /// library, so the app layer does not know them.
+    pub(crate) menu: Option<MenuId>,
 }
 
 impl State {
@@ -107,6 +115,10 @@ impl State {
     }
 
     pub(crate) fn of(app: App) -> State {
+        // "Auto layout on canvas" starts on, as the web page's does (`/?canvaslayout=` and the palette switch it). Nothing stores the
+        // choice, so a window made again starts on whatever it was left at.
+        let mut app = app;
+        app.set_layout_on_canvas(true);
         State {
             app,
             outbox: Vec::new(),
@@ -131,6 +143,8 @@ impl State {
             clock: crate::feedback::wall_ms,
             restart: None,
             loaded: false,
+            theme: Theme::Dark,
+            menu: None,
         }
     }
 
@@ -141,7 +155,9 @@ impl State {
         // The canvas is laid out once and tells the app its size then; it is the same element after the new app, so it would not say
         // so again, and a fresh app that does not know the size cannot centre a frame or fit the view.
         let viewport = self.app.state().viewport;
+        let layout = self.app.layout_on_canvas();
         let kept = State {
+            theme: self.theme,
             mac: self.mac,
             utc_offset_min: self.utc_offset_min,
             file: self.file.take(),
@@ -152,6 +168,7 @@ impl State {
             ..State::of(app)
         };
         *self = kept;
+        self.app.set_layout_on_canvas(layout);
         self.apply(Action::Camera {
             op: CameraOp::SetViewport {
                 w: viewport.w,
@@ -250,6 +267,30 @@ impl State {
     pub(crate) fn focus_dialogs(&mut self, tx: &mut rune::Tx) -> bool {
         self.panels.focus_import(tx);
         false
+    }
+
+    /// The theme the window is drawn in: dark until [`State::toggle_theme`] or [`State::set_theme`] says otherwise.
+    pub fn theme(&self) -> Theme {
+        self.theme
+    }
+
+    /// Draw the window in `theme`. The choice is the shell's and nothing stores it (no platform adapter keeps a setting yet), so a
+    /// window made again starts dark.
+    pub fn set_theme(&mut self, theme: Theme) {
+        self.theme = theme;
+    }
+
+    /// Switch between the dark and the light theme: the Light theme button of the corner.
+    pub fn toggle_theme(&mut self) {
+        self.theme = match self.theme {
+            Theme::Dark => Theme::Light,
+            Theme::Light => Theme::Dark,
+        };
+    }
+
+    /// The menu of the chrome that is open, if any.
+    pub fn menu(&self) -> Option<MenuId> {
+        self.menu
     }
 
     /// Whether the platform is a Mac.

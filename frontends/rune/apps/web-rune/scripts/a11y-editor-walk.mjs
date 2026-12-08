@@ -10,9 +10,10 @@ const WINDOW_HEIGHT = 800;
  * Walk the Tab stops from where the focus is (it should have none, so that the first press shows) until the first
  * stop comes again, at most `limit` presses. Each stop is `{ stop, ring, rect, field }`: its name, what was drawn around
  * it (`full`, `bottom-clipped`, `none`, or `null` when the control is not inside the window and so cannot be judged), the rectangle looked at, and
- * whether the browser's own focus was on a text area.
+ * whether the browser's own focus was on a text area. A stop named in `dimmed` has a tooltip over the ring's neighbourhood (the focus
+ * opened it), whose shadow dims the ring's colour: its ring is looked for within `dimmedTolerance` per channel and not 40.
  */
-export async function walk({ page, t }, { limit = 70, ringMs = 6000 } = {}) {
+export async function walk({ page, t }, { limit = 70, ringMs = 6000, dimmed = new Set(), dimmedTolerance = 70 } = {}) {
     const stops = [];
     const names = [];
     const seen = new Map();
@@ -45,7 +46,7 @@ export async function walk({ page, t }, { limit = 70, ringMs = 6000 } = {}) {
             if (el && field) el = outerOf(tree.elements, el);
             if (!el || el.rect[1] < 0 || el.rect[1] + el.rect[3] > WINDOW_HEIGHT) return false;
             last = await page.screenshot();
-            ring = ringKind(await t.ringSides(last, el.rect));
+            ring = ringKind(await t.ringSides(last, el.rect, dimmed.has(name) ? dimmedTolerance : 40));
             return ring !== 'none';
         }, ringMs);
         last = await page.screenshot();

@@ -4,10 +4,10 @@
 // Each test file uses some of these.
 #![allow(dead_code)]
 
-use editor_layout_rune::{Info, Parts, editor};
+use editor_layout_rune::{Hooks, Info, MenuId, Parts, editor};
 use meldframe_app::{Action, App, KeyFocus, KeyInput, Modifiers, RightTab};
-use meldframe_ui_rune::bound::Theme;
-use meldframe_ui_rune::controls::Badge;
+use meldframe_ui_rune::bound::{Theme, shared_kit};
+use meldframe_ui_rune::controls::{Badge, mount};
 use rune::{Cx, El, ElementInfo, Env, Runtime, el};
 
 /// The runtime of the rig.
@@ -19,17 +19,41 @@ pub struct Shown {
     pub canvas_presses: u32,
     /// The name of the file the header shows.
     pub file: String,
+    /// The theme the rig draws in: the host's, which the layout's theme switch asks to change.
+    pub theme: Theme,
+    /// The open menu: the host's too.
+    pub menu: Option<MenuId>,
 }
 
-fn view(s: &Shown, _: &mut Cx<Shown>) -> El {
-    editor(
+/// What the rig answers the layout: it keeps the open menu and the theme, and a menu row runs the app layer's entry with its id, as the
+/// shell's palette does (a new frame is centred on the origin here: the rig has no canvas size).
+const HOOKS: Hooks<Shown> = Hooks {
+    set_menu: |s, menu| s.menu = menu,
+    run: |s, id| {
+        s.app.run_palette(id, (0.0, 0.0));
+    },
+    toggle_theme: |s| {
+        s.theme = if s.theme == Theme::Dark {
+            Theme::Light
+        } else {
+            Theme::Dark
+        }
+    },
+};
+
+fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
+    let entries = s.app.palette("", false);
+    let mut layer = Vec::new();
+    let page = editor(
         s.app.state(),
         Info {
-            theme: Theme::Dark,
+            theme: s.theme,
             file_name: &s.file,
             connection: "Connected",
             activity_badge: Badge::Unknown,
             activity_badge_label: "batches to review",
+            entries: &entries,
+            menu: s.menu,
         },
         Parts {
             canvas: el()
@@ -41,10 +65,13 @@ fn view(s: &Shown, _: &mut Cx<Shown>) -> El {
             design: el().key("design-panel"),
             activity: el().key("activity-panel"),
         },
+        HOOKS,
+        &mut layer,
         |s: &mut Shown, a| {
             s.app.dispatch(a);
         },
-    )
+    );
+    mount(cx, &shared_kit(s.theme), page, layer)
 }
 
 /// A window of `size` over an app with no nodes whose connection is live and whose undo and redo have nothing to do.
@@ -62,6 +89,8 @@ pub fn window_named(size: (f32, f32), file: &str) -> Runtime<Shown> {
             app,
             canvas_presses: 0,
             file: file.to_owned(),
+            theme: Theme::Dark,
+            menu: None,
         },
         view,
         size,

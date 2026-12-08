@@ -100,9 +100,9 @@ fn the_activity_tab_is_wider_and_the_canvas_gives_way() {
             [272.0, 0.0, w - 272.0 - 372.0, h]
         );
         let bar = rect(&rt, "toolbar");
-        // Seven buttons of 64, the divider of 1, seven gaps of 4 and the padding of 8 on each side: 493 points, inside the 504
+        // Eight buttons of 36, two dividers of 1, nine gaps of 4 and the padding of 8 on each side: 342 points, well inside the 504
         // that is the widest bar clear of the card at 1280 (`measure` tests).
-        assert_eq!(bar[2], 493.0, "{w}x{h}: the bar's width");
+        assert_eq!(bar[2], 342.0, "{w}x{h}: the bar's width");
         assert!(
             right[0] - right_of(bar) >= 16.0,
             "{w}x{h}: the bar is clear of the wider card"
@@ -254,13 +254,14 @@ fn a_long_file_name_is_cut_in_the_folded_card_at_the_width_of_the_design() {
     let mut rt = common::window_named((1440.0, 900.0), &"n".repeat(200));
     option_digit(&mut rt, "1");
     let card = rect(&rt, "top-left-card");
-    // max-w-48 of the web copy: 192 points for the name, so the card is a few buttons wider than that and no more.
+    // max-w-48 of the web copy: 192 points for the name, so the card is a few buttons wider than that (the File menu button and the
+    // toggle) and no more.
     assert!(
         rect(&rt, "file-name")[2] <= 192.0 + 0.01,
         "{:?}",
         rect(&rt, "file-name")
     );
-    assert!(card[2] < 192.0 + 72.0 + 40.0, "{card:?}");
+    assert!(card[2] < 192.0 + 72.0 + 40.0 + 40.0, "{card:?}");
 }
 
 #[test]

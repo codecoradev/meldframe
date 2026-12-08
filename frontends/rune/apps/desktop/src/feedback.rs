@@ -25,7 +25,6 @@ use crate::State;
 use activity_ui_rune::{About, Tone as ActivityTone, message_for};
 use feedback_ui_rune::{Failure, Out, Props, error_page, layer, page_for};
 use meldframe_app::{Action, Event};
-use meldframe_ui_rune::THEME;
 use meldframe_ui_rune::bound::shared_kit;
 use meldframe_ui_rune::controls::mount;
 use rune::{Cx, El, Tx};
@@ -77,7 +76,7 @@ pub(crate) fn wall_ms() -> u64 {
 pub(crate) fn over_canvas(state: &State) -> El {
     layer(
         Props {
-            theme: THEME,
+            theme: state.theme,
             state: state.app.state(),
             nodes: state.app.nodes(),
             // The canvas is drawn by the shell itself and has no start that can fail: nothing here says it could not start.
@@ -96,8 +95,8 @@ pub(crate) fn failed(state: &State, cx: &mut Cx<State>) -> Option<El> {
     let page = page_for(&failure, cfg!(debug_assertions));
     Some(mount(
         cx,
-        &shared_kit(THEME),
-        error_page(THEME, &page, answer),
+        &shared_kit(state.theme),
+        error_page(state.theme, &page, answer),
         Vec::new(),
     ))
 }

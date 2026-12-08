@@ -58,7 +58,7 @@ impl State {
 
     /// Run the entry `id` of the palette, as a person does with Enter or a press on its row. A new frame is centred on the middle of
     /// what the canvas shows; the app layer closes the palette first and refuses an entry that cannot run.
-    pub(crate) fn run_palette(&mut self, id: &str) {
+    pub fn run_palette(&mut self, id: &str) {
         let s = self.app.state();
         let view = visible_world_rect(&s.camera, s.viewport);
         let centre = (view.x + view.w / 2.0, view.y + view.h / 2.0);

@@ -17,33 +17,42 @@
 //! feature crate (a `ui` crate may not, `docs/architecture.md` section 3b). The panel keys (Option+1 and Option+2) are the app
 //! layer's key table (`Action::Key`, `TogglePanel`): the host sends the key and this crate draws what the state says.
 //!
-//! # Waits for the kit
+//! # The chrome the kit gives
 //!
 //! The buttons are the kit's `controls::Button` of `meldframe-ui-rune`, small (28 points), as a toggle where the control is on or
-//! off: its six states, its ring from the table, its name and role, and Space and Return both press it. Not built here, and not
-//! copied: the 36 point icon buttons of the tool bar and their tooltips (the kit has an `IconButton`, but no icon set to draw the
-//! tools with, and no tooltip yet), the File menu in the Layers header (Export and Make a variant), the New frame menu of the tool
-//! bar and the menu of the zoom readout: the kit has no menu for them here yet. Each is named at its place. The tabs of the right
-//! card are the kit's `controls::Tabs`: the tab the app layer says is open is the selected one, a press is `Action::Activity` with
-//! `SetTab`, and the Activity tab carries the count to review that the host hands over in [`Info`] (the panel's crate words it, and
-//! this crate imports no feature crate). The help button and the shortcut sheet are E8.3.10, and the command palette too.
-//! The buttons take `Info::theme` through the kit, so the light theme draws them in its colours; no test draws it.
+//! off: its six states, its ring from the table, its name and role, and Space and Return both press it. The tool bar is 36 point
+//! `controls::IconButton`s with the glyphs of `meldframe_ui_rune::icons` and the key of each in its tooltip. Three menus are
+//! `controls::Menu`s (`menus`): the File menu in the Layers header (Export and Make a variant), the New frame menu of the tool bar
+//! and the menu of the zoom readout; each row runs the entry of the app layer's catalogue with its id, so it does what the palette
+//! does. The Shortcuts button opens the shortcut sheet (`Action::Overlay`) and the theme switch is a toggle the host answers
+//! ([`Hooks`]). The tabs of the right card are the kit's `controls::Tabs`: the tab the app layer says is open is the selected one, a
+//! press is `Action::Activity` with `SetTab`, and the Activity tab carries the count to review that the host hands over in [`Info`]
+//! (the panel's crate words it, and this crate imports no feature crate).
+//!
+//! Not drawn: the File menu entries that need a platform adapter (open, save and download have no effect in the app layer), and the
+//! two panel toggles of the web bar (the headers of the cards have them).
+//! The buttons take `Info::theme` through the kit, so the light theme draws them in its colours.
 
 mod card;
 mod controls;
 pub mod measure;
+mod menus;
 mod status;
 mod toolbar;
 
-pub use controls::Send;
+pub use controls::{Hooks, Send};
+pub use menus::MenuId;
 pub use status::zoom_text;
 
 use card::{card as make_card, folded, header, open_left, open_right};
-use controls::toggle;
-use measure::{LAYERS_WIDTH, reserved, right_width};
-use meldframe_app::{Action, ActivityOp, AppState, Panel, RightTab};
+use controls::{glyph, toggle};
+use measure::{BAR_BOTTOM, LAYERS_WIDTH, PANEL_INSET, reserved, right_width};
+use meldframe_app::{
+    Action, ActivityOp, AppState, Overlay, OverlayOp, PaletteEntry, Panel, RightTab,
+};
 use meldframe_ui_rune::bound::{Colour, Theme, colour, label, label_strong, shared_kit, space};
-use meldframe_ui_rune::controls::{Badge, Tab, Tabs};
+use meldframe_ui_rune::controls::{Badge, ControlSize, IconButton, Kit, Tab, Tabs};
+use meldframe_ui_rune::icons;
 use rune::{El, col, text};
 
 /// What the host builds and the layout places: the canvas, and the body of each panel. A body is drawn inside its card's
@@ -62,8 +71,9 @@ impl std::fmt::Debug for Parts {
     }
 }
 
-/// What the layout shows that is not in the app layer's state: the theme, the name of the file, the words of the connection and the
-/// count on the Activity tab. The texts are the host's and already safe to show (U9).
+/// What the layout shows that is not in the app layer's state: the theme, the name of the file, the words of the connection, the
+/// count on the Activity tab, the open menu and the entries of the app layer's catalogue the menus and tooltips read (`App::palette`
+/// with no query: their words, keys and whether each can run). The texts are the host's and already safe to show (U9).
 #[derive(Debug, Clone, Copy)]
 pub struct Info<'a> {
     pub theme: Theme,
@@ -73,6 +83,10 @@ pub struct Info<'a> {
     pub activity_badge: Badge,
     /// What the count counts, for a reader who does not see its colour (it follows the number in the tab's name).
     pub activity_badge_label: &'a str,
+    /// The entries of the app layer's catalogue, in its order: a menu row and a tool's tooltip are read from the entry with its id.
+    pub entries: &'a [PaletteEntry],
+    /// The menu that is open, if any: the host's, not the app layer's (menus stay with the component library).
+    pub menu: Option<MenuId>,
 }
 
 /// The widest the name of the file gets in a folded card: 192 points, the `max-w-48` of the web copy, which is eight
@@ -141,15 +155,81 @@ fn body(key: &'static str, content: El) -> El {
         .child(content)
 }
 
-/// The editor: the canvas under the open cards, the cards, the tool bar and the status strip, over the window.
+/// The File menu of a card's header: the trigger is a glyph button, named File menu, that opens the menu under it.
+fn file_menu<S: 'static>(kit: &Kit, info: Info<'_>, hooks: Hooks<S>, layer: &mut Vec<El>) -> El {
+    let toggle = hooks.set_menu;
+    let next = if info.menu == Some(MenuId::File) {
+        None
+    } else {
+        Some(MenuId::File)
+    };
+    let trigger = IconButton::new("file-menu", "File menu", &icons::MENU)
+        .size(ControlSize::Regular)
+        .on_press(move |s: &mut S| toggle(s, next))
+        .build(kit);
+    menus::file(kit, hooks, info.menu, info.entries, trigger, layer)
+}
+
+/// The Shortcuts button and the theme switch at the bottom left, clear of the Layers card when it is open: 20 points from the
+/// bottom, 16 from the card's edge (or the window's).
+fn corner<S: 'static>(state: &AppState, info: Info<'_>, hooks: Hooks<S>, send: &Send<S>) -> El {
+    let theme = info.theme;
+    let left = if state.panels.layers {
+        PANEL_INSET + LAYERS_WIDTH + space::S4
+    } else {
+        space::S4
+    };
+    let help_open = state.overlay == Some(Overlay::Help);
+    let help = glyph(
+        send,
+        theme,
+        "shortcuts",
+        "Shortcuts",
+        &icons::HELP,
+        ControlSize::Regular,
+        Some("?"),
+        Some(help_open),
+        true,
+        Action::Overlay {
+            op: if help_open {
+                OverlayOp::Close {
+                    overlay: Overlay::Help,
+                }
+            } else {
+                OverlayOp::Open {
+                    overlay: Overlay::Help,
+                }
+            },
+        },
+    );
+    let light = theme == Theme::Light;
+    let switch = hooks.toggle_theme;
+    let theme_button = IconButton::new("theme", "Light theme", &icons::THEME)
+        .size(ControlSize::Regular)
+        .pressed(light)
+        .on_press(move |s: &mut S| switch(s))
+        .build(&shared_kit(theme));
+    rune::row()
+        .key("corner")
+        .gap(space::S2)
+        .pin(Some(left), None, None, Some(BAR_BOTTOM))
+        .child(help)
+        .child(theme_button)
+}
+
+/// The editor: the canvas under the open cards, the cards, the tool bar and the status strip, over the window. The surfaces of the
+/// menus go in `layer`, for the host to mount above the page (`controls::mount`).
 pub fn editor<S: 'static>(
     state: &AppState,
     info: Info<'_>,
     parts: Parts,
+    hooks: Hooks<S>,
+    layer: &mut Vec<El>,
     send: impl Fn(&mut S, Action) + 'static,
 ) -> El {
     let send: Send<S> = std::rc::Rc::new(send);
     let theme = info.theme;
+    let kit = shared_kit(theme);
     let (layers_open, right_open) = (state.panels.layers, state.panels.properties);
     let room = reserved(layers_open, right_open, state.right_tab);
     let layers_toggle = |on| {
@@ -186,7 +266,11 @@ pub fn editor<S: 'static>(
             theme,
             "layers-header",
             "layers-header-line",
-            vec![file_name(theme, info.file_name, true), layers_toggle(true)],
+            vec![
+                file_menu(&kit, info, hooks, layer),
+                file_name(theme, info.file_name, true),
+                layers_toggle(true),
+            ],
         );
         open_left(
             make_card(theme, "layers-card", "Left panel")
@@ -199,6 +283,7 @@ pub fn editor<S: 'static>(
             make_card(theme, "top-left-card", "Left panel"),
             true,
             vec![
+                file_menu(&kit, info, hooks, layer),
                 file_name(theme, info.file_name, false),
                 layers_toggle(false),
             ],
@@ -240,11 +325,24 @@ pub fn editor<S: 'static>(
         .child(canvas)
         .child(left)
         .child(right)
-        .child(toolbar::toolbar(theme, state, &send))
+        .child(toolbar::toolbar(
+            theme,
+            state,
+            info.entries,
+            info.menu,
+            hooks,
+            &send,
+            layer,
+        ))
+        .child(corner(state, info, hooks, &send))
         .child(status::status(
             theme,
             state,
             info.connection,
             toolbar::bar_height(),
+            info.entries,
+            info.menu,
+            hooks,
+            layer,
         ))
 }

@@ -71,12 +71,14 @@ mod selection;
 mod tree;
 
 use meldframe_app::{Action, App};
+use meldframe_ui_rune::THEME;
+use meldframe_ui_rune::bound::Theme;
 use rune::{El, Tx, el};
 use std::rc::Rc;
 
 pub use assets::{AssetState, Assets, LoadedAssets, NoAssets};
 pub use camera::{magnify, modifiers, place, viewport, wheel};
-pub use overlay::overlay;
+pub use overlay::{overlay, overlay_themed};
 pub use paint::paint;
 pub use pointer::{click, drag, hover, leave, now_ms};
 pub use scene::SceneShape;
@@ -101,6 +103,18 @@ pub fn view_with<S: 'static>(
     send: impl Fn(&mut S, Vec<Action>) + 'static,
     over: Option<El>,
 ) -> El {
+    view_themed(app, shape, send, over, THEME)
+}
+
+/// [`view_with`] in the colours of `theme`'s table: the page behind the scene and the overlay (the selection, the hover and the
+/// gesture). The scene is the file's own colours and does not follow the theme.
+pub fn view_themed<S: 'static>(
+    app: &App,
+    shape: &SceneShape,
+    send: impl Fn(&mut S, Vec<Action>) + 'static,
+    over: Option<El>,
+    theme: Theme,
+) -> El {
     let (to, held) = (Rc::new(send), |tx: &Tx| tx.mods());
     let (drag_to, move_to, leave_to, wheel_to, pinch_to, size_to) = (
         to.clone(),
@@ -113,7 +127,7 @@ pub fn view_with<S: 'static>(
     let host = el()
         .key("canvas-host")
         .label("Canvas")
-        .fill(look::page())
+        .fill(look::page(theme))
         .grow(1.0)
         .w_full()
         .clip_soft(0.0)
@@ -144,7 +158,7 @@ pub fn view_with<S: 'static>(
             true
         })
         .child(place(shape.element(app), &app.state().camera));
-    let host = match overlay(app) {
+    let host = match overlay_themed(app, theme) {
         Some(parts) => host.child(parts),
         None => host,
     };

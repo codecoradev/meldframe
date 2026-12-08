@@ -535,6 +535,63 @@
     {
       "fill": "#00000000",
       "focusable": false,
+      "key": "file-menu-rows-trigger",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/editor/layers-card/layers-header/#0/file-menu-rows-trigger",
+      "radius": 0.0,
+      "rect": [
+        20.0,
+        21.5,
+        32.0,
+        32.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": true,
+      "key": "file-menu",
+      "label": "File menu",
+      "opacity": 1.0,
+      "parent": 28,
+      "path": "kit-root/editor/layers-card/layers-header/#0/file-menu-rows-trigger/file-menu",
+      "radius": 8.0,
+      "rect": [
+        20.0,
+        21.5,
+        32.0,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "icon",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 29,
+      "path": "kit-root/editor/layers-card/layers-header/#0/file-menu-rows-trigger/file-menu/icon",
+      "radius": 0.0,
+      "rect": [
+        28.0,
+        29.5,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
       "key": "file-name",
       "label": null,
       "opacity": 1.0,
@@ -542,9 +599,9 @@
       "path": "kit-root/editor/layers-card/layers-header/#0/file-name",
       "radius": 0.0,
       "rect": [
-        20.0,
+        60.0,
         29.0,
-        173.23,
+        133.23,
         17.0
       ],
       "role": "text",
@@ -576,7 +633,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 29,
+      "parent": 32,
       "path": "kit-root/editor/layers-card/layers-header/#0/layers-toggle/label",
       "radius": 0.0,
       "rect": [
@@ -633,7 +690,7 @@
       "key": "layers",
       "label": null,
       "opacity": 1.0,
-      "parent": 32,
+      "parent": 35,
       "path": "kit-root/editor/layers-card/layers-body/layers",
       "radius": 0.0,
       "rect": [
@@ -652,7 +709,7 @@
       "key": "layers-title",
       "label": null,
       "opacity": 1.0,
-      "parent": 33,
+      "parent": 36,
       "path": "kit-root/editor/layers-card/layers-body/layers/layers-title",
       "radius": 0.0,
       "rect": [
@@ -671,7 +728,7 @@
       "key": "layer-list",
       "label": "Layers",
       "opacity": 1.0,
-      "parent": 33,
+      "parent": 36,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list",
       "radius": 0.0,
       "rect": [
@@ -690,7 +747,7 @@
       "key": "layer-root",
       "label": null,
       "opacity": 1.0,
-      "parent": 35,
+      "parent": 38,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-root",
       "radius": 6.0,
       "rect": [
@@ -709,7 +766,7 @@
       "key": "fold-root",
       "label": "Collapse Page",
       "opacity": 1.0,
-      "parent": 36,
+      "parent": 39,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-root/fold-root",
       "radius": 0.0,
       "rect": [
@@ -728,7 +785,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 37,
+      "parent": 40,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-root/fold-root/#0",
       "radius": 0.0,
       "rect": [
@@ -747,7 +804,7 @@
       "key": "pick-root",
       "label": "Page",
       "opacity": 1.0,
-      "parent": 36,
+      "parent": 39,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-root/pick-root",
       "radius": 0.0,
       "rect": [
@@ -766,7 +823,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 39,
+      "parent": 42,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-root/pick-root/#0",
       "radius": 4.0,
       "rect": [
@@ -785,7 +842,7 @@
       "key": "name-root",
       "label": null,
       "opacity": 1.0,
-      "parent": 39,
+      "parent": 42,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-root/pick-root/name-root",
       "radius": 0.0,
       "rect": [
@@ -804,7 +861,7 @@
       "key": "layer-r1",
       "label": null,
       "opacity": 1.0,
-      "parent": 35,
+      "parent": 38,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-r1",
       "radius": 6.0,
       "rect": [
@@ -823,7 +880,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 42,
+      "parent": 45,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-r1/#0",
       "radius": 0.0,
       "rect": [
@@ -842,7 +899,7 @@
       "key": "pick-r1",
       "label": "Box",
       "opacity": 1.0,
-      "parent": 42,
+      "parent": 45,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-r1/pick-r1",
       "radius": 0.0,
       "rect": [
@@ -861,7 +918,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 44,
+      "parent": 47,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-r1/pick-r1/#0",
       "radius": 4.0,
       "rect": [
@@ -880,7 +937,7 @@
       "key": "name-r1",
       "label": null,
       "opacity": 1.0,
-      "parent": 44,
+      "parent": 47,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-r1/pick-r1/name-r1",
       "radius": 0.0,
       "rect": [
@@ -899,7 +956,7 @@
       "key": "layer-t1",
       "label": null,
       "opacity": 1.0,
-      "parent": 35,
+      "parent": 38,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-t1",
       "radius": 6.0,
       "rect": [
@@ -918,7 +975,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 47,
+      "parent": 50,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-t1/#0",
       "radius": 0.0,
       "rect": [
@@ -937,7 +994,7 @@
       "key": "pick-t1",
       "label": "Title",
       "opacity": 1.0,
-      "parent": 47,
+      "parent": 50,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-t1/pick-t1",
       "radius": 0.0,
       "rect": [
@@ -956,7 +1013,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 49,
+      "parent": 52,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-t1/pick-t1/#0",
       "radius": 0.0,
       "rect": [
@@ -975,7 +1032,7 @@
       "key": "name-t1",
       "label": null,
       "opacity": 1.0,
-      "parent": 49,
+      "parent": 52,
       "path": "kit-root/editor/layers-card/layers-body/layers/layer-list/layer-t1/pick-t1/name-t1",
       "radius": 0.0,
       "rect": [
@@ -1013,7 +1070,7 @@
       "key": "right-header",
       "label": null,
       "opacity": 1.0,
-      "parent": 52,
+      "parent": 55,
       "path": "kit-root/editor/right-card/right-header",
       "radius": 0.0,
       "rect": [
@@ -1032,7 +1089,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 53,
+      "parent": 56,
       "path": "kit-root/editor/right-card/right-header/#0",
       "radius": 0.0,
       "rect": [
@@ -1051,7 +1108,7 @@
       "key": "right-toggle",
       "label": "Right panel",
       "opacity": 1.0,
-      "parent": 54,
+      "parent": 57,
       "path": "kit-root/editor/right-card/right-header/#0/right-toggle",
       "radius": 8.0,
       "rect": [
@@ -1070,7 +1127,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 55,
+      "parent": 58,
       "path": "kit-root/editor/right-card/right-header/#0/right-toggle/label",
       "radius": 0.0,
       "rect": [
@@ -1089,7 +1146,7 @@
       "key": "right-tabs",
       "label": "Panel sections",
       "opacity": 1.0,
-      "parent": 54,
+      "parent": 57,
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs",
       "radius": 0.0,
       "rect": [
@@ -1108,7 +1165,7 @@
       "key": "tab-design",
       "label": "Design",
       "opacity": 1.0,
-      "parent": 57,
+      "parent": 60,
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design",
       "radius": 8.0,
       "rect": [
@@ -1127,7 +1184,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 58,
+      "parent": 61,
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design/label",
       "radius": 0.0,
       "rect": [
@@ -1146,7 +1203,7 @@
       "key": "tab-activity",
       "label": "Activity batches to review: unknown",
       "opacity": 1.0,
-      "parent": 57,
+      "parent": 60,
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity",
       "radius": 8.0,
       "rect": [
@@ -1165,7 +1222,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 60,
+      "parent": 63,
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/label",
       "radius": 0.0,
       "rect": [
@@ -1184,7 +1241,7 @@
       "key": "badge",
       "label": null,
       "opacity": 1.0,
-      "parent": 60,
+      "parent": 63,
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge",
       "radius": 999.0,
       "rect": [
@@ -1203,7 +1260,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 62,
+      "parent": 65,
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge/#0",
       "radius": 0.0,
       "rect": [
@@ -1222,7 +1279,7 @@
       "key": "right-header-line",
       "label": null,
       "opacity": 1.0,
-      "parent": 53,
+      "parent": 56,
       "path": "kit-root/editor/right-card/right-header/right-header-line",
       "radius": 0.0,
       "rect": [
@@ -1241,7 +1298,7 @@
       "key": "design-body",
       "label": null,
       "opacity": 1.0,
-      "parent": 52,
+      "parent": 55,
       "path": "kit-root/editor/right-card/design-body",
       "radius": 0.0,
       "rect": [
@@ -1260,7 +1317,7 @@
       "key": "design-panel",
       "label": null,
       "opacity": 1.0,
-      "parent": 65,
+      "parent": 68,
       "path": "kit-root/editor/right-card/design-body/design-panel",
       "radius": 0.0,
       "rect": [
@@ -1279,7 +1336,7 @@
       "key": "variables-section",
       "label": "Variables",
       "opacity": 1.0,
-      "parent": 66,
+      "parent": 69,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section",
       "radius": 0.0,
       "rect": [
@@ -1298,7 +1355,7 @@
       "key": "toggle-variables",
       "label": "Variables",
       "opacity": 1.0,
-      "parent": 67,
+      "parent": 70,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/toggle-variables",
       "radius": 8.0,
       "rect": [
@@ -1317,7 +1374,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 68,
+      "parent": 71,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/toggle-variables/label",
       "radius": 0.0,
       "rect": [
@@ -1336,7 +1393,7 @@
       "key": "variables",
       "label": "Variables",
       "opacity": 1.0,
-      "parent": 67,
+      "parent": 70,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables",
       "radius": 0.0,
       "rect": [
@@ -1355,7 +1412,7 @@
       "key": "var-search",
       "label": null,
       "opacity": 1.0,
-      "parent": 70,
+      "parent": 73,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-search",
       "radius": 0.0,
       "rect": [
@@ -1374,7 +1431,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 71,
+      "parent": 74,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-search/box",
       "radius": 8.0,
       "rect": [
@@ -1393,7 +1450,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 72,
+      "parent": 75,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-search/box/value",
       "radius": 0.0,
       "rect": [
@@ -1412,7 +1469,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 73,
+      "parent": 76,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-search/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -1431,7 +1488,7 @@
       "key": "input",
       "label": "Search variables",
       "opacity": 1.0,
-      "parent": 73,
+      "parent": 76,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-search/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -1450,7 +1507,7 @@
       "key": "var-header",
       "label": null,
       "opacity": 1.0,
-      "parent": 70,
+      "parent": 73,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-header",
       "radius": 0.0,
       "rect": [
@@ -1469,7 +1526,7 @@
       "key": "var-manage",
       "label": "Manage",
       "opacity": 1.0,
-      "parent": 76,
+      "parent": 79,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-header/var-manage",
       "radius": 8.0,
       "rect": [
@@ -1488,7 +1545,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 77,
+      "parent": 80,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-header/var-manage/label",
       "radius": 0.0,
       "rect": [
@@ -1507,7 +1564,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 76,
+      "parent": 79,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-header/#1",
       "radius": 0.0,
       "rect": [
@@ -1526,7 +1583,7 @@
       "key": "var-count",
       "label": null,
       "opacity": 1.0,
-      "parent": 76,
+      "parent": 79,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-header/var-count",
       "radius": 0.0,
       "rect": [
@@ -1545,7 +1602,7 @@
       "key": "var-dialogs",
       "label": null,
       "opacity": 1.0,
-      "parent": 70,
+      "parent": 73,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-dialogs",
       "radius": 0.0,
       "rect": [
@@ -1564,7 +1621,7 @@
       "key": "var-import",
       "label": "Import variables",
       "opacity": 1.0,
-      "parent": 81,
+      "parent": 84,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-dialogs/var-import",
       "radius": 8.0,
       "rect": [
@@ -1583,7 +1640,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 82,
+      "parent": 85,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-dialogs/var-import/label",
       "radius": 0.0,
       "rect": [
@@ -1602,7 +1659,7 @@
       "key": "var-export",
       "label": "Export variables",
       "opacity": 1.0,
-      "parent": 81,
+      "parent": 84,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-dialogs/var-export",
       "radius": 8.0,
       "rect": [
@@ -1621,7 +1678,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 84,
+      "parent": 87,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-dialogs/var-export/label",
       "radius": 0.0,
       "rect": [
@@ -1640,7 +1697,7 @@
       "key": "var-list",
       "label": null,
       "opacity": 1.0,
-      "parent": 70,
+      "parent": 73,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-list",
       "radius": 0.0,
       "rect": [
@@ -1659,7 +1716,7 @@
       "key": "var-empty",
       "label": null,
       "opacity": 1.0,
-      "parent": 70,
+      "parent": 73,
       "path": "kit-root/editor/right-card/design-body/design-panel/variables-section/variables/var-empty",
       "radius": 0.0,
       "rect": [
@@ -1678,7 +1735,7 @@
       "key": "properties",
       "label": "Properties",
       "opacity": 1.0,
-      "parent": 66,
+      "parent": 69,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties",
       "radius": 0.0,
       "rect": [
@@ -1697,7 +1754,7 @@
       "key": "header",
       "label": null,
       "opacity": 1.0,
-      "parent": 88,
+      "parent": 91,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/header",
       "radius": 0.0,
       "rect": [
@@ -1716,7 +1773,7 @@
       "key": "prop-name",
       "label": "Name",
       "opacity": 1.0,
-      "parent": 89,
+      "parent": 92,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/header/prop-name",
       "radius": 0.0,
       "rect": [
@@ -1735,7 +1792,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 90,
+      "parent": 93,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/header/prop-name/label",
       "radius": 0.0,
       "rect": [
@@ -1754,7 +1811,7 @@
       "key": "text",
       "label": null,
       "opacity": 1.0,
-      "parent": 91,
+      "parent": 94,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/header/prop-name/label/text",
       "radius": 0.0,
       "rect": [
@@ -1773,7 +1830,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 90,
+      "parent": 93,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/header/prop-name/box",
       "radius": 8.0,
       "rect": [
@@ -1792,7 +1849,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 93,
+      "parent": 96,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/header/prop-name/box/value",
       "radius": 0.0,
       "rect": [
@@ -1811,7 +1868,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 94,
+      "parent": 97,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/header/prop-name/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -1830,7 +1887,7 @@
       "key": "input",
       "label": "Name",
       "opacity": 1.0,
-      "parent": 94,
+      "parent": 97,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/header/prop-name/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -1849,7 +1906,7 @@
       "key": "section-position",
       "label": "Position",
       "opacity": 1.0,
-      "parent": 88,
+      "parent": 91,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position",
       "radius": 0.0,
       "rect": [
@@ -1868,7 +1925,7 @@
       "key": "title",
       "label": null,
       "opacity": 1.0,
-      "parent": 97,
+      "parent": 100,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/title",
       "radius": 0.0,
       "rect": [
@@ -1887,7 +1944,7 @@
       "key": "position-fields",
       "label": null,
       "opacity": 1.0,
-      "parent": 97,
+      "parent": 100,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields",
       "radius": 0.0,
       "rect": [
@@ -1906,7 +1963,7 @@
       "key": "prop-x",
       "label": "X",
       "opacity": 1.0,
-      "parent": 99,
+      "parent": 102,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-x",
       "radius": 0.0,
       "rect": [
@@ -1925,7 +1982,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 100,
+      "parent": 103,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-x/label",
       "radius": 0.0,
       "rect": [
@@ -1944,7 +2001,7 @@
       "key": "text",
       "label": null,
       "opacity": 1.0,
-      "parent": 101,
+      "parent": 104,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-x/label/text",
       "radius": 0.0,
       "rect": [
@@ -1963,7 +2020,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 100,
+      "parent": 103,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-x/box",
       "radius": 8.0,
       "rect": [
@@ -1982,7 +2039,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 103,
+      "parent": 106,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-x/box/value",
       "radius": 0.0,
       "rect": [
@@ -2001,7 +2058,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 104,
+      "parent": 107,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-x/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -2020,7 +2077,7 @@
       "key": "input",
       "label": "X",
       "opacity": 1.0,
-      "parent": 104,
+      "parent": 107,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-x/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -2039,7 +2096,7 @@
       "key": "prop-y",
       "label": "Y",
       "opacity": 1.0,
-      "parent": 99,
+      "parent": 102,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-y",
       "radius": 0.0,
       "rect": [
@@ -2058,7 +2115,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 107,
+      "parent": 110,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-y/label",
       "radius": 0.0,
       "rect": [
@@ -2077,7 +2134,7 @@
       "key": "text",
       "label": null,
       "opacity": 1.0,
-      "parent": 108,
+      "parent": 111,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-y/label/text",
       "radius": 0.0,
       "rect": [
@@ -2096,7 +2153,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 107,
+      "parent": 110,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-y/box",
       "radius": 8.0,
       "rect": [
@@ -2115,7 +2172,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 110,
+      "parent": 113,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-y/box/value",
       "radius": 0.0,
       "rect": [
@@ -2134,7 +2191,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 111,
+      "parent": 114,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-y/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -2153,7 +2210,7 @@
       "key": "input",
       "label": "Y",
       "opacity": 1.0,
-      "parent": 111,
+      "parent": 114,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-position/position-fields/prop-y/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -2172,7 +2229,7 @@
       "key": "section-size",
       "label": "Size",
       "opacity": 1.0,
-      "parent": 88,
+      "parent": 91,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size",
       "radius": 0.0,
       "rect": [
@@ -2191,7 +2248,7 @@
       "key": "title",
       "label": null,
       "opacity": 1.0,
-      "parent": 114,
+      "parent": 117,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/title",
       "radius": 0.0,
       "rect": [
@@ -2210,7 +2267,7 @@
       "key": "size-fields",
       "label": null,
       "opacity": 1.0,
-      "parent": 114,
+      "parent": 117,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields",
       "radius": 0.0,
       "rect": [
@@ -2229,7 +2286,7 @@
       "key": "prop-w",
       "label": "Width",
       "opacity": 1.0,
-      "parent": 116,
+      "parent": 119,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-w",
       "radius": 0.0,
       "rect": [
@@ -2248,7 +2305,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 117,
+      "parent": 120,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-w/label",
       "radius": 0.0,
       "rect": [
@@ -2267,7 +2324,7 @@
       "key": "text",
       "label": null,
       "opacity": 1.0,
-      "parent": 118,
+      "parent": 121,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-w/label/text",
       "radius": 0.0,
       "rect": [
@@ -2286,7 +2343,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 117,
+      "parent": 120,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-w/box",
       "radius": 8.0,
       "rect": [
@@ -2305,7 +2362,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 120,
+      "parent": 123,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-w/box/value",
       "radius": 0.0,
       "rect": [
@@ -2324,7 +2381,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 121,
+      "parent": 124,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-w/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -2343,7 +2400,7 @@
       "key": "input",
       "label": "Width",
       "opacity": 1.0,
-      "parent": 121,
+      "parent": 124,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-w/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -2362,7 +2419,7 @@
       "key": "prop-h",
       "label": "Height",
       "opacity": 1.0,
-      "parent": 116,
+      "parent": 119,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-h",
       "radius": 0.0,
       "rect": [
@@ -2381,7 +2438,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 124,
+      "parent": 127,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-h/label",
       "radius": 0.0,
       "rect": [
@@ -2400,7 +2457,7 @@
       "key": "text",
       "label": null,
       "opacity": 1.0,
-      "parent": 125,
+      "parent": 128,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-h/label/text",
       "radius": 0.0,
       "rect": [
@@ -2419,7 +2476,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 124,
+      "parent": 127,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-h/box",
       "radius": 8.0,
       "rect": [
@@ -2438,7 +2495,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 127,
+      "parent": 130,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-h/box/value",
       "radius": 0.0,
       "rect": [
@@ -2457,7 +2514,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 128,
+      "parent": 131,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-h/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -2476,7 +2533,7 @@
       "key": "input",
       "label": "Height",
       "opacity": 1.0,
-      "parent": 128,
+      "parent": 131,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-fields/prop-h/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -2495,7 +2552,7 @@
       "key": "size-modes",
       "label": null,
       "opacity": 1.0,
-      "parent": 114,
+      "parent": 117,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes",
       "radius": 0.0,
       "rect": [
@@ -2514,7 +2571,7 @@
       "key": "sw-caption",
       "label": null,
       "opacity": 1.0,
-      "parent": 131,
+      "parent": 134,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/sw-caption",
       "radius": 0.0,
       "rect": [
@@ -2533,7 +2590,7 @@
       "key": "prop-sw",
       "label": "Width sizing",
       "opacity": 1.0,
-      "parent": 131,
+      "parent": 134,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sw",
       "radius": 8.0,
       "rect": [
@@ -2552,7 +2609,7 @@
       "key": "prop-sw-fixed",
       "label": "Fixed",
       "opacity": 1.0,
-      "parent": 133,
+      "parent": 136,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sw/prop-sw-fixed",
       "radius": 6.0,
       "rect": [
@@ -2571,7 +2628,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 134,
+      "parent": 137,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sw/prop-sw-fixed/label",
       "radius": 0.0,
       "rect": [
@@ -2590,7 +2647,7 @@
       "key": "prop-sw-hug",
       "label": "Hug",
       "opacity": 1.0,
-      "parent": 133,
+      "parent": 136,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sw/prop-sw-hug",
       "radius": 6.0,
       "rect": [
@@ -2609,7 +2666,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 136,
+      "parent": 139,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sw/prop-sw-hug/label",
       "radius": 0.0,
       "rect": [
@@ -2628,7 +2685,7 @@
       "key": "prop-sw-fill",
       "label": "Fill",
       "opacity": 1.0,
-      "parent": 133,
+      "parent": 136,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sw/prop-sw-fill",
       "radius": 6.0,
       "rect": [
@@ -2647,7 +2704,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 138,
+      "parent": 141,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sw/prop-sw-fill/label",
       "radius": 0.0,
       "rect": [
@@ -2666,7 +2723,7 @@
       "key": "sh-caption",
       "label": null,
       "opacity": 1.0,
-      "parent": 131,
+      "parent": 134,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/sh-caption",
       "radius": 0.0,
       "rect": [
@@ -2685,7 +2742,7 @@
       "key": "prop-sh",
       "label": "Height sizing",
       "opacity": 1.0,
-      "parent": 131,
+      "parent": 134,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sh",
       "radius": 8.0,
       "rect": [
@@ -2704,7 +2761,7 @@
       "key": "prop-sh-fixed",
       "label": "Fixed",
       "opacity": 1.0,
-      "parent": 141,
+      "parent": 144,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sh/prop-sh-fixed",
       "radius": 6.0,
       "rect": [
@@ -2723,7 +2780,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 142,
+      "parent": 145,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sh/prop-sh-fixed/label",
       "radius": 0.0,
       "rect": [
@@ -2742,7 +2799,7 @@
       "key": "prop-sh-hug",
       "label": "Hug",
       "opacity": 1.0,
-      "parent": 141,
+      "parent": 144,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sh/prop-sh-hug",
       "radius": 6.0,
       "rect": [
@@ -2761,7 +2818,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 144,
+      "parent": 147,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sh/prop-sh-hug/label",
       "radius": 0.0,
       "rect": [
@@ -2780,7 +2837,7 @@
       "key": "prop-sh-fill",
       "label": "Fill",
       "opacity": 1.0,
-      "parent": 141,
+      "parent": 144,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sh/prop-sh-fill",
       "radius": 6.0,
       "rect": [
@@ -2799,7 +2856,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 146,
+      "parent": 149,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-size/size-modes/prop-sh/prop-sh-fill/label",
       "radius": 0.0,
       "rect": [
@@ -2818,7 +2875,7 @@
       "key": "section-appearance",
       "label": "Appearance",
       "opacity": 1.0,
-      "parent": 88,
+      "parent": 91,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance",
       "radius": 0.0,
       "rect": [
@@ -2837,7 +2894,7 @@
       "key": "title",
       "label": null,
       "opacity": 1.0,
-      "parent": 148,
+      "parent": 151,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/title",
       "radius": 0.0,
       "rect": [
@@ -2856,7 +2913,7 @@
       "key": "bind-row-opacity",
       "label": null,
       "opacity": 1.0,
-      "parent": 148,
+      "parent": 151,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/bind-row-opacity",
       "radius": 0.0,
       "rect": [
@@ -2875,7 +2932,7 @@
       "key": "prop-opacity",
       "label": "Opacity",
       "opacity": 1.0,
-      "parent": 150,
+      "parent": 153,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/bind-row-opacity/prop-opacity",
       "radius": 0.0,
       "rect": [
@@ -2894,7 +2951,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 151,
+      "parent": 154,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/bind-row-opacity/prop-opacity/label",
       "radius": 0.0,
       "rect": [
@@ -2913,7 +2970,7 @@
       "key": "text",
       "label": null,
       "opacity": 1.0,
-      "parent": 152,
+      "parent": 155,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/bind-row-opacity/prop-opacity/label/text",
       "radius": 0.0,
       "rect": [
@@ -2932,7 +2989,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 151,
+      "parent": 154,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/bind-row-opacity/prop-opacity/box",
       "radius": 8.0,
       "rect": [
@@ -2951,7 +3008,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 154,
+      "parent": 157,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/bind-row-opacity/prop-opacity/box/value",
       "radius": 0.0,
       "rect": [
@@ -2970,7 +3027,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 155,
+      "parent": 158,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/bind-row-opacity/prop-opacity/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -2989,7 +3046,7 @@
       "key": "input",
       "label": "Opacity",
       "opacity": 1.0,
-      "parent": 155,
+      "parent": 158,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/bind-row-opacity/prop-opacity/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -3008,7 +3065,7 @@
       "key": "bind-popover-opacity-trigger",
       "label": null,
       "opacity": 1.0,
-      "parent": 150,
+      "parent": 153,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/bind-row-opacity/bind-popover-opacity-trigger",
       "radius": 0.0,
       "rect": [
@@ -3027,7 +3084,7 @@
       "key": "prop-opacity-bind",
       "label": "Bind Opacity to a variable",
       "opacity": 1.0,
-      "parent": 158,
+      "parent": 161,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/bind-row-opacity/bind-popover-opacity-trigger/prop-opacity-bind",
       "radius": 8.0,
       "rect": [
@@ -3046,7 +3103,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 159,
+      "parent": 162,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-appearance/bind-row-opacity/bind-popover-opacity-trigger/prop-opacity-bind/label",
       "radius": 0.0,
       "rect": [
@@ -3065,7 +3122,7 @@
       "key": "section-text",
       "label": "Text",
       "opacity": 1.0,
-      "parent": 88,
+      "parent": 91,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text",
       "radius": 0.0,
       "rect": [
@@ -3084,7 +3141,7 @@
       "key": "title",
       "label": null,
       "opacity": 1.0,
-      "parent": 161,
+      "parent": 164,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/title",
       "radius": 0.0,
       "rect": [
@@ -3103,7 +3160,7 @@
       "key": "prop-fontSize",
       "label": "Font size",
       "opacity": 1.0,
-      "parent": 161,
+      "parent": 164,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/prop-fontSize",
       "radius": 0.0,
       "rect": [
@@ -3122,7 +3179,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 163,
+      "parent": 166,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/prop-fontSize/label",
       "radius": 0.0,
       "rect": [
@@ -3141,7 +3198,7 @@
       "key": "text",
       "label": null,
       "opacity": 1.0,
-      "parent": 164,
+      "parent": 167,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/prop-fontSize/label/text",
       "radius": 0.0,
       "rect": [
@@ -3160,7 +3217,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 163,
+      "parent": 166,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/prop-fontSize/box",
       "radius": 8.0,
       "rect": [
@@ -3179,7 +3236,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 166,
+      "parent": 169,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/prop-fontSize/box/value",
       "radius": 0.0,
       "rect": [
@@ -3198,7 +3255,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 167,
+      "parent": 170,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/prop-fontSize/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -3217,7 +3274,7 @@
       "key": "input",
       "label": "Font size",
       "opacity": 1.0,
-      "parent": 167,
+      "parent": 170,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/prop-fontSize/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -3236,7 +3293,7 @@
       "key": "weight",
       "label": null,
       "opacity": 1.0,
-      "parent": 161,
+      "parent": 164,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/weight",
       "radius": 0.0,
       "rect": [
@@ -3255,7 +3312,7 @@
       "key": "fontWeight-caption",
       "label": null,
       "opacity": 1.0,
-      "parent": 170,
+      "parent": 173,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/weight/fontWeight-caption",
       "radius": 0.0,
       "rect": [
@@ -3274,7 +3331,7 @@
       "key": "weight-menu-trigger",
       "label": null,
       "opacity": 1.0,
-      "parent": 170,
+      "parent": 173,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/weight/weight-menu-trigger",
       "radius": 0.0,
       "rect": [
@@ -3293,7 +3350,7 @@
       "key": "prop-fontWeight",
       "label": "Font weight, Regular",
       "opacity": 1.0,
-      "parent": 172,
+      "parent": 175,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/weight/weight-menu-trigger/prop-fontWeight",
       "radius": 8.0,
       "rect": [
@@ -3312,7 +3369,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 173,
+      "parent": 176,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/weight/weight-menu-trigger/prop-fontWeight/label",
       "radius": 0.0,
       "rect": [
@@ -3331,7 +3388,7 @@
       "key": "text-align",
       "label": null,
       "opacity": 1.0,
-      "parent": 161,
+      "parent": 164,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/text-align",
       "radius": 0.0,
       "rect": [
@@ -3350,7 +3407,7 @@
       "key": "textAlign-caption",
       "label": null,
       "opacity": 1.0,
-      "parent": 175,
+      "parent": 178,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/text-align/textAlign-caption",
       "radius": 0.0,
       "rect": [
@@ -3369,7 +3426,7 @@
       "key": "prop-textAlign",
       "label": "Text alignment",
       "opacity": 1.0,
-      "parent": 175,
+      "parent": 178,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/text-align/prop-textAlign",
       "radius": 8.0,
       "rect": [
@@ -3388,7 +3445,7 @@
       "key": "prop-textAlign-left",
       "label": "Align left",
       "opacity": 1.0,
-      "parent": 177,
+      "parent": 180,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/text-align/prop-textAlign/prop-textAlign-left",
       "radius": 6.0,
       "rect": [
@@ -3407,7 +3464,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 178,
+      "parent": 181,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/text-align/prop-textAlign/prop-textAlign-left/label",
       "radius": 0.0,
       "rect": [
@@ -3426,7 +3483,7 @@
       "key": "prop-textAlign-center",
       "label": "Align center",
       "opacity": 1.0,
-      "parent": 177,
+      "parent": 180,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/text-align/prop-textAlign/prop-textAlign-center",
       "radius": 6.0,
       "rect": [
@@ -3445,7 +3502,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 180,
+      "parent": 183,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/text-align/prop-textAlign/prop-textAlign-center/label",
       "radius": 0.0,
       "rect": [
@@ -3464,7 +3521,7 @@
       "key": "prop-textAlign-right",
       "label": "Align right",
       "opacity": 1.0,
-      "parent": 177,
+      "parent": 180,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/text-align/prop-textAlign/prop-textAlign-right",
       "radius": 6.0,
       "rect": [
@@ -3483,7 +3540,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 182,
+      "parent": 185,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-text/text-align/prop-textAlign/prop-textAlign-right/label",
       "radius": 0.0,
       "rect": [
@@ -3502,7 +3559,7 @@
       "key": "section-fill",
       "label": "Fill",
       "opacity": 1.0,
-      "parent": 88,
+      "parent": 91,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill",
       "radius": 0.0,
       "rect": [
@@ -3521,7 +3578,7 @@
       "key": "title",
       "label": null,
       "opacity": 1.0,
-      "parent": 184,
+      "parent": 187,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/title",
       "radius": 0.0,
       "rect": [
@@ -3540,7 +3597,7 @@
       "key": "prop-fill-type",
       "label": "Fill type",
       "opacity": 1.0,
-      "parent": 184,
+      "parent": 187,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/prop-fill-type",
       "radius": 8.0,
       "rect": [
@@ -3559,7 +3616,7 @@
       "key": "prop-fill-type-solid",
       "label": "Solid",
       "opacity": 1.0,
-      "parent": 186,
+      "parent": 189,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/prop-fill-type/prop-fill-type-solid",
       "radius": 6.0,
       "rect": [
@@ -3578,7 +3635,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 187,
+      "parent": 190,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/prop-fill-type/prop-fill-type-solid/label",
       "radius": 0.0,
       "rect": [
@@ -3597,7 +3654,7 @@
       "key": "prop-fill-type-none",
       "label": "None",
       "opacity": 1.0,
-      "parent": 186,
+      "parent": 189,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/prop-fill-type/prop-fill-type-none",
       "radius": 6.0,
       "rect": [
@@ -3616,7 +3673,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 189,
+      "parent": 192,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/prop-fill-type/prop-fill-type-none/label",
       "radius": 0.0,
       "rect": [
@@ -3635,7 +3692,7 @@
       "key": "fill-bind-row",
       "label": null,
       "opacity": 1.0,
-      "parent": 184,
+      "parent": 187,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row",
       "radius": 0.0,
       "rect": [
@@ -3654,7 +3711,7 @@
       "key": "fill-row",
       "label": null,
       "opacity": 1.0,
-      "parent": 191,
+      "parent": 194,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/fill-row",
       "radius": 0.0,
       "rect": [
@@ -3673,7 +3730,7 @@
       "key": "swatch",
       "label": null,
       "opacity": 1.0,
-      "parent": 192,
+      "parent": 195,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/fill-row/swatch",
       "radius": 4.0,
       "rect": [
@@ -3692,7 +3749,7 @@
       "key": "prop-fill",
       "label": "Fill",
       "opacity": 1.0,
-      "parent": 192,
+      "parent": 195,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/fill-row/prop-fill",
       "radius": 0.0,
       "rect": [
@@ -3711,7 +3768,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 194,
+      "parent": 197,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/fill-row/prop-fill/label",
       "radius": 0.0,
       "rect": [
@@ -3730,7 +3787,7 @@
       "key": "text",
       "label": null,
       "opacity": 1.0,
-      "parent": 195,
+      "parent": 198,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/fill-row/prop-fill/label/text",
       "radius": 0.0,
       "rect": [
@@ -3749,7 +3806,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 194,
+      "parent": 197,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/fill-row/prop-fill/box",
       "radius": 8.0,
       "rect": [
@@ -3768,7 +3825,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 197,
+      "parent": 200,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/fill-row/prop-fill/box/value",
       "radius": 0.0,
       "rect": [
@@ -3787,7 +3844,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 198,
+      "parent": 201,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/fill-row/prop-fill/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -3806,7 +3863,7 @@
       "key": "input",
       "label": "Fill",
       "opacity": 1.0,
-      "parent": 198,
+      "parent": 201,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/fill-row/prop-fill/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -3825,7 +3882,7 @@
       "key": "bind-popover-fill-trigger",
       "label": null,
       "opacity": 1.0,
-      "parent": 191,
+      "parent": 194,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/bind-popover-fill-trigger",
       "radius": 0.0,
       "rect": [
@@ -3844,7 +3901,7 @@
       "key": "prop-fill-bind",
       "label": "Bind Fill to a variable",
       "opacity": 1.0,
-      "parent": 201,
+      "parent": 204,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind",
       "radius": 8.0,
       "rect": [
@@ -3863,7 +3920,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 202,
+      "parent": 205,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-fill/fill-bind-row/bind-popover-fill-trigger/prop-fill-bind/label",
       "radius": 0.0,
       "rect": [
@@ -3882,7 +3939,7 @@
       "key": "section-border",
       "label": "Border",
       "opacity": 1.0,
-      "parent": 88,
+      "parent": 91,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border",
       "radius": 0.0,
       "rect": [
@@ -3901,7 +3958,7 @@
       "key": "title",
       "label": null,
       "opacity": 1.0,
-      "parent": 204,
+      "parent": 207,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/title",
       "radius": 0.0,
       "rect": [
@@ -3920,7 +3977,7 @@
       "key": "border-fields",
       "label": null,
       "opacity": 1.0,
-      "parent": 204,
+      "parent": 207,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields",
       "radius": 0.0,
       "rect": [
@@ -3939,7 +3996,7 @@
       "key": "prop-border-width",
       "label": "Border width",
       "opacity": 1.0,
-      "parent": 206,
+      "parent": 209,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/prop-border-width",
       "radius": 0.0,
       "rect": [
@@ -3958,7 +4015,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 207,
+      "parent": 210,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/prop-border-width/label",
       "radius": 0.0,
       "rect": [
@@ -3977,7 +4034,7 @@
       "key": "text",
       "label": null,
       "opacity": 1.0,
-      "parent": 208,
+      "parent": 211,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/prop-border-width/label/text",
       "radius": 0.0,
       "rect": [
@@ -3996,7 +4053,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 207,
+      "parent": 210,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/prop-border-width/box",
       "radius": 8.0,
       "rect": [
@@ -4015,7 +4072,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 210,
+      "parent": 213,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/prop-border-width/box/value",
       "radius": 0.0,
       "rect": [
@@ -4034,7 +4091,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 211,
+      "parent": 214,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/prop-border-width/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -4053,7 +4110,7 @@
       "key": "input",
       "label": "Border width",
       "opacity": 1.0,
-      "parent": 211,
+      "parent": 214,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/prop-border-width/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -4072,7 +4129,7 @@
       "key": "border-color-row",
       "label": null,
       "opacity": 1.0,
-      "parent": 206,
+      "parent": 209,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/border-color-row",
       "radius": 0.0,
       "rect": [
@@ -4091,7 +4148,7 @@
       "key": "swatch",
       "label": null,
       "opacity": 1.0,
-      "parent": 214,
+      "parent": 217,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/border-color-row/swatch",
       "radius": 4.0,
       "rect": [
@@ -4110,7 +4167,7 @@
       "key": "prop-border-color",
       "label": "Border colour",
       "opacity": 1.0,
-      "parent": 214,
+      "parent": 217,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/border-color-row/prop-border-color",
       "radius": 0.0,
       "rect": [
@@ -4129,7 +4186,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 216,
+      "parent": 219,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/border-color-row/prop-border-color/label",
       "radius": 0.0,
       "rect": [
@@ -4148,7 +4205,7 @@
       "key": "text",
       "label": null,
       "opacity": 1.0,
-      "parent": 217,
+      "parent": 220,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/border-color-row/prop-border-color/label/text",
       "radius": 0.0,
       "rect": [
@@ -4167,7 +4224,7 @@
       "key": "box",
       "label": null,
       "opacity": 1.0,
-      "parent": 216,
+      "parent": 219,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/border-color-row/prop-border-color/box",
       "radius": 8.0,
       "rect": [
@@ -4186,7 +4243,7 @@
       "key": "value",
       "label": null,
       "opacity": 1.0,
-      "parent": 219,
+      "parent": 222,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/border-color-row/prop-border-color/box/value",
       "radius": 0.0,
       "rect": [
@@ -4205,7 +4262,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 220,
+      "parent": 223,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/border-color-row/prop-border-color/box/value/#0",
       "radius": 0.0,
       "rect": [
@@ -4224,7 +4281,7 @@
       "key": "input",
       "label": "Border colour",
       "opacity": 1.0,
-      "parent": 220,
+      "parent": 223,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-border/border-fields/border-color-row/prop-border-color/box/value/input",
       "radius": 0.0,
       "rect": [
@@ -4243,7 +4300,7 @@
       "key": "section-shadow",
       "label": "Shadow",
       "opacity": 1.0,
-      "parent": 88,
+      "parent": 91,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-shadow",
       "radius": 0.0,
       "rect": [
@@ -4262,7 +4319,7 @@
       "key": "title",
       "label": null,
       "opacity": 1.0,
-      "parent": 223,
+      "parent": 226,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-shadow/title",
       "radius": 0.0,
       "rect": [
@@ -4281,7 +4338,7 @@
       "key": "prop-shadow-add",
       "label": "Add shadow",
       "opacity": 1.0,
-      "parent": 223,
+      "parent": 226,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-shadow/prop-shadow-add",
       "radius": 8.0,
       "rect": [
@@ -4300,7 +4357,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 225,
+      "parent": 228,
       "path": "kit-root/editor/right-card/design-body/design-panel/properties/section-shadow/prop-shadow-add/label",
       "radius": 0.0,
       "rect": [
@@ -4324,9 +4381,9 @@
       "radius": 0.0,
       "rect": [
         0.0,
-        836.0,
+        828.0,
         1440.0,
-        44.0
+        52.0
       ],
       "role": "group",
       "scale": 1.0,
@@ -4338,33 +4395,33 @@
       "key": "toolbar",
       "label": "Tools",
       "opacity": 1.0,
-      "parent": 227,
+      "parent": 230,
       "path": "kit-root/editor/toolbar-strip/toolbar",
       "radius": 12.0,
       "rect": [
-        473.5,
-        836.0,
-        493.0,
-        44.0
+        549.0,
+        828.0,
+        342.0,
+        52.0
       ],
       "role": "toolbar",
       "scale": 1.0,
       "text": null
     },
     {
-      "fill": "#1f2540ff",
+      "fill": "#2e2e34ff",
       "focusable": true,
       "key": "tool-select",
       "label": "Select",
       "opacity": 1.0,
-      "parent": 228,
+      "parent": 231,
       "path": "kit-root/editor/toolbar-strip/toolbar/tool-select",
       "radius": 8.0,
       "rect": [
-        481.5,
-        844.0,
-        64.0,
-        28.0
+        557.0,
+        836.0,
+        36.0,
+        36.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -4373,36 +4430,36 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
-      "parent": 229,
-      "path": "kit-root/editor/toolbar-strip/toolbar/tool-select/label",
+      "parent": 232,
+      "path": "kit-root/editor/toolbar-strip/toolbar/tool-select/icon",
       "radius": 0.0,
       "rect": [
-        495.31,
-        849.5,
-        36.38,
-        17.0
+        567.0,
+        846.0,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Select"
+      "text": null
     },
     {
-      "fill": "#2e2e34ff",
+      "fill": "#00000000",
       "focusable": true,
       "key": "tool-frame",
       "label": "Frame",
       "opacity": 1.0,
-      "parent": 228,
+      "parent": 231,
       "path": "kit-root/editor/toolbar-strip/toolbar/tool-frame",
       "radius": 8.0,
       "rect": [
-        549.5,
-        844.0,
-        64.0,
-        28.0
+        597.0,
+        836.0,
+        36.0,
+        36.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -4411,36 +4468,36 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
-      "parent": 231,
-      "path": "kit-root/editor/toolbar-strip/toolbar/tool-frame/label",
+      "parent": 234,
+      "path": "kit-root/editor/toolbar-strip/toolbar/tool-frame/icon",
       "radius": 0.0,
       "rect": [
-        563.56,
-        849.5,
-        35.88,
-        17.0
+        607.0,
+        846.0,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Frame"
+      "text": null
     },
     {
-      "fill": "#2e2e34ff",
+      "fill": "#00000000",
       "focusable": true,
       "key": "tool-rectangle",
       "label": "Rectangle",
       "opacity": 1.0,
-      "parent": 228,
+      "parent": 231,
       "path": "kit-root/editor/toolbar-strip/toolbar/tool-rectangle",
       "radius": 8.0,
       "rect": [
-        617.5,
-        844.0,
-        64.0,
-        28.0
+        637.0,
+        836.0,
+        36.0,
+        36.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -4449,36 +4506,36 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
-      "parent": 233,
-      "path": "kit-root/editor/toolbar-strip/toolbar/tool-rectangle/label",
+      "parent": 236,
+      "path": "kit-root/editor/toolbar-strip/toolbar/tool-rectangle/icon",
       "radius": 0.0,
       "rect": [
-        620.86,
-        849.5,
-        57.28,
-        17.0
+        647.0,
+        846.0,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Rectangle"
+      "text": null
     },
     {
-      "fill": "#2e2e34ff",
+      "fill": "#00000000",
       "focusable": true,
       "key": "tool-ellipse",
       "label": "Ellipse",
       "opacity": 1.0,
-      "parent": 228,
+      "parent": 231,
       "path": "kit-root/editor/toolbar-strip/toolbar/tool-ellipse",
       "radius": 8.0,
       "rect": [
-        685.5,
-        844.0,
-        64.0,
-        28.0
+        677.0,
+        836.0,
+        36.0,
+        36.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -4487,36 +4544,36 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
-      "parent": 235,
-      "path": "kit-root/editor/toolbar-strip/toolbar/tool-ellipse/label",
+      "parent": 238,
+      "path": "kit-root/editor/toolbar-strip/toolbar/tool-ellipse/icon",
       "radius": 0.0,
       "rect": [
-        698.88,
-        849.5,
-        37.25,
-        17.0
+        687.0,
+        846.0,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Ellipse"
+      "text": null
     },
     {
-      "fill": "#2e2e34ff",
+      "fill": "#00000000",
       "focusable": true,
       "key": "tool-text",
       "label": "Text",
       "opacity": 1.0,
-      "parent": 228,
+      "parent": 231,
       "path": "kit-root/editor/toolbar-strip/toolbar/tool-text",
       "radius": 8.0,
       "rect": [
-        753.5,
-        844.0,
-        64.0,
-        28.0
+        717.0,
+        836.0,
+        36.0,
+        36.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -4525,21 +4582,21 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
-      "parent": 237,
-      "path": "kit-root/editor/toolbar-strip/toolbar/tool-text/label",
+      "parent": 240,
+      "path": "kit-root/editor/toolbar-strip/toolbar/tool-text/icon",
       "radius": 0.0,
       "rect": [
-        773.17,
-        849.5,
-        24.67,
-        17.0
+        727.0,
+        846.0,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Text"
+      "text": null
     },
     {
       "fill": "#34343aff",
@@ -4547,33 +4604,109 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 228,
+      "parent": 231,
       "path": "kit-root/editor/toolbar-strip/toolbar/#5",
       "radius": 0.0,
       "rect": [
-        821.5,
+        757.0,
         844.0,
         1.0,
-        28.0
+        20.0
       ],
       "role": "group",
       "scale": 1.0,
       "text": null
     },
     {
-      "fill": "#2e2e34ff",
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "frame-presets-rows-trigger",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 231,
+      "path": "kit-root/editor/toolbar-strip/toolbar/frame-presets-rows-trigger",
+      "radius": 0.0,
+      "rect": [
+        762.0,
+        836.0,
+        36.0,
+        36.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": true,
+      "key": "frame-presets",
+      "label": "New frame",
+      "opacity": 1.0,
+      "parent": 243,
+      "path": "kit-root/editor/toolbar-strip/toolbar/frame-presets-rows-trigger/frame-presets",
+      "radius": 8.0,
+      "rect": [
+        762.0,
+        836.0,
+        36.0,
+        36.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "icon",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 244,
+      "path": "kit-root/editor/toolbar-strip/toolbar/frame-presets-rows-trigger/frame-presets/icon",
+      "radius": 0.0,
+      "rect": [
+        772.0,
+        846.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#34343aff",
+      "focusable": false,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 231,
+      "path": "kit-root/editor/toolbar-strip/toolbar/#7",
+      "radius": 0.0,
+      "rect": [
+        802.0,
+        844.0,
+        1.0,
+        20.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
       "focusable": false,
       "key": "undo",
       "label": "Undo",
       "opacity": 1.0,
-      "parent": 228,
+      "parent": 231,
       "path": "kit-root/editor/toolbar-strip/toolbar/undo",
       "radius": 8.0,
       "rect": [
-        826.5,
-        844.0,
-        64.0,
-        28.0
+        807.0,
+        836.0,
+        36.0,
+        36.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -4582,36 +4715,36 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
-      "parent": 240,
-      "path": "kit-root/editor/toolbar-strip/toolbar/undo/label",
+      "parent": 247,
+      "path": "kit-root/editor/toolbar-strip/toolbar/undo/icon",
       "radius": 0.0,
       "rect": [
-        843.11,
-        849.5,
-        30.78,
-        17.0
+        817.0,
+        846.0,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Undo"
+      "text": null
     },
     {
-      "fill": "#2e2e34ff",
+      "fill": "#00000000",
       "focusable": false,
       "key": "redo",
       "label": "Redo",
       "opacity": 1.0,
-      "parent": 228,
+      "parent": 231,
       "path": "kit-root/editor/toolbar-strip/toolbar/redo",
       "radius": 8.0,
       "rect": [
-        894.5,
-        844.0,
-        64.0,
-        28.0
+        847.0,
+        836.0,
+        36.0,
+        36.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -4620,21 +4753,116 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
-      "parent": 242,
-      "path": "kit-root/editor/toolbar-strip/toolbar/redo/label",
+      "parent": 249,
+      "path": "kit-root/editor/toolbar-strip/toolbar/redo/icon",
       "radius": 0.0,
       "rect": [
-        911.84,
-        849.5,
-        29.33,
-        17.0
+        857.0,
+        846.0,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Redo"
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "corner",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/editor/corner",
+      "radius": 0.0,
+      "rect": [
+        288.0,
+        848.0,
+        72.0,
+        32.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": true,
+      "key": "shortcuts",
+      "label": "Shortcuts",
+      "opacity": 1.0,
+      "parent": 251,
+      "path": "kit-root/editor/corner/shortcuts",
+      "radius": 8.0,
+      "rect": [
+        288.0,
+        848.0,
+        32.0,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "icon",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 252,
+      "path": "kit-root/editor/corner/shortcuts/icon",
+      "radius": 0.0,
+      "rect": [
+        296.0,
+        856.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": true,
+      "key": "theme",
+      "label": "Light theme",
+      "opacity": 1.0,
+      "parent": 251,
+      "path": "kit-root/editor/corner/theme",
+      "radius": 8.0,
+      "rect": [
+        328.0,
+        848.0,
+        32.0,
+        32.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "icon",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 254,
+      "path": "kit-root/editor/corner/theme/icon",
+      "radius": 0.0,
+      "rect": [
+        336.0,
+        856.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "scale": 1.0,
+      "text": null
     },
     {
       "fill": "#00000000",
@@ -4647,9 +4875,9 @@
       "radius": 0.0,
       "rect": [
         1045.09,
-        790.0,
+        771.0,
         78.91,
-        38.0
+        49.0
       ],
       "role": "group",
       "scale": 1.0,
@@ -4661,12 +4889,12 @@
       "key": "connection",
       "label": null,
       "opacity": 1.0,
-      "parent": 244,
+      "parent": 256,
       "path": "kit-root/editor/status-strip/connection",
       "radius": 0.0,
       "rect": [
         1045.09,
-        790.0,
+        771.0,
         78.91,
         17.0
       ],
@@ -4680,12 +4908,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 245,
+      "parent": 257,
       "path": "kit-root/editor/status-strip/connection/#0",
       "radius": 999.0,
       "rect": [
         1045.09,
-        794.5,
+        775.5,
         8.0,
         8.0
       ],
@@ -4699,12 +4927,12 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 245,
+      "parent": 257,
       "path": "kit-root/editor/status-strip/connection/#1",
       "radius": 0.0,
       "rect": [
         1061.09,
-        790.0,
+        771.0,
         62.91,
         17.0
       ],
@@ -4715,15 +4943,53 @@
     {
       "fill": "#00000000",
       "focusable": false,
+      "key": "zoom-rows-trigger",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 256,
+      "path": "kit-root/editor/status-strip/zoom-rows-trigger",
+      "radius": 0.0,
+      "rect": [
+        1067.61,
+        792.0,
+        56.39,
+        28.0
+      ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": true,
       "key": "zoom",
       "label": "Zoom 100%",
       "opacity": 1.0,
-      "parent": 244,
-      "path": "kit-root/editor/status-strip/zoom",
+      "parent": 260,
+      "path": "kit-root/editor/status-strip/zoom-rows-trigger/zoom",
+      "radius": 8.0,
+      "rect": [
+        1067.61,
+        792.0,
+        56.39,
+        28.0
+      ],
+      "role": "button",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 261,
+      "path": "kit-root/editor/status-strip/zoom-rows-trigger/zoom/label",
       "radius": 0.0,
       "rect": [
-        1091.61,
-        811.0,
+        1079.61,
+        797.5,
         32.39,
         17.0
       ],
