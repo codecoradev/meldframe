@@ -1,6 +1,6 @@
 //! E3.6 slice 1: an agent writes the grid fields (`columns`, `rows`, `cell`) through apply_commands and reads them back;
-//! a malformed one, a 25th track and `layout: grid` itself (refused until the export can write it) are refused with their
-//! codes. The tool text does not name them yet: that is slice 5 of `docs/grid-layout.md`.
+//! a malformed one and a 25th track are refused with their codes, and `layout: grid` itself is written (slice 3 of
+//! `docs/grid-layout.md` removed the guard). The tool text names the fields since slice 5.
 
 #[path = "mcp_common/mod.rs"]
 mod common;
