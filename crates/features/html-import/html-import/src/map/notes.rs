@@ -81,6 +81,16 @@ impl Notes {
         });
     }
 
+    /// A line already said for `property` is now read as `to`: a later rule (a track that hugs) changed the answer.
+    /// `false` when there was none.
+    pub fn retarget(&mut self, property: &str, to: &str) -> bool {
+        let Some(c) = self.approx.iter_mut().find(|c| c.property == property) else {
+            return false;
+        };
+        c.to = show(to);
+        true
+    }
+
     /// `property` was not carried.
     pub fn lose(&mut self, property: &str, value: &str, code: &str) {
         let property = sanitize_clip(property, Profile::Strict, MAX_VALUE, usize::MAX);

@@ -73,8 +73,8 @@ impl Walk<'_> {
             .len("width")
             .filter(|l| l.px >= 0.0)
             .map_or(self.opts.width, |l| l.px);
-        let fl = flow(&cs, &mut local, false, false);
-        self.leftovers(&cs, exported, &mut local);
+        let mut fl = flow(&cs, &mut local, false, false);
+        self.leftovers(&cs, exported, false, &mut local);
         let mut items = Vec::new();
         self.collect(children, &cs, &mut items, &mut local, blockifies(&cs));
         drop_blank(&mut items, Ws::of(&cs));
@@ -144,6 +144,8 @@ impl Walk<'_> {
         node.gap = fl.gap;
         node.align = fl.align;
         node.justify = fl.justify;
+        node.columns = std::mem::take(&mut fl.columns);
+        node.rows = std::mem::take(&mut fl.rows);
         node.sw = SizeMode::Fixed;
         node.w = root_w;
         node.sh = SizeMode::Hug;

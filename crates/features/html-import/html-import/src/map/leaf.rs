@@ -1,6 +1,8 @@
 //! The boxes that are not a frame with children: a text, and the rect that stands for an image or for content that is
 //! not carried; and the fields every box has (place, margin, visibility, clip).
 
+use super::grid::{self, Items};
+use super::grid_cell;
 use super::names;
 use super::node::{Place, Spec, blank, content_box, place, set_margin, set_size, visible};
 use super::notes::Notes;
@@ -95,7 +97,8 @@ impl Walk<'_> {
             has_children: false,
         };
         let paint = self.read_paint(s, el, &ctx, &mut n);
-        self.leftovers(s, el.attr("data-node").is_some(), &mut n);
+        let item = p.grid.is_some() && !self.is_absolute(id);
+        self.leftovers(s, el.attr("data-node").is_some(), item, &mut n);
         // A rect has no padding.
         for side in [
             "padding-top",
@@ -204,5 +207,14 @@ pub(super) fn common(node: &mut Node, s: &Style, p: &Parent, at: &Place, n: &mut
     {
         n.lose("align-self", &v, "refused_not_modelled");
     }
+    if let Some(items) = p.grid.filter(|_| !at.absolute) {
+        place_in_grid(node, s, items, n);
+    }
     visible(node, s, n);
+}
+
+/// The cell of an item of a grid, and what it says of its own place that the frame's alignment does not.
+fn place_in_grid(node: &mut Node, s: &Style, items: Items, n: &mut Notes) {
+    node.cell = grid_cell::read(s, n);
+    grid::own_place(s, items, n);
 }

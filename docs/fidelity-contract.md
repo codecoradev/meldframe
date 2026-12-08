@@ -330,7 +330,7 @@ are in `known-gaps.mjs`.
    changes kind only where the note's list says so. The fixtures of `KNOWN_GAPS` (`f14`, `f17`) are not judged: their export is outside the contract, and
    so is what is imported from it.
 2. **The source page is the judge.** `hfixtures.mjs` holds whole documents, written as an author writes them (flex rows and columns, block flow,
-   `flex: 1`, content-box and border-box sizes, absolute boxes, text, buttons, percentages, margins, paint, wrappers, `display: none`). The runner imports each
+   `flex: 1`, content-box and border-box sizes, absolute boxes, text, buttons, percentages, margins, paint, wrappers, `display: none`, and since E3.6 slice 8 grid: tracks, cells and spans, alignment, one column; `h13` to `h16`). The runner imports each
    and lays it out with the core; the harness loads the same text as written in Chromium (plus the one `@font-face` of the oracle's Inter, marked
    `data-oracle` so that it is not an element of the page), finds the element each node names in its `source` (`tag.class#n`, `n` counting the elements of the text
    with `html` as 1; the tag must agree, and `body` is the page: the `html` element at a viewport of 1440 px) and compares the box with the node's rect
@@ -347,6 +347,8 @@ when a node outside its cause is off, or when the importer stops listing the ref
 | `h09-percent` | `width: 50%`, `margin: auto` | no percentages or auto margins in the model; listed as `refused_percent` and `refused_unreadable` |
 | `h10-margins` | the margins of two block siblings | a browser collapses them and a flow in the model adds them; nothing is listed |
 
+The grid exports (`f24` to `f29` and the `fg` fuzz) come back through the same two gates with no known gap since E3.6 slice 8: the importer reads the columns and rows, the cells, the gap, `justify` and `align` and the fill children the export writes (`docs/import-html.md` section 3.4), and `import-gate.mjs` no longer excuses a gap or a grid fuzz file. The importer's own settling of a fill child that reaches a hug track (rules G6 a and G6 b) is what makes the imported grid's boxes equal the original's.
+
 Losses of an export that the round trip can see (`IMPORT_LOSSES`): `f22-no-fill` `n3` is a frame with no children and no layout, and it comes back as a
 rect (`docs/import-html.md` section 3.7); the entry fails the gate on the day the node stays a frame. The other losses of that section (the ids, the stored size of a hug or a
 fill, a binding that comes back as its value, the radius of an ellipse, a shader) change no box and no kind in these files, so the oracle cannot see
@@ -354,11 +356,11 @@ them; the Rust round trip (`crates/features/html-import/html-import/tests/import
 
 Measured on the development machine (Chromium 158.0.8127.36 from the machine's own Playwright browser path, not the build Playwright 1.63.0 installs; Linux, 28 Nov 2026), with 50 fuzz seeds:
 172 exports imported back, largest box delta against the original 0.0000 px, largest delta on the page of an imported file 0.0344 px; 12 hand-written pages,
-46 elements compared, 2 anonymous runs not compared, 5 known gaps standing. Over 200 seeds, 246 imports of files inside the contract all passed both checks.
+46 elements compared, 2 anonymous runs not compared, 5 known gaps standing. On 8 Dec 2026 (grid, E3.6 slice 8; Linux, Chromium from /opt/pw-browsers, 50 fuzz seeds and 50 grid seeds): 288 exports imported back, largest delta against the original 0.0000 px, largest delta on the page of an imported file 0.0344 px; 16 hand-written pages, 67 elements compared, 2 anonymous runs not compared, 5 known gaps standing (none of the grid pages is one). Over 200 seeds, 246 imports of files inside the contract all passed both checks.
 
-What this does not prove: the importer on any page outside the subset of `docs/import-html.md` section 3 (no real web page was loaded: the fixtures are 12 small
+What this does not prove: the importer on any page outside the subset of `docs/import-html.md` section 3 (no real web page was loaded: the fixtures are 16 small
 pages written for the purpose); browsers other than Chromium; the server's measurer (the stub: the oracle imports with the table the harness recorded, as the editor would);
-the Tailwind forms of a hand-written page (only the export's own vocabulary is decoded, and it is covered by the round trip). The 12 pages are also few: a gap that none of them shows is not listed here.
+the Tailwind forms of a hand-written page (only the export's own vocabulary is decoded, and it is covered by the round trip). The 16 pages are also few: a gap that none of them shows is not listed here.
 
 `npm run sensitivity` has two more groups: imports that are wrong (an imported box 0.2 px wider or lower, an imported file that exports a wider gap, a refused property
 of an export) and pages that are wrong (a core rect moved by 0.2 px, a source that names the next element); the gate must fail on each.

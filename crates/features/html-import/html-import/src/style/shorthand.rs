@@ -2,7 +2,7 @@
 //! `margin-top` must beat an earlier `margin`). Only what `docs/import-html.md` section 3 reads is expanded:
 //! `margin`, `padding`, `inset`, their `-inline` and `-block` forms (left to right, top to bottom: compiled
 //! Tailwind writes `px-4` as `padding-inline`), `gap`, `overflow`, `border` (and `border-width`, `border-style`, `border-color`,
-//! and the four sides), `border-radius`, `flex`, `font` and `background` (one colour and one image: a colour, `none`,
+//! and the four sides), `border-radius`, `flex`, `font`, `grid-column`, `grid-row` and `background` (one colour and one image: a colour, `none`,
 //! a `url()` or a gradient). Anything else of a shorthand that this does not read is refused as a whole, never
 //! guessed. A CSS-wide keyword (`inherit`, `initial`, `unset`, `revert`) goes to every longhand.
 
@@ -57,6 +57,8 @@ const FONT: [&str; 5] = [
     "font-family",
 ];
 const GAP: [&str; 2] = ["row-gap", "column-gap"];
+const GRID_COLUMN: [&str; 2] = ["grid-column-start", "grid-column-end"];
+const GRID_ROW: [&str; 2] = ["grid-row-start", "grid-row-end"];
 const OVERFLOW: [&str; 2] = ["overflow-x", "overflow-y"];
 const MARGIN_INLINE: [&str; 2] = ["margin-left", "margin-right"];
 const MARGIN_BLOCK: [&str; 2] = ["margin-top", "margin-bottom"];
@@ -86,6 +88,8 @@ pub fn longhands(name: &str) -> Option<Vec<&'static str>> {
         "font" => all(&[&FONT]),
         "background" => all(&[&BG]),
         "gap" => all(&[&GAP]),
+        "grid-column" => all(&[&GRID_COLUMN]),
+        "grid-row" => all(&[&GRID_ROW]),
         "overflow" => all(&[&OVERFLOW]),
         "margin-inline" => all(&[&MARGIN_INLINE]),
         "margin-block" => all(&[&MARGIN_BLOCK]),
@@ -120,6 +124,22 @@ fn two(names: [&'static str; 2], w: &[&str]) -> Out {
         [a, b] => Ok(vec![(names[0], (*a).into()), (names[1], (*b).into())]),
         _ => Err(Refused("too_many_values")),
     }
+}
+
+/// `<start> / <end>` of a grid placement: one part is the start and the end is `auto`; the parts are kept as written for
+/// the mapping to read. More than two parts, or an empty one, is refused whole.
+fn placement(names: [&'static str; 2], value: &str) -> Out {
+    let parts: Vec<&str> = value.split('/').map(str::trim).collect();
+    if parts.len() > 2 {
+        return Err(Refused("too_many_values"));
+    }
+    if parts.iter().any(|p| p.is_empty()) {
+        return Err(Refused("grid_line"));
+    }
+    Ok(vec![
+        (names[0], parts[0].to_owned()),
+        (names[1], parts.get(1).map_or("auto", |p| *p).to_owned()),
+    ])
 }
 
 fn is_style(w: &str) -> bool {
@@ -286,6 +306,8 @@ pub fn expand(name: &str, value: &str) -> Option<Out> {
         "border-radius" if value.contains('/') => Err(Refused("elliptical_radius")),
         "border-radius" => sides(RADIUS),
         "gap" => two(GAP, &w),
+        "grid-column" => placement(GRID_COLUMN, value),
+        "grid-row" => placement(GRID_ROW, value),
         "overflow" => two(OVERFLOW, &w),
         // Logical shorthands, read left to right and top to bottom: the inline axis is left and right.
         "margin-inline" => two(MARGIN_INLINE, &w),

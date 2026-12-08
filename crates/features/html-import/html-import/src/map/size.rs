@@ -3,6 +3,7 @@
 //! content, `flex: 1` grows), and the model has the same three words; rule G1 keeps one apart: a fill under a parent
 //! that hugs on that axis would be exported as a fixed size, so the box hugs.
 
+use super::grid::{self, Items};
 use super::notes::Notes;
 use crate::css::value::{Len, Unit};
 use crate::css::{Source, Style};
@@ -22,6 +23,8 @@ pub(super) struct Parent {
     pub blockified: bool,
     /// The row of a table: its cells share it.
     pub cells: bool,
+    /// A grid container: how it places its items (its `sw` and `sh` are then not read: the tracks decide).
+    pub grid: Option<Items>,
     /// The fixed size of the parent in pixels, for `100%`.
     pub w: Option<f64>,
     pub h: Option<f64>,
@@ -92,6 +95,12 @@ pub(super) fn auto(
 ) -> Axis {
     if k.absolute || p.layout == LayoutMode::None || (horizontal && k.nowrap) {
         return Axis::hug();
+    }
+    if let Some(items) = p.grid {
+        return Axis {
+            mode: grid::item_mode(s, items, horizontal),
+            px: None,
+        };
     }
     let main = (p.layout == LayoutMode::Row) == horizontal;
     let mode = if main {

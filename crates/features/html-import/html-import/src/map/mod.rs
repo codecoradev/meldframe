@@ -9,6 +9,8 @@
 //!   one style per text: a different inline style is listed on the node). An element whose content is one run and
 //!   that paints nothing of its own is that text node; with a background, border, shadow or padding it is a frame with
 //!   a text in it. A wrapper that only holds one box and says nothing of its own makes no node.
+//! - **Grid** (`grid.rs`, `grid_tracks.rs`, `grid_cell.rs`, `grid_settle.rs`). A grid container is a `grid` frame with its tracks, one gap
+//!   and the alignment of its items; an item has its `cell`, and a fill that would reach a hug track hugs (rules G6 a and b).
 //! - **Layout and sizing** (`size.rs`, `node.rs`). A flex container is a row or a column frame, a block is a column
 //!   with no gap, and a frame whose children are all absolute has no layout. A size is fixed, hug or fill by the
 //!   rules of section 3.4 (rule G1: no fill under a parent that hugs on that axis). The fields the model defaults
@@ -21,6 +23,10 @@
 //! The result is bounded: more than [`MAX_COMMANDS`] nodes is [`ImportError::TooMany`] and nothing is made. Nothing is
 //! fetched or run; the stage is a function of the text and builds for `wasm32-unknown-unknown`.
 
+mod grid;
+mod grid_cell;
+mod grid_settle;
+mod grid_tracks;
 mod items;
 mod leaf;
 mod model;

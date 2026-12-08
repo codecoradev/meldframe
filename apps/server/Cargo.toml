@@ -257,6 +257,10 @@ name = "import_html_arguments"
 required-features = ["mcp", "html-import", "export", "activity"]
 
 [[test]]
+name = "import_html_grid"
+required-features = ["mcp", "html-import", "export", "activity"]
+
+[[test]]
 name = "import_html_limits"
 required-features = ["mcp", "html-import", "export", "activity"]
 

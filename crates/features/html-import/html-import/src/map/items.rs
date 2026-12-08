@@ -179,7 +179,12 @@ impl<'a> Walk<'a> {
     /// shadow, room around it) and the properties the model has no field for. They are listed on the box that holds
     /// the run, since the inline element makes no node.
     fn inline_lost(&mut self, el: &Element, s: &Style, n: &mut Notes) {
-        refuse::scan(s, el.attr("data-node").is_some(), n);
+        refuse::scan(
+            s,
+            el.attr("data-node").is_some(),
+            refuse::Grid::default(),
+            n,
+        );
         let mut local = Report::default();
         let p = paint::read(s, &Ctx::default(), el.at, &mut local);
         self.absorb(local, n);
