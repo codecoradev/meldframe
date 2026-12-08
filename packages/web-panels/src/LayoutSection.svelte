@@ -21,13 +21,12 @@
     LAYOUT_MODES,
     layoutAction,
     removeTrackAction,
-    setTrackAction,
     SIDES,
     trackAction,
     tracksOf,
   } from '@meldframe/web-document/layout';
   import { textAction } from '@meldframe/web-document/properties';
-  import { round2, sender } from './fields';
+  import { sender } from './fields';
 
   interface Props {
     properties: Properties;
