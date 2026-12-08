@@ -301,6 +301,8 @@ pub struct Properties {
     pub max_tracks: usize,
     /// The parent is a frame with auto layout: the margin and the fill sizing mean something there.
     pub in_layout: bool,
+    /// The parent is a grid frame: the Cell group of the placement means something.
+    pub parent_grid: bool,
     /// `x` and `y` are where the auto layout of the parent puts the node, not values of the node: the panel shows them
     /// and does not take an edit. Only with the host flag `layout_on_canvas` on, and only for a child of the flow (not an
     /// absolute one).

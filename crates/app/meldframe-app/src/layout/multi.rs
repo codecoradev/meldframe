@@ -177,11 +177,17 @@ pub fn drop_many_preview(
         Block::Reorder(frame) | Block::Into(frame) => {
             let skip: HashSet<&str> = dec.block.iter().map(|n| n.id.as_str()).collect();
             let sibs = flow_siblings(nodes, rects, frame, &skip);
-            let index = index_at(frame, &sibs, d.at);
+            let index = index_at(frame, &sibs, d.at, rects);
             Some(Slot {
                 frame: frame.id.clone(),
                 index,
-                line: slot_line(rects, frame, &sibs, index),
+                line: slot_line(
+                    rects,
+                    frame,
+                    &sibs,
+                    index,
+                    &rects.iter().map(|(i, r)| (i.as_str(), *r)).collect(),
+                ),
             })
         }
         Block::None | Block::Out(_) => None,
@@ -294,7 +300,7 @@ fn reorder_block(
 ) -> Vec<Command> {
     let skip: HashSet<&str> = block.iter().map(|n| n.id.as_str()).collect();
     let sibs = flow_siblings(nodes, rects, frame, &skip);
-    let idx = index_at(frame, &sibs, at);
+    let idx = index_at(frame, &sibs, at, rects);
     // Already in one piece at that place: the others before the first of the block are `idx`, and it is not split.
     let all = flow_siblings(nodes, rects, frame, &HashSet::new());
     let first = all.iter().position(|(n, _)| n.id == block[0].id);
@@ -344,7 +350,7 @@ fn into_flow_block(
 ) -> Result<Vec<Command>, ApplyError> {
     let skip: HashSet<&str> = block.iter().map(|n| n.id.as_str()).collect();
     let sibs = flow_siblings(nodes, rects, frame, &skip);
-    let idx = index_at(frame, &sibs, at);
+    let idx = index_at(frame, &sibs, at, rects);
     let (lo, hi) = slot_bounds(nodes, frame, &skip, &sibs, idx);
     let mut prev = lo.map(str::to_string);
     let mut out = Vec::new();
