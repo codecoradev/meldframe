@@ -31,6 +31,7 @@
 //! `Properties::position_locked` is advisory in this slice: the panel is told the position comes from the layout, and a
 //! front end that disables the fields keeps a person from typing one; `Move` and `MoveBy` are not guarded here.
 
+use crate::layout::drop_order::{Bands, Key, index_in_grid};
 use meldframe_check::ApplyError;
 use meldframe_layout::{Rect, is_layout_frame};
 use meldframe_order::{children_map, fracindex, sib_cmp};
@@ -154,7 +155,7 @@ fn aim<'a>(nodes: &'a [Node], rects: &[(String, Rect)], n: &'a Node, d: &Drag) -
 pub(crate) fn slot_line(
     rects: &[(String, Rect)],
     frame: &Node,
-    sibs: &[(&Node, f64)],
+    sibs: &[(&Node, Key)],
     index: usize,
     boxes: &HashMap<&str, Rect>,
 ) -> Rect {
@@ -318,79 +319,72 @@ pub(crate) fn frame_under_in<'a>(
     })
 }
 
-/// The flow children of `frame` other than those in `skip`, in sibling order, with the middle of their box on the main axis.
+/// The flow children of `frame` other than those in `skip`, in sibling order, each with its [`Key`]: the middle of its box
+/// on the main axis for a row or a column, and for a grid the place of its cell in reading order (row by row,
+/// `drop_order`).
 pub(crate) fn flow_siblings<'a>(
     nodes: &'a [Node],
     rects: &[(String, Rect)],
     frame: &Node,
     skip: &HashSet<&str>,
-) -> Vec<(&'a Node, f64)> {
+) -> Vec<(&'a Node, Key)> {
     let row = frame.layout == LayoutMode::Row;
-    let grid = frame.layout == LayoutMode::Grid;
     let kids = children_map(nodes);
     let boxes: HashMap<&str, Rect> = rects.iter().map(|(i, r)| (i.as_str(), *r)).collect();
-    let mut out = Vec::new();
+    let mut out: Vec<(&Node, Rect)> = Vec::new();
     for &i in kids.get(&Some(frame.id.as_str())).into_iter().flatten() {
         let k = &nodes[i];
         if skip.contains(k.id.as_str()) || k.absolute {
             continue;
         }
         if let Some(r) = boxes.get(k.id.as_str()).copied() {
-            out.push((
-                k,
-                if grid {
-                    // Cell order, row by row: the key packs the row and the column of the centre into one number
-                    // that grows like reading order (the plan of E3.6, section 6).
-                    cell_key(r)
-                } else if row {
-                    r.x + r.w / 2.0
-                } else {
-                    r.y + r.h / 2.0
-                },
-            ));
+            out.push((k, r));
         }
     }
-    out
+    let bands = (frame.layout == LayoutMode::Grid).then(|| Bands::of(out.iter().map(|(_, r)| *r)));
+    out.into_iter()
+        .map(|(k, r)| {
+            let key = match &bands {
+                Some(b) => b.cell(r),
+                None if row => Key::mid(r.x + r.w / 2.0),
+                None => Key::mid(r.y + r.h / 2.0),
+            };
+            (k, key)
+        })
+        .collect()
 }
 
-/// The reading-order key of a cell: the row the centre sits in, then the column, both in one number.
-fn cell_key(r: Rect) -> f64 {
-    (r.y + r.h / 2.0) * 1_000_000.0 + (r.x + r.w / 2.0)
-}
-
-/// How many of the flow siblings the pointer is past: the place it puts a node in the flow.
+/// How many of the flow siblings the drop is past: the place it puts a node in the flow (an index into `siblings`, which
+/// are in sibling order; the node goes before the sibling at that index, or last).
+///
+/// In a row or a column a sibling is passed when the middle of its box is before the pointer on the main axis (a pointer
+/// exactly on a middle has not passed it). In a grid the siblings are read as the cells of the grid, row by row
+/// (`drop_order`): the pointer over a cell puts the node before that cell (the first of them when boxes overlap), and
+/// the pointer anywhere else, in a gap, in the padding or past the last cell, puts it after every cell that reads before
+/// it. A row is the cells whose boxes overlap one another vertically, so the pointer beside a tall cell is in the row of
+/// the short cells next to it, and a pointer in the gap between two rows reads after the row above and before the next.
+/// The insertion line (`slot_line`) is drawn before the sibling this names, so the line and the drop agree.
 pub(crate) fn index_at(
     frame: &Node,
-    siblings: &[(&Node, f64)],
+    siblings: &[(&Node, Key)],
     at: (f64, f64),
     rects: &[(String, Rect)],
 ) -> usize {
     if frame.layout == LayoutMode::Grid {
-        // The index of the cell the pointer is over, in the cell order (row by row): the sibling whose box holds the
-        // pointer names the cell; past every box, the reading-order key of the pointer counts on its own.
         let boxes: HashMap<&str, Rect> = rects.iter().map(|(i, r)| (i.as_str(), *r)).collect();
-        let over = siblings
+        // A sibling the layout drew no box of has none to read (`flow_siblings` only lists those that have one).
+        let cells: Vec<(Rect, Key)> = siblings
             .iter()
-            .position(|(k, _)| boxes.get(k.id.as_str()).is_some_and(|r| contains(*r, at)));
-        return over.unwrap_or_else(|| {
-            // The pointer is between the boxes: count the siblings that read before it (row, then column).
-            siblings
-                .iter()
-                .filter(|(k, _)| {
-                    boxes.get(k.id.as_str()).is_some_and(|r| {
-                        let (ry, rx) = (r.y + r.h / 2.0, r.x + r.w / 2.0);
-                        (ry, rx) < (at.1, at.0)
-                    })
-                })
-                .count()
-        });
+            .filter_map(|(k, key)| Some((*boxes.get(k.id.as_str())?, *key)))
+            .collect();
+        return index_in_grid(&cells, at);
     }
     let p = if frame.layout == LayoutMode::Row {
         at.0
     } else {
         at.1
     };
-    siblings.iter().filter(|(_, mid)| *mid < p).count()
+    siblings.iter().filter(|(_, k)| k.major < p).count()
 }
 
 /// A node of the flow put at the pointer within its own frame; nothing when it is already there.
@@ -446,7 +440,7 @@ pub(crate) fn slot_bounds<'a>(
     nodes: &'a [Node],
     frame: &Node,
     skip: &HashSet<&str>,
-    sibs: &[(&'a Node, f64)],
+    sibs: &[(&'a Node, Key)],
     idx: usize,
 ) -> (Option<&'a str>, Option<&'a str>) {
     let keys: Vec<&str> = nodes
