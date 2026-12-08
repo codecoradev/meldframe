@@ -52,4 +52,5 @@ mod ui;
 mod words;
 
 pub use panel::{View, properties_panel};
+pub use text::WEIGHT_MENU;
 pub use ui::{Host, PanelUi};

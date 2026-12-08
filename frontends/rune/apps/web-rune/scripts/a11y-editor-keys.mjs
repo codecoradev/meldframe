@@ -104,8 +104,17 @@ export async function keysSection({ page, t }, c) {
     await press('Enter');
     check(await t.until(async () => (await pressed('Select')) && !(await pressed('Frame'))), 'the first entry, Select tool, puts the tool back');
 
+    // A card keeps the plain keys for what is in it (the web layout's `data-owns-keys`): a question mark typed with the focus on the tab
+    // is the card's and opens nothing; from the page, which a click on the empty canvas leaves the focus on, it opens the sheet.
     await press('?');
-    check(await t.until(() => t.has('sheet')), 'a question mark opens the shortcut sheet');
+    await settle(800);
+    check(!(await t.has('sheet')), 'a question mark typed on a control of a card opens nothing: the card keeps the plain keys', String(await t.stop()));
+    const page0 = await canvasRect();
+    await page.mouse.click(page0[0] + 300, page0[1] + 600);
+    await t.until(async () => (await t.stopId()) === null);
+    await page.mouse.move(0, 0);
+    await press('?');
+    check(await t.until(() => t.has('sheet')), 'a question mark from the page opens the shortcut sheet');
     await settle(1000);
     check((await item('dialog', 'Keyboard shortcuts')) !== undefined && (await t.stop()) === 'button "Close shortcuts"', 'it is a dialog named Keyboard shortcuts and the focus is on its Close button', String(await t.stop()));
     await none('the shortcut sheet');

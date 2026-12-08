@@ -71,6 +71,13 @@ pub struct Menu {
 }
 
 impl Menu {
+    /// The key of the element that holds the rows of the open menu `key`: the focus is inside it (`Tx::focus_within`) while a row has
+    /// it. A shell that must tell "a menu is open" from the rest of the page asks for the focus there, because the app layer does not
+    /// know a menu (its open state is the component library's).
+    pub fn surface_key(key: &str) -> String {
+        format!("{key}-menu")
+    }
+
     pub fn new(key: &'static str, label: impl Into<String>, trigger: El) -> Menu {
         Menu {
             key,

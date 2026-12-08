@@ -30,8 +30,9 @@
 //! Where it differs from the web copy: `window` or `app` where the web says page or tab, no hint about a WASM bridge, and a banner for
 //! a refused client (`client_kind_refused`, `client_too_old`), which the web copy does not have. The empty state is drawn once the
 //! connection has left `Connecting` and its button is on only while the connection is live ([`empty::can_add`]); the web copy draws it
-//! whatever the connection and turns the button off only when halted. The error page's focus does not move to its title by itself
-//! (Rune's `autofocus` is for modals; a host that wants it asks `Tx::focus` for [`ERROR_TITLE_KEY`]).
+//! whatever the connection and turns the button off only when halted. The error page's title is focusable and not a Tab stop
+//! (the web copy's `tabindex=-1`), and a host that wants the focus there when the page shows asks `Tx::focus` for [`ERROR_TITLE_KEY`]
+//! (Rune's `autofocus` is for modals), as the desktop shell does.
 //!
 //! Two more differences, both on purpose. An op that the server refused and whose retries ran out is said ([`notice_for`] on
 //! `Event::OpRejected` with `retryable` set; the web copy drops the edit with no word). Four sentences of the web copy hold a word that

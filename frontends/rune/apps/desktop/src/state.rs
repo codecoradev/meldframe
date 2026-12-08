@@ -92,6 +92,9 @@ pub struct State {
     /// Whether the file has been loaded since this app was made: the app layer says nothing of it (`Action::Reload` is the load, so the
     /// shell notes it in `apply`). Until it has, a problem of the network half is a failed load, which the error page says.
     pub(crate) loaded: bool,
+    /// Whether the error page has been asked for the focus since it came up (`State::focus_error_page`); false while it is not shown, so
+    /// it is asked again each time it comes back.
+    pub(crate) error_focused: bool,
 }
 
 impl State {
@@ -131,6 +134,7 @@ impl State {
             clock: crate::feedback::wall_ms,
             restart: None,
             loaded: false,
+            error_focused: false,
         }
     }
 

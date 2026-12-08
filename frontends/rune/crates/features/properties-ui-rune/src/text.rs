@@ -47,6 +47,10 @@ pub(crate) fn text_section<S: 'static>(ctx: &Ctx<S>) -> El {
     section(ctx, "section-text", "Text", body)
 }
 
+/// The key of the weight menu: a shell that must know whether a menu is open asks where the focus is for its surface
+/// (`meldframe_ui_rune::controls::Menu::surface_key`).
+pub const WEIGHT_MENU: &str = "weight-menu";
+
 /// The weight as a button that opens a menu of the nine weights: whether it is open is the panel's (`PanelUi`), a row sends the weight
 /// (and nothing for the one the node has) and closes it, and Escape or a press outside closes it.
 fn weight_menu<S: 'static>(ctx: &Ctx<S>, now: u16) -> El {
@@ -58,7 +62,7 @@ fn weight_menu<S: 'static>(ctx: &Ctx<S>, now: u16) -> El {
         .on_press(ctx.ui_edit(|ui| ui.toggle_weight()))
         .build(ctx.kit)
         .label(format!("Font weight, {shown}"));
-    let mut menu = Menu::new("weight-menu", "Font weight", trigger)
+    let mut menu = Menu::new(WEIGHT_MENU, "Font weight", trigger)
         .open(ctx.weight_open())
         .on_close(ctx.ui_edit(|ui| ui.close_weight()));
     for &(w, key, name) in &WEIGHTS {

@@ -7,7 +7,7 @@
 use meldframe_app::Action;
 use meldframe_ui_rune::bound::{Theme, kit};
 use meldframe_ui_rune::controls::{Button, Size};
-use rune::El;
+use rune::{El, Tx};
 use std::rc::Rc;
 
 /// How the layout hands an action to the host: the host sends it to the app layer. The layout reads state and sends actions
@@ -46,6 +46,13 @@ pub(crate) fn toggle<S: 'static>(
     Button::new(key, label)
         .size(Size::Small)
         .toggle(on)
-        .on_press(move |s: &mut S| send(s, action.clone()))
+        .on_press_tx(move |s: &mut S, tx: &mut Tx| {
+            send(s, action.clone());
+            // The card folds or opens into another form that carries the same toggle at another place in the tree, and Rune keeps the
+            // focus by the path of an element, so the focus would fall to the next control. A web toggle stays focused: ask for it
+            // again once the change is on screen, with the ring when the keyboard had it showing.
+            let ring = tx.focus_visible();
+            tx.focus(key, ring);
+        })
         .build(&kit(theme))
 }

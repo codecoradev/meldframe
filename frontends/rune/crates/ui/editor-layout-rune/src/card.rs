@@ -8,6 +8,20 @@ use rune::{El, col, el, row};
 /// The width of the border of a card and of the hairline under its header, in points.
 const LINE: f32 = 1.0;
 
+/// The key of the Layers card, open.
+pub const LAYERS_CARD: &str = "layers-card";
+/// The key of the left card, folded.
+pub const FOLDED_LEFT_CARD: &str = "top-left-card";
+/// The key of the right card, open.
+pub const RIGHT_CARD: &str = "right-card";
+/// The key of the right card, folded.
+pub const FOLDED_RIGHT_CARD: &str = "top-right-card";
+
+/// The four cards, the places that keep the plain keys for what is inside them (the web layout marks them `data-owns-keys`): a shell
+/// that says where the focus is says `KeyFocus::Region` for a control inside one of them, and `Control` for the tool bar and the
+/// status strip, which are not cards.
+pub const CARD_KEYS: [&str; 4] = [LAYERS_CARD, FOLDED_LEFT_CARD, RIGHT_CARD, FOLDED_RIGHT_CARD];
+
 /// A card: the surface colour, a line of the border colour, a corner of the panel radius and the float shadow, with what
 /// overflows it cut off. `key` and `label` are how a test and the accessibility tree find it (a landmark).
 pub(crate) fn card(theme: Theme, key: &'static str, label: &'static str) -> El {

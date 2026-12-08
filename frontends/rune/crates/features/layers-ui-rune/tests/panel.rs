@@ -301,16 +301,16 @@ fn space_on_a_focused_disclosure_folds_the_node_and_on_a_focused_row_selects_it(
 }
 
 #[test]
-fn enter_does_nothing_on_a_focused_row_which_is_rune_s_gap_and_not_a_choice_of_the_panel() {
-    // Rune presses a focused button with Space only (a11y.mjs asserts the same gap on the bar); when it closes, this fails and the
-    // note under E8.3.3 changes with it.
+fn enter_presses_a_focused_row_and_a_focused_disclosure_as_space_does() {
+    // Rune presses a focused control with Space and gives Return to the window's default button; the row and the disclosure ask for
+    // Return too (`El::press_on_return`), as the web page's buttons answer it. The Tab stops are the same as before.
     let mut rt = window(nodes(FILE));
     tab_to(&mut rt, "pick-r1");
     key(&mut rt, rune::edit::Key::Enter);
-    assert!(rt.state.app.state().selection.is_empty());
+    assert_eq!(rt.state.app.state().selection, ["r1"]);
     tab_to(&mut rt, "fold-f1");
     key(&mut rt, rune::edit::Key::Enter);
-    assert!(rt.state.app.state().panels.collapsed.is_empty());
+    assert!(!rt.state.app.state().panels.collapsed.is_empty());
 }
 
 #[test]

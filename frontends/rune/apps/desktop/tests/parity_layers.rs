@@ -1,7 +1,7 @@
 //! The Layers panel through the editor root's window (E8.3.12, the Rune counterpart of `packages/web-panels/scripts/layers-e2e.mjs`):
 //! the rows list the nodes with the children front first, indented under their parent, in a list named Layers, a press selects a row
 //! and the Properties panel shows the node, Shift adds a row to the selection and a plain press replaces it, the keyboard reaches a
-//! row (Space selects it; Enter does not, which is Rune's own gap and is pinned here), the disclosure folds and unfolds with the label
+//! row (Return and Space both select it, as the web script's Enter does), the disclosure folds and unfolds with the label
 //! it has for each state, and what comes from outside shows in the rows (a rename, a node that arrives, and who changed a node, with
 //! none for a node of this window). The crate's own rules are `layers-ui-rune`'s `panel.rs`; the windowed list is `layers_window.rs`.
 //! Headless on Linux, the real app layer; no macOS window, no screen reader. The web script's React chunk and page-error checks have
@@ -132,23 +132,34 @@ fn a_press_selects_a_row_and_the_properties_show_it_and_shift_adds_a_row_and_a_p
     assert_eq!(shown(&rt, "prop-name"), "Beta");
 }
 
-/// The web script presses Enter on a focused row; Rune presses a focused button with Space only (the same gap `a11y.mjs` asserts on
-/// the bar), so the keyboard answer is Space, and Enter is pinned as doing nothing: when Rune closes the gap this fails and the
-/// row of `docs/rune-parity.md` changes with it.
+/// The web script presses Enter on a focused row. Rune presses a focused control with Space and gives Return to the window's default
+/// button, so the row asks for Return too (`El::press_on_return`), as every kit button does; the Tab stops are the same.
 #[test]
-fn the_keyboard_reaches_a_row_and_space_selects_it_where_enter_does_nothing() {
+fn the_keyboard_reaches_a_row_and_enter_and_space_both_select_it_and_enter_folds_with_the_disclosure()
+ {
     let mut rt = opened();
     tab_to(&mut rt, "pick-one");
     press(&mut rt, Key::Enter);
-    assert!(
-        selection(&rt).is_empty(),
-        "known gap: Enter presses nothing"
-    );
-    press(&mut rt, Key::Text(" ".into()));
-    assert_eq!(selection(&rt), ["one"], "Space selects the focused row");
+    assert_eq!(selection(&rt), ["one"], "Enter selects the focused row");
     tab_to(&mut rt, "pick-two");
     press(&mut rt, Key::Text(" ".into()));
-    assert_eq!(selection(&rt), ["two"], "and replaces the selection");
+    assert_eq!(selection(&rt), ["two"], "Space replaces the selection");
+    press(&mut rt, Key::Enter);
+    assert_eq!(
+        selection(&rt),
+        ["two"],
+        "Enter on the same row again keeps it"
+    );
+    // Enter on the disclosure of a parent folds it, as a click does.
+    tab_to(&mut rt, "fold-lf");
+    press(&mut rt, Key::Enter);
+    assert_eq!(
+        listed(&rt),
+        ["lf"],
+        "Enter on the disclosure folded the parent"
+    );
+    // No plain key typed on a row reaches the canvas (the card keeps it, see parity_editor_keys.rs).
+    assert!(ops(&rt).is_empty(), "no op went out: {:?}", ops(&rt));
 }
 
 #[test]
