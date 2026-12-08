@@ -2,7 +2,7 @@
 //! field and sends what the person typed; the parse, the range and the decision that nothing changes are the app layer's
 //! (`meldframe-app`, `properties::typed`).
 
-use crate::layout::Side;
+use crate::layout::{Axis, Side};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
@@ -62,6 +62,27 @@ pub enum TextField {
     Margin {
         side: Side,
     },
+    /// The size in px of a fixed track of a grid frame, or the share (1 or more) of a fill track; a hug track takes none.
+    /// `Width` is the columns and `Height` the rows.
+    TrackSize {
+        axis: Axis,
+        index: usize,
+    },
+    /// One number of the cell of a child of a grid frame: a whole number from 1 (the core holds the upper bound).
+    Cell {
+        part: CellPart,
+    },
+}
+
+/// A number of a cell: the column and the row it sits at, and how many columns and rows it spans.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+#[serde(tag = "type", rename_all = "camelCase", deny_unknown_fields)]
+pub enum CellPart {
+    Col {},
+    Row {},
+    ColSpan {},
+    RowSpan {},
 }
 
 /// A part of a shadow. The numbers are in px (the blur is 0 or more); the colour is a `#hex` colour.

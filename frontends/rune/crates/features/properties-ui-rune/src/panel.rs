@@ -2,6 +2,7 @@
 
 use crate::appearance::appearance;
 use crate::border::border;
+use crate::cell::cell;
 use crate::ctx::{Ctx, Opts};
 use crate::fill::fill;
 use crate::frame::{position, size};
@@ -59,6 +60,9 @@ pub(crate) fn sections<S: 'static>(ctx: &Ctx<S>) -> Vec<El> {
     let mut all = vec![header, position(ctx), size(ctx)];
     if has.layout {
         all.push(layout(ctx));
+    }
+    if ctx.p.parent_grid {
+        all.push(cell(ctx));
     }
     if has.placement {
         all.push(placement(ctx));

@@ -97,7 +97,7 @@ fn a_section_is_a_named_group_with_a_heading_and_a_radio_group_is_named_and_numb
             "Shadow"
         ]
     );
-    for (group, n) in [("prop-sw", 3), ("prop-layout", 3), ("prop-justify", 4)] {
+    for (group, n) in [("prop-sw", 3), ("prop-layout", 4), ("prop-justify", 4)] {
         let g = a11y(&rt, group);
         assert_eq!(g["role"], "radio-group", "{group}");
         assert!(

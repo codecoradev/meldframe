@@ -12,6 +12,8 @@ use rune::{Cx, El, ElementInfo, Env, Key, KeyEvent, Mods, Runtime, col};
 use serde_json::{Value, json};
 
 mod dump;
+#[allow(dead_code)]
+pub mod gridkit;
 #[allow(unused_imports)]
 pub mod snap;
 #[allow(unused_imports)]
@@ -262,6 +264,28 @@ pub const FILE: &str = r##"[
    "layout": "column", "gap": 6, "padding": 10},
   {"id": "kid", "type": "rect", "name": "Kid", "parentId": "row", "w": 40, "h": 40, "marT": 6, "sw": "hug"},
   {"id": "t1", "type": "text", "name": "Title", "parentId": "root", "x": 400, "y": 10, "w": 100, "h": 30, "text": "Hi"}
+]"##;
+
+/// A page with grid frames: one with three columns (fixed, fill with a share, hug) and a row, an auto child and a placed one, a grid that
+/// has no tracks written, a grid whose `justify` is `between`, a grid that hugs with a fill child over a hug track, and a column frame whose
+/// child still holds a cell.
+pub const GRID_FILE: &str = r##"[
+  {"id": "root", "type": "frame", "name": "Page", "x": 0, "y": 0, "w": 800, "h": 560},
+  {"id": "cards", "type": "frame", "name": "Cards", "parentId": "root", "x": 0, "y": 100, "w": 400, "h": 300,
+   "layout": "grid", "gap": 8, "padding": 4, "align": "center",
+   "columns": [{"kind": "fixed", "size": 100}, {"kind": "fill", "size": 3}, {"kind": "hug"}],
+   "rows": [{"kind": "fixed", "size": 40}]},
+  {"id": "kid", "type": "rect", "name": "Card", "parentId": "cards", "w": 30, "h": 20},
+  {"id": "placed", "type": "rect", "name": "Wide", "parentId": "cards", "w": 30, "h": 20,
+   "cell": {"col": 2, "row": 1, "colSpan": 2}},
+  {"id": "bare", "type": "frame", "name": "Bare", "parentId": "root", "x": 420, "y": 100, "w": 200, "h": 100, "layout": "grid"},
+  {"id": "between", "type": "frame", "name": "Between", "parentId": "root", "x": 420, "y": 220, "w": 200, "h": 100,
+   "layout": "grid", "justify": "between", "columns": [{"kind": "fill"}, {"kind": "fill"}]},
+  {"id": "hugger", "type": "frame", "name": "Hugger", "parentId": "root", "x": 420, "y": 340, "w": 100, "h": 100,
+   "layout": "grid", "sw": "hug", "sh": "hug", "columns": [{"kind": "fill"}, {"kind": "hug"}]},
+  {"id": "stretch", "type": "rect", "name": "Stretch", "parentId": "hugger", "w": 30, "h": 20, "sw": "fill"},
+  {"id": "flow", "type": "frame", "name": "Flow", "parentId": "root", "x": 640, "y": 100, "w": 120, "h": 100, "layout": "column"},
+  {"id": "stray", "type": "rect", "name": "Stray", "parentId": "flow", "w": 30, "h": 20, "cell": {"col": 1, "row": 1}}
 ]"##;
 
 /// The panel over `select` after each of `props` was set on it (a fill type, a stop added): states the file cannot say without a literal.

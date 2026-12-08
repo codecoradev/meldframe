@@ -3,13 +3,20 @@
 //! The rules behind the words (which settings have no effect, and when) are the app layer's: a note arrives as data and this words it.
 
 use meldframe_app_model::{Axis, LayoutNote, Side, Sides};
-use meldframe_protocol::{Align, Justify, LayoutMode, SizeMode};
+use meldframe_protocol::{Align, Justify, LayoutMode, SizeMode, TrackKind};
 use meldframe_protocol::{BorderPosition, TextAlign};
 
-pub(crate) const LAYOUT_MODES: [(LayoutMode, &str); 3] = [
+pub(crate) const LAYOUT_MODES: [(LayoutMode, &str); 4] = [
     (LayoutMode::None, "Free"),
     (LayoutMode::Row, "Row"),
     (LayoutMode::Column, "Column"),
+    (LayoutMode::Grid, "Grid"),
+];
+/// The kinds of a track of a grid.
+pub(crate) const TRACK_KINDS: [(TrackKind, &str); 3] = [
+    (TrackKind::Fixed, "Fixed"),
+    (TrackKind::Fill, "Fill"),
+    (TrackKind::Hug, "Hug"),
 ];
 pub(crate) const ALIGNS: [(Align, &str); 3] = [
     (Align::Start, "Start"),
@@ -21,6 +28,13 @@ pub(crate) const JUSTIFIES: [(Justify, &str); 4] = [
     (Justify::Center, "Center"),
     (Justify::End, "End"),
     (Justify::Between, "Between"),
+];
+/// The places along a grid cell, for a grid frame: `between` has no meaning there (the app layer's note says it counts as start), so
+/// the control does not offer it.
+pub(crate) const GRID_JUSTIFIES: [(Justify, &str); 3] = [
+    (Justify::Start, "Start"),
+    (Justify::Center, "Center"),
+    (Justify::End, "End"),
 ];
 pub(crate) const SIZE_MODES: [(SizeMode, &str); 3] = [
     (SizeMode::Fixed, "Fixed"),
