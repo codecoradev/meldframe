@@ -1,5 +1,6 @@
-//! A variant of a frame (E5.4, FR-21): a copy of the frame and its whole subtree, with new ids, placed beside the
-//! original under the same parent, so two takes can be compared. [`variant_of`] only builds the commands: the
+//! A variant of a frame (E5.4, FR-21): a copy of the frame and its whole subtree, with new ids, placed beside the original under the same parent.
+//!
+//! Two takes can be compared. [`variant_of`] only builds the commands: the
 //! caller applies them as one step (the editor as one undo, an agent tool as one atomic batch), through the gate.
 //!
 //! The commands are `addNode`s in an order that applies on the file as it is: the root first, then each node after

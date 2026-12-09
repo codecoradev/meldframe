@@ -1,5 +1,7 @@
-//! Validation and application of a [`Command`] to a file's nodes. One implementation serves the server
-//! (native) and the client (WASM), so the same ops in the same order give the same file everywhere.
+//! Validation and application of a [`Command`] to a file's nodes.
+//!
+//! One implementation serves the server (native) and the client (WASM), so the same ops in the same order
+//! give the same file everywhere.
 //!
 //! Rule: validate first, change after. A command that fails validation leaves the file untouched.
 
