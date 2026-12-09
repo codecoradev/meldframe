@@ -10,7 +10,7 @@ publish.workspace = true
 kind = "tool"
 
 [dev-dependencies]
-checkpoint-store = { path = "../../features/activity/checkpoint-store", features = ["contract"] }
+activity-store = { path = "../../features/activity/activity-store", features = ["checkpoints", "contract"] }
 meldframe-activity = { path = "../meldframe-activity" }
 meldframe-revert = { path = "../meldframe-revert" }
 

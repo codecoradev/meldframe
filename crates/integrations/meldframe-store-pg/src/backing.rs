@@ -55,17 +55,19 @@ impl Backing {
     }
 
     /// The batch headers of the files (E5.1): in Postgres with the files, else in memory (a restart loses them).
-    pub fn batches(&self) -> Arc<dyn activity_store::BatchStore> {
+    pub fn batches(&self) -> Arc<dyn activity_store::activity::BatchStore> {
         match self {
-            Backing::Memory(_) => Arc::new(activity_store::MemoryBatches::default()),
+            Backing::Memory(_) => Arc::new(activity_store::activity::MemoryBatches::default()),
             Backing::Postgres(p) => Arc::new(p.clone()),
         }
     }
 
     /// The checkpoints of the files (E5.3, ADR-0023): in Postgres with the files, else in memory (a restart loses them).
-    pub fn checkpoints(&self) -> Arc<dyn checkpoint_store::CheckpointStore> {
+    pub fn checkpoints(&self) -> Arc<dyn activity_store::checkpoints::CheckpointStore> {
         match self {
-            Backing::Memory(_) => Arc::new(checkpoint_store::MemoryCheckpoints::default()),
+            Backing::Memory(_) => {
+                Arc::new(activity_store::checkpoints::MemoryCheckpoints::default())
+            }
             Backing::Postgres(p) => Arc::new(p.clone()),
         }
     }

@@ -82,9 +82,9 @@ pub(crate) struct Stores {
     #[cfg(feature = "design-review")]
     reviews: Arc<dyn design_review::ReviewStore>,
     #[cfg(feature = "activity")]
-    batches: Arc<dyn activity_store::BatchStore>,
+    batches: Arc<dyn activity_store::activity::BatchStore>,
     #[cfg(feature = "checkpoints")]
-    checkpoints: Arc<dyn checkpoint_store::CheckpointStore>,
+    checkpoints: Arc<dyn activity_store::checkpoints::CheckpointStore>,
 }
 
 impl Stores {

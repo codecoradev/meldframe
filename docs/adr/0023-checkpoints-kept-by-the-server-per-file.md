@@ -87,3 +87,5 @@ A stack of slices, each green alone, test first, in order. Sizes are estimates o
 12. **Docs.** The files named under Consequences. About 7 files, 300 lines.
 
 Order: 1 first (slice 0 is not needed, see Answers); 1, 2 and 3 in series; 4 needs 3 and 1; 5 needs 4; 6 needs 3 and may go beside 5 (or be dropped, question 1); 7 needs 5, and 6 when it is kept; 8 after 7; 9 needs 5 and 6; 10 needs 7 and 9; 11 needs 10; 12 closes.
+
+Status, 9 Dec 2026 (#315, #837): the rules crate `meldframe-checkpoints` is the module `meldframe_activity::checkpoints`, and the store crate `checkpoint-store` is the module `checkpoints` of `activity-store` (cargo feature `checkpoints`). The names above are those of the first build.

@@ -6,7 +6,7 @@
 //! ops yet (`Invalid`, not retryable) and the in-memory store, which has no files, accepts any file name. The cases
 //! run on files that exist in both.
 
-use crate::{ActivityError, BatchStore, Caps, NoteOutcome, Query, Recorded};
+use crate::activity::{ActivityError, BatchStore, Caps, NoteOutcome, Query, Recorded};
 use meldframe_activity::{
     ACTOR_HEADERS, FILE_HEADERS, Header, MAX_ACTOR, MAX_COUNT, MAX_KEY_PREFIX, MAX_PAGE, MAX_TOOL,
     NewBatch, Note, Review, WORKSPACE_HEADERS,

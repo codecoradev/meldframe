@@ -8,7 +8,7 @@
 use super::review::{self, Setter};
 use super::wire::row;
 use crate::{Failure, Reply, Shared, peer, valid_file};
-use activity_store::{ActivityError, BatchStore, Query};
+use activity_store::activity::{ActivityError, BatchStore, Query};
 use axum::extract::{Path, Request, State};
 use axum::{Json, Router, body::Body, http::StatusCode, response::IntoResponse, routing::get};
 use meldframe_activity::{DEFAULT_PAGE, MAX_PAGE};

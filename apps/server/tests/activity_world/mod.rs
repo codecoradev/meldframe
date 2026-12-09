@@ -4,7 +4,7 @@
 
 #[path = "../mcp_common/mod.rs"]
 mod common;
-pub use activity_store::{BatchStore, MemoryBatches, Query};
+pub use activity_store::activity::{BatchStore, MemoryBatches, Query};
 pub use common::*;
 use meldframe_host::{Accepted, Op, Principal};
 use meldframe_http::activity::{Activity, Publish};
@@ -150,7 +150,7 @@ impl BatchStore for Tamper {
         w: &str,
         f: &str,
         b: &meldframe_activity::NewBatch,
-    ) -> Result<activity_store::Recorded, activity_store::ActivityError> {
+    ) -> Result<activity_store::activity::Recorded, activity_store::activity::ActivityError> {
         self.0.record(w, f, b)
     }
     fn list(
@@ -158,7 +158,7 @@ impl BatchStore for Tamper {
         w: &str,
         f: &str,
         q: &Query,
-    ) -> Result<activity_store::Page, activity_store::ActivityError> {
+    ) -> Result<activity_store::activity::Page, activity_store::activity::ActivityError> {
         let mut page = self.0.list(w, f, q)?;
         for h in &mut page.headers {
             match h.key_prefix.split('-').take(2).collect::<Vec<_>>()[..] {
@@ -183,7 +183,7 @@ impl BatchStore for Tamper {
         s: meldframe_activity::Review,
         by: &str,
         at: u64,
-    ) -> Result<activity_store::Reviewed, activity_store::ActivityError> {
+    ) -> Result<activity_store::activity::Reviewed, activity_store::activity::ActivityError> {
         self.0.set_review(w, f, n, s, by, at)
     }
 }

@@ -5,8 +5,8 @@
 #![allow(dead_code, reason = "each test binary uses a part of these helpers")]
 
 use crate::mcp_common::{Harness, Spy, config};
+use activity_store::checkpoints::MemoryCheckpoints;
 use assets::MemoryBlobs;
-use checkpoint_store::MemoryCheckpoints;
 use design_review::MemoryReviews;
 use meldframe_http::activity::Policies;
 use meldframe_http::mcp::Extra;
@@ -252,7 +252,7 @@ pub async fn world_with(wiring: Wiring) -> Harness {
     extra.push(meldframe_http::variant::tool(state.clone(), shared.clone()));
     let activity = meldframe_http::activity::install(
         &state,
-        Arc::new(activity_store::MemoryBatches::default()),
+        Arc::new(activity_store::activity::MemoryBatches::default()),
         shared.clone(),
         publish,
         (&mut extra, policies),

@@ -6,7 +6,7 @@
 // The helpers of the other tests of this crate.
 #[path = "../mcp_common/mod.rs"]
 mod common;
-pub use activity_store::{BatchStore, MemoryBatches, Query};
+pub use activity_store::activity::{BatchStore, MemoryBatches, Query};
 pub use common::*;
 use meldframe_http::activity::Activity;
 use meldframe_http::mcp::McpConfig;

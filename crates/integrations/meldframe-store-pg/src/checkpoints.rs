@@ -2,14 +2,14 @@
 //! create is one transaction that takes `pg_advisory_xact_lock` on the workspace's checkpoints first, with a key prefix of
 //! its own (`checkpoints:`; the batch headers use `batches:`, the design review lists `design_review:`), so numbers
 //! are given one after the other and the shares hold when calls run at once; the lock goes with the transaction.
-//! The rules are `checkpoint_store::plan`, the same function the memory adapter runs, over the rows of the file
+//! The rules are `activity_store::checkpoints::plan`, the same function the memory adapter runs, over the rows of the file
 //! (at most 100) read under the lock: this file only keeps them and holds the lock. The counter is read from the
 //! counter row of the file, never from `max(n)`, so a number a roll deleted is never given again, and the counts of
 //! each share are recounted from the rows in the same transaction, so they cannot drift.
 
 use super::{PgStore, room_key};
 use crate::db::{db_i64, from_db_seq};
-use checkpoint_store::{CheckpointError, CheckpointStore, Held, Made, Plan, plan};
+use activity_store::checkpoints::{CheckpointError, CheckpointStore, Held, Made, Plan, plan};
 use meldframe_activity::checkpoints::{Checkpoint, Kind, Label, NewCheckpoint};
 use sqlx::{PgConnection, Row, postgres::PgRow};
 

@@ -9,7 +9,7 @@
 
 use super::{PgStore, room_key};
 use crate::db::{db_i32, db_i64, from_db_seq};
-use activity_store::{
+use activity_store::activity::{
     ActivityError, BatchStore, NoteOutcome, Page, Query, Recorded, Reviewed, cap_reached,
     check_actor, check_batch, check_query, merge, new_header,
 };

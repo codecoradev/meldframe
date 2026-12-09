@@ -1,6 +1,6 @@
 //! The in-memory store of checkpoints.
 
-use crate::{CheckpointError, CheckpointStore, Held, Made, Plan, plan};
+use crate::checkpoints::{CheckpointError, CheckpointStore, Held, Made, Plan, plan};
 use meldframe_activity::checkpoints::{Checkpoint, NewCheckpoint};
 use meldframe_activity::store_key;
 use std::collections::HashMap;

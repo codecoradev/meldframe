@@ -1,6 +1,6 @@
 [package]
 name = "activity-store"
-description = "Activity feature module: the store of batch headers (numbered batches, notes and review states) beside the op log, with an in-memory adapter and a shared contract (E5.1, ADR-0021)."
+description = "Activity feature module: the stores of the batch headers (E5.1, ADR-0021) and of the checkpoints (E5.3, ADR-0023) beside the op log, each behind a cargo feature, with in-memory adapters and shared contracts."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -11,6 +11,9 @@ kind = "feature"
 group = "activity"
 
 [features]
+# The store of batch headers (module `activity`) and the store of checkpoints (module `checkpoints`); a deployment turns on the ones it serves.
+activity = []
+checkpoints = []
 # The contract suite every adapter passes. Off by default: a product build, WASM included, does not carry it.
 contract = []
 

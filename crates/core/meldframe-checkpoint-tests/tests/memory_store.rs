@@ -4,7 +4,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use checkpoint_store::{MemoryCheckpoints, contract};
+use activity_store::checkpoints::{MemoryCheckpoints, contract};
 
 macro_rules! case {
     ($($name:ident),* $(,)?) => {$(

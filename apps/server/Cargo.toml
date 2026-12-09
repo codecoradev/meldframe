@@ -51,14 +51,14 @@ variant = ["mcp", "meldframe-http/variant"]
 
 # Batch headers and the note of apply_commands (E5.1, ADR-0021): numbered batches kept beside the log, in memory or in
 # Postgres. Without it a call with a note is refused as invalid; it is an MCP argument, so it needs `mcp`.
-activity = ["mcp", "dep:activity-store", "meldframe-http/activity"]
+activity = ["mcp", "dep:activity-store", "activity-store/activity", "meldframe-http/activity"]
 
 # Checkpoints kept by the server (E5.3, ADR-0023): a run start taken when an agent's write starts a run, in memory or in
 # Postgres with the files, the list and create routes and the live frame. Left out, there is no run sink, no route and
 # no registry entry. The sink reads through the MCP reader, so it needs `mcp`. It stays tied to `activity` (the people who
 # may make a checkpoint were the reviewers of the activity module until ADR-0022, slice 14; they are people by kind now,
 # and the tie is kept so that no feature set changes in that slice).
-checkpoints = ["mcp", "activity", "dep:checkpoint-store", "meldframe-http/checkpoints"]
+checkpoints = ["mcp", "activity", "activity-store/checkpoints", "meldframe-http/checkpoints"]
 
 [dependencies]
 meldframe-http = { path = "../../crates/integrations/meldframe-http" }
@@ -78,7 +78,6 @@ export = { path = "../../crates/features/export/export", optional = true }
 variables-import = { path = "../../crates/features/variables-import/variables-import", optional = true }
 html-import = { path = "../../crates/features/html-import/html-import", optional = true }
 activity-store = { path = "../../crates/features/activity/activity-store", optional = true }
-checkpoint-store = { path = "../../crates/features/activity/checkpoint-store", optional = true }
 meldframe-protocol = { path = "../../crates/core/meldframe-protocol" }
 meldframe-stream = { path = "../../crates/core/meldframe-stream" }
 meldframe-text = { path = "../../crates/core/meldframe-text" }
@@ -114,11 +113,10 @@ meldframe-check = { path = "../../crates/core/meldframe-check" }
 meldframe-store-contract = { path = "../../crates/core/meldframe-store-contract" }
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres"] }
 meldframe-activity = { path = "../../crates/core/meldframe-activity" }
-activity-store = { path = "../../crates/features/activity/activity-store", features = ["contract"] }
+activity-store = { path = "../../crates/features/activity/activity-store", features = ["activity", "checkpoints", "contract"] }
 meldframe-render = { path = "../../crates/core/meldframe-render" }
 meldframe-app = { path = "../../crates/app/meldframe-app" }
 base64 = "0.22"
-checkpoint-store = { path = "../../crates/features/activity/checkpoint-store", features = ["contract"] }
 meldframe-revert = { path = "../../crates/core/meldframe-revert" }
 meldframe-principal = { path = "../../crates/core/meldframe-principal", features = ["test-support"] }
 meldframe-history = { path = "../../crates/core/meldframe-history" }

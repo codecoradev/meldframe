@@ -27,9 +27,9 @@ html-import = ["mcp", "dep:html-import", "dep:meldframe-core", "dep:meldframe-va
 # The capture tool, the hook on the live sockets and the upload route (E1.7): the `capture` module. It is an MCP tool, so it needs `mcp`.
 capture = ["mcp", "dep:capture", "dep:base64", "dep:futures-util", "dep:getrandom"]
 # The batch headers, the list and review routes and the get_batches tool (E5.1, ADR-0021): the `activity` module. It is an MCP tool, so it needs `mcp`.
-activity = ["mcp", "dep:activity-store", "dep:serde_urlencoded"]
+activity = ["mcp", "dep:activity-store", "activity-store/activity", "dep:serde_urlencoded"]
 # The run sink, the checkpoint routes and the registry entries of the two calls (E5.3, ADR-0023): the `checkpoints` module. It reads through the MCP reader, so it needs `mcp`. It stays tied to `activity` (the people who may make a checkpoint were the reviewers of the `activity` module until ADR-0022, slice 14; they are people by kind now, and the tie is kept so that no feature set changes in that slice).
-checkpoints = ["mcp", "activity", "dep:checkpoint-store", "dep:meldframe-revert"]
+checkpoints = ["mcp", "activity", "activity-store/checkpoints", "dep:meldframe-revert"]
 
 [dependencies]
 meldframe-activity = { path = "../../core/meldframe-activity" }
@@ -50,7 +50,6 @@ assets = { path = "../../features/assets/assets", optional = true }
 html-import = { path = "../../features/html-import/html-import", optional = true }
 capture = { path = "../../features/capture/capture", optional = true }
 activity-store = { path = "../../features/activity/activity-store", optional = true }
-checkpoint-store = { path = "../../features/activity/checkpoint-store", optional = true }
 meldframe-revert = { path = "../../core/meldframe-revert", optional = true }
 meldframe-module = { path = "../../core/meldframe-module", optional = true }
 meldframe-mcp-defs = { path = "../../core/meldframe-mcp-defs" }

@@ -6,7 +6,9 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use activity_store::{ActivityError, BatchStore, MemoryBatches, check_actor, check_batch};
+use activity_store::activity::{
+    ActivityError, BatchStore, MemoryBatches, check_actor, check_batch,
+};
 use meldframe_activity::{MAX_ACTOR, MAX_KEY_PREFIX, NewBatch};
 
 fn batch(actor: &str, prefix: &str) -> NewBatch {

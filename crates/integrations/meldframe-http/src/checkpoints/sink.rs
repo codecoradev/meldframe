@@ -5,7 +5,7 @@ use super::wire;
 use crate::Shared;
 use crate::adapter::now_ms;
 use crate::mcp::Reader;
-use checkpoint_store::CheckpointStore;
+use activity_store::checkpoints::CheckpointStore;
 use meldframe_activity::checkpoints::{
     NewCheckpoint, RunCall, RunSink, RunWatch, is_agent, seq_before_first,
 };
