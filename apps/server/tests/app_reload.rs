@@ -1,9 +1,9 @@
 //! Own ops are matched by the key the event carries, a halted app recovers from a snapshot instead of
 //! being made again, and the pending ops of the replica are capped (issue 90).
 
-mod common;
+mod app_session_world;
 
-use common::*;
+use app_session_world::*;
 use meldframe_app::{Action, App, Connection, Effect, Event, Frame, OutOp};
 use meldframe_protocol::{Command, NodePatch};
 use serde_json::json;

@@ -49,7 +49,7 @@ pub enum Frame {
     /// nothing. Contract of the shell: after a reload it sends the unconfirmed ops again and must report
     /// every answer this way, including the one for a repeated key; until it does, an op the snapshot already
     /// holds stays pending and counts against the cap. The shell side is not built yet: only the test harness
-    /// of `meldframe-app-tests` emits this frame.
+    /// of the `app_*` tests of `meldframe-server` emits this frame.
     Acked {
         key: String,
         #[ts(type = "number")]
