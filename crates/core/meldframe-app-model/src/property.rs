@@ -1,7 +1,6 @@
 //! One value of the properties panel as an action carries it: the fields of the inspector that become one `UpdateNode`.
 
 use crate::layout::{Axis, Side};
-use crate::state::FillKind;
 use meldframe_protocol::{
     Align, BorderPosition, Justify, LayoutMode, Shadow, SizeMode, TextAlign, Track, TrackKind,
 };
@@ -121,4 +120,22 @@ pub enum Property {
     Justify(Justify),
     /// Take the node out of the flow of its auto layout parent, or put it back.
     Absolute(bool),
+}
+
+/// The type of a fill, as the type switch of the Fill section lists it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+#[serde(rename_all = "camelCase")]
+pub enum FillKind {
+    /// A colour (or a variable that holds one).
+    Solid,
+    /// No fill.
+    None,
+    /// A gradient along a line.
+    Linear,
+    /// A gradient from the centre.
+    Radial,
+    /// An image. Choosing it opens the image picker (`Action::OpenAssets`); the type switch itself cannot make one
+    /// (`Property::FillType(Image)` is refused as `no_image` while the node has none).
+    Image,
 }

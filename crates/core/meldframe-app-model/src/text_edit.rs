@@ -1,5 +1,7 @@
 //! The text being edited (audit finding T12, issue 324, decision 43 clause Q6): which text node is open for editing and the text
-//! it had when the field opened. Beginning, committing and cancelling are rules of the app layer, so a second front end (a
+//! it had when the field opened.
+//!
+//! Beginning, committing and cancelling are rules of the app layer, so a second front end (a
 //! headless one among them) opens, commits and cancels an edit without writing them again. What stays in the field, and so
 //! never crosses this boundary: the keystrokes, the caret, the selection inside the text and the composition of an input
 //! method. The field reports the text it holds once, when it commits.

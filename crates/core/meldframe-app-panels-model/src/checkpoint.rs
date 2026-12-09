@@ -1,5 +1,7 @@
 //! Checkpoints as plain data (E5.3, ADR-0023): the row the server keeps, the row as the app holds it, and what a
-//! failed request was. The rules (the label, the roll, the order, what makes a row valid) are in
+//! failed request was.
+//!
+//! The rules (the label, the roll, the order, what makes a row valid) are in
 //! `meldframe-checkpoints` and `meldframe-app` (`review::checkpoints`); this file only holds data.
 
 use crate::actor::ActorView;

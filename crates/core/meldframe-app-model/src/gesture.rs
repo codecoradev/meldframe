@@ -1,5 +1,7 @@
 //! A drag on the canvas as an intent in world space (audit finding T8, issue 324, decision 43 clause Q3): draw a node with a
-//! tool, or move one handle of the selection box. The front end maps the pointer through its camera and sends world points;
+//! tool, or move one handle of the selection box.
+//!
+//! The front end maps the pointer through its camera and sends world points;
 //! the app layer never sees a screen point. The geometry (the normalised box, the smallest size, the frame the new node lands
 //! in, the edge that stays when a handle moves, the sides that become fixed) is decided here once, so a second front end
 //! does not write it again. What stays in the front end: the camera, the threshold that turns a press into a drag and the

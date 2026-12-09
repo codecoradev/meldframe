@@ -1,8 +1,9 @@
 //! One actor as a screen shows it, as plain data: the same value on a layer row, a lane, a touch ring and a checkpoint,
-//! so one actor wears one colour everywhere (finding T2 of the thin-UI audit, #320). The rule is
+//! so one actor wears one colour everywhere (finding T2 of the thin-UI audit, #320).
+//!
+//! The rule is
 //! `meldframe_activity::ActorView`; this file only converts it into serialisable data.
 
-use crate::activity::LaneKind;
 use meldframe_activity as act;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -61,4 +62,12 @@ impl From<act::ActorView> for ActorView {
             tone: v.tone.into(),
         }
     }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
+#[ts(export)]
+#[serde(rename_all = "camelCase")]
+pub enum LaneKind {
+    Agent,
+    Person,
 }

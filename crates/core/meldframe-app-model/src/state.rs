@@ -15,6 +15,7 @@ use crate::panels::{BindField, Picker, VariablesPanel};
 use crate::panels::{Checkpoint, CheckpointsStatus};
 use crate::panels::{Confirm, RightTab};
 use crate::pointer::PointerState;
+use crate::property::FillKind;
 use crate::text_edit::TextEdit;
 use meldframe_protocol::{
     Align, Border, Cell, Gradient, ImageFill, Justify, LayoutMode, NodeKind, Shadow, SizeMode,
@@ -357,22 +358,4 @@ pub struct FieldBinding {
     pub name: String,
     /// The variable no longer exists (another actor removed it): the field keeps the binding and paints its default.
     pub missing: bool,
-}
-
-/// The type of a fill, as the type switch of the Fill section lists it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
-#[ts(export)]
-#[serde(rename_all = "camelCase")]
-pub enum FillKind {
-    /// A colour (or a variable that holds one).
-    Solid,
-    /// No fill.
-    None,
-    /// A gradient along a line.
-    Linear,
-    /// A gradient from the centre.
-    Radial,
-    /// An image. Choosing it opens the image picker (`Action::OpenAssets`); the type switch itself cannot make one
-    /// (`Property::FillType(Image)` is refused as `no_image` while the node has none).
-    Image,
 }

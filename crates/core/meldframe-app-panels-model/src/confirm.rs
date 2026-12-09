@@ -1,5 +1,7 @@
 //! The question a person is being asked in the Activity panel, and the tab of the right card (audit finding T10, issue
-//! 323). Both are view state with rules, so they are state of the app layer: a second front end (a headless one among
+//! 323).
+//!
+//! Both are view state with rules, so they are state of the app layer: a second front end (a headless one among
 //! them) can open the Activity tab, ask to revert a batch and confirm it without any of the rules moving.
 
 use crate::activity::BatchRef;

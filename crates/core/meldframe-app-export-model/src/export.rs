@@ -1,5 +1,7 @@
 //! The Export dialog as plain data (D9): which frame an export acts on, and the document built for it while the
-//! dialog is open. The rules that fill it are in `meldframe-app`; a front end draws it and sends the actions.
+//! dialog is open.
+//!
+//! The rules that fill it are in `meldframe-app`; a front end draws it and sends the actions.
 
 use crate::raster::PngState;
 use serde::{Deserialize, Serialize};

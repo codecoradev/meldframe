@@ -1,6 +1,8 @@
 //! The state of the Variables manage view (audit finding T5, issue 322) as plain data: which collection is shown, the
 //! removal being asked about, the field a name is being edited in, the text of the three forms that add something, and
-//! the limits the view says. Every rule that decides these is in `meldframe-app` (`variables::manage_names`, `app::manage_ui`);
+//! the limits the view says.
+//!
+//! Every rule that decides these is in `meldframe-app` (`variables::manage_names`, `app::manage_ui`);
 //! the front end draws this and sends `Action::Manage`. The words are the front end's:
 //! this holds codes, names and counts.
 

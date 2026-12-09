@@ -55,13 +55,14 @@ pub use overlay::{Overlay, OverlayOp};
 pub use pointer::{
     PointerButton, PointerCursor, PointerGesture, PointerInput, PointerPhase, PointerState,
 };
+pub use property::FillKind;
 pub use raster::{
     CAPTURE_MAX_BYTES, CaptureAsk, EXPORT_MAX_PIXELS, MAX_SCALE, MIN_SCALE, PNG_MIN_BYTES, PngOp,
     PngPlan, PngSink, PngState, RasterRect, RasterSink, RasterSize, SCALES, Secret,
 };
 pub use state::{
-    AppState, ClientRefusal, Connection, FieldBinding, FillKind, History, Panel, Panels,
-    Properties, Sections, Tool,
+    AppState, ClientRefusal, Connection, FieldBinding, History, Panel, Panels, Properties,
+    Sections, Tool,
 };
 pub use text_edit::{TextEdit, TextEditOp};
 pub use text_field::{CellPart, ShadowPart, TextField, TypedText};

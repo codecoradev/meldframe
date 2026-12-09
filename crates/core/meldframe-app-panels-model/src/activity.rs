@@ -1,11 +1,12 @@
 //! The activity panel as plain data (E5.1, ADR-0021): the state a front end draws and the batch header it hands
-//! back. The rules are in `meldframe-activity` (the reducer and `Feed::view`) and `meldframe-app` (what feeds them);
+//! back.
+//!
+//! The rules are in `meldframe-activity` (the reducer and `Feed::view`) and `meldframe-app` (what feeds them);
 //! this file only converts what `Feed::view` gives into serialisable data, and decides nothing.
 
 use crate::actor::ActorView;
-use crate::frame::Frame;
 use meldframe_activity as act;
-use meldframe_activity::{Feed, Fetch, InEffect, Page, ViewRing, ViewRow};
+use meldframe_activity::{Feed, InEffect, Page, ViewRing, ViewRow};
 use meldframe_protocol::Node;
 use meldframe_revert::ConfirmedLog;
 use serde::{Deserialize, Serialize};
@@ -121,24 +122,6 @@ impl From<BatchPage> for Page {
     }
 }
 
-impl Frame {
-    /// Hand what this frame tells the feed over (a batch header or a touch hint): a plain mapping; the order the feed
-    /// takes things in is its own (`Feed::header`). The fetch that heal rule (a) asks for, if any.
-    pub fn observe(self, feed: &mut Feed, now_ms: u64) -> Option<Fetch> {
-        match self {
-            Frame::Batch {
-                header,
-                unreviewed_count,
-            } => feed.header(now_ms, header, unreviewed_count),
-            Frame::Touch { actor, ids, .. } => {
-                feed.touch(now_ms, &actor, &ids);
-                None
-            }
-            _ => None,
-        }
-    }
-}
-
 /// How far a batch got: `building` (ops seen, no header yet), `applied`, `partial` ("18 of 30") or `headerless`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -206,14 +189,6 @@ pub struct BatchRow {
 pub struct BatchRef {
     pub actor: String,
     pub key_prefix: String,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
-#[ts(export)]
-#[serde(rename_all = "camelCase")]
-pub enum LaneKind {
-    Agent,
-    Person,
 }
 
 /// `working` for 10 seconds after an op or touch, `quiet` up to 60 seconds, then `idle`.

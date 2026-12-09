@@ -18,9 +18,9 @@ pub mod wire;
 pub use access::{AccessState, AgentsState, ApprovalRow, ApprovalsState, GrantRow};
 pub use activity::{
     ActivityLane, ActivityRun, ActivityState, BatchHeader, BatchPage, BatchRef, BatchRow,
-    BatchStatus, BatchSummary, LaneKind, LaneState, ReviewState, TouchRing,
+    BatchStatus, BatchSummary, LaneState, ReviewState, TouchRing,
 };
-pub use actor::{ActorTone, ActorView};
+pub use actor::{ActorTone, ActorView, LaneKind};
 pub use checkpoint::{
     Checkpoint, CheckpointKind, CheckpointRequest, CheckpointRow, CheckpointsStatus,
 };

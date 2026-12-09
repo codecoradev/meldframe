@@ -1,5 +1,7 @@
 //! The limits and tables of the app layer that a front end shows or sizes a control with, carried in `AppState.limits`
-//! so that none is copied into a front end (audit finding T3, rule D9: one authority). Each value is the constant of the
+//! so that none is copied into a front end (audit finding T3, rule D9: one authority).
+//!
+//! Each value is the constant of the
 //! rule that uses it; a front end reads this block and keeps no number of its own. The limits of the Variables manage
 //! view are in `AppState.manage.limits` (`ManageLimits`).
 

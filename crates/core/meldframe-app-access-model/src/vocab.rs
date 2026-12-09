@@ -1,5 +1,7 @@
 //! The vocabulary of the access screens: a tier, who is signed in, where a grant stands and the buttons of a row, and the
-//! answer a person gives an approval (ADR-0022, slice 18). Data only.
+//! answer a person gives an approval (ADR-0022, slice 18).
+//!
+//! Data only.
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;

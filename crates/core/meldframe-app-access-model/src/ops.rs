@@ -1,4 +1,5 @@
 //! What a person does on the access screens, what the shell is asked to send and what it hands back (ADR-0022, slice 18).
+//!
 //! The routes are the ADR's: `GET /v1/session`, `POST /v1/session/logout`, `GET /v1/grants` and its decisions, `GET /v1/approvals`
 //! and `POST /v1/approvals/{id}/decision`. The request side (the path, the body) stays in the shell; the rules and the
 //! reading of the answers are `meldframe-app-access`.

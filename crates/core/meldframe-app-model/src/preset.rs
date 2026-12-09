@@ -1,4 +1,6 @@
-//! What a new frame or node starts from: the frame presets and the kinds the node tools make. Moved out of `action.rs`,
+//! What a new frame or node starts from: the frame presets and the kinds the node tools make.
+//!
+//! Moved out of `action.rs`,
 //! which `Action` fills up to the file ceiling; `action` re-exports both.
 
 use serde::{Deserialize, Serialize};
