@@ -30,8 +30,29 @@ try {
     const bar = params.get('root') === 'bar';
     const { default: init, open, open_live } = await import('./app.js');
     if (live) {
+        // The sign-in gate (E2.1): the file lives behind the credential of the page's own origin. A person
+        // without a session is sent to the sign-in, which returns here. A refused one (the gate itself was
+        // reached with an error in the query) sees the words and can start again.
+        const gate = params.get('login_error');
+        const session = await fetch('/v1/session', { credentials: 'same-origin' });
+        if (session.status !== 200) {
+            const words = gate
+                ? 'The sign-in did not finish (' + gate + '). You can start again.'
+                : 'Sign in to open your designs and to decide which agents may work in them.';
+            status.textContent = words;
+            const link = document.createElement('a');
+            link.href = '/v1/auth/login?return_to=' + encodeURIComponent(location.pathname + location.search);
+            link.textContent = 'Sign in';
+            status.appendChild(document.createElement('br'));
+            status.appendChild(link);
+            await new Promise(() => {}); // the person is on the gate: nothing below runs
+        }
+        // The app marks its own ops by actor: a cookie session knows it from /v1/session (the server reads
+        // the credential, never the query). A ?actor= still wins, for the scripts that test the transport.
+        const who = await session.json();
+        const live_actor = params.get('actor') || who.actor;
         await init();
-        open_live(bar);
+        open_live_actor(bar, live_actor);
     } else {
         const scene = await fetch('scene.json');
         if (!scene.ok) throw new Error('scene.json: ' + scene.status);
