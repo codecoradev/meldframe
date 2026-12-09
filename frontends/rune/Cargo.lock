@@ -1753,8 +1753,8 @@ checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
 name = "meldframe-activity"
 version = "0.0.0"
 dependencies = [
+ "meldframe-history",
  "meldframe-protocol",
- "meldframe-revert",
  "meldframe-text",
 ]
 
@@ -1768,14 +1768,11 @@ dependencies = [
  "meldframe-app-model",
  "meldframe-camera",
  "meldframe-check",
- "meldframe-checkpoints",
  "meldframe-history",
  "meldframe-layout",
  "meldframe-order",
  "meldframe-protocol",
  "meldframe-render",
- "meldframe-revert",
- "meldframe-sync",
  "meldframe-text",
  "meldframe-variables",
  "meldframe-variant",
@@ -1801,8 +1798,8 @@ dependencies = [
  "meldframe-activity",
  "meldframe-camera",
  "meldframe-check",
+ "meldframe-history",
  "meldframe-protocol",
- "meldframe-revert",
  "serde",
  "serde_json",
  "ts-rs",
@@ -1839,15 +1836,6 @@ dependencies = [
  "meldframe-protocol",
  "meldframe-variables",
  "serde_json",
-]
-
-[[package]]
-name = "meldframe-checkpoints"
-version = "0.0.0"
-dependencies = [
- "meldframe-activity",
- "meldframe-revert",
- "meldframe-text",
 ]
 
 [[package]]
@@ -1920,7 +1908,9 @@ dependencies = [
  "meldframe-check",
  "meldframe-core",
  "meldframe-protocol",
- "meldframe-undo",
+ "meldframe-text",
+ "meldframe-variables",
+ "serde_json",
 ]
 
 [[package]]
@@ -2038,16 +2028,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "meldframe-revert"
-version = "0.0.0"
-dependencies = [
- "meldframe-history",
- "meldframe-protocol",
- "meldframe-text",
- "serde_json",
-]
-
-[[package]]
 name = "meldframe-rune-pin"
 version = "0.0.0"
 dependencies = [
@@ -2064,18 +2044,6 @@ dependencies = [
  "meldframe-ui-rune",
  "rune",
  "serde",
- "serde_json",
-]
-
-[[package]]
-name = "meldframe-sync"
-version = "0.0.0"
-dependencies = [
- "meldframe-check",
- "meldframe-core",
- "meldframe-history",
- "meldframe-protocol",
- "meldframe-variables",
  "serde_json",
 ]
 
@@ -2107,13 +2075,6 @@ dependencies = [
  "rune",
  "rune-kit",
  "serde_json",
-]
-
-[[package]]
-name = "meldframe-undo"
-version = "0.0.0"
-dependencies = [
- "meldframe-protocol",
 ]
 
 [[package]]
