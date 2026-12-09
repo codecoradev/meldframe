@@ -9,7 +9,10 @@
 !migrations
 !xtask
 !xtask-licences
-!apps
+# The server, and the Rust stub of the frozen web client (a workspace member: its manifest and rust/, not its Svelte sources).
+!apps/server
+!apps/web/Cargo.toml
+!apps/web/rust
 !crates
 # The Rust shells of the web packages: manifest and sources, not the TypeScript beside them.
 !packages/*/Cargo.toml
