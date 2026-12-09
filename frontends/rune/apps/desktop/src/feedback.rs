@@ -23,7 +23,7 @@
 
 use crate::State;
 use activity_ui_rune::{About, Tone as ActivityTone, message_for};
-use feedback_ui_rune::{Failure, Out, Props, error_page, layer, page_for};
+use feedback_ui_rune::{ERROR_TITLE_KEY, Failure, Out, Props, error_page, layer, page_for};
 use meldframe_app::{Action, Event};
 use meldframe_ui_rune::THEME;
 use meldframe_ui_rune::bound::shared_kit;
@@ -135,6 +135,19 @@ impl State {
             }
             _ => None,
         }
+    }
+
+    /// Take the focus to the title of the error page when it comes up, as the web page does (the heading is focused and Try again is one
+    /// Tab away): the request is made once for each time the page shows, and it waits for the title to be on screen, so a person who
+    /// presses a key or a pointer button before it is drawn keeps the focus where they put it. The window calls it from `poll`, as it does
+    /// [`State::follow_layers`]. True never.
+    pub(crate) fn focus_error_page(&mut self, tx: &mut Tx) -> bool {
+        let shown = self.failure().is_some();
+        if shown && !self.error_focused {
+            tx.focus_when_shown(ERROR_TITLE_KEY, false);
+        }
+        self.error_focused = shown;
+        false
     }
 
     /// Make a frame of the Desktop preset in the middle of the view, as the palette's entry does (the empty state's button; a test

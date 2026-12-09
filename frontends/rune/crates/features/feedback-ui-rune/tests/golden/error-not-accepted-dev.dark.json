@@ -40,6 +40,9 @@
                     ],
                     "children": [
                       {
+                        "actions": [
+                          "focus"
+                        ],
                         "bounds": [
                           440.0,
                           302.0,
@@ -244,7 +247,7 @@
       "border": null,
       "description": null,
       "fill": "#00000000",
-      "focusable": false,
+      "focusable": true,
       "inert": false,
       "ink": "#f4f4f5ff",
       "key": "error-title",

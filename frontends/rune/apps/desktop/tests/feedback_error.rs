@@ -218,11 +218,12 @@ fn a_reload_the_app_refuses_is_not_a_file_that_opened() {
 }
 
 /// The web script reads the focus on the page's heading when the page shows (`feedback-e2e.mjs`, the alert with the heading focused)
-/// and presses Space on Try again. The shell does not move the focus to the page (`feedback-ui-rune` offers `ERROR_TITLE_KEY` for a
-/// host that does and this one does not), so Try again needs a Tab; with the focus there Space asks again at once. This pins the
-/// gap and fails when the shell takes the focus to the page: then the answer is the heading's, as in the web script.
+/// and presses Space on Try again. The shell takes the focus to the title when the page comes up (`State::focus_error_page`, which asks
+/// `Tx::focus_when_shown` for `ERROR_TITLE_KEY`), the title is focusable and not a Tab stop, so one Tab reaches Try again, and with the
+/// focus there Space asks again at once.
 #[test]
-fn known_gap_the_error_page_does_not_take_the_focus_and_try_again_needs_a_tab_and_then_space() {
+fn the_error_page_takes_the_focus_to_its_title_and_one_tab_reaches_try_again_and_then_space_asks_again()
+ {
     use rune::Key;
     let server = stand(500);
     let mut rt = window(&server.url);
@@ -233,13 +234,15 @@ fn known_gap_the_error_page_does_not_take_the_focus_and_try_again_needs_a_tab_an
             .find(|e| e.focused)
             .and_then(|e| e.key)
     };
-    assert_eq!(on(&rt), None, "nothing on the page has the focus");
+    pump(&mut rt, "the focus on the title", |rt| {
+        on(rt).as_deref() == Some(keys::ERROR_TITLE)
+    });
     rt.key(rune::KeyEvent::from(Key::Tab));
     rt.frame(0.0);
     assert_eq!(
         on(&rt).as_deref(),
         Some(keys::ERROR_AGAIN),
-        "one Tab reaches Try again"
+        "one Tab from the title reaches Try again"
     );
     let asked = server.hits.load(Ordering::SeqCst);
     server.status.store(404, Ordering::SeqCst);
@@ -248,4 +251,34 @@ fn known_gap_the_error_page_does_not_take_the_focus_and_try_again_needs_a_tab_an
     pump(&mut rt, "a new request", |_| {
         server.hits.load(Ordering::SeqCst) > asked
     });
+}
+
+/// The title is the page's first stop only by a request: it is not in the Tab order, so a person who comes to the page with the Tab
+/// key (the focus was elsewhere) meets Try again first and never a heading, and Shift and Tab from Try again does not stop on it.
+#[test]
+fn the_title_is_not_a_tab_stop() {
+    use rune::{Key, KeyEvent, Mods};
+    let server = stand(500);
+    let mut rt = window(&server.url);
+    pump(&mut rt, "the error page", page_shown);
+    let focus = |rt: &Runtime<State>| {
+        rt.elements()
+            .into_iter()
+            .find(|e| e.focused)
+            .and_then(|e| e.key)
+    };
+    rt.key(KeyEvent::from(Key::Tab));
+    rt.frame(0.0);
+    rt.key(KeyEvent::from(Key::Tab));
+    rt.frame(0.0);
+    assert_eq!(focus(&rt).as_deref(), Some(keys::ERROR_AGAIN));
+    rt.key(KeyEvent {
+        key: Key::Tab,
+        mods: Mods {
+            shift: true,
+            ..Mods::default()
+        },
+    });
+    rt.frame(0.0);
+    assert_ne!(focus(&rt).as_deref(), Some(keys::ERROR_TITLE));
 }

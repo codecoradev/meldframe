@@ -5,7 +5,7 @@
 //! Linux with the real app layer: no server (the answers of the server are handed to the app layer as the shell would hand them), no
 //! GPU, no macOS window, no Chromium.
 
-use meldframe_app::{Action, Effect, Frame, Overlay, Tool, Wire};
+use meldframe_app::{Action, Direction, Effect, Frame, Overlay, Tool, Wire};
 use rune::Key;
 use serde_json::{Value, json};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -59,31 +59,63 @@ fn plain_keys_stay_with_a_field_and_the_palette_and_work_from_the_canvas() {
     click(&mut rt, "tool-select");
 }
 
-/// Known gap, a difference from the web page: the web page keeps a plain key for what has the focus in a card (a button or a row of
-/// a card is a region there), so `r` on the Variables toggle chooses nothing and Delete on a row of the Layers panel deletes
-/// nothing. The Rune shell sends a focused button as `KeyFocus::Control`, for which the app layer's rule is that Enter is the
-/// button's and every other key is the editor's, so the letter chooses the tool and Delete removes the node the row selected (a
-/// frame with content would be put to the owner, the test above). The test fails when the shell or the rule changes so that a
-/// control in a card keeps the plain keys; then the row and the test change.
+/// The web page keeps a plain key for what has the focus in a card (its layout marks the four cards `data-owns-keys`): `r` on the
+/// Variables toggle chooses nothing, Delete on a row of the Layers panel deletes nothing and a question mark opens no sheet, while a
+/// combination with Control or Option still goes to the editor. The tool bar is not a card (the web's `layout.test.ts` holds that it
+/// carries no mark), so a plain key typed on a tool button is the editor's. The shell says where the focus is (`KeyFocus::Region` for
+/// a control in one of the four cards, `Control` for any other) and the app layer's rule decides what the key makes.
 #[test]
-fn known_gap_plain_keys_typed_on_a_card_button_or_a_layer_row_reach_the_editor_where_the_web_page_keeps_them_for_the_card()
+fn plain_keys_typed_on_a_card_button_or_a_layer_row_stay_with_the_card_where_a_combination_or_a_tool_button_still_reaches_the_editor()
  {
     let mut rt = live();
     tab_to(&mut rt, "toggle-variables");
     text(&mut rt, "r");
-    assert_eq!(tool(&rt), Tool::Rectangle, "the letter reached the editor");
-    click(&mut rt, "tool-select");
+    assert_eq!(tool(&rt), Tool::Select, "the letter stayed with the card");
+    // Delete, Backspace, an arrow and a question mark on the button of a row of the Layers panel.
     click(&mut rt, "layer-r1");
     assert_eq!(
         focused(&rt).as_deref(),
         Some("pick-r1"),
         "the focus is on the button of the row"
     );
+    let at = node(&rt, "r1").expect("the node");
     press(&mut rt, Key::Delete);
-    assert!(
-        node(&rt, "r1").is_none(),
-        "Delete on a row removed the node it selected"
+    press(&mut rt, Key::Backspace);
+    press(&mut rt, Key::Right);
+    text(&mut rt, "?");
+    assert_eq!(
+        node(&rt, "r1").map(|n| (n.x, n.y)),
+        Some((at.x, at.y)),
+        "Delete, Backspace and an arrow on a row removed and moved nothing"
     );
+    assert_eq!(overlay(&rt), None, "and the question mark opened no sheet");
+    assert!(ops(&rt).is_empty(), "no op went out: {:?}", ops(&rt));
+    // The toggle of the right card, in the card's header.
+    tab_to(&mut rt, "right-toggle");
+    press(&mut rt, Key::Delete);
+    assert!(node(&rt, "r1").is_some(), "Delete on the right toggle");
+    // Control and Z is the editor's wherever the focus is: an arrow nudge of the app layer is undone from a card.
+    act(
+        &mut rt,
+        vec![Action::Nudge {
+            direction: Direction::Right,
+            coarse: true,
+        }],
+    );
+    let moved = node(&rt, "r1").map(|n| n.x);
+    assert_ne!(moved, Some(at.x), "the node moved");
+    tab_to(&mut rt, "right-toggle");
+    undo_key(&mut rt);
+    assert_eq!(
+        node(&rt, "r1").map(|n| n.x),
+        Some(at.x),
+        "a combination with Control reached the editor from a card"
+    );
+    // A tool button is not in a card: the letter is the editor's there, as in the web page.
+    tab_to(&mut rt, "tool-select");
+    text(&mut rt, "r");
+    assert_eq!(tool(&rt), Tool::Rectangle, "a plain key on a tool button");
+    click(&mut rt, "tool-select");
 }
 
 #[test]

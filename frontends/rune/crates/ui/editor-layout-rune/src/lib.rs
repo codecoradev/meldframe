@@ -35,6 +35,7 @@ pub mod measure;
 mod status;
 mod toolbar;
 
+pub use card::{CARD_KEYS, FOLDED_LEFT_CARD, FOLDED_RIGHT_CARD, LAYERS_CARD, RIGHT_CARD};
 pub use controls::Send;
 pub use status::zoom_text;
 
@@ -189,14 +190,14 @@ pub fn editor<S: 'static>(
             vec![file_name(theme, info.file_name, true), layers_toggle(true)],
         );
         open_left(
-            make_card(theme, "layers-card", "Left panel")
+            make_card(theme, LAYERS_CARD, "Left panel")
                 .child(head)
                 .child(body("layers-body", parts.layers)),
             LAYERS_WIDTH,
         )
     } else {
         folded(
-            make_card(theme, "top-left-card", "Left panel"),
+            make_card(theme, FOLDED_LEFT_CARD, "Left panel"),
             true,
             vec![
                 file_name(theme, info.file_name, false),
@@ -217,14 +218,14 @@ pub fn editor<S: 'static>(
             RightTab::Activity => body("activity-body", parts.activity),
         };
         open_right(
-            make_card(theme, "right-card", "Right panel")
+            make_card(theme, RIGHT_CARD, "Right panel")
                 .child(head)
                 .child(panel),
             right_width(tab),
         )
     } else {
         folded(
-            make_card(theme, "top-right-card", "Right panel"),
+            make_card(theme, FOLDED_RIGHT_CARD, "Right panel"),
             false,
             vec![right_toggle(false)],
         )

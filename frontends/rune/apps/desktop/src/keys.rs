@@ -11,7 +11,10 @@
 //! sheet and the palette write the key for the platform (`State::mac`).
 
 use crate::State;
-use meldframe_app::{Action, Event, KeyFocus, KeyInput, Modifiers};
+use editor_layout_rune::CARD_KEYS;
+use meldframe_app::keys::{Makes, decide};
+use meldframe_app::{Action, Event, KeyFocus, KeyInput, Modifiers, Overlay};
+use meldframe_ui_rune::controls::Menu;
 use rune::{Key, KeyEvent, Mods, PhysicalKeyCode, Tx};
 
 /// The name the platform gives a key (`KeyboardEvent.key`), for the keys the app layer can answer; none for the others.
@@ -62,13 +65,29 @@ pub fn input(
     })
 }
 
+/// The menus of the editor: the web page does not send Control or Command and K while one is open (its menu keeps the key), and the
+/// app layer cannot know a menu, whose open state is the component library's. A menu has its key here, and the focus is inside its
+/// surface while it is open. A new menu is added here; `tests/menu_keys.rs` counts the menus the feature crates build and fails for one that is not listed.
+pub const MENUS: [&str; 1] = [properties_ui_rune::WEIGHT_MENU];
+
+/// Whether the focus is in a menu that is open.
+fn menu_open(tx: &Tx) -> bool {
+    MENUS
+        .iter()
+        .any(|key| tx.focus_within(&Menu::surface_key(key)))
+}
+
 /// Where the focus is, for the app layer's rule that what the focus owns is not an editor key: nothing focused is the page, a field
-/// of the shell owns every key, a control or a card of an open overlay owns the plain ones.
-fn focus(state: &State, focused: Option<&str>) -> KeyFocus {
-    match focused {
+/// of the shell owns every key, a control or a card of an open overlay owns the plain ones, and so does a control inside one of the
+/// four cards (the web layout marks them `data-owns-keys`: Delete or a tool letter typed on a button or a row of a card is not the
+/// canvas's). Any other control, the tool bar and the status strip among them, owns Enter only. A combination with Control, Command or
+/// Option is the editor's wherever the focus is, which is the app layer's rule and not decided here.
+fn focus(state: &State, tx: &Tx) -> KeyFocus {
+    match tx.focused() {
         None => KeyFocus::Page,
         Some(key) if state.is_field(key) => KeyFocus::TextField,
         Some(_) if state.app().state().overlay.is_some() => KeyFocus::Region,
+        Some(_) if CARD_KEYS.iter().any(|card| tx.focus_within(card)) => KeyFocus::Region,
         Some(_) => KeyFocus::Control,
     }
 }
@@ -79,18 +98,29 @@ fn focus(state: &State, focused: Option<&str>) -> KeyFocus {
 /// key can make an action that raises another event and moves nothing (an arrow that the file refuses raises `Event::Refused`), and
 /// that key is left to whatever else answers it. `the_window_consumes_a_key_only_when_the_app_layer_marked_it_as_the_editors`
 /// (`tests/keys.rs`, which calls this function) holds that.
+///
+/// The key that opens the palette is not sent while a menu is open, and is consumed all the same, as the web page does (it calls
+/// `preventDefault` and dispatches nothing): the menu keeps the key.
 pub fn on_key(state: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
-    let focus = focus(state, tx.focused());
-    match input(
+    let focus = focus(state, tx);
+    let Some(input) = input(
         event,
         tx.physical_key(),
         tx.key_repeat(),
         state.mac(),
         focus,
-    ) {
-        Some(input) => state.apply_key(input),
-        None => false,
+    ) else {
+        return false;
+    };
+    if opens_palette(&input) && menu_open(tx) {
+        return true;
     }
+    state.apply_key(input)
+}
+
+/// Whether the app layer reads this key as the one that opens or closes the palette (its own table says which key that is).
+fn opens_palette(input: &KeyInput) -> bool {
+    decide(input) == Some(Makes::ToggleOverlay(Overlay::Palette))
 }
 
 impl State {

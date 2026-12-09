@@ -35,7 +35,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { repoRoot, start as startProxy } from './proxy.mjs';
-import { connectionWords, gaveUpWords, refusalWords, ROOTS } from './live-lib.mjs';
+import { connectionWords, EDITOR_REFUSAL, gaveUpWords, refusalWords, ROOTS } from './live-lib.mjs';
 import { relayTo } from './relay.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -303,8 +303,11 @@ try {
         return /did not accept the token|answered 401/.test(text ?? '') ? text : null;
     }, 30_000);
     // The bar has no page to give up to: its status carries the refusal. The editor's load is refused before there is a file, so the
-    // error page says what the server answered (its words do not say the token, and its Try again cannot help: a gap, in the notes).
-    check(root === 'bar' ? /^(Offline|Reconnecting|Connecting).*the server did not accept the token \(401\)$/.test(refused) : /^The server answered 401\.$/.test(refused), 'a wrong token shows the app\'s own refusal', refused);
+    // error page's detail says what the server answered and, in a build with debug assertions (the dev hint of `feedback-ui-rune`
+    // `failure.rs`, `DEV_HINT`), what a developer does about it: "The server answered 401. The dev credential is missing or wrong: run
+    // `just dev` first, then open the app again." The title and text say the app was not accepted, not the token, and its Try again
+    // cannot recover a refused token (a gap, in the notes).
+    check(root === 'bar' ? /^(Offline|Reconnecting|Connecting).*the server did not accept the token \(401\)$/.test(refused) : EDITOR_REFUSAL.test(refused), 'a wrong token shows the app\'s own refusal', refused);
     const wrongPage = await wrong.evaluate(() => document.documentElement.outerHTML + JSON.stringify({ ...localStorage }) + document.cookie);
     // 8. Neither page ever held a token, nor any token the proxies had: the first page and the one with the wrong token are searched.
     const html = await page.evaluate(() => document.documentElement.outerHTML + JSON.stringify({ ...localStorage }) + document.cookie);
