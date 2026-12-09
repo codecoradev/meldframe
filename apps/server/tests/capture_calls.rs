@@ -4,7 +4,7 @@
 #[path = "capture_common/mod.rs"]
 mod common;
 use common::*;
-use meldframe_calls::Decision;
+use meldframe_host::calls::Decision;
 use meldframe_module::RiskTier;
 use serde_json::json;
 

@@ -10,8 +10,8 @@ publish.workspace = true
 kind = "bin"
 
 [dependencies]
-# The state machine behind the routes: `Approval`, its states and the reasons an answer does nothing.
-meldframe-approvals = { path = "../../core/meldframe-approvals" }
+# The approval state machine behind the routes (`meldframe_host::approvals`): `Approval`, its states and the reasons an answer does nothing.
+meldframe-host = { path = "../../core/meldframe-host" }
 # `PersonRef`: the type the seam takes, so that only a person can answer.
 meldframe-principal = { path = "../../core/meldframe-principal" }
 # `Shared`: the per-address and per-principal budgets, the credential rules and the call's slot and time limit, which

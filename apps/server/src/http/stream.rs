@@ -3,10 +3,10 @@
 use super::{SharedServer, failure_of};
 use crate::{StreamError, StreamId, SubmitError, SubscribeError, Subscription};
 use meldframe_host::Principal;
+use meldframe_host::rooms::RegistryError;
 use meldframe_http::live::{LiveSource, Opened, Out};
 use meldframe_http::{Capacity, Failure};
 use meldframe_protocol::ServerMsg;
-use meldframe_rooms::RegistryError;
 
 /// The live streams of the server, for the WebSocket route of the adapter.
 impl LiveSource for SharedServer {

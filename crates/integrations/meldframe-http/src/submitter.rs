@@ -1,7 +1,7 @@
 //! The seam to the admission gate: [`Submitter`], the one way in to a write.
 
 use crate::reply::Failure;
-use meldframe_batch::Guard;
+use meldframe_host::batch::Guard;
 use meldframe_host::{Accepted, Op, Principal};
 
 /// The one way in to a write (the server's `Server::submit_tool`); it blocks, so it runs on `spawn_blocking`.

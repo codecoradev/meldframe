@@ -62,7 +62,7 @@ pub use challenge::{Challenger, Unauthenticated};
 pub use check::{Check, check_of, standard};
 pub use config::Config;
 pub use conn::{CappedListener, real_client, serve, serve_with_shutdown};
-pub use meldframe_batch::Guard;
+pub use meldframe_host::batch::Guard;
 pub use meldframe_ratelimit::{Clock, Rate, RateLimiter};
 pub use names::{client_key, valid_file};
 pub use reply::{Capacity, Failure, Reply};

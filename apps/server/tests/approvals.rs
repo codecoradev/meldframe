@@ -1,8 +1,8 @@
 //! E2.4: a frame delete is Ask. Through the server it opens an approval; the owner decides; the same call sent
 //! again is admitted once, or stays refused with a stable code. Every step is in the call log.
 
-use meldframe_approvals::{AnswerError, ApprovalState, DecideError};
-use meldframe_calls::Decision;
+use meldframe_host::approvals::{AnswerError, ApprovalState, DecideError};
+use meldframe_host::calls::Decision;
 use meldframe_host::{Op, Principal};
 use meldframe_module::{Module, Registrar, RiskTier};
 use meldframe_protocol::Command;
@@ -128,7 +128,7 @@ fn an_agent_has_no_person_ref_to_answer_with_not_even_for_its_own_request() {
     let mut s = server();
     let id = ask(&mut s, "k1");
     // `decide_approval` takes a `PersonRef`, and `as_person` makes one for a person's credential only, whatever the
-    // actor is called (the compile-fail cases are in `meldframe-approvals`).
+    // actor is called (the compile-fail cases are in `meldframe_host::approvals`).
     for who in [agent(), Principal::new("ws_1", "owner:o")] {
         assert!(who.as_person().is_none(), "{}", who.actor);
     }
@@ -238,7 +238,7 @@ fn an_approved_op_that_the_room_then_refuses_is_spent() {
 #[test]
 fn an_actor_cannot_hold_more_open_approvals_than_the_cap() {
     let mut s = server();
-    let many = meldframe_approvals::Approvals::MAX_OPEN_PER_ACTOR;
+    let many = meldframe_host::approvals::Approvals::MAX_OPEN_PER_ACTOR;
     let frames: Vec<Op> = (0..=many)
         .map(|i| frame(&format!("a{i}"), &format!("n{i}")))
         .collect();

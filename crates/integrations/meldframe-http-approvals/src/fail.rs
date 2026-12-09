@@ -5,7 +5,7 @@
 use axum::body::Body;
 use axum::http::{HeaderValue, StatusCode, header};
 use axum::response::{IntoResponse, Response};
-use meldframe_approvals::{AnswerError, ApprovalState, DecideError};
+use meldframe_host::approvals::{AnswerError, ApprovalState, DecideError};
 use serde_json::{Value, json};
 
 /// A refusal.

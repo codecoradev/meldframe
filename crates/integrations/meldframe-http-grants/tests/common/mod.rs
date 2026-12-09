@@ -14,8 +14,8 @@ use meldframe_auth::{
     AuthError, AuthFuture, Authenticator, Credential, Identity, LiveGrants, PublicOrigin,
     RevocationBus, SessionAuthenticator, SessionLimits, SessionRef, WallClock,
 };
-use meldframe_batch::Guard;
 use meldframe_fake_idp::{Client, Clock as FakeClock, FakeIdp, Settings as FakeSettings};
+use meldframe_host::batch::Guard;
 use meldframe_host::{Accepted, Op, Principal};
 use meldframe_http::{Config, Failure, Submitter};
 use meldframe_http_agents::{BearerResolver, Entropy, Protected, TierMode};

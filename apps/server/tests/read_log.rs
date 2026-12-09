@@ -1,6 +1,6 @@
 //! A read whose store fails is logged with the outcome the caller gets (`unavailable`), not `ok`.
 
-use meldframe_calls::{CallEntry, CallLog};
+use meldframe_host::calls::{CallEntry, CallLog};
 use meldframe_host::{MemoryStore, Principal};
 use meldframe_http::mcp::Reader;
 use meldframe_server::{Backing, Server, SharedServer};

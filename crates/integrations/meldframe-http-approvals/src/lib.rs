@@ -1,7 +1,7 @@
 //! The routes where a person answers the approvals of their agents (ADR-0022, slice 17).
 //!
 //! An agent that sends a delete of a frame is asked about first: the call is refused as `approval_required`, and an
-//! approval waits for a person (E2.4, `meldframe-approvals`). Until this crate nobody could answer it. Two routes, for a
+//! approval waits for a person (E2.4, `meldframe_host::approvals`). Until this crate nobody could answer it. Two routes, for a
 //! person with a session cookie and for nobody else:
 //!
 //! - `GET /v1/approvals`: the approvals of the person's workspace that wait, oldest first, at most 100, each

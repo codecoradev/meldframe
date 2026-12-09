@@ -23,7 +23,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::get,
 };
-use meldframe_batch::touches;
+use meldframe_host::touches;
 use meldframe_host::{Principal, REPLAY_PAGE, Refusal, Room, Store, StoreError};
 use meldframe_protocol::{FileSnapshot, SnapshotNode};
 use serde_json::json;

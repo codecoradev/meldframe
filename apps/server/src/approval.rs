@@ -1,14 +1,14 @@
 //! The approval path of the server (E2.4, ADR-0010): a call that the gate says Ask for opens an approval, the owner
 //! decides, and the same call sent again is admitted once.
 //!
-//! The state machine is `meldframe-approvals`; this is how the server uses it: when a call may ask, who may
+//! The state machine is `meldframe_host::approvals`; this is how the server uses it: when a call may ask, who may
 //! answer, and what goes to the call log.
 
 use crate::clock::now;
 use crate::{Server, SharedServer};
-use meldframe_approvals::{AnswerError, Approval, ApprovalGate, ApprovalState};
-use meldframe_calls::CallEntry;
 use meldframe_host::Gate;
+use meldframe_host::approvals::{AnswerError, Approval, ApprovalGate, ApprovalState};
+use meldframe_host::calls::CallEntry;
 use meldframe_http_approvals::Approver;
 use meldframe_principal::PersonRef;
 
@@ -24,7 +24,7 @@ pub(crate) fn tune(gate: &mut ApprovalGate, f: impl FnOnce(Gate) -> Gate) {
 impl Server {
     /// Set how long an approval lives (default [`APPROVAL_TTL_MS`]). Approvals made before are forgotten.
     pub fn with_approval_ttl(mut self, ms: u64) -> Self {
-        self.approvals = meldframe_approvals::Approvals::new(ms);
+        self.approvals = meldframe_host::approvals::Approvals::new(ms);
         self
     }
 

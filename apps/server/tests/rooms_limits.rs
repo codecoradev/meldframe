@@ -1,10 +1,10 @@
 //! The server bounds what one workspace can hold open, validates workspace and file names in one place, and
 //! refuses calls that cannot succeed before it opens a room for them.
 
+use meldframe_host::rooms::RegistryError;
 use meldframe_host::{Op, Principal, Refusal};
 use meldframe_module::{Module, Registrar, RiskTier};
 use meldframe_protocol::Command;
-use meldframe_rooms::RegistryError;
 use meldframe_server::{MAX_BATCH_OPS, Server, SubmitError};
 
 struct Tools;

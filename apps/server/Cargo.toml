@@ -62,9 +62,6 @@ checkpoints = ["mcp", "activity", "dep:checkpoint-store", "meldframe-http/checkp
 
 [dependencies]
 meldframe-http = { path = "../../crates/integrations/meldframe-http" }
-meldframe-batch = { path = "../../crates/core/meldframe-batch" }
-meldframe-approvals = { path = "../../crates/core/meldframe-approvals" }
-meldframe-calls = { path = "../../crates/core/meldframe-calls" }
 meldframe-host = { path = "../../crates/core/meldframe-host" }
 meldframe-module = { path = "../../crates/core/meldframe-module" }
 meldframe-http-agents = { path = "../../crates/integrations/meldframe-http-agents" }
@@ -72,7 +69,6 @@ meldframe-http-agents = { path = "../../crates/integrations/meldframe-http-agent
 meldframe-http-approvals = { path = "../../crates/integrations/meldframe-http-approvals" }
 # `PersonRef`, which `decide_approval` takes: only a person can answer.
 meldframe-principal = { path = "../../crates/core/meldframe-principal" }
-meldframe-rooms = { path = "../../crates/core/meldframe-rooms" }
 example = { path = "../../crates/features/example/example", optional = true }
 capture = { path = "../../crates/features/capture/capture", optional = true }
 meldframe-app-model = { path = "../../crates/core/meldframe-app-model", optional = true }

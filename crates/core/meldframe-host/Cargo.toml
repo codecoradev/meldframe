@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-host"
-description = "Room, store seam and admission gate; jobs come later."
+description = "The host seam of a server: room, store, admission gate, the room registry, approvals, the batch check and the call log."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -12,11 +12,18 @@ kind = "core"
 [dependencies]
 meldframe-check = { path = "../meldframe-check" }
 meldframe-core = { path = "../meldframe-core" }
+# `GrantId::parse`: the one rule of what a grant id looks like, which the stored call log's column repeats.
+meldframe-identity = { path = "../meldframe-identity" }
 meldframe-module = { path = "../meldframe-module" }
 meldframe-principal = { path = "../meldframe-principal" }
 meldframe-protocol = { path = "../meldframe-protocol" }
 meldframe-variables = { path = "../meldframe-variables" }
 serde_json = "1"
+
+[dev-dependencies]
+# `Principal::person` and `Principal::agent` for the tests of who a call was for and who answers an approval.
+meldframe-principal = { path = "../meldframe-principal", features = ["test-support"] }
+trybuild = "1.0.123"
 
 [lints]
 workspace = true

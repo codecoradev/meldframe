@@ -30,11 +30,11 @@ impl SharedServer {
     }
 
     /// The newest `limit` entries of the call log, oldest first.
-    pub fn calls(&self, limit: usize) -> Vec<meldframe_calls::CallEntry> {
+    pub fn calls(&self, limit: usize) -> Vec<meldframe_host::calls::CallEntry> {
         self.lock().calls(limit)
     }
 
-    pub fn pending_approvals(&self, workspace: &str) -> Vec<meldframe_approvals::Approval> {
+    pub fn pending_approvals(&self, workspace: &str) -> Vec<meldframe_host::approvals::Approval> {
         self.lock().pending_approvals(workspace)
     }
 
@@ -44,7 +44,8 @@ impl SharedServer {
         who: PersonRef<'_>,
         id: &str,
         approved: bool,
-    ) -> Result<meldframe_approvals::ApprovalState, meldframe_approvals::AnswerError> {
+    ) -> Result<meldframe_host::approvals::ApprovalState, meldframe_host::approvals::AnswerError>
+    {
         self.lock().decide_approval(who, id, approved)
     }
 

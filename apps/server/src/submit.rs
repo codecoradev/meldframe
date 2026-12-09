@@ -5,8 +5,8 @@ use crate::clock::now;
 use crate::error::SubmitError;
 use crate::limits;
 use crate::tools::{check_tool, known_auto_tool};
+use meldframe_host::rooms::TreeFacts;
 use meldframe_host::{Accepted, Op, Principal, Room, Store, StoredOp};
-use meldframe_rooms::TreeFacts;
 use meldframe_store_pg::{AnyStore, room_key};
 
 impl Server {
@@ -151,7 +151,7 @@ impl Server {
             let op = sent.next().expect("one op per admission");
             let accepted = rooms.accept(key, admission, at)?.accepted;
             if accepted.written {
-                touched.extend(meldframe_batch::touches(&op.command));
+                touched.extend(meldframe_host::touches(&op.command));
                 newest = accepted.seq;
                 let stored = StoredOp {
                     seq: accepted.seq,

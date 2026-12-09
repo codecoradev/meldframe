@@ -36,7 +36,6 @@ serde_urlencoded = "0.7"
 meldframe-fake-idp = { path = "../../core/meldframe-fake-idp" }
 # What `Shared` asks of a submitter (these routes never write a file).
 meldframe-host = { path = "../../core/meldframe-host" }
-meldframe-batch = { path = "../../core/meldframe-batch" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net"] }
 tower = { version = "0.5", features = ["util"] }
 http-body-util = "0.1"

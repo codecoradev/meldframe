@@ -2,10 +2,10 @@
 //!
 //! Everything here runs before a room is opened, so a refused call costs no store read.
 
+use meldframe_host::rooms::RegistryError;
 use meldframe_host::{Op, Refusal};
 use meldframe_module::RiskTier;
 use meldframe_protocol::Command;
-use meldframe_rooms::RegistryError;
 
 /// Open rooms one workspace may hold at once (see `Server::with_workspace_rooms`); the global bound is
 /// `MAX_OPEN_ROOMS`.

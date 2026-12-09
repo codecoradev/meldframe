@@ -4,7 +4,7 @@
 #[path = "rooms_common/mod.rs"]
 mod common;
 
-use meldframe_calls::{CallEntry, CallLog, Decision};
+use meldframe_host::calls::{CallEntry, CallLog, Decision};
 use meldframe_module::RiskTier;
 use meldframe_server::PgCallLog;
 

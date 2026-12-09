@@ -1,9 +1,9 @@
 //! What the transport is told about a failed submit.
 
 use crate::{PERMANENT_STORE_ERROR, SubmitError};
+use meldframe_host::rooms::RegistryError;
 use meldframe_host::{Refusal, RoomError, StoreError};
 use meldframe_http::Failure;
-use meldframe_rooms::RegistryError;
 
 /// What the transport is told about a failed submit: a refusal, a store error that can never succeed (the
 /// text starts with [`PERMANENT_STORE_ERROR`], which only `PgStore` writes), or anything else as unavailable.

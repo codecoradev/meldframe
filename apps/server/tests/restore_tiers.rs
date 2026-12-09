@@ -3,10 +3,10 @@
 
 use meldframe_history::FileState;
 use meldframe_host::Op;
+use meldframe_host::rooms::TreeFacts;
 use meldframe_module::RiskTier;
 use meldframe_protocol::{Command, Node};
 use meldframe_revert::restore_commands;
-use meldframe_rooms::TreeFacts;
 
 fn add(id: &str, kind: &str, parent: Option<&str>) -> Command {
     let node: Node =
