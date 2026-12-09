@@ -105,7 +105,37 @@ pub fn open_live(bar: bool) -> Result<(), JsError> {
         .and_then(|w| w.location().search().ok())
         .unwrap_or_default();
     let (file, actor) = page_args_of(&query).map_err(JsError::new)?;
-    let config = WebConfig::from_window(file, actor).map_err(|e| JsError::new(&e.to_string()))?;
+    open_live_with(file, actor, bar)
+}
+
+/// The live page for a signed-in person: the actor is what `/v1/session` answered (the server
+/// reads it from the credential), and a `?actor=` in the query still wins, for the scripts that
+/// test the transport.
+#[cfg(target_arch = "wasm32")]
+#[wasm_bindgen]
+pub fn open_live_actor(bar: bool, actor: String) -> Result<(), JsError> {
+    let query = web_sys::window()
+        .and_then(|w| w.location().search().ok())
+        .unwrap_or_default();
+    let (file, from_query) = page_args_of(&query).map_err(JsError::new)?;
+    // What the server answered is text like any other that enters the page (U9): it passes the actor rule
+    // before it reaches the app layer.
+    meldframe_text::actor(&actor)
+        .map_err(|_| JsError::new("the server named an actor that is not usable"))?;
+    let actor = if from_query == meldframe_net_web::DEFAULT_ACTOR {
+        actor
+    } else {
+        from_query
+    };
+    open_live_with(file, actor, bar)
+}
+
+#[cfg(target_arch = "wasm32")]
+fn open_live_with(file: String, actor: String, bar: bool) -> Result<(), JsError> {
+    let origin = web_sys::window()
+        .and_then(|w| w.location().origin().ok())
+        .ok_or_else(|| JsError::new("the page has no origin"))?;
+    let config = WebConfig::of(&origin, file, actor).map_err(|e| JsError::new(&e.to_string()))?;
     // A file pasted or dropped on the page goes to the server of the page's own origin.
     crate::intake::install(config.clone());
     START.with(|s| *s.borrow_mut() = Some(State::connect_web(config)));
