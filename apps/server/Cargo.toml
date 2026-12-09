@@ -472,6 +472,12 @@ required-features = ["dev-tokens"]
 name = "boot_oidc"
 required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
 
+# E2.2 with the tiers handled by Meldframe (`MELDFRAME_TIER_SCOPES` off, tokens as Gatehouse issues them): the story of a first
+# connection through the real binary, from no credential to the revoke.
+[[test]]
+name = "boot_oidc_tiers_off"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+
 # Every way a session or a grant ends closes the sockets it opened, through the real binary.
 [[test]]
 name = "boot_sockets"

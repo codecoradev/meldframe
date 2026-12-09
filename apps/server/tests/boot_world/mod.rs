@@ -10,6 +10,9 @@ use serde_json::Value;
 pub const WEB: &str = "meldframe-web";
 pub const SECRET: &str = "test-secret-0123456789abcdef";
 pub const AGENT: &str = "agent_client";
+/// What Gatehouse issues (owner decision of 9 Dec 2026): the four provider scopes and no tier word. The tiers of an agent
+/// are the cap its person sets on the Connected agents screen, not words in the token.
+pub const GATEHOUSE: &[&str] = &["openid", "profile", "email", "offline_access"];
 pub const ALL: &[&str] = &[
     "offline_access",
     "meldframe:read",
@@ -136,9 +139,27 @@ impl Up {
     }
 
     pub fn token(&self) -> String {
-        let sub = "gh_person_1";
+        self.token_of("gh_person_1", ALL)
+    }
+
+    /// The access token the client `AGENT` holds for `sub` with the scope words `scope`.
+    pub fn token_of(&self, sub: &str, scope: &[&str]) -> String {
         self.idp
             .control()
-            .access_token(AGENT, sub, ALL, &self.url("/mcp"))
+            .access_token(AGENT, sub, scope, &self.url("/mcp"))
+    }
+
+    /// An `initialize` call to `/mcp` with the bearer token `token` (none: no credential), as the first request of any MCP
+    /// client: the answer is the one a client reads to learn what to do next.
+    pub async fn initialize(&self, token: Option<&str>) -> Response {
+        let mut req = http()
+            .post(self.url("/mcp"))
+            .header("content-type", "application/json")
+            .header("accept", "application/json, text/event-stream")
+            .body(r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"probe","version":"0"}}}"#);
+        if let Some(token) = token {
+            req = req.bearer_auth(token);
+        }
+        req.send().await.unwrap()
     }
 }
