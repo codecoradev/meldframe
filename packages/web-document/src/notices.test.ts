@@ -127,7 +127,7 @@ describe('the codes of the Variables manage actions', () => {
     expect(noticeFor(refused('outbox_full'))).toMatch(/nothing was changed|not changed/i);
   });
   it('keeps the words of the limits and of the id that the nodes share free of variables, collections and modes', () => {
-    // The core uses these three for nodes, texts, shadows and gradient stops too (meldframe-check error.rs): the toast of the
+    // The core uses these three for nodes, texts, shadows and gradient stops too (meldframe-core check/error.rs): the toast of the
     // editor must not talk about variables. The manage view words them for what it sent (manage.ts).
     for (const code of ['E_TOO_LONG', 'E_TOO_MANY_ENTRIES', 'E_DUPLICATE_ID']) {
       for (const e of [refused(code), rejected(code)]) expect(noticeFor(e), code).not.toMatch(/variable|collection|mode|name/i);

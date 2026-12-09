@@ -4,7 +4,7 @@ use super::layout::{layout_notes, sides, uniform};
 use super::property::MIN_STOPS;
 use crate::variables::panel::selected_node;
 use meldframe_app_model::{BindField, FieldBinding, FillKind, Properties, Sections};
-use meldframe_check::Limits;
+use meldframe_core::check::Limits;
 use meldframe_layout::is_layout_frame;
 use meldframe_protocol::{Bind, GradientKind, Node, NodeKind, Variables};
 use meldframe_render::Fields;

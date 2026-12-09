@@ -1,7 +1,7 @@
 //! Checks of a command against the structure of the file: ids, parents, cycles, depth and sibling anchors.
 
-use crate::validate::{check_node, check_patch, check_pos};
-use crate::{ApplyError, Limits};
+use crate::check::validate::{check_node, check_patch, check_pos};
+use crate::check::{ApplyError, Limits};
 use meldframe_protocol::{Command, Node, NodeKind, Variables};
 use meldframe_variables::{
     VarError, check_node_bindings, check_patch_bindings, check_variable_command,

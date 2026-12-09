@@ -16,7 +16,7 @@ export function clipAction(p: Properties, clip: boolean): Action | null {
 }
 
 /**
- * The weights of a text, as the model takes them: 100 to 900 in steps of 100 (`fontWeight`, `crates/core/meldframe-check`
+ * The weights of a text, as the model takes them: 100 to 900 in steps of 100 (`fontWeight`, `crates/core/meldframe-core/src/check`
  * refuses any other number as E_INVALID_FONT_WEIGHT), named as the CSS weights are. The value is a string, as a select reports it.
  */
 export const FONT_WEIGHTS: { value: string; label: string }[] = [

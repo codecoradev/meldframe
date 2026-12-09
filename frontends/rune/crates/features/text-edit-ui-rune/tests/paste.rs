@@ -1,5 +1,5 @@
 //! What a paste or a drop does in the field, and what the cap is (E8.3.8): text goes into the draft and nothing else does; no
-//! paste sends an action before the commit. The caps are the file's (a node's text is at most 20,000 characters, `meldframe-check`):
+//! paste sends an action before the commit. The caps are the file's (a node's text is at most 20,000 characters, `meldframe-core (check)`):
 //! what happens to a longer text, which the file refuses and which keeps the edit open, is in `refused.rs`.
 
 mod common;

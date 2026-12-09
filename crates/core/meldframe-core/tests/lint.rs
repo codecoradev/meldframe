@@ -5,7 +5,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_check::{default_name_findings, is_default_layer_name};
+use meldframe_core::check::{default_name_findings, is_default_layer_name};
 use meldframe_protocol::Node;
 
 fn node(id: &str, name: &str) -> Node {
@@ -96,7 +96,7 @@ fn a_file_of_semantic_names_has_no_findings() {
 #[test]
 fn the_warnings_of_a_big_file_are_bounded() {
     let nodes: Vec<Node> = (0..500).map(|i| node(&format!("n{i}"), "Frame")).collect();
-    let w = meldframe_check::name_warnings_of_nodes(&nodes);
-    assert_eq!(w.len(), meldframe_check::MAX_NAME_WARNINGS);
+    let w = meldframe_core::check::name_warnings_of_nodes(&nodes);
+    assert_eq!(w.len(), meldframe_core::check::MAX_NAME_WARNINGS);
     assert_eq!(w[0]["nodeId"], "n0", "the first ones, in file order");
 }

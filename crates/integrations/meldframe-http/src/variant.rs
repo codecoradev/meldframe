@@ -1,6 +1,6 @@
 //! The `make_variant` tool: a copy of a frame and its subtree beside it (E5.4).
 //!
-//! The commands come from `meldframe-variant`; the call ends where `apply_commands` does, in one atomic
+//! The commands come from `meldframe-core (variant)`; the call ends where `apply_commands` does, in one atomic
 //! `submit_ops`, so the gate, the limits and the log see it as the batch of `addNode`s it is.
 //!
 //! A retry must find what the first call wrote. The ids of the copy come from the file, the actor, the key and the
@@ -14,7 +14,7 @@
 use crate::adapter::{Body, args, change_tool_listing, error, failed, invalid};
 use crate::mcp::{Extra, ExtraCall, FileView, MAX_BATCH, MAX_KEY, Reader, fnv1a, key_schema};
 use crate::{Failure, Shared, valid_file};
-use meldframe_check::Limits;
+use meldframe_core::check::Limits;
 use meldframe_host::{Op, Principal};
 use meldframe_module::{Module, Registrar, RiskTier};
 use rmcp::model::{CallToolResult, Tool};
@@ -223,7 +223,7 @@ impl Variant {
             .shared
             .blocking(who, move || {
                 let mut n = 0;
-                meldframe_variant::variant_of(
+                meldframe_core::variant::variant_of(
                     &nodes,
                     &vars,
                     &frame,

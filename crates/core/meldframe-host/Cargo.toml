@@ -10,7 +10,6 @@ publish.workspace = true
 kind = "core"
 
 [dependencies]
-meldframe-check = { path = "../meldframe-check" }
 meldframe-core = { path = "../meldframe-core" }
 # `GrantId::parse`: the one rule of what a grant id looks like, which the stored call log's column repeats.
 meldframe-identity = { path = "../meldframe-identity" }

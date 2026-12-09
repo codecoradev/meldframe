@@ -8,7 +8,7 @@ use crate::document::touched::render_set;
 use crate::variables::manage::Target;
 use crate::{action::Action, app::App, effect::Effect, state::Tool};
 use meldframe_app_model::{ManageOp, TextEditOp, TypedText};
-use meldframe_check::ApplyError;
+use meldframe_core::check::ApplyError;
 use meldframe_history::sync::SubmitError;
 use meldframe_protocol::Command;
 

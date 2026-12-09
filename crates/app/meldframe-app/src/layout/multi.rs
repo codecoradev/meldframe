@@ -28,7 +28,7 @@ use super::drop::{
     Drag, Slot, contains, drop_commands, drop_slot, flow_siblings, frame_under_in, index_at, moved,
     out_of_flow, slot_bounds, slot_line,
 };
-use meldframe_check::ApplyError;
+use meldframe_core::check::ApplyError;
 use meldframe_layout::{Rect, is_layout_frame};
 use meldframe_order::fracindex;
 use meldframe_order::sib_cmp;

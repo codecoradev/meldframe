@@ -8,7 +8,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod map_common;
 use html_import::map::Imported;
 use map_common::*;
-use meldframe_check::{Limits, check_node};
+use meldframe_core::check::{Limits, check_node};
 
 fn page(frame: &str, kid: &str) -> Imported {
     run(&format!(

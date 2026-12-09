@@ -2,7 +2,7 @@
 //! frame the new node lands in, and what a click makes. Pure, like `drop`.
 
 use super::handle::MIN_SIZE;
-use meldframe_check::ApplyError;
+use meldframe_core::check::ApplyError;
 use meldframe_layout::Rect;
 use meldframe_protocol::{Node, NodeKind};
 use serde::Serialize;

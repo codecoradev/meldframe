@@ -1767,7 +1767,7 @@ dependencies = [
  "meldframe-app-access",
  "meldframe-app-model",
  "meldframe-camera",
- "meldframe-check",
+ "meldframe-core",
  "meldframe-history",
  "meldframe-layout",
  "meldframe-order",
@@ -1775,7 +1775,6 @@ dependencies = [
  "meldframe-render",
  "meldframe-text",
  "meldframe-variables",
- "meldframe-variant",
  "serde",
  "serde_json",
  "variables-import",
@@ -1797,7 +1796,7 @@ version = "0.0.0"
 dependencies = [
  "meldframe-activity",
  "meldframe-camera",
- "meldframe-check",
+ "meldframe-core",
  "meldframe-history",
  "meldframe-protocol",
  "serde",
@@ -1828,25 +1827,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "meldframe-check"
+name = "meldframe-core"
 version = "0.0.0"
 dependencies = [
  "meldframe-css",
  "meldframe-order",
  "meldframe-protocol",
  "meldframe-variables",
- "serde_json",
-]
-
-[[package]]
-name = "meldframe-core"
-version = "0.0.0"
-dependencies = [
- "meldframe-check",
- "meldframe-order",
- "meldframe-protocol",
- "meldframe-variables",
  "serde",
+ "serde_json",
 ]
 
 [[package]]
@@ -1905,7 +1894,6 @@ dependencies = [
 name = "meldframe-history"
 version = "0.0.0"
 dependencies = [
- "meldframe-check",
  "meldframe-core",
  "meldframe-protocol",
  "meldframe-text",
@@ -2082,15 +2070,6 @@ name = "meldframe-variables"
 version = "0.0.0"
 dependencies = [
  "meldframe-css",
- "meldframe-protocol",
-]
-
-[[package]]
-name = "meldframe-variant"
-version = "0.0.0"
-dependencies = [
- "meldframe-check",
- "meldframe-core",
  "meldframe-protocol",
 ]
 
@@ -4330,7 +4309,7 @@ dependencies = [
 name = "variables-import"
 version = "0.0.0"
 dependencies = [
- "meldframe-check",
+ "meldframe-core",
  "meldframe-css",
  "meldframe-module",
  "meldframe-protocol",

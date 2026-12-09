@@ -5,7 +5,7 @@
 
 use super::values::fill_kind;
 use meldframe_app_model::{Axis, FillKind, Property, Side};
-use meldframe_check::Limits;
+use meldframe_core::check::Limits;
 use meldframe_protocol::{
     Bind, Border, Cell, DEFAULT_FILL, Gradient, GradientKind, GradientStop, LayoutMode, Node,
     NodeKind, NodePatch, Shadow, Track, TrackKind,

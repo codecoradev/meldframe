@@ -95,12 +95,15 @@ tower = { version = "0.5", default-features = false, features = ["util"] }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "signal"] }
 
 # What the tests in `tests/` use beyond the dependencies above: the `json` and `ws` features of axum, the `io-util`,
-# `macros` and `time` of tokio, `tower` (`oneshot`), `http-body-util`, `meldframe-check` and the WebSocket client of the
+# `macros` and `time` of tokio, `tower` (`oneshot`), `http-body-util`, `meldframe-core` and the WebSocket client of the
 # live and HTTP tests, `sqlx` (the Postgres tests check the schema directly), the shared store contract, and what the MCP
 # tests use: the `rmcp` client over HTTP, `reqwest`, the activity rules and the render coverage table, and what the
 # capture tests use: the headless editor of `meldframe-app` and `base64` (the PNG of the fake editor).
 # The checkpoint tests add the checkpoint rules, the store contract and the replay of `meldframe_history::revert`.
 # The gate tests add `meldframe-history` (the file state the restore tiers read).
+# The app session tests (`app_*` and `activity_*`) add the shell that plays the platform for several app instances against
+# the real in-memory server (`meldframe-app-harness`, which depends on this crate: a cycle only through a dev-dependency)
+# and the app vocabulary.
 # Dev-dependencies do not ship and do not count for the layering (decision 44).
 [dev-dependencies]
 axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio", "ws"] }
@@ -109,13 +112,16 @@ tower = { version = "0.5", features = ["util"] }
 tokio-tungstenite = "0.26"
 futures-util = "0.3"
 http-body-util = "0.1"
-meldframe-check = { path = "../../crates/core/meldframe-check" }
+meldframe-core = { path = "../../crates/core/meldframe-core" }
 meldframe-store-contract = { path = "../../crates/core/meldframe-store-contract" }
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres"] }
 meldframe-activity = { path = "../../crates/core/meldframe-activity" }
 activity-store = { path = "../../crates/features/activity/activity-store", features = ["activity", "checkpoints", "contract"] }
 meldframe-render = { path = "../../crates/core/meldframe-render" }
 meldframe-app = { path = "../../crates/app/meldframe-app" }
+meldframe-app-harness = { path = "../../crates/core/meldframe-app-harness" }
+meldframe-app-model = { path = "../../crates/core/meldframe-app-model" }
+serde = "1"
 base64 = "0.22"
 meldframe-principal = { path = "../../crates/core/meldframe-principal", features = ["test-support"] }
 meldframe-history = { path = "../../crates/core/meldframe-history" }

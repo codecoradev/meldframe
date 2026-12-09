@@ -100,7 +100,7 @@ async fn refusals_of_the_gate_keep_their_stable_codes_and_get_a_status() {
 
 #[tokio::test]
 async fn every_refusal_and_failure_maps_to_one_code_and_status() {
-    use meldframe_check::ApplyError;
+    use meldframe_core::check::ApplyError;
     use meldframe_module::Policy;
     let cases: Vec<(Failure, u16, &str)> = vec![
         (

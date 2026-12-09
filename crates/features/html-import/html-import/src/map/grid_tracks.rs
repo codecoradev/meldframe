@@ -12,7 +12,7 @@ use crate::css::Style;
 use crate::css::value::{Unit, has_top_level_comma, length, words};
 use meldframe_protocol::{Track, TrackKind};
 
-/// The most tracks on an axis (`meldframe_check::Limits::max_grid_tracks`).
+/// The most tracks on an axis (`meldframe_core::check::Limits::max_grid_tracks`).
 const MAX_TRACKS: usize = 24;
 const MAX_SHARE: f64 = 100.0;
 const MAX_FIXED: f64 = 100_000.0;

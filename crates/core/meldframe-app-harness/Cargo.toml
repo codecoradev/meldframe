@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-app-harness"
-description = "The shell of the app tests: plays the platform for several app instances against one real in-memory server. Split from meldframe-app-tests so that two test crates share it. Test support only."
+description = "The shell of the app tests: plays the platform for several app instances against one real in-memory server. Used by the app session tests of meldframe-server (`app_*` and `activity_*`). Test support only."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -4,7 +4,7 @@
 use crate::html::{Element, ElementId};
 use meldframe_text::{Profile, sanitize, sanitize_clip};
 
-/// The longest name of a node (`meldframe-check` `Limits::max_name`).
+/// The longest name of a node (`meldframe-core (check)` `Limits::max_name`).
 pub(super) const MAX_NAME: usize = 256;
 
 /// A name made safe to show (rule U9): a later shared helper of `meldframe-text` may replace it. The display profile

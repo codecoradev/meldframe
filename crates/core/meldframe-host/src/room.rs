@@ -1,7 +1,7 @@
 //! The room: one total order per file, and the only write entry, [`Room::accept`].
 
 use crate::{Admission, Appended, NewOp, Refusal, Snapshot, Store, StoreError};
-use meldframe_check::{LoadError, check_file_with};
+use meldframe_core::check::{LoadError, check_file_with};
 use meldframe_core::{Limits, apply_doc, apply_planned_doc, normalize_positions_with, plan_doc};
 use meldframe_module::{Policy, RiskTier};
 use meldframe_protocol::{Command, Doc, Node, NodeKind, Variables};

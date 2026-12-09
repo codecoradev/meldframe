@@ -1,8 +1,8 @@
 //! The paint half of a box's declarations: fill, gradient, image, radius, shadows (`paint`) and the border as
 //! `::after` (`after`), read from the painted box of the render step (contract, sections 4.2 and 4.3).
 
-use crate::decl::{Cx, Style, colour, d, length, safe_colour};
 use crate::names::{css_escape, num, px};
+use crate::prop::{Cx, Style, colour, d, length, safe_colour};
 use crate::report::Report;
 use meldframe_layout::Rect;
 use meldframe_protocol::{Bind, BorderPosition, ImageFit, Node, NodeKind, is_asset_id};

@@ -4,7 +4,7 @@
 
 use super::resize::origin_locked;
 use meldframe_app_model::Handle;
-use meldframe_check::ApplyError;
+use meldframe_core::check::ApplyError;
 use meldframe_layout::Rect;
 use meldframe_protocol::Node;
 use serde::Serialize;

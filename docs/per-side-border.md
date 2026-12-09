@@ -70,7 +70,7 @@ The first is an accent bar on the left, the second a divider, the third a thin b
 
 ### 3.3 Validation limits
 
-- Each side: a finite number from 0 to `max_size` (100,000, `meldframe-check/src/limits.rs`), the limit `border.width` has. The error names the member, as `border.width` does today: `border.widthT`, `border.widthR`, `border.widthB`, `border.widthL` (`check_border` in `crates/core/meldframe-check/src/validate.rs`, two lines each).
+- Each side: a finite number from 0 to `max_size` (100,000, `meldframe-core/src/check/limits.rs`), the limit `border.width` has. The error names the member, as `border.width` does today: `border.widthT`, `border.widthR`, `border.widthB`, `border.widthL` (`check_border` in `crates/core/meldframe-check/src/validate.rs`, two lines each).
 - No limit on the sum of the sides: a box smaller than its borders is already handled by the CSS rule the canvas follows (section 4, rule 5).
 - Border widths are plain numbers; a variable cannot be bound to them (only `fill`, `radius` and `opacity` are bindable, `coverage.rs`), and the colour takes a literal only. Unchanged.
 - No quota changes. A border is one field of a node, not a list.
@@ -147,7 +147,7 @@ The current form (`decl.rs`, `after`; Tailwind in `tw.rs`) writes, on the `::aft
 content:""; position:absolute; pointer-events:none; inset:<0 | -w/2 | -w>; border:<w>px solid <colour>; border-radius:<r + grow>
 ```
 
-and in Tailwind `after:content-['']`, `after:absolute`, `after:pointer-events-none`, `after:inset-[..]`, `after:[border:3px_solid_#ff0000]` and `after:rounded-[9.5px]` (tests in `crates/core/meldframe-export-tests/tests/paint.rs`). For unequal sides:
+and in Tailwind `after:content-['']`, `after:absolute`, `after:pointer-events-none`, `after:inset-[..]`, `after:[border:3px_solid_#ff0000]` and `after:rounded-[9.5px]` (tests in `crates/features/export/export/tests/paint.rs`). For unequal sides:
 
 ```
 content:""; position:absolute; pointer-events:none;
@@ -227,9 +227,9 @@ Between slice 1 and slice 3 a file can hold sides that nothing draws as sides; A
 1. The first failing test is in `crates/core/meldframe-core/tests/decoration_check.rs`, beside `border_width_and_colour_are_validated`: a border `{"width": 0, "widthT": 4}` is accepted, `{"widthT": -1}` and `{"widthL": 100001}` are refused and the message names `border.widthT` and `border.widthL`. It fails today because `Border` has `deny_unknown_fields` and no such member, which is the failure that proves the field is new.
 2. The test that carries the behaviour is in `crates/core/meldframe-render/tests/resolve.rs`, beside `a_border_is_painted_with_its_width_colour_alpha_and_position`: `{"width": 0, "widthL": 6, "color": "#ff0000"}` paints a border with the four widths `(0, 0, 0, 6)`; `{"width": 2, "widthB": 5}` paints `(2, 2, 5, 2)`; `{"width": 0}` and `{"width": 0, "widthT": 0}` paint none; a text paints none.
 3. The compatibility test is in `crates/core/meldframe-protocol/tests/wire_compat.rs`: a border read from `{"width":2}` serialises without any side member, and a border with sides round trips.
-4. The export test is in `crates/core/meldframe-export-tests/tests/paint.rs`: a border with sides is reported unsupported and the `::after` is written as for its `width`.
+4. The export test is in `crates/features/export/export/tests/paint.rs`: a border with sides is reported unsupported and the `::after` is written as for its `width`.
 5. The app-layer test is in `crates/app/meldframe-app/tests/decoration.rs`, beside the `Property::BorderWidth` cases: with `{width: 0, widthL: 4}` on the node, `BorderWidth(3.0)` leaves a border with `width` 3 and no side members.
-6. `meldframe-render/tests/coverage.rs` and `meldframe-export-tests/tests/coverage.rs` need no new row (the table lists `Node` fields; `border` is one), and must still pass; they change only if the owner wants a nested row.
+6. `meldframe-render/tests/coverage.rs` and `crates/features/export/export/tests/coverage.rs` need no new row (the table lists `Node` fields; `border` is one), and must still pass; they change only if the owner wants a nested row.
 
 Nothing in slice 1 reaches the canvas or the panel, and no tool text names the new members yet, so nobody is asked to use a field that is not drawn.
 

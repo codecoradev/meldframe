@@ -5,7 +5,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_check::{ApplyError, Limits, check_command};
+use meldframe_core::check::{ApplyError, Limits, check_command};
 use meldframe_protocol::{Command, Node, NodePatch};
 
 fn node(id: &str, kind: &str, parent: Option<&str>) -> Node {

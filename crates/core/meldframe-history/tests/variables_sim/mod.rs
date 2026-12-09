@@ -4,7 +4,7 @@
 
 pub mod random;
 
-use meldframe_check::Limits;
+use meldframe_core::check::Limits;
 use meldframe_history::sync::{EventOutcome, Replica};
 use meldframe_host::{Gate, MemoryStore, Op, Principal, Refusal, Room, RoomError};
 use meldframe_protocol::{Command, Variables};

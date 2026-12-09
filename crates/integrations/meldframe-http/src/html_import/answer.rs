@@ -37,7 +37,7 @@ fn warnings(i: &Imported, nodes: &[Node]) -> Vec<Value> {
         .iter()
         .filter_map(|c| serde_json::to_value(c).ok())
         .collect();
-    let mut out = meldframe_check::name_warnings_of_commands(&commands);
+    let mut out = meldframe_core::check::name_warnings_of_commands(&commands);
     // The root is judged alone: the frame it goes into is not part of this import.
     let mut alone = nodes.to_vec();
     if let Some(r) = alone.first_mut() {

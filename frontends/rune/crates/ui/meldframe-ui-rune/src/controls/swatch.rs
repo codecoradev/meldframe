@@ -3,7 +3,7 @@
 use crate::bound::{self, HAIRLINE, radius, space};
 use rune::{Color, El, el};
 
-/// The colour a file's text for one comes to: the core takes `#` and 3, 4, 6 or 8 hex digits (`meldframe-check`), and the token parser
+/// The colour a file's text for one comes to: the core takes `#` and 3, 4, 6 or 8 hex digits (`meldframe-core (check)`), and the token parser
 /// takes 3, 6 and 8, so the four-digit form (`#rgba`) is written out as eight digits first. None for a text that is not a colour.
 pub fn drawable(colour: &str) -> Option<Color> {
     let text = colour.trim();

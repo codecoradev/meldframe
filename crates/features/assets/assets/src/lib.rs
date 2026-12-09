@@ -4,7 +4,7 @@
 //!   sends). SVG and anything else is refused with `asset_type_refused`: SVG can carry script and external
 //!   references, so it is not served back to a browser.
 //! - An asset is named by the lowercase hex SHA-256 of its bytes ([`asset_id`]), the form `image.assetId` already
-//!   takes (`meldframe-check`). The same bytes are the same asset; storing them again writes nothing unless the stored file no longer
+//!   takes (`meldframe-core (check)`). The same bytes are the same asset; storing them again writes nothing unless the stored file no longer
 //!   matches (then it is written anew).
 //! - Assets belong to one workspace (E2.3): the store keys them by workspace and id, and a workspace never reads
 //!   another one's asset, even with its id (`asset_not_found`).

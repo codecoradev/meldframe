@@ -231,7 +231,7 @@ fn the_shown_name_cap_is_the_longest_name_the_file_takes() {
     // MAX_LABEL is a copy of `max_name` of the limits of a file: if the limit moves, a name the file holds would be cut.
     assert_eq!(
         meldframe_text::MAX_LABEL,
-        meldframe_check::Limits::default().max_name
+        meldframe_core::check::Limits::default().max_name
     );
 }
 

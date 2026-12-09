@@ -154,7 +154,7 @@ async fn file_names_the_server_should_not_see_are_invalid() {
 /// the load code in the log text and not in the body.
 #[tokio::test]
 async fn a_file_that_fails_the_load_check_is_unavailable_with_its_code_in_the_log() {
-    use meldframe_check::LoadError;
+    use meldframe_core::check::LoadError;
     use meldframe_host::RoomError;
     use meldframe_host::rooms::RegistryError;
     use meldframe_server::{SubmitError, failure_of};

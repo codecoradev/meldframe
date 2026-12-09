@@ -1,4 +1,4 @@
-# Error codes of `meldframe-check`
+# Error codes of `meldframe-core` (module `check`)
 
 Every `ApplyError` has a stable machine code, returned by `ApplyError::code()`. A `LoadError` (a stored file refused when it is loaded) has a code too: it reuses the code of the `ApplyError` it wraps, and adds the two codes at the end of the table. A code is a
 SCREAMING_SNAKE string that starts with `E_`. Once released, a code never changes meaning and is never
@@ -7,7 +7,7 @@ code, not on the message.
 
 A refused command leaves the file unchanged, so an agent can always correct the command and send it again.
 
-A test in `crates/core/meldframe-check/tests/error_codes.rs` reads this table and fails if a variant (of either type) has no
+A test in `crates/core/meldframe-core/tests/error_codes.rs` reads this table and fails if a variant (of either type) has no
 row, a row has no variant, or two variants share a code. Add the row in the same change that adds the
 variant.
 
@@ -278,7 +278,7 @@ The `assets` feature crate (E2.5, ADR-0015) fails with these codes. `POST /v1/as
 
 ## Variant codes
 
-A variant of a frame (`meldframe-variant`, E5.4) fails with these codes before any command is sent: the copy is applied to a copy of the file first, so it is refused whole or applied whole. The app layer reports them as `Event::Refused` with its own codes (`not_found`, `not_a_frame`; a copy that does not fit is `limit`, or `invalid` when its place would be past the coordinate limit; a copy of more nodes than the queue of pending ops holds, 10,000, is `outbox_full` and never fits).
+A variant of a frame (`meldframe-core` module `variant`, E5.4) fails with these codes before any command is sent: the copy is applied to a copy of the file first, so it is refused whole or applied whole. The app layer reports them as `Event::Refused` with its own codes (`not_found`, `not_a_frame`; a copy that does not fit is `limit`, or `invalid` when its place would be past the coordinate limit; a copy of more nodes than the queue of pending ops holds, 10,000, is `outbox_full` and never fits).
 
 | Code | Meaning and typical cause | What to do next |
 | --- | --- | --- |

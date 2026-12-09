@@ -1,10 +1,10 @@
 //! E5.4: a variant of a frame is a copy of the frame and its whole subtree, with new ids, placed beside the original
 //! under the same parent. The commands apply in order on the file as it is, and the original is untouched.
 
-use meldframe_check::Limits;
 use meldframe_core::apply_command;
+use meldframe_core::check::Limits;
+use meldframe_core::variant::{GAP, VariantError, variant_of};
 use meldframe_protocol::{Command, Node, Variables};
-use meldframe_variant::{GAP, VariantError, variant_of};
 use serde_json::json;
 
 fn node(v: serde_json::Value) -> Node {

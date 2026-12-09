@@ -1,5 +1,5 @@
 //! The connection state machine: connecting, live, dropped, backoff, reconnect, resync and heartbeats.
-//! Frames are scripted; the real server comes in `meldframe-app-tests`.
+//! Frames are scripted; the real server comes in the `app_*` tests of this crate.
 
 use meldframe_app::{Action, App, Connection, Effect, Event, Frame};
 use meldframe_protocol::{Command, Node, NodePatch};

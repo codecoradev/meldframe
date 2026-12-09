@@ -1,5 +1,5 @@
 //! The model of a grid frame: the tracks of its columns and rows, and the cell of a child (`docs/grid-layout.md`
-//! section 4). Plain data; the limits and the structural rules are checked in `meldframe-check`.
+//! section 4). Plain data; the limits and the structural rules are checked in `meldframe-core (check)`.
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;

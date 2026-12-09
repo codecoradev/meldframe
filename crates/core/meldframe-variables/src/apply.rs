@@ -17,7 +17,7 @@ pub fn is_variable_command(cmd: &Command) -> bool {
     )
 }
 
-/// Apply a variable command that `meldframe-check` accepted. A node command does nothing here.
+/// Apply a variable command that `meldframe-core (check)` accepted. A node command does nothing here.
 pub fn apply(vars: &mut Variables, cmd: &Command) {
     match cmd {
         Command::AddCollection { collection } => vars.collections.push(collection.clone()),

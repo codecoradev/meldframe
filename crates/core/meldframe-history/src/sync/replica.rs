@@ -17,7 +17,7 @@ use crate::FileState;
 use crate::sync::correction::Touched;
 use crate::sync::footprint::{Pairs, footprint, premise};
 use crate::sync::types::{EventOutcome, OpKind, Outgoing, ReplicaError, SubmitError};
-use meldframe_check::LoadError;
+use meldframe_core::check::LoadError;
 use meldframe_core::{Limits, apply_doc};
 use meldframe_protocol::{Command, Doc, MAX_OP_DEPS, Node, Variables};
 use std::collections::{HashMap, HashSet, VecDeque};

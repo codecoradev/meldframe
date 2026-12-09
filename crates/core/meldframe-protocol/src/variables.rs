@@ -1,6 +1,6 @@
 //! Variables: collections with modes, typed variables, aliases and the binding of a node field (ADR-0004,
 //! ADR-0017). Everything here is data; the rules live in `meldframe-variables` (resolve, alias chains) and
-//! `meldframe-check` (validation).
+//! `meldframe-core (check)` (validation).
 
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;

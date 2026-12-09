@@ -1,5 +1,5 @@
 //! The codes of `VarError`: one per variant, none shared, the same as `VAR_ERROR_CODES`, and every one has a row
-//! in `docs/error-codes.md` (`meldframe-check` tests that the docs table has no other row).
+//! in `docs/error-codes.md` (`meldframe-core (check)` tests that the docs table has no other row).
 
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;

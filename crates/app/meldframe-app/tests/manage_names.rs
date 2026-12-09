@@ -15,7 +15,7 @@ use common::*;
 fn the_limits_are_the_cores() {
     let a = open();
     let l = a.state().manage.limits;
-    let core = meldframe_check::Limits::default();
+    let core = meldframe_core::check::Limits::default();
     assert_eq!(
         (l.name_max, l.collections, l.modes, l.variables),
         (

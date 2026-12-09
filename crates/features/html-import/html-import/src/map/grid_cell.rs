@@ -12,7 +12,7 @@ use crate::css::Style;
 use crate::css::value::words;
 use meldframe_protocol::Cell;
 
-/// The largest line or span the model holds (`meldframe_check::Limits`).
+/// The largest line or span the model holds (`meldframe_core::check::Limits`).
 const MAX_LINE: u64 = 256;
 
 #[derive(Clone, Copy)]

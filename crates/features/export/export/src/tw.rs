@@ -1,7 +1,9 @@
-//! A declaration as a Tailwind v4 utility. Where the contract names a utility it is used; every other declaration is
-//! an arbitrary property (`[prop:value]`), which is exact (contract, section 4: arbitrary values everywhere).
+//! A declaration as a Tailwind v4 utility.
+//!
+//! Where the contract names a utility it is used; every other declaration is an arbitrary property (`[prop:value]`),
+//! which is exact (contract, section 4: arbitrary values everywhere).
 
-use crate::decl::Decl;
+use crate::prop::Decl;
 
 /// An arbitrary value: a space is `_`, a literal underscore is `\_`.
 fn arb(v: &str) -> String {

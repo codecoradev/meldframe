@@ -24,7 +24,7 @@ pub mod value;
 /// The colour reader lives in `meldframe-css` (shared with the HTML importer); its path here stays what it was.
 pub use meldframe_css::color;
 
-use meldframe_check::Limits;
+use meldframe_core::check::Limits;
 use meldframe_module::{Module, Registrar};
 use meldframe_protocol::Command;
 
