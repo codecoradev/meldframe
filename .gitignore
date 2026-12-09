@@ -17,4 +17,4 @@ apps/web/.wasm/
 
 # The deployment settings of docker-compose.deploy.yml, and its secrets.
 docker/deploy.env
-secrets/
+/secrets/
