@@ -4,6 +4,8 @@ Status, 28 Nov 2026. Refs #316, finding 6 of `docs/audits/2026-11-25-rust-modula
 
 Note, 9 Dec 2026 (#836): `meldframe-rooms`, `meldframe-approvals`, `meldframe-batch` and `meldframe-calls`, which this note names, are modules of `meldframe-host` now (`meldframe_host::rooms` and the others), and the tests of those four crates are tests of `meldframe-host`. Read the names below as they were when the stack ran.
 
+Note, 9 Dec 2026 (#837): `meldframe-activity-tests` and `meldframe-checkpoint-tests` moved whole into `activity-store` (`crates/features/activity/activity-store/tests`) once `checkpoint-store` and `activity-store` were one crate and `meldframe-checkpoints` a module of `meldframe-activity`; the split by file proposed below was not needed. The test crate of the activity group is the feature crate with a dev-dependency on itself for its `contract` cases.
+
 ## Why
 
 45 crates hold only tests (about 67,400 lines, each with at most two lines of source): `-tests`, `-props` and `-scenarios`. They were made because the crate under test stood at its ceiling, and several manifests say so. ADR-0011 rejected "move tests out of the count", and these crates do exactly that. With the ceiling at 50,000 lines (decision 42, standard v1.3) the reason is gone. `cargo xtask mm-check` rule MM6 already fails a new one and lists each existing one in `[allow_test_crate]` of `xtask/monolith.toml`; an entry only goes down, so each move removes its entry.

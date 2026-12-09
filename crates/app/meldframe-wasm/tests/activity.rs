@@ -1,5 +1,5 @@
 //! The Activity panel across the JSON boundary (E5.1, ADR-0021, slice 10): the actions, frames, effects and state the
-//! web client sends and reads, through the plain-Rust `Bridge`. The rules are tested in `meldframe-activity-tests` and
+//! web client sends and reads, through the plain-Rust `Bridge`. The rules are tested in `activity-store` (its `tests/`) and
 //! at the app seam; this file checks that the boundary carries them as the generated TypeScript types say.
 
 use meldframe_wasm::Bridge;
