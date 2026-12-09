@@ -1,28 +1,28 @@
-//! The loop task of the machine (wasm): one cycle per wake or timer, for as long as the half is
-//! not dropped or replaced, and the awaits of a cycle (the load, the ops in order, the route
-//! requests). The state it reads and writes is the parent module's, on the one thread the browser
-//! gives the app.
+//! The loop task of the machine (wasm only): one cycle per wake or timer, for as long as the half is not dropped or replaced. A cycle
+//! is the link's: begin, the socket commands, each request it hands out, settle, the socket commands, and a sleep that a wake cuts
+//! short.
 
-use super::{Cycle, MACHINE, with};
+use super::{MACHINE, do_socket_cmds, with};
 use crate::fetch;
-use meldframe_net_core::{NoAnswer, op_body, ops_path, snapshot_path};
-use std::sync::atomic::Ordering;
 
 /// The loop: one cycle per wake or timer, for as long as the half is not dropped or replaced.
 pub(super) async fn run(gen_id: u64) {
-    loop {
-        let prepared = with(gen_id, |m| (m.prepare(), m.stopped));
-        // `None`: the half is gone (the slot is another's or empty), the loop ends without it.
-        let Some((cycle, stopped)) = prepared else {
-            break;
-        };
-        // A dropped half asks for nothing more: `settle` closes its socket and ends the loop.
-        if !stopped {
-            perform(gen_id, cycle).await;
+    // `None` of `with`: the half is gone (the slot is another's or empty), the loop ends without it.
+    while let Some(began) = with(gen_id, |m| m.link.begin_cycle()) {
+        do_socket_cmds(gen_id);
+        // The app asked to sign in: the browser leaves for the provider, so nothing else is worth doing this cycle.
+        if with(gen_id, |m| m.link.take_sign_in()) == Some(true) {
+            crate::signin::leave();
         }
-        // `None` of `settle` (the half is dropped) and `None` of `with` (the slot is gone) both
-        // end the loop.
-        let Some(Some(sleep)) = with(gen_id, |m| m.settle()) else {
+        // A dropped half asks for nothing more: `settle` closes its socket and ends the loop.
+        if began && !requests(gen_id).await {
+            break;
+        }
+        // `None` of `settle` (the half is dropped) and `None` of `with` (the slot is gone) both end the loop; a dropped half still
+        // has its socket to close.
+        let settled = with(gen_id, |m| m.link.settle());
+        do_socket_cmds(gen_id);
+        let Some(Some(sleep)) = settled else {
             break;
         };
         if sleep > 0 {
@@ -43,54 +43,26 @@ pub(super) async fn run(gen_id: u64) {
     });
 }
 
-/// Carry out the awaits of a cycle: the load, then the ops one after the other, then the route
-/// requests (the native half runs the routes on threads of their own; here they wait their turn,
-/// and the next cycle picks up whatever arrived meanwhile).
-async fn perform(gen_id: u64, cycle: Cycle) {
-    if cycle.load {
-        let config = with(gen_id, |m| m.config.clone());
-        if let Some(config) = config {
-            let answer = fetch::call(
-                &config,
-                meldframe_net_core::Method::Get,
-                &snapshot_path(&config.file),
-                None,
-            )
-            .await;
-            let _ = with(gen_id, |m| m.loaded_answer(answer));
-        }
-    }
-    for job in cycle.jobs {
-        // The connection was lost while an earlier op of this cycle was sent: the app sends
-        // everything again, and the rest of this cycle is not sent.
-        let state = with(gen_id, |m| {
-            (m.epoch.load(Ordering::SeqCst), m.config.clone())
-        });
-        let Some((now_epoch, config)) = state else {
-            return;
+/// Make the requests the link hands out, one at a time (the load, the ops in order, the route requests, the poll), and give each
+/// answer back. `false` when the half is gone.
+async fn requests(gen_id: u64) -> bool {
+    loop {
+        let next = with(gen_id, |m| (m.link.next_fetch(), m.config.clone()));
+        let Some((fetch, config)) = next else {
+            return false;
         };
-        if now_epoch != job.epoch {
-            break;
-        }
+        let Some(request) = fetch else {
+            return true;
+        };
         let answer = fetch::call(
             &config,
-            meldframe_net_core::Method::Post,
-            &ops_path(&config.file),
-            Some(&op_body(&job.op)),
+            request.method,
+            &request.path,
+            request.body.as_deref(),
         )
         .await;
-        let stop = with(gen_id, |m| m.op_answer(job.epoch, job.op, answer));
-        if stop.unwrap_or(true) {
-            break;
+        if with(gen_id, |m| m.link.fetched(answer)).is_none() {
+            return false;
         }
-    }
-    for call in cycle.calls {
-        let config = with(gen_id, |m| m.config.clone());
-        let Some(config) = config else { return };
-        let answer = fetch::call(&config, call.method, &call.path, call.body.as_deref()).await;
-        let _ = with(gen_id, |m| match answer {
-            Ok((status, text)) => m.action((call.answer)(status, text)),
-            Err(NoAnswer) => m.action(call.failure),
-        });
     }
 }

@@ -110,6 +110,12 @@ web-rune-live-e2e:
     cargo build -p meldframe-server --features dev
     node frontends/rune/apps/web-rune/scripts/live-e2e.mjs
 
+# The polling fallback of the Rune web app (E8.4.2): every socket refused, the page polls the changes route and takes the socket back; takes about two and a half minutes (same needs as web-rune-live-e2e)
+web-rune-poll-e2e:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    cargo build -p meldframe-server --features dev
+    node frontends/rune/apps/web-rune/scripts/poll-e2e.mjs
+
 # Paste and drop of files on the live Rune page against the real server (E8.4.2): the upload, the fill, the limit of 10 MiB and what the page claims (same needs as web-rune-live-smoke)
 web-rune-intake-e2e:
     @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh

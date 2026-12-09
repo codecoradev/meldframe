@@ -20,9 +20,13 @@
 //! page, and the crate builds for every target: outside `wasm32` it opens nothing and reads
 //! nothing, so the shell and its tests stay one code.
 //!
-//! Not in this slice: the download, paste, drop and clipboard of E8.4.2's second box, the polling
-//! fallback for locked proxies, and TLS of any kind (an `https://` origin is refused: this half
-//! speaks to a development server on one machine, as the native one does).
+//! The decisions of the half are [`meldframe_net_core::link::Link`]'s, a machine with no platform in it that a native test drives
+//! with a fake clock and a fake transport; the browser driver (`machine`, wasm only) only holds the sockets, `fetch` and the timer.
+//! That includes the polling fallback for a network that refuses the socket (`meldframe_net_core::link` has the rule and its
+//! cost): [`WebConfig::fallback`].
+//!
+//! Not in this slice: TLS of any kind (an `https://` origin is refused: this half speaks to a development server on one machine,
+//! as the native one does).
 
 mod clock;
 mod config;
@@ -44,6 +48,7 @@ pub use config::{ConfigError, DEFAULT_ACTOR, DEFAULT_FILE, WebConfig};
 pub use driver::WebNet;
 #[cfg(target_arch = "wasm32")]
 pub use fetch::upload;
+pub use meldframe_net_core::link::Fallback;
 pub use meldframe_net_core::{Loaded, Method, NoAnswer, Output, Problem};
 #[cfg(target_arch = "wasm32")]
 pub use timer::now_ms;

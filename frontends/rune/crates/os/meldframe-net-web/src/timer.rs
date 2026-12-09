@@ -2,7 +2,7 @@
 //! monotonic clock (`performance.now`) the machine's own timers run on, and the one [`Sleeper`] the loop sleeps on (a wake ends the sleep at once, so an op the shell sends
 //! mid-tick never waits out the tick). The native half has `recv_timeout` for the same job.
 
-use crate::clock::{Moment, whole_ms};
+use crate::clock::whole_ms;
 use std::cell::RefCell;
 use std::rc::Rc;
 use wasm_bindgen::JsCast;
@@ -32,27 +32,17 @@ fn monotonic_ms() -> u64 {
     now.map_or_else(now_ms, whole_ms)
 }
 
-/// `Moment` (see `clock.rs`) read against the browser's clock: the rest of the machine says "in
-/// 5 s", "how long to wait" and "is it due" and does not handle `now` itself.
-impl Moment {
-    /// Now.
-    pub fn now() -> Moment {
-        Moment::at(monotonic_ms())
+/// The clocks of the link: `performance.now()` for its timers and `Date.now()` for the stamps of the app layer.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct BrowserClock;
+
+impl meldframe_net_core::link::Clock for BrowserClock {
+    fn mono_ms(&self) -> u64 {
+        monotonic_ms()
     }
 
-    /// `now + ms`.
-    pub fn after_ms(ms: u64) -> Moment {
-        Moment::after(monotonic_ms(), ms)
-    }
-
-    /// How far it is from now (`0` when it is due or past).
-    pub fn ms_until(self) -> u64 {
-        self.until(monotonic_ms())
-    }
-
-    /// Whether it is due (now or past).
-    pub fn is_due(self) -> bool {
-        self.due_at(monotonic_ms())
+    fn wall_ms(&self) -> u64 {
+        now_ms()
     }
 }
 

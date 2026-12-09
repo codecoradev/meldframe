@@ -14,24 +14,14 @@ use wasm_bindgen::{JsCast, closure::Closure};
 #[cfg(target_arch = "wasm32")]
 use web_sys::{ErrorEvent, MessageEvent, WebSocket};
 
-/// What a socket tells its owner.
-#[derive(Debug)]
-pub enum Event {
-    /// A text frame.
-    Text(String),
-    /// The server closed it, or the handshake was refused (the browser hides which), or it failed
-    /// after it was open.
-    Closed,
-    /// No connection was made, or a frame arrived that is not text (a protocol break).
-    Failed,
-}
+/// What a socket tells its owner: the link's own words (`Text`, `Closed`, `Failed`, and `Refused` for a browser that would not
+/// make the socket).
+pub use meldframe_net_core::link::SocketEvent as Event;
 
 /// An open (or opening) socket. Dropping it closes the connection: the handlers are released first,
 /// so the close of our own making reports nothing, then the browser closes the socket.
 #[derive(Debug)]
 pub struct Socket {
-    /// Which socket of the owner this is: what a late event of an old one is told apart by.
-    pub id: u64,
     #[cfg(target_arch = "wasm32")]
     inner: SocketParts,
 }
@@ -53,19 +43,18 @@ struct SocketParts {
 
 impl Socket {
     /// Open the live socket of `file` from `after` on (`config` turns them into the same-origin
-    /// URL); its events reach `tell` tagged with `id`. `None` when the browser refused to open it
+    /// URL); its events reach `tell`, which knows which socket it is for. `None` when the browser refused to open it
     /// (a URL it does not take); the caller says [`Event::Failed`] to the driver, as the native
     /// half does for a connection that never came to be.
     pub fn open(
         config: &crate::config::WebConfig,
         after: u64,
-        id: u64,
         tell: std::sync::Arc<dyn Fn(Event) + Send + Sync>,
     ) -> Option<Socket> {
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = (config, after, tell);
-            Some(Socket { id })
+            Some(Socket {})
         }
         #[cfg(target_arch = "wasm32")]
         {
@@ -97,7 +86,6 @@ impl Socket {
             };
             ws.set_onerror(Some(on_error.as_ref().unchecked_ref()));
             Some(Socket {
-                id,
                 inner: SocketParts {
                     ws,
                     on_message,

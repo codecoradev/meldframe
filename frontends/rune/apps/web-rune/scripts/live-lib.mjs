@@ -151,11 +151,11 @@ export async function startStack({ dir, here, actor = 'user:dev', workspace = 'w
  * The opener of pages for one run: `open(name, options)` is a page on `?live=1` for the file `name` on `root`, with what it got wrong
  * (`problems`), what it asked of the server (`calls`), the keys of the ops it posted, its live sockets (all through Playwright, which
  * can close them or refuse the next ones: set `page.outage`), a count of the timers it sets, and the time of its first request for
- * the file and of its first frame. Each page has a browser of its own: a browser draws frames for the front page only, and a page that
+ * the file and of its first frame. `outage` starts the page with every socket refused, `query` appends to the page's address (`&poll=off`). Each page has a browser of its own: a browser draws frames for the front page only, and a page that
  * draws none handles no change from its socket.
  */
 export function opener({ chromium, pageUrl, root, browsers, actor = 'user:dev' }) {
-    return async function open(name, { failFirstLoad = false, failWebSocket = false, actor: as = actor, loadStatus } = {}) {
+    return async function open(name, { failFirstLoad = false, failWebSocket = false, actor: as = actor, loadStatus, outage = false, query = '' } = {}) {
         const browser = await chromium.launch();
         browsers.push(browser);
         const page = await browser.newPage({ viewport: VIEWPORT });
@@ -193,7 +193,9 @@ export function opener({ chromium, pageUrl, root, browsers, actor = 'user:dev' }
         page.sockets = [];
         page.socketUrls = [];
         page.socketAt = []; // when each attempt was made, for the one at the same index of socketUrls
-        page.outage = false;
+        page.outage = outage; // every socket the page makes is closed at once (a network that refuses the upgrade), until it is set to false
+        page.requests = []; // every request under /v1, as `METHOD path?query`
+        page.on('request', (r) => r.url().includes('/v1/') && page.requests.push(`${r.method()} ${r.url().replace(/^https?:\/\/[^/]+/, '')}`));
         if (!failWebSocket) {
             await page.routeWebSocket(/\/v1\/live\//, (ws) => {
                 page.socketUrls.push(ws.url());
@@ -214,7 +216,7 @@ export function opener({ chromium, pageUrl, root, browsers, actor = 'user:dev' }
             if (page.firstLoad === undefined && r.method() === 'GET' && r.url().endsWith(`/v1/files/${name}`)) page.firstLoad = Date.now();
         });
         page.startedAt = Date.now();
-        await page.goto(`${pageUrl}/?${ROOTS[root].query}live=1&file=${name}&actor=${as}`);
+        await page.goto(`${pageUrl}/?${ROOTS[root].query}live=1&file=${name}&actor=${as}${query}`);
         await page.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
         page.drawnAt = Date.now();
         return page;

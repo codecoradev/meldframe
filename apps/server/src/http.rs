@@ -1,6 +1,7 @@
 //! The server behind the HTTP adapter: [`SharedServer`] is the one `Submitter`, so REST and WebSocket reach a room only
 //! through `Server::submit_tool` (the gate).
 
+mod changes;
 mod failure;
 /// The reads of the state route of a checkpoint (ADR-0023).
 #[cfg(feature = "checkpoints")]
