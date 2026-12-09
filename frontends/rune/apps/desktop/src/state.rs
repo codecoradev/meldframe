@@ -100,6 +100,9 @@ pub struct State {
     /// The menu of the chrome that is open (the File menu, the New frame menu or the zoom menu), if any: menus stay with the component
     /// library, so the app layer does not know them.
     pub(crate) menu: Option<MenuId>,
+    /// Whether the error page has been asked for the focus since it came up (`State::focus_error_page`); false while it is not shown, so
+    /// it is asked again each time it comes back.
+    pub(crate) error_focused: bool,
 }
 
 impl State {
@@ -145,6 +148,7 @@ impl State {
             loaded: false,
             theme: Theme::Dark,
             menu: None,
+            error_focused: false,
         }
     }
 

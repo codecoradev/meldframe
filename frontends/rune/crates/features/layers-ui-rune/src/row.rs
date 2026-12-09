@@ -52,6 +52,7 @@ fn disclosure<S: 'static>(theme: Theme, r: &LayerRow, send: &Send<S>) -> El {
         .size(size::CONTROL_SM, size::CONTROL_MD)
         .center()
         .focusable(true)
+        .press_on_return()
         .focus_ring(
             stroke::FOCUS,
             stroke::FOCUS_OFFSET,
@@ -93,6 +94,8 @@ pub(crate) fn tree_row<S: 'static>(theme: Theme, r: &LayerRow, own: &str, send: 
         .description(words)
         .focus_selected(r.selected)
         .focusable(true)
+        // Return presses the row as Space does (the web page's row is a button), and Tab stops are unchanged.
+        .press_on_return()
         // The ring of the kit's controls (`bound::kit`: `focus_width`, `focus_offset`, `border_focus`) from the same three tokens: a row
         // is not a kit control, so it sets the ring itself.
         .focus_ring(

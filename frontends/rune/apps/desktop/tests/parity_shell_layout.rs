@@ -6,6 +6,7 @@
 //! and `overlays.rs` and `keys.rs` of this crate walk the keys; what is new here is the real window. The web page's differences are
 //! the known-gap test at the end; the menus, the Shortcuts button and the theme are `parity_chrome.rs`. Headless on Linux with the real app layer: no macOS window, no GPU, no screen reader.
 
+use meldframe_app::{Action, Overlay, OverlayOp};
 use meldframe_desktop::editor::Root;
 use meldframe_desktop::headless;
 use rune::{ElementInfo, Key, KeyEvent, Mods, PhysicalKeyCode};
@@ -278,35 +279,39 @@ fn option_1_and_option_2_fold_the_cards_into_the_two_52_point_cards_and_open_the
 }
 
 #[test]
-fn known_gap_the_focus_does_not_follow_a_toggle_when_its_card_folds_it_goes_to_the_next_control() {
+fn the_focus_follows_a_toggle_when_its_card_folds_and_again_when_it_opens() {
     // layout-e2e asks that the focus stay on the toggle of the card that folded (its folded form carries the same toggle) and again
-    // when the card opens. In the Rune window a fold by Return on the toggle leaves the focus on the next control in the Tab order,
-    // the right card's toggle after the Layers card's and the first tool after the right card's, so a person who folds a card
-    // with the keyboard has to Tab back to open it. A defect of the shell or of the toolkit's handing of the focus to a rebuilt
-    // element, not looked into here (no product code is changed by this row). This test fails when the focus stays: then it
-    // becomes the positive test the web script asks, and the row changes.
+    // when the card opens. Rune keeps a focus by the path of an element and the folded form is another element at another place, so
+    // the toggle asks for the focus again once the change is on screen (`editor-layout-rune`, `controls::toggle`), with the ring
+    // when the keyboard had it showing.
     let mut rt = open(SIZES[0]);
-    for (toggle, folded, open_card, next) in [
-        (
-            "layers-toggle",
-            "top-left-card",
-            "layers-card",
-            "right-toggle",
-        ),
-        (
-            "right-toggle",
-            "top-right-card",
-            "right-card",
-            "tool-select",
-        ),
+    for (toggle, folded, open_card) in [
+        ("layers-toggle", "top-left-card", "layers-card"),
+        ("right-toggle", "top-right-card", "right-card"),
     ] {
         tab_to_key(&mut rt, toggle);
         press(&mut rt, Key::Enter);
         assert!(element(&rt, folded).is_some(), "{toggle}: the card folded");
         assert_eq!(
             focused(&rt).as_deref(),
-            Some(next),
-            "{toggle}: the focus is on the next control and not on the folded card's toggle"
+            Some(toggle),
+            "{toggle}: the focus stayed on the toggle of the folded card"
+        );
+        press(&mut rt, Key::Enter);
+        assert!(
+            element(&rt, open_card).is_some(),
+            "{toggle}: Return opens the card again"
+        );
+        assert_eq!(
+            focused(&rt).as_deref(),
+            Some(toggle),
+            "{toggle}: and the focus is on the toggle of the open card"
+        );
+        // The key that follows is the toggle's again: Space folds it once more, with no Tab between.
+        press(&mut rt, Key::Text(" ".into()));
+        assert!(
+            element(&rt, folded).is_some(),
+            "{toggle}: Space folds it again from where the focus stayed"
         );
         click(&mut rt, toggle);
         assert!(
@@ -317,9 +322,20 @@ fn known_gap_the_focus_does_not_follow_a_toggle_when_its_card_folds_it_goes_to_t
 }
 
 #[test]
-fn the_question_mark_opens_the_sheet_which_keeps_the_focus_and_escape_gives_it_back() {
+fn the_question_mark_opens_the_sheet_from_the_page_and_not_from_a_card_which_keeps_the_plain_keys()
+{
     let mut rt = open(SIZES[0]);
+    // The web page keeps a plain key for what has the focus in a card (`data-owns-keys`): a question mark typed on a toggle is the
+    // card's and opens nothing.
     tab_to_key(&mut rt, "layers-toggle");
+    question_mark(&mut rt);
+    assert!(
+        element(&rt, "sheet").is_none(),
+        "a question mark on a card's button opened the sheet"
+    );
+    // From the page, with nothing focused, it opens the sheet.
+    let mut rt = open(SIZES[0]);
+    assert_eq!(focused(&rt), None);
     question_mark(&mut rt);
     assert!(element(&rt, "sheet").is_some(), "the sheet is open");
     let inside = |rt: &Rt| {
@@ -336,6 +352,24 @@ fn the_question_mark_opens_the_sheet_which_keeps_the_focus_and_escape_gives_it_b
         assert!(inside(&rt), "Tab stayed in the sheet");
     }
     assert!(element(&rt, "sheet").is_some());
+    press(&mut rt, Key::Escape);
+    assert!(gone(&rt, "sheet"), "Escape closed it");
+}
+
+#[test]
+fn a_sheet_opened_with_the_focus_on_a_toggle_gives_the_focus_back_to_it() {
+    let mut rt = open(SIZES[0]);
+    tab_to_key(&mut rt, "layers-toggle");
+    // Opened as an entry of the palette is, by the app layer's overlay action, with the focus where it was.
+    act(
+        &mut rt,
+        vec![Action::Overlay {
+            op: OverlayOp::Open {
+                overlay: Overlay::Help,
+            },
+        }],
+    );
+    assert!(element(&rt, "sheet").is_some(), "the sheet is open");
     press(&mut rt, Key::Escape);
     assert!(gone(&rt, "sheet"), "Escape closed it");
     assert_eq!(

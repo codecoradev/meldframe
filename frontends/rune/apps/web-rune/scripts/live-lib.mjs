@@ -32,12 +32,19 @@ export function connectionWords(tree, root) {
 
 /**
  * The words that say why the server did not take the page: on the bar, the status (`Offline, the server did not accept the token
- * (401)`); on the editor the load is refused before there is a file, so it is the error page's detail ("The server answered 401.").
+ * (401)`); on the editor the load is refused before there is a file, so it is the error page's detail ("The server answered 401." and, in
+ * a build with debug assertions, the developer's hint: see `EDITOR_REFUSAL`).
  */
 export function refusalWords(tree, root) {
     if (root === 'bar') return connectionWords(tree, root);
     return tree.elements.find((e) => e.key === 'detail-text')?.text ?? '';
 }
+
+/**
+ * What the editor's error page says for a load the server answered 401 (`feedback-ui-rune` `failure.rs`: `load_page` and `DEV_HINT`): the
+ * status, then the hint for a developer in a build with debug assertions, which the build of a release leaves out.
+ */
+export const EDITOR_REFUSAL = /^The server answered 401\.( The dev credential is missing or wrong: run `just dev` first, then open the app again\.)?$/;
 
 /**
  * Whether a page has given up waiting for a first load that no answer came to, and how it says so: the bar's status turns to Offline

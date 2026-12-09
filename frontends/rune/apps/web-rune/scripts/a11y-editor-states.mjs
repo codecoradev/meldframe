@@ -23,7 +23,7 @@ const serving = (answer) => async (page) => {
 const STATE = /^console error: Failed to load resource.* \(\S*\/v1\/[^)]*\)$|^console error: WebSocket connection to '\S*\/v1\/\S*' failed|^HTTP (404|500): \S*\/v1\/|^request failed: \S*\/v1\//;
 export const unexpected = (problems) => problems.filter((p) => !STATE.test(p));
 
-export async function statesSection({ open, check, gap }) {
+export async function statesSection({ open, check }) {
     console.log('state: ?live=1, a file the server does not know (the load is answered 404, the socket is refused)');
     const answer = { status: 404 };
     const e = await open('?live=1', serving(answer));
@@ -79,12 +79,11 @@ export async function statesSection({ open, check, gap }) {
     check(named(fax, 'main', '') !== undefined && fax.some((n) => n.role === 'heading' && n.props.level === 1) && named(fax, 'button', 'Try again') !== undefined, "Chromium's tree has the main, the heading at level 1 and the button Try again");
     check(liveRegions(fax).some((r) => r.role === 'alert' && r.live === 'assertive'), 'the alert is an assertive live region');
     check(unnamed(fax).length === 0, 'every control has a name in Chromium\'s tree');
-    // The gap: the page that replaces the editor does not take the focus. Tab is needed to reach the button, and a screen reader
-    // user hears the alert only if the live region announces content that was there when the page drew.
-    const focus0 = await u.focus();
-    gap(focus0.name === null && focus0.active === 'CANVAS', 'the error page does not take the focus: nothing is focused when it appears, and Try again is reached with Tab', JSON.stringify(focus0));
+    // The page that replaces the editor takes the focus to its title (the shell asks once each time the page shows), so the alert's
+    // words are read where the focus is and Try again is one Tab away. The title is not a Tab stop of its own.
+    check(await u.until(async () => (await u.stop()) === 'heading "The server could not open the file"'), 'the error page takes the focus to its title', JSON.stringify(await u.focus()));
     await p.keyboard.press('Tab');
-    check(await u.until(async () => (await u.stop()) === 'button "Try again"'), 'Tab reaches Try again, the only stop', String(await u.stop()));
+    check(await u.until(async () => (await u.stop()) === 'button "Try again"'), 'one Tab from the title reaches Try again, the only stop', String(await u.stop()));
     const again = by('error-again').rect;
     const ringed = await u.until(async () => ringKind(await u.ringSides(await p.screenshot(), again)) === 'full', 8000);
     check(ringed, 'the focus ring is drawn around Try again in the pixels', `${JSON.stringify(again)} sides ${JSON.stringify(await u.ringSides(await p.screenshot(), again))}`);

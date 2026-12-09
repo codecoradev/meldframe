@@ -2,7 +2,7 @@
 // that a load got no answer. The rest of the library (the server, the proxy, the pages) is run by the live scripts themselves.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { connectionWords, gaveUpWords, ownProblems, refusalWords, ROOTS } from './live-lib.mjs';
+import { connectionWords, EDITOR_REFUSAL, gaveUpWords, ownProblems, refusalWords, ROOTS } from './live-lib.mjs';
 
 const tree = (...elements) => ({ elements });
 const editorTree = (words) => tree({ key: 'editor' }, { key: 'connection', role: 'region' }, { key: 'x', parent: 1, role: 'text', text: words });
@@ -18,6 +18,16 @@ test('a refusal is the bar\'s status, or the editor\'s error page detail', () =>
     assert.equal(refusalWords(tree({ key: 'status', text: 'Offline, the server did not accept the token (401)' }), 'bar'), 'Offline, the server did not accept the token (401)');
     assert.equal(refusalWords(tree({ key: 'detail-text', text: 'The server answered 401.' }), 'editor'), 'The server answered 401.');
     assert.equal(refusalWords(editorTree('Connected'), 'editor'), '');
+});
+
+test('the editor\'s wrong-token words are the status with or without the developer\'s hint, and nothing else', () => {
+    const hint = ' The dev credential is missing or wrong: run `just dev` first, then open the app again.';
+    assert.ok(EDITOR_REFUSAL.test('The server answered 401.'));
+    assert.ok(EDITOR_REFUSAL.test(`The server answered 401.${hint}`));
+    assert.equal(refusalWords(tree({ key: 'detail-text', text: `The server answered 401.${hint}` }), 'editor'), `The server answered 401.${hint}`);
+    assert.ok(!EDITOR_REFUSAL.test('The server answered 500.'));
+    assert.ok(!EDITOR_REFUSAL.test(`The server answered 401. Something else.${hint}`));
+    assert.ok(!EDITOR_REFUSAL.test(`${hint.trim()}`));
 });
 
 test('a page has given up on a load that got no answer when the bar says offline or the editor draws the error page', () => {

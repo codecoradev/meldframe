@@ -406,38 +406,36 @@ fn control_and_k_in_a_field_of_the_properties_panel_opens_the_palette_and_the_bl
     );
 }
 
-/// Known difference, pinned and not changed here: over an open menu the web page does nothing (the menu stays and no second overlay
-/// opens, which `palette-e2e.mjs` asks). In the editor root the weight menu of a text is the kit's popup, which the app layer does not
-/// know, so Control and K opens the palette over it: the first Escape closes the palette and the focus goes to the first row of the
-/// menu that is still open, and the second closes the menu and the focus goes back to its button. The test fails when the window
-/// stops opening the palette over a menu, and then this row of `docs/rune-parity.md` changes.
+/// Over an open menu the web page does nothing: the menu stays and no second overlay opens (`palette-e2e.mjs`; the page does not send
+/// Control and K while a menu is open, and still calls `preventDefault`). The weight menu of a text is the kit's popup, which the app
+/// layer does not know (a menu's open state is the component library's), so the shell asks where the focus is and does not send the
+/// key while the focus is in a menu (`keys::menu_open`); the key is consumed all the same.
 #[test]
-fn known_gap_control_and_k_over_the_open_weight_menu_opens_the_palette_over_it() {
+fn control_and_k_over_the_open_weight_menu_does_nothing_and_the_menu_stays_as_it_was() {
     let mut rt = window(&["t1"]);
     click(&mut rt, "prop-fontWeight");
     assert!(element(&rt, "weight-700").is_some(), "the menu is open");
-    open(&mut rt);
-    assert!(
-        element(&rt, "weight-700").is_some(),
-        "the menu is still there under the palette"
-    );
-    assert_eq!(focused(&rt).as_deref(), Some("input"));
-    press(&mut rt, Key::Escape);
-    assert_eq!(overlay(&rt), None);
+    let on = focused(&rt);
+    assert!(on.is_some(), "a row of the menu has the focus");
+    ctrl_k(&mut rt);
+    for _ in 0..30 {
+        rt.frame(1.0 / 60.0);
+    }
+    assert_eq!(overlay(&rt), None, "the palette did not open over the menu");
     assert!(element(&rt, "weight-700").is_some(), "the menu stayed open");
-    assert_eq!(
-        focused(&rt).as_deref(),
-        Some("weight-100"),
-        "the focus is on the menu's first row"
-    );
+    assert_eq!(focused(&rt), on, "and its row keeps the focus");
+    // The menu still works: an arrow moves its highlight, Escape closes it and gives the focus back to its button.
     press(&mut rt, Key::Escape);
     assert!(
         element(&rt, "weight-700").is_none(),
-        "the second Escape closes the menu"
+        "Escape closes the menu"
     );
     assert_eq!(
         focused(&rt).as_deref(),
         Some("prop-fontWeight"),
         "and gives the focus back to its button"
     );
+    // With the menu shut the key opens the palette again: nothing was left in a state that refuses it.
+    open(&mut rt);
+    assert_eq!(overlay(&rt), Some(Overlay::Palette));
 }

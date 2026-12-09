@@ -27,6 +27,11 @@ pub(crate) fn page<S: 'static>(theme: Theme, view: &ErrorPage, send: &Send<S>) -
                 .key(keys::ERROR_TITLE)
                 .role("heading")
                 .level(1)
+                // The page takes the focus here when it shows (a heading with tabindex -1 in the web copy): focusable by a request and
+                // not a Tab stop, so a Tab from it reaches Try again, and no ring is drawn around a heading.
+                .focusable(true)
+                .tab_index(-1)
+                .no_focus_ring()
                 .font(semibold(font_size::HEADING))
                 .color(c(Colour::TextStrong)),
         )

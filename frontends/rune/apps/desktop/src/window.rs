@@ -99,6 +99,7 @@ pub(crate) fn spec_with(
             let drained = state.drain_web();
             state.follow_layers(tx);
             state.focus_dialogs(tx);
+            state.focus_error_page(tx);
             state.poll_toast(t, tx) || drained
         }),
         ..spec
@@ -110,6 +111,7 @@ pub(crate) fn spec_with(
             let drained = state.drain();
             state.follow_layers(tx);
             state.focus_dialogs(tx);
+            state.focus_error_page(tx);
             state.poll_toast(t, tx) || drained
         }),
         ..spec
