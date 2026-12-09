@@ -11,7 +11,6 @@ dependencies = [
  "meldframe-history",
  "meldframe-mcp-defs",
  "meldframe-protocol",
- "meldframe-revert",
  "meldframe-text",
  "serde_json",
  "wasm-bindgen-test",
@@ -1077,8 +1076,8 @@ dependencies = [
 name = "meldframe-activity"
 version = "0.0.0"
 dependencies = [
+ "meldframe-history",
  "meldframe-protocol",
- "meldframe-revert",
  "meldframe-text",
 ]
 
@@ -1115,8 +1114,6 @@ dependencies = [
  "meldframe-order",
  "meldframe-protocol",
  "meldframe-render",
- "meldframe-revert",
- "meldframe-sync",
  "meldframe-text",
  "meldframe-variables",
  "meldframe-variant",
@@ -1156,8 +1153,8 @@ dependencies = [
  "meldframe-activity",
  "meldframe-camera",
  "meldframe-check",
+ "meldframe-history",
  "meldframe-protocol",
- "meldframe-revert",
  "serde",
  "serde_json",
  "ts-rs",
@@ -1282,7 +1279,8 @@ dependencies = [
  "meldframe-core",
  "meldframe-order",
  "meldframe-protocol",
- "meldframe-undo",
+ "meldframe-text",
+ "meldframe-variables",
  "serde_json",
  "wasm-bindgen-test",
 ]
@@ -1322,6 +1320,7 @@ dependencies = [
  "meldframe-auth",
  "meldframe-check",
  "meldframe-core",
+ "meldframe-history",
  "meldframe-host",
  "meldframe-layout",
  "meldframe-mcp-defs",
@@ -1329,7 +1328,6 @@ dependencies = [
  "meldframe-protocol",
  "meldframe-ratelimit",
  "meldframe-render",
- "meldframe-revert",
  "meldframe-stream",
  "meldframe-text",
  "meldframe-variant",
@@ -1579,18 +1577,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "meldframe-revert"
-version = "0.0.0"
-dependencies = [
- "meldframe-history",
- "meldframe-order",
- "meldframe-protocol",
- "meldframe-text",
- "serde_json",
- "wasm-bindgen-test",
-]
-
-[[package]]
 name = "meldframe-server"
 version = "0.0.0"
 dependencies = [
@@ -1625,7 +1611,6 @@ dependencies = [
  "meldframe-principal",
  "meldframe-protocol",
  "meldframe-render",
- "meldframe-revert",
  "meldframe-store-contract",
  "meldframe-store-pg",
  "meldframe-stream",
@@ -1671,29 +1656,15 @@ name = "meldframe-stream"
 version = "0.0.0"
 
 [[package]]
-name = "meldframe-sync"
-version = "0.0.0"
-dependencies = [
- "meldframe-check",
- "meldframe-core",
- "meldframe-history",
- "meldframe-order",
- "meldframe-protocol",
- "meldframe-variables",
- "serde_json",
- "wasm-bindgen-test",
-]
-
-[[package]]
 name = "meldframe-sync-props"
 version = "0.0.0"
 dependencies = [
  "meldframe-core",
+ "meldframe-history",
  "meldframe-host",
  "meldframe-module",
  "meldframe-order",
  "meldframe-protocol",
- "meldframe-sync",
  "serde_json",
  "wasm-bindgen-test",
 ]
@@ -1708,13 +1679,6 @@ dependencies = [
 [[package]]
 name = "meldframe-ui"
 version = "0.0.0"
-
-[[package]]
-name = "meldframe-undo"
-version = "0.0.0"
-dependencies = [
- "meldframe-protocol",
-]
 
 [[package]]
 name = "meldframe-variables"
@@ -1741,9 +1705,9 @@ name = "meldframe-variables-props"
 version = "0.0.0"
 dependencies = [
  "meldframe-check",
+ "meldframe-history",
  "meldframe-host",
  "meldframe-protocol",
- "meldframe-sync",
  "meldframe-variables",
  "serde_json",
  "wasm-bindgen-test",
@@ -1759,8 +1723,6 @@ dependencies = [
  "meldframe-host",
  "meldframe-module",
  "meldframe-protocol",
- "meldframe-revert",
- "meldframe-sync",
  "meldframe-variables",
  "serde_json",
  "wasm-bindgen-test",
@@ -1777,7 +1739,6 @@ dependencies = [
  "meldframe-host",
  "meldframe-protocol",
  "meldframe-render",
- "meldframe-sync",
  "meldframe-variables",
  "serde_json",
  "wasm-bindgen-test",

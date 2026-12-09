@@ -6,7 +6,7 @@
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
 use meldframe_activity::checkpoints::{RunWatch, is_agent, seq_before_first};
-use meldframe_revert::{RUN_GAP_MS, starts_run};
+use meldframe_history::revert::{RUN_GAP_MS, starts_run};
 
 const GAP: u64 = 300_000;
 const T0: u64 = 1_700_000_000_000;

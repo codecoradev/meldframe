@@ -3,8 +3,8 @@
 
 use meldframe_activity::{Activity, RawHeader, Review};
 use meldframe_history::FileState;
+use meldframe_history::revert::LoggedOp;
 use meldframe_protocol::{Command, Node, NodePatch};
-use meldframe_revert::LoggedOp;
 
 pub const ME: &str = "person:ana";
 

@@ -7,8 +7,8 @@ use crate::app::App;
 use crate::effect::Effect;
 use crate::event::Event;
 use crate::variables::modes::{self, EditRefusal};
+use meldframe_history::sync::SubmitError;
 use meldframe_protocol::Command;
-use meldframe_sync::SubmitError;
 use meldframe_variables::ModeChoice;
 
 impl App {

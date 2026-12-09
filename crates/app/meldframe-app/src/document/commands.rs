@@ -3,8 +3,8 @@
 
 use meldframe_app_model::{CreateKind, FramePreset, History, OutOp};
 use meldframe_check::{ApplyError, Limits, check_command_with};
+use meldframe_history::sync::{Outgoing, Replica, SubmitError};
 use meldframe_protocol::{Command, Node, NodePatch, Variables};
-use meldframe_sync::{Outgoing, Replica, SubmitError};
 use meldframe_variant::{VariantError, variant_of};
 use serde_json::json;
 

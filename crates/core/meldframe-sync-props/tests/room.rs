@@ -16,10 +16,10 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 #[path = "sim/random.rs"]
 mod random;
 
+use meldframe_history::sync::{OpKind, Outgoing, Replica, ReplicaError};
 use meldframe_host::{Gate, MemoryStore, Op, Principal, Room, Store};
 use meldframe_module::{Policy, default_policy};
 use meldframe_protocol::{Command, Node};
-use meldframe_sync::{OpKind, Outgoing, Replica, ReplicaError};
 use random::{Rng, initial, rand_edit};
 use std::collections::{BTreeMap, HashSet, VecDeque};
 

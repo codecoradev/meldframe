@@ -4,7 +4,7 @@
 //! A batch is still the written ops of one actor whose keys are `{prefix}:{n}` (ADR-0016). Its header is a row kept
 //! beside the log, never an op: it holds only what the log cannot tell (its number, its note, how many commands it
 //! had, who reviewed it). The store that keeps headers is `activity-store`; this crate is what the server, the store
-//! and the app layer all agree on, so it depends on `meldframe-protocol` and `meldframe-revert` only (the reducer
+//! and the app layer all agree on, so it depends on `meldframe-protocol` and `meldframe-history` only (the reducer
 //! of lanes, [`Activity`], reads commands and the revert rules) and does no I/O.
 //!
 //! The note is the agent's plain text on a batch. [`Note::parse`] is the server's check (a bad note refuses the whole

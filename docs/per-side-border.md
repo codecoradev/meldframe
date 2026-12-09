@@ -66,7 +66,7 @@ The first is an accent bar on the left, the second a divider, the third a thin b
 - **`SCHEMA_VERSION` stays 1.** `version.rs` says additive optional fields do not bump it, and ADR-0013 says the same.
 - **Old builds reading a new file.** `Border` and `Node` have `deny_unknown_fields`, so a Rust build from before the change refuses a file that holds `widthL`. ADR-0013 says an old front end "only loses what it never drew"; for the Rust side that is not what the code does, and I did not check the TypeScript side. It is the same for every additive member so far, so it is a rule of the project, not something this proposal adds; it is stated here so that the first release with sides says so.
 - **Generated types.** `Border.ts` in `packages/protocol/src/generated` gains four optional members (`tools/check-protocol.sh` regenerates and checks them).
-- **Undo.** `border` is already in `patch_fields!` (`crates/core/meldframe-undo/src/patch_fields.rs`) and the whole `Border` is the unit, so an undo restores the sides without a change there.
+- **Undo.** `border` is already in `patch_fields!` (`crates/core/meldframe-history/src/undo/patch_fields.rs`) and the whole `Border` is the unit, so an undo restores the sides without a change there.
 
 ### 3.3 Validation limits
 

@@ -10,8 +10,8 @@ mod common;
 
 use common::{add, appearance, bg, cmd};
 use meldframe_history::FileState;
+use meldframe_history::revert::{Batch, LoggedOp, SkipReason, Skipped, revert_batch};
 use meldframe_protocol::Command;
-use meldframe_revert::{Batch, LoggedOp, SkipReason, Skipped, revert_batch};
 use serde_json::json;
 
 #[test]

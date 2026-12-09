@@ -9,8 +9,8 @@ use crate::variables::manage::Target;
 use crate::{action::Action, app::App, effect::Effect, state::Tool};
 use meldframe_app_model::{ManageOp, TextEditOp, TypedText};
 use meldframe_check::ApplyError;
+use meldframe_history::sync::SubmitError;
 use meldframe_protocol::Command;
-use meldframe_sync::SubmitError;
 
 /// Refuse an action with a stable code; nothing changed.
 pub(crate) fn refuse(events: &mut Vec<crate::Event>, code: &str) -> Result<(), SubmitError> {

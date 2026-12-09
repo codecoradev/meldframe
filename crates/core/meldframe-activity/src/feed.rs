@@ -2,7 +2,7 @@
 //! leaves rules (c) and (d) to the app layer; this is where they are written, with no I/O and no clock.
 
 use crate::{Activity, FETCH_LIMIT, Fetch, InEffect, MAX_ROWS, RawHeader, in_effect};
-use meldframe_revert::ConfirmedLog;
+use meldframe_history::revert::ConfirmedLog;
 
 /// Rule (d) asks for at most this many pages after the first: 5 pages of 100, the row cap.
 const HEAL_PAGES: u8 = 4;

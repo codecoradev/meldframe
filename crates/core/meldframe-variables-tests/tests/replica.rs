@@ -9,8 +9,8 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod common;
 
 use common::{add, appearance, bg, bind_fill, cmd, set_bg};
+use meldframe_history::sync::{EventOutcome, Replica};
 use meldframe_protocol::{Bind, Value};
-use meldframe_sync::{EventOutcome, Replica};
 use serde_json::json;
 
 fn dark(r: &Replica) -> Bind<Value> {

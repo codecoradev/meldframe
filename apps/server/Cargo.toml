@@ -99,7 +99,7 @@ tokio = { version = "1", features = ["rt-multi-thread", "net", "signal"] }
 # live and HTTP tests, `sqlx` (the Postgres tests check the schema directly), the shared store contract, and what the MCP
 # tests use: the `rmcp` client over HTTP, `reqwest`, the activity rules and the render coverage table, and what the
 # capture tests use: the headless editor of `meldframe-app` and `base64` (the PNG of the fake editor).
-# The checkpoint tests add the checkpoint rules, the store contract and the replay of `meldframe-revert`.
+# The checkpoint tests add the checkpoint rules, the store contract and the replay of `meldframe_history::revert`.
 # The gate tests add `meldframe-history` (the file state the restore tiers read).
 # Dev-dependencies do not ship and do not count for the layering (decision 44).
 [dev-dependencies]
@@ -117,7 +117,6 @@ activity-store = { path = "../../crates/features/activity/activity-store", featu
 meldframe-render = { path = "../../crates/core/meldframe-render" }
 meldframe-app = { path = "../../crates/app/meldframe-app" }
 base64 = "0.22"
-meldframe-revert = { path = "../../crates/core/meldframe-revert" }
 meldframe-principal = { path = "../../crates/core/meldframe-principal", features = ["test-support"] }
 meldframe-history = { path = "../../crates/core/meldframe-history" }
 # The bearer resolver's seam test (ADR-0022, slice 15c): the stand-in for the identity provider (a tool crate, so only a

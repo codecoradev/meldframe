@@ -10,7 +10,7 @@ mod common;
 
 use common::*;
 use meldframe_activity::{Feed, Page, Status};
-use meldframe_revert::ConfirmedLog;
+use meldframe_history::revert::ConfirmedLog;
 
 #[test]
 fn unreviewed_count_is_unknown_until_the_first_list_has_loaded() {

@@ -11,8 +11,8 @@ use crate::event::Event;
 use crate::export_dialog::variables_dialog;
 use crate::variables::import_dialog::plan;
 use meldframe_app_model::{Connection, ImportStatus, VariablesImportResult};
+use meldframe_history::sync::SubmitError;
 use meldframe_protocol::Command;
-use meldframe_sync::SubmitError;
 use meldframe_text::{MAX_FILE_NAME, label};
 
 impl App {

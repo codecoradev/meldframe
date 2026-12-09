@@ -1,12 +1,14 @@
-//! Undo and redo of the local actor. The steps and the stacks are in `meldframe-undo` (`History`);
-//! here the commands of a step run against the tree, and the step for the opposite stack is worked out
-//! again from the tree as it is then, so undo followed by redo leaves the tree as it was.
+//! Undo and redo of the local actor against the tree.
+//!
+//! The steps and the stacks are in `crate::undo` (`History`); here the commands of a step run against the
+//! tree, and the step for the opposite stack is worked out again from the tree as it is then, so undo
+//! followed by redo leaves the tree as it was.
 
 use crate::file_state::FileState;
 use crate::inverse::some_pos;
+use crate::undo::{Entry, Rec, compact};
 use meldframe_core::{ApplyError, rebalance_positions};
 use meldframe_protocol::Command;
-use meldframe_undo::{Entry, Rec, compact};
 
 impl FileState {
     pub fn can_undo(&self) -> bool {
@@ -176,7 +178,7 @@ impl FileState {
     }
 
     /// An op of the step was refused or dropped: put the history back (see
-    /// `meldframe_undo::History::put_back_run` for the rules). `direct` is true when the server refused
+    /// `crate::undo::History::put_back_run` for the rules). `direct` is true when the server refused
     /// an op of this step itself, not a cascade or a rebase. Call it for the newest step first when
     /// several fall together.
     pub fn put_back_run(&mut self, id: u64, direct: bool) {

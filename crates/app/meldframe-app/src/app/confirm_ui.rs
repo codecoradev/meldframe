@@ -9,7 +9,7 @@ use crate::app::document::refuse;
 use crate::effect::Effect;
 use crate::event::Event;
 use meldframe_app_model::{Action, ActivityOp, BatchRef, Confirm, RightTab};
-use meldframe_sync::SubmitError;
+use meldframe_history::sync::SubmitError;
 
 impl App {
     /// An op that changes the view only: the tab, a question about a checkpoint, closing a question.

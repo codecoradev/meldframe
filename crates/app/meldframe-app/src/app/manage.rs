@@ -9,8 +9,8 @@ use crate::event::Event;
 use crate::variables::manage::{self, Target};
 use crate::variables::modes::check_group;
 use meldframe_app_model::VariableEntity;
+use meldframe_history::sync::SubmitError;
 use meldframe_protocol::{Command, VarType, Variables};
-use meldframe_sync::SubmitError;
 
 impl App {
     /// An id nobody uses yet in `taken`'s table: the prefix, a letter for the kind and the counter that node ids use.

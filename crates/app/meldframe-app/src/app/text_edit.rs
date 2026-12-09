@@ -8,7 +8,7 @@ use crate::app::document::refuse;
 use crate::document::text_edit::{commit_command, selected_text, text_node};
 use crate::event::Event;
 use meldframe_app_model::{TextEdit, TextEditOp};
-use meldframe_sync::SubmitError;
+use meldframe_history::sync::SubmitError;
 
 impl App {
     /// An op that changes the view only: beginning an edit and cancelling one.

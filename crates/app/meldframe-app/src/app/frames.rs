@@ -8,8 +8,8 @@ use crate::effect::Effect;
 use crate::event::Event;
 use crate::state::Connection;
 use crate::text;
+use meldframe_history::sync::{EventOutcome, ReplicaError};
 use meldframe_protocol::Command;
-use meldframe_sync::{EventOutcome, ReplicaError};
 
 impl App {
     pub(crate) fn frame(&mut self, now_ms: u64, frame: Frame, fx: &mut Vec<Effect>) {

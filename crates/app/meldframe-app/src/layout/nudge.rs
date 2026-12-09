@@ -21,9 +21,9 @@
 use crate::document::commands::{apply_all, validate};
 use crate::layout::arrow::arrow_commands;
 use meldframe_app_model::Direction;
+use meldframe_history::sync::{Replica, SubmitError};
 use meldframe_layout::is_layout_frame;
 use meldframe_protocol::{Command, Node, NodePatch};
-use meldframe_sync::{Replica, SubmitError};
 use std::collections::{HashMap, HashSet};
 
 /// The step of a plain press, in the units of the file.

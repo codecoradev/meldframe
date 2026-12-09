@@ -8,7 +8,7 @@ mod common;
 
 use common::*;
 use meldframe_activity::{InEffect, InEffectMemo, in_effect, revertable};
-use meldframe_revert::ConfirmedLog;
+use meldframe_history::revert::ConfirmedLog;
 
 #[test]
 fn a_batch_is_in_effect_until_every_field_it_wrote_was_written_again() {

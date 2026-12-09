@@ -8,8 +8,8 @@ use crate::variables::panel::{PanelKey, selected_node};
 use crate::variables::variables_panel::variables_view;
 use crate::{event::Event, view_cache::PanelCache};
 use meldframe_app_model::{BindField, VariableValue, VariablesPanel};
+use meldframe_history::sync::SubmitError;
 use meldframe_protocol::Command;
-use meldframe_sync::SubmitError;
 
 /// The longest search text, in characters.
 const MAX_QUERY: usize = 200;

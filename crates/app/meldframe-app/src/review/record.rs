@@ -1,13 +1,13 @@
 //! Review (E5.2, E5.3), the parts that read no `App`: the record of the ops the server confirmed since the file was
-//! loaded, and the plans of a revert and of a restore, worked out with the rules of `meldframe-revert`. The checkpoints
+//! loaded, and the plans of a revert and of a restore, worked out with the rules of `meldframe_history::revert`. The checkpoints
 //! themselves are in `checkpoints.rs`.
 
 use meldframe_app_model::{RevertSkip, RevertSkipReason};
-use meldframe_protocol::{Command, Node};
-use meldframe_revert::{
+use meldframe_history::revert::{
     Batch, ConfirmedLog, LoggedOp, RevertError, SkipReason, restore_commands, revert_batch,
 };
-use meldframe_sync::Outgoing;
+use meldframe_history::sync::Outgoing;
+use meldframe_protocol::{Command, Node};
 
 /// The confirmed ops since the file was loaded (a bounded record), which a revert is worked out from.
 #[derive(Debug)]

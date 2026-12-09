@@ -17,9 +17,9 @@ use crate::layout::handle::{ResizePreview, resize_plan};
 use crate::state::Connection;
 use meldframe_app_model::{CreateKind, GestureOp, Handle, Modifiers, Point};
 use meldframe_check::ApplyError;
+use meldframe_history::sync::SubmitError;
 use meldframe_layout::{Rect, is_layout_frame};
 use meldframe_protocol::{Command, Node};
-use meldframe_sync::SubmitError;
 
 /// A draw worked out: the frame, the position in its space and the size (none: the default of the kind).
 struct DrawPlan {

@@ -10,7 +10,7 @@ mod common;
 use common::*;
 use meldframe_activity::{MAX_REV, MAX_REV_JUMP};
 
-fn adds(n: u64, prefix: &str) -> Vec<meldframe_revert::LoggedOp> {
+fn adds(n: u64, prefix: &str) -> Vec<meldframe_history::revert::LoggedOp> {
     (0..n)
         .map(|i| {
             op(

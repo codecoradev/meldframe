@@ -13,7 +13,7 @@ mod common;
 
 use common::*;
 use meldframe_activity::{Activity, RawHeader, Review};
-use meldframe_revert::LoggedOp;
+use meldframe_history::revert::LoggedOp;
 
 fn env(name: &str) -> Option<u64> {
     std::env::var(name).ok()?.parse().ok()

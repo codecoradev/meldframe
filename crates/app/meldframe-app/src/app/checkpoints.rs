@@ -13,7 +13,7 @@ use meldframe_activity::checkpoints::Label;
 use meldframe_app_model::{
     Action, CheckpointKind, CheckpointRequest, CheckpointRow, CheckpointsStatus,
 };
-use meldframe_sync::SubmitError;
+use meldframe_history::sync::SubmitError;
 
 impl App {
     fn say(&mut self, code: &str) {

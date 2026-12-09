@@ -9,7 +9,7 @@ mod common;
 
 use common::*;
 use meldframe_activity::{MAX_LANES, MAX_ROWS, Review};
-use meldframe_revert::{Batch, revert_batch};
+use meldframe_history::revert::{Batch, revert_batch};
 
 #[test]
 fn the_501st_row_drops_the_oldest() {

@@ -8,9 +8,9 @@ mod resync;
 pub mod server;
 
 use meldframe_core::normalize_positions;
+use meldframe_history::sync::{EventOutcome, Outgoing, Replica, ReplicaError};
 use meldframe_order::fracindex;
 use meldframe_protocol::{Command, Node};
-use meldframe_sync::{EventOutcome, Outgoing, Replica, ReplicaError};
 use random::{Rng, initial, rand_edit};
 use server::{Server, Verdict};
 use std::collections::{HashSet, VecDeque};

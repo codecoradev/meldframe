@@ -16,9 +16,9 @@ use crate::state::{AppState, Connection};
 use crate::view_cache::{PanelCache, SceneCache};
 use crate::{action::Action, effect::Effect, event::Event};
 use meldframe_activity::Feed;
+use meldframe_history::sync::{LoadError, Replica};
 use meldframe_protocol::{Doc, Node, Variables};
 use meldframe_render::PaintedBox;
-use meldframe_sync::{LoadError, Replica};
 use std::collections::HashSet;
 
 /// Owns the [`AppState`] and the document replica, and applies actions to them.

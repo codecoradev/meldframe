@@ -5,9 +5,9 @@
 pub mod random;
 
 use meldframe_check::Limits;
+use meldframe_history::sync::{EventOutcome, Replica};
 use meldframe_host::{Gate, MemoryStore, Op, Principal, Refusal, Room, RoomError};
 use meldframe_protocol::{Command, Variables};
-use meldframe_sync::{EventOutcome, Replica};
 use meldframe_variables::check_variables;
 use random::{Ids, Rng, contend, rand_command, rand_rename, seed_commands};
 use std::collections::{HashMap, VecDeque};
@@ -159,7 +159,7 @@ impl Sim {
     /// No undo or redo overwrites a name another actor wrote after the author's step and the author has seen: a
     /// rename that an undo or a redo of replica `i` queued names an entity whose name the replica itself wrote last.
     /// `pending` is what the replica had queued before the step; those ops sit on top of the confirmed events.
-    fn check_names(&mut self, i: usize, pending: &[meldframe_sync::Outgoing]) {
+    fn check_names(&mut self, i: usize, pending: &[meldframe_history::sync::Outgoing]) {
         let me = self.reps[i].actor().to_string();
         let now = self.reps[i].unconfirmed();
         for o in &now[pending.len()..] {

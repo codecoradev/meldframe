@@ -8,8 +8,8 @@ use crate::document::commands::{move_to, update};
 use crate::properties::property::property_patch;
 use crate::properties::typed::{Typed, typed};
 use meldframe_app_model::TextField;
+use meldframe_history::sync::SubmitError;
 use meldframe_render::Fields;
-use meldframe_sync::SubmitError;
 
 impl App {
     pub(crate) fn set_property(&mut self, id: &str, property: Property) -> Result<(), SubmitError> {

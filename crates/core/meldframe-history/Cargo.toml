@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-history"
-description = "FileState: the in-memory tree of one file, with undo and redo per actor."
+description = "FileState and the history of a file: the in-memory tree with undo and redo per actor, the replica that syncs it with the server, and revert and restore from the log."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -13,11 +13,12 @@ kind = "core"
 meldframe-check = { path = "../meldframe-check" }
 meldframe-core = { path = "../meldframe-core" }
 meldframe-protocol = { path = "../meldframe-protocol" }
-meldframe-undo = { path = "../meldframe-undo" }
+meldframe-text = { path = "../meldframe-text" }
+meldframe-variables = { path = "../meldframe-variables" }
+serde_json = { version = "1", features = ["float_roundtrip"] }
 
 [dev-dependencies]
 meldframe-order = { path = "../meldframe-order" }
-serde_json = "1"
 
 # The tests run under WASM through wasm-bindgen-test (`just wasm-test`); each test file
 # imports it as `test` on wasm32 only. Keep the version in step with the `wasm-bindgen-cli` that

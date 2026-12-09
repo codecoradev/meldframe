@@ -23,9 +23,7 @@ meldframe-layout = { path = "../../core/meldframe-layout" }
 meldframe-order = { path = "../../core/meldframe-order" }
 meldframe-protocol = { path = "../../core/meldframe-protocol" }
 meldframe-render = { path = "../../core/meldframe-render" }
-meldframe-revert = { path = "../../core/meldframe-revert" }
 meldframe-history = { path = "../../core/meldframe-history" }
-meldframe-sync = { path = "../../core/meldframe-sync" }
 meldframe-text = { path = "../../core/meldframe-text" }
 meldframe-camera = { path = "../../core/meldframe-camera" }
 meldframe-app-model = { path = "../../core/meldframe-app-model" }

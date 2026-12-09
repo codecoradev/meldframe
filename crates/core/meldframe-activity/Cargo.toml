@@ -11,7 +11,7 @@ kind = "core"
 
 [dependencies]
 meldframe-protocol = { path = "../meldframe-protocol" }
-meldframe-revert = { path = "../meldframe-revert" }
+meldframe-history = { path = "../meldframe-history" }
 meldframe-text = { path = "../meldframe-text" }
 
 [lints]
