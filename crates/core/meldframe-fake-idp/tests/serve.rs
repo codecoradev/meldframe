@@ -41,7 +41,13 @@ fn command(args: &[&str], secret: Option<&str>) -> Command {
 }
 
 fn serve(origin: &str) -> Serving {
+    serve_with(origin, &[])
+}
+
+/// The provider with extra variables of the environment (the optional agent client).
+fn serve_with(origin: &str, env: &[(&str, &str)]) -> Serving {
     let mut child = command(&["--origin", origin], Some(SECRET))
+        .envs(env.iter().copied())
         .spawn()
         .unwrap();
     let mut out = BufReader::new(child.stdout.take().unwrap());
@@ -109,6 +115,85 @@ async fn it_registers_the_callback_of_the_server_and_no_other_address() {
         assert_eq!(
             bad.status, 400,
             "{other}: a redirect to an unregistered address"
+        );
+    }
+}
+
+const AGENT: [(&str, &str); 2] = [
+    ("MELDFRAME_FAKE_IDP_AGENT_CLIENT_ID", "meldframe-agent"),
+    (
+        "MELDFRAME_FAKE_IDP_AGENT_REDIRECT",
+        "http://127.0.0.1:33418/callback",
+    ),
+];
+
+/// An agent's authorize request: a public client, the code flow with PKCE, and the resource the access token is for.
+fn agent_authorize(issuer: &str) -> String {
+    format!(
+        "{issuer}/authorize?response_type=code&client_id=meldframe-agent\
+         &redirect_uri=http%3A%2F%2F127.0.0.1%3A33418%2Fcallback&code_challenge={CHALLENGE}\
+         &code_challenge_method=S256&scope=offline_access&resource=http%3A%2F%2F127.0.0.1%3A4999%2Fmcp&state=a1"
+    )
+}
+
+#[tokio::test]
+async fn without_the_agent_variables_only_the_web_client_is_registered() {
+    let s = serve("http://127.0.0.1:4999");
+    assert_eq!(get(&agent_authorize(&s.issuer)).await.status, 400);
+}
+
+#[tokio::test]
+async fn the_agent_client_is_a_public_client_whose_access_token_is_for_the_resource() {
+    let s = serve_with("http://127.0.0.1:4999", &AGENT);
+    let sent = get(&agent_authorize(&s.issuer)).await;
+    assert_eq!(sent.status, 302, "{}", sent.text());
+    let to = sent.header("location").unwrap().to_owned();
+    assert!(to.starts_with("http://127.0.0.1:33418/callback?"), "{to}");
+    let code = to.split("code=").nth(1).unwrap().split('&').next().unwrap();
+    let form = format!(
+        "grant_type=authorization_code&code={code}&code_verifier={VERIFIER}&client_id=meldframe-agent\
+         &redirect_uri=http%3A%2F%2F127.0.0.1%3A33418%2Fcallback&resource=http%3A%2F%2F127.0.0.1%3A4999%2Fmcp"
+    );
+    let token = request(
+        "POST",
+        &format!("{}/token", s.issuer),
+        &[("Content-Type", "application/x-www-form-urlencoded")],
+        form.as_bytes(),
+        LIMIT,
+    )
+    .await
+    .unwrap();
+    assert_eq!(token.status, 200, "{}", token.text());
+    assert_eq!(token.json()["token_type"], "Bearer");
+    // The web client is still there beside it.
+    let redirect = "http%3A%2F%2F127.0.0.1%3A4999%2Fv1%2Fauth%2Fcallback";
+    assert_eq!(get(&authorize(&s.issuer, redirect)).await.status, 302);
+}
+
+#[test]
+fn it_refuses_a_half_or_a_bad_agent_client() {
+    let origin = ["--origin", "http://127.0.0.1:4999"];
+    let run = |env: &[(&str, &str)]| {
+        let out = command(&origin, Some(SECRET))
+            .envs(env.iter().copied())
+            .output()
+            .unwrap();
+        assert_eq!(out.status.code(), Some(2), "{env:?}");
+        assert!(out.stdout.is_empty());
+        String::from_utf8_lossy(&out.stderr).into_owned()
+    };
+    assert!(run(&AGENT[..1]).contains("MELDFRAME_FAKE_IDP_AGENT"));
+    assert!(run(&AGENT[1..]).contains("MELDFRAME_FAKE_IDP_AGENT"));
+    for bad in [
+        "https://127.0.0.1:33418/callback",
+        "http://example.com:33418/callback",
+        "http://127.0.0.1/callback",
+        "http://127.0.0.1:33418",
+    ] {
+        let env = [AGENT[0], ("MELDFRAME_FAKE_IDP_AGENT_REDIRECT", bad)];
+        assert!(
+            run(&env).contains("MELDFRAME_FAKE_IDP_AGENT_REDIRECT"),
+            "{bad}"
         );
     }
 }
