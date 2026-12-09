@@ -170,6 +170,10 @@ pub(crate) fn build(parts: Parts) -> (axum::Router, Timer) {
         .merge(meldframe_http::snapshot::routes(
             state.clone(),
             shared.clone(),
+        ))
+        .merge(meldframe_http::changes::routes(
+            state.clone(),
+            shared.clone(),
         ));
     #[cfg(feature = "capture")]
     {

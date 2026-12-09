@@ -17,6 +17,7 @@ mod bound;
 #[cfg(feature = "capture")]
 pub mod capture;
 mod challenge;
+pub mod changes;
 #[cfg(feature = "mcp")]
 mod check;
 #[cfg(feature = "checkpoints")]

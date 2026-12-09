@@ -7,6 +7,7 @@
 //! Deserialization is deliberately strict (`deny_unknown_fields`): an unknown field is refused, never ignored.
 //! What an older client may omit is optional with a default, so it stays valid.
 
+mod changes;
 mod command;
 mod decoration;
 mod enums;
@@ -20,6 +21,7 @@ mod variables;
 mod version;
 mod wire;
 
+pub use changes::{Change, ChangesPage, ChangesResync};
 pub use command::Command;
 pub use decoration::{Border, Gradient, GradientStop, ImageFill, Shadow};
 pub use enums::{
