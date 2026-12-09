@@ -12,7 +12,7 @@
 //!
 //! Optionally it registers one public client for an agent, which is how a script plays an MCP client and brings a grant
 //! that waits for a person: `MELDFRAME_FAKE_IDP_AGENT_CLIENT_ID` and `MELDFRAME_FAKE_IDP_AGENT_REDIRECT` (an `http` loopback
-//! address with a port and a path), both or neither. The agent then runs the code flow with PKCE at `/authorize` and
+//! address with a port and a path and no fragment), both or neither. The agent then runs the code flow with PKCE at `/authorize` and
 //! `/token` with `resource=<origin>/mcp` and gets an access token for it. Unset, only the web client is registered.
 
 use meldframe_fake_idp::{Client, FakeIdp, Person, Settings};
@@ -72,6 +72,7 @@ fn loopback_redirect(uri: &str) -> bool {
         .is_some_and(|(authority, path)| {
             loopback_origin(&format!("http://{authority}"))
                 && !path.is_empty()
+                && !uri.contains('#')
                 && uri.bytes().all(|b| (0x21..=0x7e).contains(&b))
         })
 }

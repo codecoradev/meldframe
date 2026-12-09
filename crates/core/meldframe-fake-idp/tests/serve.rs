@@ -142,32 +142,120 @@ async fn without_the_agent_variables_only_the_web_client_is_registered() {
     assert_eq!(get(&agent_authorize(&s.issuer)).await.status, 400);
 }
 
-#[tokio::test]
-async fn the_agent_client_is_a_public_client_whose_access_token_is_for_the_resource() {
-    let s = serve_with("http://127.0.0.1:4999", &AGENT);
-    let sent = get(&agent_authorize(&s.issuer)).await;
+/// The code the agent's authorize request is answered with.
+async fn agent_code(issuer: &str) -> String {
+    let sent = get(&agent_authorize(issuer)).await;
     assert_eq!(sent.status, 302, "{}", sent.text());
     let to = sent.header("location").unwrap().to_owned();
     assert!(to.starts_with("http://127.0.0.1:33418/callback?"), "{to}");
-    let code = to.split("code=").nth(1).unwrap().split('&').next().unwrap();
+    to.split("code=")
+        .nth(1)
+        .unwrap()
+        .split('&')
+        .next()
+        .unwrap()
+        .to_owned()
+}
+
+/// The agent's token request with the given PKCE verifier (none: the member is left out).
+async fn agent_token(
+    issuer: &str,
+    code: &str,
+    verifier: Option<&str>,
+) -> meldframe_fake_idp::Reply {
+    let verifier = verifier.map_or(String::new(), |v| format!("&code_verifier={v}"));
     let form = format!(
-        "grant_type=authorization_code&code={code}&code_verifier={VERIFIER}&client_id=meldframe-agent\
+        "grant_type=authorization_code&code={code}{verifier}&client_id=meldframe-agent\
          &redirect_uri=http%3A%2F%2F127.0.0.1%3A33418%2Fcallback&resource=http%3A%2F%2F127.0.0.1%3A4999%2Fmcp"
     );
-    let token = request(
+    request(
         "POST",
-        &format!("{}/token", s.issuer),
+        &format!("{issuer}/token"),
         &[("Content-Type", "application/x-www-form-urlencoded")],
         form.as_bytes(),
         LIMIT,
     )
     .await
-    .unwrap();
+    .unwrap()
+}
+
+/// The claims of a signed token (the payload only: the signature is `meldframe-oidc`'s to judge, not this test's).
+fn claims(token: &str) -> serde_json::Value {
+    use base64::Engine as _;
+    let payload = token.split('.').nth(1).expect("a token has three parts");
+    let bytes = base64::engine::general_purpose::URL_SAFE_NO_PAD
+        .decode(payload)
+        .unwrap();
+    serde_json::from_slice(&bytes).unwrap()
+}
+
+#[tokio::test]
+async fn the_agent_client_is_a_public_client_whose_access_token_is_for_the_resource() {
+    let s = serve_with("http://127.0.0.1:4999", &AGENT);
+    let code = agent_code(&s.issuer).await;
+    let token = agent_token(&s.issuer, &code, Some(VERIFIER)).await;
     assert_eq!(token.status, 200, "{}", token.text());
-    assert_eq!(token.json()["token_type"], "Bearer");
+    let body = token.json();
+    assert_eq!(body["token_type"], "Bearer");
+    let access = claims(body["access_token"].as_str().expect("an access token"));
+    let audience = &access["aud"];
+    let resource = "http://127.0.0.1:4999/mcp";
+    assert!(
+        audience == resource
+            || audience
+                .as_array()
+                .is_some_and(|a| a.iter().any(|v| v == resource)),
+        "the access token is for the resource: {access}"
+    );
+    assert_eq!(access["client_id"], "meldframe-agent", "{access}");
     // The web client is still there beside it.
     let redirect = "http%3A%2F%2F127.0.0.1%3A4999%2Fv1%2Fauth%2Fcallback";
     assert_eq!(get(&authorize(&s.issuer, redirect)).await.status, 302);
+}
+
+#[tokio::test]
+async fn the_agent_client_has_no_redirect_but_its_own() {
+    let s = serve_with("http://127.0.0.1:4999", &AGENT);
+    for other in [
+        // Another port, another path, the web client's callback and the same address with a fragment.
+        "http%3A%2F%2F127.0.0.1%3A33419%2Fcallback",
+        "http%3A%2F%2F127.0.0.1%3A33418%2Fother",
+        "http%3A%2F%2F127.0.0.1%3A4999%2Fv1%2Fauth%2Fcallback",
+        "http%3A%2F%2F127.0.0.1%3A33418%2Fcallback%23x",
+    ] {
+        let url = agent_authorize(&s.issuer).replace(
+            "http%3A%2F%2F127.0.0.1%3A33418%2Fcallback&code_challenge",
+            &format!("{other}&code_challenge"),
+        );
+        let bad = get(&url).await;
+        assert_eq!(bad.status, 400, "{other}: {}", bad.text());
+        assert!(
+            bad.header("location").is_none(),
+            "{other}: no redirect is issued"
+        );
+    }
+}
+
+#[tokio::test]
+async fn the_agent_client_needs_the_pkce_verifier_of_its_challenge() {
+    let s = serve_with("http://127.0.0.1:4999", &AGENT);
+    // A positive control first: the right verifier is taken, so the refusals below are the verifier's.
+    let code = agent_code(&s.issuer).await;
+    assert_eq!(
+        agent_token(&s.issuer, &code, Some(VERIFIER)).await.status,
+        200
+    );
+    for verifier in [
+        None,
+        Some("x".repeat(43)),
+        Some("a".repeat(42)),
+        Some("A".repeat(43)),
+    ] {
+        let code = agent_code(&s.issuer).await;
+        let refused = agent_token(&s.issuer, &code, verifier.as_deref()).await;
+        assert_eq!(refused.status, 400, "{verifier:?}: {}", refused.text());
+        assert!(refused.json().get("access_token").is_none(), "{verifier:?}");
+    }
 }
 
 #[test]
@@ -189,6 +277,7 @@ fn it_refuses_a_half_or_a_bad_agent_client() {
         "http://example.com:33418/callback",
         "http://127.0.0.1/callback",
         "http://127.0.0.1:33418",
+        "http://127.0.0.1:33418/callback#fragment",
     ] {
         let env = [AGENT[0], ("MELDFRAME_FAKE_IDP_AGENT_REDIRECT", bad)];
         assert!(
