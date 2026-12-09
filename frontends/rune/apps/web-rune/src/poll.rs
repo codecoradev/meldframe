@@ -1,7 +1,9 @@
-//! The page's say over the polling fallback (E8.4.2, box 1): `?poll=` in the query. The default is the fallback as the half has it, on
-//! after three socket attempts in a row failed; `?poll=off` keeps the socket only (what the page did before the fallback), and
-//! `?poll=only` polls from the first subscribe with no socket (a check for a network that refuses the upgrade; nobody needs it
-//! otherwise). Any other value is the default, so a page that is linked with a word of a later build still works.
+//! What the page's address says about the polling fallback of the live connection.
+//!
+//! The query word is `?poll=` (E8.4.2, box 1). The default is the fallback as the half has it, on after three socket attempts in a row
+//! failed; `?poll=off` keeps the socket only (what the page did before the fallback), and `?poll=only` polls from the first subscribe
+//! with no socket (a check for a network that refuses the upgrade; nobody needs it otherwise). Any other value is the default, so a page
+//! that is linked with a word of a later build still works.
 
 #[cfg(any(target_arch = "wasm32", test))]
 use meldframe_net_web::Fallback;
