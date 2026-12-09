@@ -69,7 +69,10 @@ try {
     // The load.
     const file = `live_editor_${stamp}`;
     await seed(file);
-    const page = await open(file);
+    // This page is the one whose sockets are refused below, to ask the app's own backoff and Retry now: it keeps the socket only
+    // (`?poll=off`). With the polling fallback on (the default since #859) the page takes up polling after the third refused attempt and says
+    // Connected again, which is what `poll-e2e.mjs` asks; the timing of the socket's retries is asked here.
+    const page = await open(file, { query: '&poll=off' });
     check((await hasStatus(page, 'editor', 'Connected')) === 'Connected', 'the status strip says Connected', await statusOf(page, 'editor'));
     await until(page, async () => (await rowNames(page)).length === 4, 10_000);
     check(JSON.stringify(await rowNames(page)) === JSON.stringify(['Page', 'Pill', 'Card', 'Box']), 'the Layers panel lists the nodes the server sent, by name', (await rowNames(page)).join(', '));

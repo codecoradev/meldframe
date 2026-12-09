@@ -11,7 +11,8 @@
 //  - the server dies with an op in flight, four ways (its answer is held and the connection cut; its answer is lost by a close;
 //    every request is refused for longer than the app keeps trying a refused op; the same with a reverse proxy's 502 in HTML): each
 //    edit reaches the server once, under its own key, in the order it was made, and the page shows no refusal (a lost connection);
-//  - a page whose server holds a token the server does not know shows the app's refusal and stays off, and no token is anywhere
+//  - a page whose proxy holds a token the server does not know is answered 401 at `/v1/session` and shows the sign-in gate (#851) and
+//    nothing of the app, and no token is anywhere
 //    either page could read (logs, request and response headers, text bodies, markup, storage, tree, URLs);
 //  - a server that accepts the connection and never answers (the first load of a page, with the proxy's own timeout out of the
 //    way) does not leave the page at Connecting: the browser half gives the request up after 20 s.
@@ -35,7 +36,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { repoRoot, start as startProxy } from './proxy.mjs';
-import { connectionWords, EDITOR_REFUSAL, gaveUpWords, refusalWords, ROOTS } from './live-lib.mjs';
+import { connectionWords, gaveUpWords, ROOTS } from './live-lib.mjs';
 import { relayTo } from './relay.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -291,23 +292,25 @@ try {
         check((await status()) === 'Connected', `${kind}: the page is Connected and shows no refusal`);
     }
 
-    // 7. A page whose server holds a token the server does not know: the app shows the refusal and stays off.
+    // 7. A page whose proxy holds a token the server does not know. Since the sign-in gate of the page (#851, `web/boot.js`) the page asks
+    // `GET /v1/session` before it opens anything, and a server answers a credential it does not know 401: that is the gate's word for "nobody
+    // is signed in", so what a person sees is the gate, in either root, and not the app's own refusal (the status of the bar, the error page
+    // of the editor). The page must stop there: no app frame, no wasm, no file, no socket.
     const wrongToken = mint();
     bad = await startProxy({ dir, port: 0, server: viaRelay, token: wrongToken });
     const wrong = await context.newPage();
     watch(wrong, false);
+    const wrongAsked = [];
+    wrong.on('request', (r) => wrongAsked.push(new URL(r.url()).pathname));
+    const wrongAnswers = [];
+    wrong.on('response', (r) => wrongAnswers.push(`${r.request().method()} ${new URL(r.url()).pathname} ${r.status()}`));
     await wrong.goto(`http://127.0.0.1:${bad.address().port}/?${ROOTS[root].query}live=1&file=${file}`);
-    await wrong.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
-    const refused = await until('the refusal', async () => {
-        const text = refusalWords(JSON.parse(await wrong.evaluate(() => globalThis.__meldframeTree)), root);
-        return /did not accept the token|answered 401/.test(text ?? '') ? text : null;
-    }, 30_000);
-    // The bar has no page to give up to: its status carries the refusal. The editor's load is refused before there is a file, so the
-    // error page's detail says what the server answered and, in a build with debug assertions (the dev hint of `feedback-ui-rune`
-    // `failure.rs`, `DEV_HINT`), what a developer does about it: "The server answered 401. The dev credential is missing or wrong: run
-    // `just dev` first, then open the app again." The title and text say the app was not accepted, not the token, and its Try again
-    // cannot recover a refused token (a gap, in the notes).
-    check(root === 'bar' ? /^(Offline|Reconnecting|Connecting).*the server did not accept the token \(401\)$/.test(refused) : EDITOR_REFUSAL.test(refused), 'a wrong token shows the app\'s own refusal', refused);
+    const link = await wrong.locator('#status a').waitFor({ timeout: 30_000 }).then(() => wrong.locator('#status a'), () => null);
+    const gate = link ? await wrong.locator('#status').innerText() : '';
+    await wrong.waitForTimeout(1_500);
+    check(link !== null && (await link.innerText()) === 'Sign in' && /^\/v1\/auth\/login\?return_to=/.test((await link.getAttribute('href')) ?? '') && gate.startsWith('Sign in to open your designs'), 'a wrong token shows the sign-in gate: its words and a Sign in link to /v1/auth/login, the 401 of /v1/session being what the page takes for nobody signed in', gate);
+    check(wrongAnswers.includes('GET /v1/session 401'), 'the server answered /v1/session 401 to the wrong token', wrongAnswers.join(', '));
+    check(!wrongAsked.some((x) => /\/v1\/(files|live|ws)|app_bg\.wasm|scene\.json/.test(x)) && (await wrong.evaluate(() => globalThis.__meldframeTree)) === undefined, 'and the page stopped there: no file, no socket, no wasm, no scene and no app frame', wrongAsked.join(' '));
     const wrongPage = await wrong.evaluate(() => document.documentElement.outerHTML + JSON.stringify({ ...localStorage }) + document.cookie);
     // 8. Neither page ever held a token, nor any token the proxies had: the first page and the one with the wrong token are searched.
     const html = await page.evaluate(() => document.documentElement.outerHTML + JSON.stringify({ ...localStorage }) + document.cookie);
@@ -318,13 +321,15 @@ try {
     if (shot) await page.screenshot({ path: shot });
     check(problems.length === 0, 'no page error and no console error but the socket the test killed', problems.join(' | '));
 
-    // 9. A server that accepts the connection and never answers, with the proxy's own timeout out of the way: the first load of the
-    // page would wait for ever (the loop of the browser half waits for each request, so nothing else, the app's timer included, runs
-    // while one is out). The request gives itself up after 20 s, the page says it is offline and the app tries again.
+    // server could not be reached and offers Try again, as it does for a server that is away.
     slow = await startProxy({ dir, port: 0, server: viaRelay, token: pageToken, timeoutMs: 120_000 });
     relay.cut();
-    relay.mode = 'hold';
+    // The first load of the file: the page would wait for ever (the loop of the browser half waits for each request, so nothing else, the
+    // app's timer included, runs while one is out). The request gives itself up after 20 s, the page says it is offline and the app tries
+    // again. The server of this check has no sign-in routes, as a development server: Playwright answers the page's question for the
+    // relay (404, which the page takes for "no sign-in here: open the file as before"), so that the load is what is held.
     const stuck = await context.newPage();
+    await stuck.route('**/v1/session', (route) => route.fulfill({ status: 404, contentType: 'application/json', body: '{"error":{"code":"not_found","message":"no such route","retryable":false}}' }));
     const began = Date.now();
     await stuck.goto(`http://127.0.0.1:${slow.address().port}/?${ROOTS[root].query}live=1&file=${file}`);
     await stuck.waitForFunction(() => globalThis.__meldframeTree !== undefined, null, { timeout: 60_000 });
