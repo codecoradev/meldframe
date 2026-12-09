@@ -16,6 +16,7 @@ impl Link {
     }
 
     fn prepare(&mut self) {
+        self.poll.in_cycle = 0;
         if std::mem::take(&mut self.load_first) {
             self.load_wanted = true;
         }
@@ -81,7 +82,7 @@ impl Link {
     }
 
     /// A `Subscribe`: load the file first on a link that has not (the load opens no socket, its `Reload` makes the app subscribe
-    /// again, from the cursor of the file it then holds), then follow the transport: ask for the changes after the number on the
+    /// again, from the number of the file it then holds), then follow the transport: ask for the changes after the number on the
     /// polling one, resubscribe on the socket that is open, and open a new socket otherwise.
     fn subscribe(&mut self, after_seq: u64) {
         if !self.loaded {

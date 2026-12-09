@@ -10,7 +10,7 @@
 //!
 //! **What it does.** The first answer of a connection is `Connected` for the app; each op after the app's last is a `Frame::Event`
 //! and a marker a `Frame::Resync`, so the app layer reads one history whichever way it came and applies its own rules for a repeat
-//! and a gap; an answer with no op is a heartbeat, the app's proof of life. The cursor is the number of the last op fed (the app's
+//! and a gap; an answer with no op is a heartbeat, the app's proof of life. The number is the number of the last op fed (the app's
 //! `Subscribe` sets it from the number the replica holds; never 0 for a file the app holds), and a page that says more follows is
 //! asked for again at once. Otherwise the next poll is [`POLL_MS`] after the last answer, and [`OP_POLL_MS`] after an op of the
 //! app was accepted, so its confirmation is not two seconds away. A failed poll is a lost connection: the app backs off, and its
@@ -18,7 +18,7 @@
 //! confirming event comes in a poll; the keys make a repeat harmless.
 //!
 //! **Taking the socket back.** [`PROBE_FIRST_MS`] after polling came up (and doubling up to [`PROBE_MAX_MS`] after each probe that
-//! fails), the link opens the socket from the cursor on the side, while polling goes on. If it is subscribed within
+//! fails), the link opens the socket from the number on the side, while polling goes on. If it is subscribed within
 //! [`PROBE_ATTEMPT_MS`] the connection moves to it (the epoch does not move, nothing is resent, the app is told nothing: its
 //! connection is one) and polling ends; if it is not, it is closed and nothing else happens. Frames of the probe before its
 //! subscribe are not read, so the app never sees an op twice from two sources of one number (and if it did, it is its `Duplicate`).
@@ -44,16 +44,22 @@ pub const PROBE_FIRST_MS: u64 = 60_000;
 pub const PROBE_MAX_MS: u64 = 600_000;
 /// How long a probe may take to be subscribed.
 pub const PROBE_ATTEMPT_MS: u64 = 10_000;
+/// The most polls one cycle of the driver makes, however many pages the server says follow. A long backlog is drained over several
+/// cycles, so what the app queued meanwhile (an op to send, a subscribe, a reconnect, the tick) is read at the start of the next
+/// one and is never behind more than this many requests.
+pub const POLLS_PER_CYCLE: u32 = 4;
 
 /// What the polling transport remembers.
 #[derive(Debug, Default)]
 pub(super) struct Poll {
     /// The app asked for a subscribe and no loss has ended it since.
     pub active: bool,
-    /// Which time the app subscribed: an answer of an earlier one is for another cursor and is dropped.
+    /// Which time the app subscribed: an answer of an earlier one is for another number and is dropped.
     pub round: u64,
     /// A poll is to be made now.
     pub wanted: bool,
+    /// The polls handed out in this cycle (see [`POLLS_PER_CYCLE`]).
+    pub in_cycle: u32,
     /// When the next poll is due.
     pub due: Option<Moment>,
     /// The number of the last op fed to the app: the next poll asks after it.
@@ -98,11 +104,17 @@ impl Link {
         self.poll.connected = false;
     }
 
-    /// The request of a poll that is due: the changes after the cursor.
+    /// The request of a poll that is due: the changes after the number.
     pub(super) fn poll_fetch(&mut self) -> Option<super::Fetch> {
         if self.transport != Transport::Poll || !self.poll.active || !self.poll.wanted {
             return None;
         }
+        // The rest of a backlog waits for the next cycle, which reads what was queued meanwhile first; the poll stays wanted, so
+        // `settle` asks for that cycle at once.
+        if self.poll.in_cycle >= POLLS_PER_CYCLE {
+            return None;
+        }
+        self.poll.in_cycle += 1;
         self.poll.wanted = false;
         self.in_flight = Some(super::InFlight::Poll {
             round: self.poll.round,
@@ -162,13 +174,12 @@ impl Link {
         for action in actions {
             self.action(action);
         }
-        // The app may have asked for another number while it took these (a marker): that is a new round, and is asked for first.
-        if round == self.poll.round {
-            if more && moved {
-                self.poll.wanted = true;
-            } else {
-                self.poll.due = Some(self.after_ms(POLL_MS));
-            }
+        // What the app does with these (a marker sends it back to another number) happens when the shell has dispatched them, in
+        // a later cycle: a `Subscribe` then starts a new round with its own request, which replaces what is set here.
+        if more && moved {
+            self.poll.wanted = true;
+        } else {
+            self.poll.due = Some(self.after_ms(POLL_MS));
         }
     }
 

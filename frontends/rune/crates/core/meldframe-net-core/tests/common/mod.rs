@@ -226,7 +226,7 @@ impl Rig {
         );
     }
 
-    /// The ids of the sockets opened so far, with their cursors.
+    /// The ids of the sockets opened so far, with their numbers.
     pub fn opens(&self) -> Vec<(u64, u64)> {
         self.cmds
             .iter()

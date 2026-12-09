@@ -31,14 +31,14 @@ fn is_not_found(text: &str) -> bool {
         .is_ok_and(|v| v.pointer("/error/code").and_then(Value::as_str) == Some("not_found"))
 }
 
-/// The actions of a page, in order: the ops after `cursor` as events (an op at or below the cursor is one the app has, and is
-/// left out here as it would be a `Duplicate` there), then the marker if the server sent one. The number the cursor reaches is
-/// the last op's, or `cursor` when there is none.
-pub fn page_actions(page: ChangesPage, cursor: u64, now_ms: u64) -> (Vec<Action>, u64) {
-    let mut reached = cursor;
+/// The actions of a page, in order: the ops after `held` (the number of the last op the app has) as events (an op at or below
+/// it is one the app has, and is left out here as it would be a `Duplicate` there), then the marker if the server sent one. The
+/// number reached is the last op's, or `held` when there is none.
+pub fn page_actions(page: ChangesPage, held: u64, now_ms: u64) -> (Vec<Action>, u64) {
+    let mut reached = held;
     let mut actions = Vec::with_capacity(page.events.len() + 1);
     for change in page.events {
-        // The page is in order and after the cursor: one that is not is the server's mistake, and is not fed on.
+        // The page is in order and after the number: one that is not is the server's mistake, and is not fed on.
         if change.seq <= reached {
             continue;
         }
@@ -158,7 +158,7 @@ mod tests {
     }
 
     #[test]
-    fn the_actions_are_the_live_frames_and_the_cursor_is_the_last_number() {
+    fn the_actions_are_the_live_frames_and_the_number_is_the_last_number() {
         let two = format!(
             r#"{{"seq":6,"events":[{EVENT},{{"seq":5,"actor":"b","key":"k5","command":{{"type":"removeNode","id":"y"}}}}]}}"#
         );
@@ -172,7 +172,7 @@ mod tests {
     }
 
     #[test]
-    fn an_op_at_or_below_the_cursor_and_one_out_of_order_are_not_fed_on() {
+    fn an_op_at_or_below_the_number_and_one_out_of_order_are_not_fed_on() {
         let body = format!(
             r#"{{"seq":6,"events":[{EVENT},{{"seq":3,"actor":"a","key":"k3","command":{{"type":"removeNode","id":"z"}}}},{{"seq":4,"actor":"a","key":"k4","command":{{"type":"removeNode","id":"x"}}}}]}}"#
         );
@@ -191,7 +191,16 @@ mod tests {
         assert_eq!(kinds(&actions), ["resync 3 3"]);
         assert_eq!(
             reached, 9,
-            "the marker does not move the cursor: the app says where to start again"
+            "the marker does not move the number: the app says where to start again"
         );
+    }
+
+    #[test]
+    fn a_marker_against_an_empty_file_is_the_resync_to_nothing() {
+        // The server's answer to a page that holds number 9 against a file with no ops (empty, or restored from before).
+        let body = r#"{"seq":0,"events":[],"resync":{"afterSeq":0,"latestSeq":0}}"#;
+        let (actions, reached) = page_actions(page(body), 9, 0);
+        assert_eq!(kinds(&actions), ["resync 0 0"]);
+        assert_eq!(reached, 9);
     }
 }

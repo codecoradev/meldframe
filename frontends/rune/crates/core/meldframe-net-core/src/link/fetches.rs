@@ -77,7 +77,7 @@ impl Link {
     /// first).
     fn loaded_answer(&mut self, answer: Result<Answer, NoAnswer>) {
         let outcome = of_load(answer, self.now_ms());
-        // A load opens no socket, whichever asked for it: its `Reload` makes the app subscribe from the cursor of the file it now
+        // A load opens no socket, whichever asked for it: its `Reload` makes the app subscribe from the number of the file it now
         // holds, and that `Subscribe` opens the one socket (or starts the polling).
         self.loaded |= outcome.loaded;
         self.problem(outcome.problem);

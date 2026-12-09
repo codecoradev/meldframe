@@ -28,7 +28,9 @@ mod settle;
 mod sockets;
 
 pub use clock::{Clock, ManualClock, Moment};
-pub use poll::{OP_POLL_MS, POLL_MS, PROBE_ATTEMPT_MS, PROBE_FIRST_MS, PROBE_MAX_MS};
+pub use poll::{
+    OP_POLL_MS, POLL_MS, POLLS_PER_CYCLE, PROBE_ATTEMPT_MS, PROBE_FIRST_MS, PROBE_MAX_MS,
+};
 
 use crate::request::Method;
 use crate::routes::Call;
@@ -184,7 +186,7 @@ pub struct Link {
     waits: Waits<Moment, Later>,
     next_tick: Moment,
     next_ping: Option<Moment>,
-    /// The cursor of a socket the next settle opens (after the awaits of its cycle).
+    /// The number of a socket the next settle opens (after the awaits of its cycle).
     pending_open: Option<u64>,
     /// The shell dropped the link: the loop closes the socket and ends.
     stopped: bool,

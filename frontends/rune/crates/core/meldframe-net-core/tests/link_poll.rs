@@ -7,7 +7,7 @@ use common::{Rig, changes, op, snapshot};
 use meldframe_app_model::Effect;
 use meldframe_app_model::state::Connection;
 use meldframe_net_core::link::{Fallback, SocketEvent, Transport};
-use meldframe_net_core::link::{OP_POLL_MS, POLL_MS};
+use meldframe_net_core::link::{OP_POLL_MS, POLL_MS, POLLS_PER_CYCLE};
 use meldframe_net_core::{Method, NoAnswer};
 
 /// A rig on `Fallback::AFTER_THREE` whose socket was closed by the network three times in a row, so the next attempt polls. The
@@ -124,7 +124,7 @@ fn a_link_told_the_network_refuses_the_socket_polls_from_the_first_subscribe() {
 }
 
 #[test]
-fn the_cursor_is_the_last_op_fed_and_a_page_that_says_more_is_asked_for_again_at_once() {
+fn the_number_is_the_last_op_fed_and_a_page_that_says_more_is_asked_for_again_at_once() {
     let mut rig = refused_three_times();
     rig.answer([changes(10, &[8, 9], true), changes(10, &[10], false)]);
     rig.answer(quiet(10, 5));
@@ -353,4 +353,48 @@ fn a_poll_asks_for_the_changes_of_the_file_with_a_get_and_no_credential_of_its_o
         assert!(fetch.path.starts_with("/v1/files/f/changes?after="));
         assert!(!fetch.path.contains("token"));
     }
+}
+
+#[test]
+fn a_long_backlog_is_drained_a_few_pages_a_cycle_so_what_the_app_queued_is_not_left_waiting() {
+    let mut rig = refused_three_times();
+    // 30 pages, each with one new op and a page after it.
+    rig.answer((8..=37u64).map(|n| changes(40, &[n], n < 37)));
+    rig.clock.advance(common::BACKOFF_MS);
+    let is_poll = |f: &meldframe_net_core::link::Fetch| f.path.contains("changes");
+    let mut per_cycle = Vec::new();
+    // Cycles by hand until the backlog has started, then the shell queues an op between two cycles.
+    while !rig.fetches.iter().any(is_poll) {
+        rig.cycle();
+    }
+    let polls_before_op = rig.fetches.iter().filter(|f| is_poll(f)).count();
+    assert_eq!(
+        polls_before_op, POLLS_PER_CYCLE as usize,
+        "one cycle's worth"
+    );
+    rig.answers.push_front(Ok((200, "{}".into())));
+    rig.effects(vec![Effect::SendOps {
+        ops: vec![op("late")],
+    }]);
+    let mark = rig.fetches.len();
+    rig.cycle();
+    assert_eq!(
+        (rig.fetches[mark].method, rig.fetches[mark].path.as_str()),
+        (Method::Post, "/v1/files/f/tools/apply_commands"),
+        "the op goes first in the next cycle, behind no more than one cycle of polls"
+    );
+    for _ in 0..30 {
+        let before = rig.fetches.len();
+        rig.cycle();
+        per_cycle.push(rig.fetches.len() - before);
+        if rig.sleep != Some(0) {
+            break;
+        }
+    }
+    assert_eq!(rig.fetches.iter().filter(|f| is_poll(f)).count(), 30);
+    assert_eq!(rig.seq, 37, "the whole backlog is read");
+    assert!(
+        per_cycle.iter().all(|n| *n <= POLLS_PER_CYCLE as usize),
+        "{per_cycle:?}"
+    );
 }

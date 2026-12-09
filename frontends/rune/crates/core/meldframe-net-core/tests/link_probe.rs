@@ -46,7 +46,7 @@ fn the_socket_is_tried_on_the_side_a_minute_after_polling_came_up() {
     assert_eq!(
         opens.last().map(|o| o.1),
         Some(7),
-        "from the cursor, never from 0"
+        "from the number, never from 0"
     );
     let polls = rig.paths().iter().filter(|p| p.contains("changes")).count();
     run(&mut rig, POLL_MS);

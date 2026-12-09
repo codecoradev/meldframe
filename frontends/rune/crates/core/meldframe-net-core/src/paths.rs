@@ -30,7 +30,7 @@ pub fn live_path(file: &str, after: u64) -> String {
 }
 
 /// `GET`: the ops after number `after`, one page of them (the polling fallback of a connection that cannot keep the live
-/// socket). The cursor is the number of the last op applied, never 0 for a client that holds a file.
+/// socket). The number is the number of the last op applied, never 0 for a client that holds a file.
 pub fn changes_path(file: &str, after: u64) -> String {
     format!("/v1/files/{}/changes?after={after}", segment(file))
 }
