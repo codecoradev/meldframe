@@ -31,6 +31,7 @@ import { spawn } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { createServer as createHttpServer } from 'node:http';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -105,6 +106,8 @@ const file = `e2e_${randomBytes(6).toString('hex')}`;
 let web;
 let bad;
 let slow;
+let stalled;
+let stalledProxy;
 let browser;
 let relay;
 let observer;
@@ -332,7 +335,21 @@ try {
     await silent.goto(`http://127.0.0.1:${slow.address().port}/?${ROOTS[root].query}live=1&file=${file}`);
     const unreachable = await until('the page says the server could not be reached', async () => (await silent.locator('#status').innerText().catch(() => '')).startsWith('The server could not be reached.'), 35_000).catch(() => false);
     const silentFor = Date.now() - silentFrom;
-    check(unreachable && silentFor < 35_000 && (await silent.locator('#status a').innerText().catch(() => '')) === 'Try again', 'a server that never answers who is signed in leaves the page on "The server could not be reached." with Try again within 35 s, not on Loading for ever', `${await silent.locator('#status').innerText().catch(() => '')} after ${silentFor} ms`);
+    check(unreachable && silentFor >= 19_000 && silentFor < 35_000 && (await silent.locator('#status a').innerText().catch(() => '')) === 'Try again', 'a server that never answers who is signed in leaves the page on "The server could not be reached." with Try again after the 20 s limit of the request (19 to 35 s: the timeout did the work, not a fast failure), not on Loading for ever', `${await silent.locator('#status').innerText().catch(() => '')} after ${silentFor} ms`);
+    // A server that answers who is signed in with a 200 and then stalls the body: the limit covers the body too, or the page is left on
+    // Loading for ever with a response in hand (`session.json()` has no time of its own).
+    stalled = createHttpServer((request, response) => {
+        response.writeHead(200, { 'content-type': 'application/json', 'content-length': '200' });
+        response.write('{"workspace":');
+    });
+    await new Promise((resolve) => stalled.listen(0, '127.0.0.1', resolve));
+    stalledProxy = await startProxy({ dir, port: 0, server: `http://127.0.0.1:${stalled.address().port}`, token: pageToken, timeoutMs: 120_000 });
+    const bodyPage = await context.newPage();
+    const bodyFrom = Date.now();
+    await bodyPage.goto(`http://127.0.0.1:${stalledProxy.address().port}/?${ROOTS[root].query}live=1&file=${file}`);
+    const bodyUnreachable = await until('the page says the server could not be reached', async () => (await bodyPage.locator('#status').innerText().catch(() => '')).startsWith('The server could not be reached.'), 35_000).catch(() => false);
+    const bodyFor = Date.now() - bodyFrom;
+    check(bodyUnreachable && bodyFor >= 19_000 && bodyFor < 35_000 && (await bodyPage.locator('#status a').innerText().catch(() => '')) === 'Try again', 'a server that answers who is signed in with a 200 and stalls its body leaves the page on "The server could not be reached." with Try again after the 20 s limit, not on Loading for ever', `${await bodyPage.locator('#status').innerText().catch(() => '')} after ${bodyFor} ms`);
     // The first load of the file: the page would wait for ever (the loop of the browser half waits for each request, so nothing else, the
     // app's timer included, runs while one is out). The request gives itself up after 20 s, the page says it is offline and the app tries
     // again. The server of this check has no sign-in routes, as a development server: Playwright answers the page's question for the
@@ -356,6 +373,9 @@ try {
     web?.close();
     bad?.close();
     slow?.close();
+    stalledProxy?.close();
+    stalled?.closeAllConnections();
+    stalled?.close();
     clearInterval(pings);
     observer?.close();
     relay?.cut();

@@ -51,12 +51,22 @@ try {
         };
         const failed = Object.hasOwn(FAILED, params.get('login_error')) ? FAILED[params.get('login_error')] : null;
         let session = null;
+        let who = null;
         // A server that accepts the connection and never answers must not leave the page on Loading for ever: after 20 s (the limit of the
-        // app's own requests, `meldframe-net-web` `fetch.rs`) the request is given up and the page says it cannot reach the server.
+        // app's own requests, `meldframe-net-web` `fetch.rs`) the request is given up and the page says it cannot reach the server. The
+        // timer runs until the body of a 200 has been read as well, because a body that stalls is the same silence.
         const giveUp = new AbortController();
         const timer = setTimeout(() => giveUp.abort(), 20000);
         try {
             session = await fetch('/v1/session', { credentials: 'same-origin', signal: giveUp.signal });
+            if (session.status === 200) {
+                try {
+                    who = await session.json();
+                } catch (error) {
+                    console.warn('meldframe-web-rune: /v1/session did not answer JSON: ' + error);
+                    if (giveUp.signal.aborted) session = null; // the body stalled: no answer
+                }
+            }
         } catch (error) {
             console.warn('meldframe-web-rune: /v1/session: ' + error);
         } finally {
@@ -84,12 +94,6 @@ try {
         } else {
             // The app marks its own ops by actor: a cookie session knows it from /v1/session (the server reads
             // the credential, never the query). A ?actor= still wins, for the scripts that test the transport.
-            let who = null;
-            try {
-                who = await session.json();
-            } catch (error) {
-                console.warn('meldframe-web-rune: /v1/session did not answer JSON: ' + error);
-            }
             if (typeof who?.actor !== 'string') throw new Error('The server did not say who you are.');
             open_live_actor(bar, who.actor);
         }
