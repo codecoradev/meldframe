@@ -187,6 +187,19 @@ web-rune-frames *args:
 web-rune-scripts-test:
     node --test frontends/rune/apps/web-rune/scripts/*.test.mjs
 
+# Build the container image of the server and the Rune web editor (Dockerfile; docs/operations.md, "Running the image"): tag meldframe-server:<commit>, or
+# $MELDFRAME_REGISTRY/meldframe-server:<commit> when MELDFRAME_REGISTRY is set. Needs docker. Extra `docker build` arguments go after `--` on `sh scripts/image.sh build`
+image-build *args:
+    sh scripts/image.sh build {{args}}
+
+# Run the image and check it (the user, the refusal of a start with no way to sign in, the health check, the page and its headers, a read-only root, a clean stop)
+image-verify:
+    sh scripts/image.sh verify
+
+# Push the tags that `just image-build` made to $MELDFRAME_REGISTRY (host[:port][/namespace]). Refuses a dirty tree and an unset registry; `docker login` is yours. CI never pushes.
+image-push *args:
+    sh scripts/image.sh push {{args}}
+
 # Build the wasm bridge for Node and drive it (the JSON boundary of the web client)
 wasm-smoke:
     bash tools/check-wasm.sh
@@ -212,5 +225,5 @@ check:
     bash scripts/mutation-check-portable-test.sh
     bash scripts/connect-claude-test.sh
     bash scripts/dev-env-test.sh
-    @for f in scripts/pg-start.sh scripts/pg-start-test.sh scripts/portable-shell-test.sh scripts/mutation-check-portable-test.sh tools/mutation-check-sync.sh tools/mutation-check-auth.sh scripts/dev-seed.sh scripts/dev.sh scripts/dev-env.sh scripts/dev-env-test.sh tools/dev-smoke.sh tools/connect-claude.sh scripts/connect-claude-test.sh; do bash -n "$f" || exit 1; done && echo "check (scripts): syntax ok"
+    @for f in scripts/pg-start.sh scripts/pg-start-test.sh scripts/portable-shell-test.sh scripts/mutation-check-portable-test.sh tools/mutation-check-sync.sh tools/mutation-check-auth.sh scripts/dev-seed.sh scripts/dev.sh scripts/dev-env.sh scripts/dev-env-test.sh tools/dev-smoke.sh tools/connect-claude.sh scripts/connect-claude-test.sh scripts/image.sh; do bash -n "$f" || exit 1; done && echo "check (scripts): syntax ok"
     @echo "left to CI and the nightly: 'just wasm-test', 'cargo xtask licences --check', 'bash tools/check-migrations.sh' (after 'just dev-db')"

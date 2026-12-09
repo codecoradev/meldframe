@@ -20,6 +20,7 @@
 # pr-checks.yml). Keep the job names as they are. The compile caches are saved by ci-cache.yml on every push to
 # `develop` and only read here (a pull request's own cache is visible to that pull request alone). The Cora review in CI is disabled. The `oracle` and `rune` jobs are not
 # required yet (`rune` builds the Rune workspace under frontends/rune and is skipped unless a pull request changes it).
+# `image` builds the container image and runs it, never pushes it, and is not required either (it runs when a file of its recipe changes).
 #
 # This is the GitHub Actions copy. The Gitea copy in .gitea/workflows/ is kept (Actions are off in the Gitea repository) for the day it is
 # hosted there again; the check scripts in scripts/ci/ are shared by both.
@@ -60,6 +61,7 @@ jobs:
     outputs:
       main: ${{ steps.paths.outputs.main }}
       rune: ${{ steps.paths.outputs.rune }}
+      image: ${{ steps.paths.outputs.image }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -356,6 +358,26 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/develop' }}
       - name: Build the release server and check what it holds and does
         run: sh scripts/ci/release-binary.sh release
+
+  # The container image (docs/operations.md, "Running the image"): the Dockerfile builds the server as a release is built and the
+  # Rune web page, and `scripts/image.sh verify` runs the result (the user, the refusal of a start with no way to sign in, the
+  # health check, the page and its headers, a read-only root, a clean stop). It BUILDS ONLY: nothing is pushed, CI holds no
+  # registry credential and none is to be added here; pushing to the internal registry is the operator's (`scripts/image.sh
+  # push`). A job of its own and not one of the required contexts. It runs when the `changes` job says a file of the
+  # recipe changed (the `image` line of scripts/ci/changed-paths.sh, fail-open like the others) and takes about twenty minutes
+  # from a cold cache: the build cache of BuildKit is not kept between runs.
+  image:
+    name: image
+    needs: changes
+    if: ${{ needs.changes.outputs.image == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build the image (no push)
+        run: sh scripts/image.sh build
+      - name: Run it and check what it does
+        run: sh scripts/image.sh verify
 
   # The fidelity oracle (E4.2, docs/fidelity-contract.md section 7): the product export in Chromium against the layout
   # core, on the hand-written fixtures and 50 seeded fuzz documents. A job of its own and not one of the required
