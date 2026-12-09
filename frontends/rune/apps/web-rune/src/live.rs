@@ -118,6 +118,9 @@ pub fn open_live_actor(bar: bool, actor: String) -> Result<(), JsError> {
         .and_then(|w| w.location().search().ok())
         .unwrap_or_default();
     let (file, from_query) = page_args_of(&query).map_err(JsError::new)?;
+    // What the server answered is text like any other that enters the page (U9): it passes the actor rule
+    // before it reaches the app layer.
+    meldframe_text::actor(&actor).map_err(|_| JsError::new("the server named an actor that is not usable"))?;
     let actor = if from_query == meldframe_net_web::DEFAULT_ACTOR {
         actor
     } else {
