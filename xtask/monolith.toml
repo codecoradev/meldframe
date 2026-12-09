@@ -154,7 +154,7 @@ ban = ["strip_prefix(\"0x\")"]
 [[allow_copy]]
 fns = [
     "crates/core/meldframe-activity/src/note.rs::fmt",
-    "crates/core/meldframe-checkpoints/src/label.rs::fmt",
+    "crates/core/meldframe-activity/src/checkpoints/label.rs::fmt",
 ]
 reason = "two newtypes print their text the same way; one shared newtype or macro"
 

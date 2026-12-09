@@ -10,8 +10,11 @@
 //! The note is the agent's plain text on a batch. [`Note::parse`] is the server's check (a bad note refuses the whole
 //! call) and [`Note::clean`] is the app layer's second check (it cuts what the first would refuse, from every header
 //! it takes in, because a header arrives from a socket and a route and the app layer trusts neither).
+//!
+//! The rules of checkpoints (E5.3, ADR-0023), which `checkpoint-store` keeps rows for, are the module [`checkpoints`].
 
 mod actor;
+pub mod checkpoints;
 mod feed;
 mod header;
 mod in_effect;

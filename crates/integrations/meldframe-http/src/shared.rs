@@ -12,7 +12,7 @@ use crate::slots::Slots;
 use crate::submitter::Submitter;
 use axum::http::{HeaderMap, Method};
 use meldframe_activity::BatchSink;
-use meldframe_checkpoints::RunSink;
+use meldframe_activity::checkpoints::RunSink;
 use meldframe_host::{AcceptedKinds, MinVersions, Principal};
 use meldframe_ratelimit::{Rate, RateLimiter};
 use std::sync::{Arc, OnceLock};

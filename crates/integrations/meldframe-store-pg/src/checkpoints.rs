@@ -10,7 +10,7 @@
 use super::{PgStore, room_key};
 use crate::db::{db_i64, from_db_seq};
 use checkpoint_store::{CheckpointError, CheckpointStore, Held, Made, Plan, plan};
-use meldframe_checkpoints::{Checkpoint, Kind, Label, NewCheckpoint};
+use meldframe_activity::checkpoints::{Checkpoint, Kind, Label, NewCheckpoint};
 use sqlx::{PgConnection, Row, postgres::PgRow};
 
 /// A database error as the seam's: a foreign key violation (a row for a file that has no ops yet) can never succeed

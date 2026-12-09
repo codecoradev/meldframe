@@ -16,7 +16,6 @@ contract = []
 
 [dependencies]
 meldframe-activity = { path = "../../../core/meldframe-activity" }
-meldframe-checkpoints = { path = "../../../core/meldframe-checkpoints" }
 
 [lints]
 workspace = true

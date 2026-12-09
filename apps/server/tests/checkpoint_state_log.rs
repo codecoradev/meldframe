@@ -4,7 +4,7 @@
 
 mod checkpoint_world;
 use checkpoint_world::*;
-use meldframe_checkpoints::{Kind, NewCheckpoint};
+use meldframe_activity::checkpoints::{Kind, NewCheckpoint};
 use meldframe_host::{Principal, Snapshot, Store, StoredOp};
 use meldframe_http::mcp::Reader;
 use meldframe_revert::{LoggedOp, state_at};

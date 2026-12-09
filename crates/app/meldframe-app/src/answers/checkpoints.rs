@@ -1,8 +1,8 @@
 //! The checkpoint routes: the list, a post, the file at a checkpoint, and the `checkpoint` frame.
 
 use super::error_code;
+use meldframe_activity::checkpoints::{MAX_LABEL_CHARS, MAX_PER_FILE};
 use meldframe_app_model::{Action, CheckpointRequest, CheckpointRow, Frame, MAX_SAFE_INT};
-use meldframe_checkpoints::{MAX_LABEL_CHARS, MAX_PER_FILE};
 use meldframe_protocol::Node;
 use meldframe_text::actor;
 use serde::Deserialize;

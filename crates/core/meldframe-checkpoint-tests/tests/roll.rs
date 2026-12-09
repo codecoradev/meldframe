@@ -4,7 +4,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_checkpoints::{
+use meldframe_activity::checkpoints::{
     Checkpoint, Kind, Label, MAX_BEFORE, MAX_MANUAL, MAX_MANUAL_PER_ACTOR, MAX_PER_FILE,
     MAX_RUN_START, MAX_RUN_START_PER_ACTOR, NewCheckpoint, Refusal, roll,
 };

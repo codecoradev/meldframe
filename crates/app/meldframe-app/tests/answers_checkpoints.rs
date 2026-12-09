@@ -78,7 +78,7 @@ fn bad_rows() -> Vec<Value> {
         json!({"atMs": -1}),
         json!({"atMs": "<absent>"}),
         json!({"label": 5}),
-        // A label is 128 characters at most (meldframe_checkpoints::MAX_LABEL_CHARS); an actor 128 bytes.
+        // A label is 128 characters at most (meldframe_activity::checkpoints::MAX_LABEL_CHARS); an actor 128 bytes.
         json!({"label": long("x", 129)}),
         json!({"about": ""}),
         json!({"about": long("a", 129)}),

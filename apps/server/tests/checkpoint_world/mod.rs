@@ -7,7 +7,7 @@ mod common;
 use checkpoint_store::{CheckpointError, CheckpointStore, Made, MemoryCheckpoints};
 pub use common::*;
 use futures_util::{SinkExt, StreamExt};
-use meldframe_checkpoints::{Checkpoint, NewCheckpoint};
+use meldframe_activity::checkpoints::{Checkpoint, NewCheckpoint};
 use meldframe_host::{Accepted, Op, Principal, StoredOp};
 use meldframe_http::checkpoints::{
     Checkpoints, Gate, Log, Past, Publish, StateLimits, install_with,

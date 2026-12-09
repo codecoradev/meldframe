@@ -5,7 +5,7 @@ use crate::names::{BAD_NAME, valid_file, valid_tool};
 use crate::reply::{Failure, Reply};
 use crate::shared::Shared;
 use crate::wire::WireOp;
-use meldframe_checkpoints::{RunCall, RunSink, is_agent};
+use meldframe_activity::checkpoints::{RunCall, RunSink, is_agent};
 use meldframe_host::batch::Guard;
 use meldframe_host::{Op, Principal, Refusal};
 use std::sync::Arc;

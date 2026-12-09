@@ -2,7 +2,7 @@
 //!
 //! The shell hands over the status and the text it received (`meldframe_app_model::Wire`); this reads the text with the serde
 //! types of the app layer and holds each field to the bound the server itself keeps: the constants of the crate that owns
-//! the rule (`meldframe-activity`, `meldframe-checkpoints`, `meldframe-text`), never a copy of them here.
+//! the rule (`meldframe-activity`, `meldframe_activity::checkpoints`, `meldframe-text`), never a copy of them here.
 //!
 //! "Everything here comes from the network and is trusted for nothing": a body that is not the server's (a proxy's page, a
 //! field missing, mistyped or out of bound) is the failure of its request with the code `unavailable`, and the state does

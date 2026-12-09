@@ -1,10 +1,10 @@
 //! The checkpoints of the file in the app layer (E5.3, ADR-0023), the parts that read no `App`: what makes a row of the
 //! server fit to show (the second check), the list as the server last said it, how a row announced by a frame joins it,
 //! and what a revert or a restore is waiting for. The rules themselves (the label, the shape of a row, the roll) are
-//! `meldframe-checkpoints`, called here and not written again.
+//! `meldframe_activity::checkpoints`, called here and not written again.
 
+use meldframe_activity::checkpoints::{self as rules, Kind, Label, NewCheckpoint};
 use meldframe_app_model::{ActorView, Checkpoint, CheckpointKind, CheckpointRow};
-use meldframe_checkpoints::{self as rules, Kind, Label, NewCheckpoint};
 use meldframe_protocol::Node;
 
 fn kind_of(kind: CheckpointKind) -> Kind {
@@ -94,7 +94,7 @@ pub enum Taken {
 }
 
 /// A row announced by a frame (or by the answer of a create) joins `list`. A row above the highest held rolls the rows
-/// its share no longer holds out, by the one function of the server (`meldframe_checkpoints::roll`), which is how the
+/// its share no longer holds out, by the one function of the server (`meldframe_activity::checkpoints::roll`), which is how the
 /// roll is known here: the server does not announce it.
 pub fn take(list: &mut Vec<Checkpoint>, row: CheckpointRow) -> Taken {
     let top = list.first().map_or(0, |c| c.n);

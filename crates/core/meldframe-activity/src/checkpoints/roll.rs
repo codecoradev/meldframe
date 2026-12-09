@@ -5,7 +5,7 @@
 //! to push another's rows out. So each kind has its share of the file, rows roll only within their own share, and a
 //! `manual` row is refused at its share and never rolled out.
 
-use crate::{Checkpoint, MAX_MANUAL_PER_ACTOR, MAX_RUN_START_PER_ACTOR, NewCheckpoint, Share};
+use super::{Checkpoint, MAX_MANUAL_PER_ACTOR, MAX_RUN_START_PER_ACTOR, NewCheckpoint, Share};
 
 /// The plan for one new row: the number it takes, the counter after it, and the rows of the file that go with it.
 #[derive(Debug, Clone, PartialEq, Eq)]
