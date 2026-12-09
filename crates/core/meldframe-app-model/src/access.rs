@@ -4,7 +4,7 @@
 //! The vocabulary is `meldframe-app-access-model`; the rules are `meldframe-app-access`.
 
 use crate::actor::ActorView;
-use meldframe_app_access_model::vocab::{
+use crate::vocab::{
     AccessClock, ApprovalDecision, GrantAction, GrantStatus, RevokeInfo, SessionState, Tier,
     TierLine,
 };
