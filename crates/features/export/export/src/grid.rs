@@ -1,13 +1,12 @@
 //! The declarations of a grid frame and of a child of one (`docs/grid-layout.md` section 7, rules G6 a and G6 b).
+//!
 //! The track text and the frame rules are read from the node; the cell lines and the G6 b answer read the spot the
 //! layout core placed the child at (`meldframe_layout::grid_spots`), so the HTML agrees with the canvas by asking
 //! the one rule instead of computing it again.
 
-use crate::decl::{Decl, d, px};
+use crate::names::px;
+use crate::prop::{Decl, Spot, d, sides};
 use meldframe_protocol::{Align, Justify, LayoutMode, Node, NodeKind, SizeMode, Track, TrackKind};
-
-/// Where a child of a grid frame sits: the 1-based first column and row and the counts.
-pub(crate) type Spot = (usize, usize, usize, usize);
 
 /// Whether `n` is a grid frame.
 pub(crate) fn is_grid(n: &Node) -> bool {
@@ -75,7 +74,7 @@ pub(crate) fn frame_decls(n: &Node) -> Vec<Decl> {
         out.push(d("gap", px(n.gap)));
     }
     let p = n.pad();
-    if let Some(v) = crate::decl::sides_pub(p.top, p.right, p.bottom, p.left) {
+    if let Some(v) = sides(p.top, p.right, p.bottom, p.left) {
         out.push(d("padding", v));
     }
     let items = |a: Align| match a {

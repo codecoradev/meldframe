@@ -1,7 +1,8 @@
 //! The walk over the frame: the render step, the styles, the variables, and the document.
 
-use crate::decl::{Cx, Place, Style, attrs, style, tag};
+use crate::decl::{Place, attrs, style, tag};
 use crate::names::{css_escape, escape};
+use crate::prop::{Cx, Style};
 use crate::report::Report;
 use crate::{Export, ExportError, ExportOptions, Format, tw, vars};
 use meldframe_layout::{Rect, compute_rects, layout_findings};
@@ -99,7 +100,7 @@ pub(crate) fn export(
         report.warn(f.code, Some(&f.id), f.message);
     }
     // The spot of every child of every grid frame of the subtree, from the core: one placement the walk reads.
-    let mut spots: HashMap<String, crate::grid::Spot> = HashMap::new();
+    let mut spots: HashMap<String, crate::prop::Spot> = HashMap::new();
     for n in &sub {
         if meldframe_layout::is_grid_frame(n) {
             for (id, col, row, cols, rows) in meldframe_layout::grid_spots(&sub, &n.id) {
