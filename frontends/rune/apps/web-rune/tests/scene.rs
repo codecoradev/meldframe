@@ -108,7 +108,7 @@ fn both_entry_points_take_the_root_from_entry_spec_and_the_flag() {
 
 #[test]
 fn the_page_asks_for_the_bar_only_by_its_query() {
-    let page = code_of("web/index.html");
+    let page = code_of("web/boot.js");
     assert!(page.contains("constbar=params.get('root')==='bar';"));
     // The gate passes the actor /v1/session answered: the call goes through open_live_actor.
     assert!(page.contains("open_live_actor(bar,who.actor);"));

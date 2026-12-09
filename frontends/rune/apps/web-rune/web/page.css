@@ -1,0 +1,5 @@
+/* The sheet of the Rune web page (index.html): the app draws the window itself, so the page only gives it the whole viewport and
+   shows the loading and error words. It is a file, not a style element, because the editor server's policy has no `unsafe-inline`
+   for styles either. */
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+#status { font: 16px system-ui; padding: 24px; }
