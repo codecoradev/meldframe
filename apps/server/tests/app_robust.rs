@@ -1,7 +1,7 @@
 //! Bad input, retries, a diverged file, gaps and render lists.
 
-mod common;
-use common::*;
+mod app_session_world;
+use app_session_world::*;
 use meldframe_app::{Action, App, Connection, CreateKind, Effect, Event, Frame};
 use meldframe_protocol::{Command, NodePatch};
 

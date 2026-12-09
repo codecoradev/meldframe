@@ -119,7 +119,22 @@ want=("$@")
 current=""
 trap '[ -n "$current" ] && { rm -f "$current.mutation"; git checkout -- "$current"; }' EXIT
 killed=0; survived=0
-crates=(-p meldframe-history -p meldframe-app -p meldframe-app-tests -p meldframe-variables-rename-tests)
+crates=(-p meldframe-history -p meldframe-app -p meldframe-variables-rename-tests)
+# The app sessions against the real in-memory server are test files of the server (apps/server/tests), named one by one so
+# that a mutant does not run the whole server suite.
+server_tests=(-p meldframe-server --test app_connection --test app_gesture_session --test app_reload --test app_reload_halted
+  --test app_restart --test app_robust --test app_session --test app_session_faults --test activity_healing
+  --test activity_two_editors_and_an_agent --test activity_wire)
+# Both groups of tests; the server's run only when the first group passed, unless every failure is wanted.
+run_tests() {
+  cargo test "${crates[@]}" "$@"
+  local first=$?
+  if [ $first -ne 0 ] && [[ " $* " != *" --no-fail-fast "* ]]; then return $first; fi
+  cargo test "${server_tests[@]}" "$@"
+  local second=$?
+  [ $first -ne 0 ] && return $first
+  return $second
+}
 while IFS=$'\t' read -r name file from to what; do
   if [ ${#want[@]} -gt 0 ] && [[ ! " ${want[*]} " == *" $name "* ]]; then continue; fi
   if ! git diff --quiet -- "$file"; then echo "FAIL: $file has local changes; commit or stash them first"; exit 2; fi
@@ -137,18 +152,18 @@ while IFS=$'\t' read -r name file from to what; do
   rm -f "$file.mutation"
   if git diff --quiet -- "$file"; then echo "FAIL: $name: the pattern was not found in $file"; exit 2; fi
   # A mutant that does not compile, or a cargo failure unrelated to it, is not a kill: build first.
-  if ! cargo test "${crates[@]}" --no-run >"$LOGS/mutation-$name.build.log" 2>&1; then
+  if ! run_tests --no-run >"$LOGS/mutation-$name.build.log" 2>&1; then
     git checkout -- "$file"
     current=""
     echo "BROKEN:   $name does not build (see $LOGS/mutation-$name.build.log)"
     exit 2
   fi
-  MELDFRAME_SEEDS=${MELDFRAME_MUTATION_SEEDS:-100} cargo test "${crates[@]}" >"$LOGS/mutation-$name.log" 2>&1
+  MELDFRAME_SEEDS=${MELDFRAME_MUTATION_SEEDS:-100} run_tests >"$LOGS/mutation-$name.log" 2>&1
   status=$?
   # The full pass runs when the quick pass found nothing, and also when it stopped without a failing test (a test
   # binary that crashed hides the binaries after it), so BROKEN is only decided on the full suite.
   if [ $status -eq 0 ] || ! grep -qE '^test [A-Za-z0-9_:]+ \.\.\. FAILED$' "$LOGS/mutation-$name.log"; then
-    cargo test "${crates[@]}" --no-fail-fast >"$LOGS/mutation-$name.log" 2>&1
+    run_tests --no-fail-fast >"$LOGS/mutation-$name.log" 2>&1
     status=$?
   fi
   git checkout -- "$file"

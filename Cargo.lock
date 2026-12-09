@@ -1084,21 +1084,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "meldframe-activity-app-tests"
-version = "0.0.0"
-dependencies = [
- "meldframe-app",
- "meldframe-app-harness",
- "meldframe-app-model",
- "meldframe-host",
- "meldframe-module",
- "meldframe-protocol",
- "meldframe-server",
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "meldframe-app"
 version = "0.0.0"
 dependencies = [
@@ -1158,19 +1143,6 @@ dependencies = [
  "serde",
  "serde_json",
  "ts-rs",
-]
-
-[[package]]
-name = "meldframe-app-tests"
-version = "0.0.0"
-dependencies = [
- "meldframe-app",
- "meldframe-app-harness",
- "meldframe-host",
- "meldframe-module",
- "meldframe-protocol",
- "meldframe-server",
- "serde_json",
 ]
 
 [[package]]
@@ -1567,6 +1539,7 @@ dependencies = [
  "http-body-util",
  "meldframe-activity",
  "meldframe-app",
+ "meldframe-app-harness",
  "meldframe-app-model",
  "meldframe-auth",
  "meldframe-core",
@@ -1591,6 +1564,7 @@ dependencies = [
  "meldframe-text",
  "reqwest",
  "rmcp",
+ "serde",
  "serde_json",
  "sqlx",
  "tokio",

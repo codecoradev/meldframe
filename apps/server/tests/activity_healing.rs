@@ -1,7 +1,7 @@
 //! The activity panel's counts, heal rules and memo under the cases the first review found: batches with nothing to
 //! show, an answer of the review route that races a frame, a clock that runs while the connection is down, an answer
 //! that is not the one rule (d) waits for, and a reload at the same number. One editor on the harness of
-//! `meldframe-app-tests`; where a test says so the ops go through the real `meldframe_server::Server` (gate, room, log),
+//! `meldframe-app-harness`; where a test says so the ops go through the real `meldframe_server::Server` (gate, room, log),
 //! otherwise (and always for headers, batch frames and route answers) they are scripted frames.
 
 use meldframe_app::{Action, Effect, Frame};

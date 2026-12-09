@@ -196,7 +196,5 @@ reason = "audit D12: the `Extra::call` method of three tools, each a one-line de
 # MM6: crates that only hold tests today. Issue #316 moves each into the crate it tests and removes
 # its entry; a shared harness with source of its own is not listed.
 [allow_test_crate]
-"meldframe-activity-app-tests" = "moves into the crate it tests (#316)"
-"meldframe-app-tests" = "moves into the crate it tests (#316)"
 "meldframe-variables-rename-tests" = "moves into the crate it tests (#316)"
 "meldframe-variables-tests" = "moves into the crate it tests (#316)"
