@@ -37,7 +37,7 @@ LOGS=${TMPDIR:-/tmp}  # where the logs of a mutant go
 # a here-document in `$( )` even when the delimiter is quoted, and this table has unbalanced parentheses and quotes.
 IFS= read -r -d '' MUTATIONS <<'TABLE' || true
 deps-client	crates/core/meldframe-history/src/sync/replica.rs	if kind == OpKind::Edit {	if true {	the replica never names dependencies on an undo or redo
-deps-server	crates/core/meldframe-sync-props/tests/sim/server.rs	.any(|d| !self\.idem\.contains_key(&(actor\.to_string(), d\.clone())))	.any(|_| false)	the server accepts an op although a dependency was not applied
+deps-server	crates/core/meldframe-history/tests/sync_sim/server.rs	.any(|d| !self\.idem\.contains_key(&(actor\.to_string(), d\.clone())))	.any(|_| false)	the server accepts an op although a dependency was not applied
 cascade	crates/core/meldframe-history/src/sync/replica/rebuild.rs	let alive = !p\.out\.deps\.iter()\.any(|d| dead\.contains(d))	let alive = true	a refused op does not take its dependents with it
 per-actor-undo	crates/core/meldframe-history/src/undo/remote.rs	drop_fields(&mut patch, rp);	let _ = rp;	undo keeps its old value for a field another actor wrote after me
 put-back	crates/core/meldframe-history/src/undo/runs.rs	if restore && alive && m\.shadow\.strikes < 2 {	if false {	a refused undo or redo does not put the history step back
@@ -119,7 +119,7 @@ want=("$@")
 current=""
 trap '[ -n "$current" ] && { rm -f "$current.mutation"; git checkout -- "$current"; }' EXIT
 killed=0; survived=0
-crates=(-p meldframe-history -p meldframe-sync-props -p meldframe-app -p meldframe-app-tests -p meldframe-variables-rename-tests)
+crates=(-p meldframe-history -p meldframe-app -p meldframe-app-tests -p meldframe-variables-rename-tests)
 while IFS=$'\t' read -r name file from to what; do
   if [ ${#want[@]} -gt 0 ] && [[ ! " ${want[*]} " == *" $name "* ]]; then continue; fi
   if ! git diff --quiet -- "$file"; then echo "FAIL: $file has local changes; commit or stash them first"; exit 2; fi

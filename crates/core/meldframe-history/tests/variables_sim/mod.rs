@@ -146,7 +146,7 @@ impl Sim {
                 .unwrap_or(30),
         );
         panic!(
-            "seed {seed}: {msg}\nreplay: MELDFRAME_SEED={seed} cargo test -p meldframe-variables-props\nlast steps:\n{}",
+            "seed {seed}: {msg}\nreplay: MELDFRAME_SEED={seed} cargo test -p meldframe-history --test variables_props\nlast steps:\n{}",
             self.trace[from..].join("\n"),
             seed = self.seed,
         )

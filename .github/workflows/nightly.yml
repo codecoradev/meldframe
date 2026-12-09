@@ -173,12 +173,12 @@ jobs:
         run: |
           v=$(cargo metadata --format-version 1 | python3 -c 'import json,sys; print(next(p["version"] for p in json.load(sys.stdin)["packages"] if p["name"]=="wasm-bindgen"))')
           cargo install wasm-bindgen-cli --version "$v" --locked
-      - run: cargo test --target wasm32-unknown-unknown --tests -p meldframe-order -p meldframe-check -p meldframe-css -p meldframe-text -p meldframe-core -p meldframe-layout -p meldframe-render -p meldframe-export-tests -p meldframe-history -p meldframe-sync-props -p meldframe-variables-tests -p meldframe-variables-limits-tests -p meldframe-variables-rename-tests -p meldframe-app -p variables-import -p activity-store -p meldframe-variables-props -p html-import -p meldframe-headless -p meldframe-identity -p meldframe-auth -p meldframe-oidc -p meldframe-app-access
+      - run: cargo test --target wasm32-unknown-unknown --tests -p meldframe-order -p meldframe-check -p meldframe-css -p meldframe-text -p meldframe-core -p meldframe-layout -p meldframe-render -p meldframe-export-tests -p meldframe-history -p meldframe-variables-tests -p meldframe-variables-rename-tests -p meldframe-app -p variables-import -p activity-store -p html-import -p meldframe-headless -p meldframe-identity -p meldframe-auth -p meldframe-oidc -p meldframe-app-access
       # The browser bridge (E1.6): build meldframe-wasm with wasm-bindgen and drive it from Node (tools/check-wasm.sh).
       - name: wasm bridge smoke test
         run: bash tools/check-wasm.sh
 
-  # More seeds than a pull request run (600, the default of `cargo test --workspace`; meldframe-variables-props defaults to 200, so it gets 30 times its default).
+  # More seeds than a pull request run (600, the default of `cargo test --workspace`; the variable property tests default to 200, so they get 30 times their default).
   property-tests:
     name: property-tests
     runs-on: ubuntu-latest
@@ -190,7 +190,7 @@ jobs:
           toolchain: stable
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - name: more seeds
-        run: MELDFRAME_SEEDS=6000 cargo test --release -p meldframe-history -p meldframe-sync-props -p meldframe-variables-props
+        run: MELDFRAME_SEEDS=6000 cargo test --release -p meldframe-history
 
   # The E1.1 mutation check: each rule switched off must make a test fail (tools/mutation-check-sync.sh).
   # A job of its own, so its time does not add to the seeds run and one failure does not hide the other.

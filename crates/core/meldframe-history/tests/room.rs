@@ -13,7 +13,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-#[path = "sim/random.rs"]
+#[path = "sync_sim/random.rs"]
 mod random;
 
 use meldframe_history::sync::{OpKind, Outgoing, Replica, ReplicaError};

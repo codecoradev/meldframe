@@ -24,6 +24,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
+#[path = "sync_sim/mod.rs"]
 mod sim;
 
 use sim::{Stats, run_seed, run_seed_with};
