@@ -2,7 +2,7 @@
 
 use super::{SharedServer, failure_of};
 use crate::SubmitError;
-use meldframe_batch::Stop;
+use meldframe_host::batch::Stop;
 use meldframe_host::{Accepted, Op, Principal};
 use meldframe_http::{Failure, Guard, Submitter};
 
@@ -19,7 +19,7 @@ impl Submitter for SharedServer {
             .map_err(|e| failure_of(&e))
     }
 
-    /// All or nothing: the batch is checked against the room (`meldframe_batch::check`) under the same lock
+    /// All or nothing: the batch is checked against the room (`meldframe_host::batch::check`) under the same lock
     /// that then submits it, so no other writer can slip in between. Then it goes through the gate as usual.
     fn submit_atomic(
         &self,
@@ -46,7 +46,7 @@ impl Submitter for SharedServer {
         }
         let checked = s
             .with_room(ws, file, |room| {
-                meldframe_batch::check(room, &who.actor, &ops, &guards)
+                meldframe_host::batch::check(room, &who.actor, &ops, &guards)
             })
             .expect("the room was just opened");
         let done = match checked {
@@ -60,7 +60,7 @@ impl Submitter for SharedServer {
                 Err(Failure::Batch { index, refusal })
             }
             Err(Stop::Store(e)) => {
-                let down = SubmitError::Rooms(meldframe_rooms::RegistryError::Room(
+                let down = SubmitError::Rooms(meldframe_host::rooms::RegistryError::Room(
                     meldframe_host::RoomError::Store(e.clone()),
                 ));
                 s.record_call(tool, file, who, Some(&down));

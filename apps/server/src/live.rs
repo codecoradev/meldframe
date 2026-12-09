@@ -14,9 +14,9 @@
 
 use crate::clock;
 use crate::{Server, limits, room_key};
+use meldframe_host::rooms::RegistryError;
 use meldframe_host::{Principal, Store, StoreError, StoredOp};
 use meldframe_protocol::ServerMsg;
-use meldframe_rooms::RegistryError;
 use meldframe_stream::{Config, JoinError, Joined, Streams};
 
 pub use meldframe_stream::{Frame, StreamError, StreamId};

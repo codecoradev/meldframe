@@ -29,7 +29,7 @@ pub use limits::{
 pub use live::{
     Frame, LIVE_CONFIG, MAX_LIVE_STREAMS, StreamId, SubscribeError, Subscription, TOUCH_WINDOW_MS,
 };
-pub use meldframe_approvals::AnswerError;
+pub use meldframe_host::approvals::AnswerError;
 pub use meldframe_store_pg::{
     AnyStore, Backing, DEFAULT_POOL_SIZE, PERMANENT_STORE_ERROR, PgCallLog, PgStore, RAW_WORKSPACE,
     Usage, room_key, split_room_key,

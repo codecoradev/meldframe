@@ -29,7 +29,7 @@ tokio = { version = "1", features = ["rt", "time"] }
 
 [dev-dependencies]
 meldframe-principal = { path = "../../core/meldframe-principal", features = ["test-support"] }
-meldframe-approvals = { path = "../../core/meldframe-approvals" }
+meldframe-host = { path = "../../core/meldframe-host" }
 # The stand-in for the provider: a tool crate, so only a dev-dependency may name it (`cargo xtask deps-check`).
 meldframe-fake-idp = { path = "../../core/meldframe-fake-idp" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net"] }

@@ -1,9 +1,9 @@
 //! The one authenticator the assembly gives the server: each credential goes to the authenticator that reads it, and a
 //! development token is known only when the host handed in its table.
 
-use meldframe_approvals::{AnswerError, Approval, ApprovalState, DecideError};
 use meldframe_auth::{AuthError, Authenticator, Credential, DevTokens};
 use meldframe_fake_idp::{Client, FakeIdp, Settings as FakeSettings};
+use meldframe_host::approvals::{AnswerError, Approval, ApprovalState, DecideError};
 use meldframe_http_approvals::Approver;
 use meldframe_identity_wire::{Config, Options, Wired, wire_memory};
 use meldframe_principal::{Kind, PersonRef};

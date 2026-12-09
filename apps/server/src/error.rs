@@ -1,8 +1,8 @@
 //! Why a submit wrote nothing, or stopped part way.
 
-use meldframe_approvals::ApprovalRefusal;
+use meldframe_host::approvals::ApprovalRefusal;
+use meldframe_host::rooms::RegistryError;
 use meldframe_host::{Refusal, RoomError};
-use meldframe_rooms::RegistryError;
 use std::fmt;
 
 /// Why `Server::submit_tool` wrote nothing, or stopped part way.

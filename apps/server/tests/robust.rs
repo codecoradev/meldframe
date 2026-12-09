@@ -156,7 +156,7 @@ async fn file_names_the_server_should_not_see_are_invalid() {
 async fn a_file_that_fails_the_load_check_is_unavailable_with_its_code_in_the_log() {
     use meldframe_check::LoadError;
     use meldframe_host::RoomError;
-    use meldframe_rooms::RegistryError;
+    use meldframe_host::rooms::RegistryError;
     use meldframe_server::{SubmitError, failure_of};
     let err = SubmitError::Rooms(RegistryError::Room(RoomError::BadSnapshot {
         seq: 3,
@@ -180,8 +180,8 @@ async fn a_file_that_fails_the_load_check_is_unavailable_with_its_code_in_the_lo
 
 #[tokio::test]
 async fn data_the_store_can_never_hold_is_not_retryable() {
+    use meldframe_host::rooms::RegistryError;
     use meldframe_host::{RoomError, StoreError};
-    use meldframe_rooms::RegistryError;
     use meldframe_server::{SubmitError, failure_of};
     let wrap = |m: &str| {
         SubmitError::Rooms(RegistryError::Room(RoomError::Store(

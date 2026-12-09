@@ -2,6 +2,8 @@
 
 Status, 28 Nov 2026. Refs #316, finding 6 of `docs/audits/2026-11-25-rust-modular-monolith.md`, ADR-0011, decision 35. Thirty-five of the 45 crates have moved (the 28 of the stack below and the seven app test crates of the app stack, #562 to #568); 10 stay, each with its reason in the table, and what would let them move.
 
+Note, 9 Dec 2026 (#836): `meldframe-rooms`, `meldframe-approvals`, `meldframe-batch` and `meldframe-calls`, which this note names, are modules of `meldframe-host` now (`meldframe_host::rooms` and the others), and the tests of those four crates are tests of `meldframe-host`. Read the names below as they were when the stack ran.
+
 ## Why
 
 45 crates hold only tests (about 67,400 lines, each with at most two lines of source): `-tests`, `-props` and `-scenarios`. They were made because the crate under test stood at its ceiling, and several manifests say so. ADR-0011 rejected "move tests out of the count", and these crates do exactly that. With the ceiling at 50,000 lines (decision 42, standard v1.3) the reason is gone. `cargo xtask mm-check` rule MM6 already fails a new one and lists each existing one in `[allow_test_crate]` of `xtask/monolith.toml`; an entry only goes down, so each move removes its entry.

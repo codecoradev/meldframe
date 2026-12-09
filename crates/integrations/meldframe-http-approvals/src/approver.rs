@@ -1,6 +1,6 @@
 //! The seam between the routes and whatever keeps the approvals: see [`Approver`].
 
-use meldframe_approvals::{AnswerError, Approval, ApprovalState};
+use meldframe_host::approvals::{AnswerError, Approval, ApprovalState};
 use meldframe_principal::PersonRef;
 
 /// What the routes ask of the server. Every method is synchronous and may block (the server's lock, the store), so the

@@ -1,7 +1,7 @@
 //! What the read tools say: the tree, the nodes and the changes, as JSON. Pure: no server, no IO.
 
-use meldframe_batch::{command_name, touches};
 use meldframe_host::StoredOp;
+use meldframe_host::batch::{command_name, touches};
 use meldframe_protocol::{Node, Variables};
 use serde_json::{Value, json};
 use std::collections::HashMap;

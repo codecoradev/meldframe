@@ -78,7 +78,7 @@ fn a_bad_file_name_is_refused_by_subscribe() {
     let err = s.subscribe(&who("agent:a"), "a\0b", 0, 0).unwrap_err();
     assert!(matches!(
         err,
-        SubscribeError::Rooms(meldframe_rooms::RegistryError::InvalidName { .. })
+        SubscribeError::Rooms(meldframe_host::rooms::RegistryError::InvalidName { .. })
     ));
     assert_eq!(s.live_stream_count(), 0);
 }

@@ -10,7 +10,6 @@ publish.workspace = true
 kind = "core"
 
 [dependencies]
-meldframe-batch = { path = "../meldframe-batch" }
 meldframe-host = { path = "../meldframe-host" }
 meldframe-module = { path = "../meldframe-module" }
 meldframe-protocol = { path = "../meldframe-protocol" }

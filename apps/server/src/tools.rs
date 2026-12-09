@@ -2,9 +2,9 @@
 //! through the caller's principal, ADR-0022 slice 15a: a person's `Ask` is `Auto`, a tier outside an agent's cap is
 //! `Deny`), and no op above the tier of the tool.
 
+use meldframe_host::rooms::TreeFacts;
 use meldframe_host::{Op, Principal, Refusal};
 use meldframe_module::{Policy, Registry, RiskTier};
-use meldframe_rooms::TreeFacts;
 
 /// The tool is known and its policy is `Auto` for `who`; returns its tier. A tool that fails is refused with the
 /// highest tier among `ops` (the tool's own tier when the tool is known). The policy is the registry's read through

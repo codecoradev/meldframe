@@ -45,7 +45,7 @@ pub trait Reader: Send + Sync {
         window: usize,
     ) -> Result<(FileView, Vec<StoredOp>), Failure>;
     /// The detail of a conflict on `node`: at most the newest `limit` ops after `since` that touched it,
-    /// out of the last [`meldframe_batch::MAX_SCAN`] ops of the log.
+    /// out of the last [`meldframe_host::batch::MAX_SCAN`] ops of the log.
     fn conflict(
         &self,
         who: &Principal,

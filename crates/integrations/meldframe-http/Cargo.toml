@@ -38,7 +38,6 @@ meldframe-checkpoints = { path = "../../core/meldframe-checkpoints" }
 meldframe-host = { path = "../../core/meldframe-host" }
 meldframe-protocol = { path = "../../core/meldframe-protocol" }
 meldframe-check = { path = "../../core/meldframe-check", optional = true }
-meldframe-batch = { path = "../../core/meldframe-batch" }
 meldframe-ratelimit = { path = "../../core/meldframe-ratelimit" }
 meldframe-stream = { path = "../../core/meldframe-stream" }
 meldframe-layout = { path = "../../core/meldframe-layout", optional = true }

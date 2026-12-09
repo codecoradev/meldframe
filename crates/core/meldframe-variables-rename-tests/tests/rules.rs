@@ -391,9 +391,9 @@ fn the_check_is_the_same_whether_it_runs_alone_or_through_the_variable_crate() {
 fn a_command_name_is_what_a_client_sends() {
     assert_eq!(
         [
-            meldframe_batch::command_name(&rename_collection("t", "x")),
-            meldframe_batch::command_name(&rename_mode("t", "m", "x")),
-            meldframe_batch::command_name(&rename_variable("v", "x")),
+            meldframe_host::batch::command_name(&rename_collection("t", "x")),
+            meldframe_host::batch::command_name(&rename_mode("t", "m", "x")),
+            meldframe_host::batch::command_name(&rename_variable("v", "x")),
         ],
         ["renameCollection", "renameMode", "renameVariable"]
     );

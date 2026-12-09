@@ -1,7 +1,7 @@
 //! E2.4: every write call is logged with who, which tool, how risky, what the gate decided and how it ended, whether
 //! it was written or refused. The log holds no content: no node names, texts or commands.
 
-use meldframe_calls::Decision;
+use meldframe_host::calls::Decision;
 use meldframe_host::{Op, Principal};
 use meldframe_module::{Module, Registrar, RiskTier};
 use meldframe_protocol::Command;
@@ -165,7 +165,7 @@ fn calls_come_in_order_and_name_their_own_workspace() {
 
 #[test]
 fn a_code_that_is_not_a_stable_code_is_logged_as_internal() {
-    use meldframe_calls::describe_code;
+    use meldframe_host::calls::describe_code;
     assert_eq!(describe_code(None), (Some(Decision::Allow), "ok".into()));
     assert_eq!(
         describe_code(Some("forbidden")),

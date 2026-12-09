@@ -9,20 +9,20 @@ use crate::limits::{
 use crate::live::{LIVE_CONFIG, Live, MAX_LIVE_STREAMS};
 use crate::modules::modules;
 use crate::owners::Owners;
-use meldframe_approvals::{ApprovalGate, Approvals};
-use meldframe_calls::{CallLog, MemoryCallLog};
 use meldframe_host::Room;
+use meldframe_host::approvals::{ApprovalGate, Approvals};
+use meldframe_host::calls::{CallLog, MemoryCallLog};
+use meldframe_host::rooms::{MemoryActivityLog, RegistryError};
 use meldframe_module::{Module, Registry};
-use meldframe_rooms::{MemoryActivityLog, RegistryError};
 use meldframe_store_pg::{AnyStore, Backing, PgCallLog, room_key};
 use std::collections::HashSet;
 
 pub(crate) type Factory = Box<dyn FnMut(&str) -> AnyStore + Send>;
-pub(crate) type Rooms = meldframe_rooms::Rooms<AnyStore, MemoryActivityLog, Factory>;
+pub(crate) type Rooms = meldframe_host::rooms::Rooms<AnyStore, MemoryActivityLog, Factory>;
 
 /// The assembled server: the registry of compiled-in modules, the one admission gate and one room per open
 /// file. A write reaches a room only as `Gate` then `Admission` then `Rooms::accept`; no `&mut Room` leaves
-/// this type, and an `Admission` cannot be built by hand (`meldframe-rooms` compile-fail tests).
+/// this type, and an `Admission` cannot be built by hand (`meldframe-host` compile-fail tests).
 ///
 /// The store calls of a Postgres backing block on the store's own runtime: call the server from a plain
 /// thread or `spawn_blocking`, never from inside an async task.
@@ -38,7 +38,7 @@ pub struct Server {
     pub(crate) owners: Owners,
     /// Keys of the rooms this server opened and has not closed, so `close_all` can reach them.
     pub(crate) open_keys: HashSet<String>,
-    /// One entry for every write call, refused or not (see `meldframe_calls::CallLog`).
+    /// One entry for every write call, refused or not (see `meldframe_host::calls::CallLog`).
     pub(crate) calls: Box<dyn CallLog>,
 }
 
@@ -96,8 +96,12 @@ impl Server {
             registry,
             gate,
             approvals,
-            rooms: meldframe_rooms::Rooms::new(MAX_OPEN_ROOMS, factory, MemoryActivityLog::new())
-                .with_workspace_limit(MAX_ROOMS_PER_WORKSPACE),
+            rooms: meldframe_host::rooms::Rooms::new(
+                MAX_OPEN_ROOMS,
+                factory,
+                MemoryActivityLog::new(),
+            )
+            .with_workspace_limit(MAX_ROOMS_PER_WORKSPACE),
             idle_after: IDLE_AFTER_MS,
             live: meldframe_stream::Streams::new(LIVE_CONFIG, MAX_LIVE_STREAMS),
             owners: Owners::default(),
@@ -175,7 +179,7 @@ impl Server {
         workspace: &str,
         key: &str,
         at: u64,
-    ) -> Result<meldframe_rooms::Opened, RegistryError> {
+    ) -> Result<meldframe_host::rooms::Opened, RegistryError> {
         match self.rooms.open(workspace, key, at) {
             Err(RegistryError::Full { .. } | RegistryError::WorkspaceFull { .. }) => {
                 self.close_idle(at);

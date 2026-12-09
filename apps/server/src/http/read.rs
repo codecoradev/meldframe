@@ -159,7 +159,7 @@ impl Reader for SharedServer {
     ) -> Result<Conflict, Failure> {
         // Part of the `apply_commands` call that conflicted: that call has its own entry.
         self.read_unlogged("get_tree", who, file, |r| {
-            let changes = meldframe_batch::changes_to(r, since, node, limit)?;
+            let changes = meldframe_host::batch::changes_to(r, since, node, limit)?;
             Ok(Conflict {
                 seq: r.seq(),
                 node: r.nodes().iter().find(|n| n.id == node).cloned(),

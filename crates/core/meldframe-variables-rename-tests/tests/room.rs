@@ -9,9 +9,9 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod common;
 
 use common::{appearance, bg, cmd};
+use meldframe_host::rooms::{ActivityEntry, ActivityKind};
 use meldframe_host::{Admission, Gate, MemoryStore, Op, Principal, Refusal, Room, RoomError};
 use meldframe_protocol::Command;
-use meldframe_rooms::{ActivityEntry, ActivityKind};
 use serde_json::json;
 
 fn admit(op: Op) -> Admission {

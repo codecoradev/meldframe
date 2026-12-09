@@ -78,7 +78,7 @@ row, a row has no variant, or two variants share a code.
 ## Approval refusal codes
 
 A call whose policy is Ask can be sent through the approval seam (`Approvals::submit` in
-`crates/core/meldframe-approvals`) instead of straight to the gate. The seam adds three codes, same rules as the
+`crates/core/meldframe-host/src/approvals`) instead of straight to the gate. The seam adds three codes, same rules as the
 gate codes: lower-case strings, never changed in meaning, never reused, and a refused op writes nothing. Every
 other refusal passes through with its own code (`forbidden` for a Deny policy, `quota_exceeded`, `invalid`).
 Each of the three carries the approval id. A call sent straight to the gate is unchanged: Ask is `forbidden`.
@@ -111,7 +111,7 @@ same `ifSeq` (tying an approval to the subtree it was asked about is a follow-up
 an ask, `approval_denied`, `approval_expired` and `approval_limit` are denies, and the owner's answer is an entry of
 the tool `decide_approval`.
 
-A test in `crates/core/meldframe-approvals/tests/approval_codes.rs` reads this table and fails if a code has no
+A test in `crates/core/meldframe-host/tests/approval_codes.rs` reads this table and fails if a code has no
 row or a row has no code.
 
 | Code | Meaning and typical cause | What an agent should do next |

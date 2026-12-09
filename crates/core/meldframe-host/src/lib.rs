@@ -1,4 +1,4 @@
-//! Room, store seam and admission gate; jobs come later.
+//! The host seam of a server: room, store, admission gate, the room registry, approvals, the batch check and the call log.
 //!
 //! This crate is portable: no IO, no async runtime, no network. Adapters for Postgres and the
 //! transports live in later changes (E1.2, E1.3, E1.5).
@@ -13,14 +13,22 @@
 //! runs the whole path).
 //!
 //! That a write without a permit, a permit built by hand, or an op paired with a permit by hand does not
-//! compile is pinned by the `trybuild` cases of `meldframe-rooms` (`tests/ui`; this crate is at its size ceiling).
+//! compile is pinned by the `trybuild` cases of this crate (`tests/ui`).
+//!
+//! The capabilities that sit on the gate are modules of this crate and are used by their path: [`rooms`] (the room
+//! registry and the activity log), [`approvals`] (the approval path for a call with policy Ask), [`batch`] (the
+//! all-or-nothing check of a batch of ops) and [`calls`] (the call log).
 
+pub mod approvals;
+pub mod batch;
+pub mod calls;
 mod client;
 mod client_version;
 mod gate;
 mod op;
 mod refusal;
 mod room;
+pub mod rooms;
 mod store;
 
 pub use client::AcceptedKinds;

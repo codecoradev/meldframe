@@ -1,4 +1,4 @@
--- E2.4: the call log (`meldframe_calls::CallEntry`) kept in Postgres, so it survives a restart and can be read per
+-- E2.4: the call log (`meldframe_host::calls::CallEntry`) kept in Postgres, so it survives a restart and can be read per
 -- workspace (the activity panel of E5.1). One row per call: names and codes only, never node names, texts or
 -- commands. Rows are appended and never changed (a trigger refuses an update). Nothing deletes them yet: a retention
 -- rule is a follow-up.

@@ -4,8 +4,8 @@
 //! row holds names and codes only, as a [`CallEntry`] does; the grant id is the entry's, already checked for its shape.
 
 use super::{PgStore, db_err};
-use meldframe_calls::{CallEntry, CallLog, Decision, MemoryCallLog};
 use meldframe_host::StoreError;
+use meldframe_host::calls::{CallEntry, CallLog, Decision, MemoryCallLog};
 use meldframe_module::RiskTier;
 use sqlx::Row;
 use std::sync::Arc;

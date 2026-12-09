@@ -6,7 +6,7 @@
 //! here, because a node id comes from an agent (rule U9).
 
 use crate::fail::Fail;
-use meldframe_approvals::Approval;
+use meldframe_host::approvals::Approval;
 use meldframe_protocol::is_lower_hex;
 use meldframe_text::{MAX_ACTOR, MAX_FILE_NAME, MAX_NODE_REF, identifier};
 use serde_json::{Value, json};

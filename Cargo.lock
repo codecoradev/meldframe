@@ -1193,19 +1193,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "meldframe-approvals"
-version = "0.0.0"
-dependencies = [
- "meldframe-host",
- "meldframe-module",
- "meldframe-principal",
- "meldframe-protocol",
- "meldframe-rooms",
- "serde_json",
- "trybuild",
-]
-
-[[package]]
 name = "meldframe-auth"
 version = "0.0.0"
 dependencies = [
@@ -1213,26 +1200,6 @@ dependencies = [
  "meldframe-principal",
  "meldframe-text",
  "wasm-bindgen-test",
-]
-
-[[package]]
-name = "meldframe-batch"
-version = "0.0.0"
-dependencies = [
- "meldframe-core",
- "meldframe-host",
- "meldframe-protocol",
- "serde_json",
-]
-
-[[package]]
-name = "meldframe-calls"
-version = "0.0.0"
-dependencies = [
- "meldframe-host",
- "meldframe-identity",
- "meldframe-module",
- "meldframe-principal",
 ]
 
 [[package]]
@@ -1362,11 +1329,13 @@ version = "0.0.0"
 dependencies = [
  "meldframe-check",
  "meldframe-core",
+ "meldframe-identity",
  "meldframe-module",
  "meldframe-principal",
  "meldframe-protocol",
  "meldframe-variables",
  "serde_json",
+ "trybuild",
 ]
 
 [[package]]
@@ -1388,7 +1357,6 @@ dependencies = [
  "hyper-util",
  "meldframe-activity",
  "meldframe-auth",
- "meldframe-batch",
  "meldframe-check",
  "meldframe-checkpoints",
  "meldframe-core",
@@ -1434,7 +1402,7 @@ name = "meldframe-http-approvals"
 version = "0.0.0"
 dependencies = [
  "axum",
- "meldframe-approvals",
+ "meldframe-host",
  "meldframe-http",
  "meldframe-principal",
  "meldframe-protocol",
@@ -1451,7 +1419,6 @@ dependencies = [
  "axum",
  "http-body-util",
  "meldframe-auth",
- "meldframe-batch",
  "meldframe-fake-idp",
  "meldframe-host",
  "meldframe-http",
@@ -1535,9 +1502,9 @@ version = "0.0.0"
 dependencies = [
  "axum",
  "getrandom 0.3.4",
- "meldframe-approvals",
  "meldframe-auth",
  "meldframe-fake-idp",
+ "meldframe-host",
  "meldframe-http",
  "meldframe-http-agents",
  "meldframe-http-approvals",
@@ -1565,7 +1532,6 @@ dependencies = [
 name = "meldframe-mcp-defs"
 version = "0.0.0"
 dependencies = [
- "meldframe-batch",
  "meldframe-host",
  "meldframe-module",
  "meldframe-protocol",
@@ -1663,18 +1629,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "meldframe-rooms"
-version = "0.0.0"
-dependencies = [
- "meldframe-host",
- "meldframe-module",
- "meldframe-protocol",
- "meldframe-variables",
- "serde_json",
- "trybuild",
-]
-
-[[package]]
 name = "meldframe-server"
 version = "0.0.0"
 dependencies = [
@@ -1693,10 +1647,7 @@ dependencies = [
  "meldframe-activity",
  "meldframe-app",
  "meldframe-app-model",
- "meldframe-approvals",
  "meldframe-auth",
- "meldframe-batch",
- "meldframe-calls",
  "meldframe-check",
  "meldframe-checkpoints",
  "meldframe-fake-idp",
@@ -1715,7 +1666,6 @@ dependencies = [
  "meldframe-protocol",
  "meldframe-render",
  "meldframe-revert",
- "meldframe-rooms",
  "meldframe-store-contract",
  "meldframe-store-pg",
  "meldframe-stream",
@@ -1747,7 +1697,6 @@ dependencies = [
  "checkpoint-store",
  "design-review",
  "meldframe-activity",
- "meldframe-calls",
  "meldframe-checkpoints",
  "meldframe-host",
  "meldframe-module",
@@ -1846,7 +1795,6 @@ dependencies = [
 name = "meldframe-variables-rename-tests"
 version = "0.0.0"
 dependencies = [
- "meldframe-batch",
  "meldframe-check",
  "meldframe-core",
  "meldframe-history",
@@ -1854,7 +1802,6 @@ dependencies = [
  "meldframe-module",
  "meldframe-protocol",
  "meldframe-revert",
- "meldframe-rooms",
  "meldframe-sync",
  "meldframe-variables",
  "serde_json",
