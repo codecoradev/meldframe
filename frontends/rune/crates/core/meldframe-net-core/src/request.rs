@@ -7,6 +7,8 @@ pub enum Method {
     Get,
     Put,
     Post,
+    /// Only the revoke of a grant.
+    Delete,
 }
 
 /// A request that got no answer: the network failed, or the answer was not text within the bound.

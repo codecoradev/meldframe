@@ -43,7 +43,7 @@ pub(crate) fn answer_of(
 pub(crate) fn content_type(method: Method) -> Option<&'static str> {
     match method {
         Method::Get => None,
-        Method::Put | Method::Post => Some("application/json"),
+        Method::Put | Method::Post | Method::Delete => Some("application/json"),
     }
 }
 
@@ -55,6 +55,7 @@ mod tests {
     fn a_write_says_it_holds_json_and_a_read_says_nothing() {
         assert_eq!(content_type(Method::Post), Some("application/json"));
         assert_eq!(content_type(Method::Put), Some("application/json"));
+        assert_eq!(content_type(Method::Delete), Some("application/json"));
         assert_eq!(content_type(Method::Get), None);
     }
 

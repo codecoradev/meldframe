@@ -17,6 +17,7 @@
 //! What is not done: no window was opened on macOS, the token is not in the system keychain, and a file that diverged from the
 //! server's events halts the app and is not loaded again.
 
+mod access;
 mod activity;
 pub mod editor;
 mod export;

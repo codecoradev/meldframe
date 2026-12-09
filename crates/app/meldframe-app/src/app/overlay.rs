@@ -21,7 +21,8 @@ impl App {
         }
     }
 
-    /// Whether a dialog is open: Export, Export variables, Import variables, the manage view, or the bind picker (a popover
+    /// Whether a dialog is open: Export, Export variables, Import variables, the manage view, the Connected agents or Approvals screen
+    /// (ADR-0022, slice 18: a front end draws them as dialogs), or the bind picker (a popover
     /// whose open state the app holds, and that a page draws as a dialog).
     pub(crate) fn dialog_open(&self) -> bool {
         let s = &self.state;
@@ -30,6 +31,8 @@ impl App {
             || s.variables_io.import_open
             || s.manage.open
             || s.picker.is_some()
+            || s.access.agents.open
+            || s.access.approvals.open
     }
 
     /// Whether something modal is open that holds the plain keys: a dialog (see [`App::dialog_open`]) or the question before a

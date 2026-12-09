@@ -16,8 +16,10 @@ use crate::clock::Moment;
 use crate::timer::{Sleeper, now_ms};
 use meldframe_app_model::state::Connection;
 use meldframe_app_model::wire::Wire;
-use meldframe_app_model::{Action, Effect, OutOp};
-use meldframe_net_core::{Call, TextSocket, call as effect_call, resubscribe, send_on};
+use meldframe_app_model::{AccessRequest, Action, Effect, OutOp};
+use meldframe_net_core::{
+    Call, TextSocket, access_call, call as effect_call, resubscribe, send_on,
+};
 use meldframe_net_core::{Heard, NoAnswer, Output, PING_MS, Problem, TICK_MS, hear, of_load};
 use meldframe_protocol::ClientMsg;
 use std::cell::RefCell;
@@ -256,6 +258,15 @@ impl Machine {
             | Effect::Raster { .. }
             | Effect::FinishRaster { .. }
             | Effect::FailCapture { .. } => {}
+            // The sign-in is a navigation, not a request: the browser leaves for the provider and comes back to this page.
+            Effect::Access {
+                request: AccessRequest::SignIn {},
+            } => crate::signin::leave(),
+            Effect::Access { request } => {
+                if let Some(call) = access_call(&request, now_ms()) {
+                    cycle.calls.push(call);
+                }
+            }
             other => {
                 if let Some(call) = effect_call(&self.config.file, &other) {
                     cycle.calls.push(call);
