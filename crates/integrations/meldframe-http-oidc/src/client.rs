@@ -14,8 +14,7 @@ use crate::keys::kid_hint;
 use crate::settings::{Settings, SettingsError};
 use crate::target::Target;
 use meldframe_oidc::{
-    Attempt, AuthorizeRequest, IdTokenRules, Jwks, Lookup, MAX_ID_TOKEN_LIFETIME_SECS, Redeemed,
-    authorize_url, verify_id_token,
+    Attempt, AuthorizeRequest, IdTokenRules, Jwks, Lookup, Redeemed, authorize_url, verify_id_token,
 };
 use std::fmt;
 use std::sync::Arc;
@@ -220,7 +219,7 @@ impl OidcClient {
             &this.settings.issuer,
             &this.settings.client_id,
             this.clock.now(),
-            MAX_ID_TOKEN_LIFETIME_SECS,
+            this.settings.id_token_lifetime_secs,
         )
         .expect("the settings hold an issuer and a client id");
         let token =

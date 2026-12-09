@@ -160,3 +160,57 @@ fn an_unacceptable_secret_names_the_variable_it_came_from() {
     assert!(err.contains(CLIENT_SECRET), "{err}");
     assert!(!err.contains(CLIENT_SECRET_FILE), "{err}");
 }
+
+#[test]
+fn the_id_token_lifetime_is_set_by_the_variable_and_a_bad_one_names_it() {
+    // Unset: the crate's recommended one hour.
+    let config = read(&base()).unwrap().expect("a configuration");
+    assert_eq!(config.oidc.id_token_lifetime(), 3_600);
+
+    // The provider's default (better-auth issues 10-hour ID tokens) is named by the operator.
+    let vars = map(&[
+        ("MELDFRAME_PUBLIC_ORIGIN", "https://meldframe.example"),
+        ("MELDFRAME_OIDC_ISSUER", "http://127.0.0.1:9"),
+        (CLIENT_ID, "meldframe-web"),
+        (CLIENT_SECRET, SECRET),
+        ("MELDFRAME_OIDC_ID_TOKEN_TTL_S", "36000"),
+    ]);
+    let config = Config::from_lookup(|n| vars.get(n).cloned(), |_| Err(()))
+        .unwrap()
+        .expect("a configuration");
+    assert_eq!(config.oidc.id_token_lifetime(), 36_000);
+
+    // Zero and a non-number are refused, each naming the variable.
+    let mut vars = map(&base());
+    vars.insert("MELDFRAME_OIDC_ID_TOKEN_TTL_S".into(), "0".into());
+    refused(
+        &vars
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .collect::<Vec<_>>(),
+        "MELDFRAME_OIDC_ID_TOKEN_TTL_S",
+    );
+    let mut vars = map(&base());
+    vars.insert("MELDFRAME_OIDC_ID_TOKEN_TTL_S".into(), "hour".into());
+    refused(
+        &vars
+            .iter()
+            .map(|(k, v)| (k.as_str(), v.as_str()))
+            .collect::<Vec<_>>(),
+        "MELDFRAME_OIDC_ID_TOKEN_TTL_S",
+    );
+}
+
+#[test]
+fn the_settings_builder_refuses_a_zero_id_token_lifetime() {
+    let s = meldframe_http_oidc::Settings::new(
+        "http://127.0.0.1:9",
+        "meldframe-web",
+        SECRET,
+        "http://127.0.0.1:8085/v1/auth/callback",
+    )
+    .unwrap();
+    let s = s.id_token_lifetime_secs(36_000).unwrap();
+    assert!(s.clone().id_token_lifetime_secs(0).is_err());
+    assert_eq!(s.id_token_lifetime(), 36_000);
+}

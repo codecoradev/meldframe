@@ -28,6 +28,10 @@ pub const CLIENT_SECRET: &str = "MELDFRAME_OIDC_CLIENT_SECRET";
 pub const CLIENT_SECRET_FILE: &str = "MELDFRAME_OIDC_CLIENT_SECRET_FILE";
 /// The variable that says who may sign up.
 pub const SIGNUP: &str = "MELDFRAME_SIGNUP";
+/// The most `exp - iat` an ID token from the provider may carry, in seconds. Unset: the crate's
+/// recommended one hour. A provider that issues longer ID tokens (better-auth's default is 10 hours)
+/// names what it does here, and the sign-in accepts its tokens.
+pub const ID_TOKEN_TTL_S: &str = "MELDFRAME_OIDC_ID_TOKEN_TTL_S";
 
 /// The most people an `open` sign-up admits (ADR-0022, owner question 7).
 pub const OPEN_SIGNUP_CAP: usize = 50;
@@ -86,16 +90,28 @@ impl Config {
         })?;
         let secret = secret(&get, &read)?;
         let redirect = format!("{}{CALLBACK_PATH}", origin.as_str());
-        let oidc = Settings::new(&issuer, &client_id, &secret, &redirect).map_err(|e| match e {
-            SettingsError::Issuer | SettingsError::Https => format!("{OIDC_ISSUER}: {e}"),
-            SettingsError::ClientId => format!("{CLIENT_ID}: {e}"),
-            // The variable the operator has to fix is the one the secret came from.
-            SettingsError::Secret if get(CLIENT_SECRET_FILE).is_some() => {
-                format!("{CLIENT_SECRET_FILE}: the secret in the file is not acceptable: {e}")
-            }
-            SettingsError::Secret => format!("{CLIENT_SECRET}: {e}"),
-            _ => format!("{PUBLIC_ORIGIN}: {e}"),
-        })?;
+        let lifetime = match get(ID_TOKEN_TTL_S).as_deref() {
+            None => None,
+            Some(text) => Some(text.parse::<u64>().map_err(|_| {
+                format!("{ID_TOKEN_TTL_S}: {text} is not a whole number of seconds")
+            })?),
+        };
+        let oidc = Settings::new(&issuer, &client_id, &secret, &redirect)
+            .and_then(|s| match lifetime {
+                None => Ok(s),
+                Some(secs) => s.id_token_lifetime_secs(secs),
+            })
+            .map_err(|e| match e {
+                SettingsError::Issuer | SettingsError::Https => format!("{OIDC_ISSUER}: {e}"),
+                SettingsError::ClientId => format!("{CLIENT_ID}: {e}"),
+                SettingsError::IdTokenLifetime => format!("{ID_TOKEN_TTL_S}: {e}"),
+                // The variable the operator has to fix is the one the secret came from.
+                SettingsError::Secret if get(CLIENT_SECRET_FILE).is_some() => {
+                    format!("{CLIENT_SECRET_FILE}: the secret in the file is not acceptable: {e}")
+                }
+                SettingsError::Secret => format!("{CLIENT_SECRET}: {e}"),
+                _ => format!("{PUBLIC_ORIGIN}: {e}"),
+            })?;
         let signup = match get(SIGNUP).as_deref() {
             None | Some("allow-list") => SignupPolicy::Allowlist,
             Some("open") => SignupPolicy::Open {

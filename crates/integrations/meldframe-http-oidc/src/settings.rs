@@ -47,6 +47,7 @@ impl fmt::Debug for Secret {
 /// Why the settings are refused. The words are for the operator at start-up, and repeat nothing that was given.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SettingsError {
+    IdTokenLifetime,
     /// The issuer is not a plain address (https, or http on loopback; no query, no fragment, no name and password).
     Issuer,
     /// The issuer is an `https` address and this build has no TLS stack.
@@ -68,6 +69,9 @@ impl fmt::Display for SettingsError {
         f.write_str(match self {
             SettingsError::Issuer => {
                 "the issuer is not a plain address (http on loopback, no query, no fragment, no name and password)"
+            }
+            SettingsError::IdTokenLifetime => {
+                "the ID token lifetime is 0 seconds: name what the provider issues, or leave it at the one hour the crate recommends"
             }
             SettingsError::Https => {
                 "an https issuer is refused: this build has no TLS stack (ADR-0022 slice 10), so the issuer must be plain http on loopback"
@@ -97,6 +101,11 @@ pub struct Settings {
     pub(crate) redirect_uri: String,
     pub(crate) timeout: Duration,
     pub(crate) other_origins: bool,
+    /// The most `exp - iat` an ID token may carry, in seconds. The provider's
+    /// default for this deployment (better-auth issues 10-hour ID tokens, and
+    /// the crate's recommended cap is one hour) — the operator names what their
+    /// provider does. Read from `MELDFRAME_OIDC_ID_TOKEN_TTL_S` by the assembly.
+    pub(crate) id_token_lifetime_secs: u64,
 }
 
 impl Settings {
@@ -129,6 +138,7 @@ impl Settings {
             redirect_uri: redirect_uri.to_owned(),
             timeout: MAX_TIMEOUT,
             other_origins: false,
+            id_token_lifetime_secs: meldframe_oidc::MAX_ID_TOKEN_LIFETIME_SECS,
         })
     }
 
@@ -148,6 +158,22 @@ impl Settings {
     pub fn allow_other_origins(mut self) -> Settings {
         self.other_origins = true;
         self
+    }
+
+    /// The most `exp - iat` an ID token from the provider may carry, in seconds. The crate recommends one hour
+    /// ([`meldframe_oidc::MAX_ID_TOKEN_LIFETIME_SECS`]); a provider that issues longer-lived ID tokens (better-auth's
+    /// default is 10 hours) names what it does here, and a value below one is refused: a token that cannot outlive
+    /// the exchange is not a setting that was meant.
+    pub fn id_token_lifetime_secs(mut self, secs: u64) -> Result<Settings, SettingsError> {
+        if secs == 0 {
+            return Err(SettingsError::IdTokenLifetime);
+        }
+        self.id_token_lifetime_secs = secs;
+        Ok(self)
+    }
+
+    pub fn id_token_lifetime(&self) -> u64 {
+        self.id_token_lifetime_secs
     }
 
     pub fn issuer(&self) -> &str {
@@ -172,6 +198,7 @@ impl fmt::Debug for Settings {
             .field("redirect_uri", &self.redirect_uri)
             .field("timeout", &self.timeout)
             .field("other_origins", &self.other_origins)
+            .field("id_token_lifetime_secs", &self.id_token_lifetime_secs)
             .finish()
     }
 }
