@@ -1,5 +1,6 @@
-//! `GET /v1/files/{file}/changes?after=N`: the ops after number `N`, one page of them, for a client that cannot keep the live
-//! WebSocket open (the polling fallback of the browser client, E8.4.2). It answers a [`ChangesPage`]: the ops in order as the
+//! `GET /v1/files/{file}/changes?after=N`: one page of the ops after number `N`, for a client that cannot keep the live socket open.
+//!
+//! It is the polling fallback of the browser client (E8.4.2). It answers a [`ChangesPage`]: the ops in order as the
 //! live socket's `event` frames carry them, the head of the file and whether more follow.
 //!
 //! It is a read of the log and nothing else: no stream is opened, nothing is held between two calls, and the client's cursor
@@ -9,6 +10,7 @@
 //! snapshot's does: the same authenticator, per-address and per-principal budgets and in-flight slots through [`Shared`], the
 //! workspace from the token (another workspace's file looks like one that does not exist), and one call of the budget for a page.
 
+use crate::snapshot::not_found;
 use crate::{Failure, Reply, Shared, peer, valid_file};
 use axum::{
     Json, Router,
@@ -20,7 +22,6 @@ use axum::{
 };
 use meldframe_host::{Principal, REPLAY_PAGE, Refusal, Room, Store, StoreError};
 use meldframe_protocol::{Change, ChangesPage, ChangesResync};
-use serde_json::json;
 use std::sync::Arc;
 
 /// The most ops one answer holds: a page of the store, the size the live replay reads at a time.
@@ -102,15 +103,6 @@ fn after_of(query: Option<&str>) -> Option<u64> {
         return None;
     }
     digits.parse().ok()
-}
-
-fn not_found() -> Response {
-    let body = json!({"error": {
-        "code": "not_found",
-        "message": "the file does not exist in this workspace",
-        "retryable": false,
-    }});
-    (StatusCode::NOT_FOUND, Json(body)).into_response()
 }
 
 fn invalid(reason: &str) -> Response {

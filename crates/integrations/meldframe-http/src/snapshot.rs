@@ -214,7 +214,7 @@ pub fn routes(shared: Arc<Shared>, source: Arc<dyn Snapshots>) -> Router {
 }
 
 /// The error shape of the other routes (`{"error": {"code", "message", "retryable"}}`) with status 404.
-fn not_found() -> Response {
+pub(crate) fn not_found() -> Response {
     let body = json!({"error": {
         "code": "not_found",
         "message": "the file does not exist in this workspace",
