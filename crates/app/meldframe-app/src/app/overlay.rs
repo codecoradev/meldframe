@@ -21,7 +21,8 @@ impl App {
         }
     }
 
-    /// Whether a dialog is open: Export, Export variables, Import variables, the manage view, or the bind picker (a popover
+    /// Whether a dialog is open: Export, Export variables, Import variables, the manage view, the Connected agents or Approvals screen
+    /// (ADR-0022, slice 18: a front end draws them as dialogs), or the bind picker (a popover
     /// whose open state the app holds, and that a page draws as a dialog).
     pub(crate) fn dialog_open(&self) -> bool {
         let s = &self.state;
@@ -30,6 +31,19 @@ impl App {
             || s.variables_io.import_open
             || s.manage.open
             || s.picker.is_some()
+            || self.access_screen_open()
+    }
+
+    /// Whether the Connected agents or the Approvals screen is open. A build without the `access` feature drops every access action, so
+    /// none ever is.
+    #[cfg(feature = "access")]
+    fn access_screen_open(&self) -> bool {
+        meldframe_app_access::view::screen_open(&self.state.access)
+    }
+
+    #[cfg(not(feature = "access"))]
+    fn access_screen_open(&self) -> bool {
+        false
     }
 
     /// Whether something modal is open that holds the plain keys: a dialog (see [`App::dialog_open`]) or the question before a

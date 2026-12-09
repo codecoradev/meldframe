@@ -33,6 +33,7 @@ layers-ui-rune = { path = "../../crates/features/layers-ui-rune" }
 properties-ui-rune = { path = "../../crates/features/properties-ui-rune" }
 variables-ui-rune = { path = "../../crates/features/variables-ui-rune" }
 activity-ui-rune = { path = "../../crates/features/activity-ui-rune" }
+access-ui-rune = { path = "../../crates/features/access-ui-rune" }
 export-ui-rune = { path = "../../crates/features/export-ui-rune" }
 feedback-ui-rune = { path = "../../crates/features/feedback-ui-rune" }
 meldframe-io-core = { path = "../../crates/core/meldframe-io-core" }

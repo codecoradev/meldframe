@@ -1,4 +1,4 @@
-//! A build without the `access` feature (what the Rune front end links until it has a view for the access screens): every
+//! A build without the `access` feature (what a build that draws no access screen links; the Rune build has the feature on through `access-ui-rune`): every
 //! access action is dropped with no effect and no event, a raw answer of the access routes does the same, and the state
 //! stays what it was made as. Run with `cargo test -p meldframe-app --no-default-features`; with the feature on, the
 //! other `access_*.rs` files hold the behaviour.

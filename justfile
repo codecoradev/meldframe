@@ -151,6 +151,15 @@ web-rune-a11y-editor-sensitivity:
 web-rune-support-test:
     node --test frontends/rune/apps/web-rune/scripts/support.test.mjs
 
+# The pages of the Rune web build carry nothing the editor server's Content-Security-Policy refuses (inline script, handler, style): no browser, no build
+web-rune-csp-test:
+    node --test frontends/rune/apps/web-rune/scripts/page-csp.test.mjs
+
+# Serve the built Rune web app with the editor server's real policy (the `serve` example of meldframe-http-web) and open it in Chromium: no violation (needs Playwright on NODE_PATH and a build)
+web-rune-csp:
+    cargo build -p meldframe-http-web --example serve
+    node frontends/rune/apps/web-rune/scripts/csp-page.mjs
+
 # Open the built Rune web app in Chromium under phone, tablet and Firefox user agent emulations and assert which page each gets and that a refused browser never asks for the wasm (needs Playwright on NODE_PATH and a build, see AGENTS.md)
 web-rune-support:
     node frontends/rune/apps/web-rune/scripts/support.mjs

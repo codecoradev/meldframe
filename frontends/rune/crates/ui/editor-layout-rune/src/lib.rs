@@ -63,6 +63,9 @@ pub struct Parts {
     pub layers: El,
     pub design: El,
     pub activity: El,
+    /// A row of buttons the host puts over the canvas, above the Shortcuts button, clear of the cards and the tool bar: the access
+    /// bar of a person who is signed in (ADR-0022 slice 19b, Rune web). `None` draws nothing.
+    pub access: Option<El>,
 }
 
 impl std::fmt::Debug for Parts {
@@ -258,10 +261,19 @@ pub fn editor<S: 'static>(
         )
     };
     // The canvas keeps the room between the open cards.
-    let canvas = col()
+    let mut canvas = col()
         .key("canvas-region")
         .pin(Some(room.left), Some(0.0), Some(room.right), Some(0.0))
         .child(parts.canvas);
+    if let Some(access) = parts.access {
+        // Bottom left, above the Shortcuts and theme buttons of the corner (their height and a gap over `BAR_BOTTOM`).
+        canvas = canvas.child(access.pin(
+            Some(space::S4),
+            None,
+            None,
+            Some(BAR_BOTTOM + toolbar::bar_height() + space::S2),
+        ));
+    }
     let left = if layers_open {
         let head = header(
             theme,
