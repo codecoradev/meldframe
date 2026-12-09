@@ -144,7 +144,7 @@ async function run(browser, info, stackLines) {
 
 /** The policy as the real server sends it, and what the page did under it (every document that booted the app is one boot). */
 function judgePage(watch) {
-    const docs = watch.documents.filter((d) => d.status === 200 && /\/(\?live=1)?$/.test(d.url));
+    const docs = watch.documents.filter((d) => d.status === 200 && /\/(\?live=1&poll=off)?$/.test(d.url));
     const bad = docs.filter((d) => !judgePolicy(d.headers['content-security-policy']).ok || judgeSiteHeaders(d.headers).length > 0);
     check(docs.length >= 4 && bad.length === 0, `every one of the ${docs.length} documents the page loaded came with the server's policy (script-src 'self' 'wasm-unsafe-eval', connect-src 'self', no unsafe-inline or unsafe-eval) and nosniff and no-referrer`, JSON.stringify(bad.map((d) => judgePolicy(d.headers['content-security-policy']))));
     const verdict = judgeViolations(watch.boots.map((doc) => watch.violations.filter((v) => v.doc === doc).map((v) => v.text)));
@@ -248,20 +248,22 @@ async function steps(page, context, info, web, watch, stackLines) {
     const sign = async (word) => page.getByRole('link', { name: word });
 
     // 1. No session: the gate, and nothing else started.
-    await page.goto(`${web}/?live=1`);
+    // `poll=off`: since the polling fallback a page whose socket is refused three times polls and says Connected, which would make the
+    // banner after an ended sign-in depend on the jitter of the app's backoff, and a poll with a dead cookie is a 401 on the file.
+    await page.goto(`${web}/?live=1&poll=off`);
     await page.locator('#status a').waitFor({ timeout: 20_000 });
     check((await page.locator('#status a').innerText()) === 'Sign in' && /^\/v1\/auth\/login\?return_to=/.test(await page.locator('#status a').getAttribute('href')), 'a page with no session shows the gate: words and a Sign in link to /v1/auth/login');
     const asked = watch.urls.map((u) => new URL(u).pathname);
     // The glue script (`app.js` and Rune's snippets) is imported before the gate decides (`boot.js`); the wasm, the scene and the file are not.
     check(!asked.some((p) => /\/v1\/(files|live|ws|assets|grants|approvals)|app_bg\.wasm|scene\.json/.test(p)) && asked.filter((p) => p === '/v1/session').length === 1, 'and it asked only who is signed in, once: no file, no socket, no wasm, no scene', asked.join(' '));
     check((await page.locator('canvas').count()) === 0 && !(await booted()), 'no canvas and no app frame under the gate');
-    const gate = watch.documents.find((d) => d.url === `${web}/?live=1`);
+    const gate = watch.documents.find((d) => d.url === `${web}/?live=1&poll=off`);
     check(gate !== undefined && judgePolicy(gate.headers['content-security-policy']).ok && judgeSiteHeaders(gate.headers).length === 0, 'the page came with the server\'s policy and headers', JSON.stringify([gate && judgePolicy(gate.headers['content-security-policy']), gate && judgeSiteHeaders(gate.headers)]));
 
     // 2. Sign in through the provider and back: the editor opens, on a file the server does not know yet.
     await page.locator('#status a').click();
     await page.waitForFunction(() => globalThis.__booted === true, null, { timeout: 60_000 });
-    check(new URL(page.url()).pathname === '/' && new URL(page.url()).search === '?live=1', 'Sign in goes through the provider and back to the same page and query', page.url());
+    check(new URL(page.url()).pathname === '/' && new URL(page.url()).search === '?live=1&poll=off', 'Sign in goes through the provider and back to the same page and query', page.url());
     const session = await page.evaluate(() => fetch('/v1/session').then((r) => r.json()));
     const sid = (await context.cookies()).find((x) => x.name === 'mf_sid');
     check(/^person:/.test(session.actor) && sid?.httpOnly === true && (await page.evaluate(() => document.cookie)) === '', 'the session is a person\'s and its cookie is HttpOnly: the page cannot read it', JSON.stringify({ actor: session.actor, httpOnly: sid?.httpOnly }));
@@ -316,7 +318,7 @@ async function steps(page, context, info, web, watch, stackLines) {
     // KNOWN GAP, asserted as one (a product finding, see the report): the page has no way back to the gate on its own. Nothing asks the
     // server who is signed in while no screen is open, the socket's refused handshake is a plain 1006 to a browser, so the app only says
     // it cannot reach the server, keeps the bar of a person and offers no Sign in until the page is loaded again.
-    await page.waitForTimeout(6_000);
+    await until(page, async () => /^Offline|^Reconnecting/.test(textUnder(await tree(), 'banner-connection')), 30_000);
     gap((await page.locator('#status').count()) === 0 && /^Offline|^Reconnecting/.test(textUnder(await tree(), 'banner-connection')) && (await has('access-bar')), 'after the provider ended the sign-in the page does not show the gate: it stays in the editor with the banner "Offline. Can\'t reach the server." and the bar of a person', textUnder(await tree(), 'banner-connection'));
     await page.reload();
     await page.locator('#status a').waitFor({ timeout: 20_000 });
@@ -332,7 +334,7 @@ async function steps(page, context, info, web, watch, stackLines) {
     await until(page, async () => (await live()).length === 1, 20_000);
     await probe('live');
     await probe('ws');
-    await until(page, async () => (await sockets()).length === 3 && (await sockets()).every((x) => x.opened), 15_000);
+    check(await until(page, async () => (await sockets()).length === 3 && (await sockets()).every((x) => x.opened), 15_000), 'the second session\'s live socket and the two probes are open before Sign out');
     await pressKey('sign-out');
     await until(page, async () => (await sockets()).slice(0, 3).every((x) => x.close !== null), 20_000);
     check((await sockets()).slice(0, 3).every(dead), 'Sign out closes the app\'s socket and both probes with 4401 session_ended', JSON.stringify((await sockets()).slice(0, 3)));
