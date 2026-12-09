@@ -16,7 +16,7 @@
 //! ask for the close ([`meldframe_app::AccessOp::Hide`]). The host keeps one [`PanelUi`] (the line the status region says) and tells it
 //! what was sent and what each dispatch raised.
 //!
-//! The bar is drawn for a person only ([`is_person`]): the way into each screen is a button, and the number of approvals that wait and of
+//! The bar is drawn for a person only (`meldframe_app::access_view::is_person`): the way into each screen is a button, and the number of approvals that wait and of
 //! agents that ask is shown on it once the app layer has read them (a screen reads when it is opened, and again every five seconds while
 //! it stays open, so a count is as old as the last read).
 
@@ -32,6 +32,6 @@ mod words;
 
 pub use agents::agents_dialog;
 pub use approvals::approvals_dialog;
-pub use bar::{Send, bar, is_person};
+pub use bar::{Send, bar};
 pub use ui::{Out, PanelUi, Props};
 pub use words::{GENERAL, LOAD_FAILED, WORDS, kind_words, refusal_words, status_words, when};

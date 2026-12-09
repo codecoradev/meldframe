@@ -8,7 +8,7 @@
 //! server who is signed in once the browser half has started (`link_web.rs`), so a person who signs in elsewhere and comes
 //! back is known before anything is drawn.
 //!
-//! The bar is drawn for a person only (`access_ui_rune::is_person`), so a page opened with a development token, which is an agent, has
+//! The bar is drawn for a person only (`meldframe_app::access_view::is_person`), so a page opened with a development token, which is an agent, has
 //! none, and neither has a page with no server. The screens are mounted in the layer above the page whether the card shows or not, as
 //! the other dialogs are, and the app layer's `dialog_open` keeps the plain keys from the canvas while one is open.
 //!

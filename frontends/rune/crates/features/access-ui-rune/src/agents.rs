@@ -10,7 +10,9 @@ use crate::screen::{Screen, dialog, line, small};
 use crate::ui::Out;
 use crate::words::{status_words, when};
 use crate::{Props, keys};
-use meldframe_app::{AccessOp, AccessScreen, GrantAction, GrantRow, GrantStatus, Tier, TierLine};
+use meldframe_app::{
+    AccessOp, AccessScreen, GrantAction, GrantRow, GrantStatus, Tier, TierLine, access_view,
+};
 use meldframe_ui_rune::bound::{self, Colour, Theme, colour, radius, space};
 use meldframe_ui_rune::controls::{Kit, Switch, Variant};
 use meldframe_ui_rune::words::name_of;
@@ -46,7 +48,7 @@ fn tier_line<S: 'static>(k: &Kit, send: &Send<S>, r: &GrantRow, l: &TierLine) ->
     let send = Rc::clone(send);
     let (id, tier, on) = (r.id.clone(), l.tier, !l.granted);
     Switch::new("tier", l.text.clone(), l.granted)
-        .disabled(l.locked || r.busy)
+        .disabled(!access_view::can_switch(r, l))
         .on_toggle(move |s: &mut S| {
             send(
                 s,

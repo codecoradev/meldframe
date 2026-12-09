@@ -104,7 +104,7 @@ impl PanelsUi {
     /// only while the panel is on screen, and the line goes when the tab is left.
     pub(crate) fn saw(&mut self, app: &AppState, events: &[Event]) {
         // The access screens' line, while one of them is open, and gone when both are closed.
-        if app.access.agents.open || app.access.approvals.open {
+        if meldframe_app::access_view::screen_open(&app.access) {
             self.access.saw(events);
         } else {
             self.access.closed();

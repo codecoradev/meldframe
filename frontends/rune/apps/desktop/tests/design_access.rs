@@ -233,3 +233,51 @@ fn the_plain_keys_do_nothing_to_the_canvas_while_a_screen_is_open_and_escape_giv
     assert!(element(&rt, "approvals-dialog").is_none());
     assert_eq!(focused(&rt).as_deref(), Some("open-approvals"));
 }
+
+#[test]
+fn a_refusal_the_open_screen_says_in_its_own_line_is_not_a_toast_as_well() {
+    let mut rt = person();
+    click(&mut rt, "open-agents");
+    grants(&mut rt);
+    click(&mut rt, &format!("approve-{GRANT}"));
+    answer(
+        &mut rt,
+        AccessAnswer::Grant {
+            id: GRANT.into(),
+            action: GrantAction::Approve,
+            status: 404,
+            body: json!({"error": {"code": "grant_not_found", "message": "x", "retryable": false}})
+                .to_string(),
+        },
+    );
+    let line = element(&rt, "access-message-text").and_then(|e| e.text);
+    assert!(
+        line.as_deref()
+            .is_some_and(|t| t.contains("no longer listed")),
+        "the screen says it: {line:?}"
+    );
+    assert_eq!(
+        rt.state.toast_text(),
+        None,
+        "and the toast does not say it again, in words about a node"
+    );
+}
+
+#[test]
+fn a_refusal_with_no_screen_open_is_still_a_toast() {
+    let mut rt = person();
+    assert!(element(&rt, "agents-dialog").is_none());
+    act(
+        &mut rt,
+        vec![Action::Access {
+            op: meldframe_app::AccessOp::Grant {
+                id: "not-an-id".into(),
+                action: GrantAction::Deny,
+            },
+        }],
+    );
+    assert!(
+        rt.state.toast_text().is_some(),
+        "no screen is there to say it, so the toast does"
+    );
+}

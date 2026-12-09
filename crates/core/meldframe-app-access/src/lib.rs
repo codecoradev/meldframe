@@ -16,9 +16,12 @@
 //! - the reading of every answer (`answer`): the status and the text as the network gave them, with every text made safe
 //!   and capped where it enters (rule U9), a body that is not the server's a failed read with the code `unavailable`.
 //!
+//! - what a front end asks of the state to draw it (`view`): whether the signed-in actor is a person, how many approvals and agents
+//!   wait, whether a tier line can be switched and whether a screen is open, so no view holds a rule (U2).
+//!
 //! The cargo feature `access` (on by default) is all of this except `error_code` and `is_code`, which every answer of the
-//! app layer reads. Without it the crate is those two functions: the Rune front end, which draws no access screen yet,
-//! builds it that way and carries none of the readers.
+//! app layer reads. Without it the crate is those two functions: a build that draws no access screen leaves the feature off
+//! and carries none of the readers (the Rune manifests do, but for `access-ui-rune`, which turns it on).
 //!
 //! The request side (paths and bodies) stays in the shell: `AccessRequest` says what to ask for and the shell hands
 //! the answer back as `Wire::Access`.
@@ -44,6 +47,8 @@ mod out;
 mod session;
 #[cfg(feature = "access")]
 mod step;
+#[cfg(feature = "access")]
+pub mod view;
 #[cfg(feature = "access")]
 mod words;
 

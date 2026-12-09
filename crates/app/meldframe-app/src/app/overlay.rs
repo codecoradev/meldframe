@@ -31,8 +31,19 @@ impl App {
             || s.variables_io.import_open
             || s.manage.open
             || s.picker.is_some()
-            || s.access.agents.open
-            || s.access.approvals.open
+            || self.access_screen_open()
+    }
+
+    /// Whether the Connected agents or the Approvals screen is open. A build without the `access` feature drops every access action, so
+    /// none ever is.
+    #[cfg(feature = "access")]
+    fn access_screen_open(&self) -> bool {
+        meldframe_app_access::view::screen_open(&self.state.access)
+    }
+
+    #[cfg(not(feature = "access"))]
+    fn access_screen_open(&self) -> bool {
+        false
     }
 
     /// Whether something modal is open that holds the plain keys: a dialog (see [`App::dialog_open`]) or the question before a
