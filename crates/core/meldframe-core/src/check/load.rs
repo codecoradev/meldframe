@@ -4,8 +4,8 @@
 //! keeps the bytes). It is meant for a snapshot that the old-file migration has already run on: sibling
 //! `pos` must be present and unique here, which a live tree after concurrent edits does not promise.
 
-use crate::validate::check_node;
-use crate::{ApplyError, Limits};
+use crate::check::validate::check_node;
+use crate::check::{ApplyError, Limits};
 use meldframe_protocol::{Node, NodeKind, Variables};
 use meldframe_variables::{check_file_bindings, check_variables};
 use std::collections::{HashMap, HashSet};

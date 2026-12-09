@@ -2,7 +2,7 @@
 //!
 //! Codes are stable; `docs/error-codes.md` lists them.
 
-use meldframe_check::ApplyError;
+use meldframe_core::check::ApplyError;
 use meldframe_module::{Policy, RiskTier};
 use std::fmt;
 

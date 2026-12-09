@@ -1,7 +1,7 @@
 //! Sibling order: the effective order is `(pos, id)`. Resolving the `pos` a command wants into the
 //! `pos` the node gets, against the current nodes.
 
-use meldframe_check::{ApplyError, Limits, check_pos, position};
+use crate::check::{ApplyError, Limits, check_pos, position};
 use meldframe_order::{children_map, fracindex, sib_cmp};
 use meldframe_protocol::{Command, Node};
 use std::cmp::Ordering;

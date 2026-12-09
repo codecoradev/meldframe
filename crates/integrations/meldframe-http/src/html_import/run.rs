@@ -13,7 +13,7 @@ use meldframe_protocol::{Command, Doc, Node, Variables};
 use serde_json::{Map, Value, json};
 
 /// The room between the root and the frames beside it, as `make_variant` leaves.
-const GAP: f64 = meldframe_variant::GAP;
+const GAP: f64 = meldframe_core::variant::GAP;
 
 /// FNV-1a over the parts, each followed by a zero byte.
 fn fnv(parts: &[&[u8]]) -> u64 {

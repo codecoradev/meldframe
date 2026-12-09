@@ -15,7 +15,7 @@ use crate::layout::resize::resize;
 use crate::properties::values::Drawn;
 use crate::variables::panel::selected_node;
 use meldframe_app_model::Direction;
-use meldframe_check::ApplyError;
+use meldframe_core::check::ApplyError;
 use meldframe_history::sync::SubmitError;
 use meldframe_layout::Rect;
 

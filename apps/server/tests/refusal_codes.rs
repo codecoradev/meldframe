@@ -2,7 +2,7 @@
 
 use std::collections::BTreeSet;
 
-use meldframe_check::ApplyError;
+use meldframe_core::check::ApplyError;
 use meldframe_host::Refusal;
 use meldframe_module::{Policy, RiskTier};
 

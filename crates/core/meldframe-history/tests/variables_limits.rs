@@ -5,7 +5,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_check::{Limits, check_command_with, check_file_with};
+use meldframe_core::check::{Limits, check_command_with, check_file_with};
 use meldframe_protocol::{Bind, Collection, Command, Mode, Value, VarType, Variable, Variables};
 use meldframe_variables::{alias_depth, alias_height};
 use serde_json::json;

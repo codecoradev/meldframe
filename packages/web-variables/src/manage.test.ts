@@ -189,7 +189,7 @@ describe('count', () => {
 
 describe('the limits copied for the import view', () => {
   // The manage view reads `state.manage.limits`; the import view has no state, so it keeps copies, which this reads from the core (finding T3).
-  const limitsRs = readFileSync(new URL('../../../crates/core/meldframe-check/src/limits.rs', import.meta.url), 'utf8');
+  const limitsRs = readFileSync(new URL('../../../crates/core/meldframe-core/src/check/limits.rs', import.meta.url), 'utf8');
   it('are the core limits', () => {
     expect(limitsRs).toMatch(new RegExp(`max_collections: ${MAX_COLLECTIONS},`));
     expect(limitsRs).toMatch(new RegExp(`max_modes: ${MAX_MODES},`));

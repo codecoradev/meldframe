@@ -7,7 +7,7 @@ use crate::adapter::{Body, args, error, failed, invalid};
 use crate::reply::{Failure, Reply};
 use axum::http::StatusCode;
 use meldframe_activity::{BatchCall, Marked, Note};
-use meldframe_check::Limits;
+use meldframe_core::check::Limits;
 use meldframe_host::touches;
 use meldframe_host::{Op, Principal};
 use meldframe_mcp_defs::view;
@@ -86,8 +86,8 @@ impl Handler {
             .into_iter()
             .map(|w| json!({"code": w.code, "nodeId": w.id, "message": w.message}))
             .collect();
-        warnings.extend(meldframe_check::name_warnings_of_nodes(&f.nodes));
-        warnings.truncate(meldframe_check::MAX_NAME_WARNINGS);
+        warnings.extend(meldframe_core::check::name_warnings_of_nodes(&f.nodes));
+        warnings.truncate(meldframe_core::check::MAX_NAME_WARNINGS);
         Ok(
             json!({"ok": true, "file": file, "seq": f.seq, "roots": view::tree(&f.nodes, &last, max_depth),
             "warnings": warnings}),
@@ -252,7 +252,7 @@ impl Handler {
         let batch = marked.map(|m| json!({"n": m.n, "note": m.note}));
         Ok(
             json!({"ok": true, "file": a.file, "atomic": atomic, "idempotencyKey": key, "batch": batch,
-            "seq": seq, "replayed": replayed, "results": results, "warnings": meldframe_check::name_warnings_of_commands(&a.commands)}),
+            "seq": seq, "replayed": replayed, "results": results, "warnings": meldframe_core::check::name_warnings_of_commands(&a.commands)}),
         )
     }
 

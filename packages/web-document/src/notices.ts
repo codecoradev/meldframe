@@ -17,7 +17,7 @@ const WORDS: Record<string, string> = {
   rate_limited: 'Too fast: wait a moment and try again.',
   outbox_full: 'Too many changes are waiting for the server, so nothing was changed. Wait until it catches up, then try again.',
   // The Variables manage view. Each of these can come back from the app layer before anything is sent, or from the server
-  // when an op lost a race with another actor's, so the words fit both. The limits are those of `Limits` in meldframe-check.
+  // when an op lost a race with another actor's, so the words fit both. The limits are those of `Limits` in meldframe-core (module `check`).
   E_INVALID_NAME: NAME_RULE_WORDS,
   E_DUPLICATE_NAME: 'A variable in this collection already has that name.',
   // The core uses these three for nodes, texts, shadows and gradient stops as well as for variables, so the words here name

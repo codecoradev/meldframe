@@ -10,8 +10,8 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod common;
 
 use common::{add, appearance, bg, bind_fill, cmd};
-use meldframe_check::{Limits, check_command_with};
 use meldframe_core::apply_doc;
+use meldframe_core::check::{Limits, check_command_with};
 use meldframe_protocol::{Command, Doc, Variables};
 use meldframe_variables::{ModeChoice, check_variable_command};
 use meldframe_variables::{apply, footprint, invert, is_variable_command, resolve, touched};
@@ -107,7 +107,7 @@ fn a_node_only_caller_refuses_them_like_any_variable_command() {
         rename_variable("bg", "color/surface"),
     ] {
         assert_eq!(
-            meldframe_check::check_command(&doc.nodes, &c, &Limits::default())
+            meldframe_core::check::check_command(&doc.nodes, &c, &Limits::default())
                 .unwrap_err()
                 .code(),
             "E_NO_VARIABLES"
@@ -376,7 +376,7 @@ fn the_footprint_of_a_rename_is_the_name_of_the_entity_and_not_its_values() {
 
 #[test]
 fn the_check_is_the_same_whether_it_runs_alone_or_through_the_variable_crate() {
-    // `check_variable_command` is what `meldframe-check` calls; a rename of a missing variable is refused there too.
+    // `check_variable_command` is what `meldframe-core (check)` calls; a rename of a missing variable is refused there too.
     let doc = file();
     let e = check_variable_command(
         &doc.nodes,

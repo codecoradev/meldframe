@@ -10,7 +10,7 @@ use serde_json::{Value, json};
 pub(super) const MAX_TOOL_KEY: usize = MAX_KEY_PREFIX - 13;
 /// The widest root frame a call may ask for (the model's size limit).
 pub(super) const MAX_WIDTH: f64 = 100_000.0;
-/// The longest id of a node (`meldframe-check` `Limits::max_id`): a `parentId` is looked up and hashed, so it is bounded.
+/// The longest id of a node (`meldframe-core (check)` `Limits::max_id`): a `parentId` is looked up and hashed, so it is bounded.
 pub(super) const MAX_ID: usize = 64;
 
 /// The JSON Schema of the arguments.

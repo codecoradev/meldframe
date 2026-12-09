@@ -2,7 +2,7 @@
 
 /**
  * The ceilings the view says: the core's limits and the longest name of a mode this view accepts. `default()` reads the
- * core's own `meldframe_check::Limits`, so the numbers cannot drift from the ones the core enforces; it is data, and the
+ * core's own `meldframe_core::check::Limits`, so the numbers cannot drift from the ones the core enforces; it is data, and the
  * crate holds no rule that uses them.
  */
 export type ManageLimits = { nameMax: number, modeNameMax: number, collections: number, modes: number, variables: number, };

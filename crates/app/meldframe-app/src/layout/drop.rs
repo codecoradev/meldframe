@@ -32,7 +32,7 @@
 //! front end that disables the fields keeps a person from typing one; `Move` and `MoveBy` are not guarded here.
 
 use crate::layout::drop_order::{Bands, Key, index_in_grid};
-use meldframe_check::ApplyError;
+use meldframe_core::check::ApplyError;
 use meldframe_layout::{Rect, is_layout_frame};
 use meldframe_order::{children_map, fracindex, sib_cmp};
 use meldframe_protocol::{Command, LayoutMode, Node, NodeKind, NodePatch, SizeMode};

@@ -2,7 +2,7 @@
 //! pick comes to, the picks a remote change removed, the check of a list of variable commands, and the check of a removal
 //! that lets go of what uses a variable first (node updates among the variable commands).
 
-use meldframe_check::{ApplyError, Limits, check_command_with};
+use meldframe_core::check::{ApplyError, Limits, check_command_with};
 use meldframe_protocol::{Command, Node, Variables};
 use meldframe_variables::{ModeChoice, VarError, apply, is_variable_command};
 use std::collections::BTreeMap;

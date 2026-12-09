@@ -1,5 +1,7 @@
-//! Limits and validation of node values and commands. Validation is separate from application so that
-//! the checks can be read, tested and reused on their own (the server's gate, the agent tools).
+//! Limits and validation of node values and commands.
+//!
+//! Validation is separate from application so that the checks can be read, tested and reused on their
+//! own (the server's gate, the agent tools).
 
 mod error;
 mod limits;

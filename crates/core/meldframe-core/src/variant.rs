@@ -1,5 +1,6 @@
-//! A variant of a frame (E5.4, FR-21): a copy of the frame and its whole subtree, with new ids, placed beside the
-//! original under the same parent, so two takes can be compared. [`variant_of`] only builds the commands: the
+//! A variant of a frame (E5.4, FR-21): a copy of the frame and its whole subtree, with new ids, placed beside the original under the same parent.
+//!
+//! Two takes can be compared. [`variant_of`] only builds the commands: the
 //! caller applies them as one step (the editor as one undo, an agent tool as one atomic batch), through the gate.
 //!
 //! The commands are `addNode`s in an order that applies on the file as it is: the root first, then each node after
@@ -10,7 +11,7 @@
 //! bound to `{var: id}` keeps its binding (the variable lives in the file, so the copy needs none of its own), and a
 //! variant that would not fit a limit (nodes, coordinates) is refused whole, so nothing is ever applied half-way.
 
-use meldframe_check::{ApplyError, Limits};
+use crate::check::{ApplyError, Limits};
 use meldframe_protocol::{Command, Doc, Node, NodeKind, Variables};
 use std::collections::{HashMap, HashSet};
 
@@ -142,7 +143,7 @@ pub fn variant_of(
         vars: vars.clone(),
     };
     for c in &commands {
-        meldframe_core::apply_doc(&mut copy, c, limits).map_err(VariantError::Apply)?;
+        crate::apply_doc(&mut copy, c, limits).map_err(VariantError::Apply)?;
     }
     Ok(Variant {
         root: root_id,

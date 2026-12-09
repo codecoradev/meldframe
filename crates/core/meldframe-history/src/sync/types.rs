@@ -1,7 +1,7 @@
 //! The values that cross the boundary of a `Replica`: what it sends, what it reports.
 
-use meldframe_check::LoadError;
 use meldframe_core::ApplyError;
+use meldframe_core::check::LoadError;
 use meldframe_protocol::Command;
 use std::fmt;
 

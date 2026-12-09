@@ -721,7 +721,7 @@ name = "html-import"
 version = "0.0.0"
 dependencies = [
  "export",
- "meldframe-check",
+ "meldframe-core",
  "meldframe-css",
  "meldframe-layout",
  "meldframe-module",
@@ -1105,7 +1105,6 @@ dependencies = [
  "meldframe-app-access",
  "meldframe-app-model",
  "meldframe-camera",
- "meldframe-check",
  "meldframe-core",
  "meldframe-history",
  "meldframe-host",
@@ -1116,7 +1115,6 @@ dependencies = [
  "meldframe-render",
  "meldframe-text",
  "meldframe-variables",
- "meldframe-variant",
  "serde",
  "serde_json",
  "variables-import",
@@ -1152,7 +1150,7 @@ version = "0.0.0"
 dependencies = [
  "meldframe-activity",
  "meldframe-camera",
- "meldframe-check",
+ "meldframe-core",
  "meldframe-history",
  "meldframe-protocol",
  "serde",
@@ -1194,22 +1192,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "meldframe-check"
-version = "0.0.0"
-dependencies = [
- "meldframe-css",
- "meldframe-order",
- "meldframe-protocol",
- "meldframe-variables",
- "serde_json",
- "wasm-bindgen-test",
-]
-
-[[package]]
 name = "meldframe-core"
 version = "0.0.0"
 dependencies = [
- "meldframe-check",
+ "meldframe-css",
  "meldframe-order",
  "meldframe-protocol",
  "meldframe-variables",
@@ -1275,7 +1261,6 @@ dependencies = [
 name = "meldframe-history"
 version = "0.0.0"
 dependencies = [
- "meldframe-check",
  "meldframe-core",
  "meldframe-host",
  "meldframe-module",
@@ -1291,7 +1276,6 @@ dependencies = [
 name = "meldframe-host"
 version = "0.0.0"
 dependencies = [
- "meldframe-check",
  "meldframe-core",
  "meldframe-identity",
  "meldframe-module",
@@ -1320,7 +1304,6 @@ dependencies = [
  "hyper-util",
  "meldframe-activity",
  "meldframe-auth",
- "meldframe-check",
  "meldframe-core",
  "meldframe-history",
  "meldframe-host",
@@ -1332,7 +1315,6 @@ dependencies = [
  "meldframe-render",
  "meldframe-stream",
  "meldframe-text",
- "meldframe-variant",
  "rmcp",
  "serde",
  "serde_json",
@@ -1597,7 +1579,7 @@ dependencies = [
  "meldframe-app",
  "meldframe-app-model",
  "meldframe-auth",
- "meldframe-check",
+ "meldframe-core",
  "meldframe-fake-idp",
  "meldframe-history",
  "meldframe-host",
@@ -1680,7 +1662,6 @@ dependencies = [
 name = "meldframe-variables-rename-tests"
 version = "0.0.0"
 dependencies = [
- "meldframe-check",
  "meldframe-core",
  "meldframe-history",
  "meldframe-host",
@@ -1696,7 +1677,6 @@ name = "meldframe-variables-tests"
 version = "0.0.0"
 dependencies = [
  "meldframe-app",
- "meldframe-check",
  "meldframe-core",
  "meldframe-history",
  "meldframe-host",
@@ -1705,16 +1685,6 @@ dependencies = [
  "meldframe-variables",
  "serde_json",
  "wasm-bindgen-test",
-]
-
-[[package]]
-name = "meldframe-variant"
-version = "0.0.0"
-dependencies = [
- "meldframe-check",
- "meldframe-core",
- "meldframe-protocol",
- "serde_json",
 ]
 
 [[package]]
@@ -3163,7 +3133,6 @@ name = "variables-import"
 version = "0.0.0"
 dependencies = [
  "export",
- "meldframe-check",
  "meldframe-core",
  "meldframe-css",
  "meldframe-module",

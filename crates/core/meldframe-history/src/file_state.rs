@@ -1,7 +1,7 @@
 //! The state of one file in memory.
 
 use crate::undo::History;
-use meldframe_check::{LoadError, check_file_with};
+use meldframe_core::check::{LoadError, check_file_with};
 use meldframe_core::{
     ApplyError, Limits, apply_planned_doc, normalize_positions, normalize_positions_with, plan_doc,
 };

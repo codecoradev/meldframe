@@ -5,7 +5,7 @@
 
 use crate::file_state::FileState;
 use crate::undo::inverse_patch;
-use meldframe_check::position;
+use meldframe_core::check::position;
 use meldframe_core::invert_variables;
 use meldframe_protocol::{Command, Node};
 use std::collections::HashSet;

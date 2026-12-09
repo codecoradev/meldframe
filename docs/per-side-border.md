@@ -70,7 +70,7 @@ The first is an accent bar on the left, the second a divider, the third a thin b
 
 ### 3.3 Validation limits
 
-- Each side: a finite number from 0 to `max_size` (100,000, `meldframe-check/src/limits.rs`), the limit `border.width` has. The error names the member, as `border.width` does today: `border.widthT`, `border.widthR`, `border.widthB`, `border.widthL` (`check_border` in `crates/core/meldframe-check/src/validate.rs`, two lines each).
+- Each side: a finite number from 0 to `max_size` (100,000, `meldframe-core/src/check/limits.rs`), the limit `border.width` has. The error names the member, as `border.width` does today: `border.widthT`, `border.widthR`, `border.widthB`, `border.widthL` (`check_border` in `crates/core/meldframe-check/src/validate.rs`, two lines each).
 - No limit on the sum of the sides: a box smaller than its borders is already handled by the CSS rule the canvas follows (section 4, rule 5).
 - Border widths are plain numbers; a variable cannot be bound to them (only `fill`, `radius` and `opacity` are bindable, `coverage.rs`), and the colour takes a literal only. Unchanged.
 - No quota changes. A border is one field of a node, not a list.
