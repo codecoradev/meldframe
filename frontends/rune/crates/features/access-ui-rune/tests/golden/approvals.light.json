@@ -1,0 +1,1275 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      1000.0,
+      800.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1000.0,
+          800.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1000.0,
+              800.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  230.0,
+                  198.5,
+                  540.0,
+                  403.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      230.0,
+                      198.5,
+                      540.0,
+                      99.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          246.0,
+                          214.5,
+                          490.0,
+                          23.0
+                        ],
+                        "name": "Approvals",
+                        "role": "label"
+                      },
+                      {
+                        "bounds": [
+                          246.0,
+                          241.5,
+                          490.0,
+                          40.0
+                        ],
+                        "name": "These agents were stopped before something that needs your answer. Approve once lets the agent do that one thing; Deny keeps it refused.",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          736.0,
+                          212.5,
+                          20.0,
+                          20.0
+                        ],
+                        "key": "close",
+                        "name": "Close",
+                        "role": "button",
+                        "states": [
+                          "focused"
+                        ]
+                      }
+                    ],
+                    "key": "header",
+                    "role": "group"
+                  },
+                  {
+                    "bounds": [
+                      230.0,
+                      297.5,
+                      540.0,
+                      304.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          230.0,
+                          297.5,
+                          540.0,
+                          304.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              246.0,
+                              313.5,
+                              508.0,
+                              0.0
+                            ],
+                            "key": "access-message",
+                            "role": "status",
+                            "states": [
+                              "live-polite"
+                            ]
+                          },
+                          {
+                            "actions": [
+                              "scroll-up",
+                              "scroll-down",
+                              "set-scroll-offset"
+                            ],
+                            "bounds": [
+                              246.0,
+                              325.5,
+                              508.0,
+                              260.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  246.0,
+                                  325.5,
+                                  508.0,
+                                  126.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      337.5,
+                                      484.0,
+                                      17.0
+                                    ],
+                                    "key": "who-apr_00000000000000000000000000000001",
+                                    "name": "claude asks to do this in file_dev:",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      362.5,
+                                      484.0,
+                                      17.0
+                                    ],
+                                    "key": "what-apr_00000000000000000000000000000001",
+                                    "name": "Delete n1",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      387.5,
+                                      484.0,
+                                      16.0
+                                    ],
+                                    "key": "times-apr_00000000000000000000000000000001",
+                                    "name": "Asked 2023-11-14 22:11 UTC · runs out 2023-11-14 22:23 UTC",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      411.5,
+                                      484.0,
+                                      28.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "click",
+                                          "focus",
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          575.4,
+                                          411.5,
+                                          105.0,
+                                          28.0
+                                        ],
+                                        "key": "approve-apr_00000000000000000000000000000001",
+                                        "name": "Approve once agent:claude: Delete n1",
+                                        "role": "button"
+                                      },
+                                      {
+                                        "actions": [
+                                          "click",
+                                          "focus",
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          688.3,
+                                          411.5,
+                                          53.7,
+                                          28.0
+                                        ],
+                                        "key": "deny-apr_00000000000000000000000000000001",
+                                        "name": "Deny agent:claude: Delete n1",
+                                        "role": "button"
+                                      }
+                                    ],
+                                    "key": "buttons-apr_00000000000000000000000000000001",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "approval-apr_00000000000000000000000000000001",
+                                "name": "agent:claude: Delete n1",
+                                "role": "group"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  246.0,
+                                  459.5,
+                                  508.0,
+                                  126.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      471.5,
+                                      484.0,
+                                      17.0
+                                    ],
+                                    "key": "who-apr_00000000000000000000000000000002",
+                                    "name": "helper asks to do this in file_dev:",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      496.5,
+                                      484.0,
+                                      17.0
+                                    ],
+                                    "key": "what-apr_00000000000000000000000000000002",
+                                    "name": "Delete n2",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      521.5,
+                                      484.0,
+                                      16.0
+                                    ],
+                                    "key": "times-apr_00000000000000000000000000000002",
+                                    "name": "Asked 2023-11-14 22:12 UTC · runs out 2023-11-14 22:18 UTC",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      545.5,
+                                      484.0,
+                                      28.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "click",
+                                          "focus",
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          575.4,
+                                          545.5,
+                                          105.0,
+                                          28.0
+                                        ],
+                                        "key": "approve-apr_00000000000000000000000000000002",
+                                        "name": "Approve once agent:helper: Delete n2",
+                                        "role": "button"
+                                      },
+                                      {
+                                        "actions": [
+                                          "click",
+                                          "focus",
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          688.3,
+                                          545.5,
+                                          53.7,
+                                          28.0
+                                        ],
+                                        "key": "deny-apr_00000000000000000000000000000002",
+                                        "name": "Deny agent:helper: Delete n2",
+                                        "role": "button"
+                                      }
+                                    ],
+                                    "key": "buttons-apr_00000000000000000000000000000002",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "approval-apr_00000000000000000000000000000002",
+                                "name": "agent:helper: Delete n2",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "access-rows",
+                            "role": "scroll-view",
+                            "scroll": [
+                              0.0,
+                              0.0,
+                              0.0
+                            ],
+                            "states": [
+                              "clips"
+                            ]
+                          }
+                        ],
+                        "key": "access-body",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "body",
+                    "role": "group"
+                  }
+                ],
+                "description": "These agents were stopped before something that needs your answer. Approve once lets the agent do that one thing; Deny keeps it refused.",
+                "key": "approvals-dialog",
+                "name": "Approvals",
+                "role": "dialog",
+                "states": [
+                  "modal"
+                ]
+              }
+            ],
+            "key": "approvals-layer",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "page",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/page",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "access-bar",
+      "label": "Access",
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/page/access-bar",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "open-approvals",
+      "label": "Approvals (2)",
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/page/access-bar/open-approvals",
+      "radius": 8.0,
+      "rect": [
+        0.0,
+        0.0,
+        101.34,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/page/access-bar/open-approvals/label",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        5.5,
+        77.34,
+        17.0
+      ],
+      "role": "text",
+      "text": "Approvals (2)"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "open-agents",
+      "label": "Connected agents",
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/page/access-bar/open-agents",
+      "radius": 8.0,
+      "rect": [
+        109.34,
+        0.0,
+        129.06,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/page/access-bar/open-agents/label",
+      "radius": 0.0,
+      "rect": [
+        121.34,
+        5.5,
+        105.06,
+        17.0
+      ],
+      "role": "text",
+      "text": "Connected agents"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "sign-out",
+      "label": "Sign out",
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/page/access-bar/sign-out",
+      "radius": 8.0,
+      "rect": [
+        246.41,
+        0.0,
+        71.19,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "kit-root/page/access-bar/sign-out/label",
+      "radius": 0.0,
+      "rect": [
+        258.41,
+        5.5,
+        47.19,
+        17.0
+      ],
+      "role": "text",
+      "text": "Sign out"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000059",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "approvals-scrim",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/approvals-scrim",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "approvals-layer",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/approvals-layer",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": "These agents were stopped before something that needs your answer. Approve once lets the agent do that one thing; Deny keeps it refused.",
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "approvals-dialog",
+      "label": "Approvals",
+      "opacity": 1.0,
+      "parent": 10,
+      "path": "kit-root/approvals-layer/approvals-dialog",
+      "radius": 12.0,
+      "rect": [
+        230.0,
+        198.5,
+        540.0,
+        403.0
+      ],
+      "role": "dialog",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "header",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/approvals-layer/approvals-dialog/header",
+      "radius": 0.0,
+      "rect": [
+        230.0,
+        198.5,
+        540.0,
+        99.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 12,
+      "path": "kit-root/approvals-layer/approvals-dialog/header/#0",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        214.5,
+        490.0,
+        67.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/approvals-layer/approvals-dialog/header/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        214.5,
+        490.0,
+        23.0
+      ],
+      "role": "text",
+      "text": "Approvals"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/approvals-layer/approvals-dialog/header/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        241.5,
+        490.0,
+        40.0
+      ],
+      "role": "text",
+      "text": "These agents were stopped before something that needs your answer. Approve once lets the agent do that one thing; Deny keeps it refused."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "close",
+      "label": "Close",
+      "opacity": 1.0,
+      "parent": 12,
+      "path": "kit-root/approvals-layer/approvals-dialog/header/close",
+      "radius": 8.0,
+      "rect": [
+        736.0,
+        212.5,
+        20.0,
+        20.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "icon",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 16,
+      "path": "kit-root/approvals-layer/approvals-dialog/header/close/icon",
+      "radius": 0.0,
+      "rect": [
+        738.0,
+        214.5,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "body",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/approvals-layer/approvals-dialog/body",
+      "radius": 0.0,
+      "rect": [
+        230.0,
+        297.5,
+        540.0,
+        304.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "access-body",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body",
+      "radius": 0.0,
+      "rect": [
+        230.0,
+        297.5,
+        540.0,
+        304.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "access-message",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 19,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-message",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        313.5,
+        508.0,
+        0.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "access-rows",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 19,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        325.5,
+        508.0,
+        260.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": "#ececefff",
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "approval-apr_00000000000000000000000000000001",
+      "label": "agent:claude: Delete n1",
+      "opacity": 1.0,
+      "parent": 21,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000001",
+      "radius": 8.0,
+      "rect": [
+        246.0,
+        325.5,
+        508.0,
+        126.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "who-apr_00000000000000000000000000000001",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 22,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000001/who-apr_00000000000000000000000000000001",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        337.5,
+        484.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "claude asks to do this in file_dev:"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#27272aff",
+      "key": "what-apr_00000000000000000000000000000001",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 22,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000001/what-apr_00000000000000000000000000000001",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        362.5,
+        484.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "Delete n1"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "times-apr_00000000000000000000000000000001",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 22,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000001/times-apr_00000000000000000000000000000001",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        387.5,
+        484.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Asked 2023-11-14 22:11 UTC · runs out 2023-11-14 22:23 UTC"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "buttons-apr_00000000000000000000000000000001",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 22,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000001/buttons-apr_00000000000000000000000000000001",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        411.5,
+        484.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "approve-apr_00000000000000000000000000000001",
+      "label": "Approve once agent:claude: Delete n1",
+      "opacity": 1.0,
+      "parent": 26,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000001/buttons-apr_00000000000000000000000000000001/approve-apr_00000000000000000000000000000001",
+      "radius": 8.0,
+      "rect": [
+        575.38,
+        411.5,
+        104.97,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000001/buttons-apr_00000000000000000000000000000001/approve-apr_00000000000000000000000000000001/label",
+      "radius": 0.0,
+      "rect": [
+        587.38,
+        417.0,
+        80.97,
+        17.0
+      ],
+      "role": "text",
+      "text": "Approve once"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "deny-apr_00000000000000000000000000000001",
+      "label": "Deny agent:claude: Delete n1",
+      "opacity": 1.0,
+      "parent": 26,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000001/buttons-apr_00000000000000000000000000000001/deny-apr_00000000000000000000000000000001",
+      "radius": 8.0,
+      "rect": [
+        688.34,
+        411.5,
+        53.66,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 29,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000001/buttons-apr_00000000000000000000000000000001/deny-apr_00000000000000000000000000000001/label",
+      "radius": 0.0,
+      "rect": [
+        700.34,
+        417.0,
+        29.66,
+        17.0
+      ],
+      "role": "text",
+      "text": "Deny"
+    },
+    {
+      "border": "#ececefff",
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "approval-apr_00000000000000000000000000000002",
+      "label": "agent:helper: Delete n2",
+      "opacity": 1.0,
+      "parent": 21,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000002",
+      "radius": 8.0,
+      "rect": [
+        246.0,
+        459.5,
+        508.0,
+        126.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "who-apr_00000000000000000000000000000002",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 31,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000002/who-apr_00000000000000000000000000000002",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        471.5,
+        484.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "helper asks to do this in file_dev:"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#27272aff",
+      "key": "what-apr_00000000000000000000000000000002",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 31,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000002/what-apr_00000000000000000000000000000002",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        496.5,
+        484.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "Delete n2"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "times-apr_00000000000000000000000000000002",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 31,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000002/times-apr_00000000000000000000000000000002",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        521.5,
+        484.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Asked 2023-11-14 22:12 UTC · runs out 2023-11-14 22:18 UTC"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "buttons-apr_00000000000000000000000000000002",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 31,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000002/buttons-apr_00000000000000000000000000000002",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        545.5,
+        484.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "approve-apr_00000000000000000000000000000002",
+      "label": "Approve once agent:helper: Delete n2",
+      "opacity": 1.0,
+      "parent": 35,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000002/buttons-apr_00000000000000000000000000000002/approve-apr_00000000000000000000000000000002",
+      "radius": 8.0,
+      "rect": [
+        575.38,
+        545.5,
+        104.97,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 36,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000002/buttons-apr_00000000000000000000000000000002/approve-apr_00000000000000000000000000000002/label",
+      "radius": 0.0,
+      "rect": [
+        587.38,
+        551.0,
+        80.97,
+        17.0
+      ],
+      "role": "text",
+      "text": "Approve once"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "deny-apr_00000000000000000000000000000002",
+      "label": "Deny agent:helper: Delete n2",
+      "opacity": 1.0,
+      "parent": 35,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000002/buttons-apr_00000000000000000000000000000002/deny-apr_00000000000000000000000000000002",
+      "radius": 8.0,
+      "rect": [
+        688.34,
+        545.5,
+        53.66,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 38,
+      "path": "kit-root/approvals-layer/approvals-dialog/body/access-body/access-rows/approval-apr_00000000000000000000000000000002/buttons-apr_00000000000000000000000000000002/deny-apr_00000000000000000000000000000002/label",
+      "radius": 0.0,
+      "rect": [
+        700.34,
+        551.0,
+        29.66,
+        17.0
+      ],
+      "role": "text",
+      "text": "Deny"
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    1000.0,
+    800.0
+  ]
+}

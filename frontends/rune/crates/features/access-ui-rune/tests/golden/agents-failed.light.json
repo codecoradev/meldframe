@@ -1,0 +1,655 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      1000.0,
+      800.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1000.0,
+          800.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1000.0,
+              800.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  230.0,
+                  320.0,
+                  540.0,
+                  160.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      230.0,
+                      320.0,
+                      540.0,
+                      99.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          246.0,
+                          336.0,
+                          490.0,
+                          23.0
+                        ],
+                        "name": "Connected agents",
+                        "role": "label"
+                      },
+                      {
+                        "bounds": [
+                          246.0,
+                          363.0,
+                          490.0,
+                          40.0
+                        ],
+                        "name": "An agent asks before it works in your designs. It holds only what you allow, and you can end that at any time.",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          736.0,
+                          334.0,
+                          20.0,
+                          20.0
+                        ],
+                        "key": "close",
+                        "name": "Close",
+                        "role": "button",
+                        "states": [
+                          "focused"
+                        ]
+                      }
+                    ],
+                    "key": "header",
+                    "role": "group"
+                  },
+                  {
+                    "bounds": [
+                      230.0,
+                      419.0,
+                      540.0,
+                      61.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          230.0,
+                          419.0,
+                          540.0,
+                          61.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              246.0,
+                              435.0,
+                              508.0,
+                              0.0
+                            ],
+                            "key": "access-message",
+                            "role": "status",
+                            "states": [
+                              "live-polite"
+                            ]
+                          },
+                          {
+                            "bounds": [
+                              246.0,
+                              447.0,
+                              508.0,
+                              17.0
+                            ],
+                            "key": "list-failed",
+                            "name": "The list could not be loaded. It is asked for again every few seconds.",
+                            "role": "label"
+                          }
+                        ],
+                        "key": "access-body",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "body",
+                    "role": "group"
+                  }
+                ],
+                "description": "An agent asks before it works in your designs. It holds only what you allow, and you can end that at any time.",
+                "key": "agents-dialog",
+                "name": "Connected agents",
+                "role": "dialog",
+                "states": [
+                  "modal"
+                ]
+              }
+            ],
+            "key": "agents-layer",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "page",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/page",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "access-bar",
+      "label": "Access",
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/page/access-bar",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "open-approvals",
+      "label": "Approvals",
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/page/access-bar/open-approvals",
+      "radius": 8.0,
+      "rect": [
+        0.0,
+        0.0,
+        81.91,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/page/access-bar/open-approvals/label",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        5.5,
+        57.91,
+        17.0
+      ],
+      "role": "text",
+      "text": "Approvals"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "open-agents",
+      "label": "Connected agents",
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/page/access-bar/open-agents",
+      "radius": 8.0,
+      "rect": [
+        89.91,
+        0.0,
+        129.06,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/page/access-bar/open-agents/label",
+      "radius": 0.0,
+      "rect": [
+        101.91,
+        5.5,
+        105.06,
+        17.0
+      ],
+      "role": "text",
+      "text": "Connected agents"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "sign-out",
+      "label": "Sign out",
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/page/access-bar/sign-out",
+      "radius": 8.0,
+      "rect": [
+        226.97,
+        0.0,
+        71.19,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "kit-root/page/access-bar/sign-out/label",
+      "radius": 0.0,
+      "rect": [
+        238.97,
+        5.5,
+        47.19,
+        17.0
+      ],
+      "role": "text",
+      "text": "Sign out"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000059",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "agents-scrim",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/agents-scrim",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "agents-layer",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/agents-layer",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": "An agent asks before it works in your designs. It holds only what you allow, and you can end that at any time.",
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "agents-dialog",
+      "label": "Connected agents",
+      "opacity": 1.0,
+      "parent": 10,
+      "path": "kit-root/agents-layer/agents-dialog",
+      "radius": 12.0,
+      "rect": [
+        230.0,
+        320.0,
+        540.0,
+        160.0
+      ],
+      "role": "dialog",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "header",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/agents-layer/agents-dialog/header",
+      "radius": 0.0,
+      "rect": [
+        230.0,
+        320.0,
+        540.0,
+        99.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 12,
+      "path": "kit-root/agents-layer/agents-dialog/header/#0",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        336.0,
+        490.0,
+        67.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/agents-layer/agents-dialog/header/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        336.0,
+        490.0,
+        23.0
+      ],
+      "role": "text",
+      "text": "Connected agents"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/agents-layer/agents-dialog/header/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        363.0,
+        490.0,
+        40.0
+      ],
+      "role": "text",
+      "text": "An agent asks before it works in your designs. It holds only what you allow, and you can end that at any time."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "close",
+      "label": "Close",
+      "opacity": 1.0,
+      "parent": 12,
+      "path": "kit-root/agents-layer/agents-dialog/header/close",
+      "radius": 8.0,
+      "rect": [
+        736.0,
+        334.0,
+        20.0,
+        20.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "icon",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 16,
+      "path": "kit-root/agents-layer/agents-dialog/header/close/icon",
+      "radius": 0.0,
+      "rect": [
+        738.0,
+        336.0,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "body",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/agents-layer/agents-dialog/body",
+      "radius": 0.0,
+      "rect": [
+        230.0,
+        419.0,
+        540.0,
+        61.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "access-body",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body",
+      "radius": 0.0,
+      "rect": [
+        230.0,
+        419.0,
+        540.0,
+        61.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "access-message",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 19,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-message",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        435.0,
+        508.0,
+        0.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#991b1bff",
+      "key": "list-failed",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 19,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/list-failed",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        447.0,
+        508.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "The list could not be loaded. It is asked for again every few seconds."
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    1000.0,
+    800.0
+  ]
+}

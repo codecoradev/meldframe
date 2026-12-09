@@ -168,14 +168,16 @@ impl State {
         self.toast.current().map(|t| t.text.clone())
     }
 
-    /// What the toast says of the events of one dispatch: the last refusal among them, unless the Activity panel is on screen and
-    /// says it in its own line.
+    /// What the toast says of the events of one dispatch: the last refusal among them, unless a panel that is on screen says it in its
+    /// own line: the Activity panel, or an open access screen (Connected agents or Approvals), whose line is worded for its own refusals
+    /// and not for a node.
     pub(crate) fn toast_saw(&mut self, events: &[Event]) {
-        let covered = crate::activity::shown(self.app.state())
-            && [About::Other, About::Checkpoint]
-                .into_iter()
-                .filter_map(|about| message_for(events, about))
-                .any(|m| m.tone == ActivityTone::Warning);
+        let covered = meldframe_app::access_view::screen_open(&self.app.state().access)
+            || (crate::activity::shown(self.app.state())
+                && [About::Other, About::Checkpoint]
+                    .into_iter()
+                    .filter_map(|about| message_for(events, about))
+                    .any(|m| m.tone == ActivityTone::Warning));
         let now = (self.clock)();
         self.toast.saw(events, covered, now);
     }

@@ -64,6 +64,7 @@ fn view(s: &Shown, cx: &mut Cx<Shown>) -> El {
             layers: el().key("layers-panel"),
             design: el().key("design-panel"),
             activity: el().key("activity-panel"),
+            access: None,
         },
         HOOKS,
         &mut layer,

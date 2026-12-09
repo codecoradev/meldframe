@@ -4,6 +4,7 @@
 //! the routes ([`paths`]), the request behind each effect that is not an op ([`routes`]), the reading of a snapshot ([`load`])
 //! and of a frame of the live socket ([`frames`]). It opens no socket and starts no thread, and builds for every target.
 
+mod access;
 mod frames;
 mod load;
 mod paths;
@@ -11,6 +12,7 @@ mod request;
 mod routes;
 mod steps;
 
+pub use access::{LOGIN_PATH, access_call, login_path};
 pub use frames::{Heard, hear};
 pub use load::{LoadOutcome, Loaded, Problem, of_answer, of_load};
 pub use paths::{

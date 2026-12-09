@@ -38,6 +38,9 @@ pub use layout::drop::Slot as DropSlot;
 pub use layout::handle::ResizePreview;
 pub use layout::multi::Preview as DropPreview;
 pub use link::timing::{ATTEMPT_MS, SILENT_MS};
+/// What a front end asks of the access state to draw it (`meldframe_app_access::view`): a person, the counts, a tier line, an open screen.
+#[cfg(feature = "access")]
+pub use meldframe_app_access::view as access_view;
 pub use meldframe_app_model::{
     ASSET_LIST_MAX, ASSET_PAGE, ASSET_PAGE_MAX, Action, AppState, AssetInfo, AssetPage,
     AssetsState, Axis, BindField, BindOption, Checkpoint, CheckpointKind, CheckpointRequest,

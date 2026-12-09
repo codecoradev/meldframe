@@ -37,6 +37,12 @@ impl Http {
         let auth = self.config.token.bearer();
         let sent = match method {
             Method::Get => self.agent.get(&url).header("authorization", &auth).call(),
+            Method::Delete => self
+                .agent
+                .delete(&url)
+                .header("authorization", &auth)
+                .header("content-type", "application/json")
+                .call(),
             Method::Put | Method::Post => {
                 let builder = if method == Method::Put {
                     self.agent.put(&url)
