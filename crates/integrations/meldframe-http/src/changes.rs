@@ -3,7 +3,7 @@
 //! It is the polling fallback of the browser client (E8.4.2). It answers a [`ChangesPage`]: the ops in order as the
 //! live socket's `event` frames carry them, the head of the file and whether more follow.
 //!
-//! It is a read of the log and nothing else: no stream is opened, nothing is held between two calls, and the client's cursor
+//! It is a read of the log and nothing else: no stream is opened, nothing is held between two calls, and the client's number
 //! (the number of the last op it applied) is the only state, so a server that restarts or a second server loses nothing. The
 //! `after` query is required (the client always says where it is; a missing one is refused rather than read as 0, which would
 //! send the whole log), a number of at most 20 digits, and no other query is taken. The route builds on `meldframe-http` as the
@@ -20,19 +20,24 @@ use axum::{
     response::{IntoResponse, Response},
     routing::get,
 };
-use meldframe_host::{Principal, REPLAY_PAGE, Refusal, Room, Store, StoreError};
+use meldframe_host::{Principal, REPLAY_PAGE, Refusal, Store, StoreError};
 use meldframe_protocol::{Change, ChangesPage, ChangesResync};
 use std::sync::Arc;
 
 /// The most ops one answer holds: a page of the store, the size the live replay reads at a time.
 pub const PAGE: usize = REPLAY_PAGE;
 
-/// The page of changes after `after` for `room`. `None` when the file has no ops (it does not exist: nothing is written for a
-/// name that was only read). An `after` past the head is answered with the marker the live socket sends such a client and no
-/// op; a page that stops before the head says `more`.
-pub fn changes_of<S: Store>(room: &Room<S>, after: u64) -> Result<Option<ChangesPage>, StoreError> {
-    let head = room.seq();
-    if head == 0 {
+/// The page of changes after `after` for the file whose log is `id` in `store`. `None` when the file has no ops and `after` is 0
+/// (it does not exist: nothing is written for a name that was only read). An `after` past the head, an empty file's included, is
+/// answered with the marker the live socket sends such a client and no op, so a page that held a number the file has lost (an
+/// empty or restored file) resyncs and does not sit on stale content; a page that stops before the head says `more`.
+pub fn changes_of<S: Store>(
+    store: &S,
+    id: &str,
+    after: u64,
+) -> Result<Option<ChangesPage>, StoreError> {
+    let head = store.latest_seq(id)?;
+    if head == 0 && after == 0 {
         return Ok(None);
     }
     if after > head {
@@ -46,9 +51,8 @@ pub fn changes_of<S: Store>(room: &Room<S>, after: u64) -> Result<Option<Changes
             }),
         }));
     }
-    let events: Vec<Change> = room
-        .store()
-        .ops_after(room.id(), after, PAGE)?
+    let events: Vec<Change> = store
+        .ops_after(id, after, PAGE)?
         .into_iter()
         .filter(|op| op.seq <= head)
         .map(|op| Change {
@@ -67,7 +71,7 @@ pub fn changes_of<S: Store>(room: &Room<S>, after: u64) -> Result<Option<Changes
     }))
 }
 
-/// Read access to the changes of a file. The server implements it with [`changes_of`] on the room of the principal's workspace.
+/// Read access to the changes of a file. The server implements it with [`changes_of`] on the store of the principal's workspace's file, with no room opened.
 /// The implementation blocks, so the route calls it from `spawn_blocking` under the call's slot. `None` is a file that does not
 /// exist in the principal's workspace.
 pub trait Changes: Send + Sync {

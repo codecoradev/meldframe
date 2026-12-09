@@ -2,7 +2,7 @@
 //! cannot keep a WebSocket open and asks for them in turn (the polling fallback of the browser client, E8.4.2).
 //!
 //! An answer is a page of the log in order, each op as the live socket's `event` frame carries it, the head of the file at the
-//! time of the read, and whether more follow. The client's cursor is the number of the last op it applied: it asks again from
+//! time of the read, and whether more follow. The client's number is the number of the last op it applied: it asks again from
 //! there, never from 0, and an op it has already applied is harmless (its number is not new).
 
 use crate::command::Command;

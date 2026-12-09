@@ -1,5 +1,5 @@
 //! `GET /v1/files/{file}/changes?after=N`: the ops after a number, a page at a time, for a client that cannot keep the live
-//! socket open (E8.4.2). The route is a read of the log: the principal and its workspace come from the token, the cursor is the
+//! socket open (E8.4.2). The route is a read of the log: the principal and its workspace come from the token, the number is the
 //! only state, and what it answers is what the live replay from the same number would have sent.
 
 use axum::{Router, body::Body, http::Request};
@@ -136,7 +136,7 @@ async fn an_unknown_file_and_another_workspaces_file_are_not_found_and_a_bad_nam
 }
 
 #[tokio::test]
-async fn the_query_is_exactly_the_cursor() {
+async fn the_query_is_exactly_the_number() {
     let server = Arc::new(SharedServer::new(server_with(2)));
     for query in [
         "",
@@ -159,12 +159,12 @@ async fn the_query_is_exactly_the_cursor() {
             "{query}"
         );
     }
-    // The control: the same file with a good cursor answers.
+    // The control: the same file with a good number answers.
     assert_eq!(ask(&server, "f", "?after=0", Some(ALICE)).await.0, 200);
 }
 
 #[tokio::test]
-async fn a_page_holds_the_ops_after_the_cursor_in_order_as_the_live_event_frame_has_them() {
+async fn a_page_holds_the_ops_after_the_number_in_order_as_the_live_event_frame_has_them() {
     let server = Arc::new(SharedServer::new(server_with(3)));
     let all = page(&server, 0).await;
     assert_eq!(
@@ -188,7 +188,7 @@ async fn a_page_holds_the_ops_after_the_cursor_in_order_as_the_live_event_frame_
 }
 
 #[tokio::test]
-async fn a_long_log_comes_in_pages_and_the_cursor_walks_it_once() {
+async fn a_long_log_comes_in_pages_and_the_number_walks_it_once() {
     let count = 300;
     let server = Arc::new(SharedServer::new(server_with(count)));
     let first = page(&server, 0).await;
@@ -216,7 +216,7 @@ async fn a_long_log_comes_in_pages_and_the_cursor_walks_it_once() {
 }
 
 #[tokio::test]
-async fn a_cursor_ahead_of_the_file_gets_the_marker_the_live_socket_sends_and_no_op() {
+async fn a_number_ahead_of_the_file_gets_the_marker_the_live_socket_sends_and_no_op() {
     let server = Arc::new(SharedServer::new(server_with(3)));
     let ahead = page(&server, 9).await;
     assert_eq!(seqs(&ahead), Vec::<u64>::new());
@@ -293,4 +293,127 @@ async fn an_answer_is_never_kept_by_a_cache() {
             .and_then(|v| v.to_str().ok());
         assert_eq!(cache, Some("no-store"), "{file}: {}", res.status());
     }
+}
+
+fn is_open(server: &Arc<SharedServer>, workspace: &str, file: &str) -> bool {
+    server.with_server(|s| s.with_room(workspace, file, |_| ()).is_some())
+}
+
+#[tokio::test]
+async fn a_poll_of_a_closed_file_opens_no_room_and_an_open_one_is_left_as_it_was() {
+    let mut s = server_with(3);
+    assert!(s.close("ws_1", "f"), "the file was open after its writes");
+    let server = Arc::new(SharedServer::new(s));
+    assert!(!is_open(&server, "ws_1", "f"));
+    let got = page(&server, 0).await;
+    assert_eq!((seqs(&got), got.seq), (vec![1, 2, 3], 3));
+    assert!(
+        !is_open(&server, "ws_1", "f"),
+        "a read of the log restores no snapshot, replays no op and takes no room slot"
+    );
+    // A file that is open is read as well, and stays open.
+    let s = server_with(2);
+    assert!(s.with_room("ws_1", "f", |_| ()).is_some());
+    let server = Arc::new(SharedServer::new(s));
+    assert_eq!(seqs(&page(&server, 1).await), vec![2]);
+    assert!(is_open(&server, "ws_1", "f"));
+}
+
+#[tokio::test]
+async fn a_workspace_at_its_room_limit_still_polls_a_file_that_is_closed() {
+    let mut s = Server::assemble_with(vec![Box::new(Painter)]).with_workspace_rooms(1);
+    s.submit_tool("paint", "f", &who(), vec![add(1), add(2)])
+        .unwrap();
+    s.close("ws_1", "f");
+    // The one room the workspace may hold is taken by another file.
+    s.submit_tool("paint", "g", &who(), vec![add(1)]).unwrap();
+    assert!(
+        s.open("ws_1", "f").is_err(),
+        "the control: opening the file is refused now"
+    );
+    let server = Arc::new(SharedServer::new(s));
+    let got = page(&server, 0).await;
+    assert_eq!(seqs(&got), vec![1, 2], "the poll is not a refused open");
+    assert!(!is_open(&server, "ws_1", "f"));
+}
+
+#[tokio::test]
+async fn a_number_above_nothing_in_an_empty_or_unknown_file_is_the_marker_and_nothing_is_written() {
+    let server = Arc::new(SharedServer::new(server_with(2)));
+    // A page that held number 4 against a file that has no ops (it was emptied or restored from before) resyncs, and does not
+    // stay connected to a file it cannot hear from until the head reaches 4.
+    let (status, v) = ask(&server, "nobody", "?after=4", Some(ALICE)).await;
+    assert_eq!(status, 200, "{v}");
+    assert_eq!(v["seq"].as_u64(), Some(0));
+    assert_eq!(v["events"].as_array().map(Vec::len), Some(0));
+    assert_eq!(v["resync"]["afterSeq"].as_u64(), Some(0));
+    assert_eq!(v["resync"]["latestSeq"].as_u64(), Some(0));
+    // Number 0 is the one a page that holds nothing asks with: the file does not exist.
+    assert_eq!(ask(&server, "nobody", "?after=0", Some(ALICE)).await.0, 404);
+    // Another workspace's file of that name has no ops either, so it answers the same.
+    let (status, v) = ask(&server, "f", "?after=4", Some(CAROL)).await;
+    assert_eq!(status, 200, "{v}");
+    assert_eq!(v["resync"]["latestSeq"].as_u64(), Some(0));
+    assert!(!is_open(&server, "ws_1", "nobody"));
+}
+
+#[tokio::test]
+async fn a_file_of_the_same_name_in_another_workspace_is_a_different_log() {
+    let mut s = server_with(2);
+    let carol = Principal::new("ws_2", "user:carol");
+    s.submit_tool("paint", "f", &carol, vec![add(50), add(51), add(52)])
+        .unwrap();
+    let server = Arc::new(SharedServer::new(s));
+    let mine = page(&server, 0).await;
+    assert_eq!((seqs(&mine), mine.seq), (vec![1, 2], 2));
+    assert!(mine.events.iter().all(|e| e.actor == "user:alice"));
+    let (status, v) = ask(&server, "f", "?after=0", Some(CAROL)).await;
+    assert_eq!(status, 200, "{v}");
+    let hers: ChangesPage = serde_json::from_value(v).unwrap();
+    assert_eq!((seqs(&hers), hers.seq), (vec![1, 2, 3], 3));
+    assert!(hers.events.iter().all(|e| e.actor == "user:carol"));
+    let ids: Vec<String> = hers
+        .events
+        .iter()
+        .map(|e| match &e.command {
+            Command::AddNode { node, .. } => node.id.clone(),
+            other => panic!("{other:?}"),
+        })
+        .collect();
+    assert_eq!(ids, ["n50", "n51", "n52"], "only her own ops");
+}
+
+#[tokio::test]
+async fn a_poll_spends_the_budget_of_the_address() {
+    let server = Arc::new(SharedServer::new(server_with(1)));
+    let limited = Config {
+        per_client: Rate {
+            burst: 2,
+            per_second: 1,
+        },
+        ..config()
+    };
+    let state = meldframe_http::shared(tokens(), server.clone(), limited);
+    let app = meldframe_http::routes(state.clone())
+        .merge(meldframe_http::changes::routes(state, server.clone()));
+    let mut seen = Vec::new();
+    for _ in 0..4 {
+        let req = Request::get("/v1/files/f/changes?after=0")
+            .header("authorization", format!("Bearer {ALICE}"))
+            .body(Body::empty())
+            .unwrap();
+        let res = app.clone().oneshot(req).await.unwrap();
+        let status = res.status().as_u16();
+        let bytes = axum::body::to_bytes(res.into_body(), 1 << 20)
+            .await
+            .unwrap();
+        let body: Value = serde_json::from_slice(&bytes).unwrap_or_default();
+        seen.push((status, body));
+    }
+    assert_eq!(seen[0].0, 200, "{seen:?}");
+    let refused = seen
+        .iter()
+        .find(|r| r.0 == 429)
+        .expect("the budget ran out");
+    assert_eq!(refused.1["error"]["code"], "rate_limited");
 }

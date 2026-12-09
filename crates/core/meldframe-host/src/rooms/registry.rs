@@ -194,6 +194,12 @@ impl<S: Store, L: ActivityLog, F: FnMut(&str) -> S> Rooms<S, L, F> {
         idle
     }
 
+    /// A store handle for `file`, made as `open` makes one, without opening a room: a read of the log that has no need of the
+    /// document (the changes route) takes it, so a closed file is not restored, and no room slot is spent or refused.
+    pub fn store_of(&mut self, file: &str) -> S {
+        (self.make_store)(file)
+    }
+
     /// Read an open room; `None` when the file is not open.
     pub fn with_room<R>(&self, file: &str, f: impl FnOnce(&Room<S>) -> R) -> Option<R> {
         self.open.get(file).map(|slot| f(&slot.room))

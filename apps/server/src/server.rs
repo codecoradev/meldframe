@@ -195,6 +195,19 @@ impl Server {
         }
     }
 
+    /// The store of `file` of `workspace` and its key, for a read of the log that needs no room (the changes route). Nothing is
+    /// opened: no snapshot is loaded, no op replayed, no room slot spent or refused. The key names the workspace's own file,
+    /// so another workspace's file of the same name is a different, empty log.
+    pub fn log_of(
+        &mut self,
+        workspace: &str,
+        file: &str,
+    ) -> Result<(AnyStore, String), RegistryError> {
+        limits::valid_names(workspace, file)?;
+        let key = room_key(workspace, file);
+        Ok((self.rooms.store_of(&key), key))
+    }
+
     /// Close `file`; every accepted op is already in the store, so a later open restores it.
     pub fn close(&mut self, workspace: &str, file: &str) -> bool {
         let key = room_key(workspace, file);
