@@ -165,7 +165,10 @@ impl App {
             return self.camera_op(op);
         }
         if let Action::Access { op } = action {
-            return self.access(op);
+            let fx = self.access(op);
+            // A screen that opens over the command palette closes it (the screens are dialogs: `App::dialog_open`).
+            self.settle_overlay();
+            return fx;
         }
         let ui = level::is_view(&action);
         let reload = matches!(action, Action::Reload { .. });

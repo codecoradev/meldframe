@@ -41,6 +41,8 @@ pub(crate) struct PanelsUi {
     variables: variables::PanelUi,
     pub(crate) activity: activity_ui_rune::PanelUi,
     pub(crate) export: export_ui_rune::ExportUi,
+    /// The line the access screens say (a refusal), which the events of each dispatch feed while a screen is open.
+    pub(crate) access: access_ui_rune::PanelUi,
     /// What the Properties panel was last synced with, none while its body is not drawn.
     last: Option<Synced>,
     /// How many syncs each panel really ran, for the tests (`State::panel_syncs`).
@@ -101,6 +103,12 @@ impl PanelsUi {
     /// What the events of one dispatch say to the Activity panel's status line (a refusal, a revert, a restore, a checkpoint made):
     /// only while the panel is on screen, and the line goes when the tab is left.
     pub(crate) fn saw(&mut self, app: &AppState, events: &[Event]) {
+        // The access screens' line, while one of them is open, and gone when both are closed.
+        if meldframe_app::access_view::screen_open(&app.access) {
+            self.access.saw(events);
+        } else {
+            self.access.closed();
+        }
         if activity::shown(app) {
             self.activity.saw(events);
         } else {
@@ -196,4 +204,5 @@ pub(crate) fn dialogs(state: &State, k: &Kit, layer: &mut Vec<El>) {
     variables::manage_dialog(k, &host, &state.panels.variables, view, layer);
     variables::import_dialog(k, &host, &state.panels.variables, view, layer);
     export::dialog_of(state, layer);
+    crate::access::dialogs(state, layer);
 }

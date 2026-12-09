@@ -5,6 +5,7 @@
 //! and of a frame of the live socket ([`frames`]), the reading of a page of changes for the polling fallback, and the connection
 //! itself as a machine with no platform in it ([`link`]). It opens no socket and starts no thread, and builds for every target.
 
+mod access;
 mod changes;
 mod frames;
 pub mod link;
@@ -14,6 +15,7 @@ mod request;
 mod routes;
 mod steps;
 
+pub use access::{LOGIN_PATH, access_call, login_path};
 pub use changes::{of_changes, page_actions};
 pub use frames::{Heard, hear};
 pub use load::{LoadOutcome, Loaded, Problem, of_answer, of_load};

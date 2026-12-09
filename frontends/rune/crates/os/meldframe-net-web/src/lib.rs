@@ -38,6 +38,8 @@ mod machine;
 #[cfg(any(target_arch = "wasm32", test))]
 mod proxy;
 #[cfg(target_arch = "wasm32")]
+mod signin;
+#[cfg(target_arch = "wasm32")]
 mod socket;
 #[cfg(target_arch = "wasm32")]
 mod timer;

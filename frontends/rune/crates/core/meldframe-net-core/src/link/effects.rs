@@ -3,8 +3,8 @@
 
 use super::{Input, Job, Later, Link, Transport};
 use crate::steps::resubscribe;
-use meldframe_app_model::Effect;
 use meldframe_app_model::state::Connection;
+use meldframe_app_model::{AccessRequest, Effect};
 
 impl Link {
     /// Begin a cycle: read the queued inputs and socket events into the plan (the load, the ops and the requests that are due).
@@ -73,6 +73,15 @@ impl Link {
             | Effect::Raster { .. }
             | Effect::FinishRaster { .. }
             | Effect::FailCapture { .. } => {}
+            // The sign-in is a navigation, not a request: the browser leaves for the provider and comes back to this page.
+            Effect::Access {
+                request: AccessRequest::SignIn {},
+            } => self.sign_in = true,
+            Effect::Access { request } => {
+                if let Some(call) = crate::access::access_call(&request, self.now_ms()) {
+                    self.calls.push_back(call);
+                }
+            }
             other => {
                 if let Some(call) = crate::routes::call(&self.file, &other) {
                     self.calls.push_back(call);

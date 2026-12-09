@@ -1,0 +1,2640 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      1000.0,
+      800.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1000.0,
+          800.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1000.0,
+              800.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  230.0,
+                  22.5,
+                  540.0,
+                  755.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      230.0,
+                      22.5,
+                      540.0,
+                      99.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          246.0,
+                          38.5,
+                          490.0,
+                          23.0
+                        ],
+                        "name": "Connected agents",
+                        "role": "label"
+                      },
+                      {
+                        "bounds": [
+                          246.0,
+                          65.5,
+                          490.0,
+                          40.0
+                        ],
+                        "name": "An agent asks before it works in your designs. It holds only what you allow, and you can end that at any time.",
+                        "role": "label"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          736.0,
+                          36.5,
+                          20.0,
+                          20.0
+                        ],
+                        "key": "close",
+                        "name": "Close",
+                        "role": "button",
+                        "states": [
+                          "focused"
+                        ]
+                      }
+                    ],
+                    "key": "header",
+                    "role": "group"
+                  },
+                  {
+                    "bounds": [
+                      230.0,
+                      121.5,
+                      540.0,
+                      656.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          230.0,
+                          121.5,
+                          540.0,
+                          656.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              246.0,
+                              137.5,
+                              508.0,
+                              0.0
+                            ],
+                            "key": "access-message",
+                            "role": "status",
+                            "states": [
+                              "live-polite"
+                            ]
+                          },
+                          {
+                            "actions": [
+                              "scroll-up",
+                              "scroll-down",
+                              "set-scroll-offset"
+                            ],
+                            "bounds": [
+                              246.0,
+                              149.5,
+                              508.0,
+                              612.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  246.0,
+                                  149.5,
+                                  508.0,
+                                  182.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      161.5,
+                                      385.3,
+                                      17.0
+                                    ],
+                                    "key": "label-gr_aaaaaaaaaaaaaaaaaaab",
+                                    "name": "Claude",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      655.3,
+                                      161.5,
+                                      86.7,
+                                      17.0
+                                    ],
+                                    "key": "state-gr_aaaaaaaaaaaaaaaaaaab",
+                                    "name": "Waiting for you",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      186.5,
+                                      484.0,
+                                      16.0
+                                    ],
+                                    "key": "times-gr_aaaaaaaaaaaaaaaaaaab",
+                                    "name": "Asked 2023-11-14 22:13 UTC",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      210.5,
+                                      484.0,
+                                      101.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          210.5,
+                                          484.0,
+                                          17.0
+                                        ],
+                                        "key": "tiers-title-gr_aaaaaaaaaaaaaaaaaaab",
+                                        "name": "What this agent may do, if you allow it",
+                                        "role": "label"
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          231.5,
+                                          484.0,
+                                          24.0
+                                        ],
+                                        "key": "tier-read-gr_aaaaaaaaaaaaaaaaaaab",
+                                        "name": "See your designs (Read)",
+                                        "role": "switch",
+                                        "states": [
+                                          "disabled",
+                                          "checked"
+                                        ]
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          259.5,
+                                          484.0,
+                                          24.0
+                                        ],
+                                        "key": "tier-change-gr_aaaaaaaaaaaaaaaaaaab",
+                                        "name": "Create and change designs; changes can be reverted (Change)",
+                                        "role": "switch",
+                                        "states": [
+                                          "disabled",
+                                          "unchecked"
+                                        ]
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          287.5,
+                                          484.0,
+                                          24.0
+                                        ],
+                                        "key": "tier-delete-gr_aaaaaaaaaaaaaaaaaaab",
+                                        "name": "Delete frames and large parts of a design; you are asked first unless you change that in Meldframe (Delete)",
+                                        "role": "switch",
+                                        "states": [
+                                          "disabled",
+                                          "unchecked"
+                                        ]
+                                      }
+                                    ],
+                                    "key": "tiers-gr_aaaaaaaaaaaaaaaaaaab",
+                                    "name": "What this agent may do, if you allow it",
+                                    "role": "group"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      319.5,
+                                      484.0,
+                                      0.0
+                                    ],
+                                    "key": "buttons-gr_aaaaaaaaaaaaaaaaaaab",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "grant-gr_aaaaaaaaaaaaaaaaaaab",
+                                "name": "Claude",
+                                "role": "group"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  246.0,
+                                  339.5,
+                                  508.0,
+                                  210.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      351.5,
+                                      426.2,
+                                      17.0
+                                    ],
+                                    "key": "label-gr_aaaaaaaaaaaaaaaaaaac",
+                                    "name": "Helper",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      696.2,
+                                      351.5,
+                                      45.8,
+                                      17.0
+                                    ],
+                                    "key": "state-gr_aaaaaaaaaaaaaaaaaaac",
+                                    "name": "Allowed",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      376.5,
+                                      484.0,
+                                      16.0
+                                    ],
+                                    "key": "times-gr_aaaaaaaaaaaaaaaaaaac",
+                                    "name": "Asked 2023-11-14 22:12 UTC",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      400.5,
+                                      484.0,
+                                      101.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          400.5,
+                                          484.0,
+                                          17.0
+                                        ],
+                                        "key": "tiers-title-gr_aaaaaaaaaaaaaaaaaaac",
+                                        "name": "What this agent may do",
+                                        "role": "label"
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          421.5,
+                                          484.0,
+                                          24.0
+                                        ],
+                                        "key": "tier-read-gr_aaaaaaaaaaaaaaaaaaac",
+                                        "name": "See your designs (Read)",
+                                        "role": "switch",
+                                        "states": [
+                                          "disabled",
+                                          "checked"
+                                        ]
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          449.5,
+                                          484.0,
+                                          24.0
+                                        ],
+                                        "key": "tier-change-gr_aaaaaaaaaaaaaaaaaaac",
+                                        "name": "Create and change designs; changes can be reverted (Change)",
+                                        "role": "switch",
+                                        "states": [
+                                          "disabled",
+                                          "checked"
+                                        ]
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          477.5,
+                                          484.0,
+                                          24.0
+                                        ],
+                                        "key": "tier-delete-gr_aaaaaaaaaaaaaaaaaaac",
+                                        "name": "Delete frames and large parts of a design; you are asked first unless you change that in Meldframe (Delete)",
+                                        "role": "switch",
+                                        "states": [
+                                          "disabled",
+                                          "unchecked"
+                                        ]
+                                      }
+                                    ],
+                                    "key": "tiers-gr_aaaaaaaaaaaaaaaaaaac",
+                                    "name": "What this agent may do",
+                                    "role": "group"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      509.5,
+                                      484.0,
+                                      28.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "click",
+                                          "focus",
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          675.7,
+                                          509.5,
+                                          66.3,
+                                          28.0
+                                        ],
+                                        "key": "revoke-gr_aaaaaaaaaaaaaaaaaaac",
+                                        "name": "Revoke Helper",
+                                        "role": "button"
+                                      }
+                                    ],
+                                    "key": "buttons-gr_aaaaaaaaaaaaaaaaaaac",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "grant-gr_aaaaaaaaaaaaaaaaaaac",
+                                "name": "Helper",
+                                "role": "group"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  246.0,
+                                  557.5,
+                                  508.0,
+                                  227.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      569.5,
+                                      292.0,
+                                      34.0
+                                    ],
+                                    "key": "label-gr_aaaaaaaaaaaaaaaaaaad",
+                                    "name": "Zed",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      562.0,
+                                      569.5,
+                                      180.0,
+                                      34.0
+                                    ],
+                                    "key": "state-gr_aaaaaaaaaaaaaaaaaaad",
+                                    "name": "Revoked. The sign-in provider could not be told; try again.",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      611.5,
+                                      484.0,
+                                      16.0
+                                    ],
+                                    "key": "times-gr_aaaaaaaaaaaaaaaaaaad",
+                                    "name": "Asked 2023-11-14 22:11 UTC · Ended 2023-11-14 22:12 UTC",
+                                    "role": "label"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      635.5,
+                                      484.0,
+                                      101.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          635.5,
+                                          484.0,
+                                          17.0
+                                        ],
+                                        "key": "tiers-title-gr_aaaaaaaaaaaaaaaaaaad",
+                                        "name": "What this agent may do, if you allow it",
+                                        "role": "label"
+                                      },
+                                      {
+                                        "actions": [
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          656.5,
+                                          484.0,
+                                          24.0
+                                        ],
+                                        "key": "tier-read-gr_aaaaaaaaaaaaaaaaaaad",
+                                        "name": "See your designs (Read)",
+                                        "role": "switch",
+                                        "states": [
+                                          "disabled",
+                                          "checked"
+                                        ]
+                                      },
+                                      {
+                                        "actions": [
+                                          "click",
+                                          "focus",
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          684.5,
+                                          484.0,
+                                          24.0
+                                        ],
+                                        "key": "tier-change-gr_aaaaaaaaaaaaaaaaaaad",
+                                        "name": "Create and change designs; changes can be reverted (Change)",
+                                        "role": "switch",
+                                        "states": [
+                                          "unchecked"
+                                        ]
+                                      },
+                                      {
+                                        "actions": [
+                                          "click",
+                                          "focus",
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          258.0,
+                                          712.5,
+                                          484.0,
+                                          24.0
+                                        ],
+                                        "key": "tier-delete-gr_aaaaaaaaaaaaaaaaaaad",
+                                        "name": "Delete frames and large parts of a design; you are asked first unless you change that in Meldframe (Delete)",
+                                        "role": "switch",
+                                        "states": [
+                                          "unchecked"
+                                        ]
+                                      }
+                                    ],
+                                    "key": "tiers-gr_aaaaaaaaaaaaaaaaaaad",
+                                    "name": "What this agent may do, if you allow it",
+                                    "role": "group"
+                                  },
+                                  {
+                                    "actions": [
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      258.0,
+                                      744.5,
+                                      484.0,
+                                      28.0
+                                    ],
+                                    "children": [
+                                      {
+                                        "actions": [
+                                          "click",
+                                          "focus",
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          434.8,
+                                          744.5,
+                                          91.0,
+                                          28.0
+                                        ],
+                                        "key": "allow-again-gr_aaaaaaaaaaaaaaaaaaad",
+                                        "name": "Allow again Zed",
+                                        "role": "button"
+                                      },
+                                      {
+                                        "actions": [
+                                          "click",
+                                          "focus",
+                                          "scroll-into-view"
+                                        ],
+                                        "bounds": [
+                                          533.8,
+                                          744.5,
+                                          208.2,
+                                          28.0
+                                        ],
+                                        "key": "retry-revoke-gr_aaaaaaaaaaaaaaaaaaad",
+                                        "name": "Retry telling the sign-in provider Zed",
+                                        "role": "button"
+                                      }
+                                    ],
+                                    "key": "buttons-gr_aaaaaaaaaaaaaaaaaaad",
+                                    "role": "group"
+                                  }
+                                ],
+                                "key": "grant-gr_aaaaaaaaaaaaaaaaaaad",
+                                "name": "Zed",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "access-rows",
+                            "role": "scroll-view",
+                            "scroll": [
+                              0.0,
+                              0.0,
+                              23.0
+                            ],
+                            "states": [
+                              "clips"
+                            ]
+                          }
+                        ],
+                        "key": "access-body",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "body",
+                    "role": "group"
+                  }
+                ],
+                "description": "An agent asks before it works in your designs. It holds only what you allow, and you can end that at any time.",
+                "key": "agents-dialog",
+                "name": "Connected agents",
+                "role": "dialog",
+                "states": [
+                  "modal"
+                ]
+              }
+            ],
+            "key": "agents-layer",
+            "role": "group"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "page",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/page",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "access-bar",
+      "label": "Access",
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/page/access-bar",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "open-approvals",
+      "label": "Approvals",
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/page/access-bar/open-approvals",
+      "radius": 8.0,
+      "rect": [
+        0.0,
+        0.0,
+        81.91,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/page/access-bar/open-approvals/label",
+      "radius": 0.0,
+      "rect": [
+        12.0,
+        5.5,
+        57.91,
+        17.0
+      ],
+      "role": "text",
+      "text": "Approvals"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "open-agents",
+      "label": "Connected agents (1 waiting)",
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/page/access-bar/open-agents",
+      "radius": 8.0,
+      "rect": [
+        89.91,
+        0.0,
+        190.83,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/page/access-bar/open-agents/label",
+      "radius": 0.0,
+      "rect": [
+        101.91,
+        5.5,
+        166.83,
+        17.0
+      ],
+      "role": "text",
+      "text": "Connected agents (1 waiting)"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "sign-out",
+      "label": "Sign out",
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/page/access-bar/sign-out",
+      "radius": 8.0,
+      "rect": [
+        288.73,
+        0.0,
+        71.19,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "kit-root/page/access-bar/sign-out/label",
+      "radius": 0.0,
+      "rect": [
+        300.73,
+        5.5,
+        47.19,
+        17.0
+      ],
+      "role": "text",
+      "text": "Sign out"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000080",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "agents-scrim",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/agents-scrim",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "agents-layer",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/agents-layer",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": "An agent asks before it works in your designs. It holds only what you allow, and you can end that at any time.",
+      "fill": "#1e1e21ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "agents-dialog",
+      "label": "Connected agents",
+      "opacity": 1.0,
+      "parent": 10,
+      "path": "kit-root/agents-layer/agents-dialog",
+      "radius": 12.0,
+      "rect": [
+        230.0,
+        22.5,
+        540.0,
+        755.0
+      ],
+      "role": "dialog",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "header",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/agents-layer/agents-dialog/header",
+      "radius": 0.0,
+      "rect": [
+        230.0,
+        22.5,
+        540.0,
+        99.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 12,
+      "path": "kit-root/agents-layer/agents-dialog/header/#0",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        38.5,
+        490.0,
+        67.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/agents-layer/agents-dialog/header/#0/#0",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        38.5,
+        490.0,
+        23.0
+      ],
+      "role": "text",
+      "text": "Connected agents"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/agents-layer/agents-dialog/header/#0/#1",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        65.5,
+        490.0,
+        40.0
+      ],
+      "role": "text",
+      "text": "An agent asks before it works in your designs. It holds only what you allow, and you can end that at any time."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "close",
+      "label": "Close",
+      "opacity": 1.0,
+      "parent": 12,
+      "path": "kit-root/agents-layer/agents-dialog/header/close",
+      "radius": 8.0,
+      "rect": [
+        736.0,
+        36.5,
+        20.0,
+        20.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "icon",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 16,
+      "path": "kit-root/agents-layer/agents-dialog/header/close/icon",
+      "radius": 0.0,
+      "rect": [
+        738.0,
+        38.5,
+        16.0,
+        16.0
+      ],
+      "role": "icon",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "body",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/agents-layer/agents-dialog/body",
+      "radius": 0.0,
+      "rect": [
+        230.0,
+        121.5,
+        540.0,
+        656.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "access-body",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 18,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body",
+      "radius": 0.0,
+      "rect": [
+        230.0,
+        121.5,
+        540.0,
+        656.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "access-message",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 19,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-message",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        137.5,
+        508.0,
+        0.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "access-rows",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 19,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows",
+      "radius": 0.0,
+      "rect": [
+        246.0,
+        149.5,
+        508.0,
+        612.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": "#2a2a2eff",
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "grant-gr_aaaaaaaaaaaaaaaaaaab",
+      "label": "Claude",
+      "opacity": 1.0,
+      "parent": 21,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab",
+      "radius": 8.0,
+      "rect": [
+        246.0,
+        149.5,
+        508.0,
+        182.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 22,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/#0",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        161.5,
+        484.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "label-gr_aaaaaaaaaaaaaaaaaaab",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 23,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/#0/label-gr_aaaaaaaaaaaaaaaaaaab",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        161.5,
+        385.34,
+        17.0
+      ],
+      "role": "text",
+      "text": "Claude"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "state-gr_aaaaaaaaaaaaaaaaaaab",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 23,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/#0/state-gr_aaaaaaaaaaaaaaaaaaab",
+      "radius": 0.0,
+      "rect": [
+        655.34,
+        161.5,
+        86.66,
+        17.0
+      ],
+      "role": "text",
+      "text": "Waiting for you"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "times-gr_aaaaaaaaaaaaaaaaaaab",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 22,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/times-gr_aaaaaaaaaaaaaaaaaaab",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        186.5,
+        484.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Asked 2023-11-14 22:13 UTC"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "tiers-gr_aaaaaaaaaaaaaaaaaaab",
+      "label": "What this agent may do, if you allow it",
+      "opacity": 1.0,
+      "parent": 22,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        210.5,
+        484.0,
+        101.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "tiers-title-gr_aaaaaaaaaaaaaaaaaaab",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tiers-title-gr_aaaaaaaaaaaaaaaaaaab",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        210.5,
+        484.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "What this agent may do, if you allow it"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "tier-read-gr_aaaaaaaaaaaaaaaaaaab",
+      "label": "See your designs (Read)",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-read-gr_aaaaaaaaaaaaaaaaaaab",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        231.5,
+        484.0,
+        24.0
+      ],
+      "role": "switch",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 29,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-read-gr_aaaaaaaaaaaaaaaaaaab/label",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        235.5,
+        139.02,
+        16.0
+      ],
+      "role": "text",
+      "text": "See your designs (Read)"
+    },
+    {
+      "border": "#2563ebff",
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "control",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 29,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-read-gr_aaaaaaaaaaaaaaaaaaab/control",
+      "radius": 8.0,
+      "rect": [
+        405.02,
+        235.5,
+        32.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "thumb",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 31,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-read-gr_aaaaaaaaaaaaaaaaaaab/control/thumb",
+      "radius": 6.0,
+      "rect": [
+        423.02,
+        237.5,
+        12.0,
+        12.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "tier-change-gr_aaaaaaaaaaaaaaaaaaab",
+      "label": "Create and change designs; changes can be reverted (Change)",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-change-gr_aaaaaaaaaaaaaaaaaaab",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        259.5,
+        484.0,
+        24.0
+      ],
+      "role": "switch",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 33,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-change-gr_aaaaaaaaaaaaaaaaaaab/label",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        263.5,
+        359.91,
+        16.0
+      ],
+      "role": "text",
+      "text": "Create and change designs; changes can be reverted (Change)"
+    },
+    {
+      "border": "#4a4a52ff",
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "control",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 33,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-change-gr_aaaaaaaaaaaaaaaaaaab/control",
+      "radius": 8.0,
+      "rect": [
+        625.91,
+        263.5,
+        32.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#a1a1aaff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "thumb",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 35,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-change-gr_aaaaaaaaaaaaaaaaaaab/control/thumb",
+      "radius": 6.0,
+      "rect": [
+        627.91,
+        265.5,
+        12.0,
+        12.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "tier-delete-gr_aaaaaaaaaaaaaaaaaaab",
+      "label": "Delete frames and large parts of a design; you are asked first unless you change that in Meldframe (Delete)",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-delete-gr_aaaaaaaaaaaaaaaaaaab",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        287.5,
+        484.0,
+        24.0
+      ],
+      "role": "switch",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 37,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-delete-gr_aaaaaaaaaaaaaaaaaaab/label",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        291.5,
+        607.73,
+        16.0
+      ],
+      "role": "text",
+      "text": "Delete frames and large parts of a design; you are asked first unless you change that in Meldframe (Delete)"
+    },
+    {
+      "border": "#4a4a52ff",
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "control",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 37,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-delete-gr_aaaaaaaaaaaaaaaaaaab/control",
+      "radius": 8.0,
+      "rect": [
+        873.73,
+        291.5,
+        32.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#a1a1aaff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "thumb",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 39,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/tiers-gr_aaaaaaaaaaaaaaaaaaab/tier-delete-gr_aaaaaaaaaaaaaaaaaaab/control/thumb",
+      "radius": 6.0,
+      "rect": [
+        875.73,
+        293.5,
+        12.0,
+        12.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "buttons-gr_aaaaaaaaaaaaaaaaaaab",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 22,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaab/buttons-gr_aaaaaaaaaaaaaaaaaaab",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        319.5,
+        484.0,
+        0.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": "#2a2a2eff",
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "grant-gr_aaaaaaaaaaaaaaaaaaac",
+      "label": "Helper",
+      "opacity": 1.0,
+      "parent": 21,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac",
+      "radius": 8.0,
+      "rect": [
+        246.0,
+        339.5,
+        508.0,
+        210.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 42,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/#0",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        351.5,
+        484.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "label-gr_aaaaaaaaaaaaaaaaaaac",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 43,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/#0/label-gr_aaaaaaaaaaaaaaaaaaac",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        351.5,
+        426.17,
+        17.0
+      ],
+      "role": "text",
+      "text": "Helper"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "state-gr_aaaaaaaaaaaaaaaaaaac",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 43,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/#0/state-gr_aaaaaaaaaaaaaaaaaaac",
+      "radius": 0.0,
+      "rect": [
+        696.17,
+        351.5,
+        45.83,
+        17.0
+      ],
+      "role": "text",
+      "text": "Allowed"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "times-gr_aaaaaaaaaaaaaaaaaaac",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 42,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/times-gr_aaaaaaaaaaaaaaaaaaac",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        376.5,
+        484.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Asked 2023-11-14 22:12 UTC"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "tiers-gr_aaaaaaaaaaaaaaaaaaac",
+      "label": "What this agent may do",
+      "opacity": 1.0,
+      "parent": 42,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        400.5,
+        484.0,
+        101.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "tiers-title-gr_aaaaaaaaaaaaaaaaaaac",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 47,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tiers-title-gr_aaaaaaaaaaaaaaaaaaac",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        400.5,
+        484.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "What this agent may do"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "tier-read-gr_aaaaaaaaaaaaaaaaaaac",
+      "label": "See your designs (Read)",
+      "opacity": 1.0,
+      "parent": 47,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-read-gr_aaaaaaaaaaaaaaaaaaac",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        421.5,
+        484.0,
+        24.0
+      ],
+      "role": "switch",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 49,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-read-gr_aaaaaaaaaaaaaaaaaaac/label",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        425.5,
+        139.02,
+        16.0
+      ],
+      "role": "text",
+      "text": "See your designs (Read)"
+    },
+    {
+      "border": "#2563ebff",
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "control",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 49,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-read-gr_aaaaaaaaaaaaaaaaaaac/control",
+      "radius": 8.0,
+      "rect": [
+        405.02,
+        425.5,
+        32.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "thumb",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 51,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-read-gr_aaaaaaaaaaaaaaaaaaac/control/thumb",
+      "radius": 6.0,
+      "rect": [
+        423.02,
+        427.5,
+        12.0,
+        12.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "tier-change-gr_aaaaaaaaaaaaaaaaaaac",
+      "label": "Create and change designs; changes can be reverted (Change)",
+      "opacity": 1.0,
+      "parent": 47,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-change-gr_aaaaaaaaaaaaaaaaaaac",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        449.5,
+        484.0,
+        24.0
+      ],
+      "role": "switch",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 53,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-change-gr_aaaaaaaaaaaaaaaaaaac/label",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        453.5,
+        359.91,
+        16.0
+      ],
+      "role": "text",
+      "text": "Create and change designs; changes can be reverted (Change)"
+    },
+    {
+      "border": "#2563ebff",
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "control",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 53,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-change-gr_aaaaaaaaaaaaaaaaaaac/control",
+      "radius": 8.0,
+      "rect": [
+        625.91,
+        453.5,
+        32.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "thumb",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 55,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-change-gr_aaaaaaaaaaaaaaaaaaac/control/thumb",
+      "radius": 6.0,
+      "rect": [
+        643.91,
+        455.5,
+        12.0,
+        12.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "tier-delete-gr_aaaaaaaaaaaaaaaaaaac",
+      "label": "Delete frames and large parts of a design; you are asked first unless you change that in Meldframe (Delete)",
+      "opacity": 1.0,
+      "parent": 47,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-delete-gr_aaaaaaaaaaaaaaaaaaac",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        477.5,
+        484.0,
+        24.0
+      ],
+      "role": "switch",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 57,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-delete-gr_aaaaaaaaaaaaaaaaaaac/label",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        481.5,
+        607.73,
+        16.0
+      ],
+      "role": "text",
+      "text": "Delete frames and large parts of a design; you are asked first unless you change that in Meldframe (Delete)"
+    },
+    {
+      "border": "#4a4a52ff",
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "control",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 57,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-delete-gr_aaaaaaaaaaaaaaaaaaac/control",
+      "radius": 8.0,
+      "rect": [
+        873.73,
+        481.5,
+        32.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#a1a1aaff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "thumb",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 59,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/tiers-gr_aaaaaaaaaaaaaaaaaaac/tier-delete-gr_aaaaaaaaaaaaaaaaaaac/control/thumb",
+      "radius": 6.0,
+      "rect": [
+        875.73,
+        483.5,
+        12.0,
+        12.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "buttons-gr_aaaaaaaaaaaaaaaaaaac",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 42,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/buttons-gr_aaaaaaaaaaaaaaaaaaac",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        509.5,
+        484.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#b91c1cff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "revoke-gr_aaaaaaaaaaaaaaaaaaac",
+      "label": "Revoke Helper",
+      "opacity": 1.0,
+      "parent": 61,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/buttons-gr_aaaaaaaaaaaaaaaaaaac/revoke-gr_aaaaaaaaaaaaaaaaaaac",
+      "radius": 8.0,
+      "rect": [
+        675.66,
+        509.5,
+        66.34,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 62,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaac/buttons-gr_aaaaaaaaaaaaaaaaaaac/revoke-gr_aaaaaaaaaaaaaaaaaaac/label",
+      "radius": 0.0,
+      "rect": [
+        687.66,
+        515.0,
+        42.34,
+        17.0
+      ],
+      "role": "text",
+      "text": "Revoke"
+    },
+    {
+      "border": "#2a2a2eff",
+      "description": null,
+      "fill": "#26262aff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "grant-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": "Zed",
+      "opacity": 1.0,
+      "parent": 21,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 8.0,
+      "rect": [
+        246.0,
+        557.5,
+        508.0,
+        227.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 64,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/#0",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        569.5,
+        484.0,
+        34.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "label-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 65,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/#0/label-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        569.5,
+        292.0,
+        34.0
+      ],
+      "role": "text",
+      "text": "Zed"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "state-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 65,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/#0/state-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 0.0,
+      "rect": [
+        562.0,
+        569.5,
+        180.0,
+        34.0
+      ],
+      "role": "text",
+      "text": "Revoked. The sign-in provider could not be told; try again."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#a1a1aaff",
+      "key": "times-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 64,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/times-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        611.5,
+        484.0,
+        16.0
+      ],
+      "role": "text",
+      "text": "Asked 2023-11-14 22:11 UTC · Ended 2023-11-14 22:12 UTC"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "tiers-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": "What this agent may do, if you allow it",
+      "opacity": 1.0,
+      "parent": 64,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        635.5,
+        484.0,
+        101.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "tiers-title-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 69,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tiers-title-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        635.5,
+        484.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "What this agent may do, if you allow it"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "tier-read-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": "See your designs (Read)",
+      "opacity": 1.0,
+      "parent": 69,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-read-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        656.5,
+        484.0,
+        24.0
+      ],
+      "role": "switch",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 71,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-read-gr_aaaaaaaaaaaaaaaaaaad/label",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        660.5,
+        139.02,
+        16.0
+      ],
+      "role": "text",
+      "text": "See your designs (Read)"
+    },
+    {
+      "border": "#2563ebff",
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "control",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 71,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-read-gr_aaaaaaaaaaaaaaaaaaad/control",
+      "radius": 8.0,
+      "rect": [
+        405.02,
+        660.5,
+        32.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ffffffff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "thumb",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 73,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-read-gr_aaaaaaaaaaaaaaaaaaad/control/thumb",
+      "radius": 6.0,
+      "rect": [
+        423.02,
+        662.5,
+        12.0,
+        12.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "tier-change-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": "Create and change designs; changes can be reverted (Change)",
+      "opacity": 1.0,
+      "parent": 69,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-change-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        684.5,
+        484.0,
+        24.0
+      ],
+      "role": "switch",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 75,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-change-gr_aaaaaaaaaaaaaaaaaaad/label",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        688.5,
+        359.91,
+        16.0
+      ],
+      "role": "text",
+      "text": "Create and change designs; changes can be reverted (Change)"
+    },
+    {
+      "border": "#4a4a52ff",
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "control",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 75,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-change-gr_aaaaaaaaaaaaaaaaaaad/control",
+      "radius": 8.0,
+      "rect": [
+        625.91,
+        688.5,
+        32.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#a1a1aaff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "thumb",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 77,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-change-gr_aaaaaaaaaaaaaaaaaaad/control/thumb",
+      "radius": 6.0,
+      "rect": [
+        627.91,
+        690.5,
+        12.0,
+        12.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "tier-delete-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": "Delete frames and large parts of a design; you are asked first unless you change that in Meldframe (Delete)",
+      "opacity": 1.0,
+      "parent": 69,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-delete-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        712.5,
+        484.0,
+        24.0
+      ],
+      "role": "switch",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#d4d4d8ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 79,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-delete-gr_aaaaaaaaaaaaaaaaaaad/label",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        716.5,
+        607.73,
+        16.0
+      ],
+      "role": "text",
+      "text": "Delete frames and large parts of a design; you are asked first unless you change that in Meldframe (Delete)"
+    },
+    {
+      "border": "#4a4a52ff",
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "control",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 79,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-delete-gr_aaaaaaaaaaaaaaaaaaad/control",
+      "radius": 8.0,
+      "rect": [
+        873.73,
+        716.5,
+        32.0,
+        16.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#a1a1aaff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "thumb",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 81,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/tiers-gr_aaaaaaaaaaaaaaaaaaad/tier-delete-gr_aaaaaaaaaaaaaaaaaaad/control/thumb",
+      "radius": 6.0,
+      "rect": [
+        875.73,
+        718.5,
+        12.0,
+        12.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "buttons-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 64,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/buttons-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 0.0,
+      "rect": [
+        258.0,
+        744.5,
+        484.0,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "allow-again-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": "Allow again Zed",
+      "opacity": 1.0,
+      "parent": 83,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/buttons-gr_aaaaaaaaaaaaaaaaaaad/allow-again-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 8.0,
+      "rect": [
+        434.8,
+        744.5,
+        91.02,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 84,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/buttons-gr_aaaaaaaaaaaaaaaaaaad/allow-again-gr_aaaaaaaaaaaaaaaaaaad/label",
+      "radius": 0.0,
+      "rect": [
+        446.8,
+        750.0,
+        67.02,
+        17.0
+      ],
+      "role": "text",
+      "text": "Allow again"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2e2e34ff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "retry-revoke-gr_aaaaaaaaaaaaaaaaaaad",
+      "label": "Retry telling the sign-in provider Zed",
+      "opacity": 1.0,
+      "parent": 83,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/buttons-gr_aaaaaaaaaaaaaaaaaaad/retry-revoke-gr_aaaaaaaaaaaaaaaaaaad",
+      "radius": 8.0,
+      "rect": [
+        533.81,
+        744.5,
+        208.19,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#e4e4e7ff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 86,
+      "path": "kit-root/agents-layer/agents-dialog/body/access-body/access-rows/grant-gr_aaaaaaaaaaaaaaaaaaad/buttons-gr_aaaaaaaaaaaaaaaaaaad/retry-revoke-gr_aaaaaaaaaaaaaaaaaaad/label",
+      "radius": 0.0,
+      "rect": [
+        545.81,
+        750.0,
+        184.19,
+        17.0
+      ],
+      "role": "text",
+      "text": "Retry telling the sign-in provider"
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    1000.0,
+    800.0
+  ]
+}

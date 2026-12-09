@@ -104,6 +104,8 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
             ),
             design,
             activity,
+            // The bar of the access screens: only for a person who is signed in (ADR-0022 slice 19b, Rune web).
+            access: crate::access::bar_of(state),
         },
         HOOKS,
         &mut layer,

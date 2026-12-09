@@ -190,6 +190,8 @@ pub struct Link {
     pending_open: Option<u64>,
     /// The shell dropped the link: the loop closes the socket and ends.
     stopped: bool,
+    /// An `AccessRequest::SignIn` came: a navigation the driver does (the provider's page cannot be fetched).
+    sign_in: bool,
     transport: Transport,
     /// Socket attempts in a row that ended before the socket was subscribed.
     failures: u32,
@@ -252,6 +254,7 @@ impl Link {
             next_ping: None,
             pending_open: None,
             stopped: false,
+            sign_in: false,
             transport,
             failures: 0,
             poll: poll::Poll::default(),
@@ -297,6 +300,12 @@ impl Link {
     /// What the driver is to do to its sockets, in order, since the last call.
     pub fn take_socket_cmds(&mut self) -> Vec<SocketCmd> {
         std::mem::take(&mut self.cmds)
+    }
+
+    /// Whether the app asked to sign in since the last call: the driver leaves for the login route (`login_path`), which is a
+    /// navigation and not a request, so the link hands out no call for it.
+    pub fn take_sign_in(&mut self) -> bool {
+        std::mem::take(&mut self.sign_in)
     }
 
     fn now_ms(&self) -> u64 {

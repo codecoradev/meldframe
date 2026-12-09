@@ -314,3 +314,30 @@ fn with_the_fallback_off_a_socket_that_never_comes_up_is_tried_again_and_nothing
     assert_eq!(rig.link.transport(), Transport::Socket);
     assert!(rig.paths().iter().all(|p| !p.contains("changes")));
 }
+
+#[test]
+fn an_access_request_is_a_call_and_the_sign_in_is_a_navigation() {
+    use meldframe_app_model::AccessRequest;
+    let mut rig = live_rig();
+    rig.answer([Ok((200, "{}".into()))]);
+    rig.effects(vec![Effect::Access {
+        request: AccessRequest::FetchGrants {},
+    }]);
+    rig.settle_all();
+    assert!(rig.paths().iter().any(|p| p == "/v1/grants"));
+    assert!(
+        !rig.link.take_sign_in(),
+        "a read of the grants does not leave the page"
+    );
+    let before = rig.paths().len();
+    rig.effects(vec![Effect::Access {
+        request: AccessRequest::SignIn {},
+    }]);
+    rig.cycle();
+    assert!(
+        rig.link.take_sign_in(),
+        "the sign-in asks the driver to navigate"
+    );
+    assert!(!rig.link.take_sign_in(), "and only once");
+    assert_eq!(rig.paths().len(), before, "no request is made for it");
+}

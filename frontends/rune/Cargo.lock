@@ -19,6 +19,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "366ffbaa4442f4684d91e2cd7c5ea7c4ed8add41959a31447066e279e432b618"
 
 [[package]]
+name = "access-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-ui-rune",
+ "rune",
+ "serde_json",
+]
+
+[[package]]
 name = "accesskit"
 version = "0.25.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1846,6 +1856,7 @@ version = "0.0.0"
 name = "meldframe-desktop"
 version = "0.0.0"
 dependencies = [
+ "access-ui-rune",
  "activity-ui-rune",
  "canvas-ui-rune",
  "command-ui-rune",

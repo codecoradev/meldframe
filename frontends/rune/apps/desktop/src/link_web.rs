@@ -8,7 +8,7 @@
 
 use crate::feedback::Restart;
 use crate::{Incoming, Notice, State};
-use meldframe_app::App;
+use meldframe_app::{AccessOp, Action, App};
 use meldframe_net_web::{Waker, WebConfig, WebNet};
 use std::cell::RefCell;
 use std::collections::VecDeque;
@@ -68,7 +68,16 @@ impl State {
                 wake: wake.clone(),
             });
             self.net = Some(WebNet::start(config, wake));
+            self.check_signed_in();
         }
+    }
+
+    /// Ask the server who is signed in (`Action::Access` `CheckSession`, answered as `Wire::Access`): the access bar is drawn for a
+    /// person only. A new app knows nobody, so it is asked again each time the file is loaded anew.
+    fn check_signed_in(&mut self) {
+        self.act(Action::Access {
+            op: AccessOp::CheckSession {},
+        });
     }
 
     /// Load the file again: the browser half is dropped and started anew on a fresh app, which takes the file as its first reload.
@@ -82,6 +91,7 @@ impl State {
             App::new(&config.actor, "web", session(), Vec::new(), 0).expect("an empty file loads");
         self.renew(app);
         self.net = Some(WebNet::start(config, wake));
+        self.check_signed_in();
     }
 
     /// Take what the browser half has and give it to the app layer. True when something the view

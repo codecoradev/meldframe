@@ -10,6 +10,10 @@ pub(super) async fn run(gen_id: u64) {
     // `None` of `with`: the half is gone (the slot is another's or empty), the loop ends without it.
     while let Some(began) = with(gen_id, |m| m.link.begin_cycle()) {
         do_socket_cmds(gen_id);
+        // The app asked to sign in: the browser leaves for the provider, so nothing else is worth doing this cycle.
+        if with(gen_id, |m| m.link.take_sign_in()) == Some(true) {
+            crate::signin::leave();
+        }
         // A dropped half asks for nothing more: `settle` closes its socket and ends the loop.
         if began && !requests(gen_id).await {
             break;

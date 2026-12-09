@@ -1,7 +1,7 @@
 // Counts the lines of JavaScript glue of the Rune web app's browser I/O (E8.4.2): the code of every .js and .mjs file under
 // `crates/os/meldframe-browser-io`, with blank lines and comments left out. The box of E8.4.2 asks for under 40: the total must be
 // less than `GLUE_LIMIT`. What is counted is the glue written for the bridge; the page's own scripts (`web/support.js` and the
-// inline script of `web/index.html`) and what wasm-bindgen generates (`app.js`) are not, and the page's support check is E8.4.3's.
+// boot code of the page, `web/boot.js`) and what wasm-bindgen generates (`app.js`) are not, and the page's support check is E8.4.3's.
 //
 // This is an honesty aid, not a proof. It counts lines of code, so it keeps a line from standing for more than it is: a line over
 // `LINE_WIDTH` characters of code counts as one line for each 100 of them. It does not try to read JavaScript fully, so it fails
