@@ -29,4 +29,7 @@ pub struct View {
     pub tab: Tab,
     pub shown: Shown,
     pub said: Option<Said>,
+    /// The copy the platform has not answered yet: its number (`Copied::Pending`) and the name of the file it is for. The line says
+    /// "Copying ..." until [`crate::ExportUi::settle_copy`] brings the answer, and an answer for any other number is not this copy's.
+    pub copying: Option<(u64, String)>,
 }

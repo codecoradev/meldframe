@@ -9,6 +9,7 @@
 //! here: the layout panels. The pages for a browser or a viewport the build is not for are plain files beside the page,
 //! checked before this crate's wasm is fetched (`web/support.js`, E8.4.3).
 
+pub mod export_io;
 #[cfg(target_arch = "wasm32")]
 mod intake;
 #[cfg(target_arch = "wasm32")]

@@ -29,6 +29,7 @@ fn no_word_of_a_table_of_words_is_one_the_glossary_avoids() {
     for e in [IoError::Unavailable, IoError::Refused, IoError::Failed] {
         all.extend([copy_failed(e).to_owned(), save_failed(e).to_owned()]);
     }
+    all.push(export_ui_rune::NO_PNG_IN_BROWSER.to_owned());
     for n in [None, Some(0), Some(1), Some(7)] {
         all.extend(review_text(n));
     }

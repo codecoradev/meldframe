@@ -103,6 +103,8 @@ pub struct State {
     /// Whether the error page has been asked for the focus since it came up (`State::focus_error_page`); false while it is not shown, so
     /// it is asked again each time it comes back.
     pub(crate) error_focused: bool,
+    /// What the Export section and dialog use of the platform: the file save, the clipboard and whether a PNG can be drawn (`export`).
+    pub(crate) export_io: crate::export::ExportIo,
 }
 
 impl State {
@@ -149,6 +151,7 @@ impl State {
             theme: Theme::Dark,
             menu: None,
             error_focused: false,
+            export_io: crate::export::ExportIo::default(),
         }
     }
 
@@ -169,6 +172,7 @@ impl State {
             toast: std::mem::take(&mut self.toast),
             clock: self.clock,
             restart: self.restart.take(),
+            export_io: self.export_io.clone(),
             ..State::of(app)
         };
         *self = kept;

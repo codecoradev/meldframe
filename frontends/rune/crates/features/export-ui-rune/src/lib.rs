@@ -25,4 +25,4 @@ pub use out::{Out, Send};
 pub use section::{Props, section};
 pub use state::{Said, Shown, Tab, View};
 pub use ui::{ExportUi, Io};
-pub use words::{png_text, scale_id, scale_label};
+pub use words::{NO_PNG_IN_BROWSER, png_text, scale_id, scale_label};

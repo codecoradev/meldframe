@@ -28,9 +28,19 @@
 //!
 //! So "save" has two seams today: the PNG goes through an `Effect` and its sink, the HTML and the stylesheet through [`FileSave`].
 //! Reconciling them is for E8.3.8, with the real adapters in hand.
+//!
+//! # What the browser adapter changed (E8.3.8, web side)
+//!
+//! The shape stays synchronous, and it says what a browser can honestly say. A save may answer [`Saved::Started`] (a download is a
+//! click on a link: the page never learns whether the file landed), and a copy may answer [`Copied::Pending`] with a number, the
+//! clipboard's promise settling later and coming back to the host with that number. A view words each of them as what it is (started,
+//! under way) and never as done, and the late answer is the host's to hand back; the traits carry no callback because a window's view
+//! runs on one thread and the host already has a way to be told things (`Incoming` in `meldframe-desktop`).
 
 mod memory;
 mod traits;
 
 pub use memory::{MemoryClipboard, MemorySave};
-pub use traits::{Clipboard, FileSave, IoError, NullClipboard, NullFileSave, SaveRequest, Saved};
+pub use traits::{
+    Clipboard, Copied, FileSave, IoError, NullClipboard, NullFileSave, SaveRequest, Saved,
+};
