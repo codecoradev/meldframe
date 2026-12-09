@@ -9,6 +9,7 @@
 //    never hears that a file landed, so "saved" is never said); with the Tailwind form the stylesheet is the other file, meldframe.css;
 //  - Copy: the line says the copy is under way and then that it is done only when the browser's promise settled, and the clipboard
 //    holds exactly the file that was downloaded; a page that was not allowed the clipboard is told so in words and not that it copied;
+//    and a page with no navigator.clipboard at all is told there is no clipboard (not that the browser refused);
 //  - PNG: the section's button and the PNG tab's say there is no PNG in the browser yet, are off, and press nothing.
 // The clipboard is granted to one browser context and not to the other. The events are the real ones of a mouse; no Meldframe server is used.
 import { createRequire } from 'node:module';
@@ -131,6 +132,17 @@ try {
     const never = (await texts(refused)).filter((t) => /Page\.html copied/.test(t));
     check(never.length === 0, 'and never says it copied', never.join(' | '));
     check(refused.problems.every((p) => /clipboard|Permissions|NotAllowed/i.test(p)), 'the only console error is the browser\'s own about the refused write', refused.problems.join(' | '));
+
+    // A page with no clipboard at all (plain http on a name that is not loopback has none) is told there is none, not that the browser refused.
+    const bare = await browser.newContext({ viewport: { width: 1280, height: 800 }, acceptDownloads: true });
+    await bare.addInitScript(() => Object.defineProperty(Navigator.prototype, 'clipboard', { get: () => undefined }));
+    const none = await opened(bare);
+    check(await none.evaluate(() => navigator.clipboard === undefined), 'the page really has no navigator.clipboard');
+    await click(none, 'export-copy');
+    check(await says(none, 'There is no clipboard to copy to.'), 'with no clipboard the line says there is none');
+    const lied = (await texts(none)).filter((t) => /copied|did not allow|did not work/.test(t));
+    check(lied.length === 0, 'and says neither that it copied nor that the browser refused', lied.join(' | '));
+    check(none.problems.length === 0, 'and no console error comes of it', none.problems.join(' | '));
 } finally {
     await browser.close();
     web.close();
