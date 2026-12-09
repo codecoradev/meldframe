@@ -5,7 +5,7 @@
 //
 //   bash frontends/rune/apps/web-rune/build.sh [--dev]
 //   cargo build -p meldframe-http-web --example serve
-//   node frontends/rune/apps/web-rune/scripts/csp-page.mjs [--dir DIR] [--bin PATH] [--no-negative]
+//   node frontends/rune/apps/web-rune/scripts/csp-page.mjs [--dir DIR] [--bin PATH]
 //
 // Playwright is found through NODE_PATH. `--bin` names the `serve` example binary (default: `serve` in `$CARGO_TARGET_DIR/debug/
 // examples`, else `target/debug/examples`). What it asks: the page of the scene (`/`, the editor) and the bar (`/?root=bar`) draw
@@ -129,8 +129,12 @@ try {
     const negative = await start(bad);
     try {
         const seen = await visit(browser, negative.origin, '/');
-        check(seen.violations.some((v) => v.startsWith('script-src-elem')), 'negative control: the inline script is a violation', seen.violations.join(' | '));
-        check(seen.violations.some((v) => v.startsWith('style-src-elem')), 'negative control: the inline style is a violation', seen.violations.join(' | '));
+        // Rune's own print stylesheet is a `style-src-elem` violation on every run (KNOWN_VIOLATION), so a control that only looks for
+        // the directive would pass with nothing injected: the violation must be one that is not the known one, and for the page's own
+        // inline script and style it comes from the page itself, not from Rune's glue.
+        const own = (directive) => seen.violations.filter((v) => v.startsWith(directive) && !KNOWN_VIOLATION.test(v) && !v.includes('/snippets/'));
+        check(own('script-src-elem').length === 1, 'negative control: the inline script of the page is a violation of its own', seen.violations.join(' | '));
+        check(own('style-src-elem').length === 1, 'negative control: the inline style of the page is a violation of its own', seen.violations.join(' | '));
     } finally {
         negative.stop();
     }

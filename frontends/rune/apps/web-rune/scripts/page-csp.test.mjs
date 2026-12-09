@@ -23,6 +23,9 @@ export function refusedBy(html) {
         if (!/\bsrc\s*=/i.test(m[1])) found.push('an inline script');
         else if (m[2].trim() !== '') found.push('a script with a src and a body');
     }
+    // A script or a sheet from another origin is refused by `script-src 'self'` and `default-src 'self'`; a link to follow is not a load.
+    if (/<script\b[^>]*?\bsrc\s*=\s*["']?\s*(?:https?:)?\/\//i.test(text)) found.push('an off-origin script');
+    if (/<link\b[^>]*?\bhref\s*=\s*["']?\s*(?:https?:)?\/\//i.test(text)) found.push('an off-origin link');
     if (/<style\b/i.test(text)) found.push('a style element');
     if (/<[a-z][^>]*\sstyle\s*=/i.test(text)) found.push('a style attribute');
     if (/<[a-z][^>]*\son[a-z]+\s*=/i.test(text)) found.push('an inline event handler');
@@ -41,10 +44,15 @@ describe('the finder', () => {
         assert.deepEqual(refusedBy('<body onload="go()">'), ['an inline event handler']);
         assert.deepEqual(refusedBy('<a href=" javascript:alert(1)">'), ['a javascript: URL']);
         assert.deepEqual(refusedBy('<iframe srcdoc="x">'), ['a srcdoc']);
+        assert.deepEqual(refusedBy('<script type="module" src="https://cdn.example/a.js"></script>'), ['an off-origin script']);
+        assert.deepEqual(refusedBy('<script src=//cdn.example/a.js></script>'), ['an off-origin script']);
+        assert.deepEqual(refusedBy('<link rel="stylesheet" href="http://x.example/a.css">'), ['an off-origin link']);
+        assert.deepEqual(refusedBy("<link href='//x.example/a.css' rel=stylesheet>"), ['an off-origin link']);
     });
     test('lets a page of files through, and leaves comments alone', () => {
         assert.deepEqual(refusedBy('<link rel="stylesheet" href="page.css"><script type="module" src="boot.js"></script>'), []);
         assert.deepEqual(refusedBy('<!-- <script>x()</script> <style></style> -->'), []);
+        assert.deepEqual(refusedBy('<script src="./boot.js"></script><link rel="stylesheet" href="unsupported.css"><a href="https://example.org/">a link</a>'), []);
         assert.deepEqual(refusedBy('<p>the words style= and onclick= in text</p>'), []);
     });
 });
