@@ -361,11 +361,13 @@ jobs:
 
   # The container image (docs/operations.md, "Running the image"): the Dockerfile builds the server as a release is built and the
   # Rune web page, and `scripts/image.sh verify` runs the result (the user, the refusal of a start with no way to sign in, the
-  # health check, the page and its headers, a read-only root, a clean stop). It BUILDS ONLY: nothing is pushed, CI holds no
-  # registry credential and none is to be added here; pushing to the internal registry is the operator's (`scripts/image.sh
-  # push`). A job of its own and not one of the required contexts. It runs when the `changes` job says a file of the
-  # recipe changed (the `image` line of scripts/ci/changed-paths.sh, fail-open like the others) and takes about twenty minutes
-  # from a cold cache: the build cache of BuildKit is not kept between runs.
+  # health check, the page and its headers, a read-only root, no development token and no example module, a clean stop). It
+  # BUILDS ONLY: nothing is pushed, CI holds no registry credential and none is to be added here; pushing to the internal
+  # registry is the operator's (`scripts/image.sh push`). A job of its own and not one of the required contexts. It runs when
+  # the `changes` job says a file that the Dockerfile copies changed (the `image` line of scripts/ci/changed-paths.sh, fail-open
+  # like the others; the nightly workflow builds it every night whatever changed). The build is cold: no BuildKit cache is
+  # kept between runs (see docs/operations.md for why none was added). One cold build was timed, about 6 minutes on a 4 core
+  # machine with the base images present; a runner was not timed, and the 60 minute limit is a guess, not a measurement.
   image:
     name: image
     needs: changes
