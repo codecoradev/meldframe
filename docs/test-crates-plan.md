@@ -79,7 +79,7 @@ Branches 1 to 3 prove the mechanism on one crate, a crate with a fixture and a w
 | `meldframe-import-html-style-tests` | 1,245 (6) | `html-import` | 6 |
 | `meldframe-import-html-paint-tests` | 3,595 (19) | `html-import` | 6 |
 | `meldframe-import-html-roundtrip-tests` | 943 (3) | `html-import` | 6 (with `export` as a dev-dependency) |
-| `meldframe-export-tests` | 2,537 (11) | `export` | stays: `export` would pass 4,000 lines, 18 findings |
+| `meldframe-export-tests` | 2,537 (11) | `export` | moved on 9 Dec 2026 after `export`'s root was split into modules (3 findings, all fixed) |
 | `meldframe-sync-props` | 1,751 (9) | `meldframe-sync` | stays: `meldframe-sync` would pass 4,000 lines, 8 findings in `replica.rs` |
 | `meldframe-app-unit-tests` | 4,994 (23) | `meldframe-app` | app stack 7 |
 | `meldframe-app-export-tests` | 1,507 (8) | `meldframe-app` | app stack 2 |

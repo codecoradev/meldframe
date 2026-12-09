@@ -467,6 +467,8 @@ dependencies = [
  "meldframe-module",
  "meldframe-protocol",
  "meldframe-render",
+ "serde_json",
+ "wasm-bindgen-test",
 ]
 
 [[package]]
@@ -1208,18 +1210,6 @@ dependencies = [
 name = "meldframe-css"
 version = "0.0.0"
 dependencies = [
- "wasm-bindgen-test",
-]
-
-[[package]]
-name = "meldframe-export-tests"
-version = "0.0.0"
-dependencies = [
- "export",
- "meldframe-layout",
- "meldframe-protocol",
- "meldframe-render",
- "serde_json",
  "wasm-bindgen-test",
 ]
 

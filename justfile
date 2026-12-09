@@ -68,7 +68,7 @@ test:
 
 # The core crates' tests under WASM on Node (needs wasm-bindgen-test-runner; see AGENTS.md)
 wasm-test:
-    cargo test --target wasm32-unknown-unknown --tests -p meldframe-order -p meldframe-css -p meldframe-text -p meldframe-core -p meldframe-layout -p meldframe-render -p meldframe-export-tests -p meldframe-history -p meldframe-variables-tests -p meldframe-variables-rename-tests -p meldframe-app -p variables-import -p activity-store -p html-import -p meldframe-headless -p meldframe-identity -p meldframe-auth -p meldframe-oidc -p meldframe-app-access
+    cargo test --target wasm32-unknown-unknown --tests -p meldframe-order -p meldframe-css -p meldframe-text -p meldframe-core -p meldframe-layout -p meldframe-render -p export -p meldframe-history -p meldframe-variables-tests -p meldframe-variables-rename-tests -p meldframe-app -p variables-import -p activity-store -p html-import -p meldframe-headless -p meldframe-identity -p meldframe-auth -p meldframe-oidc -p meldframe-app-access
 
 # Build the wasm bridge for the web client into apps/web/.wasm (git-ignored); needs wasm-bindgen-cli, see AGENTS.md
 wasm-build:

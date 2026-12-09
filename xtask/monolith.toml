@@ -198,6 +198,5 @@ reason = "audit D12: the `Extra::call` method of three tools, each a one-line de
 [allow_test_crate]
 "meldframe-activity-app-tests" = "moves into the crate it tests (#316)"
 "meldframe-app-tests" = "moves into the crate it tests (#316)"
-"meldframe-export-tests" = "moves into the crate it tests (#316)"
 "meldframe-variables-rename-tests" = "moves into the crate it tests (#316)"
 "meldframe-variables-tests" = "moves into the crate it tests (#316)"

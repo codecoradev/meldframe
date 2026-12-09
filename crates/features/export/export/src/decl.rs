@@ -5,45 +5,17 @@
 //! render step, except where the field is bound: a bound fill, radius or opacity is `var(--...)`.
 
 pub(crate) use crate::names::px;
-use crate::names::{escape, hex_alpha, hex_colour, num};
+use crate::names::{escape, num};
 use crate::paint::{after, paint};
+use crate::prop::{Cx, Style, colour, d, sides};
 use crate::report::Report;
 use meldframe_layout::{
-    Rect, TEXT_OUTSIDE_CONTRACT_MESSAGE, TextMeasurer, is_layout_frame, text_outside_contract,
+    Rect, TEXT_OUTSIDE_CONTRACT_MESSAGE, is_layout_frame, text_outside_contract,
 };
 use meldframe_protocol::{
-    Align, Bind, BorderPosition, Justify, LayoutMode, Node, NodeKind, SizeMode, TextAlign,
+    Align, BorderPosition, Justify, LayoutMode, Node, NodeKind, SizeMode, TextAlign,
 };
 use meldframe_render::{Paint, PaintedBox};
-use std::collections::HashMap;
-
-/// One CSS declaration.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct Decl {
-    pub prop: &'static str,
-    pub value: String,
-}
-
-/// The declarations of a node: on the element, and on its `::after` (the border).
-#[derive(Debug, Default)]
-pub(crate) struct Style {
-    pub main: Vec<Decl>,
-    pub after: Vec<Decl>,
-    /// A text whose box the measurer decides: a hug width (`min-width` is pinned from it) or a hug height (the
-    /// wrapped height). A fill height is set by the layout (flex or stretch) and is not counted. `line-height` comes
-    /// from the measurer for every text, so this is not all of them.
-    pub measured: bool,
-}
-
-/// What the styles of one export read.
-pub(crate) struct Cx<'a> {
-    pub names: &'a HashMap<String, String>,
-    pub rects: &'a HashMap<String, Rect>,
-    pub measurer: &'a dyn TextMeasurer,
-    pub asset_base: &'a str,
-    /// The spot of every flow child of every grid frame of the export, from the core (`grid_spots`).
-    pub spots: &'a HashMap<String, crate::grid::Spot>,
-}
 
 /// The place of a node in its parent, worked out by the caller.
 pub(crate) struct Place<'a> {
@@ -54,29 +26,6 @@ pub(crate) struct Place<'a> {
     pub holds_absolute: bool,
     /// The size of a fill on the main axis when its siblings need the core's size (unequal padding), else `None`.
     pub basis: Option<f64>,
-}
-
-pub(crate) fn d(prop: &'static str, value: impl Into<String>) -> Decl {
-    Decl {
-        prop,
-        value: value.into(),
-    }
-}
-
-/// [`sides`] for the grid module.
-pub(crate) fn sides_pub(t: f64, r: f64, b: f64, l: f64) -> Option<String> {
-    sides(t, r, b, l)
-}
-
-/// The four sides as one CSS value (`a`, or `t r b l`); `None` when all are zero.
-fn sides(t: f64, r: f64, b: f64, l: f64) -> Option<String> {
-    if (t, r, b, l) == (0.0, 0.0, 0.0, 0.0) {
-        None
-    } else if t == r && r == b && b == l {
-        Some(px(t))
-    } else {
-        Some(format!("{} {} {} {}", px(t), px(r), px(b), px(l)))
-    }
 }
 
 #[derive(PartialEq)]
@@ -115,71 +64,6 @@ fn axis(cx: &Cx, n: &Node, mode: SizeMode, place: &Place, horizontal: bool) -> A
             }
             _ => Axis::Fixed,
         },
-    }
-}
-
-/// The color of a bound or literal fill: `var(--x)` when the variable is in the export, else what was painted.
-pub(crate) fn colour(
-    cx: &Cx,
-    bind: &Bind<String>,
-    painted: Option<(u32, f64)>,
-    id: &str,
-    rep: &mut Report,
-) -> Option<String> {
-    if let Bind::Var(r) = bind {
-        if let Some(name) = cx.names.get(&r.var) {
-            return Some(format!("var({name})"));
-        }
-        rep.warn(
-            "unresolved_binding",
-            Some(id),
-            format!(
-                "fill is bound to {}, which does not resolve; exported as the default fill",
-                r.var
-            ),
-        );
-    }
-    painted.map(|(rgb, alpha)| hex_alpha(rgb, alpha))
-}
-
-/// A number that is a length: `calc(var(--x) * 1px)` when bound, else the painted value in px.
-pub(crate) fn length(
-    cx: &Cx,
-    bind: &Bind<f64>,
-    painted: f64,
-    field: &str,
-    id: &str,
-    rep: &mut Report,
-) -> String {
-    if let Bind::Var(r) = bind {
-        if let Some(name) = cx.names.get(&r.var) {
-            return format!("calc(var({name}) * 1px)");
-        }
-        rep.warn(
-            "unresolved_binding",
-            Some(id),
-            format!(
-                "{field} is bound to {}, which does not resolve; exported as the default",
-                r.var
-            ),
-        );
-    }
-    px(painted)
-}
-
-/// A colour field that a stylesheet may carry: the hex text as it is, else `transparent` and an `invalid_colour`
-/// finding (the text is never copied: a stylesheet takes hex colours only).
-pub(crate) fn safe_colour(text: &str, field: &str, id: &str, rep: &mut Report) -> String {
-    match hex_colour(text) {
-        Some(c) => c.to_owned(),
-        None => {
-            rep.unsupported(
-                "invalid_colour",
-                id,
-                &format!("{field} is not a hex colour; exported as transparent"),
-            );
-            "transparent".into()
-        }
     }
 }
 
