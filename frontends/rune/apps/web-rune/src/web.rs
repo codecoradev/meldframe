@@ -25,7 +25,8 @@ fn init() -> State {
 /// the reason, when the text is not a scene.
 #[wasm_bindgen]
 pub fn open(scene: &str, bar: bool) -> Result<(), JsError> {
-    let state = state_from_scene(scene).map_err(|e| JsError::new(&e))?;
+    let mut state = state_from_scene(scene).map_err(|e| JsError::new(&e))?;
+    state.set_export_io(crate::export_io::web());
     START.with(|s| *s.borrow_mut() = Some(state));
     App::new(entry_spec(bar, init))
         .on_frame_drawn(publish)

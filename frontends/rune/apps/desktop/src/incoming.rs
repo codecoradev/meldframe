@@ -1,10 +1,12 @@
-//! What the page's own events hand the shell: an image that was uploaded for a shape, and the words of a file that was refused.
+//! What the page's own events hand the shell: an image that was uploaded for a shape, the words of a file that was refused, and the late
+//! answer of a copy to the clipboard.
 //!
 //! The app layer decides the fill (`Action::SetImageFill`: one undo step, the id checked, a node that is gone refused); the shell
 //! passes it on and keeps the words of a refusal for the status line until the next file is taken.
 
 use crate::State;
 use meldframe_app::Action;
+use meldframe_io_core::IoError;
 
 /// A fact the page's events (a paste, a drop and the upload behind them) brought to the shell.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -13,6 +15,12 @@ pub enum Incoming {
     Fill { node: String, asset_id: String },
     /// A file was refused; these are the words to show.
     Notice(String),
+    /// The platform answered a copy it had said was pending (`meldframe_io_core::Copied::Pending(ticket)`): the Export dialog's line
+    /// says how it ended. An answer for a copy that is no longer the dialog's line changes nothing.
+    Copied {
+        ticket: u64,
+        result: Result<(), IoError>,
+    },
 }
 
 /// The most characters of the words kept for the status line.
@@ -38,6 +46,7 @@ impl State {
                 self.intake = Some(words);
                 changed
             }
+            Incoming::Copied { ticket, result } => self.panels.export.settle_copy(ticket, result),
         }
     }
 }

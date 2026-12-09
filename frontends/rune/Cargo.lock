@@ -2088,9 +2088,11 @@ dependencies = [
 name = "meldframe-web-rune"
 version = "0.0.0"
 dependencies = [
+ "export-ui-rune",
  "js-sys",
  "meldframe-browser-io",
  "meldframe-desktop",
+ "meldframe-io-core",
  "meldframe-net-web",
  "meldframe-protocol",
  "meldframe-text",

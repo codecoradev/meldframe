@@ -121,6 +121,11 @@ web-rune-io-e2e:
     @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
     node frontends/rune/apps/web-rune/scripts/io-e2e.mjs
 
+# Export through the browser's own save and copy, in the editor of the Rune page (E8.3.7, E8.3.8): Chromium, no server
+web-rune-export-e2e:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    node frontends/rune/apps/web-rune/scripts/export-e2e.mjs
+
 # Count the lines of JavaScript glue of the browser I/O crate: under 40 (E8.4.2); `node --test scripts/glue-lines.test.mjs` holds the limit
 web-rune-glue-lines:
     node frontends/rune/apps/web-rune/scripts/glue-lines.mjs

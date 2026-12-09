@@ -11,7 +11,7 @@ use crate::out::Out;
 use crate::state::{Said, Shown, View};
 use crate::words::{self, File, file_of};
 use meldframe_app_model::{Action, ActivityOp, ExportDialog, Panel, RightTab};
-use meldframe_io_core::{Clipboard, FileSave, SaveRequest, Saved};
+use meldframe_io_core::{Clipboard, Copied, FileSave, IoError, SaveRequest, Saved};
 
 /// The platform services a request goes to (rule L6): the file dialog and the clipboard.
 #[derive(Clone, Copy)]
@@ -56,8 +56,34 @@ impl ExportUi {
         // A dialog that gained an error (an agent's change made the file too large) has no file: what the last copy or save said was
         // about a file that is gone.
         if dialog.is_some_and(|d| d.error.is_some()) {
-            self.view.said = None;
+            self.say(None);
         }
+    }
+
+    /// Put `said` on the line, and forget the copy that was under way: a line that says something else is no longer that copy's.
+    fn say(&mut self, said: Option<Said>) {
+        self.view.said = said;
+        self.view.copying = None;
+    }
+
+    /// The platform's late answer to a copy it said was pending (`Copied::Pending(ticket)`): the line says it is done or why it is not.
+    /// It is the line of that copy only: when the dialog closed, moved to another frame, showed another file or said something else
+    /// since, or another copy was asked for, the answer is for a line that is gone and nothing changes. True when the line changed.
+    pub fn settle_copy(&mut self, ticket: u64, result: Result<(), IoError>) -> bool {
+        let Some((_, name)) = self.view.copying.take_if(|(t, _)| *t == ticket) else {
+            return false;
+        };
+        self.view.said = Some(match result {
+            Ok(()) => Said {
+                ok: true,
+                text: format!("{name} copied."),
+            },
+            Err(e) => Said {
+                ok: false,
+                text: words::copy_failed(e).to_owned(),
+            },
+        });
+        true
     }
 
     /// A request that closes the dialog (the Close buttons, Escape, a press on the scrim, Review) starts the view again at once, so a
@@ -96,27 +122,36 @@ impl ExportUi {
             }
             Out::Shown(shown) => {
                 self.view.shown = shown;
-                self.view.said = None;
+                self.say(None);
                 Vec::new()
             }
             // A change of the style shows the HTML file again, and what the last copy said no longer holds.
             Out::Format(format) => {
                 self.view.shown = Shown::Html;
-                self.view.said = None;
+                self.say(None);
                 vec![Action::SetExportFormat { format }]
             }
             Out::Copy => {
                 if let Some(file) = self.file(dialog) {
-                    self.view.said = Some(match io.clipboard.copy_text(file.text) {
-                        Ok(()) => Said {
+                    let name = file.name;
+                    match io.clipboard.copy_text(file.text) {
+                        Ok(Copied::Done) => self.say(Some(Said {
                             ok: true,
-                            text: format!("{} copied.", file.name),
-                        },
-                        Err(e) => Said {
+                            text: format!("{name} copied."),
+                        })),
+                        // The platform has not answered: the line says so, and the answer comes to `settle_copy`.
+                        Ok(Copied::Pending(ticket)) => {
+                            self.say(Some(Said {
+                                ok: true,
+                                text: format!("Copying {name}…"),
+                            }));
+                            self.view.copying = Some((ticket, name.to_owned()));
+                        }
+                        Err(e) => self.say(Some(Said {
                             ok: false,
                             text: words::copy_failed(e).to_owned(),
-                        },
-                    });
+                        })),
+                    }
                 }
                 Vec::new()
             }
@@ -127,10 +162,15 @@ impl ExportUi {
                         mime: file.mime,
                         bytes: file.text.as_bytes(),
                     };
-                    self.view.said = match io.files.save(request) {
+                    let said = match io.files.save(request) {
                         Ok(Saved::Done) => Some(Said {
                             ok: true,
                             text: format!("{} saved.", file.name),
+                        }),
+                        // A browser download: the page started it and never hears whether the file landed.
+                        Ok(Saved::Started) => Some(Said {
+                            ok: true,
+                            text: format!("Download of {} started.", file.name),
                         }),
                         // The person closed the dialog: nothing was written and nothing needs saying.
                         Ok(Saved::Cancelled) => None,
@@ -139,6 +179,7 @@ impl ExportUi {
                             text: words::save_failed(e).to_owned(),
                         }),
                     };
+                    self.say(said);
                 }
                 Vec::new()
             }

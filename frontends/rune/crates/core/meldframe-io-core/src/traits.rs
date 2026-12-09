@@ -28,6 +28,21 @@ pub enum Saved {
     Done,
     /// The person closed the dialog without choosing a place: nothing was written, and that is no failure.
     Cancelled,
+    /// The platform took the file and will finish the save where this code cannot see it: a browser download, which the page starts
+    /// with a click on a link and never hears back from (the person may be asked where to put it, may cancel, or the browser may
+    /// block it). Nothing is known to be written, so a view says the save was started and never that it is done.
+    Started,
+}
+
+/// How a copy that was asked for stands.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Copied {
+    /// The text is on the clipboard.
+    Done,
+    /// The platform took the request and will answer later (the clipboard of a page is asynchronous): the number names this copy, and
+    /// the answer comes back to the host with the same number (`ExportUi::settle_copy`). Until it does, nothing is known to be on the
+    /// clipboard, so a view says the copy is under way and never that it is done.
+    Pending(u64),
 }
 
 /// Saves a file through the native file dialog.
@@ -37,7 +52,7 @@ pub trait FileSave {
 
 /// Puts text on the clipboard.
 pub trait Clipboard {
-    fn copy_text(&self, text: &str) -> Result<(), IoError>;
+    fn copy_text(&self, text: &str) -> Result<Copied, IoError>;
 }
 
 /// The file dialog that is not there: it saves nothing and says [`IoError::Unavailable`].
@@ -55,7 +70,7 @@ impl FileSave for NullFileSave {
 pub struct NullClipboard;
 
 impl Clipboard for NullClipboard {
-    fn copy_text(&self, _text: &str) -> Result<(), IoError> {
+    fn copy_text(&self, _text: &str) -> Result<Copied, IoError> {
         Err(IoError::Unavailable)
     }
 }

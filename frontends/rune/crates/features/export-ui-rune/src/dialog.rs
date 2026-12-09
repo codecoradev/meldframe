@@ -40,6 +40,8 @@ pub struct DialogProps<'a> {
     /// `AppState::activity.unreviewed_count`: none while the list of batches has not loaded.
     pub unreviewed: Option<u32>,
     pub ui: &'a ExportUi,
+    /// As [`crate::Props::png_unavailable`]: the PNG tab says why there is no PNG here and its button is off.
+    pub png_unavailable: Option<&'a str>,
 }
 
 /// The dialog, put in `layer` while the app layer holds one (`ExportState::dialog`); there is nothing of it in the page otherwise. The
@@ -117,18 +119,22 @@ fn png_tab<S: 'static>(props: DialogProps<'_>, k: &Kit, send: &Send<S>) -> (El, 
         return (col(), col());
     };
     let plan = props.export.png.dialog.as_ref();
-    let ready = matches!(plan, Some(PngPlan::Ready { .. }));
-    let too_large = matches!(plan, Some(PngPlan::Refused { code, .. }) if code == "too_large");
-    let words = plan.map_or_else(
-        || crate::words::NOTHING.to_owned(),
-        |p| {
-            png_text(
-                p,
-                &props.limits.export_scales,
-                props.limits.export_max_pixels,
-            )
-        },
-    );
+    let ready = matches!(plan, Some(PngPlan::Ready { .. })) && props.png_unavailable.is_none();
+    let too_large = props.png_unavailable.is_none()
+        && matches!(plan, Some(PngPlan::Refused { code, .. }) if code == "too_large");
+    let words = match props.png_unavailable {
+        Some(why) => why.to_owned(),
+        None => plan.map_or_else(
+            || crate::words::NOTHING.to_owned(),
+            |p| {
+                png_text(
+                    p,
+                    &props.limits.export_scales,
+                    props.limits.export_max_pixels,
+                )
+            },
+        ),
+    };
     let scales = props.limits.export_scales.clone();
     let chosen = scales
         .iter()
