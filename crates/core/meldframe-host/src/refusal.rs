@@ -1,4 +1,6 @@
-//! Why the gate or the room refused an op. Codes are stable; `docs/error-codes.md` lists them.
+//! Why the gate or the room refused an op.
+//!
+//! Codes are stable; `docs/error-codes.md` lists them.
 
 use meldframe_check::ApplyError;
 use meldframe_module::{Policy, RiskTier};
