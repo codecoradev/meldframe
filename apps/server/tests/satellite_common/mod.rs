@@ -5,10 +5,10 @@
 #![allow(dead_code, reason = "each test binary uses a part of these helpers")]
 
 use crate::http_common::json;
+use activity_store::checkpoints::MemoryCheckpoints;
 use assets::MemoryBlobs;
 use axum::{Router, body::Body, http::Request, response::Response};
 use capture::Config as RelayConfig;
-use checkpoint_store::MemoryCheckpoints;
 use meldframe_http::checkpoints::Gate;
 use meldframe_http::live::LiveConfig;
 use meldframe_http::{Authenticator, Config, shared as shared_state};
@@ -150,7 +150,7 @@ pub fn app(auth: Arc<dyn Authenticator>, config: Config) -> Router {
         meldframe_http::live::routes(state.clone(), server.clone(), LiveConfig::default(), clock);
     let assets = meldframe_http::assets::routes(state.clone(), Arc::new(MemoryBlobs::default()));
     let activity = meldframe_http::activity::Activity::new(
-        Arc::new(activity_store::MemoryBatches::default()),
+        Arc::new(activity_store::activity::MemoryBatches::default()),
         server.clone(),
     )
     .routes(state.clone());

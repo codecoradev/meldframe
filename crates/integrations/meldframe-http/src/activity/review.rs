@@ -19,7 +19,7 @@ use super::wire::{frame, row};
 use crate::adapter::{Fail, now_ms};
 use crate::mcp::Reader;
 use crate::{Check, Shared, peer, valid_file};
-use activity_store::ActivityError;
+use activity_store::activity::ActivityError;
 use axum::extract::{Path, Request, State};
 use axum::{Json, body::Body, http::StatusCode, response::IntoResponse};
 use meldframe_activity::Review;

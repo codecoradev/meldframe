@@ -4,7 +4,7 @@ use super::sink::Sink;
 use super::{review, route};
 use crate::mcp::Reader;
 use crate::{Check, Shared};
-use activity_store::BatchStore;
+use activity_store::activity::BatchStore;
 use meldframe_activity::BatchSink;
 use meldframe_host::Principal;
 use meldframe_protocol::ServerMsg;

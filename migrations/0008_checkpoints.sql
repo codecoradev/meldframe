@@ -1,4 +1,4 @@
--- E5.3 (ADR-0023): the checkpoints of a file (`checkpoint_store::CheckpointStore`), rows kept beside the op log and
+-- E5.3 (ADR-0023): the checkpoints of a file (`activity_store::checkpoints::CheckpointStore`), rows kept beside the op log and
 -- never in it. A checkpoint is a number in the file's log (`seq`: the file as it was after op `seq`), never a copy of
 -- the file; what it holds is who it is about, who asked for it, why, and a label a person typed.
 --

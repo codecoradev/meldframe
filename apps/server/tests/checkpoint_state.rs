@@ -3,7 +3,7 @@
 //! cache with its byte bound, and who may ask.
 
 mod checkpoint_world;
-use checkpoint_store::CheckpointStore;
+use activity_store::checkpoints::CheckpointStore;
 use checkpoint_world::*;
 use meldframe_activity::checkpoints::{Kind, NewCheckpoint};
 use meldframe_host::{NewOp, Principal, Snapshot, Store, StoredOp};

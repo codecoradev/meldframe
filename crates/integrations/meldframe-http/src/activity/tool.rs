@@ -10,7 +10,7 @@ use super::wire::row;
 use crate::adapter::read_tool_listing;
 use crate::mcp::{Extra, ExtraCall};
 use crate::{Check, Shared, valid_file};
-use activity_store::{ActivityError, BatchStore, Query, check_actor};
+use activity_store::activity::{ActivityError, BatchStore, Query, check_actor};
 use meldframe_activity::{Header, MAX_KEY_PREFIX, MAX_PAGE, MAX_TOOL};
 use meldframe_host::Principal;
 use meldframe_module::{Module, Policy, Registrar, RiskTier};

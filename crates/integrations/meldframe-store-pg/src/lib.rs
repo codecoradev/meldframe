@@ -51,8 +51,8 @@ pub struct PgStore {
     // The pool is dropped before the runtime that drives it.
     pool: PgPool,
     rt: Arc<Runtime>,
-    /// The caps of the batch headers (`activity_store::BatchStore`); the default is the bounds of ADR-0021.
-    batch_caps: activity_store::Caps,
+    /// The caps of the batch headers (`activity_store::activity::BatchStore`); the default is the bounds of ADR-0021.
+    batch_caps: activity_store::activity::Caps,
 }
 
 fn unavailable(e: impl Display) -> StoreError {
@@ -180,7 +180,7 @@ impl PgStore {
     }
 
     /// The same store with other caps on the batch headers: tests use small ones.
-    pub fn with_batch_caps(mut self, caps: activity_store::Caps) -> Self {
+    pub fn with_batch_caps(mut self, caps: activity_store::activity::Caps) -> Self {
         self.batch_caps = caps;
         self
     }

@@ -5,7 +5,7 @@ use super::routes;
 use super::sink::Checkpoints;
 use crate::Shared;
 use crate::mcp::Reader;
-use checkpoint_store::CheckpointStore;
+use activity_store::checkpoints::CheckpointStore;
 use std::sync::Arc;
 
 /// Everything the server wires for checkpoints in one call: the sink is set on `shared`, so every write of an agent is

@@ -10,7 +10,7 @@ publish.workspace = true
 kind = "tool"
 
 [dev-dependencies]
-activity-store = { path = "../../features/activity/activity-store", features = ["contract"] }
+activity-store = { path = "../../features/activity/activity-store", features = ["activity", "contract"] }
 meldframe-activity = { path = "../meldframe-activity" }
 meldframe-history = { path = "../meldframe-history" }
 meldframe-mcp-defs = { path = "../meldframe-mcp-defs" }

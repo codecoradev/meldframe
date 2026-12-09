@@ -4,7 +4,7 @@
 //! One rule differs by adapter: a row points into a file's log, so Postgres refuses one for a file that has no ops yet
 //! and the in-memory store, which has no files, accepts any file name. The cases run on files that exist in both.
 
-use crate::{CheckpointError, CheckpointStore, MAX_KEY};
+use crate::checkpoints::{CheckpointError, CheckpointStore, MAX_KEY};
 use meldframe_activity::checkpoints::{
     Checkpoint, Kind, Label, MAX_BEFORE, MAX_MANUAL, MAX_MANUAL_PER_ACTOR, MAX_RUN_START,
     MAX_RUN_START_PER_ACTOR, NewCheckpoint,
@@ -37,7 +37,7 @@ fn ns(rows: &[Checkpoint], f: impl Fn(&Checkpoint) -> bool) -> Vec<u32> {
     rows.iter().filter(|c| f(c)).map(|c| c.n).collect()
 }
 
-fn refused(r: Result<crate::Made, CheckpointError>) -> CheckpointError {
+fn refused(r: Result<crate::checkpoints::Made, CheckpointError>) -> CheckpointError {
     r.unwrap_err()
 }
 

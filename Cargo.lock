@@ -227,13 +227,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "checkpoint-store"
-version = "0.0.0"
-dependencies = [
- "meldframe-activity",
-]
-
-[[package]]
 name = "chrono"
 version = "0.4.45"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1226,7 +1219,7 @@ dependencies = [
 name = "meldframe-checkpoint-tests"
 version = "0.0.0"
 dependencies = [
- "checkpoint-store",
+ "activity-store",
  "meldframe-activity",
  "meldframe-revert",
  "wasm-bindgen-test",
@@ -1335,7 +1328,6 @@ dependencies = [
  "axum",
  "base64 0.22.1",
  "capture",
- "checkpoint-store",
  "design-review",
  "export",
  "futures-util",
@@ -1624,7 +1616,6 @@ dependencies = [
  "axum",
  "base64 0.22.1",
  "capture",
- "checkpoint-store",
  "design-review",
  "example",
  "export",
@@ -1680,7 +1671,6 @@ name = "meldframe-store-pg"
 version = "0.0.0"
 dependencies = [
  "activity-store",
- "checkpoint-store",
  "design-review",
  "meldframe-activity",
  "meldframe-host",

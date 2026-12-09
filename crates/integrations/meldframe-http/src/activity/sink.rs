@@ -4,7 +4,7 @@ use super::service::Publish;
 use super::wire;
 use crate::adapter::now_ms;
 use crate::mcp::Reader;
-use activity_store::BatchStore;
+use activity_store::activity::BatchStore;
 use meldframe_activity::{BatchCall, BatchSink, Marked, NewBatch};
 use meldframe_host::Principal;
 use std::sync::Arc;

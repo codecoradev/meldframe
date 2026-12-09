@@ -4,7 +4,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use activity_store::{Caps, MemoryBatches, contract};
+use activity_store::activity::{Caps, MemoryBatches, contract};
 use meldframe_activity::{MAX_PER_ACTOR, MAX_PER_FILE, MAX_PER_WORKSPACE};
 
 macro_rules! case {
@@ -49,7 +49,7 @@ fn the_default_caps_are_the_bounds_of_the_adr() {
 
 #[test]
 fn one_runaway_actor_stops_at_2000_and_leaves_the_rest_of_the_file_its_numbers() {
-    use activity_store::{ActivityError, BatchStore};
+    use activity_store::activity::{ActivityError, BatchStore};
     let s = MemoryBatches::default();
     for i in 0..MAX_PER_ACTOR {
         s.record(
@@ -72,7 +72,7 @@ fn one_runaway_actor_stops_at_2000_and_leaves_the_rest_of_the_file_its_numbers()
 
 #[test]
 fn the_file_and_workspace_caps_hold_at_their_real_sizes() {
-    use activity_store::{ActivityError, BatchStore};
+    use activity_store::activity::{ActivityError, BatchStore};
     let s = MemoryBatches::default();
     // 10 actors of 2,000 fill a file of 20,000; the next actor is refused by the file cap.
     for a in 0..10 {
@@ -114,7 +114,7 @@ fn error_codes_doc_lists_exactly_the_codes() {
         .filter(|l| l.starts_with("| `"))
         .map(|l| l[3..].split('`').next().unwrap())
         .collect();
-    let mut codes = activity_store::CODES.to_vec();
+    let mut codes = activity_store::activity::CODES.to_vec();
     listed.sort_unstable();
     codes.sort_unstable();
     assert_eq!(listed, codes);

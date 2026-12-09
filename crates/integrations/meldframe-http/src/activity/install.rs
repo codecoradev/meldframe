@@ -5,7 +5,7 @@ use super::service::{Activity, Publish};
 use super::tool::{TOOL, tool};
 use crate::mcp::{Extra, Reader};
 use crate::{Shared, check_of};
-use activity_store::BatchStore;
+use activity_store::activity::BatchStore;
 use meldframe_module::{Policy, Registry, RiskTier};
 use std::sync::Arc;
 

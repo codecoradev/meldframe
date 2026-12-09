@@ -13,7 +13,7 @@ use meldframe_store_pg::{Backing, room_key};
 use serde_json::{Value, json};
 use std::sync::Arc;
 
-use checkpoint_store::CheckpointStore;
+use activity_store::checkpoints::CheckpointStore;
 
 const WS: &str = "ws_1";
 

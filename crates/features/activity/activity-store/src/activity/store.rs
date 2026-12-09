@@ -1,6 +1,6 @@
 //! The in-memory store of batch headers.
 
-use crate::{
+use crate::activity::{
     ActivityError, BatchStore, Caps, NoteOutcome, Page, Query, Recorded, Reviewed, cap_reached,
     check_actor, check_batch, check_query, merge, new_header,
 };

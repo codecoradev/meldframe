@@ -4,7 +4,7 @@
 
 #[path = "../mcp_common/mod.rs"]
 mod common;
-use checkpoint_store::{CheckpointError, CheckpointStore, Made, MemoryCheckpoints};
+use activity_store::checkpoints::{CheckpointError, CheckpointStore, Made, MemoryCheckpoints};
 pub use common::*;
 use futures_util::{SinkExt, StreamExt};
 use meldframe_activity::checkpoints::{Checkpoint, NewCheckpoint};

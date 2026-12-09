@@ -4,7 +4,9 @@
 #[path = "rooms_common/mod.rs"]
 mod common;
 
-use activity_store::{ActivityError, BatchStore, Caps, Page, Query, Recorded, Reviewed, contract};
+use activity_store::activity::{
+    ActivityError, BatchStore, Caps, Page, Query, Recorded, Reviewed, contract,
+};
 use meldframe_activity::{NewBatch, Review};
 use meldframe_host::{NewOp, Store};
 use meldframe_protocol::Command;
