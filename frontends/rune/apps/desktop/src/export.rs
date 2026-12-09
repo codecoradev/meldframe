@@ -12,7 +12,6 @@
 use crate::State;
 use export_ui_rune::{DialogProps, Io, Out, Props, dialog, section};
 use meldframe_io_core::{NullClipboard, NullFileSave};
-use meldframe_ui_rune::THEME;
 use rune::El;
 
 /// What a request of the section or the dialog comes to: the view state changes, the platform answers, and the actions go on.
@@ -35,7 +34,7 @@ pub(crate) fn section_of(state: &State) -> Option<El> {
     let s = state.app.state();
     section(
         Props {
-            theme: THEME,
+            theme: state.theme,
             export: &s.export,
             limits: &s.limits,
         },
@@ -48,7 +47,7 @@ pub(crate) fn dialog_of(state: &State, layer: &mut Vec<El>) {
     let s = state.app.state();
     dialog(
         DialogProps {
-            theme: THEME,
+            theme: state.theme,
             export: &s.export,
             limits: &s.limits,
             unreviewed: s.activity.unreviewed_count,

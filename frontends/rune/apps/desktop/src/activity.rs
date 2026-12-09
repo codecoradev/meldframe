@@ -16,7 +16,6 @@
 use crate::State;
 use activity_ui_rune::{Out, Props, panel};
 use meldframe_app::{AppState, RightTab};
-use meldframe_ui_rune::THEME;
 use rune::{El, el};
 
 /// Whether the right card draws the Activity body: the card is open and on the Activity tab.
@@ -29,7 +28,7 @@ fn build(state: &State, layer: &mut Vec<El>) -> El {
     let s = state.app.state();
     panel(
         Props {
-            theme: THEME,
+            theme: state.theme,
             activity: &s.activity,
             checkpoints: &s.checkpoints,
             can_create: s.can_create_checkpoint,

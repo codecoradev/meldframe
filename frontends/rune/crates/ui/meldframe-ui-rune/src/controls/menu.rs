@@ -13,7 +13,8 @@
 use super::{Kit, State, name, theme_of};
 use crate::bound::{Colour as C, HAIRLINE, colour, radius, size, space};
 use rune::{El, Tx};
-use rune_kit::{MenuItem, Placement, PopupRowMetrics};
+pub use rune_kit::Placement;
+use rune_kit::{MenuItem, PopupRowMetrics};
 
 /// The least width of the surface: six control heights, as the web's `min-w-48`.
 const MIN_WIDTH: f32 = 6.0 * size::CONTROL_LG;
@@ -67,6 +68,7 @@ pub struct Menu {
     trigger: El,
     items: Vec<Item>,
     open: bool,
+    placement: Placement,
     close: Option<Box<dyn FnOnce(rune_kit::Menu) -> rune_kit::Menu>>,
 }
 
@@ -85,6 +87,7 @@ impl Menu {
             trigger,
             items: Vec::new(),
             open: false,
+            placement: Placement::BottomStart,
             close: None,
         }
     }
@@ -94,6 +97,12 @@ impl Menu {
     }
     pub fn open(mut self, o: bool) -> Self {
         self.open = o;
+        self
+    }
+    /// Where the surface opens against its trigger: under it, aligned to its start edge, unless set (a trigger at the bottom of the
+    /// window, such as the tool bar's, opens upward).
+    pub fn placement(mut self, p: Placement) -> Self {
+        self.placement = p;
         self
     }
     /// Escape and a press outside the menu ask for the close.
@@ -113,7 +122,7 @@ impl Menu {
             .label(self.label)
             .trigger(self.trigger)
             .open(self.open)
-            .placement(Placement::BottomStart)
+            .placement(self.placement)
             .gutter(space::S2)
             .min_width(MIN_WIDTH)
             .padding(space::S1)

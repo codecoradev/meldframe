@@ -7,8 +7,7 @@
 //! its overlay rules in the bar's window are `overlays.rs`. Headless on Linux: no macOS window (Command and K are `keys.rs` and
 //! `overlays.rs`), no screen reader.
 //!
-//! Not asked, and why: the New frame menu of the web page (`frame-presets`), which the editor root does not have, so the presets are
-//! reached through the palette alone (a known-gap test fails when a menu is added); the inline text editor and Control and K in it
+//! Not asked, and why: the New frame menu of the web page (`frame-presets`) is `parity_chrome.rs`'s; the inline text editor and Control and K in it
 //! (`text_field.rs`); a Mac (`keys.rs`, `overlays.rs`). Two answers differ from the web page's and are pinned as they are: Control
 //! and K in a field of the Properties panel opens the palette (the web page leaves the key to the field), and over an open weight
 //! menu it opens the palette over the menu (the web page does nothing).
@@ -439,18 +438,4 @@ fn control_and_k_over_the_open_weight_menu_does_nothing_and_the_menu_stays_as_it
     // With the menu shut the key opens the palette again: nothing was left in a state that refuses it.
     open(&mut rt);
     assert_eq!(overlay(&rt), Some(Overlay::Palette));
-}
-
-/// Known gap: the web page's New frame menu (`frame-presets`, rows of the presets with their sizes) is not in the editor root; the
-/// presets are the palette's entries only. This fails when a menu is added, and the row of `docs/rune-parity.md` changes with it.
-#[test]
-fn known_gap_the_editor_root_has_no_new_frame_menu_only_the_palette_makes_presets() {
-    let rt = window(&[]);
-    assert!(
-        rt.elements().iter().all(|e| e
-            .key
-            .as_deref()
-            .is_none_or(|k| k != "frame-presets" && k != "file-menu")),
-        "a New frame or File menu exists now: ask its rows as palette-e2e does"
-    );
 }

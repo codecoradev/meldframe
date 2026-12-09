@@ -27,9 +27,10 @@ export async function windowedSection({ open, check, gap }) {
     const counts = await page.evaluate(() => document.querySelectorAll('[data-rune-a11y] #layer-list [aria-setsize], [data-rune-a11y] #layer-list [aria-posinset], [data-rune-a11y] #layer-list[aria-setsize]').length);
     gap(counts === 0, 'the mirror does not say how long the list is or where a row sits (no aria-setsize or aria-posinset on the list or its items)', `${counts} elements have one`);
 
-    // The Tab walk: the toggle of the card, the page row (its disclosure and its button), then the rows below it, front one first.
+    // The Tab walk: the File menu and the toggle of the card, the page row (its disclosure and its button), then the rows below it, front one first.
+    const head = ['button "File menu"', 'button "Layers"', 'button "Collapse Page"', 'button "Page"'];
     const stops = [];
-    for (let i = 0; i < STEPS + 3; i += 1) {
+    for (let i = 0; i < STEPS + head.length; i += 1) {
         const before = await t.stopId();
         await page.keyboard.press('Tab');
         await t.until(async () => (await t.stopId()) !== before, 8000);
@@ -37,9 +38,8 @@ export async function windowedSection({ open, check, gap }) {
     }
     // A keyboard defect, asserted as a gap: Tab passes every tenth row by (R4990, R4980, ...). The mirror keeps those rows elsewhere in its
     // DOM (measured on the build from before the windowing: R4990 was its 4,501st list item; cause not looked into, not re-run here).
-    const head = ['button "Layers"', 'button "Collapse Page"', 'button "Page"'];
-    const rowsSeen = stops.slice(3).map((s) => Number((/^button "R(\d+)"$/.exec(s) ?? [])[1]));
-    let ordered = JSON.stringify(stops.slice(0, 3)) === JSON.stringify(head) && rowsSeen[0] === NODES - 2;
+    const rowsSeen = stops.slice(head.length).map((s) => Number((/^button "R(\d+)"$/.exec(s) ?? [])[1]));
+    let ordered = JSON.stringify(stops.slice(0, head.length)) === JSON.stringify(head) && rowsSeen[0] === NODES - 2;
     const skipped = [];
     for (let i = 1; i < rowsSeen.length && ordered; i += 1) {
         const d = rowsSeen[i - 1] - rowsSeen[i];

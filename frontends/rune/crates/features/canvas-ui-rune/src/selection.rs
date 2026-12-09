@@ -9,18 +9,19 @@ use meldframe_app::layout::canvas_overlay::{
 };
 use meldframe_app::{App, Camera};
 use meldframe_camera::Rect;
+use meldframe_ui_rune::bound::Theme;
 use rune::El;
 
 /// The box of the selection, key `selection`, and one square for each handle the app layer offers, key `handle-<compass point>`.
 /// None for no selection.
-pub fn elements(app: &App, camera: &Camera) -> Vec<El> {
+pub fn elements(app: &App, camera: &Camera, theme: Theme) -> Vec<El> {
     let Some(world) = app.selection_rect() else {
         return Vec::new();
     };
     let Some(b) = selection_box(camera, &[world]) else {
         return Vec::new();
     };
-    let mut parts = vec![at("selection", &b).border(STROKE, look::selection())];
+    let mut parts = vec![at("selection", &b).border(STROKE, look::selection(theme))];
     let size = HANDLE_SIZE;
     for h in visible_handles(&b) {
         let c = handle_position(&b, h);
@@ -35,8 +36,8 @@ pub fn elements(app: &App, camera: &Camera) -> Vec<El> {
                 format!("handle-{}", format!("{h:?}").to_lowercase()),
                 &square,
             )
-            .fill(look::handle())
-            .border(STROKE, look::selection()),
+            .fill(look::handle(theme))
+            .border(STROKE, look::selection(theme)),
         );
     }
     parts

@@ -7,19 +7,20 @@ use crate::overlay::{at, on_screen};
 use meldframe_app::layout::canvas_overlay::slot_segment;
 use meldframe_app::{App, Camera, PointerPreview};
 use meldframe_camera::Rect;
+use meldframe_ui_rune::bound::Theme;
 use rune::El;
 
 /// The parts of the preview, none while nothing is going on: `marquee`; `follow-<id>` for each node that moves with the pointer
 /// and `insertion` for the slot of a flow; `resize` and `draw` for the box that would be left.
-pub fn elements(app: &App, camera: &Camera) -> Vec<El> {
+pub fn elements(app: &App, camera: &Camera, theme: Theme) -> Vec<El> {
     let Some(preview) = app.pointer_preview() else {
         return Vec::new();
     };
     let outline = |key: String, world: &Rect| {
-        at(key, &on_screen(camera, world)).border(STROKE, look::selection())
+        at(key, &on_screen(camera, world)).border(STROKE, look::selection(theme))
     };
     let tinted = |key: &str, world: &Rect| {
-        outline(key.into(), world).fill(look::accent().alpha(DRAFT_FILL_ALPHA))
+        outline(key.into(), world).fill(look::accent(theme).alpha(DRAFT_FILL_ALPHA))
     };
     match preview {
         PointerPreview::Marquee { rect } => vec![tinted("marquee", &rect)],
@@ -44,7 +45,7 @@ pub fn elements(app: &App, camera: &Camera) -> Vec<El> {
                 })
                 .collect();
             if let Some(slot) = slot {
-                parts.push(insertion(camera, &slot.line).fill(look::accent()));
+                parts.push(insertion(camera, &slot.line).fill(look::accent(theme)));
             }
             parts
         }

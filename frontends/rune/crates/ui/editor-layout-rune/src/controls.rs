@@ -1,34 +1,43 @@
 //! What the cards, the tool bar and the headers press: the text button of `meldframe-ui-rune` (`controls::Button`, on `rune-kit`:
-//! its six states, its focus ring from the table, its name and role), small (28 points high), and a toggle where the control
-//! is on or off. No control is written here. The tool bar of the design has 36 point icon buttons with a tooltip, tabs and menus:
-//! the icon button exists in the kit, but it draws a glyph and the kit has no icon set to draw the tools with, and the tabs and
-//! the menus are not in the kit yet, so each place that waits for one says so.
+//! its six states, its focus ring from the table, its name and role), small (28 points high), as a toggle where the control is on
+//! or off, and the icon button of the same crate (`controls::IconButton`) with a glyph of `meldframe_ui_rune::icons` for the tool bar
+//! and the corners. No control is written here.
 
+use crate::menus::MenuId;
 use meldframe_app::Action;
-use meldframe_ui_rune::bound::{Theme, kit};
-use meldframe_ui_rune::controls::{Button, Size};
-use rune::{El, Tx};
+use meldframe_ui_rune::bound::{Theme, kit, shared_kit};
+use meldframe_ui_rune::controls::{Button, ControlSize, IconButton, Size};
+use rune::{El, Icon, Tx};
 use std::rc::Rc;
 
 /// How the layout hands an action to the host: the host sends it to the app layer. The layout reads state and sends actions
 /// and holds no rule (U2).
 pub type Send<S> = Rc<dyn Fn(&mut S, Action)>;
 
-/// A button that sends `action` when pressed (and does nothing when it cannot be used). Space and Return both press it.
-pub(crate) fn pressing<S: 'static>(
-    send: &Send<S>,
-    theme: Theme,
-    key: &'static str,
-    label: &'static str,
-    enabled: bool,
-    action: Action,
-) -> El {
-    let send = Rc::clone(send);
-    Button::new(key, label)
-        .size(Size::Small)
-        .disabled(!enabled)
-        .on_press(move |s: &mut S| send(s, action.clone()))
-        .build(&kit(theme))
+/// What the layout asks of the host beyond an [`Action`]: the open menu and the theme are the shell's own, and a menu row runs an
+/// entry of the app layer's catalogue, which is a host call (a new frame is centred on the middle of what the canvas shows). They
+/// are plain functions, so the layout stays a function of its inputs and holds no state.
+pub struct Hooks<S> {
+    /// Open the menu (`Some`) or close the open one (`None`).
+    pub set_menu: fn(&mut S, Option<MenuId>),
+    /// Run the entry of the palette's catalogue with this id (`State::run_palette` in the shell).
+    pub run: fn(&mut S, &str),
+    /// Switch between the dark and the light theme.
+    pub toggle_theme: fn(&mut S),
+}
+
+impl<S> Clone for Hooks<S> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+impl<S> Copy for Hooks<S> {}
+
+impl<S> std::fmt::Debug for Hooks<S> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Hooks").finish_non_exhaustive()
+    }
 }
 
 /// A button that is pressed in while `on`: told by the accessibility tree (`aria-pressed`) and by the chip colours. The kit's
@@ -55,4 +64,34 @@ pub(crate) fn toggle<S: 'static>(
             tx.focus(key, ring);
         })
         .build(&kit(theme))
+}
+
+/// An icon button of `size` that sends `action` when pressed: the glyph, the name that is also its tooltip, and the key the app
+/// layer's table gives for it (written for the platform) after the name. `on` makes it a toggle (`aria-pressed`) and `enabled`
+/// false switches it off.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn glyph<S: 'static>(
+    send: &Send<S>,
+    theme: Theme,
+    key: &'static str,
+    label: &'static str,
+    icon: &'static Icon,
+    size: ControlSize,
+    shortcut: Option<&str>,
+    on: Option<bool>,
+    enabled: bool,
+    action: Action,
+) -> El {
+    let send = Rc::clone(send);
+    let mut button = IconButton::new(key, label, icon)
+        .size(size)
+        .disabled(!enabled)
+        .on_press(move |s: &mut S| send(s, action.clone()));
+    if let Some(s) = shortcut {
+        button = button.shortcut(s);
+    }
+    if let Some(on) = on {
+        button = button.pressed(on);
+    }
+    button.build(&shared_kit(theme))
 }

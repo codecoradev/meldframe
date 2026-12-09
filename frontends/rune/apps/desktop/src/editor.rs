@@ -14,11 +14,10 @@
 use crate::state::{connection_words, status_words};
 use crate::{State, activity, canvas, feedback, overlay, panels, spec_with};
 use activity_ui_rune::{tab_badge, tab_badge_label};
-use editor_layout_rune::{Info, Parts, editor};
+use editor_layout_rune::{Hooks, Info, Parts, editor};
 use layers_ui_rune::layers_panel;
 use meldframe_text::{MAX_LABEL, label};
-use meldframe_ui_rune::THEME;
-use meldframe_ui_rune::bound::{Theme, shared_kit};
+use meldframe_ui_rune::bound::shared_kit;
 use meldframe_ui_rune::controls::mount;
 use rune::{AppSpec, Cx, El, el};
 
@@ -41,6 +40,14 @@ pub enum Root {
     Editor,
 }
 
+/// What the layout asks of the shell: which menu is open, a menu row (it runs the entry of the app layer's catalogue with its id, as the
+/// palette does) and the theme.
+const HOOKS: Hooks<State> = Hooks {
+    set_menu: |s, menu| s.menu = menu,
+    run: State::run_palette,
+    toggle_theme: State::toggle_theme,
+};
+
 /// The editor layout around the canvas of the app layer.
 pub fn view(state: &State, cx: &mut Cx<State>) -> El {
     // A file that did not open has no editor to show: the page says why, and Try again starts the load once more.
@@ -60,7 +67,7 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
     // The panels leave their menus and pickers in `layer`, and the dialogs of the Variables section go there whether the card shows
     // or not; the card of the palette is the last, so it is above them. A card that is folded, or on the Activity tab, draws no body
     // for the Design side, so none is built.
-    let k = shared_kit(THEME);
+    let k = shared_kit(state.theme);
     let mut layer = Vec::new();
     let design = if panels::design_shown(state.app.state()) {
         panels::design(state, &k, &mut layer)
@@ -69,16 +76,19 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
     };
     panels::dialogs(state, &k, &mut layer);
     let activity = activity::body(state, &mut layer);
-    overlay::build(state, &k, &mut layer);
     let unreviewed = state.app.state().activity.unreviewed_count;
+    // The entries of the app layer's catalogue, in its order: the words, keys and whether each can run, for the menus and the tooltips.
+    let entries = state.app.palette("", state.mac);
     let page = editor(
         state.app.state(),
         Info {
-            theme: Theme::Dark,
+            theme: state.theme,
             file_name: &file,
             connection: &connection,
             activity_badge: tab_badge(unreviewed),
             activity_badge_label: tab_badge_label(unreviewed),
+            entries: &entries,
+            menu: state.menu,
         },
         Parts {
             // The feedback layer is a child of the canvas, as the text field is: it fills the room the cards leave, and only what it
@@ -86,7 +96,7 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
             canvas: canvas(state).child(feedback::over_canvas(state)),
             // The list reads the rows it draws from the state when it is laid out, so it gets the way to read them and not the rows.
             layers: layers_panel(
-                Theme::Dark,
+                state.theme,
                 state,
                 |s: &State| s.app.state().layers.as_slice(),
                 State::actor,
@@ -95,8 +105,12 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
             design,
             activity,
         },
+        HOOKS,
+        &mut layer,
         |s: &mut State, action| s.act(action),
     );
+    // The card of the palette or the sheet is the last, so it is above the menus too.
+    overlay::build(state, &k, &mut layer);
     mount(cx, &k, page, layer)
 }
 
