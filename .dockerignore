@@ -1,0 +1,32 @@
+# The build context is an allow-list: nothing is sent to the builder that the Dockerfile does not copy. Add a path with
+# a `!` line when a stage needs it. Keep this file and the COPY lines of the Dockerfile in step.
+*
+!Cargo.toml
+!Cargo.lock
+!rust-toolchain.toml
+!.cargo
+!GLOSSARY.md
+!migrations
+!xtask
+!xtask-licences
+!apps
+!crates
+# The Rust shells of the web packages: manifest and sources, not the TypeScript beside them.
+!packages/*/Cargo.toml
+!packages/*/rust
+!frontends/rune
+!docker/healthcheck.sh
+
+# Build output and tool caches that may sit inside an allowed directory.
+**/target
+**/node_modules
+**/dist
+**/.wasm
+**/.web
+**/.dev-assets
+**/.dev-token
+**/.env
+**/.env.*
+**/.DS_Store
+# A worktree of this repository made inside it.
+**/.claude
