@@ -36,15 +36,7 @@ async fn a_person_signs_in_approves_an_agent_answers_its_delete_and_signs_out() 
 
     // The agent's token is told its grant waits for a person; the person finds it and approves it.
     let token = w.token();
-    let pending = http()
-        .post(w.url("/mcp"))
-        .bearer_auth(&token)
-        .header("content-type", "application/json")
-        .header("accept", "application/json, text/event-stream")
-        .body(r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"probe","version":"0"}}}"#)
-        .send()
-        .await
-        .unwrap();
+    let pending = w.initialize(Some(&token)).await;
     assert_eq!(pending.status(), 403);
     let body: Value = pending.json().await.unwrap();
     assert_eq!(body["error"]["code"], "grant_pending", "{body}");
