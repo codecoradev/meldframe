@@ -14,6 +14,9 @@ pub struct Props<'a> {
     pub theme: Theme,
     pub export: &'a ExportState,
     pub limits: &'a AppLimits,
+    /// Why this platform cannot draw a PNG, in words (`words::NO_PNG_IN_BROWSER`), or none when it can. The buttons are off and the line
+    /// under them says it, whatever the plan is: a button that asks for what nothing can carry out would say nothing and make nothing.
+    pub png_unavailable: Option<&'a str>,
 }
 
 /// The section for the frame the app layer says can be exported, or nothing: there is no section for no selection, for several nodes
@@ -24,15 +27,19 @@ pub fn section<S: 'static>(props: Props<'_>, send: impl Fn(&mut S, Out) + 'stati
     let k = bound::shared_kit(props.theme);
     let c = |role| colour(props.theme, role);
     let plan = props.export.png.target.as_ref();
-    let ready = matches!(plan, Some(PngPlan::Ready { .. }));
-    let words = plan.map_or(String::new(), |p| {
-        png_text(
-            p,
-            &props.limits.export_scales,
-            props.limits.export_max_pixels,
-        )
-    });
-    let too_large = matches!(plan, Some(PngPlan::Refused { code, .. }) if code == "too_large");
+    let ready = matches!(plan, Some(PngPlan::Ready { .. })) && props.png_unavailable.is_none();
+    let words = match props.png_unavailable {
+        Some(why) => why.to_owned(),
+        None => plan.map_or(String::new(), |p| {
+            png_text(
+                p,
+                &props.limits.export_scales,
+                props.limits.export_max_pixels,
+            )
+        }),
+    };
+    let too_large = props.png_unavailable.is_none()
+        && matches!(plan, Some(PngPlan::Refused { code, .. }) if code == "too_large");
 
     let scales = props.limits.export_scales.clone();
     let chosen = scales

@@ -12,12 +12,14 @@
 //!
 //! # The shape is synchronous, on purpose and for now
 //!
-//! `save` and `copy_text` return when the platform has answered. That suits a native shell, whose file dialog and clipboard can be
-//! asked on the spot, and it keeps the view's word for the answer in one place, but it is not honest for every platform, and E8.3.8
-//! (the os adapters) may change the shape: a browser adapter cannot implement `copy_text` as it stands (the clipboard of a page is
-//! asynchronous, as the web copy's `copyText` is), cannot report [`Saved::Cancelled`] (a download is a request the page never
-//! hears back from), and a native dialog that blocks stalls the frame loop while it is open. The traits carry no `Send` or `Sync`
-//! bound, and the memory adapters keep what they were given in a `RefCell`, because a window's view runs on one thread.
+//! `save` and `copy_text` return at once, and what a platform cannot know at once is said in the answer, not hidden in a wait. That
+//! suits a native shell, whose file dialog and clipboard can be asked on the spot, and it keeps the view's word for the answer in one
+//! place. A browser cannot know either outcome on the spot, so its adapters answer with what they do know: a download is a link
+//! the page clicks and never hears back from, so `save` answers [`Saved::Started`] (never [`Saved::Done`] or [`Saved::Cancelled`]); the
+//! clipboard of a page is asynchronous, so `copy_text` answers [`Copied::Pending`] with a number, and the platform's late answer
+//! comes back to the host with the same number (`export_ui_rune::ExportUi::settle_copy`) while the view says the copy is under way. A
+//! native dialog that blocks would still stall the frame loop while it is open. The traits carry no `Send` or `Sync` bound, and the
+//! memory adapters keep what they were given in a `RefCell`, because a window's view runs on one thread.
 //!
 //! The alternative that was weighed is the one the PNG already takes: an app-layer `Effect` for the shell to carry out, and an
 //! `Action` that brings its answer back (`Effect::Raster` with a sink, as the section's Export as PNG works). It would make both
@@ -27,10 +29,21 @@
 //! for the network); a new `core` crate with two small traits was the smallest thing that meets it.
 //!
 //! So "save" has two seams today: the PNG goes through an `Effect` and its sink, the HTML and the stylesheet through [`FileSave`].
-//! Reconciling them is for E8.3.8, with the real adapters in hand.
+//! Reconciling them is still open: the browser adapters (E8.3.8, web side) were fitted to the traits with the two answers above, and
+//! the PNG stays unavailable in the browser.
+//!
+//! # What the browser adapter changed (E8.3.8, web side)
+//!
+//! The shape stays synchronous, and it says what a browser can honestly say. A save may answer [`Saved::Started`] (a download is a
+//! click on a link: the page never learns whether the file landed), and a copy may answer [`Copied::Pending`] with a number, the
+//! clipboard's promise settling later and coming back to the host with that number. A view words each of them as what it is (started,
+//! under way) and never as done, and the late answer is the host's to hand back; the traits carry no callback because a window's view
+//! runs on one thread and the host already has a way to be told things (`Incoming` in `meldframe-desktop`).
 
 mod memory;
 mod traits;
 
 pub use memory::{MemoryClipboard, MemorySave};
-pub use traits::{Clipboard, FileSave, IoError, NullClipboard, NullFileSave, SaveRequest, Saved};
+pub use traits::{
+    Clipboard, Copied, FileSave, IoError, NullClipboard, NullFileSave, SaveRequest, Saved,
+};

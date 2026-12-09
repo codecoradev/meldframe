@@ -143,7 +143,9 @@ fn open_live_with(file: String, actor: String, bar: bool) -> Result<(), JsError>
         .with_fallback(crate::poll::fallback_of(&query));
     // A file pasted or dropped on the page goes to the server of the page's own origin.
     crate::intake::install(config.clone());
-    START.with(|s| *s.borrow_mut() = Some(State::connect_web(config)));
+    let mut state = State::connect_web(config);
+    state.set_export_io(crate::export_io::web());
+    START.with(|s| *s.borrow_mut() = Some(state));
     App::new(entry_spec(bar, init))
         .on_frame_drawn(publish)
         .try_run()

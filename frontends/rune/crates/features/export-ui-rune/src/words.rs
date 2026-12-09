@@ -21,6 +21,11 @@ pub fn scale_id(scale: f64) -> String {
 /// The line when there is no plan.
 pub const NOTHING: &str = "There is nothing to export.";
 
+/// What the PNG controls say in the browser build, where the frame cannot be drawn to an image yet: the toolkit's offscreen readback
+/// is a blocking call that a page cannot make, and nothing else draws a frame at a scale. The HTML is the way to take the frame out.
+pub const NO_PNG_IN_BROWSER: &str =
+    "PNG export is not available in the browser yet. Copy or save the HTML instead.";
+
 fn at(s: &RasterSize) -> String {
     format!("{} ({} × {} px)", scale_label(s.scale), s.width, s.height)
 }

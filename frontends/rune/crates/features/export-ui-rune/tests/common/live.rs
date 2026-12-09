@@ -44,6 +44,8 @@ pub struct Live {
     /// The export state the window draws instead of the app layer's, for a state the app layer does not make (a dialog with no file
     /// and no error). The requests still go to the app layer.
     pub drawn: Option<meldframe_app_model::ExportState>,
+    /// The words the PNG controls say instead of the plan, for a platform that cannot draw one.
+    pub png_unavailable: Option<&'static str>,
 }
 
 pub type LiveRt = Runtime<Live>;
@@ -110,6 +112,7 @@ fn view(s: &Live, cx: &mut Cx<Live>) -> El {
         theme: s.theme,
         export,
         limits: &st.limits,
+        png_unavailable: s.png_unavailable,
     };
     if let Some(section) = section(props, send) {
         page = page.child(section);
@@ -119,6 +122,7 @@ fn view(s: &Live, cx: &mut Cx<Live>) -> El {
             theme: s.theme,
             export,
             limits: &st.limits,
+            png_unavailable: s.png_unavailable,
             unreviewed: st.activity.unreviewed_count,
             ui: &s.ui,
         },
@@ -174,6 +178,7 @@ fn window(
         events: Vec::new(),
         seq: 0,
         drawn: None,
+        png_unavailable: None,
     };
     let mut rt = Runtime::new(live, view, size, Env::new(theme == Theme::Dark, 1.0));
     super::rig::settle(&mut rt);

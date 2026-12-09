@@ -45,16 +45,32 @@ impl Download for WebDownload {
     }
 }
 
-/// Writes with `navigator.clipboard`: the promise it returns settles with the browser's answer (a refusal rejects it).
+/// Whether the page has a clipboard at all: `navigator.clipboard` is undefined outside a secure context (plain http on an address that
+/// is not loopback). Looked at in Rust, so that "there is none" is told apart from a write the browser threw on, with no glue line.
+fn clipboard_present() -> bool {
+    let get = |from: &JsValue, key: &str| js_sys::Reflect::get(from, &JsValue::from_str(key)).ok();
+    get(&js_sys::global(), "navigator")
+        .and_then(|navigator| get(&navigator, "clipboard"))
+        .is_some_and(|clipboard| !clipboard.is_undefined() && !clipboard.is_null())
+}
+
+/// Writes with `navigator.clipboard`: the promise it returns settles with the browser's answer (a refusal rejects it). A page with no
+/// clipboard is [`IoError::Unavailable`], before any call is made.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct WebClipboard;
 
 impl Clipboard for WebClipboard {
     type Done = Promise;
     fn copy_text(&self, text: &str) -> Result<Promise, IoError> {
+        if !clipboard_present() {
+            return Err(IoError::Unavailable);
+        }
         copy_text(text).map_err(|_| IoError::Browser)
     }
     fn copy_png(&self, png: &[u8]) -> Result<Promise, IoError> {
+        if !clipboard_present() {
+            return Err(IoError::Unavailable);
+        }
         copy_image(png, "image/png").map_err(|_| IoError::Browser)
     }
 }

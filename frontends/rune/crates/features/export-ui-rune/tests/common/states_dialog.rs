@@ -7,7 +7,7 @@ use super::live::*;
 use super::press;
 use meldframe_app::Action;
 use meldframe_app_model::{BatchHeader, ReviewState};
-use meldframe_io_core::Saved;
+use meldframe_io_core::{Copied, MemoryClipboard, MemorySave, Saved};
 use meldframe_ui_rune::bound::Theme;
 
 /// The live frame of the server that says how many batches wait for a review.
@@ -77,6 +77,22 @@ fn open(
     rt
 }
 
+/// The platform of a browser: a copy that the page has not answered, and a download that is only started.
+fn later() -> Adapters {
+    Adapters::Memory {
+        clipboard: MemoryClipboard::replying(Ok(Copied::Pending(1))),
+        files: MemorySave::answering(Ok(Saved::Started)),
+    }
+}
+
+/// The PNG tab of a platform that cannot draw a PNG.
+fn no_png(theme: Theme) -> LiveRt {
+    let mut rt = open(theme, clean(), later(), &["tab-png"]);
+    rt.update(|s, _| s.png_unavailable = Some(export_ui_rune::NO_PNG_IN_BROWSER));
+    super::rig::settle(&mut rt);
+    rt
+}
+
 pub fn states(theme: Theme) -> Vec<(String, LiveRt)> {
     let ok = || memory(Ok(()), Ok(Saved::Done));
     let name = |n: &str| format!("dialog-{n}.{}", theme.name());
@@ -109,6 +125,15 @@ pub fn states(theme: Theme) -> Vec<(String, LiveRt)> {
             open(theme, clean(), Adapters::Null, &["export-save"]),
         ),
         (name("png-ready"), open(theme, clean(), ok(), &["tab-png"])),
+        (name("png-unavailable"), no_png(theme)),
+        (
+            name("said-copying"),
+            open(theme, clean(), later(), &["export-copy"]),
+        ),
+        (
+            name("said-started"),
+            open(theme, clean(), later(), &["export-save"]),
+        ),
         (
             name("png-scale-2x"),
             open(theme, clean(), ok(), &["tab-png", "export-dialog-scale-2"]),
