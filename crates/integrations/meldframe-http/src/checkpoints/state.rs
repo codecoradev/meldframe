@@ -1,5 +1,5 @@
 //! `GET /v1/files/{file}/checkpoints/{n}/state` (ADR-0023): the file as it was at a checkpoint, `{"seq", "nodes"}`, worked
-//! out by `state_at` of `meldframe-revert` over the ops of the log, so a restore still works after a reload.
+//! out by `state_at` of `meldframe_history::revert` over the ops of the log, so a restore still works after a reload.
 //!
 //! **Bounded.** The replay starts at the latest snapshot when its `seq` is at most the checkpoint's, else at 0. More than
 //! [`StateLimits::replay`] ops (5,000) is `too_far`, refused before any op is read. A miss spends [`SCAN_COST`] calls of
@@ -16,9 +16,9 @@ use crate::{Failure, Reply, peer, valid_file};
 use axum::extract::{Path, Request, State};
 use axum::http::{StatusCode, header};
 use axum::{body::Body, response::IntoResponse};
+use meldframe_history::revert::{LoggedOp, state_at_doc};
 use meldframe_host::{Principal, REPLAY_PAGE, StoredOp};
 use meldframe_protocol::Doc;
-use meldframe_revert::{LoggedOp, state_at_doc};
 use meldframe_text::canonical_u32;
 use std::collections::{HashMap, VecDeque};
 use std::sync::{Arc, Mutex, PoisonError};

@@ -1,8 +1,8 @@
 //! Two facts about a batch that are never stored: could `revert_batch` still change anything (`inEffect`), and is the
-//! whole batch in the record (`revertable`). Both are read from the log through `meldframe-revert`.
+//! whole batch in the record (`revertable`). Both are read from the log through `meldframe_history::revert`.
 
+use meldframe_history::revert::{Batch, ConfirmedLog, LoggedOp, RevertError, revert_batch};
 use meldframe_protocol::Node;
-use meldframe_revert::{Batch, ConfirmedLog, LoggedOp, RevertError, revert_batch};
 
 /// Whether reverting a batch would still change something.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -32,7 +32,8 @@ pub fn revertable(record: &ConfirmedLog, actor: &str, key_prefix: &str) -> bool 
         && !record.batch_is_partial(actor, key_prefix)
         && record.ops().iter().any(|o| {
             o.actor == actor
-                && meldframe_revert::batch_index(&o.key).is_some_and(|(p, _)| p == key_prefix)
+                && meldframe_history::revert::batch_index(&o.key)
+                    .is_some_and(|(p, _)| p == key_prefix)
         })
 }
 

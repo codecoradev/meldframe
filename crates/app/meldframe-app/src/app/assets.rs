@@ -11,8 +11,8 @@ use crate::effect::Effect;
 use crate::event::Event;
 use crate::properties::image::{image_fill_patch, is_open_valid, open_refusal};
 use meldframe_app_model::{ASSET_PAGE, AssetsState};
+use meldframe_history::sync::SubmitError;
 use meldframe_protocol::ImageFit;
-use meldframe_sync::SubmitError;
 
 impl App {
     pub(crate) fn assets_action(&mut self, action: Action, fx: &mut Vec<Effect>) {

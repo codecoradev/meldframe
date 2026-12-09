@@ -6,7 +6,7 @@
 //!
 //! The [`App`] is a synchronous, deterministic state machine: it does no I/O, reads no clock and draws
 //! nothing. Time comes in as a payload of an action; the transport is an effect the shell carries out. The
-//! document lives in a [`meldframe_sync::Replica`] inside the app: the confirmed file, plus the person's
+//! document lives in a [`meldframe_history::sync::Replica`] inside the app: the confirmed file, plus the person's
 //! own pending ops, plus their undo history.
 //!
 //! An [`Action`] is an input to this layer. It is not a [`meldframe_protocol::Command`]: the command is the
@@ -71,8 +71,8 @@ pub use meldframe_app_model::{KeyFocus, KeyInput, Modifiers};
 pub use meldframe_app_model::{
     PointerButton, PointerCursor, PointerGesture, PointerInput, PointerPhase, PointerState,
 };
+pub use meldframe_history::sync::LoadError;
 pub use meldframe_layout::{StubMeasurer, TextMeasurer};
 pub use meldframe_protocol::{ImageFit, VarType};
-pub use meldframe_sync::LoadError;
 pub use palette::{Entry as PaletteEntry, KeyResult as PaletteKeyResult, Run as PaletteRun};
 pub use pointer_machine::PointerPreview;

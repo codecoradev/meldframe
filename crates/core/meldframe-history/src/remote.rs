@@ -1,13 +1,14 @@
-//! Another actor's command: it is applied without a history step, and my history is rewritten against
-//! it so that undo and redo never overwrite what the other actor did after me. The rules are in
-//! `meldframe_undo::History::rewrite`; this module reads what the command removed from the tree, applies it
+//! Another actor's command, applied without a history step while my history is rewritten against it.
+//!
+//! Undo and redo then never overwrite what the other actor did after me. The rules are in
+//! `crate::undo::History::rewrite`; this module reads what the command removed from the tree, applies it
 //! and hands both to the rules.
 
 use crate::file_state::FileState;
 use crate::inverse::descendants;
+use crate::undo::RemoteCtx;
 use meldframe_core::{ApplyError, apply_planned_doc, plan_doc};
 use meldframe_protocol::{Command, Doc, Node, Variables};
-use meldframe_undo::RemoteCtx;
 
 /// What the remote command removed, read from the tree before it is applied.
 fn remote_ctx(nodes: &[Node], vars: &Variables, r: &Command) -> RemoteCtx {

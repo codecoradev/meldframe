@@ -7,8 +7,8 @@
 use crate::actor::ActorView;
 use meldframe_activity as act;
 use meldframe_activity::{Feed, InEffect, Page, ViewRing, ViewRow};
+use meldframe_history::revert::ConfirmedLog;
 use meldframe_protocol::Node;
-use meldframe_revert::ConfirmedLog;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 

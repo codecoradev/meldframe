@@ -16,8 +16,8 @@ use crate::properties::values::Drawn;
 use crate::variables::panel::selected_node;
 use meldframe_app_model::Direction;
 use meldframe_check::ApplyError;
+use meldframe_history::sync::SubmitError;
 use meldframe_layout::Rect;
-use meldframe_sync::SubmitError;
 
 impl App {
     /// A node was dropped with the pointer at `at` after a drag of `by` (`Action::DropNode`): one step, or none when

@@ -1,11 +1,13 @@
-//! The inverse of a command: another valid command that undoes it, worked out from the state before
-//! the command is applied. Undo travels the same path as an ordinary edit, so it can be sent to peers.
+//! The inverse of a command, worked out from the state before the command is applied.
+//!
+//! The inverse is another valid command, so undo travels the same path as an ordinary edit and can be sent
+//! to peers.
 
 use crate::file_state::FileState;
+use crate::undo::inverse_patch;
 use meldframe_check::position;
 use meldframe_core::invert_variables;
 use meldframe_protocol::{Command, Node};
-use meldframe_undo::inverse_patch;
 use std::collections::HashSet;
 
 pub(crate) fn some_pos(n: &Node) -> Option<String> {

@@ -12,7 +12,7 @@ fn mode_name(id: &str) -> String {
 }
 
 /// The footprint of a variable command: what it reads and what it writes, as `(entity, field)` pairs (see
-/// `meldframe-sync`). A variable is the pseudo node `$var:<id>` and a collection `$col:<id>` (a node id cannot hold
+/// `meldframe_history::sync`). A variable is the pseudo node `$var:<id>` and a collection `$col:<id>` (a node id cannot hold
 /// a `$`); a value is the field named by its mode, and the modes of a collection are the field `modes`.
 /// A rename writes the field `$name` of the entity (`$name:<mode>` for the name of a mode, in the collection); a `$`
 /// cannot be in an id, so no value, mode or collection written under an id can be mistaken for a name. A mode that

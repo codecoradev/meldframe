@@ -13,7 +13,7 @@ kind = "tool"
 meldframe-check = { path = "../meldframe-check" }
 meldframe-host = { path = "../meldframe-host" }
 meldframe-protocol = { path = "../meldframe-protocol" }
-meldframe-sync = { path = "../meldframe-sync" }
+meldframe-history = { path = "../meldframe-history" }
 meldframe-variables = { path = "../meldframe-variables" }
 serde_json = "1"
 

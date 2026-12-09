@@ -3,8 +3,8 @@
 //! only turns it into the serialisable state.
 
 use crate::{Feed, InEffect, Lane, MAX_ROWS, Row};
+use meldframe_history::revert::ConfirmedLog;
 use meldframe_protocol::Node;
-use meldframe_revert::ConfirmedLog;
 use std::collections::HashSet;
 
 /// The ids a persistent ring of a working lane covers, at most.

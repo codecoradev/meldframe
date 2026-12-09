@@ -1,6 +1,6 @@
 //! When the server takes a checkpoint on its own: the start of an agent's run (ADR-0023).
 
-use meldframe_revert::{RUN_GAP_MS, starts_run};
+use meldframe_history::revert::{RUN_GAP_MS, starts_run};
 use std::collections::{BTreeMap, HashMap};
 
 /// The most entries a [`RunWatch`] holds: past it the oldest entry goes.

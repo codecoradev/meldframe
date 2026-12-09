@@ -9,9 +9,9 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod common;
 
 use common::{appearance, bg, cmd};
+use meldframe_history::sync::{EventOutcome, Replica};
 use meldframe_host::{Gate, MemoryStore, Op, Principal, Refusal, Room, RoomError};
 use meldframe_protocol::Command;
-use meldframe_sync::{EventOutcome, Replica};
 use serde_json::json;
 use std::collections::VecDeque;
 

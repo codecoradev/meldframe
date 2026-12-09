@@ -10,8 +10,8 @@
 //!   worked out from a premise the server refused.
 
 use meldframe_core::{Limits, apply_command};
+use meldframe_history::sync::{OpKind, Outgoing};
 use meldframe_protocol::{Command, Node};
-use meldframe_sync::{OpKind, Outgoing};
 use serde_json::Value;
 use std::collections::HashMap;
 

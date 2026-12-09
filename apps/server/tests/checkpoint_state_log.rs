@@ -5,9 +5,9 @@
 mod checkpoint_world;
 use checkpoint_world::*;
 use meldframe_activity::checkpoints::{Kind, NewCheckpoint};
+use meldframe_history::revert::{LoggedOp, state_at};
 use meldframe_host::{Principal, Snapshot, Store, StoredOp};
 use meldframe_http::mcp::Reader;
-use meldframe_revert::{LoggedOp, state_at};
 use meldframe_server::{Server, SharedServer};
 use meldframe_store_pg::{Backing, room_key};
 use serde_json::{Value, json};

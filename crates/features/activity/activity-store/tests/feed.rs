@@ -10,9 +10,9 @@ mod common;
 
 use common::*;
 use meldframe_activity::{Feed, Fetch, InEffect, Page, Status};
-use meldframe_revert::ConfirmedLog;
+use meldframe_history::revert::ConfirmedLog;
 
-fn log(base_seq: u64, ops: Vec<meldframe_revert::LoggedOp>) -> ConfirmedLog {
+fn log(base_seq: u64, ops: Vec<meldframe_history::revert::LoggedOp>) -> ConfirmedLog {
     let mut l = ConfirmedLog::new(file_before(), base_seq);
     ops.into_iter().for_each(|o| l.push(o));
     l

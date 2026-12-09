@@ -1,11 +1,11 @@
 //! The state of one file in memory.
 
+use crate::undo::History;
 use meldframe_check::{LoadError, check_file_with};
 use meldframe_core::{
     ApplyError, Limits, apply_planned_doc, normalize_positions, normalize_positions_with, plan_doc,
 };
 use meldframe_protocol::{Command, Doc, Node, Variables};
-use meldframe_undo::History;
 
 /// The in-memory tree of one file. Every change goes through [`FileState::apply`], which validates first
 /// and changes after, so a refused command leaves the tree as it was.

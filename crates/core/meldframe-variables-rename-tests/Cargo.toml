@@ -16,8 +16,6 @@ meldframe-history = { path = "../meldframe-history" }
 meldframe-host = { path = "../meldframe-host" }
 meldframe-module = { path = "../meldframe-module" }
 meldframe-protocol = { path = "../meldframe-protocol" }
-meldframe-revert = { path = "../meldframe-revert" }
-meldframe-sync = { path = "../meldframe-sync" }
 meldframe-variables = { path = "../meldframe-variables" }
 serde_json = "1"
 

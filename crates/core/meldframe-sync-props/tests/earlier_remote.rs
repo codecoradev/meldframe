@@ -24,8 +24,8 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 #[allow(dead_code)]
 mod sim;
 
+use meldframe_history::sync::OpKind;
 use meldframe_protocol::{Command, NodePatch};
-use meldframe_sync::OpKind;
 use sim::random::Rng;
 use sim::{Net, snap};
 

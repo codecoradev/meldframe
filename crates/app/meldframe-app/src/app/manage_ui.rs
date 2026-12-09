@@ -13,7 +13,7 @@ use crate::variables::manage_names::{check_rename, gone_code, removal_of, rename
 use meldframe_app_model::{
     ManageDrafts, ManageOp, ManageTarget, NameDraft, NameError, RenameField, VariableEntity,
 };
-use meldframe_sync::SubmitError;
+use meldframe_history::sync::SubmitError;
 use meldframe_text::{MAX_LABEL, label};
 
 impl App {

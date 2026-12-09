@@ -1,5 +1,5 @@
 //! Review and restore (E5.2, E5.3): the app keeps the ops the server confirmed since it loaded the file, so a batch can be
-//! reverted with the rules of `meldframe-revert`, and works out a restore from the file as the server had it at the
+//! reverted with the rules of `meldframe_history::revert`, and works out a restore from the file as the server had it at the
 //! checkpoint; both come out as commands of the person in one history group: one undo takes them back, and the log only
 //! grows; where the caller may make a checkpoint both wait for the server's row first (`checkpoints.rs`), and the record and
 //! the plans are in `crate::review::record`.
@@ -12,9 +12,9 @@ use crate::event::Event;
 use crate::review::checkpoints::Waiting;
 use crate::review::record::{Revert, full_log, plan_restore, plan_revert};
 use meldframe_app_model::CheckpointKind;
+use meldframe_history::revert::LoggedOp;
+use meldframe_history::sync::SubmitError;
 use meldframe_protocol::{Command, Node};
-use meldframe_revert::LoggedOp;
-use meldframe_sync::SubmitError;
 
 impl App {
     /// A confirmed op, in the server's order. `actor` is the lane key (`crate::text::actor`, empty for an actor with no

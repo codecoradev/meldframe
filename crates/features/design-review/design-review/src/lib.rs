@@ -7,7 +7,7 @@
 //! - A file holds at most [`MAX_ITEMS`] items, a workspace at most [`MAX_WORKSPACE_ITEMS`] items in at most
 //!   [`MAX_WORKSPACE_FILES`] files (a file need not exist yet, so a cap, not an existence check, bounds what a
 //!   workspace stores), a call adds at most [`MAX_ADD`], and an item links at most [`MAX_BATCHES`] batches. A batch is named by the key prefix of the `apply_commands` call that wrote it, the same
-//!   name `revert_batch` uses (`meldframe-revert`). Linking does not change the file.
+//!   name `revert_batch` uses (`meldframe_history::revert`). Linking does not change the file.
 //! - The list belongs to one workspace and one file ([`ReviewStore`] is keyed by both): another workspace never
 //!   reads or changes it, and an item of another file is not found.
 //! - [`ReviewStore`] is the seam; [`MemoryReviews`] keeps the lists in memory, `PgStore` in Postgres
