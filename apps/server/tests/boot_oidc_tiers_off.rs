@@ -161,3 +161,44 @@ async fn an_agent_with_a_gatehouse_token_gets_the_tiers_its_person_picked_and_lo
         .unwrap();
     assert_eq!(body_of(rest).await.2["error"]["code"], "grant_revoked");
 }
+
+/// The positive control of the refusal above: the same Delete, from an agent whose person put Delete in the cap, is not
+/// refused for the cap but asked for, so the `forbidden` of the first test is about the cap and nothing else.
+#[tokio::test]
+async fn a_delete_inside_the_cap_waits_for_the_person_where_one_above_it_is_refused() {
+    let w = up(&[], false).await;
+    let cookie = w.sign_in().await;
+    let token = w.token_of("gh_person_1", GATEHOUSE);
+    assert_eq!(w.initialize(Some(&token)).await.status(), 403);
+    let (_, list) = w.page("GET", "/v1/grants", &cookie, None).await;
+    let id = list["grants"][0]["id"].as_str().unwrap().to_owned();
+    let cap = Some(json!({"cap": ["read", "change", "delete"]}));
+    let path = format!("/v1/grants/{id}/approve");
+    assert_eq!(w.page("POST", &path, &cookie, cap).await.0, 200);
+
+    let agent = connect_to(&format!("127.0.0.1:{}", w.run.port), &token).await;
+    let who = call(&agent, "whoami", json!({})).await;
+    assert_eq!(who.body["tiers"], json!(["read", "change", "delete"]));
+    let args = |key: &str, command: Value| json!({"file": FILE, "idempotencyKey": key, "commands": [command]});
+    let added = call(
+        &agent,
+        "apply_commands",
+        args("hero-1", frame("hero", "Hero")),
+    )
+    .await;
+    assert!(!added.is_error, "{}", added.body);
+    let asked = call(
+        &agent,
+        "apply_commands",
+        args("drop-1", json!({"type": "removeNode", "id": "hero"})),
+    )
+    .await;
+    assert!(asked.is_error, "{}", asked.body);
+    assert_eq!(
+        asked.body["error"]["code"], "approval_required",
+        "{}",
+        asked.body
+    );
+    let (_, waiting) = w.page("GET", "/v1/approvals", &cookie, None).await;
+    assert_eq!(waiting["total"], 1, "{waiting}");
+}
