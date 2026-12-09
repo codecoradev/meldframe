@@ -9,6 +9,7 @@
 //! web-rune-live`) maps `/v1` on the page's origin to the development server and adds the token;
 //! a same-origin server needs no proxy.
 
+use meldframe_net_core::link::Fallback;
 use meldframe_net_core::segment;
 #[cfg(target_arch = "wasm32")]
 use web_sys::Location;
@@ -50,6 +51,9 @@ pub struct WebConfig {
     /// Who the edits are made as. The app layer needs it to tell its own events; it is not sent
     /// anywhere (the server knows the actor from the credential, not from the client).
     pub actor: String,
+    /// When the half may ask for the changes of the file instead of keeping a socket
+    /// (`meldframe_net_core::link::poll`): after three attempts at the socket in a row failed, unless this says otherwise.
+    pub fallback: Fallback,
 }
 
 impl WebConfig {
@@ -69,7 +73,15 @@ impl WebConfig {
             server: origin.to_string(),
             file: file.into(),
             actor: actor.into(),
+            fallback: Fallback::AFTER_THREE,
         })
+    }
+
+    /// The same configuration with another rule for the polling fallback.
+    #[must_use]
+    pub fn with_fallback(mut self, fallback: Fallback) -> WebConfig {
+        self.fallback = fallback;
+        self
     }
 
     /// The origin of the page. `Err` when the page has no window or its origin is not an `http://`
@@ -135,6 +147,13 @@ mod tests {
             c.ops_url(),
             "http://127.0.0.1:8090/v1/files/file_dev/tools/apply_commands"
         );
+    }
+
+    #[test]
+    fn the_fallback_is_on_after_three_failures_unless_told_otherwise() {
+        let c = WebConfig::of("http://127.0.0.1:8090", "f", "a").expect("a config");
+        assert_eq!(c.fallback, Fallback::AFTER_THREE);
+        assert_eq!(c.with_fallback(Fallback::OFF).fallback, Fallback::OFF);
     }
 
     #[test]

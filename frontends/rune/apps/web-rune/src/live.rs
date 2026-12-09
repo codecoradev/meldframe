@@ -135,7 +135,12 @@ fn open_live_with(file: String, actor: String, bar: bool) -> Result<(), JsError>
     let origin = web_sys::window()
         .and_then(|w| w.location().origin().ok())
         .ok_or_else(|| JsError::new("the page has no origin"))?;
-    let config = WebConfig::of(&origin, file, actor).map_err(|e| JsError::new(&e.to_string()))?;
+    let query = web_sys::window()
+        .and_then(|w| w.location().search().ok())
+        .unwrap_or_default();
+    let config = WebConfig::of(&origin, file, actor)
+        .map_err(|e| JsError::new(&e.to_string()))?
+        .with_fallback(crate::poll::fallback_of(&query));
     // A file pasted or dropped on the page goes to the server of the page's own origin.
     crate::intake::install(config.clone());
     START.with(|s| *s.borrow_mut() = Some(State::connect_web(config)));
