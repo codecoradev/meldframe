@@ -2,19 +2,24 @@
 //! sockets) and the browser's (`meldframe-net-web`, `fetch` and `WebSocket`) carry out the effects of the app layer on
 //! different machinery but with the same routes, so what does not depend on the machinery is here, once: the paths and bodies of
 //! the routes ([`paths`]), the request behind each effect that is not an op ([`routes`]), the reading of a snapshot ([`load`])
-//! and of a frame of the live socket ([`frames`]). It opens no socket and starts no thread, and builds for every target.
+//! and of a frame of the live socket ([`frames`]), the reading of a page of changes for the polling fallback, and the connection
+//! itself as a machine with no platform in it ([`link`]). It opens no socket and starts no thread, and builds for every target.
 
+mod changes;
 mod frames;
+pub mod link;
 mod load;
 mod paths;
 mod request;
 mod routes;
 mod steps;
 
+pub use changes::{of_changes, page_actions};
 pub use frames::{Heard, hear};
 pub use load::{LoadOutcome, Loaded, Problem, of_answer, of_load};
 pub use paths::{
-    TOOL, UPLOAD_CONTENT_TYPE, live_path, op_body, ops_path, segment, snapshot_path, upload_path,
+    TOOL, UPLOAD_CONTENT_TYPE, changes_path, live_path, op_body, ops_path, segment, snapshot_path,
+    upload_path,
 };
 pub use request::{Answer, Method, NoAnswer};
 pub use routes::{Call, call};

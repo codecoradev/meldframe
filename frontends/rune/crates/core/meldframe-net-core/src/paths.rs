@@ -29,6 +29,12 @@ pub fn live_path(file: &str, after: u64) -> String {
     format!("/v1/live/{}?after={after}", segment(file))
 }
 
+/// `GET`: the ops after number `after`, one page of them (the polling fallback of a connection that cannot keep the live
+/// socket). The cursor is the number of the last op applied, never 0 for a client that holds a file.
+pub fn changes_path(file: &str, after: u64) -> String {
+    format!("/v1/files/{}/changes?after={after}", segment(file))
+}
+
 /// `POST`: the route that carries out one op.
 pub fn ops_path(file: &str) -> String {
     format!("/v1/files/{}/tools/{TOOL}", segment(file))
@@ -65,6 +71,7 @@ mod tests {
     fn the_routes_of_a_file() {
         assert_eq!(snapshot_path("a b"), "/v1/files/a%20b");
         assert_eq!(live_path("a b", 12), "/v1/live/a%20b?after=12");
+        assert_eq!(changes_path("a b", 12), "/v1/files/a%20b/changes?after=12");
         assert_eq!(ops_path("a b"), "/v1/files/a%20b/tools/apply_commands");
         assert_eq!(upload_path(), "/v1/assets");
         assert_eq!(UPLOAD_CONTENT_TYPE, "application/octet-stream");
