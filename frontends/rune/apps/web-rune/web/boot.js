@@ -51,10 +51,16 @@ try {
         };
         const failed = Object.hasOwn(FAILED, params.get('login_error')) ? FAILED[params.get('login_error')] : null;
         let session = null;
+        // A server that accepts the connection and never answers must not leave the page on Loading for ever: after 20 s (the limit of the
+        // app's own requests, `meldframe-net-web` `fetch.rs`) the request is given up and the page says it cannot reach the server.
+        const giveUp = new AbortController();
+        const timer = setTimeout(() => giveUp.abort(), 20000);
         try {
-            session = await fetch('/v1/session', { credentials: 'same-origin' });
+            session = await fetch('/v1/session', { credentials: 'same-origin', signal: giveUp.signal });
         } catch (error) {
             console.warn('meldframe-web-rune: /v1/session: ' + error);
+        } finally {
+            clearTimeout(timer);
         }
         if (session === null || (session.status !== 200 && session.status !== 401 && session.status !== 404)) {
             say('The server could not be reached.', 'Try again', location.pathname + location.search);

@@ -321,9 +321,18 @@ try {
     if (shot) await page.screenshot({ path: shot });
     check(problems.length === 0, 'no page error and no console error but the socket the test killed', problems.join(' | '));
 
+    // 9. A server that accepts the connection and never answers, with the proxy's own timeout out of the way. The page asks who is signed
+    // in before anything else (the gate of `web/boot.js`), and that request must not wait for ever either: after 20 s the page says the
     // server could not be reached and offers Try again, as it does for a server that is away.
     slow = await startProxy({ dir, port: 0, server: viaRelay, token: pageToken, timeoutMs: 120_000 });
     relay.cut();
+    relay.mode = 'hold';
+    const silent = await context.newPage();
+    const silentFrom = Date.now();
+    await silent.goto(`http://127.0.0.1:${slow.address().port}/?${ROOTS[root].query}live=1&file=${file}`);
+    const unreachable = await until('the page says the server could not be reached', async () => (await silent.locator('#status').innerText().catch(() => '')).startsWith('The server could not be reached.'), 35_000).catch(() => false);
+    const silentFor = Date.now() - silentFrom;
+    check(unreachable && silentFor < 35_000 && (await silent.locator('#status a').innerText().catch(() => '')) === 'Try again', 'a server that never answers who is signed in leaves the page on "The server could not be reached." with Try again within 35 s, not on Loading for ever', `${await silent.locator('#status').innerText().catch(() => '')} after ${silentFor} ms`);
     // The first load of the file: the page would wait for ever (the loop of the browser half waits for each request, so nothing else, the
     // app's timer included, runs while one is out). The request gives itself up after 20 s, the page says it is offline and the app tries
     // again. The server of this check has no sign-in routes, as a development server: Playwright answers the page's question for the
