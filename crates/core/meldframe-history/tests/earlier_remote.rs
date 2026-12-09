@@ -22,6 +22,7 @@
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
 #[allow(dead_code)]
+#[path = "sync_sim/mod.rs"]
 mod sim;
 
 use meldframe_history::sync::OpKind;

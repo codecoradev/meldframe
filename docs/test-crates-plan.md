@@ -2,6 +2,8 @@
 
 Status, 28 Nov 2026. Refs #316, finding 6 of `docs/audits/2026-11-25-rust-modular-monolith.md`, ADR-0011, decision 35. Thirty-five of the 45 crates have moved (the 28 of the stack below and the seven app test crates of the app stack, #562 to #568); 10 stay, each with its reason in the table, and what would let them move.
 
+Update, 9 Dec 2026 (round 2 of `docs/crate-merge-plan.md`, #315): `meldframe-sync-props`, `meldframe-variables-props` and `meldframe-variables-limits-tests` moved into `meldframe-history` (merge G), after `meldframe-sync` and `meldframe-undo` became its modules, and the two activity test crates moved into `activity-store`; the "stays" reasons below for those rows no longer hold, and 5 test crates are left on the list.
+
 Note, 9 Dec 2026 (#836): `meldframe-rooms`, `meldframe-approvals`, `meldframe-batch` and `meldframe-calls`, which this note names, are modules of `meldframe-host` now (`meldframe_host::rooms` and the others), and the tests of those four crates are tests of `meldframe-host`. Read the names below as they were when the stack ran.
 
 Note, 9 Dec 2026 (#837): `meldframe-activity-tests` and `meldframe-checkpoint-tests` moved whole into `activity-store` (`crates/features/activity/activity-store/tests`) once `checkpoint-store` and `activity-store` were one crate and `meldframe-checkpoints` a module of `meldframe-activity`; the split by file proposed below was not needed. The test crate of the activity group is the feature crate with a dev-dependency on itself for its `contract` cases.

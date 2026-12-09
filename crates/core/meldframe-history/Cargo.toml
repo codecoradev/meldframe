@@ -18,6 +18,8 @@ meldframe-variables = { path = "../meldframe-variables" }
 serde_json = { version = "1", features = ["float_roundtrip"] }
 
 [dev-dependencies]
+meldframe-host = { path = "../meldframe-host" }
+meldframe-module = { path = "../meldframe-module" }
 meldframe-order = { path = "../meldframe-order" }
 
 # The tests run under WASM through wasm-bindgen-test (`just wasm-test`); each test file
