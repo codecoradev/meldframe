@@ -1,6 +1,6 @@
 //! The rules of the Variables manage view that read the file and no state of the app (audit finding T5): whether a typed
 //! name can be sent, what the names it is compared with are, what a rename comes to, and what a removal would touch.
-//! The name rule of the core (`meldframe_variables::is_name_path`, the limits of `meldframe-check`) is asked here, so the
+//! The name rule of the core (`meldframe_variables::is_name_path`, the limits of `meldframe-core (check)`) is asked here, so the
 //! front end writes none of it. The actions and the state that hold these are in `meldframe-app` (`manage_ui`).
 
 use super::variables_panel::use_counts;

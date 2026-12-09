@@ -1,4 +1,4 @@
-/// The ceilings the variable checks use. `meldframe-check` fills them from its `Limits`.
+/// The ceilings the variable checks use. `meldframe-core (check)` fills them from its `Limits`.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct VarLimits {
     /// Longest id, in characters.

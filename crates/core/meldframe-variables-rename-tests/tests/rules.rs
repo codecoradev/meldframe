@@ -376,7 +376,7 @@ fn the_footprint_of_a_rename_is_the_name_of_the_entity_and_not_its_values() {
 
 #[test]
 fn the_check_is_the_same_whether_it_runs_alone_or_through_the_variable_crate() {
-    // `check_variable_command` is what `meldframe-check` calls; a rename of a missing variable is refused there too.
+    // `check_variable_command` is what `meldframe-core (check)` calls; a rename of a missing variable is refused there too.
     let doc = file();
     let e = check_variable_command(
         &doc.nodes,

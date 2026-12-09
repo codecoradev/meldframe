@@ -1,6 +1,6 @@
 //! Variables of a file: resolving a binding through aliases and modes (one function for the canvas, layout
 //! and export, ADR-0004), the alias graph, who uses a variable, and applying and inverting the variable
-//! commands. Pure data in, data out; the checks that refuse a command are in `meldframe-check`.
+//! commands. Pure data in, data out; the checks that refuse a command are in `meldframe-core (check)`.
 
 mod alias;
 mod apply;

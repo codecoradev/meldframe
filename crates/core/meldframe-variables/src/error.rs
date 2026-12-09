@@ -22,7 +22,7 @@ pub const VAR_ERROR_CODES: &[&str] = &[
     "E_NO_VARIABLES",
 ];
 
-/// A refusal about variables. `meldframe-check` wraps it as `ApplyError::Variable`, which keeps its code.
+/// A refusal about variables. `meldframe-core (check)` wraps it as `ApplyError::Variable`, which keeps its code.
 #[derive(Debug, Clone, PartialEq)]
 pub enum VarError {
     /// A variable id does not exist (in a binding, an alias or a command).

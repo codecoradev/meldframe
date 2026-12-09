@@ -9,7 +9,7 @@
 //! - One difference, pinned, in a file that cannot exist: a node under a rectangle, a text or an ellipse has no box in the
 //!   layout (the layout core places the children of frames only), so a drop reads none for it while the canvas draws it and a
 //!   click finds it. `meldframe_core::check` refuses such a file at load and such a command (`ParentNotFrame`), so a drop and a
-//!   click agree on every file the app layer can hold; the second test below pins that refusal at load, and `meldframe-check`'s `check_command` tests pin it for a command. Seeds per run: 600 by default, 20 under WASM; `MELDFRAME_SEEDS` sets more and
+//!   click agree on every file the app layer can hold; the second test below pins that refusal at load, and `meldframe-core (check)`'s `check_command` tests pin it for a command. Seeds per run: 600 by default, 20 under WASM; `MELDFRAME_SEEDS` sets more and
 //!   `MELDFRAME_SEED=n` replays one.
 
 // Under WASM the same tests run through wasm-bindgen-test (`just wasm-test`).

@@ -1767,6 +1767,7 @@ dependencies = [
  "meldframe-app-access",
  "meldframe-app-model",
  "meldframe-camera",
+ "meldframe-core",
  "meldframe-history",
  "meldframe-layout",
  "meldframe-order",
@@ -4308,6 +4309,7 @@ dependencies = [
 name = "variables-import"
 version = "0.0.0"
 dependencies = [
+ "meldframe-core",
  "meldframe-css",
  "meldframe-module",
  "meldframe-protocol",
