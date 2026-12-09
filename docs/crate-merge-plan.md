@@ -133,6 +133,8 @@ Counted on `develop` at `d35e0449`: 95 packages in the main workspace, 21 of the
 4. **No merge below makes a cycle.** The group graph was contracted and checked (E, F core, F store, G and all of them together, and the two options of H): acyclic every time. The module cycles inside a member (`meldframe-activity` 1, `meldframe-undo` 2) are what `mm-check` finds, and they are preparation work.
 5. **The legacy web tests read Rust files by path** (`packages/web-document/src/notices.test.ts` reads `meldframe-variables/src/error.rs`, `packages/web-variables/src/manage.test.ts` reads `meldframe-check/src/limits.rs`, `packages/web-e2e/src/hit.wasm.test.ts` and `web-link/src/scene.test.ts` read fixtures of `meldframe-render`, and others, 12 in all). Merges E, F and G move none of them; H would, and each such pull request edits the path, as #835 did for `io.test.ts`.
 
+**Status (9 Dec 2026).** E, F and G are merged: E in #841 and #842, F in #843 to #846, G in #847 and #848 (the issues are #836, #837 and #838). The test counts of the members were equal before and after each move (5,900 tests in the workspace). The main workspace has 81 packages (95 before). H is still not planned; the owner decides (below).
+
 ### The groups
 
 | | Group (members, `.rs` lines, tests) | Becomes | Outside users of the members | `mm-check` at 1,000 (before the merge) |
