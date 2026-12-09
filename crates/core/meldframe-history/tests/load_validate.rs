@@ -9,7 +9,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod common;
 
 use common::{add, node, snap};
-use meldframe_check::Limits;
+use meldframe_core::check::Limits;
 use meldframe_history::FileState;
 use meldframe_protocol::Node;
 
@@ -149,7 +149,7 @@ fn an_invalid_or_repeated_pos_is_migrated_by_the_old_file_rule_not_refused() {
     v[b].pos = "not a pos!".into();
     v[c].pos = v[b].pos.clone();
     let s = load(v).unwrap();
-    assert!(meldframe_check::check_file(s.nodes(), &Limits::default()).is_ok());
+    assert!(meldframe_core::check::check_file(s.nodes(), &Limits::default()).is_ok());
 }
 
 #[test]

@@ -7,7 +7,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod map_common;
 use html_import::map::{ImportError, MAX_COMMANDS, MAX_INPUT_BYTES, Options, import};
 use map_common::*;
-use meldframe_check::{Limits, check_node};
+use meldframe_core::check::{Limits, check_node};
 use meldframe_protocol::NodeKind;
 
 fn list(n: usize) -> String {

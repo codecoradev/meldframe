@@ -8,7 +8,7 @@ use crate::scan::{Decl, Scan, Section};
 use crate::text::short;
 use crate::value::{self, Val};
 use crate::{EntryKind, Import, Report};
-use meldframe_check::Limits;
+use meldframe_core::check::Limits;
 use meldframe_protocol::{Bind, Collection, Command, Mode, Value, VarType, Variable};
 use meldframe_variables::MAX_ALIAS_DEPTH;
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};

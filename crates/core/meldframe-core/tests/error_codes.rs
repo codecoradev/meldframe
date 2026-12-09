@@ -6,7 +6,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 
 use std::collections::BTreeSet;
 
-use meldframe_check::{ApplyError, LoadError};
+use meldframe_core::check::{ApplyError, LoadError};
 use meldframe_variables::{VAR_ERROR_CODES, VarError};
 
 const DOC: &str = include_str!("../../../../docs/error-codes.md");

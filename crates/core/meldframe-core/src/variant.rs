@@ -11,7 +11,7 @@
 //! bound to `{var: id}` keeps its binding (the variable lives in the file, so the copy needs none of its own), and a
 //! variant that would not fit a limit (nodes, coordinates) is refused whole, so nothing is ever applied half-way.
 
-use meldframe_check::{ApplyError, Limits};
+use crate::check::{ApplyError, Limits};
 use meldframe_protocol::{Command, Doc, Node, NodeKind, Variables};
 use std::collections::{HashMap, HashSet};
 
@@ -143,7 +143,7 @@ pub fn variant_of(
         vars: vars.clone(),
     };
     for c in &commands {
-        meldframe_core::apply_doc(&mut copy, c, limits).map_err(VariantError::Apply)?;
+        crate::apply_doc(&mut copy, c, limits).map_err(VariantError::Apply)?;
     }
     Ok(Variant {
         root: root_id,

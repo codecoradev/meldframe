@@ -1,6 +1,6 @@
 //! Checks of single values and of whole nodes and patches (no knowledge of the rest of the file).
 
-use crate::{ApplyError, Limits};
+use crate::check::{ApplyError, Limits};
 use meldframe_css::color::is_hex;
 use meldframe_order::fracindex;
 use meldframe_protocol::{

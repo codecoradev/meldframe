@@ -138,7 +138,7 @@ pub struct RenameField {
 }
 
 /// The ceilings the view says: the core's limits and the longest name of a mode this view accepts. `default()` reads the
-/// core's own `meldframe_check::Limits`, so the numbers cannot drift from the ones the core enforces; it is data, and the
+/// core's own `meldframe_core::check::Limits`, so the numbers cannot drift from the ones the core enforces; it is data, and the
 /// crate holds no rule that uses them.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
 #[ts(export)]
@@ -156,7 +156,7 @@ pub const MODE_NAME_MAX: usize = 64;
 
 impl Default for ManageLimits {
     fn default() -> Self {
-        let l = meldframe_check::Limits::default();
+        let l = meldframe_core::check::Limits::default();
         ManageLimits {
             name_max: l.max_name,
             mode_name_max: MODE_NAME_MAX,

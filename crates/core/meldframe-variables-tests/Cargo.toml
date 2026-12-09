@@ -11,7 +11,6 @@ kind = "tool"
 
 [dev-dependencies]
 meldframe-app = { path = "../../app/meldframe-app" }
-meldframe-check = { path = "../meldframe-check" }
 meldframe-core = { path = "../meldframe-core" }
 meldframe-history = { path = "../meldframe-history" }
 meldframe-host = { path = "../meldframe-host" }

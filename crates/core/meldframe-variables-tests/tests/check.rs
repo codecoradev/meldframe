@@ -4,7 +4,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_check::{ApplyError, Limits, check_command_with, check_file_with};
+use meldframe_core::check::{ApplyError, Limits, check_command_with, check_file_with};
 use meldframe_protocol::{Command, Doc, Node, Variables};
 use meldframe_variables::apply;
 use serde_json::{Value, json};
@@ -317,7 +317,7 @@ fn a_command_that_holds_no_variables_refuses_a_variable_command() {
         json!({"type": "addCollection", "collection": {"id": "c", "name": "c", "modes": [{"id": "m", "name": "m"}]}}),
     );
     assert_eq!(
-        meldframe_check::check_command(&nodes, &c, &Limits::default())
+        meldframe_core::check::check_command(&nodes, &c, &Limits::default())
             .unwrap_err()
             .code(),
         "E_NO_VARIABLES"

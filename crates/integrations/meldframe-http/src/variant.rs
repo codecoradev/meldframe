@@ -14,7 +14,7 @@
 use crate::adapter::{Body, args, change_tool_listing, error, failed, invalid};
 use crate::mcp::{Extra, ExtraCall, FileView, MAX_BATCH, MAX_KEY, Reader, fnv1a, key_schema};
 use crate::{Failure, Shared, valid_file};
-use meldframe_check::Limits;
+use meldframe_core::check::Limits;
 use meldframe_host::{Op, Principal};
 use meldframe_module::{Module, Registrar, RiskTier};
 use rmcp::model::{CallToolResult, Tool};
@@ -223,7 +223,7 @@ impl Variant {
             .shared
             .blocking(who, move || {
                 let mut n = 0;
-                meldframe_variant::variant_of(
+                meldframe_core::variant::variant_of(
                     &nodes,
                     &vars,
                     &frame,

@@ -7,7 +7,7 @@ mod common;
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
 use common::{base, node};
-use meldframe_check::LoadError;
+use meldframe_core::check::LoadError;
 use meldframe_history::sync::Replica;
 use meldframe_history::{FileState, Limits};
 use meldframe_protocol::Node;

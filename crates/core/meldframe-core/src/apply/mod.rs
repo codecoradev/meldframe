@@ -7,7 +7,7 @@
 
 mod order;
 
-use meldframe_check::{ApplyError, Limits, check_command, check_command_with, position};
+use crate::check::{ApplyError, Limits, check_command, check_command_with, position};
 use meldframe_protocol::{Command, Doc, Node, Variables};
 use meldframe_variables::is_variable_command;
 use order::{Want, resolve_pos};

@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-core"
-description = "Document model, commands, history and the render model."
+description = "Document model, commands, validation and variants of a frame."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -10,13 +10,11 @@ publish.workspace = true
 kind = "core"
 
 [dependencies]
-meldframe-check = { path = "../meldframe-check" }
+meldframe-css = { path = "../meldframe-css" }
 meldframe-order = { path = "../meldframe-order" }
 meldframe-protocol = { path = "../meldframe-protocol" }
 meldframe-variables = { path = "../meldframe-variables" }
 serde = { version = "1", features = ["derive"] }
-
-[dev-dependencies]
 serde_json = "1"
 
 # The tests run under WASM through wasm-bindgen-test (`just wasm-test`); each test file

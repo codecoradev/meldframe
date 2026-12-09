@@ -8,7 +8,7 @@
 //!   that is neither the node nor inside it.
 //! - One difference, pinned, in a file that cannot exist: a node under a rectangle, a text or an ellipse has no box in the
 //!   layout (the layout core places the children of frames only), so a drop reads none for it while the canvas draws it and a
-//!   click finds it. `meldframe_check` refuses such a file at load and such a command (`ParentNotFrame`), so a drop and a
+//!   click finds it. `meldframe_core::check` refuses such a file at load and such a command (`ParentNotFrame`), so a drop and a
 //!   click agree on every file the app layer can hold; the second test below pins that refusal at load, and `meldframe-check`'s `check_command` tests pin it for a command. Seeds per run: 600 by default, 20 under WASM; `MELDFRAME_SEEDS` sets more and
 //!   `MELDFRAME_SEED=n` replays one.
 
@@ -91,13 +91,14 @@ fn the_file_of_that_difference_is_refused_at_load() {
         {"id": "f", "type": "frame", "parentId": "r", "pos": "a0", "x": 10, "y": 10, "w": 50, "h": 50},
     ]))
     .unwrap();
-    let refused = meldframe_check::check_file(&nodes, &meldframe_check::Limits::default());
+    let refused =
+        meldframe_core::check::check_file(&nodes, &meldframe_core::check::Limits::default());
     match refused {
-        Err(meldframe_check::LoadError::Node { node, error }) => {
+        Err(meldframe_core::check::LoadError::Node { node, error }) => {
             assert_eq!(node.as_deref(), Some("f"));
             assert_eq!(
                 error,
-                meldframe_check::ApplyError::ParentNotFrame("r".into())
+                meldframe_core::check::ApplyError::ParentNotFrame("r".into())
             );
         }
         other => panic!("a node under a rectangle must be refused at load: {other:?}"),

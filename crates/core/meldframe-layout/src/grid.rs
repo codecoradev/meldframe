@@ -7,7 +7,7 @@
 
 use meldframe_protocol::Cell;
 
-/// The largest cell number or span the model allows (`meldframe_check::Limits`). A stored value past it, which only a
+/// The largest cell number or span the model allows (`meldframe_core::check::Limits`). A stored value past it, which only a
 /// file that skipped the check can hold, is read as the bound, so no file can ask for billions of rows.
 pub(super) const MAX_LINE: u32 = 256;
 

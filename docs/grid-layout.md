@@ -89,7 +89,7 @@ Example, a card grid with a wide header tile:
 
 ### 4.3 Limits and validation
 
-Limits live in `Limits` (`crates/core/meldframe-check/src/limits.rs`); every number below is a **proposal**, not measured, and the owner can change it.
+Limits live in `Limits` (`crates/core/meldframe-core/src/check/limits.rs`); every number below is a **proposal**, not measured, and the owner can change it.
 
 | Limit | Proposed | Why |
 |---|---|---|
@@ -98,7 +98,7 @@ Limits live in `Limits` (`crates/core/meldframe-check/src/limits.rs`); every num
 | Track `size` (fill share) | 1 to 100, refused as `E_OUT_OF_RANGE` outside it | A share is a small whole-looking number; an upper bound keeps the arithmetic sane. |
 | `cell.col`, `cell.row` (numbers), `colSpan`, `rowSpan` | 1 to 256 | Bounds the implicit rows a single command can ask for, and so the work of placement. A cell that reaches past the last column is allowed to be written (the column list can change after the child was placed) and is handled by the core, 5.1. |
 
-Checks in `crates/core/meldframe-check/src/validate.rs` (the file has room: 280 lines of 500). They follow the existing pattern: numbers through `num` (`E_NOT_FINITE`, `E_OUT_OF_RANGE`), list length through `TooMany` (`E_TOO_MANY_ENTRIES`, the code the shadows and gradient stops use), and **one new code**, `E_INVALID_GRID` with a short reason (as `E_INVALID_GRADIENT`), for the structural errors only: a fixed track with no size, a size on a hug track, a `cell` with only one of `col` and `row`. Every range goes through `num`: a fixed size outside 0 to `max_size`, a fill share below 1 or above 100, a column or row number or a span outside 1 to 256 is `E_OUT_OF_RANGE` (and a number that is not finite `E_NOT_FINITE`). What is **not** refused at write, because it depends on another node or can change later: a `cell` on a child of a frame that is not a grid, a cell past the last column, two children in the same cell. The core copes with each (5.1) and the findings report them (5.6). `docs/error-codes.md` gets the one code.
+Checks in `crates/core/meldframe-core/src/check/validate.rs` (the file has room: 280 lines of 500). They follow the existing pattern: numbers through `num` (`E_NOT_FINITE`, `E_OUT_OF_RANGE`), list length through `TooMany` (`E_TOO_MANY_ENTRIES`, the code the shadows and gradient stops use), and **one new code**, `E_INVALID_GRID` with a short reason (as `E_INVALID_GRADIENT`), for the structural errors only: a fixed track with no size, a size on a hug track, a `cell` with only one of `col` and `row`. Every range goes through `num`: a fixed size outside 0 to `max_size`, a fill share below 1 or above 100, a column or row number or a span outside 1 to 256 is `E_OUT_OF_RANGE` (and a number that is not finite `E_NOT_FINITE`). What is **not** refused at write, because it depends on another node or can change later: a `cell` on a child of a frame that is not a grid, a cell past the last column, two children in the same cell. The core copes with each (5.1) and the findings report them (5.6). `docs/error-codes.md` gets the one code.
 
 ### 4.4 The Command and the op
 

@@ -10,8 +10,8 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod common;
 
 use common::{add, appearance, bg, bind_fill, cmd};
-use meldframe_check::{Limits, check_command_with};
 use meldframe_core::apply_doc;
+use meldframe_core::check::{Limits, check_command_with};
 use meldframe_protocol::{Command, Doc, Variables};
 use meldframe_variables::{ModeChoice, check_variable_command};
 use meldframe_variables::{apply, footprint, invert, is_variable_command, resolve, touched};
@@ -107,7 +107,7 @@ fn a_node_only_caller_refuses_them_like_any_variable_command() {
         rename_variable("bg", "color/surface"),
     ] {
         assert_eq!(
-            meldframe_check::check_command(&doc.nodes, &c, &Limits::default())
+            meldframe_core::check::check_command(&doc.nodes, &c, &Limits::default())
                 .unwrap_err()
                 .code(),
             "E_NO_VARIABLES"

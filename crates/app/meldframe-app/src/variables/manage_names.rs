@@ -7,7 +7,7 @@ use super::variables_panel::use_counts;
 use meldframe_app_model::{
     MODE_NAME_MAX, ManageTarget, NameCheck, NameError, NameWarning, Removal, VariableEntity,
 };
-use meldframe_check::Limits;
+use meldframe_core::check::Limits;
 use meldframe_protocol::{Node, Variables};
 use meldframe_text::{MAX_LABEL, Profile, label, sanitize};
 use meldframe_variables::is_name_path;

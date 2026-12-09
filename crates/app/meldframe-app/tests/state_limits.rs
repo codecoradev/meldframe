@@ -9,7 +9,7 @@ use wasm_bindgen_test::wasm_bindgen_test as test;
 mod common;
 use common::*;
 use meldframe_app::{AppState, FramePreset, MODE_NAME_MAX, ManageLimits, SCALES};
-use meldframe_check::Limits;
+use meldframe_core::check::Limits;
 use serde_json::json;
 
 #[test]

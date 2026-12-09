@@ -16,7 +16,7 @@ use crate::layout::draw::{DrawPreview, container_for, drawn_box};
 use crate::layout::handle::{ResizePreview, resize_plan};
 use crate::state::Connection;
 use meldframe_app_model::{CreateKind, GestureOp, Handle, Modifiers, Point};
-use meldframe_check::ApplyError;
+use meldframe_core::check::ApplyError;
 use meldframe_history::sync::SubmitError;
 use meldframe_layout::{Rect, is_layout_frame};
 use meldframe_protocol::{Command, Node};

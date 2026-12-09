@@ -95,7 +95,7 @@ tower = { version = "0.5", default-features = false, features = ["util"] }
 tokio = { version = "1", features = ["rt-multi-thread", "net", "signal"] }
 
 # What the tests in `tests/` use beyond the dependencies above: the `json` and `ws` features of axum, the `io-util`,
-# `macros` and `time` of tokio, `tower` (`oneshot`), `http-body-util`, `meldframe-check` and the WebSocket client of the
+# `macros` and `time` of tokio, `tower` (`oneshot`), `http-body-util`, `meldframe-core` and the WebSocket client of the
 # live and HTTP tests, `sqlx` (the Postgres tests check the schema directly), the shared store contract, and what the MCP
 # tests use: the `rmcp` client over HTTP, `reqwest`, the activity rules and the render coverage table, and what the
 # capture tests use: the headless editor of `meldframe-app` and `base64` (the PNG of the fake editor).
@@ -109,7 +109,7 @@ tower = { version = "0.5", features = ["util"] }
 tokio-tungstenite = "0.26"
 futures-util = "0.3"
 http-body-util = "0.1"
-meldframe-check = { path = "../../crates/core/meldframe-check" }
+meldframe-core = { path = "../../crates/core/meldframe-core" }
 meldframe-store-contract = { path = "../../crates/core/meldframe-store-contract" }
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres"] }
 meldframe-activity = { path = "../../crates/core/meldframe-activity" }

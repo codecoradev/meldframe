@@ -5,7 +5,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_check::{ApplyError, Limits, check_node, check_patch, check_pos};
+use meldframe_core::check::{ApplyError, Limits, check_node, check_patch, check_pos};
 use meldframe_protocol::{Node, NodePatch};
 
 fn node(json: serde_json::Value) -> Node {

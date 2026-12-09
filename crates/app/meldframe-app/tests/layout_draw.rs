@@ -264,7 +264,7 @@ fn a_draw_raises_one_document_change_and_a_refused_one_none() {
 
 #[test]
 fn a_preview_is_none_where_the_release_is_refused() {
-    // The file holds coordinates up to 1,000,000 (`meldframe_check::Limits`): a box that goes past them is refused.
+    // The file holds coordinates up to 1,000,000 (`meldframe_core::check::Limits`): a box that goes past them is refused.
     for on in [false, true] {
         let mut a = app(on);
         for (from, to) in [
