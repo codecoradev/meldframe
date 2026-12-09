@@ -1,5 +1,6 @@
-//! The set of client kinds a server accepts (U12). [`ClientKind`] is in `meldframe-principal`, because a principal
-//! carries it.
+//! The set of client kinds a server accepts (U12).
+//!
+//! [`ClientKind`] is in `meldframe-principal`, because a principal carries it.
 //!
 //! The kind is a property of the credential the server holds (a development token today, an OAuth client
 //! registration or a cookie later). It is never read from a header, a query, a body or a user agent.
