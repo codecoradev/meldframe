@@ -11,6 +11,10 @@
 # MELDFRAME_STANDARD_EDITOR_URL (environment) is where the refusal pages of E8.4.3 send a person to the standard web editor, a
 #   relative or absolute URL (letters, digits and . _ ~ : / % + @ # = ? - only). Unset, the pages have no such link: no deployment
 #   path of the Rune build is decided, and a guessed relative link looped back to the Rune page on the development server.
+# MELDFRAME_WEB_LIVE_DEFAULT=1 (environment) makes the live file, behind the sign-in gate, what `/` opens, in the copy of boot.js only
+#   (scripts/live-default.py turns `live === '1'` into `live !== '0'` and stops the build when that line is not found once); `?live=0`
+#   then opens the scene file. Unset, `/` is the scene file and `?live=1` the live one, which is what the smoke and the CSP check ask.
+#   The image of the server (Dockerfile) sets it, because there `/` is the editor of a deployment, not a demonstration.
 # Needs, besides the toolchain of frontends/rune (rust-toolchain.toml, with the wasm32 target) and python3 (3.11 or newer):
 # the wasm-bindgen CLI at the version of frontends/rune/Cargo.lock. It is looked for in ~/.cargo-rune/bin first, where
 #   cargo install wasm-bindgen-cli --version <that version> --locked --root ~/.cargo-rune
@@ -27,7 +31,7 @@ while (($#)); do
         --out) out=${2:?--out needs a directory}; shift 2 ;;
         --scene) scene=${2:?--scene needs a file}; shift 2 ;;
         --dev) mode=(--dev); shift ;;
-        -h | --help) sed -n '2,17p' "$0"; exit 0 ;;
+        -h | --help) sed -n '2,21p' "$0"; exit 0 ;;
         *) echo "build.sh: unknown option $1" >&2; exit 2 ;;
     esac
 done
@@ -74,5 +78,10 @@ for name in ("unsupported-firefox.html", "unsupported-mobile.html"):
     text = block.sub((lambda m: m.group(1).replace("@STANDARD_EDITOR_URL@", url)) if url else "", text)
     open(path, "w", encoding="utf-8").write(text)
 PY
+case "${MELDFRAME_WEB_LIVE_DEFAULT-}" in
+    "" | 0) ;;
+    1) python3 "$here/scripts/live-default.py" "$out/boot.js" || { echo "build.sh: MELDFRAME_WEB_LIVE_DEFAULT=1 could not be applied to boot.js" >&2; exit 1; } ;;
+    *) echo "build.sh: MELDFRAME_WEB_LIVE_DEFAULT is 1 or unset" >&2; exit 2 ;;
+esac
 cp "$scene" "$out/scene.json"
 echo "build.sh: $out ($(ls "$out" | tr '\n' ' '))"

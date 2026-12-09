@@ -81,6 +81,9 @@ COPY apps apps
 COPY crates crates
 COPY GLOSSARY.md GLOSSARY.md
 COPY frontends/rune frontends/rune
+# `/` of a deployment is the sign-in gate and the editor, not the standalone scene file (build.sh rewrites the live check of
+# the copy of boot.js, and stops when that line has changed); `?live=0` opens the scene.
+ENV MELDFRAME_WEB_LIVE_DEFAULT=1
 RUN --mount=type=cache,id=meldframe-cargo-registry,target=/usr/local/cargo/registry \
     --mount=type=cache,id=meldframe-cargo-git,target=/usr/local/cargo/git \
     --mount=type=cache,id=meldframe-web-target,target=/src/frontends/rune/target \
