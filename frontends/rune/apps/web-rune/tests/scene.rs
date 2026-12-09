@@ -113,7 +113,11 @@ fn the_page_asks_for_the_bar_only_by_its_query() {
     // The gate passes the actor /v1/session answered: the call goes through open_live_actor.
     assert!(page.contains("open_live_actor(bar,who.actor);"));
     // ...and the name is bound by the import, which the call alone does not prove.
-    assert!(page.contains("const{default:init,open,open_live,open_live_actor}=awaitimport('./app.js');"));
+    assert!(
+        page.contains(
+            "const{default:init,open,open_live,open_live_actor}=awaitimport('./app.js');"
+        )
+    );
     // Only a 401 is the gate; a 404 (no sign-in routes) opens the file as before.
     assert!(page.contains("session.status===401"));
     assert!(page.contains("session.status===404"));
