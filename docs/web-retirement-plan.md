@@ -81,8 +81,22 @@ The counts are those of the tree on 29 Nov 2026 (`.svelte` and `.tsx` files, tes
 
 Before step 1 a tag marks the last release that has the web client. Each step is a series of small pull requests that leave the previous state in git history, so a step is reverted by reverting its series, and the whole removal by checking out the tag. The pull request of each step writes the tag and the revert order in its description (E8.6.2).
 
+## Audit of 9 Dec 2026
+
+Decision 58 stopped the development of the Svelte and React clients; it did not remove them, and nothing in the tree has removed them since. The preconditions of this plan are not met, so no step starts:
+
+- The desktop parity gate (E8.3.12) and the web parity gate (E8.4.6) are not green in `docs/epics.md`, and WebKit and Firefox have not run the Rune web build.
+- The owner has not said yes to any step.
+- The legacy client still holds capabilities the Rune front end lacks: the sign-in gate and the Connected agents and Approvals screens (`packages/web-access`, ADR-0022 slice 19b; the Rune build is made with the `access` feature off, see the `access` entry of `AGENTS.md`), and the editor served by `meldframe-server` itself from `MELDFRAME_WEB_DIR` (the Rune web build has its own development proxy and no served path).
+- The wasm bridge (`meldframe-wasm`) has no consumer but the legacy page, and about a dozen legacy tests read Rust files by path, so a Rust crate cannot be renamed or merged before the step that removes them without editing those tests (the round 2 plan of `docs/crate-merge-plan.md` lists them).
+
+What the legacy client is on 9 Dec 2026, from `npm run frozen`: about 8,800 lines in 109 React files, about 4,450 lines in 60 Svelte files and 21 workspace packages (views, hosts, models, tools). None of it grows.
+
+What can be decided now and what cannot: step 1 (the React islands, never the default page) could go before the parity gates, because the Svelte page stays the default and nothing is lost for a person; that is the owner's call and the plan does not assume it. Steps 2 and 3 wait for both gates, and a Rune screen for access (the first item above) is the one piece of product work they need.
+
 ## Open for the owner
 
 - Whether to keep the Svelte default page until the Rune web build reaches parity (E8.4.6), or to switch the default earlier and remove step 2 sooner. The plan assumes the first.
 - Whether the bridge crate and its scripts stay for the Rune web build (step 3).
 - The date of the tag, and who runs the removal series.
+- Whether step 1 may go before the parity gates (see the audit of 9 Dec 2026).
