@@ -6,8 +6,8 @@
 //! checks nothing of its own. An answer that is not what the server sends (a proxy's page, a body of the wrong shape or
 //! out of bound) is the failure of its request, with the code `unavailable`.
 
-use meldframe_app_access_model::ops::AccessAnswer;
-use meldframe_app_export_model::raster::Secret;
+use crate::ops::AccessAnswer;
+use crate::raster::Secret;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 

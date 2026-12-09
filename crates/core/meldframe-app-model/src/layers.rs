@@ -1,6 +1,6 @@
 //! The Layers panel as plain data: the rows a front end draws, with the name already made safe to show (rule U9).
 
-use crate::panels::ActorView;
+use crate::ActorView;
 use meldframe_protocol::NodeKind;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;

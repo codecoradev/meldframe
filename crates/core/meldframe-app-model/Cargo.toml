@@ -11,9 +11,6 @@ kind = "core"
 
 [dependencies]
 meldframe-activity = { path = "../meldframe-activity" }
-meldframe-app-access-model = { path = "../meldframe-app-access-model" }
-meldframe-app-export-model = { path = "../meldframe-app-export-model" }
-meldframe-app-panels-model = { path = "../meldframe-app-panels-model" }
 meldframe-camera = { path = "../meldframe-camera" }
 meldframe-check = { path = "../meldframe-check" }
 meldframe-protocol = { path = "../meldframe-protocol" }

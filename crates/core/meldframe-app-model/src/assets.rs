@@ -5,8 +5,8 @@
 //! are the plain functions here, so a front end and a test see the same ones. The answer of the server comes from the
 //! network, so the app checks it too (`AssetPage::is_valid`): a front end may check it as well, and none has to.
 
+use crate::MAX_SAFE_INT;
 use crate::action::Action;
-use crate::panels::MAX_SAFE_INT;
 use meldframe_protocol::is_asset_id;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;

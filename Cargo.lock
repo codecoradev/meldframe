@@ -1154,22 +1154,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "meldframe-app-access-model"
-version = "0.0.0"
-dependencies = [
- "serde",
- "ts-rs",
-]
-
-[[package]]
-name = "meldframe-app-export-model"
-version = "0.0.0"
-dependencies = [
- "serde",
- "ts-rs",
-]
-
-[[package]]
 name = "meldframe-app-harness"
 version = "0.0.0"
 dependencies = [
@@ -1186,29 +1170,12 @@ name = "meldframe-app-model"
 version = "0.0.0"
 dependencies = [
  "meldframe-activity",
- "meldframe-app-access-model",
- "meldframe-app-export-model",
- "meldframe-app-panels-model",
  "meldframe-camera",
  "meldframe-check",
  "meldframe-protocol",
  "meldframe-revert",
  "serde",
  "serde_json",
- "ts-rs",
-]
-
-[[package]]
-name = "meldframe-app-panels-model"
-version = "0.0.0"
-dependencies = [
- "meldframe-activity",
- "meldframe-app-access-model",
- "meldframe-app-export-model",
- "meldframe-check",
- "meldframe-protocol",
- "meldframe-revert",
- "serde",
  "ts-rs",
 ]
 
@@ -1725,7 +1692,7 @@ dependencies = [
  "http-body-util",
  "meldframe-activity",
  "meldframe-app",
- "meldframe-app-export-model",
+ "meldframe-app-model",
  "meldframe-approvals",
  "meldframe-auth",
  "meldframe-batch",

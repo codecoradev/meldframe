@@ -7,37 +7,52 @@
 //! and the one real rule set, the transitions of the image picker's list (`AssetsState`: which answer is taken, what a
 //! page has to look like, the cap on the list). The rules of the other screens are in `meldframe-app`.
 
+pub mod access;
 pub mod action;
 mod action_new;
-pub mod assets;
+pub mod activity;
+pub mod actor;
 pub use meldframe_camera as camera;
+pub mod assets;
+pub mod checkpoint;
 mod classify;
+pub mod confirm;
 pub mod effect;
 pub mod event;
+pub mod export;
+pub mod frame;
 pub mod gesture;
 pub mod key;
 pub mod layers;
 pub mod layout;
 pub mod limits;
+pub mod manage;
+pub mod ops;
 pub mod overlay;
 pub mod pointer;
 pub mod preset;
 pub mod property;
+pub mod raster;
 pub mod state;
 pub mod text_edit;
 pub mod text_field;
+pub mod variables;
+pub mod variables_io;
+pub mod vocab;
+pub mod wire;
 
-pub use meldframe_app_export_model::{export, raster};
-pub use meldframe_app_panels_model as panels;
-pub use meldframe_app_panels_model::{
-    access::*, activity::*, actor::*, checkpoint::*, confirm::*, frame::Frame, manage::*,
-    variables::*, variables_io::*, wire::*,
-};
-// The module paths the Rune shells name (`meldframe_app_model::wire::Wire` and friends) keep working: the
-// modules themselves are re-exported, so a path through the old spelling finds the same items.
-pub use meldframe_app_panels_model::{
-    access, activity, actor, checkpoint, confirm, frame, manage, variables, variables_io, wire,
-};
+pub use access::*;
+pub use activity::*;
+pub use actor::*;
+pub use checkpoint::*;
+pub use confirm::*;
+pub use frame::Frame;
+pub use manage::*;
+pub use ops::*;
+pub use variables::*;
+pub use variables_io::*;
+pub use vocab::*;
+pub use wire::*;
 
 pub use action::{Action, CreateKind, FramePreset, Property};
 pub use assets::{ASSET_LIST_MAX, ASSET_PAGE, ASSET_PAGE_MAX, AssetInfo, AssetPage, AssetsState};
@@ -49,7 +64,6 @@ pub use key::{KeyFocus, KeyInput, Modifiers};
 pub use layers::LayerRow;
 pub use layout::{Axis, Direction, LayoutNote, Side, Sides};
 pub use limits::AppLimits;
-pub use meldframe_app_access_model::{ops::*, vocab::*};
 pub use meldframe_camera::{Camera, CameraOp, Viewport, Wheel, WheelUnit, ZoomCommand};
 pub use overlay::{Overlay, OverlayOp};
 pub use pointer::{

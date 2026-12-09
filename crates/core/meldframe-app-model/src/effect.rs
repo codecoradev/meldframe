@@ -2,10 +2,10 @@
 //!
 //! The shell carries it out and reports the result as an action.
 
-use crate::panels::CheckpointKind;
-use crate::panels::ReviewState;
+use crate::CheckpointKind;
+use crate::ReviewState;
+use crate::ops::AccessRequest;
 use crate::raster::{RasterRect, RasterSink};
-use meldframe_app_access_model::ops::AccessRequest;
 use meldframe_protocol::Command;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;

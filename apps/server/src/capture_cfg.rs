@@ -3,7 +3,7 @@
 //! constants (`meldframe-app-export-model`), read here and not written again, so an export and a capture of one node agree.
 #![cfg(feature = "capture")]
 
-use meldframe_app_export_model::raster::{CAPTURE_MAX_BYTES, EXPORT_MAX_PIXELS};
+use meldframe_app_model::raster::{CAPTURE_MAX_BYTES, EXPORT_MAX_PIXELS};
 
 pub(crate) const CAPTURE: capture::Config = capture::Config {
     max_bytes: CAPTURE_MAX_BYTES as usize,

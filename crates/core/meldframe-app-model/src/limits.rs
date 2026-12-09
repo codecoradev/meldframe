@@ -5,7 +5,7 @@
 //! rule that uses it; a front end reads this block and keeps no number of its own. The limits of the Variables manage
 //! view are in `AppState.manage.limits` (`ManageLimits`).
 
-use crate::panels::IMPORT_MAX_VARIABLES;
+use crate::IMPORT_MAX_VARIABLES;
 use crate::preset::{FramePreset, PresetRow};
 use crate::raster::{EXPORT_MAX_PIXELS, SCALES};
 use serde::{Deserialize, Serialize};

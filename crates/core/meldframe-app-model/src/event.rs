@@ -1,8 +1,8 @@
 //! Changes of [`AppState`](crate::AppState), one per change, for a front end that redraws only what moved.
 
+use crate::RightTab;
+use crate::VariableEntity;
 use crate::overlay::Overlay;
-use crate::panels::RightTab;
-use crate::panels::VariableEntity;
 use crate::state::{Connection, Panel, Tool};
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
