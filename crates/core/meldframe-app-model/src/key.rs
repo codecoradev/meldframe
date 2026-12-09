@@ -1,4 +1,6 @@
-//! A key press as an input of the app layer (audit finding T7a, issue 324, decision 43 clause Q1). A front end reports the key
+//! A key press as an input of the app layer (audit finding T7a, issue 324, decision 43 clause Q1).
+//!
+//! A front end reports the key
 //! the way the platform gives it (the character or the name of the key, the physical code and the modifiers) and says where
 //! the focus is; the app layer decides what the key means (`meldframe-app`, `keys`), so a second front end does not
 //! write the keyboard again. The text of a key is never shown and never stored: it is only matched against a table.

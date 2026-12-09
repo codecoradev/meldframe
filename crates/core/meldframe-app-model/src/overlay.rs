@@ -1,4 +1,6 @@
-//! The two overlays of the layout (audit finding T11, issue 324): the shortcut sheet and the command palette. Whether one
+//! The two overlays of the layout (audit finding T11, issue 324): the shortcut sheet and the command palette.
+//!
+//! Whether one
 //! is open is state of the app layer, so that a second front end (a headless one among them) opens and closes them with
 //! the same rules: one is open at a time, and the palette stays shut while a dialog is open. Menus, tooltips and popovers are
 //! not here: their open state is focus and DOM behaviour, and stays with the component library.

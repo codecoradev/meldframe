@@ -1,4 +1,6 @@
-//! The Variables panel as plain data (E3.4): the rows a front end draws and the inputs it sends. The rules that
+//! The Variables panel as plain data (E3.4): the rows a front end draws and the inputs it sends.
+//!
+//! The rules that
 //! fill and act on them are in `meldframe-app`.
 
 use meldframe_protocol::{Mode, VarType};

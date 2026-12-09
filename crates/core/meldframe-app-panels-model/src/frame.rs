@@ -2,6 +2,7 @@
 
 use crate::activity::BatchHeader;
 use crate::checkpoint::CheckpointRow;
+use meldframe_activity::{Feed, Fetch};
 use meldframe_protocol::Command;
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
@@ -95,4 +96,22 @@ pub enum Frame {
     /// A checkpoint row was made (`ServerMsg::Checkpoint`, ephemeral: a hint, the list route is the truth). A row more
     /// than one `n` above the highest held makes the app fetch the list.
     Checkpoint { checkpoint: CheckpointRow },
+}
+
+impl Frame {
+    /// Hand what this frame tells the feed over (a batch header or a touch hint): a plain mapping; the order the feed
+    /// takes things in is its own (`Feed::header`). The fetch that heal rule (a) asks for, if any.
+    pub fn observe(self, feed: &mut Feed, now_ms: u64) -> Option<Fetch> {
+        match self {
+            Frame::Batch {
+                header,
+                unreviewed_count,
+            } => feed.header(now_ms, header, unreviewed_count),
+            Frame::Touch { actor, ids, .. } => {
+                feed.touch(now_ms, &actor, &ids);
+                None
+            }
+            _ => None,
+        }
+    }
 }

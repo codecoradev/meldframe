@@ -1,4 +1,6 @@
-//! Work only the platform can do. The shell carries it out and reports the result as an action.
+//! Work only the platform can do.
+//!
+//! The shell carries it out and reports the result as an action.
 
 use crate::panels::CheckpointKind;
 use crate::panels::ReviewState;

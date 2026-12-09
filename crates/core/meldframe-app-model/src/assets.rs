@@ -1,4 +1,5 @@
 //! The images a workspace holds, as the image picker of the Fill section lists them (E2.5, ADR-0015 follow-up).
+//!
 //! An asset has no name yet: it is told by its id (the content hash), the size in bytes and the type, in the order
 //! of the ids (the server keeps no upload time). The state is the page or pages the app has read; the transitions
 //! are the plain functions here, so a front end and a test see the same ones. The answer of the server comes from the

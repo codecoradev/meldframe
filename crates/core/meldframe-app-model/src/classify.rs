@@ -1,5 +1,7 @@
 //! The classification of an action: which rules handle it, and not the document (`meldframe-app`: `activity.rs` and
-//! `checkpoints.rs`). Plain matches, no rule.
+//! `checkpoints.rs`).
+//!
+//! Plain matches, no rule.
 
 use crate::action::Action;
 

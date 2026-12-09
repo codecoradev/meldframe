@@ -1,4 +1,6 @@
-//! Inputs to the app layer. They are UI-neutral: no toolkit events (standard rule U6).
+//! Inputs to the app layer.
+//!
+//! They are UI-neutral: no toolkit events (standard rule U6).
 
 use crate::{
     ActivityOp, AssetPage, BatchHeader, BatchPage, BatchRef, BindField, CheckpointRequest,

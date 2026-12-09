@@ -1,5 +1,7 @@
 //! The rows and the state of the access screens: the grants of the Connected agents screen and the approvals that wait for
-//! the person (ADR-0022, slice 18). The vocabulary is `meldframe-app-access-model`; the rules are `meldframe-app-access`.
+//! the person (ADR-0022, slice 18).
+//!
+//! The vocabulary is `meldframe-app-access-model`; the rules are `meldframe-app-access`.
 
 use crate::actor::ActorView;
 use meldframe_app_access_model::vocab::{

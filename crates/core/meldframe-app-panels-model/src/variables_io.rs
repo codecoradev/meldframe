@@ -1,5 +1,7 @@
 //! The Export variables and Import variables dialogs as plain data (D8): the text of the export while its dialog is
-//! open, and the result of the last import. The rules that fill them are in `meldframe-app`, the export in the `export`
+//! open, and the result of the last import.
+//!
+//! The rules that fill them are in `meldframe-app`, the export in the `export`
 //! feature and the import in the `variables-import` feature; a front end draws them and sends the actions.
 
 use crate::variables::VariableEntity;
