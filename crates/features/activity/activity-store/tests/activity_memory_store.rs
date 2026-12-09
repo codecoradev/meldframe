@@ -106,7 +106,7 @@ fn the_file_and_workspace_caps_hold_at_their_real_sizes() {
 
 #[test]
 fn error_codes_doc_lists_exactly_the_codes() {
-    let doc = include_str!("../../../../docs/error-codes.md");
+    let doc = include_str!("../../../../../docs/error-codes.md");
     let section = doc.split("\n## Activity codes\n").nth(1).expect("section");
     let section = section.split("\n## ").next().unwrap();
     let mut listed: Vec<&str> = section
