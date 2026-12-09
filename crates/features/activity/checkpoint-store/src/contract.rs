@@ -5,7 +5,7 @@
 //! and the in-memory store, which has no files, accepts any file name. The cases run on files that exist in both.
 
 use crate::{CheckpointError, CheckpointStore, MAX_KEY};
-use meldframe_checkpoints::{
+use meldframe_activity::checkpoints::{
     Checkpoint, Kind, Label, MAX_BEFORE, MAX_MANUAL, MAX_MANUAL_PER_ACTOR, MAX_RUN_START,
     MAX_RUN_START_PER_ACTOR, NewCheckpoint,
 };

@@ -231,7 +231,6 @@ name = "checkpoint-store"
 version = "0.0.0"
 dependencies = [
  "meldframe-activity",
- "meldframe-checkpoints",
 ]
 
 [[package]]
@@ -1122,7 +1121,6 @@ dependencies = [
  "meldframe-app-model",
  "meldframe-camera",
  "meldframe-check",
- "meldframe-checkpoints",
  "meldframe-core",
  "meldframe-history",
  "meldframe-host",
@@ -1230,18 +1228,8 @@ version = "0.0.0"
 dependencies = [
  "checkpoint-store",
  "meldframe-activity",
- "meldframe-checkpoints",
  "meldframe-revert",
  "wasm-bindgen-test",
-]
-
-[[package]]
-name = "meldframe-checkpoints"
-version = "0.0.0"
-dependencies = [
- "meldframe-activity",
- "meldframe-revert",
- "meldframe-text",
 ]
 
 [[package]]
@@ -1358,7 +1346,6 @@ dependencies = [
  "meldframe-activity",
  "meldframe-auth",
  "meldframe-check",
- "meldframe-checkpoints",
  "meldframe-core",
  "meldframe-host",
  "meldframe-layout",
@@ -1649,7 +1636,6 @@ dependencies = [
  "meldframe-app-model",
  "meldframe-auth",
  "meldframe-check",
- "meldframe-checkpoints",
  "meldframe-fake-idp",
  "meldframe-history",
  "meldframe-host",
@@ -1697,7 +1683,6 @@ dependencies = [
  "checkpoint-store",
  "design-review",
  "meldframe-activity",
- "meldframe-checkpoints",
  "meldframe-host",
  "meldframe-module",
  "meldframe-protocol",

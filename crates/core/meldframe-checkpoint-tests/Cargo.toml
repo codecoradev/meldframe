@@ -12,7 +12,6 @@ kind = "tool"
 [dev-dependencies]
 checkpoint-store = { path = "../../features/activity/checkpoint-store", features = ["contract"] }
 meldframe-activity = { path = "../meldframe-activity" }
-meldframe-checkpoints = { path = "../meldframe-checkpoints" }
 meldframe-revert = { path = "../meldframe-revert" }
 
 # See meldframe-order/Cargo.toml: the tests run under WASM through wasm-bindgen-test.

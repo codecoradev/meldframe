@@ -2,7 +2,7 @@
 //! failed request was.
 //!
 //! The rules (the label, the roll, the order, what makes a row valid) are in
-//! `meldframe-checkpoints` and `meldframe-app` (`review::checkpoints`); this file only holds data.
+//! `meldframe_activity::checkpoints` and `meldframe-app` (`review::checkpoints`); this file only holds data.
 
 use crate::actor::ActorView;
 use serde::{Deserialize, Serialize};

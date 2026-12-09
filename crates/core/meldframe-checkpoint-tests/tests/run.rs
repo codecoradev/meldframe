@@ -5,7 +5,7 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_checkpoints::{RunWatch, is_agent, seq_before_first};
+use meldframe_activity::checkpoints::{RunWatch, is_agent, seq_before_first};
 use meldframe_revert::{RUN_GAP_MS, starts_run};
 
 const GAP: u64 = 300_000;
@@ -141,7 +141,10 @@ fn the_map_is_capped_and_the_oldest_entry_goes() {
 
 #[test]
 fn the_default_cap_is_ten_thousand_entries() {
-    assert_eq!(meldframe_checkpoints::MAX_DETECTOR_ENTRIES, 10_000);
+    assert_eq!(
+        meldframe_activity::checkpoints::MAX_DETECTOR_ENTRIES,
+        10_000
+    );
     let mut w = RunWatch::new();
     for i in 0..10_050u64 {
         w.starts("ws", &format!("f{i}"), "agent:a", T0 + i);

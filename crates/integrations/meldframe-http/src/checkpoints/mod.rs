@@ -5,7 +5,7 @@
 //! write passes (REST, the submit socket and MCP end in `Shared::submit_ops`), so an agent's run start takes a row with
 //! no editor open.
 //!
-//! The detector is [`RunWatch`] of `meldframe-checkpoints`: only an actor with the `agent:` prefix starts a run, the
+//! The detector is [`RunWatch`] of `meldframe_activity::checkpoints`: only an actor with the `agent:` prefix starts a run, the
 //! first write after a gap of more than 5 minutes (or the first seen, also after a restart) takes a `runStart` row at the
 //! `seq` just before the first op the call wrote. A call that failed after it wrote a prefix is found by key through
 //! `Reader::written`, the unlogged read the batch sink uses too. The common path costs a prefix test; only a due run

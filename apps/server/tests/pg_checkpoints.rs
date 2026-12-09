@@ -5,7 +5,7 @@
 mod common;
 
 use checkpoint_store::{CheckpointError, CheckpointStore, Made, contract};
-use meldframe_checkpoints::{
+use meldframe_activity::checkpoints::{
     Checkpoint, Kind, Label, MAX_MANUAL_PER_ACTOR, MAX_RUN_START, MAX_RUN_START_PER_ACTOR,
     NewCheckpoint,
 };

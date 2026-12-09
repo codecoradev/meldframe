@@ -6,7 +6,7 @@ use crate::Shared;
 use crate::adapter::now_ms;
 use crate::mcp::Reader;
 use checkpoint_store::CheckpointStore;
-use meldframe_checkpoints::{
+use meldframe_activity::checkpoints::{
     NewCheckpoint, RunCall, RunSink, RunWatch, is_agent, seq_before_first,
 };
 use meldframe_host::Principal;
@@ -90,7 +90,7 @@ impl Checkpoints {
         &self,
         who: &Principal,
         file: &str,
-        row: &meldframe_checkpoints::Checkpoint,
+        row: &meldframe_activity::checkpoints::Checkpoint,
     ) {
         if let Some(live) = &self.live {
             live(who, file, wire::frame(file, row));

@@ -1,7 +1,7 @@
 //! The label of a manual checkpoint and the actor strings a row carries.
 
-use crate::MAX_LABEL_CHARS;
-use meldframe_activity::{MAX_ACTOR, MAX_COMBINING_RUN, is_combining_mark, is_hidden_text};
+use super::MAX_LABEL_CHARS;
+use crate::{MAX_ACTOR, MAX_COMBINING_RUN, is_combining_mark, is_hidden_text};
 use meldframe_text::TextError;
 
 /// A label: the person's plain text on a `manual` checkpoint. Trimmed, never empty, at most [`MAX_LABEL_CHARS`]

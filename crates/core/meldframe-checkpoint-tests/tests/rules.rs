@@ -4,13 +4,13 @@
 #[cfg(target_arch = "wasm32")]
 use wasm_bindgen_test::wasm_bindgen_test as test;
 
-use meldframe_activity::is_hidden_text;
-use meldframe_checkpoints::{
+use meldframe_activity::checkpoints::{
     Kind, Label, MAX_BEFORE, MAX_LABEL_CHARS, MAX_MANUAL, MAX_PER_FILE, MAX_RUN_START,
     NewCheckpoint, Share, check_actor,
 };
+use meldframe_activity::is_hidden_text;
 
-fn label(text: &str) -> Result<Option<Label>, meldframe_checkpoints::LabelError> {
+fn label(text: &str) -> Result<Option<Label>, meldframe_activity::checkpoints::LabelError> {
     Label::parse(text)
 }
 

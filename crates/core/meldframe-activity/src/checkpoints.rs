@@ -4,8 +4,8 @@
 //!
 //! A checkpoint is a row beside a file's log, never a copy of the file and never an op: `seq` is a number in the log
 //! (ADR-0016). The store that keeps the rows is `checkpoint-store`; this crate is what the server, the store and the
-//! app layer all agree on, so the rules live once (ADR-0008). It depends on `meldframe-activity` (the hidden-text
-//! rule, the actor limit) and `meldframe-revert` (the run rule) only.
+//! app layer all agree on, so the rules live once (ADR-0008). They are in this crate for the hidden-text rule and the
+//! actor limit of [`super`], and for the run rule of `meldframe-revert`.
 //!
 //! The label is the person's text: [`Label::parse`] refuses what it cannot show and never cuts. The bounds are shares
 //! of a file ([`Share`]): a `manual` row is refused at its share and never rolled out; the automatic kinds roll

@@ -3,7 +3,7 @@
 
 mod checkpoint_world;
 use checkpoint_world::*;
-use meldframe_checkpoints::Kind;
+use meldframe_activity::checkpoints::Kind;
 use meldframe_host::Principal;
 use meldframe_http::live::LiveSource;
 use meldframe_protocol::ServerMsg;

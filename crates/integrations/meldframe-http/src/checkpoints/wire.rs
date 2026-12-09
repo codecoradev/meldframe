@@ -1,6 +1,6 @@
 //! A checkpoint as the wire shows it: the `checkpoint` frame of a live stream and a row of the list route (ADR-0023).
 
-use meldframe_checkpoints::Checkpoint;
+use meldframe_activity::checkpoints::Checkpoint;
 use meldframe_protocol::ServerMsg;
 use serde_json::{Value, json};
 

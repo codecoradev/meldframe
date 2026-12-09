@@ -19,7 +19,6 @@ export = { path = "../../features/export/export" }
 meldframe-activity = { path = "../../core/meldframe-activity" }
 meldframe-app-access = { path = "../../core/meldframe-app-access", default-features = false }
 meldframe-check = { path = "../../core/meldframe-check" }
-meldframe-checkpoints = { path = "../../core/meldframe-checkpoints" }
 meldframe-layout = { path = "../../core/meldframe-layout" }
 meldframe-order = { path = "../../core/meldframe-order" }
 meldframe-protocol = { path = "../../core/meldframe-protocol" }

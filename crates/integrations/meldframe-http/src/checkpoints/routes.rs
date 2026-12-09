@@ -27,7 +27,7 @@ use axum::extract::{Path, Request, State};
 use axum::routing::get;
 use axum::{Json, Router, body::Body, http::StatusCode, response::IntoResponse};
 use checkpoint_store::CheckpointError;
-use meldframe_checkpoints::{Kind, Label, NewCheckpoint};
+use meldframe_activity::checkpoints::{Kind, Label, NewCheckpoint};
 use meldframe_host::Principal;
 use serde::Deserialize;
 use serde_json::{Value, json};

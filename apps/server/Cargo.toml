@@ -119,7 +119,6 @@ meldframe-render = { path = "../../crates/core/meldframe-render" }
 meldframe-app = { path = "../../crates/app/meldframe-app" }
 base64 = "0.22"
 checkpoint-store = { path = "../../crates/features/activity/checkpoint-store", features = ["contract"] }
-meldframe-checkpoints = { path = "../../crates/core/meldframe-checkpoints" }
 meldframe-revert = { path = "../../crates/core/meldframe-revert" }
 meldframe-principal = { path = "../../crates/core/meldframe-principal", features = ["test-support"] }
 meldframe-history = { path = "../../crates/core/meldframe-history" }
