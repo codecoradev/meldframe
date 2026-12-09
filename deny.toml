@@ -40,6 +40,24 @@ ignore = [
 multiple-versions = "warn"
 wildcards = "deny"
 allow-wildcard-paths = true
+# The MCP surface is `rmcp` and nothing else (decision 14): a second MCP SDK would be a second protocol implementation to
+# review, in the server or in a test client. Adding another name here is cheap; removing `rmcp` from the product is a decision.
+deny = [
+    { name = "rust-mcp-sdk", reason = "MCP is rmcp only (decision 14)" },
+    { name = "rust-mcp-schema", reason = "MCP is rmcp only (decision 14)" },
+    { name = "rust-mcp-transport", reason = "MCP is rmcp only (decision 14)" },
+    { name = "mcp-sdk", reason = "MCP is rmcp only (decision 14)" },
+    { name = "mcp-core", reason = "MCP is rmcp only (decision 14)" },
+    { name = "mcp-server", reason = "MCP is rmcp only (decision 14)" },
+    { name = "mcp-client", reason = "MCP is rmcp only (decision 14)" },
+    { name = "mcp-types", reason = "MCP is rmcp only (decision 14)" },
+    { name = "mcp_rust_sdk", reason = "MCP is rmcp only (decision 14)" },
+    { name = "mcpr", reason = "MCP is rmcp only (decision 14)" },
+    { name = "mcp-protocol-sdk", reason = "MCP is rmcp only (decision 14)" },
+    { name = "pmcp", reason = "MCP is rmcp only (decision 14)" },
+    { name = "turbomcp", reason = "MCP is rmcp only (decision 14)" },
+    { name = "agenterra-rmcp", reason = "MCP is rmcp only (decision 14)" },
+]
 
 [sources]
 unknown-registry = "deny"
