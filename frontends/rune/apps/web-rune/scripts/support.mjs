@@ -102,7 +102,7 @@ await scenario('iPhone (iPhone 13 descriptor, in Chromium)', device('iPhone 13')
 // The user agent says a desktop Linux Chrome, as when a phone asks for the desktop site; only touch, the pointer and the width tell.
 await scenario('phone asking for the desktop site', { userAgent: LINUX_CHROME_UA, viewport: { width: 980, height: 1800 }, hasTouch: true, isMobile: true }, '/', async (page, seen) => {
     await refused('desktop-site phone', page, seen, 'unsupported-mobile.html', 'This build is not for phones and tablets yet', /^meldframe-web-rune: touch-primary viewport 980 px wide/);
-    // The emulation is the context's, so the refusal page shows it as the first page did. It is read there: `index.html` awaits the
+    // The emulation is the context's, so the refusal page shows it as the first page did. It is read there: `boot.js` awaits the
     // check and then replaces the location, and an evaluate on the first page can land in the middle of that
     // ("Execution context was destroyed").
     const media = await page.evaluate(() => ({ coarse: matchMedia('(pointer: coarse)').matches, hover: matchMedia('(hover: hover)').matches, touch: navigator.maxTouchPoints }));
