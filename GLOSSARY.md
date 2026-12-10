@@ -14,6 +14,14 @@ _Avoid_: Team, organization, account
 One design document inside a workspace. It is the unit that is opened, shared with an agent, exported and edited live.
 _Avoid_: document, board; and Project, which is a different thing (see **Project**)
 
+**File title**:
+The optional name a person or an agent gives a File to show in the File list: text of at most 128 characters, refused and never cleaned. Renaming a File changes its title and nothing else; the File's id, which every route, socket and room key carries, never changes. A File with no title shows its id. ADR-0029.
+_Avoid_: File name (the name of a File is its id), filename
+
+**File list**:
+The Files of one Workspace, newest first, as a flat list the person opens, creates, renames and deletes Files from. It is derived from the Files themselves; there is no second table of names, and there are no folders. A Workspace holds at most 500 Files. ADR-0029.
+_Avoid_: Gallery, directory, file browser, folder tree
+
 **Project**:
 Desktop only. One repository (a local folder or a GitHub repository) that an agent works in, listed in the desktop sidebar with its chats beneath. A project is not a File and not a Workspace; the designs stay in the workspace. Decision 32.
 _Avoid_: Repository (in the sidebar), Folder, File

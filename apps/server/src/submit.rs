@@ -3,6 +3,7 @@
 use crate::Server;
 use crate::clock::now;
 use crate::error::SubmitError;
+use crate::files::ensure_file;
 use crate::limits;
 use crate::tools::{check_tool, known_auto_tool};
 use meldframe_host::rooms::TreeFacts;
@@ -96,6 +97,7 @@ impl Server {
             approvals,
             rooms,
             live,
+            files,
             ..
         } = self;
         approvals.prune(at);
@@ -143,6 +145,11 @@ impl Server {
                 }
             })
             .expect("the room was just opened")?;
+        // The first op of a file makes it (ADR-0029): the workspace's limit on files is checked here, after the gate admitted
+        // the batch and before anything is written. A file that was made by `create_file` is there already.
+        if rooms.with_room(key, |room| room.seq()) == Some(0) {
+            ensure_file(files.as_ref(), &who.workspace, file, at)?;
+        }
         let mut written = report.admitted.into_iter();
         // The nodes the batch wrote and its newest number, for one touch hint.
         let (mut touched, mut newest) = (Vec::new(), 0);

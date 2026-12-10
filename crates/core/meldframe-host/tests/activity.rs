@@ -221,7 +221,8 @@ fn kinds_have_stable_names_that_read_back() {
             "remove_node",
             "reparent",
             "reorder",
-            "variable"
+            "variable",
+            "remove_file"
         ]
     );
     for k in ActivityKind::ALL {

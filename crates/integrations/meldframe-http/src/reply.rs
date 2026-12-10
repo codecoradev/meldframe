@@ -128,7 +128,7 @@ impl Reply {
             Refusal::Forbidden { .. } => 403,
             Refusal::QuotaExceeded { .. } | Refusal::RateExceeded { .. } => 429,
             Refusal::BatchTooLarge { .. } | Refusal::StorageExceeded { .. } => 413,
-            Refusal::Conflict { .. } => 409,
+            Refusal::Conflict { .. } | Refusal::FilesFull { .. } => 409,
             Refusal::Invalid { .. } => 400,
             Refusal::DependencyRejected { .. } | Refusal::Apply(_) => 422,
         };

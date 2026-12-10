@@ -22,12 +22,12 @@ VERSION=$(grep -oE 'SCHEMA_VERSION: u32 = [0-9]+' crates/core/meldframe-protocol
 [ -n "$VERSION" ] || { echo "FAIL: cannot read SCHEMA_VERSION from the protocol crate" >&2; exit 1; }
 
 psql "$ADMIN_URL" -q -v ON_ERROR_STOP=1 -c "create database $DB"
-# A second scratch database, for the check that rows written before a migration stay valid after it (section 7).
+# A second scratch database, for the check that rows written before a migration stay valid after it (sections 7 and 8).
 DB_OLD="meldframe_migrate_old_$$"
 OLD_URL="${ADMIN_URL%/*}/$DB_OLD"
 trap 'psql "$ADMIN_URL" -q -c "drop database if exists $DB" -c "drop database if exists $DB_OLD" >/dev/null 2>&1 || true' EXIT
 
-echo "[1/7] migrations apply to an empty database"
+echo "[1/8] migrations apply to an empty database"
 shopt -s nullglob
 FILES=(migrations/*.sql)
 [ ${#FILES[@]} -gt 0 ] || { echo "FAIL: no migrations found" >&2; exit 1; }
@@ -36,7 +36,7 @@ for f in "${FILES[@]}"; do
   psql "$URL" -q -v ON_ERROR_STOP=1 -f "$f" >/dev/null
 done
 
-echo "[2/7] every stored file, op and snapshot carries a schema version"
+echo "[2/8] every stored file, op and snapshot carries a schema version"
 psql "$URL" -q -v ON_ERROR_STOP=1 -v v="$VERSION" <<'SQL'
 do $$
 declare t text;
@@ -74,7 +74,7 @@ begin
 end $$;
 SQL
 
-echo "[3/7] ops and calls are append-only; ops are idempotent per actor and file"
+echo "[3/8] ops and calls are append-only; ops are idempotent per actor and file"
 psql "$URL" -q -v ON_ERROR_STOP=1 <<'SQL'
 do $$
 begin
@@ -161,7 +161,7 @@ begin
   if exists (select 1 from ops) or exists (select 1 from snapshots) then raise exception 'history outlived its file'; end if;
 end $$;
 SQL
-echo "[4/7] batch headers (ADR-0021): bounds of a row, what an update may change, and the cascade with the file"
+echo "[4/8] batch headers (ADR-0021): bounds of a row, what an update may change, and the cascade with the file"
 psql "$URL" -q -v ON_ERROR_STOP=1 -v v="$VERSION" <<'SQL'
 do $$
 begin
@@ -313,7 +313,7 @@ begin
   if exists (select 1 from batches) or exists (select 1 from batch_files) then raise exception 'headers outlived their file'; end if;
 end $$;
 SQL
-echo "[5/7] checkpoints (ADR-0023): the shape and bounds of a row, a row never changes, and the cascade with the file"
+echo "[5/8] checkpoints (ADR-0023): the shape and bounds of a row, a row never changes, and the cascade with the file"
 psql "$URL" -q -v ON_ERROR_STOP=1 <<'SQL'
 do $$
 begin
@@ -416,7 +416,7 @@ begin
   if exists (select 1 from checkpoints) or exists (select 1 from checkpoint_files) then raise exception 'checkpoints outlived their file'; end if;
 end $$;
 SQL
-echo "[6/7] identity (ADR-0022): one person for a subject, a session that ended and a grant that was revoked stay so, one live grant for a person and client, an auth event that is never edited, and the cascade with the person"
+echo "[6/8] identity (ADR-0022): one person for a subject, a session that ended and a grant that was revoked stay so, one live grant for a person and client, an auth event that is never edited, and the cascade with the person"
 psql "$URL" -q -v ON_ERROR_STOP=1 <<'SQL'
 create function pg_temp.mkgrant(gid text, cid text, st text) returns void as $$
   insert into agent_grants (id, person_id, workspace_id, client_id, client_hash, label, state, cap, created_ms)
@@ -694,7 +694,7 @@ begin
   if not exists (select 1 from auth_events where person_id = 'per_aaaaaaaaaaaaaaaaaaaa') then raise exception 'the auth log lost a row with the person'; end if;
 end $$;
 SQL
-echo "[7/7] calls grant id (ADR-0022, slice 16a2): a call written before 0010 stays valid, reads as no grant, and is still append-only"
+echo "[7/8] calls grant id (ADR-0022, slice 16a2): a call written before 0010 stays valid, reads as no grant, and is still append-only"
 psql "$ADMIN_URL" -q -v ON_ERROR_STOP=1 -c "create database $DB_OLD"
 for f in "${FILES[@]}"; do
   case "$f" in migrations/0010_*) break ;; esac
@@ -717,6 +717,48 @@ begin
   exception when others then
     if sqlerrm not like 'calls are append-only%' then raise; end if;
   end;
+end $$;
+SQL
+echo "[8/8] file titles (ADR-0029): a file written before 0011 stays, has no title, takes one within its bounds, and the delete of its row takes its ops and snapshots"
+psql "$OLD_URL" -q -v ON_ERROR_STOP=1 -v v="$VERSION" <<'SQL'
+insert into files (id, schema_version, workspace_id, name) values ('4:ws_1old', :v, 'ws_1', 'old');
+insert into ops (file_id, seq, idempotency_key, actor, command, schema_version, bytes)
+  values ('4:ws_1old', 1, 'k1', 'agent:a', '{"type":"removeNode","id":"n"}', :v, 30);
+insert into snapshots (file_id, seq, state, schema_version) values ('4:ws_1old', 1, '{}', :v);
+SQL
+psql "$OLD_URL" -q -v ON_ERROR_STOP=1 -f migrations/0011_file_title.sql >/dev/null
+psql "$OLD_URL" -q -v ON_ERROR_STOP=1 -v v="$VERSION" <<'SQL'
+do $$
+begin
+  if (select count(*) from files where id = '4:ws_1old' and title is null) <> 1 then
+    raise exception 'a file from before 0011 did not stay, or has a title';
+  end if;
+  if (select count(*) from ops where file_id = '4:ws_1old') <> 1 then raise exception 'an op from before 0011 was lost'; end if;
+  if not exists (select 1 from pg_indexes where tablename = 'files' and indexname = 'files_listing') then
+    raise exception 'the listing index is missing';
+  end if;
+  -- A title within its bounds is kept as written, and a title can be cleared again.
+  update files set title = repeat('e', 128) where id = '4:ws_1old';
+  update files set title = repeat(chr(233), 128) where id = '4:ws_1old';
+  update files set title = repeat(chr(128512), 128) where id = '4:ws_1old';
+  update files set title = null where id = '4:ws_1old';
+  begin update files set title = '' where id = '4:ws_1old';
+    raise exception 'an empty title was stored';
+  exception when check_violation then null; end;
+  begin update files set title = repeat('e', 129) where id = '4:ws_1old';
+    raise exception 'a title of 129 characters was stored';
+  exception when check_violation then null; end;
+  -- A title is a column of the file and no part of the log: ops are still append-only.
+  begin update ops set actor = 'agent:b' where file_id = '4:ws_1old';
+    raise exception 'an op was changed';
+  exception when others then
+    if sqlerrm not like 'ops are append-only%' then raise; end if;
+  end;
+  -- The delete of a file's row is what a file delete does: its ops and snapshots go with it.
+  delete from files where id = '4:ws_1old';
+  if exists (select 1 from ops where file_id = '4:ws_1old') or exists (select 1 from snapshots where file_id = '4:ws_1old') then
+    raise exception 'the ops or snapshots of a deleted file stayed';
+  end if;
 end $$;
 SQL
 echo "OK: migrations apply from an empty database and hold the schema contract"

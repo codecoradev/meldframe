@@ -4,12 +4,13 @@ use rmcp::model::{Tool, ToolAnnotations};
 use serde_json::{Map, Value};
 
 /// The listing of a tool: `schema` is the JSON Schema of its arguments (anything but an object is an empty schema). No
-/// tool of the server is destructive; `read_only` and `idempotent` are what a call of it does.
+/// tool of the server is destructive but `delete_file` (see [`delete_tool_listing`]); `read_only` and `idempotent` are
+/// what a call of it does.
 fn listing(
     name: &'static str,
     description: &'static str,
     schema: Value,
-    (read_only, idempotent): (bool, bool),
+    (read_only, destructive, idempotent): (bool, bool, bool),
 ) -> Tool {
     let schema = match schema {
         Value::Object(m) => m,
@@ -18,7 +19,7 @@ fn listing(
     Tool::new(name, description, schema).annotate(
         ToolAnnotations::new()
             .read_only(read_only)
-            .destructive(false)
+            .destructive(destructive)
             .idempotent(idempotent),
     )
 }
@@ -29,7 +30,7 @@ pub(crate) fn read_tool_listing(
     description: &'static str,
     schema: Value,
 ) -> Tool {
-    listing(name, description, schema, (true, true))
+    listing(name, description, schema, (true, false, true))
 }
 
 /// The listing of a tool that writes to a file: every call carries an idempotency key, so the same call sent again
@@ -39,7 +40,18 @@ pub(crate) fn change_tool_listing(
     description: &'static str,
     schema: Value,
 ) -> Tool {
-    listing(name, description, schema, (false, true))
+    listing(name, description, schema, (false, false, true))
+}
+
+/// The listing of a tool that deletes what a person made (`delete_file`): destructive, and not idempotent (a second call
+/// finds nothing).
+#[cfg(feature = "files")]
+pub(crate) fn delete_tool_listing(
+    name: &'static str,
+    description: &'static str,
+    schema: Value,
+) -> Tool {
+    listing(name, description, schema, (false, true, false))
 }
 
 /// The listing of a tool that writes something new at each call.
@@ -49,7 +61,7 @@ pub(crate) fn add_tool_listing(
     description: &'static str,
     schema: Value,
 ) -> Tool {
-    listing(name, description, schema, (false, false))
+    listing(name, description, schema, (false, false, false))
 }
 
 #[cfg(test)]

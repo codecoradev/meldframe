@@ -90,6 +90,20 @@ pub const IMPOSTOR: Who = Who {
     cap: Some(&[RiskTier::Read, RiskTier::Change, RiskTier::Delete]),
 };
 
+/// A person and an agent of another workspace (`ws_2`), outside `EVERYONE` like `IMPOSTOR`.
+pub const CY: Who = Who {
+    name: "person of another workspace",
+    token: "person-token-cy-00001",
+    actor: "user:cy",
+    cap: None,
+};
+pub const CY_AGENT: Who = Who {
+    name: "agent of another workspace",
+    token: "agent-token-cy-00001",
+    actor: "agent:cy",
+    cap: Some(&[RiskTier::Read, RiskTier::Change, RiskTier::Delete]),
+};
+
 /// The authenticator: the token names one of the callers above, and the kind and cap come from here and nowhere else.
 pub struct Fixed;
 
@@ -97,11 +111,16 @@ pub struct Fixed;
 pub fn who_of(token: &str) -> Option<Principal> {
     let w = EVERYONE
         .iter()
-        .chain([&&IMPOSTOR])
+        .chain([&&IMPOSTOR, &&CY, &&CY_AGENT])
         .find(|w| w.token == token)?;
+    let ws = if w.token == CY.token || w.token == CY_AGENT.token {
+        "ws_2"
+    } else {
+        "ws_1"
+    };
     Some(match w.cap {
-        None => Principal::person("ws_1", w.actor),
-        Some(cap) => Principal::agent("ws_1", w.actor, Tiers::of(cap)),
+        None => Principal::person(ws, w.actor),
+        Some(cap) => Principal::agent(ws, w.actor, Tiers::of(cap)),
     })
 }
 
@@ -130,6 +149,10 @@ pub struct Wiring {
     pub approvals: bool,
     /// How long an approval lives, in milliseconds (`None`: the server's own).
     pub approval_ttl_ms: Option<u64>,
+    /// The file list (ADR-0029): its routes and four tools merged as `main.rs` wires them, with the snapshot route of a file
+    /// (`GET /v1/files/{file}`, which shares a path with the rename and the delete) and the live socket, so that a test
+    /// can open a stream and see a file deleted under it.
+    pub files: bool,
 }
 
 impl Default for Wiring {
@@ -142,6 +165,7 @@ impl Default for Wiring {
             agents_only: false,
             approvals: false,
             approval_ttl_ms: None,
+            files: false,
         }
     }
 }
@@ -166,6 +190,7 @@ pub async fn world_with(wiring: Wiring) -> Harness {
     let html = check(html_import::TOOL);
     let create = check(meldframe_http::checkpoints::CREATE_TOOL);
     let state_check = check(meldframe_http::checkpoints::STATE_TOOL);
+    let file_policies = meldframe_http::files::policies(reg);
     let policies = Policies {
         get_batches: reg.policy_for(meldframe_http::activity::TOOL),
         review: reg.policy_for(meldframe_http::activity::REVIEW_TOOL),
@@ -179,6 +204,7 @@ pub async fn world_with(wiring: Wiring) -> Harness {
     });
     let config = wiring.config.unwrap_or_else(config);
     let clock = config.clock.clone();
+    let clock_for_files = clock.clone();
     let auth: Arc<dyn Authenticator> = wiring.auth.unwrap_or_else(|| Arc::new(Fixed));
     let state = meldframe_http::shared(auth, spy.clone(), config);
     let relay = capture::Config {
@@ -250,6 +276,27 @@ pub async fn world_with(wiring: Wiring) -> Harness {
         html,
     ));
     extra.push(meldframe_http::variant::tool(state.clone(), shared.clone()));
+    let file_routes = if wiring.files {
+        let (live, timer) = meldframe_http::live::routes(
+            state.clone(),
+            shared.clone(),
+            meldframe_http::live::LiveConfig::default(),
+            clock_for_files,
+        );
+        tokio::spawn(timer.run());
+        meldframe_http::files::install(&state, shared.clone(), &mut extra, file_policies)
+            .merge(live)
+            .merge(meldframe_http::snapshot::routes(
+                state.clone(),
+                shared.clone(),
+            ))
+            .merge(meldframe_http::changes::routes(
+                state.clone(),
+                shared.clone(),
+            ))
+    } else {
+        axum::Router::new()
+    };
     let activity = meldframe_http::activity::install(
         &state,
         Arc::new(activity_store::activity::MemoryBatches::default()),
@@ -282,6 +329,7 @@ pub async fn world_with(wiring: Wiring) -> Harness {
         .merge(metadata)
         .merge(approvals)
         .merge(files.routes())
+        .merge(file_routes)
         .merge(cap.routes())
         .merge(activity)
         .merge(checkpoints)

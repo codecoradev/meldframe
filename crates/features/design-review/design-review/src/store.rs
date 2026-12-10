@@ -15,6 +15,14 @@ pub struct MemoryReviews {
 }
 
 impl MemoryReviews {
+    /// Drop the list of a file that was removed (ADR-0029), as the transaction of the Postgres delete does.
+    pub fn forget(&self, workspace: &str, file: &str) {
+        self.lists
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .remove(&(workspace.to_owned(), file.to_owned()));
+    }
+
     /// Run `f` on the item `n` of the file's list, or refuse when there is none.
     fn with_item<T>(
         &self,

@@ -182,6 +182,22 @@ impl Gate {
         self.used.get(workspace).copied().unwrap_or(0)
     }
 
+    /// Take back what a deleted file's ops had been counted for: `ops` from the total and `bytes` from the storage of
+    /// the workspace (neither goes below 0; the minute's count is left, the ops were sent in it). A workspace whose
+    /// totals were to come from the store and have not been read yet (`usage`) is left alone, because the store no
+    /// longer holds the file and the first read will not count it.
+    pub fn release(&mut self, workspace: &str, ops: u64, bytes: u64) {
+        if self.usage.is_some() && !self.seen.contains(workspace) {
+            return;
+        }
+        if let Some(n) = self.used.get_mut(workspace) {
+            *n = n.saturating_sub(ops);
+        }
+        if let Some(n) = self.stored.get_mut(workspace) {
+            *n = n.saturating_sub(bytes);
+        }
+    }
+
     /// Decide a batch. Order of checks: shape (`invalid`), batch limit and a batch larger than the rate itself
     /// (`batch_too_large`), policy (`forbidden`), total quota (`quota_exceeded`), rate (`quota_ops_per_minute`),
     /// storage (`quota_storage`). Everything the gate can know without the file; the room decides the rest. Nothing

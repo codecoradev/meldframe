@@ -9,6 +9,7 @@ use crate::limits::{
 use crate::live::{LIVE_CONFIG, Live, MAX_LIVE_STREAMS};
 use crate::modules::modules;
 use crate::owners::Owners;
+use files_store::FileIndex;
 use meldframe_host::Room;
 use meldframe_host::approvals::{ApprovalGate, Approvals};
 use meldframe_host::calls::{CallLog, MemoryCallLog};
@@ -16,6 +17,7 @@ use meldframe_host::rooms::{MemoryActivityLog, RegistryError};
 use meldframe_module::{Module, Registry};
 use meldframe_store_pg::{AnyStore, Backing, PgCallLog, room_key};
 use std::collections::HashSet;
+use std::sync::Arc;
 
 pub(crate) type Factory = Box<dyn FnMut(&str) -> AnyStore + Send>;
 pub(crate) type Rooms = meldframe_host::rooms::Rooms<AnyStore, MemoryActivityLog, Factory>;
@@ -40,6 +42,8 @@ pub struct Server {
     pub(crate) open_keys: HashSet<String>,
     /// One entry for every write call, refused or not (see `meldframe_host::calls::CallLog`).
     pub(crate) calls: Box<dyn CallLog>,
+    /// The files of every workspace with their titles, and the limit on how many (ADR-0029).
+    pub(crate) files: Arc<dyn FileIndex>,
 }
 
 impl Server {
@@ -72,6 +76,7 @@ impl Server {
             Backing::Postgres(p) => Some(p.clone()),
             Backing::Memory(_) => None,
         };
+        let files = backing.files();
         let factory: Factory = Box::new(move |_file| backing.store());
         let approvals = Approvals::new(APPROVAL_TTL_MS);
         let mut gate = approvals.gate(meldframe_http_agents::gate_policy);
@@ -107,6 +112,7 @@ impl Server {
             owners: Owners::default(),
             open_keys: HashSet::new(),
             calls,
+            files,
         }
     }
 

@@ -9,24 +9,135 @@ struct RoomLog {
     /// `(actor, key)` to sequence number.
     keys: HashMap<(String, String), u64>,
     snapshot: Option<Snapshot>,
+    created_ms: u64,
+    updated_ms: u64,
+    /// The size of the ops as the gate counts it (the compact JSON of each command).
+    bytes: u64,
+    /// The title the file list shows (ADR-0029); the store keeps it and reads none of it.
+    title: Option<String>,
 }
+
+/// What a room of a [`MemoryStore`] holds, for a list of files: the number of its last op, when it was made and last
+/// written (the store's clock, see [`MemoryStore::with_clock`]), the size of its ops and the title it was given.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RoomMeta {
+    pub seq: u64,
+    pub created_ms: u64,
+    pub updated_ms: u64,
+    pub bytes: u64,
+    pub title: Option<String>,
+}
+
+/// Told the key of a room that was removed with [`MemoryStore::remove_room`], so the in-memory stores that keep rows
+/// beside the log (batch headers, checkpoints, critique lists) drop the file's rows with it, as the foreign keys of
+/// the Postgres schema do.
+pub type OnRemove = Box<dyn Fn(&str) + Send + Sync>;
 
 /// A store that keeps everything in memory. For tests and for a room that does not need to survive a
 /// restart.
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct MemoryStore {
     rooms: HashMap<String, RoomLog>,
+    clock: Option<fn() -> u64>,
+    on_remove: Vec<OnRemove>,
+}
+
+impl std::fmt::Debug for MemoryStore {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("MemoryStore")
+            .field("rooms", &self.rooms.len())
+            .finish_non_exhaustive()
+    }
 }
 
 impl MemoryStore {
     pub fn new() -> Self {
         Self::default()
     }
+
+    /// A store that stamps each room with `clock` (milliseconds since the Unix epoch) when it is made and when an
+    /// op is written to it. The crate reads no wall clock itself (it builds for `wasm32`), so a store made with
+    /// [`MemoryStore::new`] stamps 0.
+    pub fn with_clock(clock: fn() -> u64) -> Self {
+        MemoryStore {
+            clock: Some(clock),
+            ..Self::default()
+        }
+    }
+
+    fn now(&self) -> u64 {
+        self.clock.map_or(0, |c| c())
+    }
+
+    fn room_at(&mut self, room: &str, at_ms: u64) -> &mut RoomLog {
+        self.rooms
+            .entry(room.to_string())
+            .or_insert_with(|| RoomLog {
+                created_ms: at_ms,
+                updated_ms: at_ms,
+                ..RoomLog::default()
+            })
+    }
+
+    fn room_mut(&mut self, room: &str) -> &mut RoomLog {
+        let now = self.now();
+        self.room_at(room, now)
+    }
+
+    /// Make an empty room (a file with no ops) stamped `at_ms` when there is none. True when it was made.
+    pub fn ensure_room(&mut self, room: &str, at_ms: u64) -> bool {
+        let made = !self.rooms.contains_key(room);
+        self.room_at(room, at_ms);
+        made
+    }
+
+    /// Give a room the title the file list shows, or take it away with `None`. False when there is no such room.
+    pub fn set_room_title(&mut self, room: &str, title: Option<String>) -> bool {
+        self.rooms.get_mut(room).map(|l| l.title = title).is_some()
+    }
+
+    /// What the room holds; `None` when there is no such room.
+    pub fn room_meta(&self, room: &str) -> Option<RoomMeta> {
+        self.rooms.get(room).map(Self::meta_of)
+    }
+
+    fn meta_of(l: &RoomLog) -> RoomMeta {
+        RoomMeta {
+            seq: l.ops.len() as u64,
+            created_ms: l.created_ms,
+            updated_ms: l.updated_ms,
+            bytes: l.bytes,
+            title: l.title.clone(),
+        }
+    }
+
+    /// Every room with what it holds, in no particular order.
+    pub fn room_metas(&self) -> impl Iterator<Item = (&str, RoomMeta)> {
+        self.rooms
+            .iter()
+            .map(|(k, l)| (k.as_str(), Self::meta_of(l)))
+    }
+
+    /// Remove a room, its log and its snapshot, and tell every [`OnRemove`] hook; what it held, or `None` when there
+    /// was no such room.
+    pub fn remove_room(&mut self, room: &str) -> Option<RoomMeta> {
+        let gone = self.rooms.remove(room).map(|l| Self::meta_of(&l))?;
+        for hook in &self.on_remove {
+            hook(room);
+        }
+        Some(gone)
+    }
+
+    /// Call `hook` with the key of every room removed from now on.
+    pub fn on_remove(&mut self, hook: OnRemove) {
+        self.on_remove.push(hook);
+    }
 }
 
 impl Store for MemoryStore {
     fn append(&mut self, room: &str, op: NewOp) -> Result<Appended, StoreError> {
-        let log = self.rooms.entry(room.to_string()).or_default();
+        let now = self.now();
+        let log = self.room_mut(room);
         let id = (op.actor.clone(), op.key.clone());
         if let Some(&seq) = log.keys.get(&id) {
             let first = &log.ops[seq as usize - 1];
@@ -39,6 +150,8 @@ impl Store for MemoryStore {
             });
         }
         let seq = log.ops.len() as u64 + 1;
+        log.bytes += serde_json::to_vec(&op.command).map_or(0, |v| v.len() as u64);
+        log.updated_ms = now;
         log.keys.insert(id, seq);
         log.ops.push(StoredOp {
             seq,

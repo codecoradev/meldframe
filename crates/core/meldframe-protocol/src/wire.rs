@@ -206,6 +206,13 @@ pub enum ServerMsg {
         #[ts(type = "number")]
         at_ms: u64,
     },
+    /// Ephemeral, the last frame of a live stream (ADR-0029): the file was deleted. The server closes the socket right after
+    /// it with the code 4404 and the reason `file_deleted`, and a client does not connect to the same file again by itself:
+    /// a load of the name answers as an empty file (a name nobody has written to), and a write to it makes a new file. Best
+    /// effort like the other hints: a stream whose queue was full gets only the close.
+    FileDeleted {
+        room: String,
+    },
     Error {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         #[ts(optional)]

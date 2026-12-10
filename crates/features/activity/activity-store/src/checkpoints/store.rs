@@ -30,6 +30,12 @@ pub struct MemoryCheckpoints {
 }
 
 impl MemoryCheckpoints {
+    /// Drop the rows of a file that was removed (ADR-0029), as the cascade of the Postgres schema does. Its numbers
+    /// start again from 1 if the name is used again, as for a file that never had any.
+    pub fn forget(&self, workspace: &str, file: &str) -> bool {
+        crate::keyed::forget(&self.files, workspace, file)
+    }
+
     fn apply(
         f: &mut File,
         key_of_request: Option<&str>,

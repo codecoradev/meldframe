@@ -132,6 +132,17 @@ A build has no TLS yet (ADR-0022, slice 10), so `MELDFRAME_OIDC_ISSUER` is a Gat
 
 These are still constants in the code: the request rate buckets per client address and per principal, the slots for calls in flight (32 in all and 4 per principal for REST and the live handshake, 16 and 8 for live calls after it, 8 and 2 for `seen`), the header read timeout (10 s), the send timeout of a WebSocket (10 s), the heartbeat (15 s) and the silence limit of a live stream (45 s), the number of open files (256) and the body size. Change them in the code, with a test, when a deployment needs another value.
 
+## The file list (ADR-0029)
+
+A workspace lists, creates, renames and deletes its files through `GET` and `POST /v1/files`, `PATCH` and `DELETE /v1/files/{file}` and the MCP tools `list_files`, `create_file`, `rename_file` and `delete_file` (the cargo feature `files`, on by default and in `release`; a build without it has no route and no tool). The limits are constants of the code and have no variable:
+
+- **500 files in a workspace.** The cap counts the stored files and also holds for the first op written to a name the server does not know yet: that op, `POST /v1/files` and `create_file` are refused with `409 files_full`. A file that is there still takes ops. The ops of a refused first batch have been counted against the workspace's rate and storage once.
+- **A page of the list is 1 to 100 files, 50 by default**, newest first, with an opaque cursor; a file made between two pages never moves another across the boundary.
+- **A title is at most 128 characters and 512 bytes**, one line, no hidden character; a bad title refuses the call and is never cleaned.
+- **Delete is final.** It removes the file's log, snapshots, batch headers and notes, checkpoints and critique lists in one transaction, and gives the file's ops and bytes back to the workspace's storage quota, which is the first way to free that quota. Assets stay (they belong to the workspace), and the call log keeps its rows. There is no undo and no trash: take a copy with `export_frame` or the database backup first. An agent's delete waits for a person's approval (`approval_required`, kind `remove_file`), and an agent whose cap lacks Delete is `forbidden`. Every live socket of the deleted file gets one `fileDeleted` frame and is closed with code 4404 `file_deleted`. A stale editor that writes again after that creates an empty file under the same name, which the next listing shows.
+- **The 32 open files of a workspace still apply** (see the limits observed below): a room closes after 5 minutes idle, and writing a first op to more than 32 distinct new files inside that time is answered 503 `unavailable`. `POST /v1/files` opens no room, so creating many files by the route is not limited by it.
+- **Migration 0011** adds a nullable title column and a listing index and changes no row; files written before it are listed with no title.
+
 ## How the limits fit together
 
 Each statement is marked **code** when it was read in the source and checked by a test or by reading, or **reasoning** when it follows from the code but nobody measured it. The numbers of the next section were measured (one run each, on one machine); the statements here were not.

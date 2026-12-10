@@ -13,10 +13,11 @@ mod batches;
 mod calls;
 mod checkpoints;
 mod db;
+mod files;
 mod review;
 mod state;
 
-pub use backing::{AnyStore, Backing};
+pub use backing::{AnyStore, Backing, MemoryFiles};
 pub use calls::{CALL_QUEUE, PgCallLog};
 pub use db::db_i64;
 pub use state::{snapshot_from_state, state_json};

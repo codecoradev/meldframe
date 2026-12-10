@@ -60,6 +60,7 @@ mod feature_on {
             .into_iter()
             .filter(|_| cfg!(feature = "checkpoints"));
         expected.extend(checkpoints);
+        expected.extend(["files"].into_iter().filter(|_| cfg!(feature = "files")));
         assert_eq!(server.registry().module_names(), expected);
         let tool = server.registry().agent_tool("example_ping").unwrap();
         assert_eq!(tool.tier, RiskTier::Read);
@@ -160,6 +161,28 @@ fn the_checkpoint_calls_are_registered_only_when_the_feature_is_on() {
         assert_eq!((state.module, state.tier), ("checkpoints", RiskTier::Read));
     } else {
         assert!(create.is_none() && state.is_none());
+    }
+}
+
+/// The files module is compiled in only with its feature: its four tools are registered at their tiers, and a build
+/// without it has none of them, so the gate denies them.
+#[test]
+fn the_file_tools_are_listed_only_when_the_feature_is_on() {
+    let server = Server::assemble();
+    let wanted = [
+        ("list_files", RiskTier::Read),
+        ("create_file", RiskTier::Change),
+        ("rename_file", RiskTier::Change),
+        ("delete_file", RiskTier::Delete),
+    ];
+    for (name, tier) in wanted {
+        let tool = server.registry().agent_tool(name);
+        if cfg!(feature = "files") {
+            let tool = tool.expect("listed");
+            assert_eq!((tool.module, tool.tier), ("files", tier), "{name}");
+        } else {
+            assert!(tool.is_none(), "{name}");
+        }
     }
 }
 

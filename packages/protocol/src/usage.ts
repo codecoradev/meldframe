@@ -31,6 +31,7 @@ export function handle(m: ServerMsg): string {
     case 'error': return m.message;
     case 'pong': return 'pong';
     case 'captureRequest': return m.requestId;
+    case 'fileDeleted': return m.room;
     default: { const unreachable: never = m; return unreachable; }
   }
 }

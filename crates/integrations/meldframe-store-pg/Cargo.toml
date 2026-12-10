@@ -16,6 +16,7 @@ meldframe-module = { path = "../../core/meldframe-module" }
 meldframe-text = { path = "../../core/meldframe-text" }
 activity-store = { path = "../../features/activity/activity-store", features = ["activity", "checkpoints"] }
 meldframe-activity = { path = "../../core/meldframe-activity" }
+files-store = { path = "../../features/files/files-store" }
 design-review = { path = "../../features/design-review/design-review" }
 # No TLS feature: a deployment that needs it turns it on deliberately.
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres", "json", "migrate", "macros"] }

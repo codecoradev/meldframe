@@ -472,6 +472,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "files-store"
+version = "0.0.0"
+dependencies = [
+ "files-store",
+ "meldframe-text",
+ "wasm-bindgen-test",
+]
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1259,6 +1268,7 @@ dependencies = [
  "capture",
  "design-review",
  "export",
+ "files-store",
  "futures-util",
  "getrandom 0.3.4",
  "html-import",
@@ -1534,6 +1544,7 @@ dependencies = [
  "design-review",
  "example",
  "export",
+ "files-store",
  "futures-util",
  "html-import",
  "http-body-util",
@@ -1588,6 +1599,7 @@ version = "0.0.0"
 dependencies = [
  "activity-store",
  "design-review",
+ "files-store",
  "meldframe-activity",
  "meldframe-host",
  "meldframe-module",

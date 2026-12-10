@@ -31,6 +31,8 @@ pub(crate) struct Policies {
     import: Option<meldframe_http::Check>,
     #[cfg(feature = "html-import")]
     html_import: Option<meldframe_http::Check>,
+    #[cfg(feature = "files")]
+    files: Option<meldframe_http::files::Policies>,
 }
 
 impl Policies {
@@ -73,6 +75,8 @@ impl Policies {
                 registry,
                 html_import::TOOL,
             )),
+            #[cfg(feature = "files")]
+            files: Some(meldframe_http::files::policies(registry)),
         }
     }
 }
@@ -267,6 +271,16 @@ pub(crate) fn build(parts: Parts) -> (axum::Router, Timer) {
     ));
     #[cfg(feature = "variant")]
     extra_tools.push(meldframe_http::variant::tool(state.clone(), shared.clone()));
+    // The file list (ADR-0029): `GET` and `POST /v1/files`, `PATCH` and `DELETE /v1/files/{file}`, and its four tools.
+    #[cfg(feature = "files")]
+    {
+        app = app.merge(meldframe_http::files::install(
+            &state,
+            shared.clone(),
+            &mut extra_tools,
+            policies.files.take().expect("made by Policies::of"),
+        ));
+    }
     #[cfg(feature = "mcp")]
     let app = mcp(app, state, shared, extra_tools, protected);
     (app, timer)

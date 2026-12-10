@@ -23,20 +23,24 @@ pub enum ActivityKind {
     Reorder,
     /// Any variable command (`add_variable`, `set_variable_value`, a collection or a mode).
     Variable,
+    /// Removing a whole file (ADR-0029): never an op of a file's log, so no entry of the activity log has it, but an
+    /// approval for an agent's `delete_file` names it, in `node_id` the file.
+    RemoveFile,
 }
 
 impl ActivityKind {
     /// Every kind, in a fixed order.
-    pub const ALL: [ActivityKind; 6] = [
+    pub const ALL: [ActivityKind; 7] = [
         ActivityKind::AddNode,
         ActivityKind::UpdateNode,
         ActivityKind::RemoveNode,
         ActivityKind::Reparent,
         ActivityKind::Reorder,
         ActivityKind::Variable,
+        ActivityKind::RemoveFile,
     ];
 
-    /// The stable name (`add_node`, `update_node`, `remove_node`, `reparent`, `reorder`, `variable`).
+    /// The stable name (`add_node`, `update_node`, `remove_node`, `reparent`, `reorder`, `variable`, `remove_file`).
     pub fn as_str(self) -> &'static str {
         match self {
             ActivityKind::AddNode => "add_node",
@@ -45,6 +49,7 @@ impl ActivityKind {
             ActivityKind::Reparent => "reparent",
             ActivityKind::Reorder => "reorder",
             ActivityKind::Variable => "variable",
+            ActivityKind::RemoveFile => "remove_file",
         }
     }
 

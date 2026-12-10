@@ -120,7 +120,8 @@ pub fn describe(
         Err(Some(
             r @ (Refusal::QuotaExceeded { .. }
             | Refusal::RateExceeded { .. }
-            | Refusal::StorageExceeded { .. }),
+            | Refusal::StorageExceeded { .. }
+            | Refusal::FilesFull { .. }),
         )) => (tool_tier, Some(Decision::Deny), r.code().into()),
         // A malformed call: no policy decision was made on it.
         Err(Some(r @ (Refusal::Invalid { .. } | Refusal::BatchTooLarge { .. }))) => {
