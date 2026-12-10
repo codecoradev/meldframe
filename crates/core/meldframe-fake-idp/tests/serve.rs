@@ -207,7 +207,9 @@ async fn the_agent_client_is_a_public_client_whose_access_token_is_for_the_resou
                 .is_some_and(|a| a.iter().any(|v| v == resource)),
         "the access token is for the resource: {access}"
     );
-    assert_eq!(access["client_id"], "meldframe-agent", "{access}");
+    // Gatehouse names the client in `azp` and has no `client_id` claim (the fake follows it).
+    assert_eq!(access["azp"], "meldframe-agent", "{access}");
+    assert!(access.get("client_id").is_none(), "{access}");
     // The web client is still there beside it.
     let redirect = "http%3A%2F%2F127.0.0.1%3A4999%2Fv1%2Fauth%2Fcallback";
     assert_eq!(get(&authorize(&s.issuer, redirect)).await.status, 302);
