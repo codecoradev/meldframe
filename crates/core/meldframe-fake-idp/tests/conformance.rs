@@ -6,8 +6,9 @@
 //! The client of these tests (the fake's own, a test tool) speaks `http` on loopback only, so the issuer must be one. A
 //! provider behind TLS is asked by the other client, the one of `meldframe-http-oidc`, which checks the certificate:
 //! its `tests/contract.rs` reads the discovery document and the key set of any issuer (https included) named by the same
-//! variable. Each item says what it asked and what it saw; the
-//! list passes when every item does, and a list that passes against a stub that breaks every rule would be worth
+//! variable (so for an `https` issuer, a Gatehouse among them, run `cargo test -p meldframe-http-oidc --test contract`;
+//! this file prints `SKIPPED` for it, with `MELDFRAME_REQUIRE_IDP_CONTRACT` set too). Each item says what it asked and
+//! what it saw; the list passes when every item does, and a list that passes against a stub that breaks every rule would be worth
 //! nothing, so the last test runs it against such a stub.
 
 mod common;
@@ -250,11 +251,9 @@ async fn a_real_provider_meets_the_list() {
     };
     if !issuer.starts_with("http://") {
         // This list is asked by a client that speaks plain http on loopback; an https issuer is read by the contract test
-        // of `meldframe-http-oidc`, which has the TLS client.
-        assert!(
-            std::env::var("MELDFRAME_REQUIRE_IDP_CONTRACT").is_err(),
-            "the conformance list is asked over plain http on loopback; run the contract test of meldframe-http-oidc for an https issuer"
-        );
+        // of `meldframe-http-oidc`, which has the TLS client. It is a skip even under `MELDFRAME_REQUIRE_IDP_CONTRACT`:
+        // that variable asks that a provider was asked, and for an https issuer the test that asks is the other one, so
+        // a require run against such an issuer runs `-p meldframe-http-oidc --test contract` and not this file.
         println!(
             "SKIPPED: the issuer is not plain http on loopback; `cargo test -p meldframe-http-oidc --test contract` asks an https issuer"
         );
@@ -262,6 +261,27 @@ async fn a_real_provider_meets_the_list() {
     }
     let failed = against(&issuer).await;
     assert!(failed.is_empty(), "{failed:#?}");
+}
+
+#[test]
+fn an_https_contract_url_is_a_skip_even_when_a_provider_is_required() {
+    // The environment is set on a child (a copy of this test binary that runs the one test), because setting a variable in
+    // a process that runs tests side by side is not sound.
+    let output = std::process::Command::new(std::env::current_exe().unwrap())
+        .args(["--exact", "a_real_provider_meets_the_list", "--nocapture"])
+        .env(
+            "MELDFRAME_IDP_CONTRACT_URL",
+            "https://idp.example.com/api/auth",
+        )
+        .env("MELDFRAME_REQUIRE_IDP_CONTRACT", "1")
+        .output()
+        .expect("the child runs");
+    let said = String::from_utf8_lossy(&output.stdout);
+    assert!(output.status.success(), "the child failed: {said}");
+    assert!(
+        said.contains("SKIPPED") && said.contains("--test contract"),
+        "a skip that says which test asks an https issuer: {said}"
+    );
 }
 
 #[tokio::test]
