@@ -32,8 +32,9 @@ getrandom = "0.3"
 # store, so a container image needs `ca-certificates`; owner question 10 of ADR-0022, answered 10 Dec 2026: follow the
 # other Rust services of the deployment, which use `reqwest` with rustls). No other default feature: no system proxy,
 # no decompression, no cookie store, no HTTP/2 and no `json` helper (the strict reader of `meldframe-oidc` reads every
-# body). Certificate checks are never switched off: no call to a `danger_*` or `tls_danger_*` method exists in the crate
-# (`tests/tls_source.rs` reads the source for it).
+# body). The crate calls no method that switches a certificate check off; the last test of `tests/tls.rs` scans the
+# source and this manifest for the names of such switches (an honesty aid, not a proof: the behaviour is held by the
+# tests of a wrong chain, name and date in the same file).
 reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
 # Only to tell a certificate or handshake failure from a dead connection (`rustls::Error` in the error chain): the crypto
 # provider and the roots are the ones `reqwest`'s `rustls` feature brings.

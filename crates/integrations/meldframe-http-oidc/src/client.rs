@@ -90,7 +90,7 @@ impl fmt::Debug for OidcClient {
 impl OidcClient {
     /// A client for `settings`, reading time from `clock`. Nothing is fetched until it is needed.
     pub fn new(settings: Settings, clock: Arc<dyn Clock>) -> Result<OidcClient, SettingsError> {
-        let fetcher = Fetcher::new(&settings).ok_or(SettingsError::HttpClient)?;
+        let fetcher = Fetcher::new(&settings)?;
         let discovery = format!("{}{DISCOVERY_PATH}", settings.issuer.trim_end_matches('/'));
         let discovery_target = Target::parse(&discovery).map_err(|_| SettingsError::Issuer)?;
         let issuer_target = Target::parse(&settings.issuer).map_err(|_| SettingsError::Issuer)?;

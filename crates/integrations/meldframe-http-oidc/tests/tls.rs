@@ -246,6 +246,28 @@ fn an_https_issuer_with_a_name_is_accepted_and_every_other_https_address_is_not(
 }
 
 #[test]
+fn a_name_that_looks_local_is_an_ordinary_name_and_only_the_bare_localhost_is_refused() {
+    // Deliberate: the address rule refuses an IP address and the one-label `localhost`, and nothing else by meaning. A
+    // name under `.localhost`, `.local`, `.internal`, `.home.arpa` or a service that resolves to a local address
+    // (`127.0.0.1.nip.io`) passes, because a deployment with a private authority and `pin_address` may need such a name;
+    // what keeps it from being any host is the certificate chain and the name, checked on every connection. If this
+    // is ever changed to refuse the reserved suffixes, this test and the words of AGENTS.md and ADR-0022 change with it.
+    let ok = |issuer: &str| Settings::new(issuer, WEB, SECRET, REDIRECT);
+    for name in [
+        "https://a.localhost",
+        "https://idp.local",
+        "https://idp.internal/api/auth",
+        "https://gatehouse.home.arpa",
+        "https://127.0.0.1.nip.io",
+    ] {
+        assert!(ok(name).is_ok(), "{name}");
+    }
+    for name in ["https://localhost", "https://localhost:8443/api/auth"] {
+        assert_eq!(ok(name).unwrap_err(), SettingsError::Issuer, "{name}");
+    }
+}
+
+#[test]
 fn the_pinned_name_and_the_extra_root_are_held_to_rules_of_their_own() {
     let base = || settings_for("https://idp.example.com/api/auth");
     let ip = IpAddr::V4(Ipv4Addr::LOCALHOST);
@@ -295,8 +317,10 @@ fn bytes_that_are_no_certificate_make_no_client() {
 
 #[test]
 fn the_client_has_no_way_to_skip_a_check_of_the_certificate() {
-    // The source of the crate names none of the switches that turn a certificate or a name check off, and has no
-    // `unsafe`. A new one is a decision for the owner, not an edit.
+    // An honesty aid, not a proof: a text scan of the source and the manifest for the names of the switches that turn a
+    // certificate or a name check off. It does not see a switch reached under another name (a macro, a trait object a
+    // dependency hands back), and the behaviour is held by the tests above (a wrong chain, name and date are refused).
+    // A new name on this list is a decision for the owner, not an edit.
     let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
     let mut seen = 0;
     let mut stack = vec![src];
@@ -318,6 +342,9 @@ fn the_client_has_no_way_to_skip_a_check_of_the_certificate() {
                         "https_only(false)",
                         "native_tls",
                         "tls_built_in_root_certs(false)",
+                        "use_preconfigured_tls",
+                        "ServerCertVerifier",
+                        "tls_certs_only",
                     ] {
                         assert!(
                             !line.contains(banned),
@@ -331,4 +358,18 @@ fn the_client_has_no_way_to_skip_a_check_of_the_certificate() {
         }
     }
     assert!(seen > 10, "the scan read the source ({seen} files)");
+
+    // The manifest: no other TLS stack, and no feature of a dependency that names a way round the checks.
+    let manifest = std::fs::read_to_string(
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("Cargo.toml"),
+    )
+    .unwrap();
+    for line in manifest
+        .lines()
+        .filter(|l| !l.trim_start().starts_with('#'))
+    {
+        for banned in ["native-tls", "default-tls", "danger", "rustls-no-provider"] {
+            assert!(!line.contains(banned), "{banned} in Cargo.toml: {line}");
+        }
+    }
 }

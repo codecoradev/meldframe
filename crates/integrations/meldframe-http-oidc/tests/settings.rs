@@ -253,6 +253,7 @@ fn no_error_repeats_what_it_was_given() {
         SettingsError::RedirectUri,
         SettingsError::Timeout,
         SettingsError::HttpClient,
+        SettingsError::NoCaCertificates,
     ] {
         assert!(error.to_string().len() > 20, "{error:?}");
     }

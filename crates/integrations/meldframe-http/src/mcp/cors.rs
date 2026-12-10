@@ -3,10 +3,14 @@
 //! The credential of `/mcp` is a bearer header and never a cookie, so a listed origin gains nothing beyond what holding
 //! the token gives, and `Access-Control-Allow-Credentials` is never sent. The layer touches only `/mcp` and the
 //! protected-resource metadata (`/.well-known/oauth-protected-resource`), and only for an `Origin` that equals a listed
-//! one to the byte: the origin is echoed (never `*`), `Vary: Origin` is set, and `WWW-Authenticate` and `Mcp-Session-Id`
-//! are exposed so a page can read the challenge that starts discovery. A preflight from a listed origin is answered `204`
-//! before the credential gate (a preflight carries none); one from any other origin goes on as it did before and
-//! gets no header. A request with no `Origin` (a server-side client, as a connector's backend is) is untouched.
+//! one to the byte: the origin is echoed (never `*`) and `WWW-Authenticate` and `Mcp-Session-Id` are exposed so a page
+//! can read the challenge that starts discovery. A preflight from a listed origin is answered `204` before the credential
+//! gate (a preflight carries none); one from any other origin goes on as it did before and gets no CORS header. A
+//! request with no `Origin` (a server-side client, as a connector's backend is) gets no CORS header either.
+//!
+//! `Vary: Origin` is on every answer for a covered path once origins are listed, whatever the `Origin` was (listed,
+//! unlisted or absent), because the answer depends on it and the protected-resource documents are `Cache-Control:
+//! public, max-age=300`: a shared cache that kept the answer made for one origin must not serve it to another.
 
 use axum::{
     Router,
@@ -36,13 +40,14 @@ impl McpCors {
     /// The comma separated list of the operator: `Ok(None)` for an empty one, an error that names the entry for any that
     /// is not an exact origin. An origin is `https://` and a lower-case DNS name of two labels or more (an optional port
     /// of 1 to 65535), or `http://` and `localhost` or `127.0.0.1` (the inspector on a developer machine); a wildcard, a
-    /// path, a user name, an IP address other than loopback and a name with capitals are refused.
+    /// path, a user name, an IP address other than loopback, a name with capitals and the scheme's own port (`:443` for
+    /// `https`, `:80` for `http`, which a browser leaves out of an origin, so the entry could never match) are refused.
     pub fn parse(list: &str) -> Result<Option<McpCors>, String> {
         let mut origins = Vec::new();
         for entry in list.split(',').map(str::trim).filter(|e| !e.is_empty()) {
             if !origin_ok(entry) {
                 return Err(format!(
-                    "{entry:?} is not an exact origin (https://name or http://localhost, no path, no wildcard)"
+                    "{entry:?} is not an exact origin (https://name or http://localhost, no path, no wildcard, and no default port: a browser leaves :443 and :80 out of an origin)"
                 ));
             }
             if !origins.iter().any(|o| o == entry) {
@@ -66,10 +71,16 @@ impl McpCors {
     }
 
     async fn handle(self, req: Request, next: Next) -> Response {
-        let origin = covered(req.uri().path())
-            .then(|| listed(req.headers(), &self.origins))
-            .flatten();
-        let Some(origin) = origin else {
+        if !covered(req.uri().path()) {
+            return next.run(req).await;
+        }
+        let mut reply = self.cors(req, next).await;
+        vary_on_origin(reply.headers_mut());
+        reply
+    }
+
+    async fn cors(self, req: Request, next: Next) -> Response {
+        let Some(origin) = listed(req.headers(), &self.origins) else {
             return next.run(req).await;
         };
         let preflight = req.method() == Method::OPTIONS
@@ -86,7 +97,7 @@ impl McpCors {
                 HeaderValue::from_static(HEADERS),
             );
             h.insert("access-control-max-age", HeaderValue::from_static(MAX_AGE));
-            allow(h, origin);
+            h.insert("access-control-allow-origin", origin);
             return reply;
         }
         let mut reply = next.run(req).await;
@@ -95,7 +106,7 @@ impl McpCors {
             "access-control-expose-headers",
             HeaderValue::from_static(EXPOSED),
         );
-        allow(h, origin);
+        h.insert("access-control-allow-origin", origin);
         reply
     }
 }
@@ -118,9 +129,17 @@ fn listed(headers: &HeaderMap, origins: &[String]) -> Option<HeaderValue> {
     origins.iter().any(|o| o == text).then(|| value.clone())
 }
 
-fn allow(h: &mut HeaderMap, origin: HeaderValue) {
-    h.insert("access-control-allow-origin", origin);
-    h.append(header::VARY, HeaderValue::from_static("origin"));
+/// `Vary: Origin`, once: not added when the answer already says it (or `*`, which covers it).
+fn vary_on_origin(h: &mut HeaderMap) {
+    let said = h
+        .get_all(header::VARY)
+        .iter()
+        .filter_map(|v| v.to_str().ok())
+        .flat_map(|v| v.split(','))
+        .any(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "origin" | "*"));
+    if !said {
+        h.append(header::VARY, HeaderValue::from_static("origin"));
+    }
 }
 
 /// An exact origin, as `parse` describes it.
@@ -136,7 +155,9 @@ fn origin_ok(entry: &str) -> bool {
         Some((host, port)) => (host, Some(port)),
         None => (rest, None),
     };
-    let port_ok = port.is_none_or(|p| meldframe_text::port_number(p, None));
+    // A browser leaves the scheme's own port out of an origin, so an entry that writes it would never match.
+    let own = if https { 443 } else { 80 };
+    let port_ok = port.is_none_or(|p| meldframe_text::port_number(p, Some(own)));
     let host_ok = if https {
         meldframe_text::dns_name(host, 2)
     } else {

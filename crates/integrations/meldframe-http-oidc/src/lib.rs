@@ -22,6 +22,7 @@
 //! subject and no secret.
 
 pub mod admin;
+mod build_failure;
 mod cache;
 mod client;
 mod clock;

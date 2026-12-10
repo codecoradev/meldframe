@@ -182,6 +182,81 @@ async fn other_paths_never_get_cors_even_for_a_listed_origin() {
     }
 }
 
+/// Every `Vary` value of an answer, lower-cased, split at commas.
+fn vary(r: &reqwest::Response) -> Vec<String> {
+    r.headers()
+        .get_all("vary")
+        .iter()
+        .flat_map(|v| v.to_str().unwrap().split(','))
+        .map(|v| v.trim().to_ascii_lowercase())
+        .collect()
+}
+
+#[tokio::test]
+async fn every_answer_for_a_covered_path_varies_on_origin_listed_or_not() {
+    // The protected-resource documents are `Cache-Control: public, max-age=300`: a shared cache that stored the answer
+    // for one origin (or for none) must not serve it to another, so `Vary: Origin` is on every answer of a covered path.
+    let addr = behind_cors(CLAUDE).await;
+    for path in [
+        "/mcp",
+        "/.well-known/oauth-protected-resource",
+        "/.well-known/oauth-protected-resource/mcp",
+    ] {
+        let client = reqwest::Client::new();
+        let url = format!("http://{addr}{path}");
+        let listed = client.get(&url).header("origin", CLAUDE).send().await;
+        let unlisted = client
+            .get(&url)
+            .header("origin", "https://evil.example")
+            .send()
+            .await;
+        let none = client.get(&url).send().await;
+        let preflight_other = preflight(addr, path, "https://evil.example").await;
+        let preflight_listed = preflight(addr, path, CLAUDE).await;
+        for (what, r) in [
+            ("listed", listed.unwrap()),
+            ("unlisted", unlisted.unwrap()),
+            ("no origin", none.unwrap()),
+            ("preflight from an unlisted origin", preflight_other),
+            ("preflight from a listed origin", preflight_listed),
+        ] {
+            let all = vary(&r);
+            assert_eq!(
+                all.iter().filter(|v| *v == "origin").count(),
+                1,
+                "{path} {what}: {all:?}"
+            );
+        }
+    }
+    // A path the layer is not for gets nothing from it.
+    let r = reqwest::Client::new()
+        .get(format!("http://{addr}/v1/health"))
+        .header("origin", CLAUDE)
+        .send()
+        .await
+        .unwrap();
+    assert!(!vary(&r).iter().any(|v| v == "origin"));
+}
+
+#[test]
+fn an_entry_with_the_default_port_can_never_match_a_browser_and_is_refused() {
+    // A browser writes `https://claude.ai`, never `https://claude.ai:443`, so such an entry would list nothing.
+    for bad in [
+        "https://claude.ai:443",
+        "http://localhost:80",
+        "http://127.0.0.1:80",
+    ] {
+        let error = McpCors::parse(bad).unwrap_err();
+        assert!(
+            error.contains("default port") && error.contains(bad),
+            "{bad}: {error}"
+        );
+    }
+    // The other scheme's default port is an ordinary port.
+    assert!(McpCors::parse("https://claude.ai:80").unwrap().is_some());
+    assert!(McpCors::parse("http://localhost:443").unwrap().is_some());
+}
+
 #[test]
 fn the_list_is_exact_origins_and_nothing_else() {
     assert!(McpCors::parse("").unwrap().is_none());
