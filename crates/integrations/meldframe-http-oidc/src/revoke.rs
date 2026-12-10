@@ -1,11 +1,16 @@
 //! The server-to-server revoke of a person's grant for one client at the identity provider (ADR-0022, slice 16b).
 //!
-//! `POST <issuer>/grants/revoke` with `{"user_sub", "client_id"}`, authenticated as the confidential client of the web
-//! sign-in (`client_secret_basic`), answered `{"revoked": true|false}`. The body shape is the ADR's. **The path, the
-//! authentication and every status are the fake provider's own invention** (`crates/core/meldframe-fake-idp`), which M2 S0
-//! must confirm against the real Gatehouse, and so is what `false` means: the ADR does not assume it, because the call is
-//! idempotent and `false` cannot be told from a failure. This module reads `false` as what it is, an answer that is not a
-//! confirmation, and leaves the policy to the caller.
+//! `POST <issuer origin>/api/internal/oauth/grants/revoke` with `{"user_sub", "client_id"}`, authenticated with HTTP
+//! Basic as the confidential client of the web sign-in (the client id and the secret form-encoded before the base64, RFC
+//! 6749 section 2.3.1), answered `{"revoked": true|false}`. This is the shape of Gatehouse's own route, read from its source
+//! and its runbook (`src/routes/internal-oauth.ts`, `docs/runbook-security.md`), and **not yet run against a live
+//! Gatehouse**: the web client must be listed in the provider's `OAUTH_GRANT_REVOKE_CLIENTS` (read on each call), a bad or
+//! unknown credential is `401 {"error":"invalid_client"}`, a client that is valid and not listed is `403
+//! {"error":"forbidden"}`, a body that is not the pair is `400 {"error":"invalid_request"}`, and each of the two members is
+//! a non-empty string of at most 255 characters. The call is idempotent, so `false` cannot be told from a done revoke:
+//! this module reads `false` as what it is, an answer that is not a confirmation, and leaves the policy to the caller.
+//! Access tokens already issued are JWTs and stay good at the provider until they expire; Meldframe's grant table is what
+//! refuses them at once.
 //!
 //! It has the limits of every call of this client (`fetch.rs`: loopback http, no redirect, 5 seconds for the whole
 //! exchange, 64 KiB, JSON only), and its failures are [`OidcError`]s with stable codes that repeat nothing the provider
@@ -25,6 +30,9 @@ use meldframe_oidc::plain_client_id;
 use serde_json::Value;
 
 const JSON: &[&str] = &["application/json"];
+/// The longest `client_id` the provider takes in the body (it holds each member to 255 characters; a subject is held to
+/// `MAX_SUBJECT`, which is the same number).
+const MAX_REVOKE_FIELD: usize = 255;
 
 impl OidcClient {
     /// Asks the provider to revoke the refresh tokens that `client_id` holds for the person `user_sub`: `Ok(true)` when
@@ -36,7 +44,8 @@ impl OidcClient {
     /// again. Nothing the provider says is kept.
     pub async fn revoke_grant(&self, user_sub: &str, client_id: &str) -> Result<bool, OidcError> {
         let sound = meldframe_text::plain(user_sub, MAX_SUBJECT, MAX_SUBJECT).is_ok()
-            && plain_client_id(client_id);
+            && plain_client_id(client_id)
+            && client_id.len() <= MAX_REVOKE_FIELD;
         if !sound {
             return Err(OidcError::Revoke(RevokeProblem::InputInvalid));
         }

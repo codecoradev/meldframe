@@ -304,5 +304,12 @@ fn mcp(
         }
         None => app,
     };
-    app.merge(meldframe_http::mcp::routes(state, shared, config))
+    let app = app.merge(meldframe_http::mcp::routes(state, shared, config));
+    // CORS for a browser-based MCP client, only for the origins the operator lists (checked at start by `boot::plan`).
+    match meldframe_http::mcp::McpCors::parse(
+        &std::env::var("MELDFRAME_MCP_CORS_ORIGINS").unwrap_or_default(),
+    ) {
+        Ok(Some(cors)) => cors.layer(app),
+        _ => app,
+    }
 }

@@ -39,7 +39,8 @@ impl Shared {
             claims.insert("iat".into(), json!(iat));
             claims.insert("exp".into(), json!(exp));
             let jti = match kind {
-                Kind::Id => None,
+                // An ID token and an access token carry no `jti`, as Gatehouse's do (its `claims_supported` lists none).
+                Kind::Id | Kind::Access => None,
                 Kind::Logout if g.has(Fault::ReplayedJti) => Some("jti-replayed".to_owned()),
                 _ => Some(g.random("jti-")),
             };
@@ -92,7 +93,9 @@ impl Shared {
         format!("{input}.{}", B64.encode(signature))
     }
 
-    /// The access token of a grant: a JWT for `resource` (RFC 8707), `scope` as one text.
+    /// The access token of a grant, in the shape Gatehouse's discovery document and documentation give: a JWT whose `aud`
+    /// is a list of `resource` (RFC 8707) and the provider's userinfo endpoint, the client in `azp` (no `client_id`), `sid`,
+    /// `scope` as one text, and no `jti`.
     pub(crate) fn access_token(
         &self,
         client_id: &str,
@@ -101,7 +104,8 @@ impl Shared {
         scope: &[String],
         resource: &str,
     ) -> String {
-        let claims = json!({"aud": resource, "sub": sub, "client_id": client_id, "sid": sid, "scope": scope.join(" ")});
+        let userinfo = format!("{}/userinfo", self.issuer.trim_end_matches('/'));
+        let claims = json!({"aud": [resource, userinfo], "sub": sub, "azp": client_id, "sid": sid, "scope": scope.join(" ")});
         self.mint(Kind::Access, object(claims))
     }
 

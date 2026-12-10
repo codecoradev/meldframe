@@ -1,21 +1,27 @@
-//! The grant revoke endpoint: the server-to-server call Meldframe makes when a person revokes an agent's grant
-//! (ADR-0022).
+//! The grant revoke endpoint: the server-to-server call Meldframe makes when a person revokes an agent's grant,
+//! modelled on Gatehouse's own route (`src/routes/internal-oauth.ts` and `docs/runbook-security.md` of the Gatehouse
+//! repository, read and not run).
 //!
-//! `{"user_sub", "client_id"}` in, `{"revoked": true|false}` out. That much is the ADR's. Everything else here is the fake's invention, which the ADR does not know and M2 S0 must confirm: the path, the authentication of
-//! the caller (`client_secret_basic` by a client with the `may_revoke_grants` flag, `401` for any other, `403` for a
-//! client that may not), a body of exactly those two members (`400` for anything else, `415` for another content
-//! type, `413` over 16 KiB) and what `false` means (nothing was removed).
+//! `POST /api/internal/oauth/grants/revoke` at the ORIGIN of the provider (not under the issuer's path), `{"user_sub",
+//! "client_id"}` in, `{"revoked": true|false}` out. The caller authenticates with HTTP Basic (`client_secret_basic`,
+//! both halves form-encoded) as a confidential client that the provider lists for revokes (`may_revoke_grants`, Gatehouse's
+//! `OAUTH_GRANT_REVOKE_CLIENTS`). The answers are Gatehouse's: `401 {"error":"invalid_client"}` with
+//! `WWW-Authenticate: Basic realm="gatehouse"` for a missing, wrong or unknown credential or a public client, `403
+//! {"error":"forbidden"}` for a client that may not, `400 {"error":"invalid_request"}` for a body that is not the pair (each
+//! member a non-empty string of at most 255 characters), and `200 {"revoked": bool}`. The content type is not read, as
+//! Gatehouse does not read it. Two rules are the fake's and are stricter than Gatehouse's, so that a client that passes
+//! them passes the real one: a body of exactly those two members, none named twice, and at most 16 KiB (`413`).
 //!
 //! What is revoked is the refresh tokens and the codes not yet redeemed that were issued for that person and that
 //! client; an access token already written is a JWT and stays good until it expires, which is why Meldframe keeps a
 //! deny of its own. `true` says something was removed; a pair with nothing to remove is `false`.
 
-use crate::flow::{basic_client, media_is};
+use crate::flow::basic_client;
 use crate::reply::json_reply;
 use crate::state::{Fault, Shared};
 use axum::body::Bytes;
 use axum::extract::State;
-use axum::http::{HeaderMap, StatusCode};
+use axum::http::{HeaderMap, HeaderValue, StatusCode, header};
 use axum::response::Response;
 use serde_json::json;
 use std::sync::Arc;
@@ -27,13 +33,15 @@ pub(crate) async fn revoke(
 ) -> Response {
     let refuse = |status, code: &str| json_reply(status, &json!({ "error": code }));
     let Some(caller) = basic_client(&s, &headers) else {
-        return refuse(StatusCode::UNAUTHORIZED, "invalid_client");
+        let mut reply = refuse(StatusCode::UNAUTHORIZED, "invalid_client");
+        reply.headers_mut().insert(
+            header::WWW_AUTHENTICATE,
+            HeaderValue::from_static("Basic realm=\"gatehouse\""),
+        );
+        return reply;
     };
     if !caller.may_revoke_grants || s.lock().has(Fault::RevokeRefused) {
-        return refuse(StatusCode::FORBIDDEN, "access_denied");
-    }
-    if !media_is(&headers, "application/json") {
-        return refuse(StatusCode::UNSUPPORTED_MEDIA_TYPE, "invalid_request");
+        return refuse(StatusCode::FORBIDDEN, "forbidden");
     }
     let Some((sub, client_id)) = pair(&body) else {
         return refuse(StatusCode::BAD_REQUEST, "invalid_request");
@@ -54,12 +62,12 @@ pub(crate) async fn revoke(
 }
 
 /// `user_sub` and `client_id` of a body that is a JSON object with those two members, each a non-empty string of at
-/// most 2,048 bytes, and nothing else; a body that names a member twice is refused (`crate::strict`).
+/// most 255 bytes, and nothing else; a body that names a member twice is refused (`crate::strict`).
 fn pair(body: &[u8]) -> Option<(String, String)> {
     let members = crate::strict::object(body)?;
     let text = |name: &str| {
         let value = members.get(name)?.as_str()?;
-        (!value.is_empty() && value.len() <= 2048).then(|| value.to_owned())
+        (!value.is_empty() && value.len() <= 255).then(|| value.to_owned())
     };
     (members.len() == 2).then_some((text("user_sub")?, text("client_id")?))
 }

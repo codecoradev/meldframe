@@ -273,3 +273,63 @@ async fn the_whole_configuration_starts_and_serves_the_sign_in_route() {
     let (status, _, body) = get(&run, "/v1/session", &[]).await;
     assert_eq!(status, 401, "{body}");
 }
+
+/// CORS for a browser-based MCP client is off by default and on for exactly the origins the operator lists.
+#[tokio::test]
+async fn the_binary_answers_a_preflight_only_for_an_origin_the_operator_listed() {
+    let claude = "https://claude.ai";
+    let mut vars = vec![
+        ("MELDFRAME_PUBLIC_ORIGIN", "https://meldframe.example"),
+        ("MELDFRAME_OIDC_ISSUER", ISSUER),
+    ];
+    vars.extend(CLIENT);
+    async fn ask(port: u16, path: &str, origin: &str) -> (u16, Option<String>) {
+        let r = reqwest::Client::new()
+            .request(
+                reqwest::Method::OPTIONS,
+                format!("http://127.0.0.1:{port}{path}"),
+            )
+            .header("origin", origin)
+            .header("access-control-request-method", "POST")
+            .send()
+            .await
+            .unwrap();
+        (
+            r.status().as_u16(),
+            r.headers()
+                .get("access-control-allow-origin")
+                .and_then(|v| v.to_str().ok().map(str::to_owned)),
+        )
+    }
+    // Unset: no preflight is answered for anyone.
+    let plain = start(&vars);
+    assert_eq!(ask(plain.port, "/mcp", claude).await.1, None);
+    drop(plain);
+    // Listed: the listed origin is echoed on `/mcp` and on the metadata, another gets nothing.
+    let mut listed = vars.clone();
+    listed.push(("MELDFRAME_MCP_CORS_ORIGINS", claude));
+    let run = start(&listed);
+    let echoed = Some(claude.to_owned());
+    assert_eq!(ask(run.port, "/mcp", claude).await, (204, echoed.clone()));
+    assert_eq!(ask(run.port, DOC_PATH, claude).await, (204, echoed));
+    assert_eq!(ask(run.port, "/mcp", "https://evil.example").await.1, None);
+    assert_eq!(ask(run.port, "/v1/session", claude).await.1, None);
+}
+
+#[test]
+fn a_bad_cors_origin_list_stops_the_start_and_names_the_variable() {
+    let mut vars = vec![
+        ("MELDFRAME_PUBLIC_ORIGIN", "https://meldframe.example"),
+        ("MELDFRAME_OIDC_ISSUER", ISSUER),
+    ];
+    vars.extend(CLIENT);
+    for bad in ["*", "https://claude.ai/", "claude.ai", "https://Claude.ai"] {
+        let mut v = vars.clone();
+        v.push(("MELDFRAME_MCP_CORS_ORIGINS", bad));
+        let message = fails(&v);
+        assert!(
+            message.contains("MELDFRAME_MCP_CORS_ORIGINS"),
+            "{bad}: {message}"
+        );
+    }
+}
