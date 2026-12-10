@@ -20,7 +20,7 @@
 //! What a status means is not decided here: the caller reads [`Reply::status`].
 
 use crate::error::Cause;
-use crate::settings::Settings;
+use crate::settings::{Settings, SettingsError};
 use crate::target::Target;
 use meldframe_oidc::strict_object;
 use reqwest::header::{ACCEPT, ACCEPT_ENCODING, AUTHORIZATION, CONTENT_ENCODING, CONTENT_TYPE};
@@ -48,7 +48,7 @@ pub(crate) struct Reply {
 }
 
 impl Fetcher {
-    pub(crate) fn new(settings: &Settings) -> Option<Fetcher> {
+    pub(crate) fn new(settings: &Settings) -> Result<Fetcher, SettingsError> {
         let mut builder = Client::builder()
             .redirect(redirect::Policy::none())
             .timeout(settings.timeout)
@@ -65,13 +65,14 @@ impl Fetcher {
             .tls_version_min(tls::Version::TLS_1_2)
             .user_agent("meldframe-oidc-client");
         for root in &settings.extra_roots {
-            builder = builder.tls_certs_merge([Certificate::from_der(root).ok()?]);
+            let root = Certificate::from_der(root).map_err(|_| SettingsError::HttpClient)?;
+            builder = builder.tls_certs_merge([root]);
         }
         for (host, address) in &settings.pins {
             builder = builder.resolve(host, SocketAddr::new(*address, 0));
         }
-        let client = builder.build().ok()?;
-        Some(Fetcher {
+        let client = builder.build().map_err(|e| crate::build_failure::of(&e))?;
+        Ok(Fetcher {
             client,
             requests: AtomicU64::new(0),
         })
