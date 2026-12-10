@@ -331,6 +331,12 @@ impl Link {
         (self.wake)();
     }
 
+    /// What the request for the bytes of one image came to, for the shell to take with the rest of the outputs. A request of its own
+    /// kind: it is made beside the loop of the link, not in its order, and the link decides nothing about it.
+    pub fn asset(&mut self, id: String, fetched: crate::Fetched) {
+        self.put(Output::Asset { id, fetched });
+    }
+
     fn action(&mut self, action: meldframe_app_model::Action) {
         self.put(Output::Action(action));
     }

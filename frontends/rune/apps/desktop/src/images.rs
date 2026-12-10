@@ -1,0 +1,40 @@
+//! The images of the canvas in the shell: the asks of the host half (`canvas_images_rune::ImageHost`) go to the network half as requests for bytes and what comes back goes to the host, which decides everything about an image.
+
+use crate::State;
+use canvas_ui_rune::Assets;
+use meldframe_net_core::{Fetched, NOT_FOUND};
+
+impl State {
+    /// The host half of the images, for a test that answers its asks itself.
+    #[doc(hidden)]
+    pub fn images(&self) -> &canvas_images_rune::ImageHost {
+        &self.images
+    }
+
+    /// Settle the images the decoders finished, and ask the network half for the bytes of the assets the scene names and nobody has
+    /// asked for (a few at a time). The window calls it from `poll`, which runs on every frame and every wake, after the handlers and
+    /// before the view commits. True when an image changed state, so the view is built again.
+    pub(crate) fn pump_images(&mut self) -> bool {
+        let before = self.images.assets().version();
+        self.images.settle();
+        for id in self.images.pump(&self.app) {
+            // No network half, no bytes: the ask stays out until a caller answers it (`State::asset_arrived`).
+            if let Some(net) = &self.net {
+                net.fetch_asset(&id);
+            }
+        }
+        self.images.assets().version() != before
+    }
+
+    /// What the request for the bytes of an asset came to. True when an image changed state: a refused one is settled at once, and a
+    /// good one is decoded on another thread and settled by a later `poll` (the decoder wakes the window).
+    pub fn asset_arrived(&mut self, id: &str, fetched: Fetched) -> bool {
+        let before = self.images.assets().version();
+        match fetched {
+            Fetched::Bytes(bytes) => self.images.bytes(id, bytes),
+            Fetched::Missing => self.images.missing(id, NOT_FOUND),
+            Fetched::Failed(code) => self.images.failed(id, code),
+        }
+        self.images.assets().version() != before
+    }
+}

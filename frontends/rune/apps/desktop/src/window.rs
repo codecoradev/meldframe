@@ -97,10 +97,11 @@ pub(crate) fn spec_with(
         setup: Some(|state: &mut State, wake: rune::Waker| state.start_web(wake)),
         poll: Some(|state: &mut State, t: f64, tx: &mut rune::Tx| {
             let drained = state.drain_web();
+            let images = state.pump_images();
             state.follow_layers(tx);
             state.focus_dialogs(tx);
             state.focus_error_page(tx);
-            state.poll_toast(t, tx) || drained
+            state.poll_toast(t, tx) || drained || images
         }),
         ..spec
     };
@@ -109,10 +110,11 @@ pub(crate) fn spec_with(
         setup: Some(|state: &mut State, wake: meldframe_net::Waker| state.start(wake)),
         poll: Some(|state: &mut State, t: f64, tx: &mut rune::Tx| {
             let drained = state.drain();
+            let images = state.pump_images();
             state.follow_layers(tx);
             state.focus_dialogs(tx);
             state.focus_error_page(tx);
-            state.poll_toast(t, tx) || drained
+            state.poll_toast(t, tx) || drained || images
         }),
         ..spec
     };

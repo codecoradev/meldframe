@@ -1,8 +1,8 @@
 //! The cache of the scene's canvas element: the element is built for one `App::scene_epoch` and one state of the assets, and handed
 //! on until either moves.
 
-use crate::assets::{Assets, NoAssets};
 use crate::tree::scene;
+use canvas_images_rune::{Assets, NoAssets};
 use meldframe_app::App;
 use rune::El;
 use std::cell::{Cell, RefCell};

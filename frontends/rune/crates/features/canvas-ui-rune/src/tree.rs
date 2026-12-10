@@ -5,9 +5,9 @@
 //!
 //! A scene with no such box is the single shape element it always was, so nothing changes for it.
 
-use crate::assets::Assets;
 use crate::paint::{self, opacities};
 use crate::rich::{self, Needs};
+use canvas_images_rune::Assets;
 use meldframe_camera::Rect;
 use meldframe_render::{PaintedBox, world_rects};
 use rune::shape::Shape;
@@ -22,7 +22,13 @@ pub(crate) fn scene(boxes: &[PaintedBox], assets: &dyn Assets) -> El {
     }
     let mut runs = 0;
     let children = walk.emit(0..boxes.len(), (0.0, 0.0), &mut runs);
-    el().key("canvas").w_full().h_full().children(children)
+    // The texts of the scene are not in the accessibility tree: they are drawn content, a design may hold thousands of them, and
+    // the Layers panel is the list of the nodes that a screen reader gets.
+    el().key("canvas")
+        .w_full()
+        .h_full()
+        .a11y_hidden()
+        .children(children)
 }
 
 /// What the walk over the boxes reads: the placement, the opacity and where each box's contents end.
@@ -89,6 +95,11 @@ impl<'a> Walk<'a> {
             if flat {
                 out.push(flat_run(std::mem::take(&mut run), runs));
                 flat = false;
+            }
+            if needs.text {
+                out.push(rich::text_box(b, &placed(b, place), opacity));
+                i += 1;
+                continue;
             }
             let (rect, next) = (
                 placed(b, place),

@@ -277,6 +277,7 @@ impl Rig {
                 Output::Problem(None) => "ok".into(),
                 Output::Problem(Some(Problem::Refused { status })) => format!("refused {status}"),
                 Output::Problem(Some(Problem::Server { status })) => format!("server {status}"),
+                Output::Asset { id, .. } => format!("asset {id}"),
             })
             .filter(|w| w != "tick")
             .collect()

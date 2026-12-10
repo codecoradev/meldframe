@@ -81,6 +81,19 @@ impl LoadedAssets {
         self.settle(id, AssetState::Ready(pixels));
     }
 
+    /// An image whose decoder has finished: `pixels` is the toolkit's handle on it (`rune::ImageCache`), which keeps the decoded image
+    /// alive for as long as it is held here and by an element that draws it.
+    pub fn decoded(&self, id: &str, pixels: Pixels) {
+        self.settle(id, AssetState::Ready(pixels));
+    }
+
+    /// Forget every asset that is not in `keep`, and every id waiting to be asked for that is not in it: the scene no longer names
+    /// them, so what was held for them (a decoded image can be megabytes) goes. An id named again later is asked for again.
+    pub fn keep_only(&self, keep: &BTreeSet<String>) {
+        self.states.borrow_mut().retain(|id, _| keep.contains(id));
+        self.wanted.borrow_mut().retain(|id| keep.contains(id));
+    }
+
     /// The server has no asset of that id.
     pub fn missing(&self, id: &str, code: &str) {
         self.settle(id, AssetState::Missing(shown(code)));

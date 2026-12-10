@@ -186,6 +186,63 @@
         900.0,
         600.0
       ],
+      "role": "group",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "run-1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/#0/canvas-host/canvas/run-1",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        40.0,
+        900.0,
+        600.0
+      ],
+      "role": "image",
+      "scale": 1.0,
+      "text": null
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "text-t1",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/#0/canvas-host/canvas/text-t1",
+      "radius": 0.0,
+      "rect": [
+        100.0,
+        140.0,
+        200.0,
+        30.0
+      ],
+      "role": "text",
+      "scale": 1.0,
+      "text": "Hello"
+    },
+    {
+      "fill": "#00000000",
+      "focusable": false,
+      "key": "run-2",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 9,
+      "path": "kit-root/#0/canvas-host/canvas/run-2",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        40.0,
+        900.0,
+        600.0
+      ],
       "role": "image",
       "scale": 1.0,
       "text": null
@@ -215,7 +272,7 @@
       "key": "selection",
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/#0/canvas-host/overlay/selection",
       "radius": 0.0,
       "rect": [
@@ -234,7 +291,7 @@
       "key": "handle-nw",
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/#0/canvas-host/overlay/handle-nw",
       "radius": 0.0,
       "rect": [
@@ -253,7 +310,7 @@
       "key": "handle-n",
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/#0/canvas-host/overlay/handle-n",
       "radius": 0.0,
       "rect": [
@@ -272,7 +329,7 @@
       "key": "handle-ne",
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/#0/canvas-host/overlay/handle-ne",
       "radius": 0.0,
       "rect": [
@@ -291,7 +348,7 @@
       "key": "handle-e",
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/#0/canvas-host/overlay/handle-e",
       "radius": 0.0,
       "rect": [
@@ -310,7 +367,7 @@
       "key": "handle-se",
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/#0/canvas-host/overlay/handle-se",
       "radius": 0.0,
       "rect": [
@@ -329,7 +386,7 @@
       "key": "handle-s",
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/#0/canvas-host/overlay/handle-s",
       "radius": 0.0,
       "rect": [
@@ -348,7 +405,7 @@
       "key": "handle-sw",
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/#0/canvas-host/overlay/handle-sw",
       "radius": 0.0,
       "rect": [
@@ -367,7 +424,7 @@
       "key": "handle-w",
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/#0/canvas-host/overlay/handle-w",
       "radius": 0.0,
       "rect": [
@@ -405,7 +462,7 @@
       "key": "text-field",
       "label": null,
       "opacity": 1.0,
-      "parent": 20,
+      "parent": 23,
       "path": "kit-root/#0/canvas-host/text-layer/text-field",
       "radius": 0.0,
       "rect": [
@@ -424,7 +481,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 21,
+      "parent": 24,
       "path": "kit-root/#0/canvas-host/text-layer/text-field/#0",
       "radius": 8.0,
       "rect": [
@@ -443,7 +500,7 @@
       "key": "scroll",
       "label": null,
       "opacity": 1.0,
-      "parent": 22,
+      "parent": 25,
       "path": "kit-root/#0/canvas-host/text-layer/text-field/#0/scroll",
       "radius": 0.0,
       "rect": [
@@ -462,7 +519,7 @@
       "key": "input",
       "label": "Edit text",
       "opacity": 1.0,
-      "parent": 23,
+      "parent": 26,
       "path": "kit-root/#0/canvas-host/text-layer/text-field/#0/scroll/input",
       "radius": 0.0,
       "rect": [

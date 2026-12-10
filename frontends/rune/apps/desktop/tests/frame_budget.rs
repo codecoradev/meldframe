@@ -51,6 +51,8 @@ enum Kind {
     Rounded,
     /// The rounded ones, and the boxes that need an element of their own.
     Rich,
+    /// The rounded ones with every third leaf a short text (1,650 texts), each an element of its own that Rune lays out and shapes.
+    Text,
 }
 
 /// A page, 50 frames and 4,949 rectangles in them.
@@ -82,6 +84,13 @@ fn file(kind: Kind) -> Vec<Node> {
             if f % 10 == 0 && k == 0 {
                 n["x"] = json!(80);
             }
+        }
+        if matches!(kind, Kind::Text) && i % 3 == 0 {
+            n = json!({
+                "id": format!("r{i}"), "type": "text", "parentId": format!("f{f}"),
+                "x": (k % 9) * 10, "y": (k / 9) * 10, "w": 40, "h": 10, "fill": "#336699",
+                "text": format!("Item {i} of the list"), "fontSize": 8,
+            });
         }
         nodes.push(n);
     }
@@ -260,11 +269,17 @@ fn the_same_with_boxes_that_are_elements_of_their_own() {
 }
 
 #[test]
+fn the_same_with_1650_texts() {
+    camera_moves_cost_no_work("text", file(Kind::Text));
+}
+
+#[test]
 fn a_window_with_no_input_commits_no_view_in_sixty_seconds_at_60_hz() {
     for (name, nodes) in [
         ("square", file(Kind::Square)),
         ("rounded", file(Kind::Rounded)),
         ("rich", file(Kind::Rich)),
+        ("text", file(Kind::Text)),
     ] {
         let mut rt = runtime(nodes);
         let (commits, builds) = (rune::commit_generation(), rt.state.shape().builds());

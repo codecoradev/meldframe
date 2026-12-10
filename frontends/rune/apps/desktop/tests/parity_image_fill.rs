@@ -4,8 +4,10 @@
 //! picker again, one undo takes back each choice, and another actor's fill shows in the panel. The picker's own states (failed list,
 //! empty, Load more, a page that is not what the server could send, 200 tiles) are `properties-ui-rune/tests/image.rs`.
 //!
-//! Not asked, and why: the image on the canvas (no host fetches or decodes an asset in the shell yet, so the canvas draws the fill
-//! and not the image: pinned below as a gap), the thumbnails of the tiles (a tile draws a block that names the type, the images are
+//! The image on the canvas: the shell asks for the asset a tile chose, the host decodes the bytes and the canvas draws it (a plain
+//! assertion since the host half of the images; the refusals are `images.rs`).
+//!
+//! Not asked, and why: the thumbnails of the tiles (a tile draws a block that names the type, the images are
 //! not fetched), the route of the list and of an asset (`GET /v1/assets` is the server's and the net crate's), a second Workspace
 //! that must see none of the images (the server's), and a failed thumbnail with Retry previews (there is no thumbnail). Headless on
 //! Linux, the real app layer; no macOS window and no screen reader.
@@ -316,16 +318,30 @@ fn an_image_an_agent_set_shows_in_the_image_row_and_opens_no_picker() {
 }
 
 #[test]
-fn known_gap_the_canvas_draws_no_image_because_the_shell_has_no_host_that_loads_an_asset() {
-    // The app layer has the image on the node and the painter has a place for it (`LoadedAssets`), but nothing in the shell fetches
-    // or decodes an asset, so every image stays loading and the canvas draws the node's fill. The web canvas draws the image
-    // (`image-fill-e2e.mjs` counts its pixels). This test pins the gap and fails when a host settles an asset: then the pixel
-    // probes of `canvas-ui-rune/tests/rich_pixels.rs` are the model for a window test and this one goes.
+fn the_canvas_draws_the_image_a_tile_chose_once_the_shell_has_its_bytes() {
+    // The web canvas draws the image (`image-fill-e2e.mjs` counts its pixels). Here the choice is one op, the shell asks the network half
+    // for the asset (the test reads the ask from the host and answers it as the net half does), the host decodes the bytes and the canvas
+    // draws the image over the node's fill. `images.rs` has the refusals; `canvas-ui-rune/tests/rich_pixels.rs` the pixels.
     let mut rt = open_picker(2);
     click(&mut rt, "image-tile-0");
     assert_eq!(image(&rt, "r1")["assetId"], asset_id(0).as_str());
     assert!(
         element(&rt, "box-r1").is_none(),
-        "no element of the canvas holds an image: the node is flat fill in the shape"
+        "until the bytes come the node is its flat fill"
+    );
+    assert_eq!(rt.state.images().asked(), [asset_id(0)]);
+    let id = asset_id(0);
+    rt.update(|s, _| {
+        s.asset_arrived(&id, meldframe_net_core::Fetched::Bytes(png_bytes(8, 4)));
+    });
+    let until = std::time::Instant::now() + std::time::Duration::from_secs(60);
+    while element(&rt, "image-r1").is_none() {
+        assert!(std::time::Instant::now() < until, "the image was not drawn");
+        std::thread::sleep(std::time::Duration::from_millis(5));
+        rt.frame(0.0);
+    }
+    assert!(
+        element(&rt, "box-r1").is_some(),
+        "the image sits in the body of the node"
     );
 }

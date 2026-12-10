@@ -3,7 +3,7 @@
 //! shadow and a clip are not in it: they are elements (`tree`, `rich`), and the shape is what is left of the boxes without them.
 
 use meldframe_protocol::BorderPosition;
-use meldframe_render::{PaintedBox, world_rects};
+use meldframe_render::{Paint, PaintedBox, world_rects};
 use rune::color::{Color, srgb_decode};
 use rune::shape::{Path, Shape};
 use std::collections::HashMap;
@@ -52,6 +52,10 @@ pub(crate) fn opacities(
 
 /// The fill of a box at `(bx, by)`, with its own alpha times `opacity`.
 pub(crate) fn fill(shape: Shape, b: &PaintedBox, (bx, by): (f64, f64), opacity: f64) -> Shape {
+    // The fill of a text is the colour of its glyphs, which are an element (`rich::text_box`), never a block under them.
+    if b.paint == Paint::Text {
+        return shape;
+    }
     match b.painted_fill() {
         Some((rgb, alpha)) => shape.fill_path(
             &rounded(bx, by, b.w, b.h, b.radius),

@@ -28,6 +28,8 @@
 //! Not in this slice: TLS of any kind (an `https://` origin is refused: this half speaks to a development server on one machine,
 //! as the native one does).
 
+#[cfg(target_arch = "wasm32")]
+mod asset;
 mod clock;
 mod config;
 mod driver;
@@ -49,7 +51,7 @@ pub use driver::WebNet;
 #[cfg(target_arch = "wasm32")]
 pub use fetch::upload;
 pub use meldframe_net_core::link::Fallback;
-pub use meldframe_net_core::{Loaded, Method, NoAnswer, Output, Problem};
+pub use meldframe_net_core::{Fetched, Loaded, Method, NoAnswer, Output, Problem};
 #[cfg(target_arch = "wasm32")]
 pub use timer::now_ms;
 

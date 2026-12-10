@@ -52,21 +52,70 @@ impl RuneMeasurer {
         if !(size.is_finite() && size > 0.0) {
             return (0.0, 0.0);
         }
-        let base = TextStyle::new(size.min(MAX_MEASURE) as f32, f32::from(node.font_weight));
-        // The pin: one measured `M` with no wrapping, rounded up to a whole pixel, as the export takes its `line-height`.
-        let line = rune::text::measure("M", &[], base, None).1.ceil().max(1.0);
-        let style = base.lh(line);
-        let text = if node.text.is_empty() {
-            " "
-        } else {
-            node.text.as_str()
-        };
+        let style = pinned_style(size, node.font_weight);
+        let shown = drawn_text(&node.text);
+        let text = if shown.is_empty() { " " } else { &*shown };
         let wrap = wrap_w
             .filter(|w| w.is_finite())
             .map(|w| w.clamp(0.0, MAX_MEASURE) as f32);
         let (w, h) = rune::text::measure(text, &[], style, wrap);
         (size_of(f64::from(w)), size_of(f64::from(h)))
     }
+}
+
+/// The style a text of `size` and `weight` is measured and drawn with: Rune's face at that size and weight with the line height
+/// pinned to a whole pixel, the height of one measured `M` rounded up (see [`RuneMeasurer`]). The size is held to
+/// `1..=`[`MAX_MEASURE`] (the web canvas draws nothing below a pixel). The measurer and the canvas ask this one function, so the
+/// box the layout sized and the lines the canvas draws in it cannot disagree about a line. The pin is remembered for each size
+/// and weight, since a scene of thousands of texts has a handful of them.
+pub fn pinned_style(size: f64, weight: u16) -> TextStyle {
+    use std::cell::RefCell;
+    use std::collections::HashMap;
+    thread_local! {
+        static PINS: RefCell<HashMap<(u32, u16), f32>> = RefCell::new(HashMap::new());
+    }
+    let size = if size.is_finite() {
+        size.clamp(1.0, MAX_MEASURE) as f32
+    } else {
+        1.0
+    };
+    let base = TextStyle::new(size, f32::from(weight));
+    let line = PINS.with(|pins| {
+        let mut pins = pins.borrow_mut();
+        if pins.len() >= PIN_CACHE {
+            pins.clear();
+        }
+        *pins
+            .entry((size.to_bits(), weight))
+            .or_insert_with(|| rune::text::measure("M", &[], base, None).1.ceil().max(1.0))
+    });
+    base.lh(line)
+}
+
+/// How many (size, weight) pairs [`pinned_style`] remembers before it forgets them all: a file can hold any number of sizes.
+const PIN_CACHE: usize = 512;
+
+/// The most characters of a text that are measured and drawn: the file's own limit (`Limits::max_text`) is 20,000, so this
+/// only bounds what a host that bypasses the checks could hand over.
+pub const MAX_DRAWN_CHARS: usize = 20_000;
+
+/// The text of a node as it is measured and drawn: the control characters other than the line break and the tab are left out (a NUL or an
+/// escape draws as a box or breaks a run in some engines, and nothing about a design needs one), and no more than
+/// [`MAX_DRAWN_CHARS`] characters are kept. Everything else is the file's own text, bidirectional controls and zero width
+/// characters included: a text of a design is content, a right to left text needs them, and what they reorder is only the text
+/// of the one element that shows it.
+pub fn drawn_text(text: &str) -> std::borrow::Cow<'_, str> {
+    // The controls only: `meldframe_text::is_hidden_text` also holds the format characters, which a design's text keeps.
+    let keep = |c: char| c == '\n' || c == '\t' || !meldframe_text::is_control_char(c);
+    if text.chars().count() <= MAX_DRAWN_CHARS && text.chars().all(keep) {
+        return std::borrow::Cow::Borrowed(text);
+    }
+    std::borrow::Cow::Owned(
+        text.chars()
+            .filter(|c| keep(*c))
+            .take(MAX_DRAWN_CHARS)
+            .collect(),
+    )
 }
 
 /// A number as one side of a size: not a number is 0, and the largest a host may answer is the cap.

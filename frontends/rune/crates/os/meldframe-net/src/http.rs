@@ -4,6 +4,7 @@
 
 use crate::config::Config;
 use meldframe_net_core::{Answer, Method, NoAnswer};
+use meldframe_protocol::MAX_ASSET_BYTES;
 use std::time::Duration;
 
 /// How long one request may take, from the first byte sent to the last byte read.
@@ -65,5 +66,25 @@ impl Http {
             .read_to_string()
             .map_err(|_| NoAnswer)?;
         Ok((status, text))
+    }
+
+    /// `GET` of one asset's bytes: the status and the body, read up to one byte past the limit of an upload (so that an answer that is
+    /// too long is seen as too long and not cut to a valid length). `Err` when no answer came or the body was longer still.
+    pub fn get_bytes(&self, path: &str) -> Result<(u16, Vec<u8>), NoAnswer> {
+        let url = self.config.server.http(path);
+        let mut response = self
+            .agent
+            .get(&url)
+            .header("authorization", &self.config.token.bearer())
+            .call()
+            .map_err(|_| NoAnswer)?;
+        let status = response.status().as_u16();
+        let body = response
+            .body_mut()
+            .with_config()
+            .limit(MAX_ASSET_BYTES as u64 + 1)
+            .read_to_vec()
+            .map_err(|_| NoAnswer)?;
+        Ok((status, body))
     }
 }

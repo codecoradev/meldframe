@@ -1,11 +1,12 @@
 //! The part of a shell's network half that needs no platform (E8.4.2). The native client (`meldframe-net`, threads and blocking
 //! sockets) and the browser's (`meldframe-net-web`, `fetch` and `WebSocket`) carry out the effects of the app layer on
 //! different machinery but with the same routes, so what does not depend on the machinery is here, once: the paths and bodies of
-//! the routes ([`paths`]), the request behind each effect that is not an op ([`routes`]), the reading of a snapshot ([`load`])
+//! the routes ([`paths`]), the request behind each effect that is not an op ([`routes`]), the route of an image's bytes ([`asset_path`], [`of_asset_answer`]), the reading of a snapshot ([`load`])
 //! and of a frame of the live socket ([`frames`]), the reading of a page of changes for the polling fallback, and the connection
 //! itself as a machine with no platform in it ([`link`]). It opens no socket and starts no thread, and builds for every target.
 
 mod access;
+mod asset;
 mod changes;
 mod frames;
 pub mod link;
@@ -16,6 +17,7 @@ mod routes;
 mod steps;
 
 pub use access::{LOGIN_PATH, access_call, login_path};
+pub use asset::{EMPTY, Fetched, NOT_FOUND, TOO_LARGE, UNAVAILABLE, asset_path, of_asset_answer};
 pub use changes::{of_changes, page_actions};
 pub use frames::{Heard, hear};
 pub use load::{LoadOutcome, Loaded, Problem, of_answer, of_load};
@@ -45,4 +47,7 @@ pub enum Output {
     Action(Action),
     /// What is wrong with reaching the server, or `None` once the server answered again. Words for it are the shell's.
     Problem(Option<Problem>),
+    /// What the request for the bytes of one image came to (the canvas asked for it; a shell that has no host to decode images drops
+    /// it). Not an action: the app layer has no rule about an image's bytes.
+    Asset { id: String, fetched: Fetched },
 }

@@ -24,7 +24,7 @@
     "key": "toast-region",
     "label": null,
     "opacity": 1.0,
-    "parent": 5,
+    "parent": 7,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/toast-region",
     "radius": 0.0,
     "rect": [
@@ -43,7 +43,7 @@
     "key": "notice-1",
     "label": null,
     "opacity": 1.0,
-    "parent": 6,
+    "parent": 8,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/toast-region/notice-1",
     "radius": 8.0,
     "rect": [
@@ -62,7 +62,7 @@
     "key": "text",
     "label": null,
     "opacity": 1.0,
-    "parent": 7,
+    "parent": 9,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/toast-region/notice-1/text",
     "radius": 0.0,
     "rect": [
@@ -81,7 +81,7 @@
     "key": "toast-close",
     "label": "Dismiss",
     "opacity": 1.0,
-    "parent": 7,
+    "parent": 9,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/toast-region/notice-1/toast-close",
     "radius": 8.0,
     "rect": [
@@ -100,7 +100,7 @@
     "key": "icon",
     "label": null,
     "opacity": 1.0,
-    "parent": 9,
+    "parent": 11,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/toast-region/notice-1/toast-close/icon",
     "radius": 0.0,
     "rect": [
@@ -119,7 +119,7 @@
     "key": "banners",
     "label": null,
     "opacity": 1.0,
-    "parent": 5,
+    "parent": 7,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners",
     "radius": 0.0,
     "rect": [
@@ -138,7 +138,7 @@
     "key": "banner-region-alert",
     "label": null,
     "opacity": 1.0,
-    "parent": 11,
+    "parent": 13,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-alert",
     "radius": 0.0,
     "rect": [
@@ -157,7 +157,7 @@
     "key": "banner-region-status",
     "label": null,
     "opacity": 1.0,
-    "parent": 11,
+    "parent": 13,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status",
     "radius": 0.0,
     "rect": [
