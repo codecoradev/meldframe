@@ -106,16 +106,15 @@ impl FileIndex for MemoryFiles {
         made.ok_or_else(|| FileError::Unavailable("the room is gone".into()))
     }
 
-    fn ensure(&self, workspace: &str, file: &str, at_ms: u64) -> Result<bool, FileError> {
-        let mut store = self.store()?;
-        let room = room_key(workspace, file);
-        if store.room_meta(&room).is_some() {
-            return Ok(false);
+    fn admits(&self, workspace: &str, file: &str) -> Result<(), FileError> {
+        let store = self.store()?;
+        if store.room_meta(&room_key(workspace, file)).is_some() {
+            return Ok(());
         }
         if of_workspace(&store, workspace).len() >= MAX_FILES_PER_WORKSPACE {
             return Err(FileError::Full);
         }
-        Ok(store.ensure_room(&room, at_ms))
+        Ok(())
     }
 
     fn rename(
@@ -136,7 +135,7 @@ impl FileIndex for MemoryFiles {
     fn delete(&self, workspace: &str, file: &str) -> Result<Removed, FileError> {
         let gone = self.store()?.remove_room(&room_key(workspace, file));
         gone.map(|m| Removed {
-            ops: m.seq,
+            ops: m.ops,
             bytes: m.bytes,
         })
         .ok_or(FileError::NotFound)

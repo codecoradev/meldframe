@@ -219,8 +219,8 @@ fn a_memory_store_stamps_its_rooms_and_forgets_a_removed_one() {
         "a second remove finds nothing and tells no one"
     );
     assert_eq!(*told.lock().unwrap(), ["a"]);
-    // A room made again starts from 1.
-    assert_eq!(store.append("a", op(1)).unwrap().seq, 1);
+    // A room made again counts from above the old head (2), one number skipped: 4, not 1 (ADR-0029).
+    assert_eq!(store.append("a", op(1)).unwrap().seq, 4);
 }
 
 #[test]

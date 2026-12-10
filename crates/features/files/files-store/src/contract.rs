@@ -13,12 +13,23 @@ pub const AT: u64 = 1_700_000_000_000;
 /// What an adapter gives the cases.
 pub trait Harness: Sync {
     fn index(&self) -> &dyn FileIndex;
-    /// Write `n` ops to the file as the server does: [`FileIndex::ensure`] first (its answer is returned, so a full
-    /// workspace refuses the first op), then the append of each op.
+    /// Write `n` ops to the file as the server does: [`FileIndex::admits`] first (its answer is returned, so a full
+    /// workspace refuses the first op and nothing is made), then the append of each op, which makes the file.
     fn write(&self, workspace: &str, file: &str, n: usize) -> Result<(), FileError>;
     /// The number of the last op of the file in the log, 0 when there is none: what the log says, apart from the index.
     fn log_seq(&self, workspace: &str, file: &str) -> u64;
+    /// The numbers of the ops of the file after `after`, in order, as the log reads them.
+    fn seqs_after(&self, workspace: &str, file: &str, after: u64) -> Vec<u64>;
+    /// The store's `seq_floor` of the file: the number below which this name has no ops, in its current generation or,
+    /// when it has no row, in the next one.
+    fn seq_floor(&self, workspace: &str, file: &str) -> u64;
 }
+
+pub use crate::contract_floor::{
+    a_file_with_no_ops_that_is_deleted_leaves_no_floor,
+    a_recreated_empty_file_starts_at_its_floor_and_a_third_generation_climbs,
+    a_recreated_file_numbers_its_ops_above_the_old_head,
+};
 
 fn title(s: &str) -> Title {
     Title::parse(s).unwrap()
@@ -88,13 +99,27 @@ pub fn a_file_that_exists_only_through_its_ops_is_listed_with_its_last_op(h: &dy
     assert_eq!(later.created_ms, e.created_ms);
 }
 
-pub fn ensure_makes_a_file_once_and_answers_whether_it_did(h: &dyn Harness) {
-    assert!(h.index().ensure("ws", "e", AT).unwrap());
-    assert!(!h.index().ensure("ws", "e", AT + 5).unwrap());
-    let e = h.index().get("ws", "e").unwrap().unwrap();
-    assert_eq!((e.seq, e.created_ms), (0, AT), "the first call stamped it");
+pub fn admits_answers_for_a_first_op_and_makes_nothing(h: &dyn Harness) {
+    h.index().admits("ws", "new").unwrap();
+    assert_eq!(
+        h.index().get("ws", "new").unwrap(),
+        None,
+        "a look made no file"
+    );
+    assert!(h.index().list("ws", 50, None).unwrap().items.is_empty());
     h.index().create("ws", "c", None, AT).unwrap();
-    assert!(!h.index().ensure("ws", "c", AT).unwrap());
+    h.index().admits("ws", "c").unwrap();
+    h.write("ws", "w", 1).unwrap();
+    assert_eq!(ids(h, "ws").len(), 2);
+}
+
+pub fn a_file_whose_first_op_was_never_written_is_not_listed(h: &dyn Harness) {
+    // The server asks `admits`, and the file is made by the first op that is accepted: a first op that is refused
+    // (a bad command, a conflict, a missing dependency) never reaches the store, so no empty file takes a place.
+    h.index().admits("ws", "refused").unwrap();
+    assert_eq!(ids(h, "ws"), Vec::<String>::new());
+    h.write("ws", "kept", 1).unwrap();
+    assert_eq!(ids(h, "ws"), ["kept"]);
 }
 
 pub fn rename_sets_and_clears_a_title_and_moves_nothing_else(h: &dyn Harness) {
@@ -283,10 +308,7 @@ pub fn a_workspace_holds_at_most_the_limit_and_a_delete_frees_a_place(h: &dyn Ha
         h.index().create("ws", "over", None, AT).unwrap_err(),
         FileError::Full
     );
-    assert_eq!(
-        h.index().ensure("ws", "over", AT).unwrap_err(),
-        FileError::Full
-    );
+    assert_eq!(h.index().admits("ws", "over").unwrap_err(), FileError::Full);
     assert_eq!(h.write("ws", "over", 1).unwrap_err(), FileError::Full);
     assert_eq!(
         h.index().get("ws", "over").unwrap(),
@@ -294,7 +316,7 @@ pub fn a_workspace_holds_at_most_the_limit_and_a_delete_frees_a_place(h: &dyn Ha
         "a refusal left nothing"
     );
     // A file that is there needs no place, a rename needs none, and another workspace has its own count.
-    assert!(!h.index().ensure("ws", "f0", AT).unwrap());
+    h.index().admits("ws", "f0").unwrap();
     h.index().rename("ws", "f0", None).unwrap();
     h.write("ws", "f1", 1).unwrap();
     h.index().create("ws2", "x", None, AT).unwrap();
@@ -310,17 +332,15 @@ pub fn two_creates_at_once_cannot_both_take_the_last_place(h: &dyn Harness) {
     for i in 0..MAX_FILES_PER_WORKSPACE - 1 {
         h.index().create("ws", &format!("f{i}"), None, AT).unwrap();
     }
+    // Creates race for the store's own lock. The first op of a new name asks `admits` and writes under the server's lock, so
+    // a write is never concurrent with another write or a create of the same process.
     let results: Vec<Result<(), FileError>> = std::thread::scope(|s| {
         let tasks: Vec<_> = (0..6)
             .map(|t| {
                 s.spawn(move || {
-                    if t % 2 == 0 {
-                        h.index()
-                            .create("ws", &format!("race{t}"), None, AT)
-                            .map(|_| ())
-                    } else {
-                        h.write("ws", &format!("race{t}"), 1)
-                    }
+                    h.index()
+                        .create("ws", &format!("race{t}"), None, AT)
+                        .map(|_| ())
                 })
             })
             .collect();
@@ -425,7 +445,11 @@ macro_rules! files_contract {
             a_made_file_is_listed_with_its_title_and_no_ops,
             a_name_that_is_taken_is_refused_whether_it_was_made_or_written,
             a_file_that_exists_only_through_its_ops_is_listed_with_its_last_op,
-            ensure_makes_a_file_once_and_answers_whether_it_did,
+            admits_answers_for_a_first_op_and_makes_nothing,
+            a_file_whose_first_op_was_never_written_is_not_listed,
+            a_recreated_file_numbers_its_ops_above_the_old_head,
+            a_recreated_empty_file_starts_at_its_floor_and_a_third_generation_climbs,
+            a_file_with_no_ops_that_is_deleted_leaves_no_floor,
             rename_sets_and_clears_a_title_and_moves_nothing_else,
             delete_removes_the_file_and_says_what_it_freed,
             a_workspace_never_reaches_another_workspaces_files,

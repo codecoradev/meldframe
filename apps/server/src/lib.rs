@@ -8,6 +8,8 @@ mod calls;
 mod clock;
 mod config;
 mod error;
+#[cfg(feature = "files")]
+mod file_admit;
 mod files;
 mod http;
 mod limits;

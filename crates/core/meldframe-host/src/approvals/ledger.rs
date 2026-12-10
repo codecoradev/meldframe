@@ -12,6 +12,11 @@ use std::hash::{BuildHasher, Hasher};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+/// The approval a call spent, if it spent one (see [`Approvals::begin_file_delete`]).
+#[derive(Debug)]
+#[must_use = "a call that fails after spending an approval gives it back with Approvals::unspend"]
+pub struct Spent(Option<String>);
+
 /// The approvals of a process, and the log of their decisions.
 #[derive(Debug)]
 pub struct Approvals {
@@ -136,15 +141,29 @@ impl Approvals {
         policy: Policy,
         at: u64,
     ) -> Result<(), ApprovalRefusal> {
+        self.begin_file_delete(who, file, policy, at).map(|_| ())
+    }
+
+    /// [`Approvals::submit_file_delete`] that says which approval it spent, so a caller whose delete then fails in the
+    /// store can give it back with [`Approvals::unspend`]: a database that is down must not burn the person's answer.
+    pub fn begin_file_delete(
+        &mut self,
+        who: &Principal,
+        file: &str,
+        policy: Policy,
+        at: u64,
+    ) -> Result<Spent, ApprovalRefusal> {
         self.expire_due(at);
         let (key, command) = (Self::FILE_DELETE_KEY, format!("remove_file:{file}"));
         let covering = |s: &Self, state| s.matching_raw(who, file, key, &command, state);
         match policy {
             Policy::Auto => {
+                let mut spent = Spent(None);
                 if let Some(i) = covering(self, Some(ApprovalState::Approved)) {
                     self.items[i].state = ApprovalState::Consumed;
+                    spent = Spent(Some(self.items[i].id.clone()));
                 }
-                return Ok(());
+                return Ok(spent);
             }
             Policy::Deny => {
                 return Err(ApprovalRefusal::Refused(Refusal::Forbidden {
@@ -173,8 +192,20 @@ impl Approvals {
             ApprovalState::Expired => Err(ApprovalRefusal::Expired { id }),
             ApprovalState::Approved => {
                 self.items[i].state = ApprovalState::Consumed;
-                Ok(())
+                Ok(Spent(Some(id)))
             }
+        }
+    }
+
+    /// Give back the approval a call spent, when the call failed after that: an approval that [`Approvals::begin_file_delete`]
+    /// consumed is Approved again (unless its time ran out meanwhile, when the next scan expires it). Nothing happens
+    /// for a call that spent none, or an approval that is not Consumed any more.
+    pub fn unspend(&mut self, spent: Spent) {
+        if let Some(id) = spent.0
+            && let Some(a) = self.items.iter_mut().find(|a| a.id == id)
+            && a.state == ApprovalState::Consumed
+        {
+            a.state = ApprovalState::Approved;
         }
     }
 

@@ -237,3 +237,71 @@ fn a_file_that_was_there_before_the_list_is_listed_with_its_ops() {
     assert_eq!((found.seq, found.title), (3, None));
     assert!(found.updated_ms >= found.created_ms);
 }
+
+/// A file deleted and made again numbers its ops above the old head (ADR-0029), the list says so, a client of the old file is
+/// told to resync, and a restarted server reads the same floor from the store.
+fn generations(backing: &Backing, restart: &dyn Fn() -> Backing) {
+    let key = room_key("ws_1", "again");
+    let check = |backing: &Backing, head: u64| {
+        let store = backing.store();
+        assert_eq!(store.seq_floor(&key).unwrap(), 4, "the old head was 3");
+        assert_eq!(store.latest_seq(&key).unwrap(), head);
+        let old = meldframe_http::changes::changes_of(&store, &key, 3)
+            .unwrap()
+            .expect("a page");
+        assert!(
+            old.events.is_empty(),
+            "no op of the new file for a number of the old one"
+        );
+        let marker = old.resync.expect("a marker");
+        assert_eq!((marker.after_seq, marker.latest_seq), (4, head));
+        let new = meldframe_http::changes::changes_of(&store, &key, 4)
+            .unwrap()
+            .expect("a page");
+        assert!(new.resync.is_none());
+        assert_eq!(new.events.iter().map(|e| e.seq).collect::<Vec<_>>(), [5, 6]);
+    };
+    let mut server = boot(backing);
+    paint(&mut server, "ws_1", "again", 3);
+    let me = Principal::new("ws_1", "user:ana");
+    server.delete_file(&me, "again", Policy::Auto).unwrap();
+    paint(&mut server, "ws_1", "again", 2);
+    check(backing, 6);
+    let listed = server.file_index().get("ws_1", "again").unwrap().unwrap();
+    assert_eq!(listed.seq, 6);
+    drop(server);
+    let again = restart();
+    check(&again, 6);
+    // An empty file made again after a second delete starts at its floor (7: the head was 6), and its first op is 8.
+    let mut second = boot(&again);
+    second.delete_file(&me, "again", Policy::Auto).unwrap();
+    let made = second.create_file(&me, "again", None).unwrap();
+    assert_eq!(made.seq, 7);
+    paint(&mut second, "ws_1", "again", 1);
+    assert_eq!(
+        second
+            .file_index()
+            .get("ws_1", "again")
+            .unwrap()
+            .unwrap()
+            .seq,
+        8
+    );
+}
+
+#[test]
+fn memory_numbers_a_file_made_again_above_the_old_head() {
+    let backing = Backing::memory();
+    let again = backing.clone();
+    generations(&backing, &move || again.clone());
+}
+
+#[test]
+fn postgres_numbers_a_file_made_again_above_the_old_head_and_keeps_the_floor_across_a_restart() {
+    let Some(db) = common::fresh() else {
+        eprintln!("SKIPPED: DATABASE_URL is not set");
+        return;
+    };
+    let backing = Backing::Postgres(db.store());
+    generations(&backing, &|| Backing::Postgres(db.reconnect()));
+}

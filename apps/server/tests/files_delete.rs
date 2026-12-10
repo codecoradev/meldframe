@@ -164,11 +164,14 @@ async fn a_write_after_a_delete_makes_a_new_empty_file_not_the_old_one() {
     let (s, v) = write(&h, &ALL, "again", "k1").await;
     assert_eq!(s, 200, "{v}");
     assert_eq!(v["accepted"][0]["written"], true, "{v}");
-    assert_eq!(v["accepted"][0]["seq"], 1, "numbered from 1 again: {v}");
+    assert_eq!(
+        v["accepted"][0]["seq"], 4,
+        "above the old head (2), not from 1: {v}"
+    );
     let listed = files(&h, &BEA).await;
     assert_eq!(
         (listed.len(), listed[0]["seq"].as_u64()),
-        (1, Some(1)),
+        (1, Some(4)),
         "{listed:?}"
     );
 }
@@ -228,7 +231,16 @@ async fn a_delete_racing_writes_leaves_a_file_that_is_whole_or_none() {
     }
     assert_eq!(deleter.await.unwrap(), 200);
     let listed = files(&h, &BEA).await;
-    let (s, log) = rest(&h, &BEA, "GET", "/v1/files/race/changes?after=0", None).await;
+    // A file made again after the delete counts from above the old head (ADR-0029), so the log is read from its floor: the
+    // marker that a read from 0 gets names it.
+    let (s, mut log) = rest(&h, &BEA, "GET", "/v1/files/race/changes?after=0", None).await;
+    let floor = log["resync"]["afterSeq"].as_u64().unwrap_or(0);
+    if s == 200 && floor > 0 {
+        let path = format!("/v1/files/race/changes?after={floor}");
+        let (s2, again) = rest(&h, &BEA, "GET", &path, None).await;
+        assert_eq!(s2, 200, "{again}");
+        log = again;
+    }
     let ops = if s == 200 {
         log["events"].as_array().map_or(0, Vec::len)
     } else {
@@ -238,8 +250,8 @@ async fn a_delete_racing_writes_leaves_a_file_that_is_whole_or_none() {
         [] => assert_eq!(ops, 0, "no file, so no ops: {log}"),
         [one] => assert_eq!(
             one["seq"].as_u64().unwrap() as usize,
-            ops,
-            "the list says what the log holds: {one} {log}"
+            floor as usize + ops,
+            "the list says what the log holds, above the floor: {one} {log}"
         ),
         more => panic!("one name is one file: {more:?}"),
     }

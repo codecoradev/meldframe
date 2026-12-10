@@ -719,7 +719,7 @@ begin
   end;
 end $$;
 SQL
-echo "[8/8] file titles (ADR-0029): a file written before 0011 stays, has no title, takes one within its bounds, and the delete of its row takes its ops and snapshots"
+echo "[8/8] file titles and floors (ADR-0029): a file written before 0011 stays, has no title, takes one within its bounds, the delete of its row takes its ops and snapshots, and a row made again starts above the old head"
 psql "$OLD_URL" -q -v ON_ERROR_STOP=1 -v v="$VERSION" <<'SQL'
 insert into files (id, schema_version, workspace_id, name) values ('4:ws_1old', :v, 'ws_1', 'old');
 insert into ops (file_id, seq, idempotency_key, actor, command, schema_version, bytes)
@@ -759,6 +759,40 @@ begin
   if exists (select 1 from ops where file_id = '4:ws_1old') or exists (select 1 from snapshots where file_id = '4:ws_1old') then
     raise exception 'the ops or snapshots of a deleted file stayed';
   end if;
+end $$;
+SQL
+# A file made again under a deleted id continues the numbers (ADR-0029): the delete of a row with ops records a floor one
+# above its head, a row made again starts its counter there, and a row that never had an op leaves no floor.
+psql "$OLD_URL" -q -v ON_ERROR_STOP=1 -v v="$VERSION" <<'SQL'
+select set_config('mf.v', :'v', false) as _ \gset
+do $$
+begin
+  insert into files (id, schema_version, workspace_id, name, seq) values ('4:ws_1gen', current_setting('mf.v')::int, 'ws_1', 'gen', 3);
+  insert into files (id, schema_version, workspace_id, name) values ('4:ws_1none', current_setting('mf.v')::int, 'ws_1', 'none');
+  delete from files where id in ('4:ws_1gen', '4:ws_1none');
+  if (select seq_floor from file_seq_floors where file_id = '4:ws_1gen') is distinct from 4 then
+    raise exception 'the floor of a file with head 3 is not 4';
+  end if;
+  if exists (select 1 from file_seq_floors where file_id = '4:ws_1none') then
+    raise exception 'a file with no ops left a floor';
+  end if;
+  -- A row made again starts at the floor (never below it), whatever it says, and may start above it.
+  insert into files (id, schema_version, workspace_id, name) values ('4:ws_1gen', current_setting('mf.v')::int, 'ws_1', 'gen');
+  if (select seq from files where id = '4:ws_1gen') <> 4 then raise exception 'a file made again did not start at its floor'; end if;
+  insert into files (id, schema_version, workspace_id, name) values ('4:ws_1none', current_setting('mf.v')::int, 'ws_1', 'none');
+  if (select seq from files where id = '4:ws_1none') <> 0 then raise exception 'a file with no floor did not start at 0'; end if;
+  -- A third generation climbs, and the floor never goes down.
+  update files set seq = 9 where id = '4:ws_1gen';
+  delete from files where id = '4:ws_1gen';
+  if (select seq_floor from file_seq_floors where file_id = '4:ws_1gen') <> 10 then raise exception 'the floor did not climb to 10'; end if;
+  insert into files (id, schema_version, workspace_id, name, seq) values ('4:ws_1gen', current_setting('mf.v')::int, 'ws_1', 'gen', 2);
+  delete from files where id = '4:ws_1gen';
+  if (select seq_floor from file_seq_floors where file_id = '4:ws_1gen') <> 11 then
+    raise exception 'a file made again below its floor lowered it, or did not start at it';
+  end if;
+  begin insert into file_seq_floors (file_id, seq_floor) values ('4:ws_1zero', 0);
+    raise exception 'a floor of 0 was stored';
+  exception when check_violation then null; end;
 end $$;
 SQL
 echo "OK: migrations apply from an empty database and hold the schema contract"

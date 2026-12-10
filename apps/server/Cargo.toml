@@ -520,3 +520,15 @@ required-features = ["mcp", "capture", "assets", "design-review", "export", "var
 name = "files_hostile"
 required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
+[[test]]
+name = "files_generations"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+
+[[test]]
+name = "files_body"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+
+[[test]]
+name = "files_order"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+

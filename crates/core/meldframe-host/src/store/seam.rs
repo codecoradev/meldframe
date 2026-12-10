@@ -20,6 +20,21 @@ pub trait Store {
     /// The highest sequence number in the room's log, 0 when it is empty.
     fn latest_seq(&self, room: &str) -> Result<u64, StoreError>;
 
+    /// The number below which this key has no ops: the number of the op before the first one the room's log holds. 0 for
+    /// a key that was never deleted. A file made again after a delete numbers its ops above the old head (ADR-0029), so
+    /// its floor is one above the head the deleted file had, and a client that holds a number below it holds a number of
+    /// a file that is gone: the live replay and the changes page answer it with a resync marker, and `if_seq` below it
+    /// conflicts. For a key with no log (a deleted name) it is the floor the next file of that name starts from.
+    ///
+    /// The provided answer reads the log (the number before the first op, or the head of a log with no ops); an adapter
+    /// that keeps a floor beyond its log (a name with no rows) answers it itself.
+    fn seq_floor(&self, room: &str) -> Result<u64, StoreError> {
+        Ok(match self.ops_after(room, 0, 1)?.first() {
+            Some(first) => first.seq.saturating_sub(1),
+            None => self.latest_seq(room)?,
+        })
+    }
+
     /// At most `limit` ops with a sequence number above `seq`, in order: the first page of the tail. To read
     /// further, call again with the last sequence number returned; an empty page means the tail is done.
     /// `limit` is a page size, so an adapter never loads a whole long log in one call; a `limit` of 0

@@ -30,23 +30,28 @@ pub const PAGE: usize = REPLAY_PAGE;
 /// The page of changes after `after` for the file whose log is `id` in `store`. `None` when the file has no ops and `after` is 0
 /// (it does not exist: nothing is written for a name that was only read). An `after` past the head, an empty file's included, is
 /// answered with the marker the live socket sends such a client and no op, so a page that held a number the file has lost (an
-/// empty or restored file) resyncs and does not sit on stale content; a page that stops before the head says `more`.
+/// empty or restored file) resyncs and does not sit on stale content, and so does an `after` below the store's `seq_floor` (a file
+/// made again after a delete, ADR-0029); a page that stops before the head says `more`.
 pub fn changes_of<S: Store>(
     store: &S,
     id: &str,
     after: u64,
 ) -> Result<Option<ChangesPage>, StoreError> {
     let head = store.latest_seq(id)?;
+    let floor = store.seq_floor(id)?;
     if head == 0 && after == 0 {
         return Ok(None);
     }
-    if after > head {
+    // A number below the floor is one of a file that was deleted and made again under the same name (ADR-0029), whose ops
+    // would not continue what the caller holds; the marker is at the floor, the first number this file can replay from.
+    if after > head || after < floor {
+        let at = if after > head { head } else { floor };
         return Ok(Some(ChangesPage {
             seq: head,
             events: Vec::new(),
             more: false,
             resync: Some(ChangesResync {
-                after_seq: head,
+                after_seq: at,
                 latest_seq: head,
             }),
         }));

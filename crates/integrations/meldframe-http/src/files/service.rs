@@ -127,7 +127,7 @@ pub fn install(
 }
 
 pub(crate) const BAD_FILE: &str =
-    "a file name is 1 to 128 bytes without slashes, control or invisible formatting characters";
+    "a file id is 1 to 128 bytes without slashes, control or invisible formatting characters";
 
 fn forbidden(tier: RiskTier, policy: Policy) -> Fail {
     Fail::from(Reply::failure(&Failure::Refused(Refusal::Forbidden {
@@ -251,7 +251,11 @@ impl Files {
         if !valid_file(&file) {
             return Err(Fail::invalid(BAD_FILE));
         }
+        // The policy comes before the store: a caller who may not delete learns nothing of which files exist.
         let policy = (self.checks.delete)(who);
+        if policy == Policy::Deny {
+            return Err(forbidden(RiskTier::Delete, policy));
+        }
         let (ops, w, name) = (self.ops.clone(), who.clone(), file.clone());
         let gone = self.run(who, move || ops.delete(&w, &name, policy)).await?;
         // Wake the sockets of the file, so they read the `fileDeleted` frame the server queued without waiting for their timer.

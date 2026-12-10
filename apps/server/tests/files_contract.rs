@@ -4,7 +4,7 @@
 #[path = "rooms_common/mod.rs"]
 mod common;
 
-use files_store::contract::{AT, Harness};
+use files_store::contract::Harness;
 use files_store::{FileError, FileIndex};
 use meldframe_host::{NewOp, Store};
 use meldframe_protocol::Command;
@@ -25,7 +25,7 @@ fn op() -> NewOp {
     }
 }
 
-/// A file is written as the server writes it: the implicit creation first, then the append of each op.
+/// A file is written as the server writes it: the look at the cap first, then the append of each op, which makes the file.
 fn write(
     index: &dyn FileIndex,
     mut store: AnyStore,
@@ -33,13 +33,18 @@ fn write(
     file: &str,
     n: usize,
 ) -> Result<(), FileError> {
-    index.ensure(ws, file, AT)?;
+    index.admits(ws, file)?;
     for _ in 0..n {
         store
             .append(&room_key(ws, file), op())
             .map_err(|e| FileError::Unavailable(e.to_string()))?;
     }
     Ok(())
+}
+
+fn seqs(store: &AnyStore, ws: &str, file: &str, after: u64) -> Vec<u64> {
+    let ops = store.ops_after(&room_key(ws, file), after, usize::MAX);
+    ops.unwrap().into_iter().map(|o| o.seq).collect()
 }
 
 struct Memory {
@@ -66,6 +71,12 @@ impl Harness for Memory {
             .latest_seq(&room_key(ws, file))
             .unwrap()
     }
+    fn seqs_after(&self, ws: &str, file: &str, after: u64) -> Vec<u64> {
+        seqs(&self.backing.store(), ws, file, after)
+    }
+    fn seq_floor(&self, ws: &str, file: &str) -> u64 {
+        self.backing.store().seq_floor(&room_key(ws, file)).unwrap()
+    }
 }
 
 struct Pg {
@@ -89,6 +100,12 @@ impl Harness for Pg {
     fn log_seq(&self, ws: &str, file: &str) -> u64 {
         let _ = &self.scratch;
         self.store.latest_seq(&room_key(ws, file)).unwrap()
+    }
+    fn seqs_after(&self, ws: &str, file: &str, after: u64) -> Vec<u64> {
+        seqs(&AnyStore::Pg(self.store.clone()), ws, file, after)
+    }
+    fn seq_floor(&self, ws: &str, file: &str) -> u64 {
+        self.store.seq_floor(&room_key(ws, file)).unwrap()
     }
 }
 

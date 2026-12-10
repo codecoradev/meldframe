@@ -18,3 +18,38 @@ alter table files
   add column title text check (title is null or (char_length(title) between 1 and 128 and octet_length(title) <= 512));
 
 create index files_listing on files (workspace_id, created_at desc, id desc);
+
+-- A file that is deleted and made again must not repeat a number of the file that went (ADR-0029): a client that holds
+-- number 3 of the old file would otherwise take op 4 of the new one for its next op, and an `if_seq` read from the old
+-- file would pass against the new one. The delete records one above the old head in `file_seq_floors`, and a row made
+-- again under the same id starts its counter there (the first op is then one above the floor). Both are triggers, so every
+-- path that deletes or inserts a `files` row, in the adapter or by hand, keeps the rule. A file that never had an op
+-- leaves no floor, because nothing of it could be replayed. One small row is kept for each name that was deleted with
+-- ops in it; it is never removed (the next row of that name needs it for as long as the name can come back).
+create table file_seq_floors (
+  file_id   text primary key,
+  seq_floor bigint not null check (seq_floor > 0)
+);
+
+create function files_keep_seq_floor() returns trigger as $$
+begin
+  if old.seq > 0 then
+    insert into file_seq_floors (file_id, seq_floor) values (old.id, old.seq + 1)
+      on conflict (file_id) do update set seq_floor = greatest(file_seq_floors.seq_floor, excluded.seq_floor);
+  end if;
+  return old;
+end;
+$$ language plpgsql;
+
+create trigger files_keep_seq_floor before delete on files
+  for each row execute function files_keep_seq_floor();
+
+create function files_start_at_seq_floor() returns trigger as $$
+begin
+  new.seq := greatest(new.seq, coalesce((select seq_floor from file_seq_floors where file_id = new.id), 0));
+  return new;
+end;
+$$ language plpgsql;
+
+create trigger files_start_at_seq_floor before insert on files
+  for each row execute function files_start_at_seq_floor();

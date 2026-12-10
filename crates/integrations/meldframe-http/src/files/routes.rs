@@ -1,7 +1,8 @@
 //! `GET` and `POST /v1/files`, `PATCH` and `DELETE /v1/files/{file}` (ADR-0029). Each takes the path of the other page routes:
 //! the per-address bucket, the credential (a bearer token, or the session cookie with the `Origin` rule on a write), the
-//! per-principal bucket, then the service. The body is JSON of a few short fields, refused when it is larger than
-//! [`MAX_BODY`], takes too long, has a member that is not listed or is not an object; every answer is `no-store`.
+//! per-principal bucket, then the service. The body is JSON of a few short fields, refused when it is not declared as
+//! `application/json` (415), is larger than [`MAX_BODY`], takes too long, has a member that is not listed or is not an
+//! object; every answer is `no-store`.
 //!
 //! The answers: `GET` `{"files": [...], "next"?}`, `POST` `201 {"file": ...}`, `PATCH` `{"file": ...}`, `DELETE`
 //! `{"id", "ops", "bytes"}` (what was freed).
@@ -19,8 +20,10 @@ use serde::Deserialize;
 use serde_json::Value;
 use std::sync::Arc;
 
-/// A few short fields: far below the server's body limit.
-const MAX_BODY: usize = 1024;
+/// A few short fields. A `create` body at its worst holds a file id of 128 ASCII bytes (6 bytes each as `\uXXXX` escapes, 768)
+/// and a File title of 128 four-byte characters (a surrogate pair of escapes is 12 bytes each, 1,536), 2,304 bytes with the
+/// member names, so 4,096 admits any valid body however it is escaped. Far below the server's body limit.
+pub(super) const MAX_BODY: usize = 4096;
 
 pub(super) fn routes(files: Arc<Files>) -> Router {
     Router::new()
@@ -63,12 +66,33 @@ async fn caller(
         })
 }
 
+/// Exactly one `Content-Type` header, whose media type (before any parameter) is `application/json`.
+fn declared_json(headers: &HeaderMap) -> bool {
+    let all: Vec<&HeaderValue> = headers.get_all(header::CONTENT_TYPE).iter().collect();
+    match all.as_slice() {
+        [one] => one.to_str().is_ok_and(|v| {
+            v.split(';')
+                .next()
+                .is_some_and(|m| m.trim().eq_ignore_ascii_case("application/json"))
+        }),
+        _ => false,
+    }
+}
+
 /// The body as a JSON object, within [`MAX_BODY`] bytes and the body time limit.
 async fn read_object(
     files: &Files,
     req: Request<Body>,
 ) -> Result<serde_json::Map<String, Value>, Fail> {
     let shared = files.shared();
+    if !declared_json(req.headers()) {
+        return Err(Fail::new(
+            StatusCode::UNSUPPORTED_MEDIA_TYPE,
+            "unsupported_media_type",
+            "the body must be declared as application/json",
+            false,
+        ));
+    }
     let read = axum::body::to_bytes(req.into_body(), MAX_BODY);
     let bytes = match tokio::time::timeout(shared.body_timeout, read).await {
         Ok(Ok(bytes)) => bytes,

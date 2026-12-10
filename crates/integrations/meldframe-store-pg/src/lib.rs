@@ -15,6 +15,7 @@ mod checkpoints;
 mod db;
 mod files;
 mod review;
+mod seq;
 mod state;
 
 pub use backing::{AnyStore, Backing, MemoryFiles};
@@ -435,15 +436,11 @@ impl Store for PgStore {
     }
 
     fn latest_seq(&self, room: &str) -> Result<u64, StoreError> {
-        let seq: Option<i64> = self
-            .rt
-            .block_on(
-                sqlx::query_scalar("select seq from files where id = $1")
-                    .bind(room)
-                    .fetch_optional(&self.pool),
-            )
-            .map_err(db_err)?;
-        Ok(seq.map_or(0, from_db_seq))
+        self.head_of(room)
+    }
+
+    fn seq_floor(&self, room: &str) -> Result<u64, StoreError> {
+        self.floor_of(room)
     }
 
     fn ops_after(&self, room: &str, seq: u64, limit: usize) -> Result<Vec<StoredOp>, StoreError> {

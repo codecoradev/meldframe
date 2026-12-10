@@ -31,6 +31,10 @@ impl Store for Recording {
         self.served.set(self.served.get() + page.len());
         Ok(page)
     }
+    // The floor is not a replay: the store answers it its own way, and the pages this test counts are the replay's.
+    fn seq_floor(&self, room: &str) -> Result<u64, StoreError> {
+        self.inner.seq_floor(room)
+    }
     fn save_snapshot(&mut self, room: &str, snapshot: Snapshot) -> Result<(), StoreError> {
         self.inner.save_snapshot(room, snapshot)
     }

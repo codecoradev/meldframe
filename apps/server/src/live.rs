@@ -146,6 +146,16 @@ impl Server {
             .map_err(SubscribeError::Rooms)?;
         // `close_all` reaches only the keys recorded here, so a room a stream opened must be one of them.
         self.open_keys.insert(key.clone());
+        // A number below the file's floor is a number of a file that was deleted and made again (ADR-0029): nothing is
+        // replayed, and the stream gets a resync marker at the floor instead, as for a number past the head.
+        let floor = self
+            .rooms
+            .with_room(&key, |room| room.store().seq_floor(room.id()))
+            .transpose()
+            .map_err(SubscribeError::Store)?
+            .unwrap_or(0);
+        let behind = from_seq < floor && floor <= opened.seq;
+        let from_seq = if behind { opened.seq } else { from_seq };
         let Server { rooms, live, .. } = self;
         let read = |a, b| read_range(rooms, &key, a, b);
         let done = match again {
@@ -157,6 +167,9 @@ impl Server {
             self.open_keys.remove(&key);
         }
         let joined = done?;
+        if behind {
+            self.live.resync(&key, joined.id, floor);
+        }
         self.owners.set(joined.id, &key, &who.actor);
         Ok(joined)
     }

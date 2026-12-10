@@ -157,6 +157,13 @@ impl Store for AnyStore {
         }
     }
 
+    fn seq_floor(&self, room: &str) -> Result<u64, StoreError> {
+        match self {
+            AnyStore::Memory(m) => m.lock().map_err(poisoned)?.seq_floor(room),
+            AnyStore::Pg(p) => p.seq_floor(room),
+        }
+    }
+
     fn ops_after(&self, room: &str, seq: u64, limit: usize) -> Result<Vec<StoredOp>, StoreError> {
         match self {
             AnyStore::Memory(m) => m.lock().map_err(poisoned)?.ops_after(room, seq, limit),

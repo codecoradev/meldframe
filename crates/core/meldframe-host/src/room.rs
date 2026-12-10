@@ -143,6 +143,9 @@ impl<S: Store> Room<S> {
             after = last;
         }
         let seq = store.latest_seq(&id)?;
+        // A file made again after a delete counts from above the old head: an `if_seq` below that conflicts, as one below a
+        // snapshot does, so a read of the deleted file never passes against the new one (ADR-0029).
+        let floor = floor.max(store.seq_floor(&id)?);
         Ok(Room {
             workspace: workspace.into(),
             id,

@@ -63,12 +63,24 @@ impl Approvals {
     /// approved a minute ago cannot be admitted by an agent whose access was just taken away. The decision log has the
     /// entry with no `by`, as for an expiry. An approval of another workspace or another actor is not touched.
     pub fn deny_open_of(&mut self, workspace: &str, actor: &str, at: u64) -> usize {
+        self.deny_open_where(at, |a| a.workspace == workspace && a.actor == actor)
+    }
+
+    /// Deny every open approval (pending or approved, not yet used) of any actor for `file` in `workspace`, and say how
+    /// many: the server's own answer when the file is deleted (ADR-0029), so an approval of an op on a file that is gone
+    /// cannot be spent on a file that is made again under the same name, and no row of the file stays in the pending list.
+    /// The decision log has the entries with no `by`. Other files and other workspaces are not touched.
+    pub fn deny_open_in_file(&mut self, workspace: &str, file: &str, at: u64) -> usize {
+        self.deny_open_where(at, |a| a.workspace == workspace && a.file == file)
+    }
+
+    fn deny_open_where(&mut self, at: u64, hit: impl Fn(&Approval) -> bool) -> usize {
         self.expire_due(at);
         let mut n = 0;
         for i in 0..self.items.len() {
             let a = &mut self.items[i];
             let open = matches!(a.state, ApprovalState::Pending | ApprovalState::Approved);
-            if open && a.workspace == workspace && a.actor == actor {
+            if open && hit(a) {
                 a.state = ApprovalState::Denied;
                 self.record(i, ApprovalState::Denied, None, at);
                 n += 1;

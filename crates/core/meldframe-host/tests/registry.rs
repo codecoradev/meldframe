@@ -397,3 +397,24 @@ fn a_full_registry_that_closes_idle_rooms_can_open_a_new_file() {
         (2, true, true)
     );
 }
+
+#[test]
+fn removing_a_room_closes_it_and_forgets_its_activity_and_no_other() {
+    let (mut reg, _) = registry(4);
+    reg.open("ws_1", "f1", 0).unwrap();
+    reg.open("ws_1", "f2", 0).unwrap();
+    put(&mut reg, "f1", "a", "k1", "n1").unwrap();
+    put(&mut reg, "f2", "a", "k1", "n2").unwrap();
+    assert_eq!(reg.activity().entries_after("f1", 0, 10).unwrap().len(), 1);
+    assert!(reg.remove("f1"));
+    assert!(!reg.is_open("f1"));
+    assert!(
+        reg.activity()
+            .entries_after("f1", 0, 10)
+            .unwrap()
+            .is_empty()
+    );
+    assert_eq!(reg.activity().entries_after("f2", 0, 10).unwrap().len(), 1);
+    // A second remove finds no room to close.
+    assert!(!reg.remove("f1"));
+}

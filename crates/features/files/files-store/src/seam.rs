@@ -5,11 +5,12 @@ use crate::{Cursor, FileError, Title};
 /// One file of a listing. It holds no content, no node and no op.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FileEntry {
-    /// The file name, the one id every route and room carries. It never changes.
+    /// The file id, the one every route and room carries. It never changes.
     pub id: String,
     /// The title shown beside the id, when one was given.
     pub title: Option<String>,
-    /// The number of the file's last op; 0 for a file with none.
+    /// The number of the file's last op; 0 for a file with none. A file made again after a delete starts above the old head
+    /// (ADR-0029), so its numbers never repeat a number of the file that was deleted: a file with no ops can have a `seq`.
     pub seq: u64,
     /// When the file was made, in milliseconds since the Unix epoch.
     pub created_ms: u64,
@@ -58,9 +59,11 @@ pub trait FileIndex: std::fmt::Debug + Send + Sync {
         at_ms: u64,
     ) -> Result<FileEntry, FileError>;
 
-    /// The implicit creation: make the file if there is none, so the first op on a new name counts against the limit.
-    /// True when this call made it; false when it was there already. `Full` when it was not and the workspace is full.
-    fn ensure(&self, workspace: &str, file: &str, at_ms: u64) -> Result<bool, FileError>;
+    /// Would the first op on this name find a place? `Ok` when the file is there already or the workspace holds fewer than
+    /// [`crate::MAX_FILES_PER_WORKSPACE`] files, `Full` otherwise. It makes nothing: the file is made by the first op that
+    /// is accepted (the store's append), so an op that is refused leaves no empty file behind. The server asks it under
+    /// its own lock, so no other write of the process comes between the look and the append.
+    fn admits(&self, workspace: &str, file: &str) -> Result<(), FileError>;
 
     /// Set the title, or take it away with `None`. `NotFound` when the file is not there.
     fn rename(

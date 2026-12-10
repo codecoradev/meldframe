@@ -198,6 +198,30 @@ impl Gate {
         }
     }
 
+    /// Count one call that writes no op (a file made or renamed, ADR-0029) in the workspace's minute, so a burst of them is
+    /// limited by the same rate as a burst of ops: `RateExceeded` with the wait when the minute is full, and nothing is
+    /// counted then. It counts nothing against the total quota or the storage (those are about ops and their bytes), and a
+    /// gate with no rate counts nothing. The policy of the caller is not asked: the route has asked it.
+    pub fn charge_call(&mut self, workspace: &str) -> Result<(), Refusal> {
+        self.seed(workspace);
+        let Some((limit, now)) = &self.rate else {
+            return Ok(());
+        };
+        let t = now();
+        let (w, count) = match self.windows.get(workspace) {
+            Some(&(at, n)) if at >= t / MINUTE_MS => (at, n),
+            _ => (t / MINUTE_MS, 0),
+        };
+        if count.saturating_add(1) > *limit {
+            return Err(Refusal::RateExceeded {
+                limit: *limit,
+                retry_after_ms: (w + 1).saturating_mul(MINUTE_MS).saturating_sub(t),
+            });
+        }
+        self.windows.insert(workspace.to_owned(), (w, count + 1));
+        Ok(())
+    }
+
     /// Decide a batch. Order of checks: shape (`invalid`), batch limit and a batch larger than the rate itself
     /// (`batch_too_large`), policy (`forbidden`), total quota (`quota_exceeded`), rate (`quota_ops_per_minute`),
     /// storage (`quota_storage`). Everything the gate can know without the file; the room decides the rest. Nothing

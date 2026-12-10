@@ -17,13 +17,30 @@ fn tool_tier(
     tool: &str,
     highest: Option<RiskTier>,
 ) -> Result<RiskTier, Refusal> {
-    let Some(tool_tier) = registry.agent_tool(tool).map(|t| t.tier) else {
+    // The tools of the file list are not op writes: they run through their own routes and MCP tools, never through a room.
+    let Some(tool_tier) = registry
+        .agent_tool(tool)
+        .map(|t| t.tier)
+        .filter(|_| !is_file_tool(tool))
+    else {
         return Err(forbidden(highest.unwrap_or(RiskTier::Read), Policy::Deny));
     };
     match meldframe_http_agents::tool_policy(registry, who, tool) {
         Policy::Auto => Ok(tool_tier),
         policy => Err(forbidden(tool_tier, policy)),
     }
+}
+
+/// One of the four tools of the file list (ADR-0029). Without the cargo feature `files` there are none.
+#[cfg(feature = "files")]
+fn is_file_tool(tool: &str) -> bool {
+    use meldframe_http::files::{CREATE_TOOL, DELETE_TOOL, LIST_TOOL, RENAME_TOOL};
+    [LIST_TOOL, CREATE_TOOL, RENAME_TOOL, DELETE_TOOL].contains(&tool)
+}
+
+#[cfg(not(feature = "files"))]
+fn is_file_tool(_tool: &str) -> bool {
+    false
 }
 
 fn highest_tier<'a>(ops: &'a [Op], tier: impl Fn(&'a Op) -> RiskTier) -> Option<RiskTier> {

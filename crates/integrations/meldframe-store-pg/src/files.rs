@@ -169,15 +169,22 @@ impl FileIndex for PgStore {
         })
     }
 
-    fn ensure(&self, workspace: &str, file: &str, at_ms: u64) -> Result<bool, FileError> {
+    fn admits(&self, workspace: &str, file: &str) -> Result<(), FileError> {
         let room = room_key(workspace, file);
-        self.file_tx(async |tx| {
-            lock(tx, workspace).await.map_err(failed)?;
-            if exists(tx, &room).await? {
-                return Ok(false);
+        self.block_on(async {
+            let held: i64 = sqlx::query_scalar(
+                "select case when exists (select 1 from files where id = $2) then -1 \
+                 else (select count(*) from files where workspace_id = $1) end",
+            )
+            .bind(workspace)
+            .bind(&room)
+            .fetch_one(&self.pool)
+            .await
+            .map_err(failed)?;
+            if held >= 0 && usize::try_from(held).unwrap_or(usize::MAX) >= MAX_FILES_PER_WORKSPACE {
+                return Err(FileError::Full);
             }
-            insert(tx, (workspace, file), None, at_ms).await?;
-            Ok(true)
+            Ok(())
         })
     }
 

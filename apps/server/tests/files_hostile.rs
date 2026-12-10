@@ -119,7 +119,7 @@ async fn bodies_that_are_not_the_shape_are_refused() {
         &BEA,
         "POST",
         "/v1/files",
-        Some(json!({"title": "x".repeat(2000)})),
+        Some(json!({"title": "x".repeat(5000)})),
     )
     .await;
     assert_eq!((s, code_of(&v)), (413, "too_large"), "{v}");

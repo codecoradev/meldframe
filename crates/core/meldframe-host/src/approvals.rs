@@ -27,6 +27,6 @@ mod state;
 
 pub use answer::AnswerError;
 pub use gate::ApprovalGate;
-pub use ledger::Approvals;
+pub use ledger::{Approvals, Spent};
 pub use refusal::{ApprovalRefusal, DecideError};
 pub use state::{Approval, ApprovalState, Decision, Verdict};

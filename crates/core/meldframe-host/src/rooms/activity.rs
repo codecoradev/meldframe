@@ -134,6 +134,10 @@ pub trait ActivityLog {
         seq: u64,
         limit: usize,
     ) -> Result<Vec<ActivityEntry>, ActivityError>;
+
+    /// Drop what is kept for the room: its file was deleted (ADR-0029). The provided answer keeps everything, which is
+    /// right for a log that lives in a database with the file's own rows.
+    fn forget(&mut self, _room: &str) {}
 }
 
 /// A log that keeps everything in memory. For tests and for a room that does not need its activity to
@@ -150,6 +154,10 @@ impl MemoryActivityLog {
 }
 
 impl ActivityLog for MemoryActivityLog {
+    fn forget(&mut self, room: &str) {
+        self.rooms.remove(room);
+    }
+
     fn record(&mut self, room: &str, entry: ActivityEntry) -> Result<(), ActivityError> {
         let log = self.rooms.entry(room.to_string()).or_default();
         if let Some(last) = log.last().map(|e| e.seq)
