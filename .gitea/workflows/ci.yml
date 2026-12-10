@@ -56,6 +56,7 @@ jobs:
     outputs:
       main: ${{ steps.paths.outputs.main }}
       rune: ${{ steps.paths.outputs.rune }}
+      image: ${{ steps.paths.outputs.image }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -342,6 +343,28 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - name: Build the release server and check what it holds and does
         run: sh scripts/ci/release-binary.sh release
+
+  # The container image (docs/operations.md, "Running the image"): the Dockerfile builds the server as a release is built and the
+  # Rune web page, and `scripts/image.sh verify` runs the result (the user, the refusal of a start with no way to sign in, the
+  # health check, the page and its headers, a read-only root, no development token and no example module, a clean stop). It
+  # BUILDS ONLY: nothing is pushed, CI holds no registry credential and none is to be added here; pushing to the internal
+  # registry is the operator's (`scripts/image.sh push`). A job of its own and not one of the required contexts. It runs when
+  # the `changes` job says a file that the Dockerfile copies changed (the `image` line of scripts/ci/changed-paths.sh, fail-open
+  # like the others; the nightly workflow builds it every night whatever changed). The build is cold: no BuildKit cache is
+  # kept between runs (see docs/operations.md for why none was added). One cold build was timed, about 6 minutes on a 4 core
+  # machine with the base images present; a runner was not timed, and the 60 minute limit is a guess, not a measurement.
+  image:
+    name: image
+    needs: changes
+    if: ${{ needs.changes.outputs.image == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build the image (no push)
+        run: sh scripts/image.sh build
+      - name: Run it and check what it does
+        run: sh scripts/image.sh verify
 
   # The fidelity oracle (E4.2, docs/fidelity-contract.md section 7): the product export in Chromium against the layout
   # core, on the hand-written fixtures and 50 seeded fuzz documents. A job of its own and not one of the required

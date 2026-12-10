@@ -24,7 +24,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { counters } from './a11y-lib.mjs';
-import { ROOTS, elementOf, hasStatus, opener, selectAt, startStack, statusOf } from './live-lib.mjs';
+import { ROOTS, elementOf, hasStatus, opener, selectAt, startStack, statusOf, withoutSessionFallThrough } from './live-lib.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = dirname(fileURLToPath(import.meta.url));
@@ -199,8 +199,13 @@ async function run(root) {
     const attributed = (await currentOf(`${file}_actor`)).nodes.find((n) => n.id === 'box1');
     check(attributed?.x === 20 && attributed?.lastActor === ACTOR, `the server attributes its edit to the token's actor ${ACTOR}, not to the page's`, `${attributed?.lastActor}`);
 
-    const problems = [...page.problems, ...other.problems];
-    check(problems.length === 0, 'no console error, page error or failed request on the two pages', problems.join(' | '));
+    // Each page asks `GET /v1/session` twice (the sign-in gate of the page, then the app's own check when its network half starts) and this
+    // server has no such route, which is the documented fall-through to the live page: the console line of each of those two 404s is
+    // excused, and nothing else is.
+    const sessionAsks = (p) => p.calls.filter((x) => x === 'GET /v1/session 404').length;
+    check(sessionAsks(page) === 2 && sessionAsks(other) === 2, 'each page asked /v1/session twice (the gate, then the app\'s own check) and the server with no sign-in routes answered 404 each time, the fall-through to the live page', `${sessionAsks(page)} and ${sessionAsks(other)}`);
+    const problems = [...withoutSessionFallThrough(page.problems), ...withoutSessionFallThrough(other.problems)];
+    check(problems.length === 0, 'no console error, page error or failed request on the two pages (but the two 404s of /v1/session)', problems.join(' | '));
     if (c.failed > 0) console.log(`calls of the first page: ${page.calls.join(', ')}`);
 }
 

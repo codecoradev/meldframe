@@ -9,6 +9,11 @@
 //! `MELDFRAME_FAKE_IDP_CLIENT_SECRET`, read from the environment only (never an argument, never printed). The server is
 //! given the same two values as `MELDFRAME_OIDC_CLIENT_ID` and `MELDFRAME_OIDC_CLIENT_SECRET`. The fake signs with fixed
 //! test keys that secure nothing: this is a development and test tool, never a provider.
+//!
+//! Optionally it registers one public client for an agent, which is how a script plays an MCP client and brings a grant
+//! that waits for a person: `MELDFRAME_FAKE_IDP_AGENT_CLIENT_ID` and `MELDFRAME_FAKE_IDP_AGENT_REDIRECT` (an `http` loopback
+//! address with a port and a path and no fragment), both or neither. The agent then runs the code flow with PKCE at `/authorize` and
+//! `/token` with `resource=<origin>/mcp` and gets an access token for it. Unset, only the web client is registered.
 
 use meldframe_fake_idp::{Client, FakeIdp, Person, Settings};
 use std::io::Write;
@@ -60,6 +65,37 @@ fn loopback_origin(origin: &str) -> bool {
     matches!(host, "127.0.0.1" | "localhost") && meldframe_text::port_number(port, None)
 }
 
+/// `http://127.0.0.1:<port>/<path>` or the same on `localhost`: the one kind of redirect address an agent client may have.
+fn loopback_redirect(uri: &str) -> bool {
+    uri.strip_prefix("http://")
+        .and_then(|rest| rest.split_once('/'))
+        .is_some_and(|(authority, path)| {
+            loopback_origin(&format!("http://{authority}"))
+                && !path.is_empty()
+                && !uri.contains('#')
+                && uri.bytes().all(|b| (0x21..=0x7e).contains(&b))
+        })
+}
+
+/// The optional agent client: both variables or neither.
+fn agent_client() -> Result<Option<Client>, String> {
+    let id = std::env::var("MELDFRAME_FAKE_IDP_AGENT_CLIENT_ID").ok();
+    let redirect = std::env::var("MELDFRAME_FAKE_IDP_AGENT_REDIRECT").ok();
+    match (id, redirect) {
+        (None, None) => Ok(None),
+        (Some(id), Some(redirect)) => {
+            if !plain(&id, 1, 256) {
+                return Err("MELDFRAME_FAKE_IDP_AGENT_CLIENT_ID is not a plain client id".to_owned());
+            }
+            if !loopback_redirect(&redirect) {
+                return Err("MELDFRAME_FAKE_IDP_AGENT_REDIRECT must be http://127.0.0.1:<port>/<path> or on localhost".to_owned());
+            }
+            Ok(Some(Client::public(&id).redirect(&redirect)))
+        }
+        _ => Err("MELDFRAME_FAKE_IDP_AGENT_CLIENT_ID and MELDFRAME_FAKE_IDP_AGENT_REDIRECT are given together or not at all".to_owned()),
+    }
+}
+
 fn settings(args: &[String]) -> Result<Settings, String> {
     let known = ["--origin", "--sub", "--name"];
     if !args.len().is_multiple_of(2) || args.chunks(2).any(|p| !known.contains(&p[0].as_str())) {
@@ -89,7 +125,9 @@ fn settings(args: &[String]) -> Result<Settings, String> {
     let client = Client::confidential(&id, &secret)
         .redirect(&format!("{origin}/v1/auth/callback"))
         .backchannel_logout(&format!("{origin}/v1/auth/backchannel-logout"));
-    let mut settings = Settings::new(vec![client]);
+    let mut clients = vec![client];
+    clients.extend(agent_client()?);
+    let mut settings = Settings::new(clients);
     settings.person = Some(Person { sub, name });
     Ok(settings)
 }

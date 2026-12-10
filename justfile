@@ -20,7 +20,7 @@ dev:
 dev-server:
     @set -a; [ -f .env ] && . ./.env; set +a; cargo run -p meldframe-server --features dev
 
-# The web client (Vite) against the dev server of `just dev`, through the guarded dev proxy: the token
+# The LEGACY web client (Svelte, frozen; the front end is Rune, use `just web-rune-live`) against the dev server of `just dev`, through the guarded dev proxy: the token
 # is read from the git-ignored .dev-token and added by the proxy, never sent to the browser.
 web:
     @[ -f apps/web/.wasm/meldframe_wasm_bg.wasm ] || bash tools/build-wasm.sh
@@ -29,21 +29,21 @@ web:
 
 dev-web: web
 
-# The web client in its sign-in mode (ADR-0022, slice 19b) on Vite's dev server: no token, the browser's own cookies go to a server that must be started with
+# The LEGACY web client (frozen) in its sign-in mode (ADR-0022, slice 19b) on Vite's dev server: no token, the browser's own cookies go to a server that must be started with
 # MELDFRAME_PUBLIC_ORIGIN set to this page's origin (http://127.0.0.1:5173 by default). `meldframe-server` serves the sign-in routes since slice 13a; for the whole
-# stack in one command (the fake provider, the real server and the built editor on one origin) use `just dev-signin`
+# stack in one command (the fake provider, the real server and the built Rune page on one origin) use `just dev-signin`
 web-signin:
     @[ -f apps/web/.wasm/meldframe_wasm_bg.wasm ] || bash tools/build-wasm.sh
     @cd apps/web && { [ -f node_modules/.package-lock.json ] && [ ! package-lock.json -nt node_modules/.package-lock.json ]; } || npm ci
     @cd apps/web && env -u MELDFRAME_WEB_TOKEN MELDFRAME_WEB_SIGNIN=1 npm run dev -- --host 127.0.0.1 --strictPort
 
 # The real stack for trying the sign-in by hand (ADR-0022, M2 closing proof): the fake identity provider as a process, `meldframe-server` as `main.rs` starts it
-# (sign-in configured, in memory) serving the built editor from its own origin; builds what is missing, prints the address to open (http://127.0.0.1:8085/, see
-# MELDFRAME_DEV_SIGNIN_PORT) and stops both with Ctrl-C; see docs/operations.md, Trying the sign-in by hand
+# (sign-in configured, in memory) serving the built Rune web page (frontends/rune/apps/web-rune/.web) from its own origin; builds what is missing, prints the address
+# to open (http://127.0.0.1:8085/?live=1, see MELDFRAME_DEV_SIGNIN_PORT) and stops both with Ctrl-C; see docs/operations.md, Trying the sign-in by hand
 dev-signin:
     bash scripts/dev-signin.sh
 
-# Browser check of the sign-in against the real server binary and the fake provider (`scripts/dev-signin.sh`): sign in, an edit through the real controls, the
+# Browser check of the LEGACY page's sign-in (frozen client, apps/web) against the real server binary and the fake provider: sign in, an edit through the real controls, the
 # provider's back-channel logout and Sign out closing the live and submit sockets with 4401 `session_ended`; needs the WASM bridge and Playwright on NODE_PATH, see AGENTS.md
 web-signin-e2e:
     @[ -f apps/web/.wasm/meldframe_wasm_bg.wasm ] || bash tools/build-wasm.sh
@@ -116,6 +116,12 @@ web-rune-poll-e2e:
     cargo build -p meldframe-server --features dev
     node frontends/rune/apps/web-rune/scripts/poll-e2e.mjs
 
+# The Rune web page against the real sign-in stack (`scripts/dev-signin.sh`: the real server and the fake provider): the gate, Sign in, an edit, the bar and the two access screens with an agent's grant and approval, the provider's logout and Sign out closing the sockets, and the server's page policy; needs the build of the page, `cargo build -p meldframe-server -p meldframe-fake-idp`, and Playwright on NODE_PATH, see AGENTS.md
+web-rune-signin-e2e:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    cargo build -p meldframe-server -p meldframe-fake-idp
+    node frontends/rune/apps/web-rune/scripts/signin-e2e.mjs
+
 # Paste and drop of files on the live Rune page against the real server (E8.4.2): the upload, the fill, the limit of 10 MiB and what the page claims (same needs as web-rune-live-smoke)
 web-rune-intake-e2e:
     @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
@@ -187,6 +193,19 @@ web-rune-frames *args:
 web-rune-scripts-test:
     node --test frontends/rune/apps/web-rune/scripts/*.test.mjs
 
+# Build the container image of the server and the Rune web editor (Dockerfile; docs/operations.md, "Running the image"): tag meldframe-server:<commit>, or
+# $MELDFRAME_REGISTRY/meldframe-server:<commit> when MELDFRAME_REGISTRY is set. Needs docker. Extra `docker build` arguments go after `--` on `sh scripts/image.sh build`
+image-build *args:
+    sh scripts/image.sh build {{args}}
+
+# Run the image and check it (the user, the refusal of a start with no way to sign in, the health check, the page and its headers, a read-only root, a clean stop)
+image-verify:
+    sh scripts/image.sh verify
+
+# Push the tags that `just image-build` made to $MELDFRAME_REGISTRY (host[:port][/namespace]). Refuses a dirty tree and an unset registry; `docker login` is yours. CI never pushes.
+image-push *args:
+    sh scripts/image.sh push {{args}}
+
 # Build the wasm bridge for Node and drive it (the JSON boundary of the web client)
 wasm-smoke:
     bash tools/check-wasm.sh
@@ -212,5 +231,5 @@ check:
     bash scripts/mutation-check-portable-test.sh
     bash scripts/connect-claude-test.sh
     bash scripts/dev-env-test.sh
-    @for f in scripts/pg-start.sh scripts/pg-start-test.sh scripts/portable-shell-test.sh scripts/mutation-check-portable-test.sh tools/mutation-check-sync.sh tools/mutation-check-auth.sh scripts/dev-seed.sh scripts/dev.sh scripts/dev-env.sh scripts/dev-env-test.sh tools/dev-smoke.sh tools/connect-claude.sh scripts/connect-claude-test.sh; do bash -n "$f" || exit 1; done && echo "check (scripts): syntax ok"
+    @for f in scripts/pg-start.sh scripts/pg-start-test.sh scripts/portable-shell-test.sh scripts/mutation-check-portable-test.sh tools/mutation-check-sync.sh tools/mutation-check-auth.sh scripts/dev-seed.sh scripts/dev.sh scripts/dev-env.sh scripts/dev-env-test.sh tools/dev-smoke.sh tools/connect-claude.sh scripts/connect-claude-test.sh scripts/image.sh; do bash -n "$f" || exit 1; done && echo "check (scripts): syntax ok"
     @echo "left to CI and the nightly: 'just wasm-test', 'cargo xtask licences --check', 'bash tools/check-migrations.sh' (after 'just dev-db')"

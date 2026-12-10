@@ -229,6 +229,21 @@ export function opener({ chromium, pageUrl, root, browsers, actor = 'user:dev' }
  */
 export const ownProblems = (page) => page.problems.filter((m) => !/^console error: Failed to load resource.* \(\S*\/v1\/[^)]*\)$|^console error: WebSocket connection to '\S*\/v1\/\S*' failed|^request failed: \S*\/v1\//.test(m));
 
+/**
+ * The console lines a page of a server with no sign-in routes writes, twice, when it starts: the page asks `GET /v1/session` twice, once
+ * in the sign-in gate (`web/boot.js`) and once as the app's own check of who is signed in when its network half starts
+ * (`AccessOp::CheckSession`, `link_web.rs`). The development-token server has no such route and answers 404, which the gate documents as
+ * "no sign-in on this server: open the file as before", and the browser logs each 404 as an error. Only a 404 of exactly that path on
+ * this machine is excused, and `withoutSessionFallThrough` excuses at most `times` of them for a page (two by default: a third stays).
+ */
+export const SESSION_FALL_THROUGH = /^console error: Failed to load resource: the server responded with a status of 404 \(Not Found\) \(http:\/\/127\.0\.0\.1:\d+\/v1\/session\)$/;
+
+/** `problems` without the first `times` lines that are the session fall-through. */
+export function withoutSessionFallThrough(problems, times = 2) {
+    let left = times;
+    return problems.filter((m) => !(left > 0 && SESSION_FALL_THROUGH.test(m) && left--));
+}
+
 /** The connection words of a page. */
 export const statusOf = async (page, root) => connectionWords(await readTree(page), root);
 
