@@ -105,7 +105,7 @@ async function main() {
   if (!existsSync(`${root}apps/web/dist/index.html`)) throw new Error('the editor is not built: run `just wasm-build` and `npm run build` in apps/web');
 
   const port = await freePort();
-  const env = { ...process.env, MELDFRAME_DEV_SIGNIN_PORT: String(port), MELDFRAME_DEV_SIGNIN_NO_BUILD: '1', MELDFRAME_SERVER_BIN: server, MELDFRAME_FAKE_IDP_BIN: idp };
+  const env = { ...process.env, MELDFRAME_DEV_SIGNIN_PORT: String(port), MELDFRAME_DEV_SIGNIN_NO_BUILD: '1', MELDFRAME_WEB_DIR: `${root}apps/web/dist`, MELDFRAME_SERVER_BIN: server, MELDFRAME_FAKE_IDP_BIN: idp };
   const stack = start('bash', [`${root}scripts/dev-signin.sh`], { cwd: root, env });
   const ready = await until('the stack to print READY', () => {
     if (stack.child.exitCode !== null) throw new Error(`the recipe exited: ${stack.lines.join(' | ')}`);
