@@ -67,6 +67,8 @@ pub enum SettingsError {
     Timeout,
     /// The HTTP client could not be made (a trust root that is no certificate, among other things).
     HttpClient,
+    /// The HTTP client could not be made because the host has no CA certificates to check an `https` provider with.
+    NoCaCertificates,
     /// An extra trust root is empty or over 16 KiB, or there are more than four.
     TrustRoot,
     /// A pinned name is not a DNS name of two labels or more, or more than eight were pinned.
@@ -91,6 +93,9 @@ impl fmt::Display for SettingsError {
             SettingsError::RedirectUri => "the redirect address is not a plain address",
             SettingsError::Timeout => "the time limit is zero or over 5 seconds",
             SettingsError::HttpClient => "the HTTP client could not be made",
+            SettingsError::NoCaCertificates => {
+                "the HTTP client could not be made: no CA certificates were found on this host to check the identity provider with; install the ca-certificates package (a container image needs it) or point SSL_CERT_FILE or SSL_CERT_DIR at your certificate authorities"
+            }
             SettingsError::TrustRoot => {
                 "an extra trust root is empty or over 16 KiB, or more than four were given"
             }
