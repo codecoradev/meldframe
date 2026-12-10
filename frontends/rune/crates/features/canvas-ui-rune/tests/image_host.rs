@@ -120,10 +120,10 @@ fn a_missing_and_a_failed_answer_leave_the_fill_and_an_answer_nobody_asked_for_i
     let (mut rt, host) = window(3);
     assert_eq!(pump(&rt, &host).len(), 3);
     host.missing(&id(0), "asset_not_found");
-    host.failed(&id(1), "unavailable");
+    host.failed(&id(1), "too_large");
     host.bytes(&id(9), png(2, 2));
     assert!(matches!(state(&host, 0), AssetState::Missing(c) if c == "asset_not_found"));
-    assert!(matches!(state(&host, 1), AssetState::Failed(c) if c == "unavailable"));
+    assert!(matches!(state(&host, 1), AssetState::Failed(c) if c == "too_large"));
     assert!(
         matches!(state(&host, 9), AssetState::Loading),
         "bytes nobody asked for settle nothing"
@@ -281,7 +281,7 @@ fn only_a_few_requests_are_out_at_once_and_a_free_place_is_taken_by_the_next_ass
     assert_eq!(first.len(), MAX_IN_FLIGHT);
     assert!(pump(&rt, &host).is_empty(), "no place is free");
     host.missing(&first[0], "asset_not_found");
-    host.failed(&first[1], "unavailable");
+    host.failed(&first[1], "too_large");
     let next = pump(&rt, &host);
     assert_eq!(next.len(), 2);
     assert!(

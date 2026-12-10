@@ -14,9 +14,9 @@ use rune::shape::Shape;
 use rune::{El, canvas, el};
 use std::collections::HashMap;
 
-/// The scene's element for these boxes, keyed `canvas`.
-pub(crate) fn scene(boxes: &[PaintedBox], assets: &dyn Assets) -> El {
-    let walk = Walk::new(boxes, assets);
+/// The scene's element for these boxes, keyed `canvas`. The texts under `min_font` (the level of detail, `lod`) are left out.
+pub(crate) fn scene(boxes: &[PaintedBox], assets: &dyn Assets, min_font: f64) -> El {
+    let walk = Walk::new(boxes, assets, min_font);
     if !walk.any() {
         return canvas(paint::paint(boxes)).key("canvas").w_full().h_full();
     }
@@ -43,7 +43,7 @@ struct Walk<'a> {
 }
 
 impl<'a> Walk<'a> {
-    fn new(boxes: &'a [PaintedBox], assets: &'a dyn Assets) -> Self {
+    fn new(boxes: &'a [PaintedBox], assets: &'a dyn Assets, min_font: f64) -> Self {
         let rects = world_rects(boxes);
         let opacity = opacities(boxes, &rects);
         let end = ends(boxes, &rects);
@@ -52,7 +52,7 @@ impl<'a> Walk<'a> {
             .enumerate()
             .map(|(i, b)| {
                 let cuts = b.clip && sticks_out(boxes, &rects, i, end[i]);
-                rich::needs(b, cuts, assets)
+                rich::needs(b, cuts, assets, min_font)
             })
             .collect();
         Walk {

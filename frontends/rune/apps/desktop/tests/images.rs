@@ -146,3 +146,40 @@ fn a_node_that_loses_its_image_lets_the_decoded_one_go() {
     assert_eq!(rt.state.images().alive(), 0, "nothing names the image now");
     assert!(!has(&rt, "image-r1"));
 }
+
+/// The shell's clock for the retry test: a number the test moves.
+static NOW: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1_000_000);
+
+fn now() -> u64 {
+    NOW.load(std::sync::atomic::Ordering::SeqCst)
+}
+
+#[test]
+fn an_answer_that_did_not_come_is_asked_for_again_when_the_shells_clock_says_so() {
+    // The host and the network half name the same code, so a failed fetch is the one the host asks for again.
+    assert_eq!(
+        canvas_images_rune::UNAVAILABLE,
+        meldframe_net_core::UNAVAILABLE
+    );
+    let mut rt = open();
+    rt.update(|s, _| s.set_clock(now));
+    rt.frame(0.0);
+    assert_eq!(rt.state.images().asked(), [ASSET]);
+    answer(&mut rt, Fetched::Failed(meldframe_net_core::UNAVAILABLE));
+    rt.frame(0.0);
+    assert!(rt.state.images().asked().is_empty(), "it waits");
+    assert_eq!(rt.state.images().waiting(), [ASSET]);
+    assert!(rt.state.images().next_due().is_some());
+
+    NOW.fetch_add(
+        canvas_images_rune::RETRY_DELAYS_MS[0] - 1,
+        std::sync::atomic::Ordering::SeqCst,
+    );
+    rt.frame(0.0);
+    assert!(rt.state.images().asked().is_empty(), "not before its time");
+    NOW.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    rt.frame(0.0);
+    assert_eq!(rt.state.images().asked(), [ASSET], "asked again");
+    answer(&mut rt, Fetched::Bytes(png_bytes(8, 4)));
+    frames_until(&mut rt, "the image was not drawn", |rt| has(rt, "image-r1"));
+}

@@ -3,7 +3,9 @@
 //! app layer reads a refusal, so the shell hands over the status and the text as they came.
 
 use crate::config::Config;
-use meldframe_net_core::{Answer, Method, NoAnswer};
+use meldframe_net_core::{
+    Answer, Fetched, Method, NoAnswer, UNAVAILABLE, of_asset_answer, of_asset_oversize,
+};
 use meldframe_protocol::MAX_ASSET_BYTES;
 use std::time::Duration;
 
@@ -68,23 +70,29 @@ impl Http {
         Ok((status, text))
     }
 
-    /// `GET` of one asset's bytes: the status and the body, read up to one byte past the limit of an upload (so that an answer that is
-    /// too long is seen as too long and not cut to a valid length). `Err` when no answer came or the body was longer still.
-    pub fn get_bytes(&self, path: &str) -> Result<(u16, Vec<u8>), NoAnswer> {
+    /// `GET` of one asset's bytes, told as the shell hands it to the host: the bytes, missing, or failed with a code. The body is read up
+    /// to one byte past the limit of an upload (so that an answer that is too long is seen as too long and not cut to a valid length)
+    /// and a body that runs on past that is cut off there and never held: with a status of 200 it is `too_large`.
+    pub fn get_asset(&self, path: &str) -> Fetched {
         let url = self.config.server.http(path);
-        let mut response = self
+        let Ok(mut response) = self
             .agent
             .get(&url)
             .header("authorization", &self.config.token.bearer())
             .call()
-            .map_err(|_| NoAnswer)?;
+        else {
+            return Fetched::Failed(UNAVAILABLE);
+        };
         let status = response.status().as_u16();
-        let body = response
+        match response
             .body_mut()
             .with_config()
             .limit(MAX_ASSET_BYTES as u64 + 1)
             .read_to_vec()
-            .map_err(|_| NoAnswer)?;
-        Ok((status, body))
+        {
+            Ok(body) => of_asset_answer(status, body),
+            Err(ureq::Error::BodyExceedsLimit(_)) => of_asset_oversize(status),
+            Err(_) => Fetched::Failed(UNAVAILABLE),
+        }
     }
 }

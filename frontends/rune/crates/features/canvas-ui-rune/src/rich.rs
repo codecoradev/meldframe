@@ -49,23 +49,30 @@ impl Needs {
 
 /// What `b` needs, given the state of its image asset. `cuts` says that something drawn inside a clipping box sticks out of it,
 /// so the clip changes the picture (`clip` is on by default for a frame, and most clipping frames cut nothing).
-pub(crate) fn needs(b: &PaintedBox, cuts: bool, assets: &dyn Assets) -> Needs {
+/// A text smaller than `min_font` (`lod::min_font`) is not an element: nothing legible would be drawn.
+pub(crate) fn needs(b: &PaintedBox, cuts: bool, assets: &dyn Assets, min_font: f64) -> Needs {
     Needs {
         gradient: b.gradient.as_ref().is_some_and(|g| !g.stops.is_empty()),
         image: b
             .image
             .as_ref()
             .is_some_and(|i| matches!(assets.state(&i.asset_id), AssetState::Ready(_))),
-        text: shows_text(b),
+        text: shows_text(b) && b.font_size >= min_font,
         shadows: b.shadows.iter().any(|s| s.alpha > 0.0),
         clip: b.clip && cuts,
     }
 }
 
 /// Whether the box is a text with a visible word in it: the one test of the painter (`paint::fill` leaves the fill of such a box out)
-/// and of the tree (the box becomes a text element).
+/// and of the tree (the box becomes a text element). A size that is not a positive number has no text, as the measurer says (it sizes
+/// such a text 0 by 0); a size under a pixel is drawn at that size, as it is measured.
 pub(crate) fn shows_text(b: &PaintedBox) -> bool {
-    b.paint == Paint::Text && !drawn_text(&b.text).trim().is_empty()
+    b.paint == Paint::Text && sized(b.font_size) && !drawn_text(&b.text).trim().is_empty()
+}
+
+/// Whether a font size is a positive number: any other has no text to draw.
+pub(crate) fn sized(points: f64) -> bool {
+    points.is_finite() && points > 0.0
 }
 
 /// The element of a text box: its words (`meldframe_text_rune::drawn_text`) at the box's rectangle, in the size and weight of the node

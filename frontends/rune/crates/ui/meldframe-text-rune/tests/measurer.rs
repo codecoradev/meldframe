@@ -160,11 +160,32 @@ fn the_style_the_canvas_draws_with_is_the_one_the_measurer_pins() {
 }
 
 #[test]
-fn a_size_that_is_not_a_size_is_held_to_a_pixel_and_never_panics() {
-    for size in [f64::NAN, f64::INFINITY, -4.0, 0.0, 0.2, 1e12] {
+fn a_size_under_a_pixel_is_measured_and_drawn_at_that_size_as_it_was_before_the_canvas_drew_text() {
+    // The measurer's own formula before `pinned_style` existed, written out: Rune's face at the node's size, the line pinned to one
+    // measured `M` rounded up to a whole pixel. The boxes of a file must not change, whatever the size the file holds.
+    let m = measurer();
+    for size in [0.2, 0.5, 0.999, 1.0, 1.5] {
+        let base = rune::TextStyle::new(size as f32, 400.0);
+        let line = rune::text::measure("M", &[], base, None).1.ceil().max(1.0);
+        let (w, h) = rune::text::measure("Hello", &[], base.lh(line), None);
+        let node = text("Hello", size, 400);
+        assert_eq!(
+            m.exact(&node, None),
+            (f64::from(w), f64::from(h)),
+            "size {size}"
+        );
+        let style = meldframe_text_rune::pinned_style(size, 400);
+        assert_eq!(style.size, size as f32, "the canvas draws at the same size");
+        assert_eq!(style.line_height, line);
+    }
+}
+
+#[test]
+fn a_size_that_is_not_a_size_is_given_a_style_and_never_panics() {
+    for size in [f64::NAN, f64::INFINITY, -4.0, 0.0, 1e-300, 1e12] {
         let style = meldframe_text_rune::pinned_style(size, 400);
         assert!(
-            style.size >= 1.0 && style.size <= MAX_MEASURE as f32,
+            style.size > 0.0 && style.size <= MAX_MEASURE as f32,
             "{size}: {style:?}"
         );
         assert!(style.line_height >= 1.0);

@@ -203,15 +203,37 @@ fn judge(name: &str, cpu: &[f64], enforce: bool) {
 }
 
 fn camera_moves_cost_no_work(name: &str, nodes: Vec<Node>) {
+    camera_moves_cost_no_work_at(name, nodes, 1.0);
+}
+
+/// [`camera_moves_cost_no_work`] with the camera first zoomed to `start`, which a file of small texts is seen at from far away
+/// (their level of detail, `canvas-ui-rune`'s `lod`, leaves them out): the gestures that follow must cross no font size, so the zoom
+/// is chosen with room for the largest zoom of a gesture (a pan and a zoom gesture of 30 ticks go to a factor of 1.03^30, about 2.4, either way).
+fn camera_moves_cost_no_work_at(name: &str, nodes: Vec<Node>, start: f64) {
     let total = nodes.len();
     assert_eq!(total, 5_000, "the file has the size the criterion names");
     let mut rt = runtime(nodes);
+    if start != 1.0 {
+        rt.update(|s, _| {
+            s.act(Action::Camera {
+                op: CameraOp::ZoomAt {
+                    factor: start,
+                    at: Point { x: 450.0, y: 300.0 },
+                },
+            })
+        });
+        rt.frame(1.0 / 60.0);
+    }
     let (builds, epoch, resolves) = (
         rt.state.shape().builds(),
         rt.state.app().scene_epoch(),
         rt.state.app().scene_resolves(),
     );
-    assert_eq!(builds, 1, "the first frame built the shape once");
+    // Once for the first frame, and once more when the zoom took the texts out (a file with no text is built once).
+    assert!(
+        builds == 1 || (start != 1.0 && builds == 2),
+        "the first frame built the shape once: {builds}"
+    );
     let enforce = std::env::var_os("MELDFRAME_ENFORCE_FRAME_BUDGET").is_some_and(|v| v == "1");
     // Half of the first leg of a gesture is the least it moves: the legs are 30 ticks long (fewer in a debug build).
     let leg = TICKS.min(30) as f64 / 2.0;
@@ -271,6 +293,13 @@ fn the_same_with_boxes_that_are_elements_of_their_own() {
 #[test]
 fn the_same_with_1650_texts() {
     camera_moves_cost_no_work("text", file(Kind::Text));
+}
+
+/// The same file seen from far away, where its texts (size 8, 0.8 pixels high at this zoom) are under the level of detail and are not
+/// drawn: the cost of the texts that nobody can read.
+#[test]
+fn the_same_with_1650_texts_seen_from_far_away() {
+    camera_moves_cost_no_work_at("text, far", file(Kind::Text), 0.1);
 }
 
 #[test]

@@ -14,7 +14,7 @@ use meldframe_app_model::wire::Wire;
 use meldframe_app_model::{Action, Effect, OutOp};
 use meldframe_net_core::{
     Fetched, Heard, Method, PING_MS, Problem, TICK_MS, UNAVAILABLE, asset_path, call, hear,
-    of_asset_answer, op_body, ops_path, resubscribe, send_on,
+    op_body, ops_path, resubscribe, send_on,
 };
 use meldframe_protocol::ClientMsg;
 use std::sync::Arc;
@@ -266,10 +266,7 @@ impl Driver {
         std::thread::spawn(move || {
             let fetched = match asset_path(&id) {
                 None => Fetched::Failed(UNAVAILABLE),
-                Some(path) => match http.get_bytes(&path) {
-                    Ok((status, body)) => of_asset_answer(status, body),
-                    Err(_) => Fetched::Failed(UNAVAILABLE),
-                },
+                Some(path) => http.get_asset(&path),
             };
             out.asset(id, fetched);
         });

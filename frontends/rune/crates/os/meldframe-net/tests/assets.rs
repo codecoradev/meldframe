@@ -92,21 +92,23 @@ fn the_route_is_the_assets_of_the_server_and_each_answer_is_told_as_bytes_missin
 
 #[test]
 fn a_body_longer_than_an_upload_can_be_is_too_large_and_is_not_read_to_the_end() {
-    let (port, _) = stand_in(200, vec![7u8; MAX_ASSET_BYTES + 1]);
+    // Read up to one byte past the limit: one byte over is seen as too long, and a body that runs on past that is cut off at the
+    // bound and told the same way; no bytes are handed over either time.
+    for extra in [1, 4096, 3 * 1024 * 1024] {
+        let (port, _) = stand_in(200, vec![7u8; MAX_ASSET_BYTES + extra]);
+        let net = net_to(port, "any-token-0123456789");
+        net.fetch_asset(ID);
+        assert_eq!(
+            fetched(&net),
+            Fetched::Failed("too_large"),
+            "{extra} bytes over"
+        );
+    }
+    // A 404 with a long body is a missing asset, not a long one.
+    let (port, _) = stand_in(404, vec![7u8; MAX_ASSET_BYTES + 10]);
     let net = net_to(port, "any-token-0123456789");
     net.fetch_asset(ID);
-    // Read up to one byte past the limit: the answer is "unavailable" (the body ran past the bound) or "too_large" (the bound was
-    // exactly passed); either way no bytes are handed over.
-    match fetched(&net) {
-        Fetched::Failed(code) => assert!(code == "too_large" || code == "unavailable", "{code}"),
-        other => panic!(
-            "a body over the limit was handed over: {} bytes",
-            match other {
-                Fetched::Bytes(b) => b.len(),
-                _ => 0,
-            }
-        ),
-    }
+    assert_eq!(fetched(&net), Fetched::Missing);
     // The limit itself is a good answer.
     let (port, _) = stand_in(200, vec![7u8; MAX_ASSET_BYTES]);
     let net = net_to(port, "any-token-0123456789");
@@ -196,7 +198,9 @@ fn the_real_server_gives_back_the_bytes_it_was_given_and_says_missing_for_an_unk
 /// The rules of the route and of an answer, written once in `meldframe-net-core` and shared with the browser half.
 #[test]
 fn only_an_asset_id_makes_a_request_and_only_a_200_within_the_limit_gives_bytes() {
-    use meldframe_net_core::{EMPTY, TOO_LARGE, UNAVAILABLE, asset_path, of_asset_answer};
+    use meldframe_net_core::{
+        EMPTY, TOO_LARGE, UNAVAILABLE, asset_path, of_asset_answer, of_asset_oversize,
+    };
     let id = "ab".repeat(32);
     assert_eq!(asset_path(&id), Some(format!("/v1/assets/{id}")));
     for bad in ["", "abc", "../v1/files", &"AB".repeat(32), &"ab".repeat(33)] {
@@ -212,6 +216,16 @@ fn only_an_asset_id_makes_a_request_and_only_a_200_within_the_limit_gives_bytes(
     for status in [204, 301, 400, 401, 403, 429, 500, 503] {
         let answer = of_asset_answer(status, vec![1]);
         assert_eq!(answer, Fetched::Failed(UNAVAILABLE), "{status}");
+    }
+    // A body known to be too long is told by its status alone, with no bytes to hold.
+    assert_eq!(of_asset_oversize(200), Fetched::Failed(TOO_LARGE));
+    assert_eq!(of_asset_oversize(404), Fetched::Missing);
+    for status in [204, 301, 400, 500] {
+        assert_eq!(
+            of_asset_oversize(status),
+            Fetched::Failed(UNAVAILABLE),
+            "{status}"
+        );
     }
 }
 

@@ -64,20 +64,23 @@ impl RuneMeasurer {
 }
 
 /// The style a text of `size` and `weight` is measured and drawn with: Rune's face at that size and weight with the line height
-/// pinned to a whole pixel, the height of one measured `M` rounded up (see [`RuneMeasurer`]). The size is held to
-/// `1..=`[`MAX_MEASURE`] (the web canvas draws nothing below a pixel). The measurer and the canvas ask this one function, so the
-/// box the layout sized and the lines the canvas draws in it cannot disagree about a line. The pin is remembered for each size
-/// and weight, since a scene of thousands of texts has a handful of them.
+/// pinned to a whole pixel, the height of one measured `M` rounded up (see [`RuneMeasurer`]). The size is the node's own, as the
+/// measurer has always measured it, held only to `..=`[`MAX_MEASURE`]: a size under a pixel is measured and drawn at that size (the
+/// model refuses one, `fontSize` is at least 1, and the web canvas hands the size to its text engine as it is, so nothing is
+/// special about a pixel), so the boxes of a file do not depend on this function. A size that is not a positive number has no text at
+/// all (the measurer answers 0 by 0 and the canvas draws none); it gets the smallest positive size here so that the style is a
+/// style. The measurer and the canvas ask this one function, so the box the layout sized and the lines the canvas draws in it cannot
+/// disagree about a line. The pin is remembered for each size and weight, since a scene of thousands of texts has a handful of them.
 pub fn pinned_style(size: f64, weight: u16) -> TextStyle {
     use std::cell::RefCell;
     use std::collections::HashMap;
     thread_local! {
         static PINS: RefCell<HashMap<(u32, u16), f32>> = RefCell::new(HashMap::new());
     }
-    let size = if size.is_finite() {
-        size.clamp(1.0, MAX_MEASURE) as f32
+    let size = if size.is_finite() && size > 0.0 {
+        size.min(MAX_MEASURE).max(f64::from(f32::MIN_POSITIVE)) as f32
     } else {
-        1.0
+        f32::MIN_POSITIVE
     };
     let base = TextStyle::new(size, f32::from(weight));
     let line = PINS.with(|pins| {

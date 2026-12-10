@@ -87,6 +87,30 @@ impl LoadedAssets {
         self.settle(id, AssetState::Ready(pixels));
     }
 
+    /// Whether the asset `id` is decoded and ready to draw. It asks nothing of the loader: unlike [`Assets::state`] it is not the first
+    /// ask for an asset.
+    pub fn is_ready(&self, id: &str) -> bool {
+        matches!(self.states.borrow().get(id), Some(AssetState::Ready(_)))
+    }
+
+    /// The decoded image of `id` is let go to make room for another: the asset is loading again (the node shows its fill, and the
+    /// scene is built again without the image). The host asks for it again when there is room.
+    pub fn evicted(&self, id: &str) {
+        let mut states = self.states.borrow_mut();
+        if let Some(s @ AssetState::Ready(_)) = states.get_mut(id) {
+            *s = AssetState::Loading;
+            self.version.set(self.version.get() + 1);
+        }
+    }
+
+    /// The asset `id` is being asked for again after a refusal that may pass (no room, or an answer that did not come): it is loading
+    /// again. Nothing a painter shows changes (a failed asset and a loading one both draw the fill), so the scene is not built again.
+    pub fn reloading(&self, id: &str) {
+        if let Some(s @ AssetState::Failed(_)) = self.states.borrow_mut().get_mut(id) {
+            *s = AssetState::Loading;
+        }
+    }
+
     /// Forget every asset that is not in `keep`, and every id waiting to be asked for that is not in it: the scene no longer names
     /// them, so what was held for them (a decoded image can be megabytes) goes. An id named again later is asked for again.
     pub fn keep_only(&self, keep: &BTreeSet<String>) {
