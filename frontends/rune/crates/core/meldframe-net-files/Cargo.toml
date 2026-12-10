@@ -1,0 +1,16 @@
+[package]
+name = "meldframe-net-files"
+description = "The requests behind Effect::Files (ADR-0029, slice 2; the file list page): the verb, path and body of each of the server's file routes, written once for the native and the browser client. Portable; it opens no socket."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "core"
+
+[lints]
+workspace = true
+
+[dependencies]
+meldframe-app-model = { path = "../../../../../crates/core/meldframe-app-model" }
+serde_json = "1"

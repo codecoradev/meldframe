@@ -1099,6 +1099,7 @@ dependencies = [
  "export",
  "meldframe-activity",
  "meldframe-app-access",
+ "meldframe-app-files",
  "meldframe-app-model",
  "meldframe-camera",
  "meldframe-core",
@@ -1123,6 +1124,17 @@ version = "0.0.0"
 dependencies = [
  "meldframe-app-model",
  "meldframe-protocol",
+ "meldframe-text",
+ "serde_json",
+ "wasm-bindgen-test",
+]
+
+[[package]]
+name = "meldframe-app-files"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app-access",
+ "meldframe-app-model",
  "meldframe-text",
  "serde_json",
  "wasm-bindgen-test",

@@ -46,6 +46,9 @@ fn unavailable() -> String {
 
 /// The request an effect stands for, or `None` for an effect that is not a request.
 pub fn call(file: &str, effect: &Effect) -> Option<Call> {
+    if let Effect::Files { request } = effect {
+        return crate::files::call(request);
+    }
     let files = snapshot_path(file);
     Some(match effect {
         Effect::FetchBatches {

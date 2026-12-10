@@ -116,6 +116,8 @@ pub enum Effect {
     },
     /// A request of the access screens (`AccessRequest`); the answer comes back as `Wire::Access`.
     Access { request: AccessRequest },
+    /// A request of the file list page (`FilesRequest`); the answer comes back as `Wire::Files`. `FilesRequest::Open` is for the shell alone.
+    Files { request: crate::FilesRequest },
     /// Redraw. The nodes named changed; an empty list means everything.
     Render { nodes: Vec<String> },
 }

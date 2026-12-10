@@ -38,6 +38,7 @@ impl Link {
                 Heard::Ignore => {}
             },
             SocketEvent::Closed | SocketEvent::Failed => self.lost(),
+            SocketEvent::Gone => self.gone(),
             // The browser refused to make the socket (its constructor threw): the failure the native driver tells with a problem
             // and a lost connection, so the app backs off and tries again. Ignored, the page stayed at "Connecting" for ever.
             SocketEvent::Refused => {
@@ -74,6 +75,19 @@ impl Link {
         self.drop_socket();
         self.stop_poll();
         self.action(Action::Disconnected {});
+    }
+
+    /// The server ended the stream because the file was deleted: tell the app, which halts, and keep no socket or poll of the file.
+    pub(super) fn gone(&mut self) {
+        if self.poll.probing {
+            self.drop_probe(false);
+        } else {
+            self.drop_socket();
+        }
+        self.stop_poll();
+        self.action(Action::Files {
+            op: meldframe_app_model::FilesOp::Deleted {},
+        });
     }
 
     /// An attempt at the socket ended before it was subscribed. After enough of them in a row the link polls instead, if it may.

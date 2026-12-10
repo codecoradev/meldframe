@@ -109,6 +109,8 @@ pub enum Event {
     VariablesIoChanged {},
     /// `AppState::access` changed (who is signed in, the agents, the approvals).
     AccessChanged {},
+    /// `AppState::files` changed (the page, the rows, the question, the refusal).
+    FilesChanged {},
     /// A key (`Action::Key`) was an editor key and the app layer took it: the front end keeps the browser from also acting on it
     /// (`preventDefault`). It is raised in the same dispatch, after the events of what the key did. A key that did nothing the
     /// editor owns (Delete with no selection, an arrow key that moved nothing, Enter with no one text selected) raises none.

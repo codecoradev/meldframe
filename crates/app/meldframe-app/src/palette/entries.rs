@@ -30,6 +30,8 @@ pub enum Run {
     Variant,
     /// Open the shortcut sheet.
     Help,
+    /// Show the list of the workspace's files (ADR-0029).
+    Files,
 }
 
 /// One row of the palette.
@@ -229,6 +231,10 @@ pub fn entries(state: &AppState, mac: bool, auto_layout: Option<bool>) -> Vec<En
         "right-panel",
         &["design", "inspector", "properties", "toggle"],
     ));
+    let mut files = entry("File", "files", "Files", true, Run::Files);
+    files.keywords = &["open", "list", "files", "new file"];
+    files.opens_dialog = true;
+    out.push(files);
     let mut export = entry("File", "export", "Export\u{2026}", has_target, Run::Export);
     export.keywords = &["png", "html", "tailwind", "image"];
     export.opens_dialog = true;

@@ -170,6 +170,12 @@ impl App {
             self.settle_overlay();
             return fx;
         }
+        // The file list page is handled while the connection is halted too: a file that is gone leaves the app halted on it.
+        if let Action::Files { op } = action {
+            let fx = self.files(op);
+            self.settle_overlay();
+            return fx;
+        }
         let ui = level::is_view(&action);
         let reload = matches!(action, Action::Reload { .. });
         if self.state.connection == Connection::Halted && !ui && !reload {

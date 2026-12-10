@@ -96,6 +96,7 @@ async fn send(
         Method::Put => "PUT",
         Method::Post => "POST",
         Method::Delete => "DELETE",
+        Method::Patch => "PATCH",
     });
     init.set_signal(Some(&web_sys::AbortSignal::timeout_with_u32(timeout_ms)));
     if let Some(body) = body {

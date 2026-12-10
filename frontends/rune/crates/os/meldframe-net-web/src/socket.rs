@@ -72,8 +72,12 @@ impl Socket {
             ws.set_onmessage(Some(on_message.as_ref().unchecked_ref()));
             let on_close = {
                 let tell = tell.clone();
-                Closure::<dyn FnMut(web_sys::CloseEvent)>::new(move |_close| {
-                    tell(Event::Closed);
+                Closure::<dyn FnMut(web_sys::CloseEvent)>::new(move |close: web_sys::CloseEvent| {
+                    tell(if close.code() == meldframe_net_core::FILE_DELETED_CLOSE {
+                        Event::Gone
+                    } else {
+                        Event::Closed
+                    });
                 })
             };
             ws.set_onclose(Some(on_close.as_ref().unchecked_ref()));

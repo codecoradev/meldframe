@@ -7,8 +7,10 @@ pub enum Method {
     Get,
     Put,
     Post,
-    /// Only the revoke of a grant.
+    /// The revoke of a grant and the delete of a file.
     Delete,
+    /// Only the title of a file.
+    Patch,
 }
 
 /// A request that got no answer: the network failed, or the answer was not text within the bound.

@@ -27,6 +27,8 @@ pub enum Event {
     Text(String),
     /// The server closed it, or it failed after it was open.
     Closed,
+    /// The server closed it with the code 4404: the file was deleted, and nothing connects to it again.
+    Gone,
     /// The handshake was answered with this HTTP status (401: the token; 429 and 503: the server is busy).
     Refused(u16),
     /// No connection was made.
@@ -124,8 +126,10 @@ fn run(mut ws: WebSocket<TcpStream>, queued: &Receiver<String>, tell: &dyn Fn(Ev
                     return;
                 }
             }
-            Ok(Message::Close(_)) => {
-                tell(Event::Closed);
+            Ok(Message::Close(frame)) => {
+                let gone = frame
+                    .is_some_and(|f| u16::from(f.code) == meldframe_net_core::FILE_DELETED_CLOSE);
+                tell(if gone { Event::Gone } else { Event::Closed });
                 return;
             }
             Ok(_) => {}

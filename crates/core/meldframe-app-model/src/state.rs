@@ -126,6 +126,9 @@ pub struct AppState {
     /// Who is signed in, the agents a person lets in and the approvals that wait for them (`Action::Access`).
     #[serde(default)]
     pub access: AccessState,
+    /// The file list page: the workspace's files, the question before a delete, and whether the open file is gone (`Action::Files`).
+    #[serde(default)]
+    pub files: crate::FilesState,
 }
 
 /// The tool that decides what a press on the canvas does.

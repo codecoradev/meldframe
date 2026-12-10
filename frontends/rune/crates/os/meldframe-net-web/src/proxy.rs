@@ -43,7 +43,7 @@ pub(crate) fn answer_of(
 pub(crate) fn content_type(method: Method) -> Option<&'static str> {
     match method {
         Method::Get => None,
-        Method::Put | Method::Post | Method::Delete => Some("application/json"),
+        Method::Put | Method::Post | Method::Patch | Method::Delete => Some("application/json"),
     }
 }
 

@@ -1,0 +1,367 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      1000.0,
+      800.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1000.0,
+          800.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1000.0,
+              800.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  140.0,
+                  0.0,
+                  720.0,
+                  800.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      164.0,
+                      24.0,
+                      672.0,
+                      32.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          164.0,
+                          24.0,
+                          49.6,
+                          32.0
+                        ],
+                        "key": "files-title",
+                        "level": 1,
+                        "name": "Files",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          752.2,
+                          26.0,
+                          83.8,
+                          28.0
+                        ],
+                        "key": "files-create",
+                        "name": "Create file",
+                        "role": "button"
+                      }
+                    ],
+                    "key": "files-header",
+                    "role": "group"
+                  },
+                  {
+                    "bounds": [
+                      164.0,
+                      72.0,
+                      672.0,
+                      0.0
+                    ],
+                    "key": "files-status",
+                    "role": "status",
+                    "states": [
+                      "live-polite"
+                    ]
+                  },
+                  {
+                    "bounds": [
+                      164.0,
+                      88.0,
+                      672.0,
+                      17.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          164.0,
+                          88.0,
+                          672.0,
+                          17.0
+                        ],
+                        "key": "files-failed",
+                        "name": "You are signed out. Nothing was changed. Sign in again.",
+                        "role": "alert",
+                        "states": [
+                          "live-assertive"
+                        ]
+                      }
+                    ],
+                    "key": "files-failed-box",
+                    "role": "group"
+                  }
+                ],
+                "key": "files-content",
+                "role": "group"
+              }
+            ],
+            "key": "files-page",
+            "name": "Files",
+            "role": "main"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#161618ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-page",
+      "label": "Files",
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/files-page",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "main",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-content",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/files-page/files-content",
+      "radius": 0.0,
+      "rect": [
+        140.0,
+        0.0,
+        720.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-header",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/files-page/files-content/files-header",
+      "radius": 0.0,
+      "rect": [
+        164.0,
+        24.0,
+        672.0,
+        32.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#f4f4f5ff",
+      "key": "files-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/files-page/files-content/files-header/files-title",
+      "radius": 0.0,
+      "rect": [
+        164.0,
+        24.0,
+        49.55,
+        32.0
+      ],
+      "role": "heading",
+      "text": "Files"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "files-create",
+      "label": "Create file",
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/files-page/files-content/files-header/files-create",
+      "radius": 8.0,
+      "rect": [
+        752.2,
+        26.0,
+        83.8,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/files-page/files-content/files-header/files-create/label",
+      "radius": 0.0,
+      "rect": [
+        764.2,
+        31.5,
+        59.8,
+        17.0
+      ],
+      "role": "text",
+      "text": "Create file"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-status",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/files-page/files-content/files-status",
+      "radius": 0.0,
+      "rect": [
+        164.0,
+        72.0,
+        672.0,
+        0.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-failed-box",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/files-page/files-content/files-failed-box",
+      "radius": 0.0,
+      "rect": [
+        164.0,
+        88.0,
+        672.0,
+        17.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#fca5a5ff",
+      "key": "files-failed",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/files-page/files-content/files-failed-box/files-failed",
+      "radius": 0.0,
+      "rect": [
+        164.0,
+        88.0,
+        672.0,
+        17.0
+      ],
+      "role": "alert",
+      "text": "You are signed out. Nothing was changed. Sign in again."
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    1000.0,
+    800.0
+  ]
+}

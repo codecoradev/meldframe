@@ -18,8 +18,7 @@ use ts_rs::TS;
 
 /// Something a person did, or something the platform reports back.
 ///
-/// Variants without data are empty structs, not unit variants: serde does not enforce `deny_unknown_fields`
-/// on unit variants of an internally tagged enum.
+/// Variants without data are empty structs, not unit variants: serde does not enforce `deny_unknown_fields` on unit variants of an internally tagged enum.
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
 #[ts(export)]
 #[serde(
@@ -99,12 +98,11 @@ pub enum Action {
         dx: f64,
         dy: f64,
     },
-    /// A node was dragged and let go with the pointer at `(x, y)` on the canvas (world space) after travelling `(dx, dy)`.
-    /// One undo step. With the host flag `layout_on_canvas` on, the rules of the layout decide (`meldframe-app`,
-    /// `layout::drop`): a child of an auto layout frame is put in its flow at the pointer (a reorder), or taken to the frame
-    /// under the pointer; a node of a free frame dropped on an auto layout frame goes into its flow; anything else moves
-    /// by `(dx, dy)`. With the flag off it is `Move` by `(dx, dy)`, whatever the pointer is over. A drop that changes
-    /// nothing makes no step; an unknown node is refused (`not_found`), a value that is not a number (`invalid`).
+    /// A node was dragged and let go with the pointer at `(x, y)` on the canvas (world space) after travelling `(dx, dy)`. One undo step.
+    /// With the host flag `layout_on_canvas` on, the rules of the layout decide (`meldframe-app`, `layout::drop`): a child of an auto
+    /// layout frame is put in its flow at the pointer (a reorder), or taken to the frame under the pointer; a node of a free frame dropped on an
+    /// auto layout frame goes into its flow; anything else moves by `(dx, dy)`. With the flag off it is `Move` by `(dx, dy)`, whatever the pointer
+    /// is over. A drop that changes nothing makes no step; an unknown node is refused (`not_found`), a value that is not a number (`invalid`).
     DropNode {
         id: String,
         x: f64,
@@ -112,12 +110,12 @@ pub enum Action {
         dx: f64,
         dy: f64,
     },
-    /// A selection was dragged and let go with the pointer at `(x, y)` (world space) after travelling `(dx, dy)`: the
-    /// general form of `DropNode`, and what a front end sends for any drag (`ids` are the dragged nodes, the selected ones).
-    /// One undo step. A node and its selected descendants are one node. With the host flag `layout_on_canvas` on: one node
-    /// is `DropNode`; several move by the rules of `meldframe-app`, `layout::multi` (the flow children of one frame as a block
-    /// to the slot at the pointer, the others by the drag, the flow children of several frames stay). With the flag off it
-    /// is the move by `(dx, dy)` it always was: of the selection in one step when `ids` are the selection, else node by node.
+    /// A selection was dragged and let go with the pointer at `(x, y)` (world space) after travelling `(dx, dy)`: the general form of
+    /// `DropNode`, and what a front end sends for any drag (`ids` are the dragged nodes, the selected ones). One undo step. A node and its
+    /// selected descendants are one node. With the host flag `layout_on_canvas` on: one node is `DropNode`; several move by the rules of
+    /// `meldframe-app`, `layout::multi` (the flow children of one frame as a block to the slot at the pointer, the others by the drag, the flow
+    /// children of several frames stay). With the flag off it is the move by `(dx, dy)` it always was: of the selection in one step when `ids` are the
+    /// selection, else node by node.
     /// An id that is not a node is skipped (someone deleted it while the drag went on) and the others are dropped; when none is a node the action is refused (`not_found`) and nothing is applied; a value that is not a number is refused (`invalid`).
     DropNodes {
         ids: Vec<String>,
@@ -260,6 +258,9 @@ pub enum Action {
     },
     Access {
         op: crate::AccessOp,
+    },
+    Files {
+        op: crate::FilesOp,
     },
     /// Search the Variables panel (view state, nothing is written to the file): trimmed, cut at 200 characters, every word must match.
     SetVariablesQuery {
@@ -450,8 +451,7 @@ pub enum Action {
     Undo {},
     /// Redo the change that was just undone.
     Redo {},
-    /// Open the connection: the app asks for a subscription from its last confirmed number. `now_ms` is
-    /// the shell's clock.
+    /// Open the connection: the app asks for a subscription from its last confirmed number. `now_ms` is the shell's clock.
     Start {
         #[ts(type = "number")]
         now_ms: u64,

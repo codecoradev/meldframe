@@ -43,11 +43,11 @@ impl Http {
                 .header("authorization", &auth)
                 .header("content-type", "application/json")
                 .call(),
-            Method::Put | Method::Post => {
-                let builder = if method == Method::Put {
-                    self.agent.put(&url)
-                } else {
-                    self.agent.post(&url)
+            Method::Put | Method::Post | Method::Patch => {
+                let builder = match method {
+                    Method::Put => self.agent.put(&url),
+                    Method::Patch => self.agent.patch(&url),
+                    _ => self.agent.post(&url),
                 };
                 builder
                     .header("authorization", &auth)

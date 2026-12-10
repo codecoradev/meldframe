@@ -1,4 +1,4 @@
-//! The three menus of the chrome and what they list: the File menu of the Layers header (Export and Make a variant), the New frame
+//! The three menus of the chrome and what they list: the File menu of the Layers header (Files, Export and Make a variant), the New frame
 //! menu of the tool bar (the seven presets, each with its size) and the menu of the zoom readout (zoom in, zoom out, 100%, fit all and
 //! zoom to selection), in the order of the web copy (`packages/web-shell/src/Layout.svelte`, `presets.ts`, `zoom.ts`).
 //!
@@ -28,7 +28,11 @@ pub enum MenuId {
 
 /// The rows of the File menu: the key of the row, which is also the id of the entry it runs, and the words it has when the host
 /// handed no entry.
-const FILE_ROWS: [(&str, &str); 2] = [("export", "Export\u{2026}"), ("variant", "Make a variant")];
+const FILE_ROWS: [(&str, &str); 3] = [
+    ("files", "Files"),
+    ("export", "Export\u{2026}"),
+    ("variant", "Make a variant"),
+];
 
 /// The rows of the zoom menu, in the order of the web copy.
 const ZOOM_ROWS: [(&str, &str); 5] = [

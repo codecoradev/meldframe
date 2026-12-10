@@ -9,6 +9,7 @@ mod checkpoints;
 mod confirm_ui;
 pub(crate) mod document;
 mod export;
+mod files;
 mod frames;
 mod gesture;
 mod hit;

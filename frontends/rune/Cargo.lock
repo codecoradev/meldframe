@@ -1032,6 +1032,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "files-ui-rune"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app",
+ "meldframe-ui-rune",
+ "rune",
+ "serde_json",
+]
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1775,6 +1785,7 @@ dependencies = [
  "export",
  "meldframe-activity",
  "meldframe-app-access",
+ "meldframe-app-files",
  "meldframe-app-model",
  "meldframe-camera",
  "meldframe-core",
@@ -1796,6 +1807,16 @@ version = "0.0.0"
 dependencies = [
  "meldframe-app-model",
  "meldframe-protocol",
+ "meldframe-text",
+ "serde_json",
+]
+
+[[package]]
+name = "meldframe-app-files"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app-access",
+ "meldframe-app-model",
  "meldframe-text",
  "serde_json",
 ]
@@ -1965,8 +1986,17 @@ name = "meldframe-net-core"
 version = "0.0.0"
 dependencies = [
  "meldframe-app-model",
+ "meldframe-net-files",
  "meldframe-protocol",
  "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "meldframe-net-files"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app-model",
  "serde_json",
 ]
 

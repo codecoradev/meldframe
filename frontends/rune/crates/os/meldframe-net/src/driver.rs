@@ -288,6 +288,13 @@ impl Driver {
                 Heard::Ignore => {}
             },
             Event::Closed => self.lost(),
+            // The file was deleted: no reconnect, the app (which halts) is told once.
+            Event::Gone => {
+                self.drop_socket();
+                self.out.action(Action::Files {
+                    op: meldframe_app_model::FilesOp::Deleted {},
+                });
+            }
             Event::Refused(status) => {
                 self.out.problem(Some(Problem::of_status(status)));
                 self.lost();

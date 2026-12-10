@@ -1,7 +1,7 @@
 //! The dispatch of a raw answer or frame to the file that checks it, and the checks every answer shares.
 
 use super::{assets, batches, checkpoints, ops, raster, refusal, subscribe};
-use meldframe_app_model::{AccessOp, Action, Frame, Wire};
+use meldframe_app_model::{AccessOp, Action, FilesOp, Frame, Wire};
 
 pub(crate) use meldframe_app_access::{error_code, is_code};
 use serde_json::Value;
@@ -11,6 +11,9 @@ pub fn action_of(wire: Wire) -> Option<Action> {
     Some(match wire {
         Wire::Access { answer } => Action::Access {
             op: AccessOp::Answered { answer },
+        },
+        Wire::Files { answer } => Action::Files {
+            op: FilesOp::Answered { answer },
         },
         Wire::Batches { status, body } => batches::list(status, &body),
         Wire::BatchReview { status, body } => batches::review(status, &body),

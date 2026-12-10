@@ -45,5 +45,6 @@ fn a_time_is_read_as_a_date_and_a_clock_in_the_zone_it_is_given() {
 #[test]
 fn a_kind_of_change_is_said_in_words() {
     assert_eq!(kind_words("remove_node"), "Delete");
+    assert_eq!(kind_words("remove_file"), "Delete a file");
     assert_eq!(kind_words("update_node"), "update node");
 }

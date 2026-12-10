@@ -1,4 +1,5 @@
-//! The few words and number formats that every view shares: the word for a name that is nothing, a count with its noun, and a size.
+//! The few words and number formats that every view shares: the word for a name that is nothing, a count with its noun, a size and a
+//! time of the server.
 
 /// What a name that is nothing is called on a screen, once the app layer has made it safe to show (rule U9): all of it was hidden
 /// characters, or the core took an empty name (a mode may have one).
@@ -45,4 +46,39 @@ pub fn size_text_u64(bytes: Option<u64>) -> String {
     } else {
         format!("{b} bytes")
     }
+}
+
+/// A time of the server, which counts milliseconds, as a person reads it: the date and the time to the minute in the zone
+/// `utc_offset_min` minutes east of UTC, which the sentence names (`UTC`, `UTC+01:00`).
+pub fn when(ms: u64, utc_offset_min: i32) -> String {
+    let minutes = i64::try_from(ms / 60_000).unwrap_or(0) + i64::from(utc_offset_min);
+    let (days, minute_of_day) = (minutes.div_euclid(1440), minutes.rem_euclid(1440));
+    let (y, m, d) = civil(days);
+    let zone = match utc_offset_min {
+        0 => "UTC".to_owned(),
+        n => format!(
+            "UTC{}{:02}:{:02}",
+            if n < 0 { '-' } else { '+' },
+            n.abs() / 60,
+            n.abs() % 60
+        ),
+    };
+    format!(
+        "{y:04}-{m:02}-{d:02} {:02}:{:02} {zone}",
+        minute_of_day / 60,
+        minute_of_day % 60
+    )
+}
+
+/// The calendar date of a day count from 1970-01-01 (Howard Hinnant's `civil_from_days`).
+fn civil(days: i64) -> (i64, i64, i64) {
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z.rem_euclid(146_097);
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    (yoe + era * 400 + i64::from(m <= 2), m, d)
 }

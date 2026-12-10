@@ -7,6 +7,7 @@
 
 mod access;
 mod changes;
+mod files;
 mod frames;
 pub mod link;
 mod load;
@@ -28,6 +29,10 @@ pub use routes::{Call, call};
 pub use steps::{TextSocket, Waits, resubscribe, send_on};
 
 use meldframe_app_model::Action;
+
+/// The code the server closes the live stream of a deleted file with (ADR-0029, reason `file_deleted`): the shells tell it as a
+/// socket event of its own and never connect to that file again by themselves.
+pub const FILE_DELETED_CLOSE: u16 = 4404;
 
 /// How often the app is told the time, so it can notice a silent connection or a stuck attempt.
 pub const TICK_MS: u64 = 1_000;

@@ -237,6 +237,7 @@ impl Link {
             SocketEvent::Closed | SocketEvent::Failed | SocketEvent::Refused => {
                 self.drop_probe(true);
             }
+            SocketEvent::Gone => self.gone(),
         }
     }
 

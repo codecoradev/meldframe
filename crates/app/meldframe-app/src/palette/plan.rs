@@ -1,7 +1,7 @@
 //! What running an entry makes: the action the app dispatches, or the host switch.
 
 use super::entries::Run;
-use meldframe_app_model::{Action, AppState, Overlay, OverlayOp};
+use meldframe_app_model::{Action, AppState, FilesOp, Overlay, OverlayOp};
 
 /// What a run comes to in a state.
 #[allow(
@@ -55,6 +55,9 @@ pub fn plan(run: Run, state: &AppState, auto_layout: bool, centre: (f64, f64)) -
             op: OverlayOp::Open {
                 overlay: Overlay::Help,
             },
+        }),
+        Run::Files => Plan::Dispatch(Action::Files {
+            op: FilesOp::Show {},
         }),
         Run::DeleteSelection | Run::Export | Run::Variant => Plan::Nothing,
     }

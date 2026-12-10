@@ -3,7 +3,7 @@
 //! are handed over as the text the socket sent (`Wire`), and a frame that is not a frame of the protocol means the connection
 //! cannot be trusted any more.
 
-use meldframe_app_model::{Action, Frame, Wire};
+use meldframe_app_model::{Action, FilesOp, Frame, Wire};
 use meldframe_protocol::ServerMsg;
 use serde_json::Value;
 
@@ -65,6 +65,10 @@ pub fn hear(text: &str, now_ms: u64, last_sub: Option<&str>) -> Heard {
             ),
             _ => Heard::Lost,
         },
+        // The ephemeral last frame of a deleted file's stream; the close with 4404 follows it.
+        "fileDeleted" => Heard::Do(Action::Files {
+            op: FilesOp::Deleted {},
+        }),
         "batch" | "touch" | "checkpoint" => wire(Wire::Hint {
             now_ms,
             text: text.to_string(),

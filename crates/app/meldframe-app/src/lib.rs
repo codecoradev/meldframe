@@ -67,6 +67,9 @@ pub use meldframe_app_model::{
 };
 pub use meldframe_app_model::{Camera, CameraOp, Viewport, Wheel, WheelUnit, ZoomCommand};
 pub use meldframe_app_model::{
+    FileGone, FileQuestion, FileRow, FilesAnswer, FilesOp, FilesRequest, FilesState,
+};
+pub use meldframe_app_model::{
     ImportAt, ImportEntry, ImportEntryKind, ImportReport, ImportStatus, VariablesExportDialog,
     VariablesImportResult, VariablesIo,
 };

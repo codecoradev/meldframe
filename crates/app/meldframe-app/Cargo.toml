@@ -18,6 +18,7 @@ access = ["meldframe-app-access/access"]
 export = { path = "../../features/export/export" }
 meldframe-activity = { path = "../../core/meldframe-activity" }
 meldframe-app-access = { path = "../../core/meldframe-app-access", default-features = false }
+meldframe-app-files = { path = "../../core/meldframe-app-files" }
 meldframe-layout = { path = "../../core/meldframe-layout" }
 meldframe-order = { path = "../../core/meldframe-order" }
 meldframe-protocol = { path = "../../core/meldframe-protocol" }

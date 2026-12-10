@@ -28,7 +28,13 @@ fn no_word_of_a_table_of_words_is_one_the_glossary_avoids() {
     let mut all: Vec<String> = WORDS.iter().map(|(_, w)| (*w).to_owned()).collect();
     all.push(GENERAL.to_owned());
     all.push(LOAD_FAILED.to_owned());
-    for kind in ["remove_node", "update_node", "add_node", "set_variable"] {
+    for kind in [
+        "remove_node",
+        "remove_file",
+        "update_node",
+        "add_node",
+        "set_variable",
+    ] {
         all.push(kind_words(kind));
     }
     let mut rt = window(Theme::Dark);

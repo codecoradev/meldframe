@@ -188,7 +188,7 @@ impl World {
                 }
                 back
             }
-            // The batch list, the review route, the asset list, the checkpoint routes and the access routes are the front
+            // The batch list, the review route, the asset list, the checkpoint routes, the access routes and the file list routes are the front
             // end's: a test that needs them plays them.
             Effect::Reconnect { .. }
             | Effect::WakeAfter { .. }
@@ -202,7 +202,8 @@ impl World {
             | Effect::Raster { .. }
             | Effect::FinishRaster { .. }
             | Effect::FailCapture { .. }
-            | Effect::Access { .. } => vec![],
+            | Effect::Access { .. }
+            | Effect::Files { .. } => vec![],
         }
     }
 

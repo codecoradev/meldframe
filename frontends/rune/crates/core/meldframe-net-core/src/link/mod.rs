@@ -87,6 +87,9 @@ pub enum SocketEvent {
     Failed,
     /// The browser would not make the socket at all (its constructor threw).
     Refused,
+    /// The server closed it with the code 4404, `file_deleted` (ADR-0029): the file is gone, so this is no lost connection and no
+    /// socket is opened for the file again.
+    Gone,
 }
 
 /// What the driver does to its sockets, in order.

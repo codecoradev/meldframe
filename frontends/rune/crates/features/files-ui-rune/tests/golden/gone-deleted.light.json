@@ -1,0 +1,1499 @@
+{
+  "a11y": {
+    "bounds": [
+      0.0,
+      0.0,
+      1000.0,
+      800.0
+    ],
+    "children": [
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1000.0,
+          800.0
+        ],
+        "children": [
+          {
+            "bounds": [
+              0.0,
+              0.0,
+              1000.0,
+              800.0
+            ],
+            "children": [
+              {
+                "bounds": [
+                  140.0,
+                  0.0,
+                  720.0,
+                  800.0
+                ],
+                "children": [
+                  {
+                    "bounds": [
+                      164.0,
+                      24.0,
+                      672.0,
+                      32.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          164.0,
+                          24.0,
+                          49.6,
+                          32.0
+                        ],
+                        "key": "files-title",
+                        "level": 1,
+                        "name": "Files",
+                        "role": "heading"
+                      },
+                      {
+                        "actions": [
+                          "click",
+                          "focus"
+                        ],
+                        "bounds": [
+                          752.2,
+                          26.0,
+                          83.8,
+                          28.0
+                        ],
+                        "key": "files-create",
+                        "name": "Create file",
+                        "role": "button"
+                      }
+                    ],
+                    "key": "files-header",
+                    "role": "group"
+                  },
+                  {
+                    "bounds": [
+                      164.0,
+                      72.0,
+                      672.0,
+                      33.0
+                    ],
+                    "children": [
+                      {
+                        "bounds": [
+                          164.0,
+                          72.0,
+                          672.0,
+                          33.0
+                        ],
+                        "children": [
+                          {
+                            "bounds": [
+                              176.0,
+                              80.0,
+                              648.0,
+                              17.0
+                            ],
+                            "key": "files-gone-text",
+                            "name": "This file was deleted.",
+                            "role": "label"
+                          }
+                        ],
+                        "key": "files-gone",
+                        "role": "group"
+                      }
+                    ],
+                    "key": "files-status",
+                    "name": "This file was deleted.",
+                    "role": "status",
+                    "states": [
+                      "live-polite"
+                    ]
+                  },
+                  {
+                    "actions": [
+                      "scroll-up",
+                      "scroll-down",
+                      "set-scroll-offset"
+                    ],
+                    "bounds": [
+                      164.0,
+                      121.0,
+                      672.0,
+                      655.0
+                    ],
+                    "children": [
+                      {
+                        "actions": [
+                          "scroll-into-view"
+                        ],
+                        "bounds": [
+                          164.0,
+                          121.0,
+                          672.0,
+                          199.0
+                        ],
+                        "children": [
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              164.0,
+                              121.0,
+                              672.0,
+                              61.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  176.0,
+                                  133.0,
+                                  433.7,
+                                  17.0
+                                ],
+                                "key": "file-name-f_00000000000000000003",
+                                "name": "Landing page",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  176.0,
+                                  154.0,
+                                  433.7,
+                                  16.0
+                                ],
+                                "key": "file-meta-f_00000000000000000003",
+                                "name": "f_00000000000000000003 · Open now · Updated 2023-11-14 22:13 UTC",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  621.7,
+                                  137.5,
+                                  202.4,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      621.7,
+                                      137.5,
+                                      55.2,
+                                      28.0
+                                    ],
+                                    "key": "file-open-f_00000000000000000003",
+                                    "name": "Open Landing page",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      684.8,
+                                      137.5,
+                                      70.4,
+                                      28.0
+                                    ],
+                                    "key": "file-rename-f_00000000000000000003",
+                                    "name": "Rename Landing page",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      763.2,
+                                      137.5,
+                                      60.8,
+                                      28.0
+                                    ],
+                                    "key": "file-delete-f_00000000000000000003",
+                                    "name": "Delete Landing page",
+                                    "role": "button"
+                                  }
+                                ],
+                                "key": "file-buttons-f_00000000000000000003",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "file-row-f_00000000000000000003",
+                            "name": "Landing page",
+                            "role": "group"
+                          },
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              164.0,
+                              190.0,
+                              672.0,
+                              61.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  176.0,
+                                  202.0,
+                                  433.7,
+                                  17.0
+                                ],
+                                "key": "file-name-f_00000000000000000002",
+                                "name": "f_00000000000000000002",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  176.0,
+                                  223.0,
+                                  433.7,
+                                  16.0
+                                ],
+                                "key": "file-meta-f_00000000000000000002",
+                                "name": "Updated 2023-11-14 20:43 UTC",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  621.7,
+                                  206.5,
+                                  202.4,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      621.7,
+                                      206.5,
+                                      55.2,
+                                      28.0
+                                    ],
+                                    "key": "file-open-f_00000000000000000002",
+                                    "name": "Open f_00000000000000000002",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      684.8,
+                                      206.5,
+                                      70.4,
+                                      28.0
+                                    ],
+                                    "key": "file-rename-f_00000000000000000002",
+                                    "name": "Rename f_00000000000000000002",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      763.2,
+                                      206.5,
+                                      60.8,
+                                      28.0
+                                    ],
+                                    "key": "file-delete-f_00000000000000000002",
+                                    "name": "Delete f_00000000000000000002",
+                                    "role": "button"
+                                  }
+                                ],
+                                "key": "file-buttons-f_00000000000000000002",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "file-row-f_00000000000000000002",
+                            "name": "f_00000000000000000002",
+                            "role": "group"
+                          },
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              164.0,
+                              259.0,
+                              672.0,
+                              61.0
+                            ],
+                            "children": [
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  176.0,
+                                  271.0,
+                                  433.7,
+                                  17.0
+                                ],
+                                "key": "file-name-f_00000000000000000001",
+                                "name": "Onboarding flow",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  176.0,
+                                  292.0,
+                                  433.7,
+                                  16.0
+                                ],
+                                "key": "file-meta-f_00000000000000000001",
+                                "name": "f_00000000000000000001 · Updated 2023-11-12 20:13 UTC",
+                                "role": "label"
+                              },
+                              {
+                                "actions": [
+                                  "scroll-into-view"
+                                ],
+                                "bounds": [
+                                  621.7,
+                                  275.5,
+                                  202.4,
+                                  28.0
+                                ],
+                                "children": [
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      621.7,
+                                      275.5,
+                                      55.2,
+                                      28.0
+                                    ],
+                                    "key": "file-open-f_00000000000000000001",
+                                    "name": "Open Onboarding flow",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      684.8,
+                                      275.5,
+                                      70.4,
+                                      28.0
+                                    ],
+                                    "key": "file-rename-f_00000000000000000001",
+                                    "name": "Rename Onboarding flow",
+                                    "role": "button"
+                                  },
+                                  {
+                                    "actions": [
+                                      "click",
+                                      "focus",
+                                      "scroll-into-view"
+                                    ],
+                                    "bounds": [
+                                      763.2,
+                                      275.5,
+                                      60.8,
+                                      28.0
+                                    ],
+                                    "key": "file-delete-f_00000000000000000001",
+                                    "name": "Delete Onboarding flow",
+                                    "role": "button"
+                                  }
+                                ],
+                                "key": "file-buttons-f_00000000000000000001",
+                                "role": "group"
+                              }
+                            ],
+                            "key": "file-row-f_00000000000000000001",
+                            "name": "Onboarding flow",
+                            "role": "group"
+                          }
+                        ],
+                        "key": "files-list",
+                        "name": "Files",
+                        "role": "list"
+                      }
+                    ],
+                    "key": "files-scroll",
+                    "role": "scroll-view",
+                    "scroll": [
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    "states": [
+                      "clips"
+                    ]
+                  }
+                ],
+                "key": "files-content",
+                "role": "group"
+              }
+            ],
+            "key": "files-page",
+            "name": "Files",
+            "role": "main"
+          }
+        ],
+        "key": "kit-root",
+        "role": "group"
+      },
+      {
+        "bounds": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        "role": "status",
+        "states": [
+          "live-polite"
+        ]
+      }
+    ],
+    "role": "window"
+  },
+  "elements": [
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "kit-root",
+      "label": null,
+      "opacity": 1.0,
+      "parent": null,
+      "path": "kit-root",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#e9e9ecff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-page",
+      "label": "Files",
+      "opacity": 1.0,
+      "parent": 0,
+      "path": "kit-root/files-page",
+      "radius": 0.0,
+      "rect": [
+        0.0,
+        0.0,
+        1000.0,
+        800.0
+      ],
+      "role": "main",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-content",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 1,
+      "path": "kit-root/files-page/files-content",
+      "radius": 0.0,
+      "rect": [
+        140.0,
+        0.0,
+        720.0,
+        800.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-header",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/files-page/files-content/files-header",
+      "radius": 0.0,
+      "rect": [
+        164.0,
+        24.0,
+        672.0,
+        32.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "files-title",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/files-page/files-content/files-header/files-title",
+      "radius": 0.0,
+      "rect": [
+        164.0,
+        24.0,
+        49.55,
+        32.0
+      ],
+      "role": "heading",
+      "text": "Files"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "files-create",
+      "label": "Create file",
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/files-page/files-content/files-header/files-create",
+      "radius": 8.0,
+      "rect": [
+        752.2,
+        26.0,
+        83.8,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/files-page/files-content/files-header/files-create/label",
+      "radius": 0.0,
+      "rect": [
+        764.2,
+        31.5,
+        59.8,
+        17.0
+      ],
+      "role": "text",
+      "text": "Create file"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-status",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/files-page/files-content/files-status",
+      "radius": 0.0,
+      "rect": [
+        164.0,
+        72.0,
+        672.0,
+        33.0
+      ],
+      "role": "status",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#fffbebff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-gone",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 7,
+      "path": "kit-root/files-page/files-content/files-status/files-gone",
+      "radius": 8.0,
+      "rect": [
+        164.0,
+        72.0,
+        672.0,
+        33.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#92400eff",
+      "key": "files-gone-text",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 8,
+      "path": "kit-root/files-page/files-content/files-status/files-gone/files-gone-text",
+      "radius": 0.0,
+      "rect": [
+        176.0,
+        80.0,
+        648.0,
+        17.0
+      ],
+      "role": "text",
+      "text": "This file was deleted."
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-scroll",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 2,
+      "path": "kit-root/files-page/files-content/files-scroll",
+      "radius": 0.0,
+      "rect": [
+        164.0,
+        121.0,
+        672.0,
+        655.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-list",
+      "label": "Files",
+      "opacity": 1.0,
+      "parent": 10,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list",
+      "radius": 0.0,
+      "rect": [
+        164.0,
+        121.0,
+        672.0,
+        199.0
+      ],
+      "role": "list",
+      "text": null
+    },
+    {
+      "border": "#ececefff",
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "file-row-f_00000000000000000003",
+      "label": "Landing page",
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003",
+      "radius": 8.0,
+      "rect": [
+        164.0,
+        121.0,
+        672.0,
+        61.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 12,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/#0",
+      "radius": 0.0,
+      "rect": [
+        176.0,
+        133.0,
+        433.64,
+        37.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "file-name-f_00000000000000000003",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/#0/file-name-f_00000000000000000003",
+      "radius": 0.0,
+      "rect": [
+        176.0,
+        133.0,
+        433.64,
+        17.0
+      ],
+      "role": "text",
+      "text": "Landing page"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "file-meta-f_00000000000000000003",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 13,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/#0/file-meta-f_00000000000000000003",
+      "radius": 0.0,
+      "rect": [
+        176.0,
+        154.0,
+        433.64,
+        16.0
+      ],
+      "role": "text",
+      "text": "f_00000000000000000003 · Open now · Updated 2023-11-14 22:13 UTC"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "file-buttons-f_00000000000000000003",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 12,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003",
+      "radius": 0.0,
+      "rect": [
+        621.64,
+        137.5,
+        202.36,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "file-open-f_00000000000000000003",
+      "label": "Open Landing page",
+      "opacity": 1.0,
+      "parent": 16,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-open-f_00000000000000000003",
+      "radius": 8.0,
+      "rect": [
+        621.64,
+        137.5,
+        55.16,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 17,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-open-f_00000000000000000003/label",
+      "radius": 0.0,
+      "rect": [
+        633.64,
+        143.0,
+        31.16,
+        17.0
+      ],
+      "role": "text",
+      "text": "Open"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "file-rename-f_00000000000000000003",
+      "label": "Rename Landing page",
+      "opacity": 1.0,
+      "parent": 16,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-rename-f_00000000000000000003",
+      "radius": 8.0,
+      "rect": [
+        684.8,
+        137.5,
+        70.41,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 19,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-rename-f_00000000000000000003/label",
+      "radius": 0.0,
+      "rect": [
+        696.8,
+        143.0,
+        46.41,
+        17.0
+      ],
+      "role": "text",
+      "text": "Rename"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "file-delete-f_00000000000000000003",
+      "label": "Delete Landing page",
+      "opacity": 1.0,
+      "parent": 16,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-delete-f_00000000000000000003",
+      "radius": 8.0,
+      "rect": [
+        763.2,
+        137.5,
+        60.8,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 21,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-delete-f_00000000000000000003/label",
+      "radius": 0.0,
+      "rect": [
+        775.2,
+        143.0,
+        36.8,
+        17.0
+      ],
+      "role": "text",
+      "text": "Delete"
+    },
+    {
+      "border": "#ececefff",
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "file-row-f_00000000000000000002",
+      "label": "f_00000000000000000002",
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002",
+      "radius": 8.0,
+      "rect": [
+        164.0,
+        190.0,
+        672.0,
+        61.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 23,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/#0",
+      "radius": 0.0,
+      "rect": [
+        176.0,
+        202.0,
+        433.64,
+        37.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "file-name-f_00000000000000000002",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 24,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/#0/file-name-f_00000000000000000002",
+      "radius": 0.0,
+      "rect": [
+        176.0,
+        202.0,
+        433.64,
+        17.0
+      ],
+      "role": "text",
+      "text": "f_00000000000000000002"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "file-meta-f_00000000000000000002",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 24,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/#0/file-meta-f_00000000000000000002",
+      "radius": 0.0,
+      "rect": [
+        176.0,
+        223.0,
+        433.64,
+        16.0
+      ],
+      "role": "text",
+      "text": "Updated 2023-11-14 20:43 UTC"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "file-buttons-f_00000000000000000002",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 23,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002",
+      "radius": 0.0,
+      "rect": [
+        621.64,
+        206.5,
+        202.36,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "file-open-f_00000000000000000002",
+      "label": "Open f_00000000000000000002",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-open-f_00000000000000000002",
+      "radius": 8.0,
+      "rect": [
+        621.64,
+        206.5,
+        55.16,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 28,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-open-f_00000000000000000002/label",
+      "radius": 0.0,
+      "rect": [
+        633.64,
+        212.0,
+        31.16,
+        17.0
+      ],
+      "role": "text",
+      "text": "Open"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "file-rename-f_00000000000000000002",
+      "label": "Rename f_00000000000000000002",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-rename-f_00000000000000000002",
+      "radius": 8.0,
+      "rect": [
+        684.8,
+        206.5,
+        70.41,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 30,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-rename-f_00000000000000000002/label",
+      "radius": 0.0,
+      "rect": [
+        696.8,
+        212.0,
+        46.41,
+        17.0
+      ],
+      "role": "text",
+      "text": "Rename"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "file-delete-f_00000000000000000002",
+      "label": "Delete f_00000000000000000002",
+      "opacity": 1.0,
+      "parent": 27,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-delete-f_00000000000000000002",
+      "radius": 8.0,
+      "rect": [
+        763.2,
+        206.5,
+        60.8,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 32,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-delete-f_00000000000000000002/label",
+      "radius": 0.0,
+      "rect": [
+        775.2,
+        212.0,
+        36.8,
+        17.0
+      ],
+      "role": "text",
+      "text": "Delete"
+    },
+    {
+      "border": "#ececefff",
+      "description": null,
+      "fill": "#f4f4f5ff",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "file-row-f_00000000000000000001",
+      "label": "Onboarding flow",
+      "opacity": 1.0,
+      "parent": 11,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001",
+      "radius": 8.0,
+      "rect": [
+        164.0,
+        259.0,
+        672.0,
+        61.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": null,
+      "label": null,
+      "opacity": 1.0,
+      "parent": 34,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/#0",
+      "radius": 0.0,
+      "rect": [
+        176.0,
+        271.0,
+        433.64,
+        37.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#09090bff",
+      "key": "file-name-f_00000000000000000001",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 35,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/#0/file-name-f_00000000000000000001",
+      "radius": 0.0,
+      "rect": [
+        176.0,
+        271.0,
+        433.64,
+        17.0
+      ],
+      "role": "text",
+      "text": "Onboarding flow"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#52525bff",
+      "key": "file-meta-f_00000000000000000001",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 35,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/#0/file-meta-f_00000000000000000001",
+      "radius": 0.0,
+      "rect": [
+        176.0,
+        292.0,
+        433.64,
+        16.0
+      ],
+      "role": "text",
+      "text": "f_00000000000000000001 · Updated 2023-11-12 20:13 UTC"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "file-buttons-f_00000000000000000001",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 34,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001",
+      "radius": 0.0,
+      "rect": [
+        621.64,
+        275.5,
+        202.36,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#2563ebff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "file-open-f_00000000000000000001",
+      "label": "Open Onboarding flow",
+      "opacity": 1.0,
+      "parent": 38,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-open-f_00000000000000000001",
+      "radius": 8.0,
+      "rect": [
+        621.64,
+        275.5,
+        55.16,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#ffffffff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 39,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-open-f_00000000000000000001/label",
+      "radius": 0.0,
+      "rect": [
+        633.64,
+        281.0,
+        31.16,
+        17.0
+      ],
+      "role": "text",
+      "text": "Open"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "file-rename-f_00000000000000000001",
+      "label": "Rename Onboarding flow",
+      "opacity": 1.0,
+      "parent": 38,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-rename-f_00000000000000000001",
+      "radius": 8.0,
+      "rect": [
+        684.8,
+        275.5,
+        70.41,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 41,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-rename-f_00000000000000000001/label",
+      "radius": 0.0,
+      "rect": [
+        696.8,
+        281.0,
+        46.41,
+        17.0
+      ],
+      "role": "text",
+      "text": "Rename"
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "file-delete-f_00000000000000000001",
+      "label": "Delete Onboarding flow",
+      "opacity": 1.0,
+      "parent": 38,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-delete-f_00000000000000000001",
+      "radius": 8.0,
+      "rect": [
+        763.2,
+        275.5,
+        60.8,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 43,
+      "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-delete-f_00000000000000000001/label",
+      "radius": 0.0,
+      "rect": [
+        775.2,
+        281.0,
+        36.8,
+        17.0
+      ],
+      "role": "text",
+      "text": "Delete"
+    }
+  ],
+  "format": "meldframe-kit/1",
+  "window": [
+    1000.0,
+    800.0
+  ]
+}
