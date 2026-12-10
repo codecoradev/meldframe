@@ -95,8 +95,13 @@ RUN --mount=type=cache,id=meldframe-cargo-registry,target=/usr/local/cargo/regis
 
 # ---------------------------------------------------------------------------------------------------------------------
 FROM ${RUNTIME_IMAGE} AS runtime
+# ca-certificates: the server calls the sign-in provider over https and trusts the system's CA store (the TLS client builds
+# its verifier at start, and with no store it does not start at all). The package files are root's and world-readable.
 # No login, no home, fixed numbers (so a volume or a bind mount can be given to them: chown 10001:10001).
-RUN groupadd --system --gid 10001 meldframe \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --system --gid 10001 meldframe \
     && useradd --system --uid 10001 --gid 10001 --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin meldframe \
     && install -d -o meldframe -g meldframe -m 0750 /var/lib/meldframe/assets
 COPY --from=server-build --chown=root:root --chmod=0755 /out/meldframe-server /usr/local/bin/meldframe-server

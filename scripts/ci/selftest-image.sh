@@ -84,6 +84,7 @@ case "$1" in
       *MELDFRAME_DEV_TOKENS*)
         [ "${FAKE_DEV_RUN_OK:-0}" = 0 ] || exit 0
         echo "${FAKE_DEV_TEXT:-meldframe-server: MELDFRAME_DEV_TOKENS is set, but this build has no development tokens (the dev-tokens cargo feature is off): unset it}"; exit 1 ;;
+      *--entrypoint*) [ "${FAKE_NO_CA:-0}" = 0 ] || exit 1; exit 0 ;;
       *--detach*) echo fakeid; exit 0 ;;
       *) echo "meldframe-server: no way to sign in: set MELDFRAME_PUBLIC_ORIGIN"; exit 1 ;;
     esac ;;
@@ -237,6 +238,8 @@ imgenv="FAKE_LOG_EMPTY=1"
 imgsh "verify: a start log that lists no module fails it (the check must not be blind)" 1 "lists no module" - verify
 imgenv="FAKE_ROOT_WRITABLE=1"
 imgsh "verify: a root file system that root can write fails it" 1 "root included" - verify
+imgenv="FAKE_NO_CA=1"
+imgsh "verify: an image with no CA store fails it" 1 "the image has no CA store" - verify
 imgenv="FAKE_RO=false"
 imgsh "verify: a container not started read-only fails it" 1 "not started with a read-only root" - verify
 imgenv="FAKE_LOG_SECRET=1"

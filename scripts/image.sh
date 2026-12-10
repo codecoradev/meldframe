@@ -182,6 +182,10 @@ case "$cmd" in
     [ "$(docker image inspect --format '{{len .Config.Healthcheck.Test}}' "$image")" != 0 ] || fail "the image has no HEALTHCHECK"
     docker image inspect --format '{{json .Config.ExposedPorts}}' "$image" | grep -q '8080/tcp' || fail "the image does not expose 8080"
     pass "it runs as 10001:10001, exposes 8080 and has a health check"
+    # The server trusts the system's CA store for the sign-in provider's https certificate; with no store it cannot start.
+    docker run --rm --entrypoint /bin/sh "$image" -c 'test -s /etc/ssl/certs/ca-certificates.crt' \
+      || fail "the image has no CA store (/etc/ssl/certs/ca-certificates.crt): the server could not verify an https sign-in provider"
+    pass "it holds the system's CA certificates"
 
     # A release server does not start without a way to sign in: the refusal comes before anything is opened.
     if docker run --rm --name "$c" --read-only "$image" >"$work/refused" 2>&1; then fail "a start with no way to sign in exited with 0"; fi
