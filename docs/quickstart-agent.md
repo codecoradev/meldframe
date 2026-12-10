@@ -8,7 +8,7 @@ Terms follow [GLOSSARY.md](../GLOSSARY.md). An agent is an external AI client th
 
 - The Rust toolchain (`cargo`) and a checkout of this repository.
 - An MCP client that supports streamable HTTP and a bearer header. The commands below are for Claude Code (`claude`).
-- For the editor beside the agent: `just`, Node and `wasm-bindgen-cli` (see `just web` in [AGENTS.md](../AGENTS.md)).
+- For the editor beside the agent: `just`, Node, Python 3.11 or newer and the `wasm-bindgen-cli` of the Rune lock (see the Rune web app entries in [AGENTS.md](../AGENTS.md); `just web-rune-build` builds the page).
 - For `just dev`: Postgres, through Docker or local binaries (see `just dev-db` in AGENTS.md). The by-hand start in step 1, option B needs none.
 
 ## 1. Start the server
@@ -92,10 +92,10 @@ It answers with the tool list. With no token or a wrong one it answers HTTP 401 
 Open the editor on a file name that is new, as the person:
 
 ```sh
-MELDFRAME_WEB_FILE=hello just web
+just web-rune-live
 ```
 
-Open the address Vite prints (usually `http://localhost:5173`). Then, in Claude Code, ask for a hero on that file, for example: "Use the meldframe tools. Read the file `hello` with get_tree, then build a landing hero in it: a frame with a heading, a line of text and a button. Give every node a name that says what it is." The agent reads, builds the hero in an atomic batch and the editor shows it without a reload, with the agent's actor on the nodes it changed. Move the heading yourself and ask the agent to change it: its edit is checked against what it last read (`ifSeq`) and refused with `conflict` if you moved it since.
+Open `http://127.0.0.1:8091/?live=1&file=hello` (the Rune web page; the proxy adds the token of `.dev-token` and needs the server of `just dev` on port 8080). Then, in Claude Code, ask for a hero on that file, for example: "Use the meldframe tools. Read the file `hello` with get_tree, then build a landing hero in it: a frame with a heading, a line of text and a button. Give every node a name that says what it is." The agent reads, builds the hero in an atomic batch and the editor shows it without a reload, with the agent's actor on the nodes it changed. Move the heading yourself and ask the agent to change it: its edit is checked against what it last read (`ifSeq`) and refused with `conflict` if you moved it since.
 
 For the full follow-along, the M1 demonstration of [docs/epics.md](epics.md) with a real Claude Code, run [`packages/web-e2e/scripts/m1-claude-demo.mjs`](../packages/web-e2e/scripts/m1-claude-demo.mjs). Its header says it needs: a server with two tokens and `MELDFRAME_REVIEWERS` naming only the editor's actor (option B above), `just web` on the same file, `claude` installed and logged in, Playwright, a fresh server and a fresh file for each run, and `MELDFRAME_DEMO_TOKEN2` set to the agent's token:
 

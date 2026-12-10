@@ -2,7 +2,7 @@
 // that a load got no answer. The rest of the library (the server, the proxy, the pages) is run by the live scripts themselves.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { connectionWords, EDITOR_REFUSAL, gaveUpWords, ownProblems, refusalWords, ROOTS } from './live-lib.mjs';
+import { connectionWords, EDITOR_REFUSAL, gaveUpWords, ownProblems, refusalWords, ROOTS, withoutSessionFallThrough } from './live-lib.mjs';
 
 const tree = (...elements) => ({ elements });
 const editorTree = (words) => tree({ key: 'editor' }, { key: 'connection', role: 'region' }, { key: 'x', parent: 1, role: 'text', text: words });
@@ -50,4 +50,18 @@ test('ownProblems excuses a refused /v1 request or socket and nothing else', () 
     assert.deepEqual(ownProblems(page('console error: Failed to load resource: the server responded with a status of 500 (Internal Server Error) (http://127.0.0.1:9/v1/files/f)', "console error: WebSocket connection to 'ws://127.0.0.1:9/v1/live/f' failed: x (ws://127.0.0.1:9/v1/live/f)", 'request failed: http://127.0.0.1:9/v1/live/f')), []);
     const others = ['console error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://127.0.0.1:9/Inter-Regular.ttf)', 'request failed: http://127.0.0.1:9/scene.json', 'page error: boom'];
     assert.deepEqual(ownProblems(page(...others)), others);
+});
+
+test('withoutSessionFallThrough excuses the 404 of /v1/session twice, and no other line', () => {
+    const line = (url, status = '404 (Not Found)') => `console error: Failed to load resource: the server responded with a status of ${status} (${url})`;
+    const own = line('http://127.0.0.1:41000/v1/session');
+    assert.deepEqual(withoutSessionFallThrough([own]), []);
+    assert.deepEqual(withoutSessionFallThrough([own, own]), []);
+    // A third stays: the page asks twice (the gate and the app's own check), not more.
+    assert.deepEqual(withoutSessionFallThrough([own, own, own]), [own]);
+    assert.deepEqual(withoutSessionFallThrough([own, own], 1), [own]);
+    // Another status, another path, another host, and a page error are never excused.
+    const others = [line('http://127.0.0.1:41000/v1/session', '500 (Internal Server Error)'), line('http://127.0.0.1:41000/v1/sessions'), line('http://127.0.0.1:41000/v1/files/f'), line('http://example.com/v1/session'), 'page error: boom'];
+    assert.deepEqual(withoutSessionFallThrough(others), others);
+    assert.deepEqual(withoutSessionFallThrough([others[0], own, others[2]]), [others[0], others[2]]);
 });
