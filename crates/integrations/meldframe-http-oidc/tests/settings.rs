@@ -31,11 +31,16 @@ fn the_issuers_that_can_be_called_are_http_on_loopback_and_nothing_else() {
 }
 
 #[test]
-fn an_https_issuer_is_refused_with_a_word_of_its_own_whatever_else_is_wrong_with_it() {
+fn an_https_issuer_is_taken_for_a_name_and_for_nothing_else() {
     for url in [
         "https://gatehouse.example",
         "https://gatehouse.example/",
         "https://gatehouse.example:8443/tenant",
+        "https://identity.azfirazka.com/api/auth",
+    ] {
+        assert!(issuer(url).is_ok(), "{url}");
+    }
+    for url in [
         "https://127.0.0.1:8443",
         "https://localhost",
         "https://GATEHOUSE.example/x?y=1#z",
@@ -43,14 +48,10 @@ fn an_https_issuer_is_refused_with_a_word_of_its_own_whatever_else_is_wrong_with
         "https://",
         "https://not a host",
     ] {
-        assert_eq!(issuer(url).unwrap_err(), SettingsError::Https, "{url}");
+        assert_eq!(issuer(url).unwrap_err(), SettingsError::Issuer, "{url}");
     }
-    let words = SettingsError::Https.to_string();
-    assert!(
-        words.contains("https") && words.contains("TLS") && words.contains("loopback"),
-        "{words}"
-    );
-    // The word does not repeat the address that was given.
+    // The words do not repeat the address that was given.
+    let words = SettingsError::Issuer.to_string();
     assert!(!words.contains("gatehouse"), "{words}");
 }
 
@@ -230,7 +231,7 @@ fn no_error_repeats_what_it_was_given() {
     let secretish = "hunter2-very-secret";
     for error in [
         Settings::new("http://example.com/hunter2", WEB, SECRET, REDIRECT).unwrap_err(),
-        Settings::new("https://hunter2.example", WEB, SECRET, REDIRECT).unwrap_err(),
+        Settings::new("https://hunter2.example:0", WEB, SECRET, REDIRECT).unwrap_err(),
         Settings::new("http://127.0.0.1:1", "hunter2 id", SECRET, REDIRECT).unwrap_err(),
         Settings::new("http://127.0.0.1:1", WEB, "", REDIRECT).unwrap_err(),
         Settings::new("http://127.0.0.1:1", WEB, SECRET, "hunter2").unwrap_err(),
@@ -245,7 +246,8 @@ fn no_error_repeats_what_it_was_given() {
     }
     for error in [
         SettingsError::Issuer,
-        SettingsError::Https,
+        SettingsError::TrustRoot,
+        SettingsError::PinnedHost,
         SettingsError::ClientId,
         SettingsError::Secret,
         SettingsError::RedirectUri,

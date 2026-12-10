@@ -6,15 +6,21 @@
 //! `<redacted>` for `Debug`, has no `Display`, and is read in one place only, where the `Authorization` header or the
 //! form of the token request is made.
 
-use crate::target::{Target, TargetError};
+use crate::target::Target;
 use meldframe_oidc::{plain_address, plain_client_id};
 use std::fmt;
+use std::net::IpAddr;
 use std::time::Duration;
 
 /// The longest the client waits for one exchange with the provider (ADR-0022, Bounds on every input: 5 seconds).
 pub const MAX_TIMEOUT: Duration = Duration::from_secs(5);
 /// The longest client secret, in bytes.
 pub const MAX_SECRET: usize = 1024;
+/// The most extra trust roots a client takes ([`Settings::trust_root_der`]), and the longest one, in bytes.
+pub const MAX_ROOTS: usize = 4;
+pub const MAX_ROOT_DER: usize = 16 * 1024;
+/// The most names a client may be told to reach at an address of its own ([`Settings::pin_address`]).
+pub const MAX_PINS: usize = 8;
 
 /// A client secret. It cannot be printed, and it is compared with nothing.
 #[derive(Clone)]
@@ -48,10 +54,9 @@ impl fmt::Debug for Secret {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SettingsError {
     IdTokenLifetime,
-    /// The issuer is not a plain address (https, or http on loopback; no query, no fragment, no name and password).
+    /// The issuer is not a plain address (https with a DNS name, or http on loopback; no query, no fragment, no name and
+    /// password).
     Issuer,
-    /// The issuer is an `https` address and this build has no TLS stack.
-    Https,
     /// The client id is empty, over 2,048 bytes or not visible ASCII.
     ClientId,
     /// The client secret is empty, over 1,024 bytes or holds a control character.
@@ -60,21 +65,22 @@ pub enum SettingsError {
     RedirectUri,
     /// The time limit is zero or over 5 seconds.
     Timeout,
-    /// The HTTP client could not be made.
+    /// The HTTP client could not be made (a trust root that is no certificate, among other things).
     HttpClient,
+    /// An extra trust root is empty or over 16 KiB, or there are more than four.
+    TrustRoot,
+    /// A pinned name is not a DNS name of two labels or more, or more than eight were pinned.
+    PinnedHost,
 }
 
 impl fmt::Display for SettingsError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
             SettingsError::Issuer => {
-                "the issuer is not a plain address (http on loopback, no query, no fragment, no name and password)"
+                "the issuer is not a plain address (https with a lower-case DNS name, or http on loopback; no query, no fragment, no name and password)"
             }
             SettingsError::IdTokenLifetime => {
                 "the ID token lifetime is 0 seconds: name what the provider issues, or leave it at the one hour the crate recommends"
-            }
-            SettingsError::Https => {
-                "an https issuer is refused: this build has no TLS stack (ADR-0022 slice 10), so the issuer must be plain http on loopback"
             }
             SettingsError::ClientId => {
                 "the client id is empty, over 2,048 bytes or has a character that is not visible ASCII"
@@ -85,6 +91,12 @@ impl fmt::Display for SettingsError {
             SettingsError::RedirectUri => "the redirect address is not a plain address",
             SettingsError::Timeout => "the time limit is zero or over 5 seconds",
             SettingsError::HttpClient => "the HTTP client could not be made",
+            SettingsError::TrustRoot => {
+                "an extra trust root is empty or over 16 KiB, or more than four were given"
+            }
+            SettingsError::PinnedHost => {
+                "a pinned name is not a lower-case DNS name of two labels or more, or more than eight were pinned"
+            }
         })
     }
 }
@@ -101,6 +113,10 @@ pub struct Settings {
     pub(crate) redirect_uri: String,
     pub(crate) timeout: Duration,
     pub(crate) other_origins: bool,
+    /// Certificates (DER) trusted in addition to the system's: see [`Settings::trust_root_der`].
+    pub(crate) extra_roots: Vec<Vec<u8>>,
+    /// Names reached at an address of the settings' choosing instead of asking DNS: see [`Settings::pin_address`].
+    pub(crate) pins: Vec<(String, IpAddr)>,
     /// The most `exp - iat` an ID token may carry, in seconds. The provider's
     /// default for this deployment (better-auth issues 10-hour ID tokens, and
     /// the crate's recommended cap is one hour) — the operator names what their
@@ -118,15 +134,12 @@ impl Settings {
         client_secret: &str,
         redirect_uri: &str,
     ) -> Result<Settings, SettingsError> {
-        let issuer_target = Target::parse(issuer).map_err(|e| match e {
-            TargetError::NoTls => SettingsError::Https,
-            TargetError::Shape => SettingsError::Issuer,
-        })?;
+        let issuer_target = Target::parse(issuer).map_err(|_| SettingsError::Issuer)?;
         if !plain_client_id(client_id) {
             return Err(SettingsError::ClientId);
         }
-        // The browser is sent to this address and nothing is fetched from it, so it may be `https` although the issuer
-        // cannot be (TLS ends at a reverse proxy in front of this server).
+        // The browser is sent to this address and nothing is fetched from it: it is the public address of this server,
+        // `https` when TLS ends at a reverse proxy in front of it.
         if !plain_address(redirect_uri) {
             return Err(SettingsError::RedirectUri);
         }
@@ -138,6 +151,8 @@ impl Settings {
             redirect_uri: redirect_uri.to_owned(),
             timeout: MAX_TIMEOUT,
             other_origins: false,
+            extra_roots: Vec::new(),
+            pins: Vec::new(),
             id_token_lifetime_secs: meldframe_oidc::MAX_ID_TOKEN_LIFETIME_SECS,
         })
     }
@@ -158,6 +173,29 @@ impl Settings {
     pub fn allow_other_origins(mut self) -> Settings {
         self.other_origins = true;
         self
+    }
+
+    /// Trusts one more certificate authority (its certificate, DER), in addition to the system's. For a provider behind
+    /// a private authority, and for the tests, which sign a stub provider with a throwaway one. It adds a root and
+    /// never takes one away or turns a check off: the chain, the name and the dates of every connection are still
+    /// checked. At most four roots of 16 KiB.
+    pub fn trust_root_der(mut self, der: &[u8]) -> Result<Settings, SettingsError> {
+        if der.is_empty() || der.len() > MAX_ROOT_DER || self.extra_roots.len() >= MAX_ROOTS {
+            return Err(SettingsError::TrustRoot);
+        }
+        self.extra_roots.push(der.to_vec());
+        Ok(self)
+    }
+
+    /// Reaches `host` (a lower-case DNS name of two labels or more) at `address` and does not ask DNS for it. The
+    /// certificate is still checked for `host`, so this moves the connection and not the trust: for a deployment that
+    /// reaches the provider by a private address, and for the tests. The port is the one of the URL. At most eight.
+    pub fn pin_address(mut self, host: &str, address: IpAddr) -> Result<Settings, SettingsError> {
+        if !meldframe_text::dns_name(host, 2) || self.pins.len() >= MAX_PINS {
+            return Err(SettingsError::PinnedHost);
+        }
+        self.pins.push((host.to_owned(), address));
+        Ok(self)
     }
 
     /// The most `exp - iat` an ID token from the provider may carry, in seconds. The crate recommends one hour
@@ -198,6 +236,8 @@ impl fmt::Debug for Settings {
             .field("redirect_uri", &self.redirect_uri)
             .field("timeout", &self.timeout)
             .field("other_origins", &self.other_origins)
+            .field("extra_roots", &self.extra_roots.len())
+            .field("pins", &self.pins)
             .field("id_token_lifetime_secs", &self.id_token_lifetime_secs)
             .finish()
     }

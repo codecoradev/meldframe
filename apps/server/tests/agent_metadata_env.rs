@@ -1,7 +1,8 @@
 //! ADR-0022, slices 15b and 13a: the real binary reads the protected resource from the environment at start, serves the
 //! document and the challenge it describes, and stops with a message that names the variable when the configuration is
 //! half or wrong. Since slice 13a the resource comes with the sign-in client (`MELDFRAME_OIDC_CLIENT_ID` and a secret),
-//! and the provider's address is a loopback `http` one: this build has no TLS, so an `https` issuer is refused at start.
+//! and the provider's address is a loopback `http` one in these tests (an `https` issuer is for a DNS name and is checked
+//! with TLS; the client's own tests run that against a stub).
 //! Real process, real socket; the environment of the process is cleared first.
 
 mod server_process;
@@ -212,9 +213,10 @@ fn a_half_or_wrong_configuration_stops_the_start_and_names_the_variable() {
 }
 
 /// ADR-0022, slice 13a: the sign-in configuration is all or nothing, and what is wrong in it is named by variable and
-/// never repeated. An `https` issuer is refused because this build has no TLS stack for the call to the provider.
+/// never repeated. An `https` issuer is for a name (the client checks its certificate); one that is an IP address is
+/// refused.
 #[test]
-fn the_sign_in_client_is_needed_and_an_https_issuer_is_refused() {
+fn the_sign_in_client_is_needed_and_an_https_issuer_must_be_a_name() {
     let origin = ("MELDFRAME_PUBLIC_ORIGIN", "https://meldframe.example");
     let issuer = ("MELDFRAME_OIDC_ISSUER", ISSUER);
     let id = ("MELDFRAME_OIDC_CLIENT_ID", "meldframe-web");
@@ -222,7 +224,7 @@ fn the_sign_in_client_is_needed_and_an_https_issuer_is_refused() {
         "MELDFRAME_OIDC_CLIENT_SECRET",
         "test-secret-0123456789abcdef",
     );
-    let https = ("MELDFRAME_OIDC_ISSUER", "https://gatehouse.example");
+    let https = ("MELDFRAME_OIDC_ISSUER", "https://203.0.113.7:8443");
     let file = ("MELDFRAME_OIDC_CLIENT_SECRET_FILE", "/no/such/file");
     let cases: Vec<(Vec<(&str, &str)>, &str)> = vec![
         (vec![origin, issuer], "MELDFRAME_OIDC_CLIENT_ID"),

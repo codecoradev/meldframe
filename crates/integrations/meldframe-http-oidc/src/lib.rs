@@ -2,9 +2,10 @@
 //! 15b) call to reach the identity provider. It makes no route, sets no cookie and keeps no session.
 //!
 //! - [`Settings`]: the issuer, the client id, the client secret (a [`Secret`] that cannot be printed) and the redirect
-//!   address, checked when they are made. An `https` issuer is refused for now with a word of its own: this build has
-//!   no TLS stack (slice 10 and owner question 10), so the client speaks plain http on loopback and nothing else, and
-//!   no setting and no discovery document can make it call another host.
+//!   address, checked when they are made. The issuer is `https` with a DNS name (never an IP address) or plain `http`
+//!   on loopback, and nothing else: no setting and no discovery document can make the client call another host in the
+//!   clear. An `https` connection is checked every time (chain, name, dates, TLS 1.2 or later) with no way to turn the
+//!   check off.
 //! - [`OidcClient::discovery`]: the discovery document, checked ([`Discovery`]: the issuer equal to the configured one,
 //!   each endpoint a plain address on the issuer's origin, PKCE S256, RS256 and a client authentication method that the
 //!   client has), cached.
@@ -49,7 +50,9 @@ pub use exchange::MAX_CODE;
 pub use fetch::MAX_REPLY;
 pub use janitor::{JANITOR_EVERY, Janitor, Swept};
 pub use keys::kid_hint;
-pub use settings::{MAX_SECRET, MAX_TIMEOUT, Secret, Settings, SettingsError};
+pub use settings::{
+    MAX_PINS, MAX_ROOT_DER, MAX_ROOTS, MAX_SECRET, MAX_TIMEOUT, Secret, Settings, SettingsError,
+};
 pub use signin::{
     AuthLog, CALLBACK_PATH, CALLBACK_TIMEOUT, ConfigError, Entropy, EntropyError, LOGIN_PATH,
     LoginError, MEMORY_LOG_CAP, MemoryLog, OsEntropy, SESSION_PATH, SignInConfig, SignInRoutes,

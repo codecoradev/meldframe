@@ -3,9 +3,10 @@
 //! `MELDFRAME_IDP_CONTRACT_URL` names its issuer (`MELDFRAME_REQUIRE_IDP_CONTRACT=1` makes an unset variable a failure,
 //! as `MELDFRAME_REQUIRE_SERVER` does elsewhere); without it that test prints `SKIPPED` and passes.
 //!
-//! The client of these tests speaks `http` on loopback only (no TLS), so the issuer must be one: a provider behind TLS
-//! is out of reach until the owner decides how to reach it (a local proxy that terminates TLS changes the issuer the
-//! discovery document names, and so fails the first item by design). Each item says what it asked and what it saw; the
+//! The client of these tests (the fake's own, a test tool) speaks `http` on loopback only, so the issuer must be one. A
+//! provider behind TLS is asked by the other client, the one of `meldframe-http-oidc`, which checks the certificate:
+//! its `tests/contract.rs` reads the discovery document and the key set of any issuer (https included) named by the same
+//! variable. Each item says what it asked and what it saw; the
 //! list passes when every item does, and a list that passes against a stub that breaks every rule would be worth
 //! nothing, so the last test runs it against such a stub.
 
@@ -247,10 +248,18 @@ async fn a_real_provider_meets_the_list() {
         println!("SKIPPED: MELDFRAME_IDP_CONTRACT_URL is not set, so no real provider was asked");
         return;
     };
-    assert!(
-        issuer.starts_with("http://"),
-        "the client speaks http on loopback only; an https issuer needs a decision from the owner"
-    );
+    if !issuer.starts_with("http://") {
+        // This list is asked by a client that speaks plain http on loopback; an https issuer is read by the contract test
+        // of `meldframe-http-oidc`, which has the TLS client.
+        assert!(
+            std::env::var("MELDFRAME_REQUIRE_IDP_CONTRACT").is_err(),
+            "the conformance list is asked over plain http on loopback; run the contract test of meldframe-http-oidc for an https issuer"
+        );
+        println!(
+            "SKIPPED: the issuer is not plain http on loopback; `cargo test -p meldframe-http-oidc --test contract` asks an https issuer"
+        );
+        return;
+    }
     let failed = against(&issuer).await;
     assert!(failed.is_empty(), "{failed:#?}");
 }
