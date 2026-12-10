@@ -1,0 +1,141 @@
+# The server image and the Postgres it keeps its files in, for a host that runs them (docs/operations.md, "Running the
+# image"). Not docker-compose.yml: that one is the development Postgres, with fsync off and a public password, and has
+# no server in it. Nothing here is usable until you give it a password, an image and a way to sign in.
+#
+# STAGING AND INTERNAL USE ONLY, for now. This build has no TLS stack (ADR-0022, slice 10): the server takes an OIDC issuer
+# on http loopback only, so no one can sign in against an https provider such as Gatehouse, and it reaches Postgres without
+# TLS. In this file's network the issuer's "loopback" is the container's own, so a deployment that signs people in needs
+# host networking and a provider on the same host (docs/operations.md, "Not in the image"). It is a way to run the image
+# beside Postgres, not a finished deployment: do not point real users at it until slice 10 is done.
+#
+#   cp docker/deploy.env.example docker/deploy.env        # then fill it in (it is git-ignored)
+#   (umask 077; mkdir -p secrets; printf '%s' "$CLIENT_SECRET" > secrets/oidc_client_secret)   # see "The secret" below
+#   docker compose -f docker-compose.deploy.yml --env-file docker/deploy.env config   # reads it back, starts nothing
+#   docker compose -f docker-compose.deploy.yml --env-file docker/deploy.env up -d --wait
+#
+# `docker compose config` prints the interpolated file: DATABASE_URL, and so the database password, is in its output. Do not
+# paste it or keep it in a log. (The OIDC secret is a file and is not printed.)
+#
+# TLS: the server has none. It listens on 127.0.0.1 of the host (MELDFRAME_HOST_PORT), and a reverse proxy on the host
+# terminates TLS for MELDFRAME_PUBLIC_ORIGIN and forwards to it; keep that port off every other interface. The proxy
+# compresses (the editor's .wasm is about 5 MB), adds no Content-Security-Policy of its own and forwards WebSocket upgrades
+# on /v1/live and /v1/ws.
+#
+# BEHIND THAT PROXY, set MELDFRAME_TRUSTED_PROXIES. The server sees every client as the address of the proxy (with Docker's
+# published port, the gateway address of the `edge` network: `docker network inspect meldframe_edge`). Without the list,
+# all the clients of the deployment share one rate bucket (a burst of 60 requests, then 30 a second) and X-Forwarded-For is
+# not believed. The connection cap is a separate matter, see MELDFRAME_MAX_CONNECTIONS_PER_CLIENT below.
+#
+# Postgres has no published port and sits on a network with no route out (`internal`). The server reaches it without TLS
+# (this build has no TLS stack), so the two stay on that one host network. The files live in the volumes: `pgdata` (the
+# database) and `assets` (the uploaded images, which Postgres does not hold): back both up.
+#
+# The secret: the OIDC client secret is a file mounted at /run/secrets/oidc_client_secret and read through
+# MELDFRAME_OIDC_CLIENT_SECRET_FILE (never an environment variable, which every process of the user can read in /proc).
+# Compose mounts the file as it is on the host, so the server's user (uid 10001) must be able to read it:
+# `chown 10001 secrets/oidc_client_secret && chmod 0400 secrets/oidc_client_secret`.
+#
+# The database password is in docker/deploy.env as POSTGRES_PASSWORD, because the server reads the whole connection
+# string from DATABASE_URL: use a password of letters and digits (`openssl rand -hex 24`) so it needs no URL escaping,
+# and keep that file readable by the operator only.
+name: meldframe
+
+services:
+  postgres:
+    # Pin by digest in a deployment you rebuild: `docker buildx imagetools inspect postgres:16-bookworm`.
+    image: postgres:16-bookworm@sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: meldframe
+      POSTGRES_DB: meldframe
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in docker/deploy.env (letters and digits, no default)}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U meldframe -d meldframe"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    stop_grace_period: 30s
+
+  meldframe:
+    # The image that scripts/image.sh built and pushed, as the registry names it, for example
+    # zot.internal.example:5000/meldframe/meldframe-server:0123456789ab
+    image: ${MELDFRAME_IMAGE:?set MELDFRAME_IMAGE in docker/deploy.env to the image you pushed}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      # The database. The server applies its migrations itself when it connects.
+      DATABASE_URL: postgres://meldframe:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/meldframe
+      # Who may sign in: all four are required, there is no way to start without them (a release build has no development tokens).
+      MELDFRAME_PUBLIC_ORIGIN: ${MELDFRAME_PUBLIC_ORIGIN:?set MELDFRAME_PUBLIC_ORIGIN to the https name clients use}
+      MELDFRAME_OIDC_ISSUER: ${MELDFRAME_OIDC_ISSUER:?set MELDFRAME_OIDC_ISSUER (this build takes an http loopback issuer only, see docs/operations.md)}
+      MELDFRAME_OIDC_CLIENT_ID: ${MELDFRAME_OIDC_CLIENT_ID:?set MELDFRAME_OIDC_CLIENT_ID}
+      MELDFRAME_OIDC_CLIENT_SECRET_FILE: /run/secrets/oidc_client_secret
+      # The connection cap per client counts the address the connection comes from, and behind a reverse proxy that is the
+      # proxy's: with the server's own default (32) the whole deployment would be allowed 32 connections, and the 33rd
+      # browser tab or live socket would be answered 429 (connections_per_address). So here it is as high as
+      # MELDFRAME_MAX_CONNECTIONS (512 unless set), which is how docs/operations.md says to turn it off; the server's
+      # total cap still binds. Lower it only for a deployment with no proxy in front.
+      MELDFRAME_MAX_CONNECTIONS_PER_CLIENT: ${MELDFRAME_MAX_CONNECTIONS_PER_CLIENT:-${MELDFRAME_MAX_CONNECTIONS:-512}}
+      # Passed through only when set in docker/deploy.env or the shell, so each keeps the server's own default when it is not.
+      # Set one to a value, never to nothing: the numeric ones refuse an empty value at start (MELDFRAME_TRUSTED_PROXIES is
+      # the exception, an empty list is no proxy). docs/operations.md lists them.
+      # The address(es) of the reverse proxy as the server sees them, for X-Forwarded-For (see the header):
+      MELDFRAME_TRUSTED_PROXIES:
+      # The host name MCP clients use, when it is not a loopback name:
+      MELDFRAME_MCP_HOSTS:
+      MELDFRAME_SIGNUP:
+      MELDFRAME_TIER_SCOPES:
+      MELDFRAME_MAX_CONNECTIONS:
+      MELDFRAME_DB_POOL:
+      MELDFRAME_CLIENT_KINDS:
+      MELDFRAME_MIN_CLIENT_VERSION:
+      # How long an ID token of the provider may live, in seconds (a provider that issues long ones names it here):
+      MELDFRAME_OIDC_ID_TOKEN_TTL_S:
+      # Seconds a submit socket may be silent; the drain after SIGTERM (keep stop_grace_period below it plus a few seconds);
+      # the live stream caps (raise MELDFRAME_LIVE_MAX_STREAMS only together with MELDFRAME_MAX_CONNECTIONS):
+      MELDFRAME_WS_IDLE_SECS:
+      MELDFRAME_SHUTDOWN_SECS:
+      MELDFRAME_LIVE_MAX_STREAMS:
+      MELDFRAME_LIVE_STREAMS_PER_FILE:
+    secrets:
+      - oidc_client_secret
+    ports:
+      - "127.0.0.1:${MELDFRAME_HOST_PORT:-8080}:8080"
+    volumes:
+      - assets:/var/lib/meldframe/assets
+    networks:
+      - backend
+      - edge
+    # The image runs as uid 10001 and writes only into the assets volume.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Longer than MELDFRAME_SHUTDOWN_SECS (10 s by default, at most 120) plus a few seconds: the server drains on SIGTERM and
+    # exits with 0. If you set MELDFRAME_SHUTDOWN_SECS, change this to match it, or Docker kills the drain.
+    stop_grace_period: 20s
+
+secrets:
+  oidc_client_secret:
+    file: ./secrets/oidc_client_secret
+
+volumes:
+  pgdata:
+  assets:
+
+networks:
+  # Postgres and the server, with no route out of the host.
+  backend:
+    internal: true
+  # The server's way to the published port.
+  edge:

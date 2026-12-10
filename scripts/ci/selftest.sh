@@ -41,7 +41,7 @@ br "security/x" bad; br "feature/x" bad; br "feat/" bad; br "feat/Upper" bad; br
 
 # paths <label> <want: "main=.. rune=.."> <files, one per line>   (which parts a pull request changed)
 paths() {
-  got=$(printf '%s\n' "$3" | sh "$here/changed-paths.sh" ${4:-} | tr '\n' ' ' | sed 's/ $//')
+  got=$(printf '%s\n' "$3" | sh "$here/changed-paths.sh" ${4:-} | head -n 2 | tr '\n' ' ' | sed 's/ $//')
   if [ "$got" = "$2" ]; then echo "pass  paths: $1"; else echo "FAIL  paths: $1 (wanted $2, got $got)"; fail=1; fi
 }
 paths "Rune workspace only" "main=false rune=true" "frontends/rune/crates/ui/a.rs
@@ -215,6 +215,10 @@ rm -rf "$tmp"
 
 # Who may build a person (principal-mint.sh; its own file too).
 . "$here/selftest-principal-mint.sh"
+
+# The container image: which files make the `image` job run (changed-paths.sh) and what scripts/image.sh refuses; its own
+# file, with a fake docker on the PATH (no daemon is needed).
+. "$here/selftest-image.sh"
 
 # The release-binary check (release-binary.sh) needs a build, so CI runs it; here it must parse, and the texts it searches
 # the binary for must still be the ones the parse error of a development token list writes (a renamed message would make

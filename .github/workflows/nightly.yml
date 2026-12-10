@@ -264,6 +264,21 @@ jobs:
         working-directory: tools/fidelity-oracle
         run: node oracle.mjs --seeds 500
 
+  # The container image (docs/operations.md, "Running the image"): the `image` job of ci.yml, every night on `develop`, whatever
+  # changed, so a break that the path list of scripts/ci/changed-paths.sh misses (a file the Dockerfile reads that is not on it) is
+  # found within a day. It builds and runs the image (`scripts/image.sh build` and `verify`) and pushes nothing: no registry
+  # credential is held here and none is to be added. A cold build: no BuildKit cache is kept between runs.
+  image:
+    name: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Build the image (no push)
+        run: sh scripts/image.sh build
+      - name: Run it and check what it does
+        run: sh scripts/image.sh verify
+
   # The Rune workspace (E8.0.4, ADR-0027): the same steps as the `rune` job of ci.yml, every night on
   # `develop`, whatever changed. A run on `develop` saves the compile cache that pull request runs of that job
   # read (same shared key); a failure here is a Rune or toolchain drift that no pull request caused.
