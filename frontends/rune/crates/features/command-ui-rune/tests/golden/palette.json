@@ -615,11 +615,27 @@
                           },
                           {
                             "actions": [
+                              "click",
                               "scroll-into-view"
                             ],
                             "bounds": [
                               36.0,
                               871.0,
+                              568.0,
+                              32.0
+                            ],
+                            "description": "File",
+                            "key": "option-files",
+                            "name": "Files",
+                            "role": "list-box-option"
+                          },
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              36.0,
+                              903.0,
                               568.0,
                               32.0
                             ],
@@ -637,7 +653,7 @@
                             ],
                             "bounds": [
                               36.0,
-                              903.0,
+                              935.0,
                               568.0,
                               32.0
                             ],
@@ -656,7 +672,7 @@
                             ],
                             "bounds": [
                               36.0,
-                              935.0,
+                              967.0,
                               568.0,
                               32.0
                             ],
@@ -667,7 +683,7 @@
                                 ],
                                 "bounds": [
                                   582.4,
-                                  943.0,
+                                  975.0,
                                   5.6,
                                   16.0
                                 ],
@@ -687,7 +703,7 @@
                         "scroll": [
                           0.0,
                           0.0,
-                          508.0
+                          540.0
                         ],
                         "states": [
                           "clips"
@@ -701,7 +717,7 @@
                           24.0
                         ],
                         "key": "palette-status",
-                        "name": "26 results",
+                        "name": "27 results",
                         "role": "label",
                         "states": [
                           "live-polite"
@@ -3850,11 +3866,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-export",
-          "label": "Export…",
+          "key": "option-files",
+          "label": "Files",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -3876,7 +3892,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 141,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#0",
           "radius": 0.0,
           "rect": [
             48.0,
@@ -3885,7 +3901,7 @@
             17.0
           ],
           "role": "text",
-          "text": "Export…"
+          "text": "Files"
         },
         {
           "border": null,
@@ -3898,7 +3914,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 141,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#1",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -3920,7 +3936,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 143,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#1/#0",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -3938,11 +3954,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-variant",
-          "label": "Make a variant",
+          "key": "option-export",
+          "label": "Export…",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -3964,7 +3980,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 145,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#0",
           "radius": 0.0,
           "rect": [
             48.0,
@@ -3973,7 +3989,7 @@
             17.0
           ],
           "role": "text",
-          "text": "Make a variant"
+          "text": "Export…"
         },
         {
           "border": null,
@@ -3986,7 +4002,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 145,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -4008,7 +4024,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 147,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1/#0",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -4021,16 +4037,16 @@
         },
         {
           "border": null,
-          "description": "Help, ?",
+          "description": "File",
           "fill": "#00000000",
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-shortcuts",
-          "label": "Show keyboard shortcuts",
+          "key": "option-variant",
+          "label": "Make a variant",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts",
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -4052,11 +4068,99 @@
           "label": null,
           "opacity": 1.0,
           "parent": 149,
-          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#0",
           "radius": 0.0,
           "rect": [
             48.0,
             942.5,
+            509.77,
+            17.0
+          ],
+          "role": "text",
+          "text": "Make a variant"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 149,
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1",
+          "radius": 0.0,
+          "rect": [
+            573.77,
+            943.0,
+            18.23,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#a1a1aaff",
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 151,
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1/#0",
+          "radius": 0.0,
+          "rect": [
+            573.77,
+            943.0,
+            18.23,
+            16.0
+          ],
+          "role": "text",
+          "text": "File"
+        },
+        {
+          "border": null,
+          "description": "Help, ?",
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "option-shortcuts",
+          "label": "Show keyboard shortcuts",
+          "opacity": 1.0,
+          "parent": 12,
+          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts",
+          "radius": 6.0,
+          "rect": [
+            36.0,
+            967.0,
+            568.0,
+            32.0
+          ],
+          "role": "option",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 153,
+          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#0",
+          "radius": 0.0,
+          "rect": [
+            48.0,
+            974.5,
             482.38,
             17.0
           ],
@@ -4073,12 +4177,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 149,
+          "parent": 153,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1",
           "radius": 0.0,
           "rect": [
             546.38,
-            943.0,
+            975.0,
             45.63,
             16.0
           ],
@@ -4095,12 +4199,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 151,
+          "parent": 155,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/#0",
           "radius": 0.0,
           "rect": [
             546.38,
-            943.0,
+            975.0,
             24.0,
             16.0
           ],
@@ -4117,12 +4221,12 @@
           "key": "key-?",
           "label": null,
           "opacity": 1.0,
-          "parent": 151,
+          "parent": 155,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/key-?",
           "radius": 4.0,
           "rect": [
             578.38,
-            943.0,
+            975.0,
             13.63,
             16.0
           ],
@@ -4139,12 +4243,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 153,
+          "parent": 157,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/key-?/#0",
           "radius": 0.0,
           "rect": [
             582.38,
-            943.0,
+            975.0,
             5.63,
             16.0
           ],
@@ -4171,7 +4275,7 @@
             24.0
           ],
           "role": "text",
-          "text": "26 results"
+          "text": "27 results"
         }
       ],
       "format": "meldframe-kit/1",
@@ -6329,11 +6433,27 @@
                           },
                           {
                             "actions": [
+                              "click",
                               "scroll-into-view"
                             ],
                             "bounds": [
                               36.0,
                               871.0,
+                              568.0,
+                              32.0
+                            ],
+                            "description": "File",
+                            "key": "option-files",
+                            "name": "Files",
+                            "role": "list-box-option"
+                          },
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              36.0,
+                              903.0,
                               568.0,
                               32.0
                             ],
@@ -6351,7 +6471,7 @@
                             ],
                             "bounds": [
                               36.0,
-                              903.0,
+                              935.0,
                               568.0,
                               32.0
                             ],
@@ -6370,7 +6490,7 @@
                             ],
                             "bounds": [
                               36.0,
-                              935.0,
+                              967.0,
                               568.0,
                               32.0
                             ],
@@ -6381,7 +6501,7 @@
                                 ],
                                 "bounds": [
                                   582.4,
-                                  943.0,
+                                  975.0,
                                   5.6,
                                   16.0
                                 ],
@@ -6401,7 +6521,7 @@
                         "scroll": [
                           0.0,
                           0.0,
-                          508.0
+                          540.0
                         ],
                         "states": [
                           "clips"
@@ -6415,7 +6535,7 @@
                           24.0
                         ],
                         "key": "palette-status",
-                        "name": "26 results",
+                        "name": "27 results",
                         "role": "label",
                         "states": [
                           "live-polite"
@@ -9564,11 +9684,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-export",
-          "label": "Export…",
+          "key": "option-files",
+          "label": "Files",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -9590,7 +9710,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 141,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#0",
           "radius": 0.0,
           "rect": [
             48.0,
@@ -9599,7 +9719,7 @@
             17.0
           ],
           "role": "text",
-          "text": "Export…"
+          "text": "Files"
         },
         {
           "border": null,
@@ -9612,7 +9732,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 141,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#1",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -9634,7 +9754,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 143,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#1/#0",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -9652,11 +9772,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-variant",
-          "label": "Make a variant",
+          "key": "option-export",
+          "label": "Export…",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -9678,7 +9798,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 145,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#0",
           "radius": 0.0,
           "rect": [
             48.0,
@@ -9687,7 +9807,7 @@
             17.0
           ],
           "role": "text",
-          "text": "Make a variant"
+          "text": "Export…"
         },
         {
           "border": null,
@@ -9700,7 +9820,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 145,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -9722,7 +9842,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 147,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1/#0",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -9735,16 +9855,16 @@
         },
         {
           "border": null,
-          "description": "Help, ?",
+          "description": "File",
           "fill": "#00000000",
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-shortcuts",
-          "label": "Show keyboard shortcuts",
+          "key": "option-variant",
+          "label": "Make a variant",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts",
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -9766,11 +9886,99 @@
           "label": null,
           "opacity": 1.0,
           "parent": 149,
-          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#0",
           "radius": 0.0,
           "rect": [
             48.0,
             942.5,
+            509.77,
+            17.0
+          ],
+          "role": "text",
+          "text": "Make a variant"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 149,
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1",
+          "radius": 0.0,
+          "rect": [
+            573.77,
+            943.0,
+            18.23,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#a1a1aaff",
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 151,
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1/#0",
+          "radius": 0.0,
+          "rect": [
+            573.77,
+            943.0,
+            18.23,
+            16.0
+          ],
+          "role": "text",
+          "text": "File"
+        },
+        {
+          "border": null,
+          "description": "Help, ?",
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "option-shortcuts",
+          "label": "Show keyboard shortcuts",
+          "opacity": 1.0,
+          "parent": 12,
+          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts",
+          "radius": 6.0,
+          "rect": [
+            36.0,
+            967.0,
+            568.0,
+            32.0
+          ],
+          "role": "option",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#e4e4e7ff",
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 153,
+          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#0",
+          "radius": 0.0,
+          "rect": [
+            48.0,
+            974.5,
             482.38,
             17.0
           ],
@@ -9787,12 +9995,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 149,
+          "parent": 153,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1",
           "radius": 0.0,
           "rect": [
             546.38,
-            943.0,
+            975.0,
             45.63,
             16.0
           ],
@@ -9809,12 +10017,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 151,
+          "parent": 155,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/#0",
           "radius": 0.0,
           "rect": [
             546.38,
-            943.0,
+            975.0,
             24.0,
             16.0
           ],
@@ -9831,12 +10039,12 @@
           "key": "key-?",
           "label": null,
           "opacity": 1.0,
-          "parent": 151,
+          "parent": 155,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/key-?",
           "radius": 4.0,
           "rect": [
             578.38,
-            943.0,
+            975.0,
             13.63,
             16.0
           ],
@@ -9853,12 +10061,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 153,
+          "parent": 157,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/key-?/#0",
           "radius": 0.0,
           "rect": [
             582.38,
-            943.0,
+            975.0,
             5.63,
             16.0
           ],
@@ -9885,7 +10093,7 @@
             24.0
           ],
           "role": "text",
-          "text": "26 results"
+          "text": "27 results"
         }
       ],
       "format": "meldframe-kit/1",
@@ -12043,11 +12251,27 @@
                           },
                           {
                             "actions": [
+                              "click",
                               "scroll-into-view"
                             ],
                             "bounds": [
                               36.0,
                               871.0,
+                              568.0,
+                              32.0
+                            ],
+                            "description": "File",
+                            "key": "option-files",
+                            "name": "Files",
+                            "role": "list-box-option"
+                          },
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              36.0,
+                              903.0,
                               568.0,
                               32.0
                             ],
@@ -12065,7 +12289,7 @@
                             ],
                             "bounds": [
                               36.0,
-                              903.0,
+                              935.0,
                               568.0,
                               32.0
                             ],
@@ -12084,7 +12308,7 @@
                             ],
                             "bounds": [
                               36.0,
-                              935.0,
+                              967.0,
                               568.0,
                               32.0
                             ],
@@ -12095,7 +12319,7 @@
                                 ],
                                 "bounds": [
                                   582.4,
-                                  943.0,
+                                  975.0,
                                   5.6,
                                   16.0
                                 ],
@@ -12115,7 +12339,7 @@
                         "scroll": [
                           0.0,
                           0.0,
-                          508.0
+                          540.0
                         ],
                         "states": [
                           "clips"
@@ -12129,7 +12353,7 @@
                           24.0
                         ],
                         "key": "palette-status",
-                        "name": "26 results",
+                        "name": "27 results",
                         "role": "label",
                         "states": [
                           "live-polite"
@@ -15278,11 +15502,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-export",
-          "label": "Export…",
+          "key": "option-files",
+          "label": "Files",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -15304,7 +15528,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 141,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#0",
           "radius": 0.0,
           "rect": [
             48.0,
@@ -15313,7 +15537,7 @@
             17.0
           ],
           "role": "text",
-          "text": "Export…"
+          "text": "Files"
         },
         {
           "border": null,
@@ -15326,7 +15550,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 141,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#1",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -15348,7 +15572,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 143,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#1/#0",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -15366,11 +15590,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-variant",
-          "label": "Make a variant",
+          "key": "option-export",
+          "label": "Export…",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -15392,7 +15616,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 145,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#0",
           "radius": 0.0,
           "rect": [
             48.0,
@@ -15401,7 +15625,7 @@
             17.0
           ],
           "role": "text",
-          "text": "Make a variant"
+          "text": "Export…"
         },
         {
           "border": null,
@@ -15414,7 +15638,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 145,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -15436,7 +15660,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 147,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1/#0",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -15449,16 +15673,16 @@
         },
         {
           "border": null,
-          "description": "Help, ?",
+          "description": "File",
           "fill": "#00000000",
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-shortcuts",
-          "label": "Show keyboard shortcuts",
+          "key": "option-variant",
+          "label": "Make a variant",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts",
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -15480,11 +15704,99 @@
           "label": null,
           "opacity": 1.0,
           "parent": 149,
-          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#0",
           "radius": 0.0,
           "rect": [
             48.0,
             942.5,
+            509.77,
+            17.0
+          ],
+          "role": "text",
+          "text": "Make a variant"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 149,
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1",
+          "radius": 0.0,
+          "rect": [
+            573.77,
+            943.0,
+            18.23,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#52525bff",
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 151,
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1/#0",
+          "radius": 0.0,
+          "rect": [
+            573.77,
+            943.0,
+            18.23,
+            16.0
+          ],
+          "role": "text",
+          "text": "File"
+        },
+        {
+          "border": null,
+          "description": "Help, ?",
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "option-shortcuts",
+          "label": "Show keyboard shortcuts",
+          "opacity": 1.0,
+          "parent": 12,
+          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts",
+          "radius": 6.0,
+          "rect": [
+            36.0,
+            967.0,
+            568.0,
+            32.0
+          ],
+          "role": "option",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 153,
+          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#0",
+          "radius": 0.0,
+          "rect": [
+            48.0,
+            974.5,
             482.38,
             17.0
           ],
@@ -15501,12 +15813,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 149,
+          "parent": 153,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1",
           "radius": 0.0,
           "rect": [
             546.38,
-            943.0,
+            975.0,
             45.63,
             16.0
           ],
@@ -15523,12 +15835,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 151,
+          "parent": 155,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/#0",
           "radius": 0.0,
           "rect": [
             546.38,
-            943.0,
+            975.0,
             24.0,
             16.0
           ],
@@ -15545,12 +15857,12 @@
           "key": "key-?",
           "label": null,
           "opacity": 1.0,
-          "parent": 151,
+          "parent": 155,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/key-?",
           "radius": 4.0,
           "rect": [
             578.38,
-            943.0,
+            975.0,
             13.63,
             16.0
           ],
@@ -15567,12 +15879,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 153,
+          "parent": 157,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/key-?/#0",
           "radius": 0.0,
           "rect": [
             582.38,
-            943.0,
+            975.0,
             5.63,
             16.0
           ],
@@ -15599,7 +15911,7 @@
             24.0
           ],
           "role": "text",
-          "text": "26 results"
+          "text": "27 results"
         }
       ],
       "format": "meldframe-kit/1",
@@ -17757,11 +18069,27 @@
                           },
                           {
                             "actions": [
+                              "click",
                               "scroll-into-view"
                             ],
                             "bounds": [
                               36.0,
                               871.0,
+                              568.0,
+                              32.0
+                            ],
+                            "description": "File",
+                            "key": "option-files",
+                            "name": "Files",
+                            "role": "list-box-option"
+                          },
+                          {
+                            "actions": [
+                              "scroll-into-view"
+                            ],
+                            "bounds": [
+                              36.0,
+                              903.0,
                               568.0,
                               32.0
                             ],
@@ -17779,7 +18107,7 @@
                             ],
                             "bounds": [
                               36.0,
-                              903.0,
+                              935.0,
                               568.0,
                               32.0
                             ],
@@ -17798,7 +18126,7 @@
                             ],
                             "bounds": [
                               36.0,
-                              935.0,
+                              967.0,
                               568.0,
                               32.0
                             ],
@@ -17809,7 +18137,7 @@
                                 ],
                                 "bounds": [
                                   582.4,
-                                  943.0,
+                                  975.0,
                                   5.6,
                                   16.0
                                 ],
@@ -17829,7 +18157,7 @@
                         "scroll": [
                           0.0,
                           0.0,
-                          508.0
+                          540.0
                         ],
                         "states": [
                           "clips"
@@ -17843,7 +18171,7 @@
                           24.0
                         ],
                         "key": "palette-status",
-                        "name": "26 results",
+                        "name": "27 results",
                         "role": "label",
                         "states": [
                           "live-polite"
@@ -20992,11 +21320,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-export",
-          "label": "Export…",
+          "key": "option-files",
+          "label": "Files",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -21018,7 +21346,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 141,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#0",
           "radius": 0.0,
           "rect": [
             48.0,
@@ -21027,7 +21355,7 @@
             17.0
           ],
           "role": "text",
-          "text": "Export…"
+          "text": "Files"
         },
         {
           "border": null,
@@ -21040,7 +21368,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 141,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#1",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -21062,7 +21390,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 143,
-          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-files/#1/#0",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -21080,11 +21408,11 @@
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-variant",
-          "label": "Make a variant",
+          "key": "option-export",
+          "label": "Export…",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -21106,7 +21434,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 145,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#0",
           "radius": 0.0,
           "rect": [
             48.0,
@@ -21115,7 +21443,7 @@
             17.0
           ],
           "role": "text",
-          "text": "Make a variant"
+          "text": "Export…"
         },
         {
           "border": null,
@@ -21128,7 +21456,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 145,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -21150,7 +21478,7 @@
           "label": null,
           "opacity": 1.0,
           "parent": 147,
-          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-export/#1/#0",
           "radius": 0.0,
           "rect": [
             573.77,
@@ -21163,16 +21491,16 @@
         },
         {
           "border": null,
-          "description": "Help, ?",
+          "description": "File",
           "fill": "#00000000",
           "focusable": false,
           "inert": false,
           "ink": null,
-          "key": "option-shortcuts",
-          "label": "Show keyboard shortcuts",
+          "key": "option-variant",
+          "label": "Make a variant",
           "opacity": 1.0,
           "parent": 12,
-          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts",
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant",
           "radius": 6.0,
           "rect": [
             36.0,
@@ -21194,11 +21522,99 @@
           "label": null,
           "opacity": 1.0,
           "parent": 149,
-          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#0",
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#0",
           "radius": 0.0,
           "rect": [
             48.0,
             942.5,
+            509.77,
+            17.0
+          ],
+          "role": "text",
+          "text": "Make a variant"
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 149,
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1",
+          "radius": 0.0,
+          "rect": [
+            573.77,
+            943.0,
+            18.23,
+            16.0
+          ],
+          "role": "group",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#52525bff",
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 151,
+          "path": "kit-root/palette-layer/palette/palette-list/option-variant/#1/#0",
+          "radius": 0.0,
+          "rect": [
+            573.77,
+            943.0,
+            18.23,
+            16.0
+          ],
+          "role": "text",
+          "text": "File"
+        },
+        {
+          "border": null,
+          "description": "Help, ?",
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": null,
+          "key": "option-shortcuts",
+          "label": "Show keyboard shortcuts",
+          "opacity": 1.0,
+          "parent": 12,
+          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts",
+          "radius": 6.0,
+          "rect": [
+            36.0,
+            967.0,
+            568.0,
+            32.0
+          ],
+          "role": "option",
+          "text": null
+        },
+        {
+          "border": null,
+          "description": null,
+          "fill": "#00000000",
+          "focusable": false,
+          "inert": false,
+          "ink": "#18181bff",
+          "key": null,
+          "label": null,
+          "opacity": 1.0,
+          "parent": 153,
+          "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#0",
+          "radius": 0.0,
+          "rect": [
+            48.0,
+            974.5,
             482.38,
             17.0
           ],
@@ -21215,12 +21631,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 149,
+          "parent": 153,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1",
           "radius": 0.0,
           "rect": [
             546.38,
-            943.0,
+            975.0,
             45.63,
             16.0
           ],
@@ -21237,12 +21653,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 151,
+          "parent": 155,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/#0",
           "radius": 0.0,
           "rect": [
             546.38,
-            943.0,
+            975.0,
             24.0,
             16.0
           ],
@@ -21259,12 +21675,12 @@
           "key": "key-?",
           "label": null,
           "opacity": 1.0,
-          "parent": 151,
+          "parent": 155,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/key-?",
           "radius": 4.0,
           "rect": [
             578.38,
-            943.0,
+            975.0,
             13.63,
             16.0
           ],
@@ -21281,12 +21697,12 @@
           "key": null,
           "label": null,
           "opacity": 1.0,
-          "parent": 153,
+          "parent": 157,
           "path": "kit-root/palette-layer/palette/palette-list/option-shortcuts/#1/key-?/#0",
           "radius": 0.0,
           "rect": [
             582.38,
-            943.0,
+            975.0,
             5.63,
             16.0
           ],
@@ -21313,7 +21729,7 @@
             24.0
           ],
           "role": "text",
-          "text": "26 results"
+          "text": "27 results"
         }
       ],
       "format": "meldframe-kit/1",

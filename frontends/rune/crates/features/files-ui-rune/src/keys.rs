@@ -5,6 +5,8 @@
 pub const PAGE: &str = "files-page";
 pub const TITLE: &str = "files-title";
 pub const CREATE: &str = "files-create";
+/// Reads the list again: the page asks the server once, and a file another person or an agent made shows only after it.
+pub const REFRESH: &str = "files-refresh";
 /// The status region: the note that the open file is gone, and the line a refusal says.
 pub const STATUS: &str = "files-status";
 pub const GONE: &str = "files-gone";

@@ -1,0 +1,18 @@
+[package]
+name = "meldframe-net-read"
+description = "What a shell's network half reads, with no platform in it (E8.4.2, split out of meldframe-net-core so that the net core stays within its band): what a request is (the verbs, an answer, no answer), the reading of a snapshot and of a page of changes into what the app layer takes. Portable; it opens no socket."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "core"
+
+[lints]
+workspace = true
+
+[dependencies]
+meldframe-app-model = { path = "../../../../../crates/core/meldframe-app-model" }
+meldframe-protocol = { path = "../../../../../crates/core/meldframe-protocol" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

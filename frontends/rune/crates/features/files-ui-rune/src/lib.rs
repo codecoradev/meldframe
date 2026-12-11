@@ -9,7 +9,7 @@
 //! A press is an [`Out`]: an `Action::Files` for the app layer ([`Out::action`]). The texts that come from the server (a title, an id)
 //! were made safe and capped once where they enter the app layer (rule U9), so nothing here cleans a text; every element that shows one
 //! breaks it anywhere, so a long unbroken title stays in its box. A refusal is told by its code and never by the server's sentence
-//! ([`refusal_words`]).
+//! ([`WORDS`]).
 //!
 //! The draft of the title being edited is the one thing the host keeps ([`FilesUi`], the shell's `TextEdit`): Return or leaving the
 //! field sends the text as typed, Escape cancels, and the host calls [`FilesUi::sync`] after every dispatch. The page is drawn in place
@@ -27,4 +27,4 @@ mod words;
 pub use page::files_page;
 pub use question::delete_dialog;
 pub use ui::{FilesUi, Out, Props, Send};
-pub use words::{EMPTY, GENERAL, HEADING, LOADING, WORDS, failed_words, gone_words, refusal_words};
+pub use words::{EMPTY, GENERAL, HEADING, LOADING, WORDS, failed_words, gone_words};

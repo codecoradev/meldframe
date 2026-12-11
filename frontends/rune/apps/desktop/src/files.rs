@@ -70,7 +70,7 @@ impl State {
                 #[cfg(target_arch = "wasm32")]
                 Effect::Files { request } => match self.files_origin.clone() {
                     Some(origin) => meldframe_net_web::carry_files(&origin, &request, |action| {
-                        crate::post(crate::Incoming::Act(action));
+                        crate::post(crate::Incoming::Act(Box::new(action)));
                     }),
                     None => self.outbox.push(Effect::Files { request }),
                 },

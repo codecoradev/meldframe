@@ -12,5 +12,6 @@ kind = "core"
 workspace = true
 
 [dependencies]
+meldframe-net-read = { path = "../meldframe-net-read" }
 meldframe-app-model = { path = "../../../../../crates/core/meldframe-app-model" }
 serde_json = "1"

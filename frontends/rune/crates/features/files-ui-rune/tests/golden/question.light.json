@@ -269,6 +269,72 @@
     {
       "border": null,
       "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "files-actions",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/files-page/files-content/files-header/files-actions",
+      "radius": 0.0,
+      "rect": [
+        675.84,
+        26.0,
+        160.16,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": false,
+      "inert": true,
+      "ink": null,
+      "key": "files-refresh",
+      "label": "Refresh",
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/files-page/files-content/files-header/files-actions/files-refresh",
+      "radius": 8.0,
+      "rect": [
+        675.84,
+        26.0,
+        68.36,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": true,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 6,
+      "path": "kit-root/files-page/files-content/files-header/files-actions/files-refresh/label",
+      "radius": 0.0,
+      "rect": [
+        687.84,
+        31.5,
+        44.36,
+        17.0
+      ],
+      "role": "text",
+      "text": "Refresh"
+    },
+    {
+      "border": null,
+      "description": null,
       "fill": "#2563ebff",
       "focusable": false,
       "inert": true,
@@ -276,8 +342,8 @@
       "key": "files-create",
       "label": "Create file",
       "opacity": 1.0,
-      "parent": 3,
-      "path": "kit-root/files-page/files-content/files-header/files-create",
+      "parent": 5,
+      "path": "kit-root/files-page/files-content/files-header/files-actions/files-create",
       "radius": 8.0,
       "rect": [
         752.2,
@@ -298,8 +364,8 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 5,
-      "path": "kit-root/files-page/files-content/files-header/files-create/label",
+      "parent": 8,
+      "path": "kit-root/files-page/files-content/files-header/files-actions/files-create/label",
       "radius": 0.0,
       "rect": [
         764.2,
@@ -364,7 +430,7 @@
       "key": "files-list",
       "label": "Files",
       "opacity": 1.0,
-      "parent": 8,
+      "parent": 11,
       "path": "kit-root/files-page/files-content/files-scroll/files-list",
       "radius": 0.0,
       "rect": [
@@ -386,7 +452,7 @@
       "key": "file-row-f_00000000000000000003",
       "label": "Landing page",
       "opacity": 1.0,
-      "parent": 9,
+      "parent": 12,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003",
       "radius": 8.0,
       "rect": [
@@ -408,7 +474,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/#0",
       "radius": 0.0,
       "rect": [
@@ -430,7 +496,7 @@
       "key": "file-name-f_00000000000000000003",
       "label": null,
       "opacity": 1.0,
-      "parent": 11,
+      "parent": 14,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/#0/file-name-f_00000000000000000003",
       "radius": 0.0,
       "rect": [
@@ -452,7 +518,7 @@
       "key": "file-meta-f_00000000000000000003",
       "label": null,
       "opacity": 1.0,
-      "parent": 11,
+      "parent": 14,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/#0/file-meta-f_00000000000000000003",
       "radius": 0.0,
       "rect": [
@@ -474,7 +540,7 @@
       "key": "file-buttons-f_00000000000000000003",
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003",
       "radius": 0.0,
       "rect": [
@@ -496,7 +562,7 @@
       "key": "file-open-f_00000000000000000003",
       "label": "Open Landing page",
       "opacity": 1.0,
-      "parent": 14,
+      "parent": 17,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-open-f_00000000000000000003",
       "radius": 8.0,
       "rect": [
@@ -518,7 +584,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 15,
+      "parent": 18,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-open-f_00000000000000000003/label",
       "radius": 0.0,
       "rect": [
@@ -540,7 +606,7 @@
       "key": "file-rename-f_00000000000000000003",
       "label": "Rename Landing page",
       "opacity": 1.0,
-      "parent": 14,
+      "parent": 17,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-rename-f_00000000000000000003",
       "radius": 8.0,
       "rect": [
@@ -562,7 +628,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 17,
+      "parent": 20,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-rename-f_00000000000000000003/label",
       "radius": 0.0,
       "rect": [
@@ -584,7 +650,7 @@
       "key": "file-delete-f_00000000000000000003",
       "label": "Delete Landing page",
       "opacity": 1.0,
-      "parent": 14,
+      "parent": 17,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-delete-f_00000000000000000003",
       "radius": 8.0,
       "rect": [
@@ -606,7 +672,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 19,
+      "parent": 22,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000003/file-buttons-f_00000000000000000003/file-delete-f_00000000000000000003/label",
       "radius": 0.0,
       "rect": [
@@ -628,7 +694,7 @@
       "key": "file-row-f_00000000000000000002",
       "label": "f_00000000000000000002",
       "opacity": 1.0,
-      "parent": 9,
+      "parent": 12,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002",
       "radius": 8.0,
       "rect": [
@@ -650,7 +716,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 21,
+      "parent": 24,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/#0",
       "radius": 0.0,
       "rect": [
@@ -672,7 +738,7 @@
       "key": "file-name-f_00000000000000000002",
       "label": null,
       "opacity": 1.0,
-      "parent": 22,
+      "parent": 25,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/#0/file-name-f_00000000000000000002",
       "radius": 0.0,
       "rect": [
@@ -694,7 +760,7 @@
       "key": "file-meta-f_00000000000000000002",
       "label": null,
       "opacity": 1.0,
-      "parent": 22,
+      "parent": 25,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/#0/file-meta-f_00000000000000000002",
       "radius": 0.0,
       "rect": [
@@ -716,7 +782,7 @@
       "key": "file-buttons-f_00000000000000000002",
       "label": null,
       "opacity": 1.0,
-      "parent": 21,
+      "parent": 24,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002",
       "radius": 0.0,
       "rect": [
@@ -738,7 +804,7 @@
       "key": "file-open-f_00000000000000000002",
       "label": "Open f_00000000000000000002",
       "opacity": 1.0,
-      "parent": 25,
+      "parent": 28,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-open-f_00000000000000000002",
       "radius": 8.0,
       "rect": [
@@ -760,7 +826,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 26,
+      "parent": 29,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-open-f_00000000000000000002/label",
       "radius": 0.0,
       "rect": [
@@ -782,7 +848,7 @@
       "key": "file-rename-f_00000000000000000002",
       "label": "Rename f_00000000000000000002",
       "opacity": 1.0,
-      "parent": 25,
+      "parent": 28,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-rename-f_00000000000000000002",
       "radius": 8.0,
       "rect": [
@@ -804,7 +870,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 28,
+      "parent": 31,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-rename-f_00000000000000000002/label",
       "radius": 0.0,
       "rect": [
@@ -826,7 +892,7 @@
       "key": "file-delete-f_00000000000000000002",
       "label": "Delete f_00000000000000000002",
       "opacity": 1.0,
-      "parent": 25,
+      "parent": 28,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-delete-f_00000000000000000002",
       "radius": 8.0,
       "rect": [
@@ -848,7 +914,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 30,
+      "parent": 33,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000002/file-buttons-f_00000000000000000002/file-delete-f_00000000000000000002/label",
       "radius": 0.0,
       "rect": [
@@ -870,7 +936,7 @@
       "key": "file-row-f_00000000000000000001",
       "label": "Onboarding flow",
       "opacity": 1.0,
-      "parent": 9,
+      "parent": 12,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001",
       "radius": 8.0,
       "rect": [
@@ -892,7 +958,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 32,
+      "parent": 35,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/#0",
       "radius": 0.0,
       "rect": [
@@ -914,7 +980,7 @@
       "key": "file-name-f_00000000000000000001",
       "label": null,
       "opacity": 1.0,
-      "parent": 33,
+      "parent": 36,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/#0/file-name-f_00000000000000000001",
       "radius": 0.0,
       "rect": [
@@ -936,7 +1002,7 @@
       "key": "file-meta-f_00000000000000000001",
       "label": null,
       "opacity": 1.0,
-      "parent": 33,
+      "parent": 36,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/#0/file-meta-f_00000000000000000001",
       "radius": 0.0,
       "rect": [
@@ -958,7 +1024,7 @@
       "key": "file-buttons-f_00000000000000000001",
       "label": null,
       "opacity": 1.0,
-      "parent": 32,
+      "parent": 35,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001",
       "radius": 0.0,
       "rect": [
@@ -980,7 +1046,7 @@
       "key": "file-open-f_00000000000000000001",
       "label": "Open Onboarding flow",
       "opacity": 1.0,
-      "parent": 36,
+      "parent": 39,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-open-f_00000000000000000001",
       "radius": 8.0,
       "rect": [
@@ -1002,7 +1068,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 37,
+      "parent": 40,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-open-f_00000000000000000001/label",
       "radius": 0.0,
       "rect": [
@@ -1024,7 +1090,7 @@
       "key": "file-rename-f_00000000000000000001",
       "label": "Rename Onboarding flow",
       "opacity": 1.0,
-      "parent": 36,
+      "parent": 39,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-rename-f_00000000000000000001",
       "radius": 8.0,
       "rect": [
@@ -1046,7 +1112,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 39,
+      "parent": 42,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-rename-f_00000000000000000001/label",
       "radius": 0.0,
       "rect": [
@@ -1068,7 +1134,7 @@
       "key": "file-delete-f_00000000000000000001",
       "label": "Delete Onboarding flow",
       "opacity": 1.0,
-      "parent": 36,
+      "parent": 39,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-delete-f_00000000000000000001",
       "radius": 8.0,
       "rect": [
@@ -1090,7 +1156,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 41,
+      "parent": 44,
       "path": "kit-root/files-page/files-content/files-scroll/files-list/file-row-f_00000000000000000001/file-buttons-f_00000000000000000001/file-delete-f_00000000000000000001/label",
       "radius": 0.0,
       "rect": [
@@ -1156,7 +1222,7 @@
       "key": "delete-file-dialog",
       "label": "Delete Landing page?",
       "opacity": 1.0,
-      "parent": 44,
+      "parent": 47,
       "path": "kit-root/delete-file-layer/delete-file-dialog",
       "radius": 12.0,
       "rect": [
@@ -1178,7 +1244,7 @@
       "key": "header",
       "label": null,
       "opacity": 1.0,
-      "parent": 45,
+      "parent": 48,
       "path": "kit-root/delete-file-layer/delete-file-dialog/header",
       "radius": 0.0,
       "rect": [
@@ -1200,7 +1266,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 46,
+      "parent": 49,
       "path": "kit-root/delete-file-layer/delete-file-dialog/header/#0",
       "radius": 0.0,
       "rect": [
@@ -1222,7 +1288,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 47,
+      "parent": 50,
       "path": "kit-root/delete-file-layer/delete-file-dialog/header/#0/#0",
       "radius": 0.0,
       "rect": [
@@ -1244,7 +1310,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 47,
+      "parent": 50,
       "path": "kit-root/delete-file-layer/delete-file-dialog/header/#0/#1",
       "radius": 0.0,
       "rect": [
@@ -1266,7 +1332,7 @@
       "key": "close",
       "label": "Close",
       "opacity": 1.0,
-      "parent": 46,
+      "parent": 49,
       "path": "kit-root/delete-file-layer/delete-file-dialog/header/close",
       "radius": 8.0,
       "rect": [
@@ -1288,7 +1354,7 @@
       "key": "icon",
       "label": null,
       "opacity": 1.0,
-      "parent": 50,
+      "parent": 53,
       "path": "kit-root/delete-file-layer/delete-file-dialog/header/close/icon",
       "radius": 0.0,
       "rect": [
@@ -1310,7 +1376,7 @@
       "key": "body",
       "label": null,
       "opacity": 1.0,
-      "parent": 45,
+      "parent": 48,
       "path": "kit-root/delete-file-layer/delete-file-dialog/body",
       "radius": 0.0,
       "rect": [
@@ -1332,7 +1398,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 52,
+      "parent": 55,
       "path": "kit-root/delete-file-layer/delete-file-dialog/body/#0",
       "radius": 0.0,
       "rect": [
@@ -1354,7 +1420,7 @@
       "key": null,
       "label": null,
       "opacity": 1.0,
-      "parent": 53,
+      "parent": 56,
       "path": "kit-root/delete-file-layer/delete-file-dialog/body/#0/#0",
       "radius": 0.0,
       "rect": [
@@ -1376,7 +1442,7 @@
       "key": "delete-file-yes",
       "label": "Delete",
       "opacity": 1.0,
-      "parent": 54,
+      "parent": 57,
       "path": "kit-root/delete-file-layer/delete-file-dialog/body/#0/#0/delete-file-yes",
       "radius": 8.0,
       "rect": [
@@ -1398,7 +1464,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 55,
+      "parent": 58,
       "path": "kit-root/delete-file-layer/delete-file-dialog/body/#0/#0/delete-file-yes/label",
       "radius": 0.0,
       "rect": [
@@ -1420,7 +1486,7 @@
       "key": "delete-file-cancel",
       "label": "Cancel",
       "opacity": 1.0,
-      "parent": 54,
+      "parent": 57,
       "path": "kit-root/delete-file-layer/delete-file-dialog/body/#0/#0/delete-file-cancel",
       "radius": 8.0,
       "rect": [
@@ -1442,7 +1508,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 57,
+      "parent": 60,
       "path": "kit-root/delete-file-layer/delete-file-dialog/body/#0/#0/delete-file-cancel/label",
       "radius": 0.0,
       "rect": [

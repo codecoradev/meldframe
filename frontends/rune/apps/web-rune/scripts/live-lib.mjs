@@ -81,9 +81,10 @@ export const elementOf = async (page, key) => (await readTree(page)).elements.fi
 
 /**
  * The server, the proxy and the helpers over the server's own REST routes. The token is made here and handed to the server through
- * its environment and to the proxy; it is not written anywhere. `actor` is the token's actor. `stop` ends both.
+ * its environment and to the proxy; it is not written anywhere. `actor` is the token's actor, and the token is a person when `person` is
+ * set (the server's `MELDFRAME_REVIEWERS` names its actor: a person's delete of a file is made at once, an agent's waits for an approval). `stop` ends both.
  */
-export async function startStack({ dir, here, actor = 'user:dev', workspace = 'ws_dev' }) {
+export async function startStack({ dir, here, actor = 'user:dev', workspace = 'ws_dev', person = false }) {
     const token = randomBytes(24).toString('hex');
     const serverPort = await freePort();
     // The binary: MELDFRAME_SERVER_BIN, else the main workspace's target directory, which CARGO_TARGET_DIR moves (as load-times.mjs reads it).
@@ -93,6 +94,7 @@ export async function startStack({ dir, here, actor = 'user:dev', workspace = 'w
     const env = { ...process.env, MELDFRAME_LISTEN: `127.0.0.1:${serverPort}`, MELDFRAME_DEV_TOKENS: `${token}:${workspace}:${actor}` };
     delete env.DATABASE_URL;
     delete env.MELDFRAME_REVIEWERS;
+    if (person) env.MELDFRAME_REVIEWERS = actor;
     const server = spawn(serverBin, [], {
         env,
         // The server makes a folder for uploaded assets where it runs: a scratch folder, not the checkout.

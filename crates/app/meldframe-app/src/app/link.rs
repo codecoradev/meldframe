@@ -200,6 +200,7 @@ impl App {
         self.fetched(|f, _| f.connected(now_ms), fx);
         self.checkpoints_connected(fx);
         self.changed(self.replica.actor().to_string(), false, Vec::new(), fx);
+        self.file_replaced(fx);
     }
 
     /// The server refused the subscribe sent after a marker or a gap (audit finding T14): send it again after the wait,

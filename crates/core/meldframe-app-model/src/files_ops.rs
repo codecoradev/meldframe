@@ -65,7 +65,8 @@ pub enum FilesOp {
     /// code 4404): the connection stops for good and the page shows that the file is gone.
     Deleted {},
     /// The app layer's own: the open file was made again under the same id (its numbers moved above what this client holds), so it is
-    /// not the file this client opened. Same effect on the page as `Deleted`, with the other words.
+    /// not the file this client opened. The page is shown with the other words and the list is read again; the connection is not stopped, the
+    /// replica already follows the new file (`App::marker`).
     Replaced {},
     /// The answer of a request (what `Wire::Files` stands for).
     Answered {

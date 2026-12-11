@@ -12,8 +12,9 @@
 // What it asks: `/` with no query shows the sign-in gate (a request to `/v1/session` that is answered 401, a Sign in link, no
 // canvas, no app tree, no request for `scene.json` or the wasm, and no Content-Security-Policy violation); `/?live=0` is the
 // standalone scene (the scene file is fetched and a frame drawn); Sign in goes through the provider and back to `/` and the
-// editor opens on the file of the server (a frame drawn, `/v1/session` 200, the page's own `/v1/live` socket open, no request for
-// `scene.json`), and the only Content-Security-Policy violation of the page is the known one of Rune's browser glue (its print
+// page opens the list of the workspace's files (a frame drawn, `/v1/session` 200, `GET /v1/files` answered 200, no file opened and no
+// `/v1/live` socket, no request for `scene.json`); `/?file=file_dev` signed in opens the editor on that file of the server (a frame
+// drawn, the page's own `/v1/live` socket open, no request for `scene.json`), and the only Content-Security-Policy violation of the page is the known one of Rune's browser glue (its print
 // stylesheet: the same one `csp-page.mjs` asserts, KNOWN_VIOLATION there), once. Not run: any browser but Chromium, TLS, Postgres.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -178,15 +179,23 @@ try {
         await page.goto(`${origin}/`);
         await page.getByRole('link', { name: 'Sign in' }).click({ timeout: 15_000 }).catch(() => {});
         const drew = await framed(page);
-        check(drew, 'signed in: the app drew a frame at / (the editor, behind the gate)');
+        check(drew, 'signed in: the app drew a frame at / (the list of files, behind the gate)');
         await sleep(1500);
         check(new URL(page.url()).pathname === '/' && seen.statuses.get('/v1/session') === 200, 'signed in: back at /, and /v1/session says 200', `${page.url()} ${seen.statuses.get('/v1/session')}`);
         check(!seen.requests.includes('/scene.json'), 'signed in: the scene file was never requested');
-        check(seen.sockets.some((p) => p.startsWith('/v1/live/')), 'signed in: the page opened its own /v1/live socket', seen.sockets.join(' '));
+        check(seen.statuses.get('/v1/files') === 200, 'signed in: the page read the list of files (GET /v1/files answered 200)', String(seen.statuses.get('/v1/files')));
+        check(!seen.requests.some((p) => p.startsWith('/v1/files/')) && seen.sockets.length === 0, 'signed in: no file was opened and no socket (the page is the list, not an editor)', seen.requests.join(' '));
+        check((await treeSize(page)) > 5, 'signed in: the element tree is the list page\'s', String(await treeSize(page)));
+        const listViolations = seen.violations.length;
+        // The link of a row, opened by hand: the editor on that file, over its own socket.
+        await page.goto(`${origin}/?file=file_dev`);
+        check(await framed(page), 'signed in: /?file=file_dev drew a frame (the editor)');
+        await sleep(1500);
+        check(seen.sockets.some((p) => p.startsWith('/v1/live/')), 'signed in: the editor opened its own /v1/live socket', seen.sockets.join(' '));
         check((await treeSize(page)) > 5, 'signed in: the element tree is the editor\'s', String(await treeSize(page)));
         const unknown = seen.violations.filter((v) => !KNOWN_VIOLATION.test(v));
         check(unknown.length === 0, 'signed in: no Content-Security-Policy violation but the known one of Rune\'s glue', unknown.join(' | '));
-        check(seen.violations.length - unknown.length === 1, 'signed in: the known violation is there once', seen.violations.join(' | '));
+        check(listViolations === 1 && seen.violations.length - unknown.length === 2, 'signed in: the known violation is there once for each page that started (the list and the editor)', seen.violations.join(' | '));
         const cookies = await context.cookies(origin);
         check(cookies.length === 1 && cookies[0].httpOnly, 'signed in: one cookie, and the page cannot read it', JSON.stringify(cookies.map((c) => [c.name, c.httpOnly])));
         // The browser logs each answer of 400 or more as a console error; those are judged by their own list: the 401 of the session

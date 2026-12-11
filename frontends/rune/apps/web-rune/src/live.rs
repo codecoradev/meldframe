@@ -155,8 +155,8 @@ fn open_live_with(file: Option<String>, actor: String, bar: bool) -> Result<(), 
         }
         None => {
             // The list asks the page's own origin, which `WebConfig` checks (http or https, no credentials in it).
-            let config = WebConfig::of(&origin, "-", actor)
-                .map_err(|e| JsError::new(&e.to_string()))?;
+            let config =
+                WebConfig::of(&origin, "-", actor).map_err(|e| JsError::new(&e.to_string()))?;
             State::files_web(&config.server, &config.actor)
         }
     };
@@ -187,10 +187,17 @@ mod tests {
     fn a_space_reaches_the_app_as_a_space_whichever_way_the_query_wrote_it() {
         // `%20` is what the address bar keeps, `+` is what `URLSearchParams` writes again (the page of a refused browser).
         for query in ["?live=1&file=f%20x", "?live=1&file=f+x"] {
-            assert_eq!(page_args_of(query).unwrap().0.as_deref(), Some("f x"), "{query}");
+            assert_eq!(
+                page_args_of(query).unwrap().0.as_deref(),
+                Some("f x"),
+                "{query}"
+            );
         }
         // A plus that is meant is `%2B`, and `URLSearchParams` writes it so.
-        assert_eq!(page_args_of("?file=f%2Bx").unwrap().0.as_deref(), Some("f+x"));
+        assert_eq!(
+            page_args_of("?file=f%2Bx").unwrap().0.as_deref(),
+            Some("f+x")
+        );
     }
 
     #[test]

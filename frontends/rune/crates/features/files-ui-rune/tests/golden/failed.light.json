@@ -52,19 +52,46 @@
                         "role": "heading"
                       },
                       {
-                        "actions": [
-                          "click",
-                          "focus"
-                        ],
                         "bounds": [
-                          752.2,
+                          675.8,
                           26.0,
-                          83.8,
+                          160.2,
                           28.0
                         ],
-                        "key": "files-create",
-                        "name": "Create file",
-                        "role": "button"
+                        "children": [
+                          {
+                            "actions": [
+                              "click",
+                              "focus"
+                            ],
+                            "bounds": [
+                              675.8,
+                              26.0,
+                              68.4,
+                              28.0
+                            ],
+                            "key": "files-refresh",
+                            "name": "Refresh",
+                            "role": "button"
+                          },
+                          {
+                            "actions": [
+                              "click",
+                              "focus"
+                            ],
+                            "bounds": [
+                              752.2,
+                              26.0,
+                              83.8,
+                              28.0
+                            ],
+                            "key": "files-create",
+                            "name": "Create file",
+                            "role": "button"
+                          }
+                        ],
+                        "key": "files-actions",
+                        "role": "group"
                       }
                     ],
                     "key": "files-header",
@@ -266,6 +293,72 @@
     {
       "border": null,
       "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": null,
+      "key": "files-actions",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 3,
+      "path": "kit-root/files-page/files-content/files-header/files-actions",
+      "radius": 0.0,
+      "rect": [
+        675.84,
+        26.0,
+        160.16,
+        28.0
+      ],
+      "role": "group",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#ececefff",
+      "focusable": true,
+      "inert": false,
+      "ink": null,
+      "key": "files-refresh",
+      "label": "Refresh",
+      "opacity": 1.0,
+      "parent": 5,
+      "path": "kit-root/files-page/files-content/files-header/files-actions/files-refresh",
+      "radius": 8.0,
+      "rect": [
+        675.84,
+        26.0,
+        68.36,
+        28.0
+      ],
+      "role": "button",
+      "text": null
+    },
+    {
+      "border": null,
+      "description": null,
+      "fill": "#00000000",
+      "focusable": false,
+      "inert": false,
+      "ink": "#18181bff",
+      "key": "label",
+      "label": null,
+      "opacity": 1.0,
+      "parent": 6,
+      "path": "kit-root/files-page/files-content/files-header/files-actions/files-refresh/label",
+      "radius": 0.0,
+      "rect": [
+        687.84,
+        31.5,
+        44.36,
+        17.0
+      ],
+      "role": "text",
+      "text": "Refresh"
+    },
+    {
+      "border": null,
+      "description": null,
       "fill": "#2563ebff",
       "focusable": true,
       "inert": false,
@@ -273,8 +366,8 @@
       "key": "files-create",
       "label": "Create file",
       "opacity": 1.0,
-      "parent": 3,
-      "path": "kit-root/files-page/files-content/files-header/files-create",
+      "parent": 5,
+      "path": "kit-root/files-page/files-content/files-header/files-actions/files-create",
       "radius": 8.0,
       "rect": [
         752.2,
@@ -295,8 +388,8 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 5,
-      "path": "kit-root/files-page/files-content/files-header/files-create/label",
+      "parent": 8,
+      "path": "kit-root/files-page/files-content/files-header/files-actions/files-create/label",
       "radius": 0.0,
       "rect": [
         764.2,
@@ -361,7 +454,7 @@
       "key": "files-failed",
       "label": null,
       "opacity": 1.0,
-      "parent": 8,
+      "parent": 11,
       "path": "kit-root/files-page/files-content/files-failed-box/files-failed",
       "radius": 0.0,
       "rect": [
@@ -383,7 +476,7 @@
       "key": "files-try-again",
       "label": "Try again",
       "opacity": 1.0,
-      "parent": 8,
+      "parent": 11,
       "path": "kit-root/files-page/files-content/files-failed-box/files-try-again",
       "radius": 8.0,
       "rect": [
@@ -405,7 +498,7 @@
       "key": "label",
       "label": null,
       "opacity": 1.0,
-      "parent": 10,
+      "parent": 13,
       "path": "kit-root/files-page/files-content/files-failed-box/files-try-again/label",
       "radius": 0.0,
       "rect": [

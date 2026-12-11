@@ -229,11 +229,11 @@ fn the_new_frame_menu_lists_each_preset_with_its_size_and_a_row_makes_that_frame
 }
 
 #[test]
-fn the_file_menu_has_export_and_make_a_variant_off_until_a_frame_is_selected() {
+fn the_file_menu_has_files_and_export_and_make_a_variant_off_until_a_frame_is_selected() {
     let mut rt = open(SIZES[0], &[]);
     assert_eq!(must(&rt, "file-menu").label.as_deref(), Some("File menu"));
     click(&mut rt, "file-menu");
-    assert_eq!(rows(&rt), ["export", "variant"]);
+    assert_eq!(rows(&rt), ["files", "export", "variant"]);
     assert_eq!(must(&rt, "export").label.as_deref(), Some("Export\u{2026}"));
     assert_eq!(
         must(&rt, "variant").label.as_deref(),
@@ -318,7 +318,7 @@ fn the_folded_left_card_carries_the_file_menu_too() {
     click(&mut rt, "layers-toggle");
     assert!(element(&rt, "top-left-card").is_some());
     click(&mut rt, "file-menu");
-    assert_eq!(rows(&rt), ["export", "variant"]);
+    assert_eq!(rows(&rt), ["files", "export", "variant"]);
     click(&mut rt, "export");
     assert!(rt.state.app().state().export.dialog.is_some());
 }

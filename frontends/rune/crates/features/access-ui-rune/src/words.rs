@@ -94,10 +94,7 @@ pub const WORDS: &[(&str, &str)] = &[
 
 /// The words for a code: its own, or the general sentence for a code this file has none for (a text that only looks like a code, too).
 pub fn refusal_words(code: &str) -> &'static str {
-    WORDS
-        .iter()
-        .find(|(c, _)| *c == code)
-        .map_or(GENERAL, |(_, words)| *words)
+    meldframe_ui_rune::words::words_for(WORDS, code, GENERAL)
 }
 
 /// What the screen says when a list could not be read.

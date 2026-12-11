@@ -92,7 +92,7 @@ fn status<S: 'static>(props: Props<'_>, k: &Kit, send: &Send<S>) -> El {
                     line(
                         theme,
                         "files-refusal-text",
-                        words::refusal_words(code),
+                        meldframe_ui_rune::words::words_for(words::WORDS, code, words::GENERAL),
                         Colour::DangerText,
                     )
                     .grow(1.0)
@@ -187,15 +187,29 @@ pub fn files_page<S: 'static>(
                 .font(bound::text_style(font_size::HEADING, font_weight::SEMIBOLD))
                 .color(colour(theme, Colour::TextStrong)),
         )
-        .child(press(
-            &k,
-            &send,
-            keys::CREATE,
-            "Create file",
-            Variant::Primary,
-            !files.creating,
-            FilesOp::Create { title: None },
-        ));
+        .child(
+            row()
+                .key("files-actions")
+                .gap(space::S2)
+                .child(press(
+                    &k,
+                    &send,
+                    keys::REFRESH,
+                    "Refresh",
+                    Variant::Secondary,
+                    !files.loading,
+                    FilesOp::Refresh {},
+                ))
+                .child(press(
+                    &k,
+                    &send,
+                    keys::CREATE,
+                    "Create file",
+                    Variant::Primary,
+                    !files.creating,
+                    FilesOp::Create { title: None },
+                )),
+        );
     let mut list = col()
         .key(keys::LIST)
         .role("list")

@@ -1988,6 +1988,7 @@ version = "0.0.0"
 dependencies = [
  "meldframe-app-model",
  "meldframe-net-files",
+ "meldframe-net-read",
  "meldframe-protocol",
  "serde",
  "serde_json",
@@ -1998,6 +1999,17 @@ name = "meldframe-net-files"
 version = "0.0.0"
 dependencies = [
  "meldframe-app-model",
+ "meldframe-net-read",
+ "serde_json",
+]
+
+[[package]]
+name = "meldframe-net-read"
+version = "0.0.0"
+dependencies = [
+ "meldframe-app-model",
+ "meldframe-protocol",
+ "serde",
  "serde_json",
 ]
 

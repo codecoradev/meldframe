@@ -23,7 +23,7 @@ pub enum Incoming {
     },
     /// An action the page's own network calls brought: the answer of a request of the file list, which belongs to no open file and so
     /// has no link to come back through (`State::carry_files`).
-    Act(Action),
+    Act(Box<Action>),
 }
 
 /// The most characters of the words kept for the status line.
@@ -50,7 +50,7 @@ impl State {
                 changed
             }
             Incoming::Copied { ticket, result } => self.panels.export.settle_copy(ticket, result),
-            Incoming::Act(action) => self.apply(action),
+            Incoming::Act(action) => self.apply(*action),
         }
     }
 }

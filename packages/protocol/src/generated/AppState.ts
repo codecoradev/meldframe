@@ -10,6 +10,7 @@ import type { ClientRefusal } from "./ClientRefusal";
 import type { Confirm } from "./Confirm";
 import type { Connection } from "./Connection";
 import type { ExportState } from "./ExportState";
+import type { FilesState } from "./FilesState";
 import type { History } from "./History";
 import type { LayerRow } from "./LayerRow";
 import type { ManageState } from "./ManageState";
@@ -150,4 +151,8 @@ pointer: PointerState,
 /**
  * Who is signed in, the agents a person lets in and the approvals that wait for them (`Action::Access`).
  */
-access: AccessState, };
+access: AccessState, 
+/**
+ * The file list page: the workspace's files, the question before a delete, and whether the open file is gone (`Action::Files`).
+ */
+files: FilesState, };

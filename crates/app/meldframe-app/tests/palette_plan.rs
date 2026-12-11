@@ -77,6 +77,7 @@ fn every_entry_makes_what_the_button_or_the_key_for_it_makes() {
             "toggle-inspector",
             json!({"type": "togglePanel", "panel": "properties"}),
         ),
+        ("files", json!({"type": "files", "op": {"type": "show"}})),
         ("export", json!({"type": "openExport"})),
         ("variant", json!({"type": "makeVariant", "id": "f1"})),
         (

@@ -45,6 +45,7 @@ fn the_entries_list_what_the_editor_has_each_id_once_with_a_name_and_a_group() {
         "zoom-fit-selection",
         "toggle-layers",
         "toggle-inspector",
+        "files",
         "export",
         "variant",
         "shortcuts",
@@ -188,6 +189,7 @@ fn each_entry_makes_the_command_the_editor_already_has_for_it() {
         makes("toggle-inspector"),
         Run::TogglePanel(Panel::Properties)
     );
+    assert_eq!(makes("files"), Run::Files);
     assert_eq!(makes("export"), Run::Export);
     assert_eq!(makes("variant"), Run::Variant);
     assert_eq!(makes("shortcuts"), Run::Help);
@@ -201,7 +203,7 @@ fn an_entry_that_opens_a_dialog_says_so() {
         .filter(|e| e.opens_dialog)
         .map(|e| e.id.as_str())
         .collect();
-    assert_eq!(dialogs, ["export", "shortcuts"]);
+    assert_eq!(dialogs, ["files", "export", "shortcuts"]);
 }
 
 #[test]

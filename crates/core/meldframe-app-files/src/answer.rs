@@ -4,8 +4,9 @@
 
 use crate::out::{Out, signed_out};
 use crate::read;
+use crate::step::row;
 use meldframe_app_access::error_code;
-use meldframe_app_model::{FileRow, FilesAnswer, FilesState};
+use meldframe_app_model::{Event, FilesAnswer, FilesState};
 
 /// The most rows the page holds: the workspace's limit (ADR-0029).
 pub const MAX_ROWS: usize = 500;
@@ -29,7 +30,9 @@ pub(crate) fn take(s: &mut FilesState, answer: FilesAnswer, out: &mut Out) {
         } => page(s, after.as_deref(), status, &body),
         FilesAnswer::Created { status, body } => created(s, status, &body, out),
         FilesAnswer::Renamed { id, status, body } => renamed(s, &id, status, &body, out),
-        FilesAnswer::Deleted { id, status, .. } if status == 200 => deleted(s, &id),
+        FilesAnswer::Deleted {
+            id, status: 200, ..
+        } => deleted(s, &id),
         FilesAnswer::Deleted { id, status, body } => delete_refused(s, &id, status, &body, out),
     }
 }
@@ -75,7 +78,7 @@ fn page(s: &mut FilesState, after: Option<&str>, status: u16, body: &str) {
 
 fn refused(s: &mut FilesState, body: &str, out: &mut Out) {
     let code = error_code(body);
-    out.refuse(&code);
+    out.events.push(Event::refused(&code));
     s.refusal = Some(code);
 }
 
@@ -96,13 +99,9 @@ fn created(s: &mut FilesState, status: u16, body: &str, out: &mut Out) {
     }
 }
 
-fn find<'a>(s: &'a mut FilesState, id: &str) -> Option<&'a mut FileRow> {
-    s.rows.iter_mut().find(|r| r.id == id)
-}
-
 fn renamed(s: &mut FilesState, id: &str, status: u16, body: &str, out: &mut Out) {
     let current = s.current.clone();
-    let Some(row) = find(s, id) else { return };
+    let Some(row) = row(s, id) else { return };
     row.busy = false;
     match (status, read::one(body, current.as_deref())) {
         (200, Some(new)) if new.id == id => {
@@ -130,7 +129,7 @@ fn delete_refused(s: &mut FilesState, id: &str, status: u16, body: &str, out: &m
         // The file is not there any more: what the person wanted is done.
         return deleted(s, id);
     }
-    if let Some(row) = find(s, id) {
+    if let Some(row) = row(s, id) {
         row.busy = false;
     }
     refused(s, body, out);

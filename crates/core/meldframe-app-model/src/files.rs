@@ -1,5 +1,4 @@
-//! The file list page: the rows of the workspace's files and the state around them (ADR-0029, slice 2). The rules are
-//! `meldframe-app-files`; a front end draws `AppState::files` and sends `Action::Files`.
+//! The file list page: the rows of the workspace's files and the state around them, which a front end draws from `AppState::files`.
 
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;

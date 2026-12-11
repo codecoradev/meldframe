@@ -275,7 +275,7 @@ fn the_note_that_the_open_file_is_gone_is_in_a_status_region_with_its_words() {
 fn tab_visits_the_header_then_each_row_left_to_right_in_order() {
     let mut rt = open();
     let stops = tab_stops(&mut rt);
-    let mut want = vec![keys::CREATE.to_owned()];
+    let mut want = vec![keys::REFRESH.to_owned(), keys::CREATE.to_owned()];
     for n in [3, 2, 1] {
         want.extend(["open", "rename", "delete"].map(|k| rk(k, &fid(n))));
     }
@@ -293,4 +293,35 @@ fn return_and_space_press_a_focused_button() {
             Some(fid(3).as_str())
         );
     }
+}
+
+#[test]
+fn refresh_reads_the_list_again_and_a_file_made_meanwhile_shows_after_the_answer() {
+    let mut rt = open();
+    assert!(
+        !disabled(&rt, keys::REFRESH),
+        "a loaded list can be read again"
+    );
+    rt.state.requests.clear();
+    press(&mut rt, keys::REFRESH);
+    assert_eq!(rt.state.requests, [FilesRequest::FetchPage { after: None }]);
+    assert!(
+        disabled(&rt, keys::REFRESH),
+        "one read at a time: the button waits for the answer"
+    );
+    page(
+        &mut rt,
+        None,
+        vec![
+            file(4, Some("Made by an agent"), T),
+            file(3, Some("Landing page"), T),
+        ],
+        None,
+    );
+    assert!(has(&rt, rk("row", &fid(4))), "the new file is listed");
+    assert!(
+        !has(&rt, rk("row", &fid(1))),
+        "a file that was deleted is not"
+    );
+    assert!(!disabled(&rt, keys::REFRESH));
 }

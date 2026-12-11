@@ -91,7 +91,9 @@ fn a_file_made_again_under_the_same_id_is_said_as_replaced() {
     let s = l.app.state();
     assert_eq!(s.files.gone, Some(FileGone::Replaced));
     assert!(s.files.shown);
-    assert_eq!(s.connection, Connection::Halted);
+    // The replica follows the new file by its own rule, so the connection is not stopped (`files_replaced.rs` has the marker).
+    assert_eq!(s.connection, Connection::Live);
+    assert!(s.selection.is_empty(), "what was open is let go");
 }
 
 #[test]

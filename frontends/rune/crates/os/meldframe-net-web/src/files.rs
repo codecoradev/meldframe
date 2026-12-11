@@ -42,17 +42,13 @@ pub fn carry_files<F: Fn(Action) + 'static>(server: &str, request: &FilesRequest
     {
         let server = server.to_owned();
         wasm_bindgen_futures::spawn_local(async move {
-            let action = match crate::fetch::call_at(
-                &server,
-                call.method,
-                &call.path,
-                call.body.as_deref(),
-            )
-            .await
-            {
-                Ok((status, text)) => (call.answer)(status, text),
-                Err(_) => call.failure,
-            };
+            let action =
+                match crate::fetch::call_at(&server, call.method, &call.path, call.body.as_deref())
+                    .await
+                {
+                    Ok((status, text)) => (call.answer)(status, text),
+                    Err(_) => call.failure,
+                };
             deliver(action);
         });
     }
@@ -83,7 +79,9 @@ pub fn page_origin() -> Option<String> {
     #[cfg(target_arch = "wasm32")]
     {
         let origin = web_sys::window()?.location().origin().ok()?;
-        crate::WebConfig::of(&origin, "-", "-").ok().map(|c| c.server)
+        crate::WebConfig::of(&origin, "-", "-")
+            .ok()
+            .map(|c| c.server)
     }
     #[cfg(not(target_arch = "wasm32"))]
     {
@@ -124,11 +122,9 @@ mod tests {
         carry_files("http://x", &FilesRequest::Open { id: "a".into() }, |_| {
             panic!("nothing is delivered")
         });
-        carry_files(
-            "http://x",
-            &FilesRequest::FetchPage { after: None },
-            |_| panic!("nothing is delivered outside a browser"),
-        );
+        carry_files("http://x", &FilesRequest::FetchPage { after: None }, |_| {
+            panic!("nothing is delivered outside a browser")
+        });
         assert_eq!(page_origin(), None);
     }
 }

@@ -22,8 +22,8 @@ fn is_wire(action: &Action) -> Option<&FilesAnswer> {
 fn the_list_is_asked_a_page_at_a_time_with_the_cursor_as_one_encoded_value() {
     let c = of(FilesRequest::FetchPage { after: None });
     assert_eq!(
-        (c.verb, c.path.as_str(), c.body),
-        (Verb::Get, "/v1/files?limit=50", None)
+        (c.method, c.path.as_str(), c.body),
+        (Method::Get, "/v1/files?limit=50", None)
     );
     let c = of(FilesRequest::FetchPage {
         after: Some("17:a b".into()),
@@ -35,8 +35,8 @@ fn the_list_is_asked_a_page_at_a_time_with_the_cursor_as_one_encoded_value() {
 fn a_create_carries_the_title_only_when_there_is_one() {
     let c = of(FilesRequest::Create { title: None });
     assert_eq!(
-        (c.verb, c.path.as_str(), c.body.as_deref()),
-        (Verb::Post, "/v1/files", Some("{}"))
+        (c.method, c.path.as_str(), c.body.as_deref()),
+        (Method::Post, "/v1/files", Some("{}"))
     );
     let c = of(FilesRequest::Create {
         title: Some("Landing".into()),
@@ -50,7 +50,10 @@ fn a_rename_always_names_the_title_and_a_cleared_one_is_null() {
         id: "a b".into(),
         title: None,
     });
-    assert_eq!((c.verb, c.path.as_str()), (Verb::Patch, "/v1/files/a%20b"));
+    assert_eq!(
+        (c.method, c.path.as_str()),
+        (Method::Patch, "/v1/files/a%20b")
+    );
     assert_eq!(c.body.as_deref(), Some(r#"{"title":null}"#));
     let c = of(FilesRequest::Rename {
         id: "a".into(),
@@ -63,8 +66,8 @@ fn a_rename_always_names_the_title_and_a_cleared_one_is_null() {
 fn a_delete_is_a_delete_of_the_one_encoded_id_with_no_body() {
     let c = of(FilesRequest::Delete { id: "x/y".into() });
     assert_eq!(
-        (c.verb, c.path.as_str(), c.body),
-        (Verb::Delete, "/v1/files/x%2Fy", None)
+        (c.method, c.path.as_str(), c.body),
+        (Method::Delete, "/v1/files/x%2Fy", None)
     );
 }
 

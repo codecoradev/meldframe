@@ -6,7 +6,7 @@
 //
 // It runs `scripts/dev-signin.sh` (the recipe of `just dev-signin`: the fake identity provider as a process and `meldframe-server`
 // as `main.rs` starts it in a deployment, in memory, serving the Rune build from its own origin, with the server's own page headers)
-// on a free loopback port and drives Chromium through it with real cookies, on the editor root at `/?live=1`. Playwright comes from
+// on a free loopback port and drives Chromium through it with real cookies, on the editor root at `/?live=1&file=file_dev` (a page with no file opens the list of files). Playwright comes from
 // NODE_PATH. `MELDFRAME_SERVER_BIN` and `MELDFRAME_FAKE_IDP_BIN` name other binaries (`CARGO_TARGET_DIR` moves the directory they are
 // looked for in), `--dir` another build. Chromium only. The page is drawn on a canvas and with Rune elements, so the checks read the
 // element tree the app publishes (`globalThis.__meldframeTree`) and the accessibility mirror, and press a control at the centre of
@@ -144,7 +144,7 @@ async function run(browser, info, stackLines) {
 
 /** The policy as the real server sends it, and what the page did under it (every document that booted the app is one boot). */
 function judgePage(watch) {
-    const docs = watch.documents.filter((d) => d.status === 200 && /\/(\?live=1&poll=off)?$/.test(d.url));
+    const docs = watch.documents.filter((d) => d.status === 200 && /\/(\?live=1&poll=off&file=file_dev)?$/.test(d.url));
     const bad = docs.filter((d) => !judgePolicy(d.headers['content-security-policy']).ok || judgeSiteHeaders(d.headers).length > 0);
     check(docs.length >= 4 && bad.length === 0, `every one of the ${docs.length} documents the page loaded came with the server's policy (script-src 'self' 'wasm-unsafe-eval', connect-src 'self', no unsafe-inline or unsafe-eval) and nosniff and no-referrer`, JSON.stringify(bad.map((d) => judgePolicy(d.headers['content-security-policy']))));
     const verdict = judgeViolations(watch.boots.map((doc) => watch.violations.filter((v) => v.doc === doc).map((v) => v.text)));
@@ -250,20 +250,20 @@ async function steps(page, context, info, web, watch, stackLines) {
     // 1. No session: the gate, and nothing else started.
     // `poll=off`: since the polling fallback a page whose socket is refused three times polls and says Connected, which would make the
     // banner after an ended sign-in depend on the jitter of the app's backoff, and a poll with a dead cookie is a 401 on the file.
-    await page.goto(`${web}/?live=1&poll=off`);
+    await page.goto(`${web}/?live=1&poll=off&file=file_dev`);
     await page.locator('#status a').waitFor({ timeout: 20_000 });
     check((await page.locator('#status a').innerText()) === 'Sign in' && /^\/v1\/auth\/login\?return_to=/.test(await page.locator('#status a').getAttribute('href')), 'a page with no session shows the gate: words and a Sign in link to /v1/auth/login');
     const asked = watch.urls.map((u) => new URL(u).pathname);
     // The glue script (`app.js` and Rune's snippets) is imported before the gate decides (`boot.js`); the wasm, the scene and the file are not.
     check(!asked.some((p) => /\/v1\/(files|live|ws|assets|grants|approvals)|app_bg\.wasm|scene\.json/.test(p)) && asked.filter((p) => p === '/v1/session').length === 1, 'and it asked only who is signed in, once: no file, no socket, no wasm, no scene', asked.join(' '));
     check((await page.locator('canvas').count()) === 0 && !(await booted()), 'no canvas and no app frame under the gate');
-    const gate = watch.documents.find((d) => d.url === `${web}/?live=1&poll=off`);
+    const gate = watch.documents.find((d) => d.url === `${web}/?live=1&poll=off&file=file_dev`);
     check(gate !== undefined && judgePolicy(gate.headers['content-security-policy']).ok && judgeSiteHeaders(gate.headers).length === 0, 'the page came with the server\'s policy and headers', JSON.stringify([gate && judgePolicy(gate.headers['content-security-policy']), gate && judgeSiteHeaders(gate.headers)]));
 
     // 2. Sign in through the provider and back: the editor opens, on a file the server does not know yet.
     await page.locator('#status a').click();
     await page.waitForFunction(() => globalThis.__booted === true, null, { timeout: 60_000 });
-    check(new URL(page.url()).pathname === '/' && new URL(page.url()).search === '?live=1&poll=off', 'Sign in goes through the provider and back to the same page and query', page.url());
+    check(new URL(page.url()).pathname === '/' && new URL(page.url()).search === '?live=1&poll=off&file=file_dev', 'Sign in goes through the provider and back to the same page and query', page.url());
     const session = await page.evaluate(() => fetch('/v1/session').then((r) => r.json()));
     const sid = (await context.cookies()).find((x) => x.name === 'mf_sid');
     check(/^person:/.test(session.actor) && sid?.httpOnly === true && (await page.evaluate(() => document.cookie)) === '', 'the session is a person\'s and its cookie is HttpOnly: the page cannot read it', JSON.stringify({ actor: session.actor, httpOnly: sid?.httpOnly }));

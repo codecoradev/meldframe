@@ -180,3 +180,12 @@ pub enum RevertSkipReason {
     /// It no longer applies to the file.
     NotApplicable,
 }
+
+impl Event {
+    /// An action that could not be carried out: [`Event::Refused`] with its stable code.
+    pub fn refused(code: &str) -> Self {
+        Self::Refused {
+            code: code.to_owned(),
+        }
+    }
+}

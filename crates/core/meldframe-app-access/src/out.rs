@@ -17,9 +17,7 @@ impl Out {
 
     /// An action that could not be carried out: nothing changed.
     pub(crate) fn refuse(&mut self, code: &str) {
-        self.events.push(Event::Refused {
-            code: String::from(code),
-        });
+        self.events.push(Event::refused(code));
     }
 }
 

@@ -1,7 +1,7 @@
 //! What a person does on the page: each step changes the state and may ask the shell for a request.
 
 use crate::out::{Out, fetch_first};
-use meldframe_app_model::{FileGone, FileQuestion, FileRow, FilesRequest, FilesState};
+use meldframe_app_model::{Event, FileGone, FileQuestion, FileRow, FilesRequest, FilesState};
 use meldframe_text::{file_name, plain};
 
 /// The longest a file title is, in bytes: the server's own rule (ADR-0029).
@@ -19,7 +19,7 @@ pub(crate) fn request_title(text: Option<&str>) -> Result<Option<String>, ()> {
     Ok(Some(text.to_owned()))
 }
 
-fn row<'a>(s: &'a mut FilesState, id: &str) -> Option<&'a mut FileRow> {
+pub(crate) fn row<'a>(s: &'a mut FilesState, id: &str) -> Option<&'a mut FileRow> {
     s.rows.iter_mut().find(|r| r.id == id)
 }
 
@@ -33,7 +33,7 @@ pub(crate) fn show(s: &mut FilesState, out: &mut Out) {
 /// nothing to go back to.
 pub(crate) fn hide(s: &mut FilesState, out: &mut Out) {
     if s.gone.is_some() || s.current.is_none() {
-        out.refuse("not_allowed");
+        out.events.push(Event::refused("not_allowed"));
     } else {
         s.shown = false;
     }
@@ -53,10 +53,10 @@ pub(crate) fn load_more(s: &mut FilesState, out: &mut Out) {
 /// Make a file.
 pub(crate) fn create(s: &mut FilesState, title: Option<String>, out: &mut Out) {
     if s.creating {
-        return out.refuse("busy");
+        return out.events.push(Event::refused("busy"));
     }
     let Ok(title) = request_title(title.as_deref()) else {
-        return out.refuse("invalid");
+        return out.events.push(Event::refused("invalid"));
     };
     s.creating = true;
     s.refusal = None;
@@ -66,8 +66,8 @@ pub(crate) fn create(s: &mut FilesState, title: Option<String>, out: &mut Out) {
 /// Edit the title of a row in place.
 pub(crate) fn start_rename(s: &mut FilesState, id: &str, out: &mut Out) {
     match row(s, id) {
-        None => out.refuse("not_found"),
-        Some(r) if r.busy => out.refuse("busy"),
+        None => out.events.push(Event::refused("not_found")),
+        Some(r) if r.busy => out.events.push(Event::refused("busy")),
         Some(_) => {
             s.renaming = Some(id.to_owned());
             s.refusal = None;
@@ -78,16 +78,16 @@ pub(crate) fn start_rename(s: &mut FilesState, id: &str, out: &mut Out) {
 /// Set the title of a row. The same title asks nothing; a title the server would refuse is refused here and the edit stays open.
 pub(crate) fn rename(s: &mut FilesState, id: &str, title: Option<String>, out: &mut Out) {
     let Ok(title) = request_title(title.as_deref()) else {
-        return out.refuse("invalid");
+        return out.events.push(Event::refused("invalid"));
     };
     let editing = s.renaming.as_deref() == Some(id);
     let Some(r) = row(s, id) else {
-        return out.refuse("not_found");
+        return out.events.push(Event::refused("not_found"));
     };
     if r.busy {
         // A commit that comes twice (Return, then the field losing the focus) is one request.
         if !editing {
-            out.refuse("busy");
+            out.events.push(Event::refused("busy"));
         }
         return;
     }
@@ -106,8 +106,8 @@ pub(crate) fn rename(s: &mut FilesState, id: &str, title: Option<String>, out: &
 /// The question before a delete.
 pub(crate) fn ask_delete(s: &mut FilesState, id: &str, out: &mut Out) {
     match row(s, id) {
-        None => out.refuse("not_found"),
-        Some(r) if r.busy => out.refuse("busy"),
+        None => out.events.push(Event::refused("not_found")),
+        Some(r) if r.busy => out.events.push(Event::refused("busy")),
         Some(r) => {
             let question = FileQuestion {
                 id: r.id.clone(),
@@ -122,11 +122,11 @@ pub(crate) fn ask_delete(s: &mut FilesState, id: &str, out: &mut Out) {
 /// The delete the question named: the only step that sends one, and it is final.
 pub(crate) fn confirm_delete(s: &mut FilesState, out: &mut Out) {
     let Some(question) = s.asking.take() else {
-        return out.refuse("not_allowed");
+        return out.events.push(Event::refused("not_allowed"));
     };
     match row(s, &question.id) {
-        None => out.refuse("not_found"),
-        Some(r) if r.busy => out.refuse("busy"),
+        None => out.events.push(Event::refused("not_found")),
+        Some(r) if r.busy => out.events.push(Event::refused("busy")),
         Some(r) => {
             r.busy = true;
             s.refusal = None;
@@ -138,7 +138,7 @@ pub(crate) fn confirm_delete(s: &mut FilesState, out: &mut Out) {
 /// Open a file. The one the editor has open goes back to the editor; any other is the shell's to open.
 pub(crate) fn open(s: &mut FilesState, id: &str, out: &mut Out) {
     if file_name(id).is_err() || !s.rows.iter().any(|r| r.id == id) {
-        return out.refuse("not_found");
+        return out.events.push(Event::refused("not_found"));
     }
     if s.current.as_deref() == Some(id) && s.gone.is_none() {
         s.shown = false;

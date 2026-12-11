@@ -10,6 +10,18 @@ pub fn name_of(name: &str) -> &str {
     if name.is_empty() { NO_NAME } else { name }
 }
 
+/// The words a table gives for a code, or `general` for a code it has none for (a text that only looks like a code, too).
+pub fn words_for(
+    table: &'static [(&'static str, &'static str)],
+    code: &str,
+    general: &'static str,
+) -> &'static str {
+    table
+        .iter()
+        .find(|(c, _)| *c == code)
+        .map_or(general, |(_, words)| *words)
+}
+
 /// A count with its noun, `1 use` and `2 uses`, with a comma between thousands as the web client writes it (`5,000 variables`).
 pub fn plural(n: usize, one: &str, many: &str) -> String {
     let digits = n.to_string();

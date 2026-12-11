@@ -534,3 +534,23 @@ number of the old file, on `GET /v1/live/{file}?after=` or `GET /v1/files/{file}
 gets the `resync` marker with `afterSeq` the floor and `latestSeq` the head (`changes` answers the same marker and no op), and an `ifSeq` taken
 from the old file conflicts. A socket of another file, or of another workspace's file of the same id, is not told. `/v1/ws` has no stream
 and is not told: its next write to the id makes the new file.
+
+### The file list page (ADR-0029, slice 2)
+
+The file list page of the app layer (`meldframe-app-files`) refuses a press before anything is sent, as `Event::Refused { code }`, and keeps
+the code of the last refusal or failed read for the page (`AppState::files.refusal` and `.error`). A code from the server (the table above
+and the transport codes) is kept as the server said it when it is a short snake_case word, and `unavailable` otherwise; a `401` is not a
+code: it is signed out and clears the page's rows. The page words each code itself (`files-ui-rune`, `words.rs`) and never shows the
+server's sentence.
+
+| Code | Meaning and typical cause | What to do next |
+| --- | --- | --- |
+| `invalid` | The title is refused before it is sent: blank titles are cleared, but one over 128 characters or 512 bytes, or with a control, line break or hidden character, is not trimmed or cleaned. | Type a shorter title on one line. |
+| `not_found` | No row of that id is on the page (the list was read again, or the server says the file is not there). | Read the list again. |
+| `busy` | The row has a request out that is not answered, or a create is out. | Wait for the answer. |
+| `not_allowed` | The step is not possible now: Hide with no editor to go back to, or a file that is gone. | Open a file from the list. |
+
+The editor says that the file it holds is gone from two places: the live socket closed with code 4404 or the frame `fileDeleted` ("This
+file was deleted."; the connection stops for good and nothing subscribes again), and a file that was made again under the same id while
+the client held it, which the app layer finds from the `resync` marker above its replica ("This file was replaced."; the replica follows
+the new file by its own rule). Both show the list.

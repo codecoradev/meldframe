@@ -26,7 +26,7 @@ export const unexpected = (problems) => problems.filter((p) => !STATE.test(p));
 export async function statesSection({ open, check }) {
     console.log('state: ?live=1, a file the server does not know (the load is answered 404, the socket is refused)');
     const answer = { status: 404 };
-    const e = await open('?live=1', serving(answer));
+    const e = await open('?live=1&file=file_a11y', serving(answer));
     const { page, t } = e;
     await t.until(async () => (await t.has('empty-state')) && (await t.has('banner-connection')), 20000);
     const tree = await t.tree();
@@ -56,7 +56,7 @@ export async function statesSection({ open, check }) {
 
     console.log('state: ?live=1, a load that fails (the load is answered 500): the error page');
     const down = { status: 500 };
-    const f = await open('?live=1', serving(down));
+    const f = await open('?live=1&file=file_a11y', serving(down));
     const { page: p, t: u } = f;
     const asked = [];
     p.on('request', (r) => r.url().includes('/v1/files/') && asked.push(Date.now()));

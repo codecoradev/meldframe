@@ -47,7 +47,15 @@ fn unavailable() -> String {
 /// The request an effect stands for, or `None` for an effect that is not a request.
 pub fn call(file: &str, effect: &Effect) -> Option<Call> {
     if let Effect::Files { request } = effect {
-        return crate::files::call(request);
+        // The file list's requests are `meldframe-net-files`'s and are not about the open file.
+        let c = meldframe_net_files::files_call(request, crate::paths::segment)?;
+        return Some(Call {
+            method: c.method,
+            path: c.path,
+            body: c.body,
+            answer: c.answer,
+            failure: c.failure,
+        });
     }
     let files = snapshot_path(file);
     Some(match effect {

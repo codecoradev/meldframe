@@ -158,7 +158,7 @@ fn the_question_names_a_file_with_no_title_by_its_id() {
     press(&mut rt, &rk("delete", &fid(2)));
     rest(&mut rt);
     let want = format!("Delete {}?", fid(2));
-    assert!(all_text(&rt).iter().any(|t| *t == want));
+    assert!(all_text(&rt).contains(&want));
 }
 
 #[test]

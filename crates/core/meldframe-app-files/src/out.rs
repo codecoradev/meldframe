@@ -14,13 +14,6 @@ impl Out {
     pub(crate) fn ask(&mut self, request: FilesRequest) {
         self.fx.push(Effect::Files { request });
     }
-
-    /// An action that could not be carried out: nothing changed (the page may say why).
-    pub(crate) fn refuse(&mut self, code: &str) {
-        self.events.push(Event::Refused {
-            code: String::from(code),
-        });
-    }
 }
 
 /// Read the first page, unless a read is already out.

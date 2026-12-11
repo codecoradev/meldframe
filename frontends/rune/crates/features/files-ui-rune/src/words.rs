@@ -63,18 +63,10 @@ pub const WORDS: &[(&str, &str)] = &[
     ),
 ];
 
-/// The words for a code: its own, or the general sentence for a code this file has none for (a text that only looks like a code, too).
-pub fn refusal_words(code: &str) -> &'static str {
-    WORDS
-        .iter()
-        .find(|(c, _)| *c == code)
-        .map_or(GENERAL, |(_, words)| *words)
-}
-
 /// What the page says when the list could not be read: the signed-out words for a `401`, and one sentence for everything else.
 pub fn failed_words(code: &str) -> &'static str {
     match code {
-        "unauthenticated" => refusal_words(code),
+        "unauthenticated" => meldframe_ui_rune::words::words_for(WORDS, code, GENERAL),
         _ => "The files could not be loaded. Try again.",
     }
 }

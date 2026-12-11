@@ -104,6 +104,12 @@ web-rune-live-editor:
     cargo build -p meldframe-server --features dev
     node frontends/rune/apps/web-rune/scripts/smoke-live-editor.mjs
 
+# The file list page of the Rune web app against the real server (ADR-0029, slice 2): the list, Create file, Rename, Refresh, Open, Delete with its question, and a file deleted while another page has it open; about a minute and a half (same needs as web-rune-live-editor)
+web-rune-files-e2e:
+    @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh
+    cargo build -p meldframe-server --features dev
+    node frontends/rune/apps/web-rune/scripts/files-e2e.mjs
+
 # The reconnect proof of the Rune web app (E8.4.2): the cursor of the socket, a server that stays down, an op in flight when it dies, no token in the page; takes about two minutes (same needs as web-rune-live-smoke)
 web-rune-live-e2e:
     @[ -f frontends/rune/apps/web-rune/.web/app_bg.wasm ] || bash frontends/rune/apps/web-rune/build.sh

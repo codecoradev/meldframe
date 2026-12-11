@@ -6,15 +6,13 @@
 //! itself as a machine with no platform in it ([`link`]). It opens no socket and starts no thread, and builds for every target.
 
 mod access;
-mod changes;
-mod files;
 mod frames;
 pub mod link;
-mod load;
 mod paths;
-mod request;
 mod routes;
 mod steps;
+
+use meldframe_net_read::{changes, load, request};
 
 pub use access::{LOGIN_PATH, access_call, login_path};
 pub use changes::{of_changes, page_actions};
