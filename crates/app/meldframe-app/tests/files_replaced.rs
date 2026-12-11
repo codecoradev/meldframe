@@ -1,5 +1,5 @@
 //! A file that was deleted and made again under the same name while this client held it (ADR-0029): the app layer restarts the replica
-//! at the new file's floor by its own rule (`file_made_again.rs`), and tells the page, which says "This file was replaced." and offers the
+//! at the new file's floor by its own rule (`file_made_again.rs`), and tells the page, which says "This file changed under you; its history restarted." and offers the
 //! list. This file holds only that presentation: the connection is not stopped, because the replica already follows the new file.
 
 // Under WASM these tests run through wasm-bindgen-test (`just wasm-test`), from the same source as the native run.

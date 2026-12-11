@@ -267,7 +267,7 @@ fn the_note_that_the_open_file_is_gone_is_in_a_status_region_with_its_words() {
     op(&mut rt, FilesOp::Replaced {});
     assert_eq!(
         text(&rt, "files-gone-text").as_deref(),
-        Some("This file was replaced.")
+        Some("This file changed under you; its history restarted.")
     );
 }
 

@@ -121,7 +121,7 @@
                               17.0
                             ],
                             "key": "files-gone-text",
-                            "name": "This file was replaced.",
+                            "name": "This file changed under you; its history restarted.",
                             "role": "label"
                           }
                         ],
@@ -130,7 +130,7 @@
                       }
                     ],
                     "key": "files-status",
-                    "name": "This file was replaced.",
+                    "name": "This file changed under you; its history restarted.",
                     "role": "status",
                     "states": [
                       "live-polite"
@@ -811,7 +811,7 @@
         17.0
       ],
       "role": "text",
-      "text": "This file was replaced."
+      "text": "This file changed under you; its history restarted."
     },
     {
       "border": null,

@@ -71,11 +71,13 @@ pub fn failed_words(code: &str) -> &'static str {
     }
 }
 
-/// The note above the list when the file the editor had open is gone.
+/// The note above the list when the file the editor had open is gone. The words for a restart are true of both ways it comes: a file
+/// made again under the id, and a file that was deleted with ops and heard of from the polling fallback, which can only say that
+/// the history restarted (a marker), never why.
 pub fn gone_words(gone: FileGone) -> &'static str {
     match gone {
         FileGone::Deleted => "This file was deleted.",
-        FileGone::Replaced => "This file was replaced.",
+        FileGone::Replaced => "This file changed under you; its history restarted.",
     }
 }
 

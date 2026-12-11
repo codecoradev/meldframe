@@ -5,7 +5,7 @@
 //! The crate holds no state of the product and no rule (U2). Which rows there are and in which order, the page of the list and the one
 //! after it, whether a title is acceptable (it is trimmed, an empty one clears it, one the server would refuse is refused before it is
 //! sent), which row is being renamed, the question that must come before a delete (a delete is sent by nothing else), the refusals and
-//! the note that the file the editor had open is gone ("This file was deleted.", "This file was replaced.") are `meldframe-app-files`'s.
+//! the note that the file the editor had open is gone ("This file was deleted.", "This file changed under you; its history restarted.") are `meldframe-app-files`'s.
 //! A press is an [`Out`]: an `Action::Files` for the app layer ([`Out::action`]). The texts that come from the server (a title, an id)
 //! were made safe and capped once where they enter the app layer (rule U9), so nothing here cleans a text; every element that shows one
 //! breaks it anywhere, so a long unbroken title stays in its box. A refusal is told by its code and never by the server's sentence
