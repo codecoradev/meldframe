@@ -129,10 +129,13 @@ fn segmented(g: &Gallery, k: &rune_kit::Kit) -> El {
         .build(k)
 }
 
-/// Two icon buttons, the first with a shortcut; in the scenes that show the tooltip it is open on the first.
+/// Two icon buttons, the first with a shortcut; in the scenes that show the tooltip it is open on the first. The hint is a
+/// literal, not an accelerator: the kit formats an accelerator's keycaps per platform (⌘ on macOS, Ctrl elsewhere), which the
+/// golden would bake in and the other platforms' runs would fail; a literal shows as given on every platform, which is what
+/// the golden of a look asks for (the accelerator path has its own tests in the kit).
 fn tooltips(g: &Gallery, k: &rune_kit::Kit, layer: &mut Vec<El>) -> El {
     let first = IconButton::new("first", "Search layers", k.glyph.search)
-        .shortcut("cmd+k")
+        .shortcut("⌘K")
         .state(if g.six == Six::Focus {
             State::Focus
         } else {
@@ -142,7 +145,7 @@ fn tooltips(g: &Gallery, k: &rune_kit::Kit, layer: &mut Vec<El>) -> El {
         .on_press(press("first"))
         .build(k);
     let first = if matches!(g.six, Six::Hover | Six::Focus) {
-        tooltip::open(k, "tip", first, "Search layers", Some("cmd+k"), layer)
+        tooltip::open(k, "tip", first, "Search layers", Some("⌘K"), layer)
     } else {
         first
     };
@@ -165,7 +168,7 @@ fn menu(g: &Gallery, k: &rune_kit::Kit, layer: &mut Vec<El>) -> El {
         })
     };
     Menu::new("file", "File menu", trigger)
-        .item(item("rename", "Rename").shortcut("cmd+r"))
+        .item(item("rename", "Rename").shortcut("⌘R"))
         .item(item("duplicate", "Duplicate").state(state))
         .item(item("export", "Export").disabled(true))
         .item(item("delete", "Delete"))

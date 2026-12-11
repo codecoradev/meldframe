@@ -276,7 +276,7 @@
       "rect": [
         16.0,
         16.0,
-        171.05,
+        140.8,
         52.0
       ],
       "role": "complementary",
@@ -295,7 +295,7 @@
       "rect": [
         16.0,
         16.0,
-        171.05,
+        140.8,
         52.0
       ],
       "role": "group",
@@ -398,19 +398,19 @@
       "text": "Untitled"
     },
     {
-      "fill": "#2e2e34ff",
+      "fill": "#00000000",
       "focusable": true,
       "key": "layers-toggle",
-      "label": "Layers",
+      "label": "Layers panel",
       "opacity": 1.0,
       "parent": 11,
       "path": "kit-root/editor/top-left-card/#0/layers-toggle",
       "radius": 8.0,
       "rect": [
         116.8,
-        28.0,
-        62.25,
-        28.0
+        26.0,
+        32.0,
+        32.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -419,21 +419,21 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
       "parent": 17,
-      "path": "kit-root/editor/top-left-card/#0/layers-toggle/label",
+      "path": "kit-root/editor/top-left-card/#0/layers-toggle/icon",
       "radius": 0.0,
       "rect": [
-        128.8,
-        33.5,
-        38.25,
-        17.0
+        124.8,
+        34.0,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Layers"
+      "text": null
     },
     {
       "fill": "#1e1e21ff",
@@ -493,7 +493,7 @@
       "text": null
     },
     {
-      "fill": "#1f2540ff",
+      "fill": "#2e2e34ff",
       "focusable": true,
       "key": "right-toggle",
       "label": "Right panel",
@@ -503,9 +503,9 @@
       "radius": 8.0,
       "rect": [
         1148.0,
-        23.5,
-        89.16,
-        28.0
+        21.5,
+        32.0,
+        32.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -514,21 +514,21 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
       "parent": 22,
-      "path": "kit-root/editor/right-card/right-header/#0/right-toggle/label",
+      "path": "kit-root/editor/right-card/right-header/#0/right-toggle/icon",
       "radius": 0.0,
       "rect": [
-        1160.0,
-        29.0,
-        65.16,
-        17.0
+        1156.0,
+        29.5,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Right panel"
+      "text": null
     },
     {
       "fill": "#00000000",
@@ -540,7 +540,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs",
       "radius": 0.0,
       "rect": [
-        1245.16,
+        1188.0,
         23.5,
         165.94,
         28.0
@@ -559,7 +559,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design",
       "radius": 8.0,
       "rect": [
-        1245.16,
+        1188.0,
         23.5,
         64.34,
         28.0
@@ -578,7 +578,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design/label",
       "radius": 0.0,
       "rect": [
-        1257.16,
+        1200.0,
         29.0,
         40.34,
         17.0
@@ -597,7 +597,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity",
       "radius": 8.0,
       "rect": [
-        1313.5,
+        1256.34,
         23.5,
         97.59,
         28.0
@@ -616,7 +616,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/label",
       "radius": 0.0,
       "rect": [
-        1325.5,
+        1268.34,
         29.0,
         43.61,
         17.0
@@ -635,7 +635,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge",
       "radius": 999.0,
       "rect": [
-        1377.11,
+        1319.95,
         29.5,
         21.98,
         16.0
@@ -654,7 +654,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge/#0",
       "radius": 0.0,
       "rect": [
-        1385.11,
+        1327.95,
         29.5,
         5.98,
         16.0

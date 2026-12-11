@@ -390,7 +390,7 @@
       "rect": [
         60.0,
         29.0,
-        133.23,
+        164.0,
         17.0
       ],
       "role": "text",
@@ -398,19 +398,19 @@
       "text": "Untitled"
     },
     {
-      "fill": "#1f2540ff",
+      "fill": "#2e2e34ff",
       "focusable": true,
       "key": "layers-toggle",
-      "label": "Layers",
+      "label": "Layers panel",
       "opacity": 1.0,
       "parent": 12,
       "path": "kit-root/editor/layers-card/layers-header/#0/layers-toggle",
       "radius": 8.0,
       "rect": [
-        201.23,
-        23.5,
-        62.77,
-        28.0
+        232.0,
+        21.5,
+        32.0,
+        32.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -419,21 +419,21 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
       "parent": 17,
-      "path": "kit-root/editor/layers-card/layers-header/#0/layers-toggle/label",
+      "path": "kit-root/editor/layers-card/layers-header/#0/layers-toggle/icon",
       "radius": 0.0,
       "rect": [
-        213.23,
-        29.0,
-        38.77,
-        17.0
+        240.0,
+        29.5,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Layers"
+      "text": null
     },
     {
       "fill": "#2a2a2eff",
@@ -1006,7 +1006,7 @@
       "text": null
     },
     {
-      "fill": "#1f2540ff",
+      "fill": "#2e2e34ff",
       "focusable": true,
       "key": "right-toggle",
       "label": "Right panel",
@@ -1016,9 +1016,9 @@
       "radius": 8.0,
       "rect": [
         916.0,
-        23.5,
-        89.16,
-        28.0
+        21.5,
+        32.0,
+        32.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -1027,21 +1027,21 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
       "parent": 49,
-      "path": "kit-root/editor/right-card/right-header/#0/right-toggle/label",
+      "path": "kit-root/editor/right-card/right-header/#0/right-toggle/icon",
       "radius": 0.0,
       "rect": [
-        928.0,
-        29.0,
-        65.16,
-        17.0
+        924.0,
+        29.5,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Right panel"
+      "text": null
     },
     {
       "fill": "#00000000",
@@ -1053,7 +1053,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs",
       "radius": 0.0,
       "rect": [
-        1013.16,
+        956.0,
         23.5,
         166.5,
         28.0
@@ -1072,7 +1072,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design",
       "radius": 8.0,
       "rect": [
-        1013.16,
+        956.0,
         23.5,
         63.86,
         28.0
@@ -1091,7 +1091,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design/label",
       "radius": 0.0,
       "rect": [
-        1025.16,
+        968.0,
         29.0,
         39.86,
         17.0
@@ -1110,7 +1110,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity",
       "radius": 8.0,
       "rect": [
-        1081.02,
+        1023.86,
         23.5,
         98.64,
         28.0
@@ -1129,7 +1129,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/label",
       "radius": 0.0,
       "rect": [
-        1093.02,
+        1035.86,
         29.0,
         44.66,
         17.0
@@ -1148,7 +1148,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge",
       "radius": 999.0,
       "rect": [
-        1145.67,
+        1088.52,
         29.5,
         21.98,
         16.0
@@ -1167,7 +1167,7 @@
       "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge/#0",
       "radius": 0.0,
       "rect": [
-        1153.67,
+        1096.52,
         29.5,
         5.98,
         16.0

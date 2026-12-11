@@ -41,7 +41,14 @@ fn signed_in() -> AccessState {
         tiers: ["read", "change", "delete"].map(String::from).to_vec(),
     })
     .unwrap();
-    answer(&mut s, AccessAnswer::Session { status: 200, body });
+    answer(
+        &mut s,
+        AccessAnswer::Session {
+            status: 200,
+            body,
+            now_ms: 0,
+        },
+    );
     s
 }
 
@@ -55,7 +62,7 @@ fn the_session_body_of_the_route_signs_the_person_in() {
             actor: format!("person:{PERSON}"),
             name: PERSON.into(),
             workspace_id: WORKSPACE.into(),
-            workspace_name: WORKSPACE.into(),
+            workspace_name: WORKSPACE.into()
         }
     );
     // the same body as the route writes it: three members, in the order of the type
@@ -63,7 +70,14 @@ fn the_session_body_of_the_route_signs_the_person_in() {
     let body = format!(
         r#"{{"workspace":"{WORKSPACE}","actor":"person:{PERSON}","tiers":["read","change"]}}"#
     );
-    answer(&mut s, AccessAnswer::Session { status: 200, body });
+    answer(
+        &mut s,
+        AccessAnswer::Session {
+            status: 200,
+            body,
+            now_ms: 0,
+        },
+    );
     assert!(matches!(s.session, SessionState::SignedIn { .. }));
 }
 

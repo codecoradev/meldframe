@@ -54,10 +54,13 @@ after(() => {
     for (const socket of upgraded) socket.destroy();
 });
 
-/** One request to the proxy with exactly the headers given (a plain client adds none of a browser's). */
+/** One plain HTTP request with the given headers and explicit framing when it has a body. */
 function call(path, { method = 'GET', headers = {}, body, target = port, patience = 20_000 } = {}) {
     return new Promise((resolve, reject) => {
-        const req = request({ host: '127.0.0.1', port: target, path, method, headers }, (res) => {
+        // Node does not automatically frame a DELETE body. Without a length, the server
+        // can parse those bytes as another request and reset the socket before the 415 arrives.
+        const framed = body === undefined ? headers : { 'content-length': Buffer.byteLength(body), ...headers };
+        const req = request({ host: '127.0.0.1', port: target, path, method, headers: framed }, (res) => {
             const chunks = [];
             res.on('data', (c) => chunks.push(c));
             res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));

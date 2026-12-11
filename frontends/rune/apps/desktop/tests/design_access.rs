@@ -29,6 +29,7 @@ fn sign_in(rt: &mut Rt, actor: &str) {
     answer(
         rt,
         AccessAnswer::Session {
+            now_ms: 0,
             status: 200,
             body: json!({"workspace": "ws_aaaaaaaaaaaaaaaaaaaa", "actor": actor, "tiers": ["read", "change", "delete"]})
                 .to_string(),
@@ -83,6 +84,7 @@ fn nobody_gets_the_bar_until_the_server_says_a_person_is_signed_in() {
     answer(
         &mut rt,
         AccessAnswer::Session {
+            now_ms: 0,
             status: 401,
             body: json!({"error": {"code": "unauthenticated", "message": "x", "retryable": false}})
                 .to_string(),
@@ -107,6 +109,7 @@ fn the_bar_is_over_the_canvas_clear_of_the_cards_the_tool_bar_and_the_corner() {
                 s.act(Action::Wire {
                     wire: meldframe_app::Wire::Access {
                         answer: AccessAnswer::Session {
+                            now_ms: 0,
                             status: 200,
                             body: json!({"workspace": "ws_aaaaaaaaaaaaaaaaaaaa", "actor": "person:per_aaaaaaaaaaaaaaaaaaaa", "tiers": ["read"]})
                                 .to_string(),

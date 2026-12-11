@@ -14,7 +14,7 @@ fn every_glyph_is_on_the_16_point_grid_and_has_a_name_of_its_own() {
         assert!(names.insert(icon.name), "{}: a name used twice", icon.name);
         assert!(!icon.body.is_empty(), "{}: it draws something", icon.name);
     }
-    assert_eq!(names.len(), 11);
+    assert_eq!(names.len(), 13);
 }
 
 #[test]
