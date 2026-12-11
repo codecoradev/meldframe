@@ -76,6 +76,9 @@ async fn a_file_over_the_default_page_is_cut_and_read_on_with_next() {
     let second = call(&c, "get_tree", json!({"file": "big", "after": next})).await;
     assert_eq!(second.body["truncated"], false);
     assert!(second.body["next"].is_null());
+    // Every page carries the file's seq, so a client can tell that the file changed between two pages.
+    assert!(first.body["seq"].as_u64().is_some_and(|n| n >= 12));
+    assert_eq!(first.body["seq"], second.body["seq"]);
     let (mut all, rest) = (ids(&first.body), ids(&second.body));
     assert_eq!(rest.len(), 150);
     // The top of the second page says whose child it is.
@@ -125,7 +128,15 @@ async fn the_tool_text_and_schema_name_the_page() {
     let tools = c.list_all_tools().await.expect("tools");
     let t = tools.iter().find(|t| t.name == "get_tree").unwrap();
     let d = t.description.clone().unwrap_or_default();
-    for word in ["limit", "after", "next", "truncated", "total", "parentId"] {
+    for word in [
+        "limit",
+        "after",
+        "next",
+        "truncated",
+        "total",
+        "parentId",
+        "compare seq",
+    ] {
         assert!(d.contains(word), "{word} is not in: {d}");
     }
     let schema = serde_json::to_value(&t.input_schema).unwrap();

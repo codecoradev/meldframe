@@ -176,16 +176,20 @@ pub(crate) fn serve(
         // Installed before the listener, so a signal during start is held and not lost.
         let mut signals = Signals::install()?;
         let listener = tokio::net::TcpListener::bind(addr).await?;
+        // The counters have their own listener, on loopback, and only when asked for. It is bound before anything is
+        // announced, so a port that is taken stops the start with nothing printed as listening.
+        let counters = match settings.metrics_listen {
+            Some(wanted) => Some(tokio::net::TcpListener::bind(wanted).await.map_err(|e| {
+                std::io::Error::new(e.kind(), format!("MELDFRAME_METRICS_LISTEN {wanted}: {e}"))
+            })?),
+            None => None,
+        };
         // The address that was bound: a port of 0 is the one the system gave.
         println!("listening on {}", listener.local_addr()?);
         println!("{}", settings.summary());
-        // The counters have their own listener, on loopback, and only when asked for.
-        if let Some(wanted) = settings.metrics_listen {
-            let counters = tokio::net::TcpListener::bind(wanted).await.map_err(|e| {
-                std::io::Error::new(e.kind(), format!("MELDFRAME_METRICS_LISTEN {wanted}: {e}"))
-            })?;
+        if let Some(counters) = counters {
             println!("metrics on {}", counters.local_addr()?);
-            tokio::spawn(meldframe_http_observe::serve(counters, metrics, source));
+            tokio::spawn(meldframe_http_observe::run(counters, metrics, source));
         }
         // Heartbeats and the reaping of silent live clients (ADR-0009), the janitor and the revoke worker run here.
         tokio::spawn(timer.run());

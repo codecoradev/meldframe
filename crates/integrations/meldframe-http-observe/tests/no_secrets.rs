@@ -74,7 +74,7 @@ async fn the_line_names_the_template_the_status_the_latency_the_principal_kind_a
     assert!(
         fields["request_id"]
             .as_str()
-            .is_some_and(|id| id.contains('-')),
+            .is_some_and(|id| id.len() == 16 && id.bytes().all(|b| b.is_ascii_hexdigit())),
         "{log}"
     );
     // Nothing but these six fields and the message.
@@ -179,4 +179,36 @@ async fn the_events_of_a_library_are_not_written_at_any_level() {
     let log = capture.text();
     assert!(log.contains("ours"), "{log}");
     assert!(!log.contains("SECRET-LIB"), "{log}");
+}
+
+#[tokio::test]
+async fn a_request_id_is_64_random_bits_that_say_nothing_of_the_process() {
+    let app = router(Arc::new(Metrics::new()));
+    let mut seen = std::collections::HashSet::new();
+    for _ in 0..200 {
+        let request = Request::builder()
+            .uri("/v1/health")
+            .body(Body::empty())
+            .unwrap();
+        let (response, _) = send(&app, LevelFilter::OFF, Format::Text, request).await;
+        let id = response.headers()["x-request-id"]
+            .to_str()
+            .unwrap()
+            .to_owned();
+        // No separator, no counter, no clock: 16 hex digits.
+        assert!(
+            id.len() == 16 && id.bytes().all(|b| b.is_ascii_hexdigit()),
+            "{id}"
+        );
+        seen.insert(id);
+    }
+    assert_eq!(seen.len(), 200, "no id repeats");
+    // A counter would make the ids of one run a run of nearby numbers.
+    let mut numbers: Vec<u64> = seen
+        .iter()
+        .map(|i| u64::from_str_radix(i, 16).unwrap())
+        .collect();
+    numbers.sort_unstable();
+    let closest = numbers.windows(2).map(|w| w[1] - w[0]).min().unwrap();
+    assert!(closest > 1 << 32, "the ids are not a sequence: {closest}");
 }

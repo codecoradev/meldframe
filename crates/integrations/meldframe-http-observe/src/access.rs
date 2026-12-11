@@ -12,9 +12,9 @@ use axum::extract::{MatchedPath, Request, State};
 use axum::http::{HeaderValue, Method};
 use axum::middleware::{Next, from_fn_with_state};
 use axum::response::Response;
-use std::sync::atomic::{AtomicU8, AtomicU64, Ordering};
-use std::sync::{Arc, OnceLock};
-use std::time::{Instant, SystemTime, UNIX_EPOCH};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicU8, Ordering};
+use std::time::Instant;
 use tracing::Level;
 
 /// The header that carries the request id back to the caller and to a reverse proxy's log. It is made here and never
@@ -70,17 +70,21 @@ fn method_word(method: &Method) -> &'static str {
     }
 }
 
-/// An id for one request: the second the process started and a counter, in hex (`6578a1c2-1f`). Unique within a run and,
-/// with the second, across restarts; it is not a secret and says nothing of the request.
+/// An id for one request: 64 random bits from the operating system, in 16 hex digits (`9f3a07c15be2d481`). It is not a
+/// secret and says nothing of the request, and, being random, nothing of the process either: not when it started and
+/// not how many requests it has answered (an anonymous caller is given it too). The id of a request is never taken
+/// from the request.
 fn request_id() -> String {
-    static NEXT: AtomicU64 = AtomicU64::new(1);
-    static BOOT: OnceLock<u64> = OnceLock::new();
-    let boot = *BOOT.get_or_init(|| {
-        SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .map_or(0, |d| d.as_secs())
-    });
-    format!("{boot:x}-{:x}", NEXT.fetch_add(1, Ordering::Relaxed))
+    let mut bytes = [0u8; 8];
+    if getrandom::fill(&mut bytes).is_err() {
+        // The system's source failed: the keys std seeds its hash maps with come from the same place and are
+        // still random for each process, which is all an id needs.
+        use std::hash::{BuildHasher, Hasher};
+        let mut hasher = std::collections::hash_map::RandomState::new().build_hasher();
+        hasher.write_u8(0);
+        bytes = hasher.finish().to_be_bytes();
+    }
+    bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
 /// `router` with the access log and the request counters around every route and its fallback. Apply it last, after the

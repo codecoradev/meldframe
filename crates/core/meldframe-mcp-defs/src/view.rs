@@ -60,7 +60,8 @@ pub fn check_page(limit: Option<usize>, after: Option<&str>) -> Result<(), TreeE
 /// whose parent is not in the file is listed as a root, so no node is lost. `max_depth` stops the descent (0 lists
 /// only the roots). The nodes are put in pre-order (a node, then its children in order, then the next sibling) and
 /// a page is `limit` of them (1 to [`crate::MAX_TREE_PAGE`], default [`crate::TREE_PAGE_DEFAULT`]) after the node
-/// `after`, so one call never builds more than a page, whatever the size of the file. A node whose children are
+/// `after`, so one call lists, and builds the JSON of, at most a page, whatever the size of the file (the order of all the
+/// nodes is still worked out on each call, so the cost of a call follows the file and the size of its answer does not). A node whose children are
 /// cut by the end of the page lists the children that fit and says how many it has in `childCount`; the rest is on
 /// the next page.
 pub fn tree_page(

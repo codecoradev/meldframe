@@ -300,3 +300,29 @@ fn a_level_above_info_writes_no_line_for_an_answered_request() {
     std::thread::sleep(Duration::from_millis(300));
     assert_eq!(server.log(), "", "an answered request is info");
 }
+
+#[test]
+fn a_counters_port_that_is_taken_stops_the_start_before_anything_is_announced() {
+    // A port that something else already holds.
+    let taken = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let wanted = taken.local_addr().unwrap().to_string();
+    let out = Process::new(env!("CARGO_BIN_EXE_meldframe-server"))
+        .env_clear()
+        .env("MELDFRAME_LISTEN", "127.0.0.1:0")
+        .env("MELDFRAME_DEV_TOKENS", format!("{TOKEN}:ws_1:agent:t"))
+        .env("MELDFRAME_METRICS_LISTEN", &wanted)
+        .stdin(Stdio::null())
+        .output()
+        .expect("the server binary runs");
+    assert!(!out.status.success(), "the start is refused");
+    let (stdout, stderr) = (
+        String::from_utf8_lossy(&out.stdout),
+        String::from_utf8_lossy(&out.stderr),
+    );
+    assert!(stderr.contains("MELDFRAME_METRICS_LISTEN"), "{stderr}");
+    assert!(
+        !stdout.contains("listening on"),
+        "nothing is announced as listening: {stdout}"
+    );
+    drop(taken);
+}

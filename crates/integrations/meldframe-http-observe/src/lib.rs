@@ -18,5 +18,5 @@ pub mod settings;
 pub use access::{PrincipalKind, apply, note_principal};
 pub use log::{Capture, install, subscriber};
 pub use metrics::{Metrics, Snapshot, Source};
-pub use serve::serve;
+pub use serve::{Limits, run, serve, serve_with};
 pub use settings::{Format, Level, parse_format, parse_level, parse_listen};

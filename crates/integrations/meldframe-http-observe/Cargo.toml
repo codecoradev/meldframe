@@ -12,7 +12,8 @@ kind = "bin"
 [dependencies]
 # `matched-path`: the router records the template it matched, which is what the log and the counters name.
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "matched-path"] }
-tokio = { version = "1", features = ["rt", "net", "sync"] }
+tokio = { version = "1", features = ["rt", "net", "sync", "time"] }
+getrandom = "0.3"
 tracing = "0.1"
 # No `ansi` (no colour codes in a log file), no `env-filter` (it brings a regular expression engine and a directive
 # language that could be told to log a library's text), no `tracing-log` (the `log` crate's lines stay out).
