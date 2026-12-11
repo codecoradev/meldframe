@@ -5,8 +5,8 @@
 
 use crate::menus::MenuId;
 use meldframe_app::Action;
-use meldframe_ui_rune::bound::{Theme, kit, shared_kit};
-use meldframe_ui_rune::controls::{Button, ControlSize, IconButton, Size};
+use meldframe_ui_rune::bound::{Theme, shared_kit};
+use meldframe_ui_rune::controls::{ControlSize, IconButton};
 use rune::{El, Icon, Tx};
 use std::rc::Rc;
 
@@ -40,21 +40,23 @@ impl<S> std::fmt::Debug for Hooks<S> {
     }
 }
 
-/// A button that is pressed in while `on`: told by the accessibility tree (`aria-pressed`) and by the chip colours. The kit's
-/// `Button` has a toggle (pressed) and no expanded state, so the toggle of a card, which says whether the card is shown, is a
-/// pressed toggle too, and a screen reader reads it as one, where `aria-expanded` would be closer; the kit has none to give.
-pub(crate) fn toggle<S: 'static>(
+/// The icon toggle of a card header, the web copy's `IconButton` with the panel glyph: pressed while the card is shown (the kit's
+/// `Button` has a toggle and no expanded state, so the pressed state is how a screen reader is told the card is shown), and the same
+/// focus hand-back, because the card folds or opens into another form that carries the same toggle at another place in the tree and
+/// Rune keeps the focus by the path of an element.
+pub(crate) fn icon_toggle<S: 'static>(
     send: &Send<S>,
     theme: Theme,
     key: &'static str,
     label: &'static str,
+    icon: &'static Icon,
     on: bool,
     action: Action,
 ) -> El {
     let send = Rc::clone(send);
-    Button::new(key, label)
-        .size(Size::Small)
-        .toggle(on)
+    IconButton::new(key, label, icon)
+        .size(ControlSize::Regular)
+        .pressed(on)
         .on_press_tx(move |s: &mut S, tx: &mut Tx| {
             send(s, action.clone());
             // The card folds or opens into another form that carries the same toggle at another place in the tree, and Rune keeps the
@@ -63,7 +65,7 @@ pub(crate) fn toggle<S: 'static>(
             let ring = tx.focus_visible();
             tx.focus(key, ring);
         })
-        .build(&kit(theme))
+        .build(&shared_kit(theme))
 }
 
 /// An icon button of `size` that sends `action` when pressed: the glyph, the name that is also its tooltip, and the key the app

@@ -100,6 +100,10 @@ pub struct State {
     /// The menu of the chrome that is open (the File menu, the New frame menu or the zoom menu), if any: menus stay with the component
     /// library, so the app layer does not know them.
     pub(crate) menu: Option<MenuId>,
+    /// Whether Space is held down: the pointer machine of the app layer reads `PointerInput::space` on each event (a press while it
+    /// is held pans). `keys::on_key` sets it (`State::set_space`), and the pointer actions stamp the flag the shell mirrors into
+    /// (`State::space_flag`). A lost key-up is caught by the canvas's leave, which stamps `space: false`.
+    pub(crate) space_flag_cell: std::rc::Rc<std::cell::Cell<bool>>,
     /// Whether the error page has been asked for the focus since it came up (`State::focus_error_page`); false while it is not shown, so
     /// it is asked again each time it comes back.
     pub(crate) error_focused: bool,
@@ -150,6 +154,7 @@ impl State {
             loaded: false,
             theme: Theme::Dark,
             menu: None,
+            space_flag_cell: std::rc::Rc::new(std::cell::Cell::new(false)),
             error_focused: false,
             export_io: crate::export::ExportIo::default(),
         }
@@ -261,6 +266,23 @@ impl State {
     /// a window shows UTC until a host calls this.
     pub fn set_utc_offset_min(&mut self, minutes: i32) {
         self.utc_offset_min = minutes;
+    }
+
+    /// The Space flag the pointer actions stamp (`PointerInput::space`): the shell writes it from its key handler
+    /// ([`State::set_space`]) and the canvas's pointer closures read it each event, so a press while Space is held pans.
+    pub(crate) fn space_flag(&self) -> canvas_ui_rune::Space {
+        canvas_ui_rune::Space::of(std::rc::Rc::clone(&self.space_flag_cell))
+    }
+
+    /// Set whether Space is held: the shell's key handler calls this from [`keys::on_key`] and [`keys::on_key_up`]. The key itself
+    /// goes on to the app layer (which answers nothing for a bare Space and keeps it from repeating), and the canvas reads the flag.
+    pub fn set_space(&mut self, held: bool) {
+        self.space_flag_cell.set(held);
+    }
+
+    /// Whether Space is held (the shell's own view of the flag, for the tests).
+    pub fn space(&self) -> bool {
+        self.space_flag_cell.get()
     }
 
     /// Ask the Layers list to show the row of a node selected somewhere else: it draws the rows in view only, and the toolkit scrolls to a

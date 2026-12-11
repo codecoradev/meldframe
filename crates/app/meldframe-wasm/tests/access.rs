@@ -53,7 +53,7 @@ fn signed_in(b: &mut Bridge) {
     let who = json!({"workspace": "ws_aaaaaaaaaaaaaaaaaaaa", "actor": format!("person:{PERSON}"), "tiers": ["read", "change", "delete"]});
     answer(
         b,
-        json!({"route": "session", "status": 200, "body": who.to_string()}),
+        json!({"route": "session", "status": 200, "body": who.to_string(), "nowMs": 0}),
     );
 }
 
@@ -65,6 +65,17 @@ fn the_state_starts_unknown_and_a_check_asks_the_shell_for_the_session() {
     assert_eq!(requests(&fx), vec![json!({"type": "fetchSession"})]);
     // the clock of the screens is not part of what a front end reads
     assert!(state(&b).get("clock").is_none());
+}
+
+#[test]
+fn a_session_answer_without_a_clock_still_signs_in() {
+    let mut b = bridge();
+    let who = json!({"workspace": "ws_aaaaaaaaaaaaaaaaaaaa", "actor": format!("person:{PERSON}"), "tiers": ["read"]});
+    answer(
+        &mut b,
+        json!({"route": "session", "status": 200, "body": who.to_string()}),
+    );
+    assert_eq!(state(&b)["session"]["state"], "signedIn");
 }
 
 #[test]

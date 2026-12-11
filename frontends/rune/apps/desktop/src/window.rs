@@ -23,7 +23,7 @@ pub(crate) fn canvas(state: &State) -> El {
         |s: &mut State| s.text.edit_mut(),
         |s: &mut State, action| s.act(action),
     );
-    canvas_ui_rune::view_themed(
+    canvas_ui_rune::view_themed_with_space(
         &state.app,
         &state.shape,
         |s: &mut State, actions| {
@@ -33,6 +33,7 @@ pub(crate) fn canvas(state: &State) -> El {
         },
         field,
         state.theme,
+        state.space_flag(),
     )
 }
 
@@ -67,11 +68,12 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
         ))
         .child(status_line("status", status_words(state)));
     let page = col().w_full().h_full().child(bar).child(canvas(state));
-    // The page is always rooted, with an overlay open or not: Rune hands the focus back by the path of what had it.
+    // The page is always rooted, with an overlay open or not: Rune hands the focus back by the path of what had it. The key
+    // releases the shell's Space needs go to the root's handler (`keys::on_key_up`), which a release nothing else took reaches.
     let k = bound::shared_kit(THEME);
     let mut layer = Vec::new();
     overlay::build(state, &k, &mut layer);
-    mount(cx, &k, page, layer)
+    mount(cx, &k, page, layer).on_key_up(keys::on_key_up)
 }
 
 /// The app spec of the window, made from how its state is built. Rune's `setup` starts the network half with its waker, and
