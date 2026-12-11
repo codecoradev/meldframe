@@ -12,7 +12,9 @@ use meldframe_app_model::{Action, Effect, FilesRequest};
 use meldframe_net_core::segment;
 
 /// The address of the page opened on the file `id`: `search` is the query of the page as it is now (`?live=1&file=x`), and the
-/// `file` of it is replaced. Only the path and the query: the origin stays the page's.
+/// `file` of it is replaced. Only the path and the query: the origin stays the page's, so the path always starts with exactly one
+/// slash (a pathname that begins `//host`, or with a backslash, which a browser reads the same way, would otherwise be an address of
+/// another origin).
 pub fn file_url(pathname: &str, search: &str, id: &str) -> String {
     let kept: Vec<&str> = search
         .trim_start_matches('?')
@@ -23,7 +25,8 @@ pub fn file_url(pathname: &str, search: &str, id: &str) -> String {
     if !query.is_empty() {
         query.push('&');
     }
-    format!("{pathname}?{query}file={}", segment(id))
+    let path = pathname.trim_start_matches(['/', '\\']);
+    format!("/{path}?{query}file={}", segment(id))
 }
 
 /// Carry out one request of the file list against the server of `server` (the page's origin). `deliver` gets the action the app layer
@@ -102,6 +105,29 @@ mod tests {
             "/editor/?live=1&root=bar&file=f_a"
         );
         assert_eq!(file_url("/", "?file=old", "f_a"), "/?file=f_a");
+    }
+
+    #[test]
+    fn a_path_that_begins_with_slashes_never_leaves_the_origin() {
+        for path in [
+            "//evil.example/x",
+            "///evil.example",
+            "/\\evil.example",
+            "\\\\evil.example",
+            "\\/evil.example",
+        ] {
+            let url = file_url(path, "?live=1", "f_a");
+            assert!(
+                url.starts_with('/') && !url.starts_with("//") && !url.starts_with("/\\"),
+                "{path:?} gave {url:?}"
+            );
+            assert!(url.ends_with("?live=1&file=f_a"), "{url:?}");
+        }
+        assert_eq!(
+            file_url("//evil.example/x", "", "f_a"),
+            "/evil.example/x?file=f_a"
+        );
+        assert_eq!(file_url("", "", "f_a"), "/?file=f_a");
     }
 
     #[test]

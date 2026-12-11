@@ -13,7 +13,7 @@ const HIDDEN: [char; 3] = ['\u{202e}', '\u{200b}', '\u{2066}'];
 
 #[test]
 fn a_hostile_title_and_id_are_drawn_clean_and_a_long_one_stays_in_its_row() {
-    let long = "W".repeat(120);
+    let long = "W".repeat(200);
     let mut rt = window(Theme::Dark);
     op(&mut rt, FilesOp::Show {});
     page(
@@ -36,23 +36,67 @@ fn a_hostile_title_and_id_are_drawn_clean_and_a_long_one_stays_in_its_row() {
         );
     }
     // The long title is in its row, which is in the page.
-    let page = rect(&rt, keys::PAGE);
+    let page_box = rect(&rt, keys::PAGE);
     let row = rect(&rt, &rk("row", "f_bbbbbbbbbbbbbbbbbbbb"));
     let name = rect(&rt, &rk("name", "f_bbbbbbbbbbbbbbbbbbbb"));
     assert!(
-        row[0] >= page[0] && row[0] + row[2] <= page[0] + page[2],
-        "{row:?} in {page:?}"
+        row[0] >= page_box[0] && row[0] + row[2] <= page_box[0] + page_box[2],
+        "{row:?} in {page_box:?}"
     );
     assert!(
         name[0] + name[2] <= row[0] + row[2],
         "the title {name:?} stays in its row {row:?}"
     );
-    // The astral character is kept, and a title that is all hidden characters was made into something a person can read or none.
-    assert!(all.iter().any(|t| t.contains('\u{1f600}')));
-    let third = text(&rt, &rk("name", "f_cccccccccccccccccccc")).unwrap_or_default();
+    // What the app layer made of each title is the rule (`label`: the hidden characters are gone, the text is cut to 128 characters, a
+    // title that is nothing is none), and the row draws exactly that and nothing else.
+    let titles: Vec<Option<String>> = rt
+        .state
+        .app
+        .state()
+        .files
+        .rows
+        .iter()
+        .map(|r| r.title.clone())
+        .collect();
+    let drawn = |rt: &Rt, id: &str| text(rt, &rk("name", id)).unwrap_or_default();
+    assert_eq!(
+        titles[0].as_deref(),
+        Some("Invoicegnp.exe"),
+        "the override is removed"
+    );
+    assert_eq!(drawn(&rt, "f_aaaaaaaaaaaaaaaaaaaa"), "Invoicegnp.exe");
+    assert_eq!(
+        titles[1].as_deref(),
+        Some("W".repeat(128).as_str()),
+        "the long title is cut"
+    );
+    assert_eq!(drawn(&rt, "f_bbbbbbbbbbbbbbbbbbbb"), "W".repeat(128));
+    assert_eq!(titles[2], None, "a title that is all hidden is none");
+    assert_eq!(
+        drawn(&rt, "f_cccccccccccccccccccc"),
+        "f_cccccccccccccccccccc",
+        "and the row shows the id of a file with no title"
+    );
+    assert_eq!(titles[3].as_deref(), Some("Cafe \u{1f600} plans"));
+    assert_eq!(drawn(&rt, "f_dddddddddddddddddddd"), "Cafe \u{1f600} plans");
+    // A title with all three of the characters the page must never show.
+    op(&mut rt, FilesOp::Refresh {});
+    page(
+        &mut rt,
+        None,
+        vec![file_named(
+            "f_eeeeeeeeeeeeeeeeeeee",
+            Some("\u{202e}Re\u{200b}port \u{1f600}\u{2066}"),
+        )],
+        None,
+    );
+    rest(&mut rt);
+    let mixed = drawn(&rt, "f_eeeeeeeeeeeeeeeeeeee");
+    assert_eq!(mixed, "Report \u{1f600}");
     assert!(
-        third.is_empty() || third.contains("no name") || third.starts_with("f_"),
-        "{third:?}"
+        all_text(&rt)
+            .iter()
+            .all(|t| !t.chars().any(|c| HIDDEN.contains(&c)))
     );
 }
 
