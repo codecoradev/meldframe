@@ -94,7 +94,10 @@ impl Reader for SharedServer {
 
     fn head(&self, who: &Principal, file: &str) -> Result<u64, Failure> {
         // Allowed under the same read policy as `get_nodes`; the calling tool has its own log entry.
-        self.read_unlogged("get_nodes", who, file, |r| r.seq())
+        // The number of the file's last op, 0 for a file with none (a deleted name's floor is not an op to point at).
+        self.read_unlogged("get_nodes", who, file, |r| {
+            if r.has_ops() { r.seq() } else { 0 }
+        })
     }
 
     fn view(&self, who: &Principal, file: &str) -> Result<FileView, Failure> {

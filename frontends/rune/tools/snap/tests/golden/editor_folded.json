@@ -276,7 +276,7 @@
       "rect": [
         16.0,
         16.0,
-        171.05,
+        140.8,
         52.0
       ],
       "role": "complementary",
@@ -295,7 +295,7 @@
       "rect": [
         16.0,
         16.0,
-        171.05,
+        140.8,
         52.0
       ],
       "role": "group",
@@ -398,19 +398,19 @@
       "text": "Untitled"
     },
     {
-      "fill": "#2e2e34ff",
+      "fill": "#00000000",
       "focusable": true,
       "key": "layers-toggle",
-      "label": "Layers",
+      "label": "Layers panel",
       "opacity": 1.0,
       "parent": 11,
       "path": "kit-root/editor/top-left-card/#0/layers-toggle",
       "radius": 8.0,
       "rect": [
         116.8,
-        28.0,
-        62.25,
-        28.0
+        26.0,
+        32.0,
+        32.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -419,21 +419,21 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
       "parent": 17,
-      "path": "kit-root/editor/top-left-card/#0/layers-toggle/label",
+      "path": "kit-root/editor/top-left-card/#0/layers-toggle/icon",
       "radius": 0.0,
       "rect": [
-        128.8,
-        33.5,
-        38.25,
-        17.0
+        124.8,
+        34.0,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Layers"
+      "text": null
     },
     {
       "fill": "#1e1e21ff",
@@ -445,9 +445,9 @@
       "path": "kit-root/editor/top-right-card",
       "radius": 12.0,
       "rect": [
-        1319.61,
+        1376.0,
         16.0,
-        104.39,
+        48.0,
         52.0
       ],
       "role": "complementary",
@@ -464,9 +464,9 @@
       "path": "kit-root/editor/top-right-card/#0",
       "radius": 0.0,
       "rect": [
-        1319.61,
+        1376.0,
         16.0,
-        104.39,
+        48.0,
         52.0
       ],
       "role": "group",
@@ -474,7 +474,7 @@
       "text": null
     },
     {
-      "fill": "#2e2e34ff",
+      "fill": "#00000000",
       "focusable": true,
       "key": "right-toggle",
       "label": "Right panel",
@@ -483,10 +483,10 @@
       "path": "kit-root/editor/top-right-card/#0/right-toggle",
       "radius": 8.0,
       "rect": [
-        1327.61,
-        28.0,
-        88.39,
-        28.0
+        1384.0,
+        26.0,
+        32.0,
+        32.0
       ],
       "role": "button",
       "scale": 1.0,
@@ -495,21 +495,21 @@
     {
       "fill": "#00000000",
       "focusable": false,
-      "key": "label",
+      "key": "icon",
       "label": null,
       "opacity": 1.0,
       "parent": 21,
-      "path": "kit-root/editor/top-right-card/#0/right-toggle/label",
+      "path": "kit-root/editor/top-right-card/#0/right-toggle/icon",
       "radius": 0.0,
       "rect": [
-        1339.61,
-        33.5,
-        64.39,
-        17.0
+        1392.0,
+        34.0,
+        16.0,
+        16.0
       ],
-      "role": "text",
+      "role": "icon",
       "scale": 1.0,
-      "text": "Right panel"
+      "text": null
     },
     {
       "fill": "#00000000",

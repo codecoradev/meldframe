@@ -121,16 +121,6 @@ impl Server {
         if fresh.is_empty() && !done.is_empty() {
             return Ok(done.into_iter().flatten().collect());
         }
-        // The first op of a file makes it (ADR-0029): the workspace's limit on files is looked at here, before the gate counts
-        // anything and before anything is written, so a refusal costs the caller nothing. The look makes no file: the
-        // store makes it with the first op that is accepted, so an op the room refuses leaves no empty file behind. A file
-        // that was made by `create_file` is there already. Without the cargo feature `files` there is no limit.
-        #[cfg(feature = "files")]
-        {
-            if rooms.with_room(key, |room| room.seq()) == Some(0) {
-                admit_file(files.as_ref(), &who.workspace, file)?;
-            }
-        }
         #[cfg(not(feature = "files"))]
         let _ = files;
         let mut sent = fresh.clone().into_iter();
@@ -149,6 +139,15 @@ impl Server {
                         other => other.len() == 1,
                     };
                 check_tool(registry, who, tool, &fresh, &facts, ask)?;
+                // The first op of a file makes it (ADR-0029): the workspace's limit on files is looked at here, after the tool
+                // and the policy (a caller who may not write is told so, not that the workspace is full) and before the gate
+                // counts anything or anything is written, so a refusal costs the caller nothing. The look makes no file: the
+                // store makes it with the first op that is accepted, so an op the room refuses leaves no empty file behind.
+                // A file made by `create_file` is listed already. Without the cargo feature `files` there is no limit.
+                #[cfg(feature = "files")]
+                if !room.has_ops() {
+                    admit_file(files.as_ref(), &who.workspace, file)?;
+                }
                 if let (true, [op]) = (ask, fresh.as_slice()) {
                     approvals
                         .submit(gate, who, file, op.clone(), &facts, at)
@@ -174,8 +173,9 @@ impl Server {
                     key: op.key,
                     command: op.command,
                 };
-                // A gap cannot happen (one writer, one numbering); if it did, the hub resyncs its streams
-                // itself, so the write is never failed here.
+                // One writer and one numbering, and a hub is made at the room's number (the floor of a file made again
+                // included), so a gap is only a hub that outlived a delete: it resyncs its streams itself (the store
+                // covers the range), so the write is never failed here.
                 let _ = live.publish(key, accepted.seq, stored);
             }
             *slot = Some(accepted);

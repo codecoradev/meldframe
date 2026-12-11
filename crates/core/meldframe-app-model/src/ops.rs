@@ -113,9 +113,13 @@ pub enum AccessRequest {
     deny_unknown_fields
 )]
 pub enum AccessAnswer {
+    /// A session answer stamped when the request started, to schedule the next access read.
     Session {
         status: u16,
         body: String,
+        #[serde(default)]
+        #[ts(type = "number")]
+        now_ms: u64,
     },
     SignOut {
         status: u16,

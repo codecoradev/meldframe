@@ -144,7 +144,12 @@ rmcp = { version = "3.10", default-features = false, features = ["client", "serv
 reqwest = { version = "0.13", default-features = false, features = ["json"] }
 
 # A test that needs a cargo feature is not built without it, so `cargo test -p meldframe-server --no-default-features`
-# still proves that a feature left out removes its tools.
+# still proves that a feature left out removes its tools, and a test that says `cfg(not(feature = "x"))` runs only when x
+# is off. That holds only while no dev-dependency turns this crate's default features back on (cargo unifies features
+# across the build): `meldframe-app-harness` names this crate with `default-features = false` for that reason, and a new
+# dev-dependency that depends on `meldframe-server` must do the same, or those tests build with every feature and run no
+# test (the `files_feature_off` and `agent_metadata_off` tests did that until this was found). `agent_metadata_off` also
+# needs `--features dev-tokens`: `cargo test -p meldframe-server --no-default-features --features dev-tokens`.
 [[test]]
 name = "server_limits"
 required-features = ["mcp"]

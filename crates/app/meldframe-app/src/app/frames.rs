@@ -16,12 +16,10 @@ impl App {
         self.heard(now_ms);
         match frame {
             Frame::Heartbeat {} => {}
-            Frame::Resync { after_seq, .. } => {
-                // A marker ahead of the replica (a stale one) must not skip ops it has not got.
-                self.resubscribe(after_seq.min(self.replica.seq()), fx);
-                self.fetched(|f, _| f.connected(now_ms), fx);
-                self.checkpoints_connected(fx);
-            }
+            Frame::Resync {
+                after_seq,
+                latest_seq,
+            } => self.marker(now_ms, after_seq, latest_seq, fx),
             Frame::SubscribeRefused {
                 code,
                 retry_after_ms,

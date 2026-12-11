@@ -12,7 +12,7 @@
 //! shortcut sheet above it.
 
 use crate::state::{connection_words, status_words};
-use crate::{State, activity, canvas, feedback, files, overlay, panels, spec_with};
+use crate::{State, activity, canvas, feedback, files, keys, overlay, panels, spec_with};
 use activity_ui_rune::{tab_badge, tab_badge_label};
 use editor_layout_rune::{Hooks, Info, Parts, editor};
 use layers_ui_rune::layers_panel;
@@ -118,9 +118,10 @@ pub fn view(state: &State, cx: &mut Cx<State>) -> El {
         &mut layer,
         |s: &mut State, action| s.act(action),
     );
-    // The card of the palette or the sheet is the last, so it is above the menus too.
+    // The card of the palette or the sheet is the last, so it is above the menus too. The key releases the shell's Space needs go
+    // to the root's handler (`keys::on_key_up`), which a release nothing else took reaches.
     overlay::build(state, &k, &mut layer);
-    mount(cx, &k, page, layer)
+    mount(cx, &k, page, layer).on_key_up(keys::on_key_up)
 }
 
 /// The app spec of a root.

@@ -7,16 +7,20 @@ use crate::db::from_db_seq;
 use meldframe_host::StoreError;
 
 impl PgStore {
-    /// The number of the room's last op, 0 when there is no row.
+    /// The number of the room's last op; for a name with no row, the floor a file of that name starts from (0 for a name
+    /// that never held ops): the number the next op follows.
     pub(crate) fn head_of(&self, room: &str) -> Result<u64, StoreError> {
-        let seq: Option<i64> = self
+        let seq: i64 = self
             .block_on(
-                sqlx::query_scalar("select seq from files where id = $1")
-                    .bind(room)
-                    .fetch_optional(&self.pool),
+                sqlx::query_scalar(
+                    "select coalesce((select seq from files where id = $1), \
+                     (select seq_floor from file_seq_floors where file_id = $1), 0)::bigint",
+                )
+                .bind(room)
+                .fetch_one(&self.pool),
             )
             .map_err(db_err)?;
-        Ok(seq.map_or(0, from_db_seq))
+        Ok(from_db_seq(seq))
     }
 
     /// The number before the first op of the room's log; the head of a row with no ops; the floor the next row of that

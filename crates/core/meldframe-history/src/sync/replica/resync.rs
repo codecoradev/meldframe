@@ -29,6 +29,24 @@ impl Replica {
         self.resync_doc(Doc::of_nodes(nodes), seq, applied)
     }
 
+    /// The file this replica follows was deleted and made again under the same name, and the new file is empty at `seq`
+    /// (a file made again counts from above the old head, ADR-0029): start again as that empty file. Nothing of the old
+    /// file is kept: the pending ops were written against a document that is gone, so they are all dropped, with their
+    /// number returned, and the undo history starts empty. Refused, and the replica left as it was, when `seq` is below the
+    /// number already applied (a new file never numbers below the old one). Follow the stream from `seq` after it.
+    pub fn restart(&mut self, seq: u64) -> Result<usize, ResyncError> {
+        if seq < self.seq {
+            return Err(ResyncError::Behind {
+                have: self.seq,
+                got: seq,
+            });
+        }
+        let dropped = self.pending.len();
+        self.pending.clear();
+        self.resync_doc(Doc::default(), seq, &[])?;
+        Ok(dropped)
+    }
+
     /// Like [`Replica::resync`] for a file with variables.
     pub fn resync_doc(
         &mut self,

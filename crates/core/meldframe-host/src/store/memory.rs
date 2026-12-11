@@ -185,10 +185,11 @@ impl Store for MemoryStore {
     }
 
     fn latest_seq(&self, room: &str) -> Result<u64, StoreError> {
-        Ok(self
-            .rooms
-            .get(room)
-            .map_or(0, |l| l.base + l.ops.len() as u64))
+        // A name with no room that held ops before is at its floor: the next op is the one above it.
+        Ok(match self.rooms.get(room) {
+            Some(l) => l.base + l.ops.len() as u64,
+            None => self.floors.get(room).copied().unwrap_or(0),
+        })
     }
 
     fn seq_floor(&self, room: &str) -> Result<u64, StoreError> {

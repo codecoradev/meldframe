@@ -75,6 +75,7 @@ pub fn sign_in(l: &mut Loopback) {
         AccessAnswer::Session {
             status: 200,
             body: session_body(),
+            now_ms: 0,
         },
     );
 }

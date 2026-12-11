@@ -162,6 +162,7 @@ fn hover(k: usize) -> Action {
         10.0 + (k % 800) as f32,
         10.0 + (k % 500) as f32,
         Mods::default(),
+        &canvas_ui_rune::Space::default(),
     )
 }
 

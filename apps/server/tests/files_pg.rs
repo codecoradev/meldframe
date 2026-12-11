@@ -131,7 +131,8 @@ fn scenario(backing: &Backing, restart: &dyn Fn() -> Backing, counts_survive: bo
             .store()
             .latest_seq(&room_key("ws_1", "doomed"))
             .unwrap(),
-        0
+        4,
+        "no ops are left; what the head reads is the floor, one above the old head (3)"
     );
     assert_eq!(beside.rows("ws_1", "doomed"), (0, 0, 0));
     assert_eq!(beside.rows("ws_1", "kept"), (1, 1, 1));
