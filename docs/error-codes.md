@@ -551,6 +551,13 @@ server's sentence.
 | `not_allowed` | The step is not possible now: Hide with no editor to go back to, or a file that is gone. | Open a file from the list. |
 
 The editor says that the file it holds is gone from two places: the live socket closed with code 4404 or the frame `fileDeleted` ("This
-file was deleted."; the connection stops for good and nothing subscribes again), and a file that was made again under the same id while
-the client held it, which the app layer finds from the `resync` marker above its replica ("This file was replaced."; the replica follows
-the new file by its own rule). Both show the list.
+file was deleted."; the connection stops for good and nothing subscribes again after a 4404 that was heard), and a file that was made again under the same id while
+the client held it, which the app layer finds from the `resync` marker above its replica ("This file changed under you; its history
+restarted."; the replica follows the new file by its own rule: it is also what a file deleted with ops says on the polling fallback,
+which carries a marker and no close). Both show the list. A limit, not hidden: both ways need the server to remember that the file existed, which it does only for a file that had ops
+(its floor). A file open with no ops yet (just made with Create and Open, or a bookmarked `?file=` of a name that was deleted) whose name
+is then deleted leaves no floor, so no 4404 and no marker: `GET /v1/files/{id}` for it is a `404`, which is an empty file, and the next
+edit makes the name again. A name that never had an op is legitimately empty (its first op creates it), so the server cannot tell the
+two apart and the page does not say that such a file is gone. On the polling fallback a file deleted with ops arrives as the marker, so
+the page says what it can know, that the file changed under the person and its history restarted, and not that it was deleted. On the
+bar root (`?root=bar`) the file list is not drawn, so a deleted or replaced file shows nothing there.

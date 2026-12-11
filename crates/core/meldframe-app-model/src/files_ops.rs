@@ -53,7 +53,7 @@ pub enum FilesOp {
     Open {
         id: String,
     },
-    /// Take the refusal line, or the note that the file is gone, away.
+    /// Take the refusal line away. The note that the file the editor had is gone stays until another file is opened.
     Dismiss {},
     /// The shell says which file the editor has open (none for a page that started on the list).
     SetCurrent {
