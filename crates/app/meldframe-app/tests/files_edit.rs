@@ -387,3 +387,56 @@ fn hide_goes_back_and_the_page_holds_the_plain_keys_while_it_shows() {
     op(&mut l, FilesOp::Hide {});
     assert!(!l.app.state().files.shown);
 }
+
+#[test]
+fn the_answer_of_one_rename_does_not_close_the_edit_of_another_row() {
+    for (status, body) in [
+        (200, json!({"file": file("a", Some("Home"), 1)}).to_string()),
+        (404, json!({"error": {"code": "not_found"}}).to_string()),
+    ] {
+        let mut l = two();
+        op(&mut l, FilesOp::StartRename { id: "a".into() });
+        op(
+            &mut l,
+            FilesOp::Rename {
+                id: "a".into(),
+                title: Some("Home".into()),
+            },
+        );
+        // While that is out a person begins the edit of another row.
+        op(&mut l, FilesOp::StartRename { id: "b".into() });
+        assert_eq!(l.app.state().files.renaming.as_deref(), Some("b"));
+        answer(
+            &mut l,
+            FilesAnswer::Renamed {
+                id: "a".into(),
+                status,
+                body,
+            },
+        );
+        assert_eq!(
+            l.app.state().files.renaming.as_deref(),
+            Some("b"),
+            "the answer for row a (status {status}) left the edit of row b open"
+        );
+    }
+    // The answer of the row that is being edited still closes it.
+    let mut l = two();
+    op(&mut l, FilesOp::StartRename { id: "a".into() });
+    op(
+        &mut l,
+        FilesOp::Rename {
+            id: "a".into(),
+            title: Some("Home".into()),
+        },
+    );
+    answer(
+        &mut l,
+        FilesAnswer::Renamed {
+            id: "a".into(),
+            status: 200,
+            body: json!({"file": file("a", Some("Home"), 1)}).to_string(),
+        },
+    );
+    assert!(l.app.state().files.renaming.is_none());
+}

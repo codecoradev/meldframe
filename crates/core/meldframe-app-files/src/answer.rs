@@ -101,17 +101,23 @@ fn created(s: &mut FilesState, status: u16, body: &str, out: &mut Out) {
 
 fn renamed(s: &mut FilesState, id: &str, status: u16, body: &str, out: &mut Out) {
     let current = s.current.clone();
+    // The edit that is open belongs to another row when a person began it while this answer was out: it stays, with its draft.
+    let mine = s.renaming.as_deref() == Some(id);
     let Some(row) = row(s, id) else { return };
     row.busy = false;
     match (status, read::one(body, current.as_deref())) {
         (200, Some(new)) if new.id == id => {
             *row = new;
-            s.renaming = None;
+            if mine {
+                s.renaming = None;
+            }
             s.refusal = None;
         }
         (404, _) => {
             s.rows.retain(|r| r.id != id);
-            s.renaming = None;
+            if mine {
+                s.renaming = None;
+            }
             refused(s, body, out);
         }
         (200, _) => refused(s, "", out),
