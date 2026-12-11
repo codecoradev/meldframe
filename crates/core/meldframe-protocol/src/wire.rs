@@ -207,9 +207,11 @@ pub enum ServerMsg {
         at_ms: u64,
     },
     /// Ephemeral, the last frame of a live stream (ADR-0029): the file was deleted. The server closes the socket right after
-    /// it with the code 4404 and the reason `file_deleted`, and a client does not connect to the same file again by itself:
-    /// a load of the name answers as an empty file (a name nobody has written to), and a write to it makes a new file. Best
-    /// effort like the other hints: a stream whose queue was full gets only the close.
+    /// it with the code 4404 and the reason `file_deleted`. What a client does with that final close is the client's: the server
+    /// does not stop it from connecting to the name again, where a load answers an empty file at the file's floor and a write
+    /// makes a new file (the app layer and the shells handle the close in slice 2 of ADR-0029). Best effort like the other
+    /// hints, sent as an ephemeral frame (`publish_ephemeral`): a stalled stream or one whose queue is full does not get it, so it
+    /// is not closed with 4404; it gets the marker and a resubscribe, which the floor answers (ADR-0029).
     FileDeleted {
         room: String,
     },

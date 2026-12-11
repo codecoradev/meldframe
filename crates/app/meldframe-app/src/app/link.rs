@@ -156,8 +156,10 @@ impl App {
     ///
     /// Any other marker (at or below the replica) is the cut of a long replay or a client ahead of the log: subscribe from it.
     ///
-    /// However it goes, markers that follow each other with no op applied between are bounded ([`MAX_MARKERS`](crate::link::timing::MAX_MARKERS)): the next one is a lost
-    /// connection, which waits the backoff.
+    /// Whichever of the three it is, a marker counts against [`MAX_MARKERS`](crate::link::timing::MAX_MARKERS): the count
+    /// starts again when an op is applied or a connection attempt begins, and the marker after the limit is a lost connection,
+    /// which waits the backoff. So a server that answers every subscribe with another marker costs at most `MAX_MARKERS`
+    /// subscribes (and as many restarts of the replica) for each attempt, and the attempts are spaced by the backoff.
     pub(crate) fn marker(
         &mut self,
         now_ms: u64,
@@ -165,13 +167,15 @@ impl App {
         latest_seq: u64,
         fx: &mut Vec<Effect>,
     ) {
+        // Every marker counts, whichever branch answers it: a server that answers each subscribe with a newer marker would
+        // otherwise restart the replica again on every round trip.
+        if !self.link.marker_run() {
+            self.disconnected(fx);
+            return;
+        }
         let held = self.replica.seq();
         if after_seq > held && after_seq <= latest_seq && self.link.asked_from() == Some(held) {
             self.new_file(now_ms, after_seq, fx);
-            return;
-        }
-        if !self.link.marker_run() {
-            self.disconnected(fx);
             return;
         }
         self.resubscribe(after_seq.min(held), fx);

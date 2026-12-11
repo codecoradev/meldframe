@@ -438,7 +438,8 @@ impl Session {
 }
 
 /// The close of a stream whose file was deleted: code 4404 (the application range, beside 4401 `session_ended`) and the
-/// reason `file_deleted`; a client does not connect to the same file again by itself.
+/// reason `file_deleted`. The server only closes: what the client does with the close is the client's (the app layer and the
+/// shells handle it in slice 2 of ADR-0029), and nothing here stops it connecting to the name again.
 fn file_deleted_close() -> Message {
     Message::Close(Some(axum::extract::ws::CloseFrame {
         code: 4404,

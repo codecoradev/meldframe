@@ -211,3 +211,34 @@ fn an_op_applied_between_markers_starts_the_count_again() {
     }
     assert_eq!(app.state().connection, Connection::Live);
 }
+
+#[test]
+fn a_server_that_answers_every_subscribe_with_a_newer_marker_restarts_the_file_a_bounded_number_of_times()
+ {
+    let mut app = live_at(5);
+    // The server's answer to each subscribe is a marker one above what was asked: every one looks like a newer file.
+    let (mut sent, mut restarts, mut waited) = (0usize, 0usize, false);
+    let mut fx = marker(&mut app, 6, 6);
+    for _ in 0..50 {
+        if !reconnects(&fx).is_empty() {
+            waited = true;
+            break;
+        }
+        let next = subscribes(&fx);
+        assert!(next.len() <= 1, "{next:?}");
+        match next.first() {
+            Some(&after) => {
+                sent += 1;
+                fx = marker(&mut app, after + 1, after + 1);
+            }
+            None => break,
+        }
+        restarts += 1;
+    }
+    assert!(waited, "the loop ended in the backoff: {sent} subscribes");
+    assert_eq!(app.state().connection, Connection::Offline);
+    assert!(
+        sent <= 4 && restarts <= 4,
+        "{sent} subscribes, {restarts} restarts: bounded by MAX_MARKERS"
+    );
+}
