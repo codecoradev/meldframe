@@ -111,6 +111,10 @@ pub fn render(make: impl Fn() -> Mini + 'static, name: &str) -> Pixels {
         .try_run()
         .expect("the headless render runs");
     let pixels = Pixels::read(&out);
+    // `MELDFRAME_KEEP_PNG=<dir>` keeps the render, to look at it.
+    if let Some(dir) = std::env::var_os("MELDFRAME_KEEP_PNG") {
+        std::fs::copy(&out, std::path::Path::new(&dir).join(format!("{name}.png"))).ok();
+    }
     std::fs::remove_file(&out).ok();
     pixels
 }
@@ -149,4 +153,15 @@ impl Pixels {
 /// Whether two colours are within `tolerance` on every channel.
 pub fn near(a: [u8; 3], b: [u8; 3], tolerance: u8) -> bool {
     a.iter().zip(b).all(|(x, y)| x.abs_diff(y) <= tolerance)
+}
+
+/// The `fill` the scene file (a JSON array of nodes) gives the node `id`, as the file writes it.
+pub fn fill_of(scene: &str, id: &str) -> String {
+    let nodes: serde_json::Value = serde_json::from_str(scene).expect("a scene file");
+    nodes
+        .as_array()
+        .and_then(|all| all.iter().find(|n| n["id"] == id))
+        .and_then(|n| n["fill"].as_str())
+        .expect("a node with a fill")
+        .to_lowercase()
 }

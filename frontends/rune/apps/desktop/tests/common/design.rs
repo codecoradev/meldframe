@@ -118,6 +118,20 @@ pub fn pressed(rt: &Rt, key: &str) -> Option<bool> {
     node.toggled().map(|t| t == rune::accesskit::Toggled::True)
 }
 
+/// A PNG of `w` by `h` pixels of one grey, as the server would hold an uploaded image.
+pub fn png_bytes(w: u32, h: u32) -> Vec<u8> {
+    let mut out = Vec::new();
+    let mut enc = png::Encoder::new(&mut out, w, h);
+    enc.set_color(png::ColorType::Grayscale);
+    enc.set_depth(png::BitDepth::Eight);
+    let mut writer = enc.write_header().expect("a png header");
+    writer
+        .write_image_data(&vec![90u8; (w * h) as usize])
+        .expect("png data");
+    drop(writer);
+    out
+}
+
 pub fn settle(rt: &mut Rt) {
     for _ in 0..4 {
         rt.frame(0.0);

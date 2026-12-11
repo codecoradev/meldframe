@@ -24,7 +24,7 @@
     "key": "toast-region",
     "label": null,
     "opacity": 1.0,
-    "parent": 5,
+    "parent": 7,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/toast-region",
     "radius": 0.0,
     "rect": [
@@ -43,7 +43,7 @@
     "key": "banners",
     "label": null,
     "opacity": 1.0,
-    "parent": 5,
+    "parent": 7,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners",
     "radius": 0.0,
     "rect": [
@@ -62,7 +62,7 @@
     "key": "banner-region-alert",
     "label": null,
     "opacity": 1.0,
-    "parent": 7,
+    "parent": 9,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-alert",
     "radius": 0.0,
     "rect": [
@@ -81,7 +81,7 @@
     "key": "banner-region-status",
     "label": null,
     "opacity": 1.0,
-    "parent": 7,
+    "parent": 9,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status",
     "radius": 0.0,
     "rect": [
@@ -100,7 +100,7 @@
     "key": "banner-connection",
     "label": null,
     "opacity": 1.0,
-    "parent": 9,
+    "parent": 11,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status/banner-connection",
     "radius": 8.0,
     "rect": [
@@ -119,7 +119,7 @@
     "key": "text",
     "label": null,
     "opacity": 1.0,
-    "parent": 10,
+    "parent": 12,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status/banner-connection/text",
     "radius": 0.0,
     "rect": [
@@ -138,7 +138,7 @@
     "key": "banner-retry",
     "label": "Retry now",
     "opacity": 1.0,
-    "parent": 10,
+    "parent": 12,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status/banner-connection/banner-retry",
     "radius": 8.0,
     "rect": [
@@ -157,7 +157,7 @@
     "key": "label",
     "label": null,
     "opacity": 1.0,
-    "parent": 12,
+    "parent": 14,
     "path": "kit-root/editor/canvas-region/canvas-host/feedback/banners/banner-region-status/banner-connection/banner-retry/label",
     "radius": 0.0,
     "rect": [
