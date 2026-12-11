@@ -26,6 +26,25 @@ create index files_listing on files (workspace_id, created_at desc, id desc);
 -- path that deletes or inserts a `files` row, in the adapter or by hand, keeps the rule. A file that never had an op
 -- leaves no floor, because nothing of it could be replayed. One small row is kept for each name that was deleted with
 -- ops in it; it is never removed (the next row of that name needs it for as long as the name can come back).
+--
+-- Growth: one row of a text id and a number for each name that was deleted with ops, raised and not added to when the
+-- name is deleted again. The rate is bounded by what a workspace may do: at most 500 files, and a create, a rename and a
+-- first op each count against the minute budget of the workspace. A row older than N days is NOT safe to delete: a client
+-- that was offline for longer than N days could still reconnect with a number of the old file, and without the floor the
+-- name made again would number from 1 and replay onto it. No retention is written; if the table ever matters, the
+-- answer is a decision about reserving names, not a clean-up.
+--
+-- What the triggers do not do: `files_start_at_seq_floor` reads the committed `file_seq_floors`, so it does not see a
+-- floor that another transaction has written and not committed. The guarantee is therefore single-process under the
+-- server's lock (the one lock under which the adapter deletes and inserts), the way the other counters of the store are.
+-- A second process, or a path that deletes and inserts the same id in two concurrent transactions outside that lock,
+-- could start a made-again row at 0. A transaction advisory lock on the id taken by both triggers would close that; it
+-- is a follow-up and is not written.
+--
+-- This file was amended before it merged (the floor; then these comments), and sqlx checksums the whole file, comments
+-- included. A development database that applied an earlier form of 0011 (the first revision of this branch, or the one
+-- with the floor and the shorter comment) fails the checksum when the server connects and must be recreated. Nothing
+-- shipped it, so no other database has it.
 create table file_seq_floors (
   file_id   text primary key,
   seq_floor bigint not null check (seq_floor > 0)

@@ -166,7 +166,15 @@ pub fn delete_removes_the_file_and_says_what_it_freed(h: &dyn Harness) {
     assert_eq!(gone.ops, 4);
     assert!(gone.bytes > 0, "the ops had a size: {gone:?}");
     assert_eq!(h.index().get("ws", "f").unwrap(), None);
-    assert_eq!(h.log_seq("ws", "f"), 0, "the log went with it");
+    assert!(
+        h.seqs_after("ws", "f", 0).is_empty(),
+        "the log went with it"
+    );
+    assert_eq!(
+        h.log_seq("ws", "f"),
+        5,
+        "what is left is its floor (ADR-0029)"
+    );
     assert_eq!(ids(h, "ws"), ["keep"]);
     assert_eq!(
         h.index().delete("ws", "f").unwrap_err(),
@@ -389,7 +397,7 @@ pub fn a_delete_and_a_write_at_once_leave_a_whole_file_or_none(h: &dyn Harness) 
     });
     match h.index().get("ws", "f").unwrap() {
         Some(e) => assert_eq!(e.seq, h.log_seq("ws", "f"), "the row and the log agree"),
-        None => assert_eq!(h.log_seq("ws", "f"), 0, "no row means no log"),
+        None => assert!(h.seqs_after("ws", "f", 0).is_empty(), "no row means no log"),
     }
 }
 

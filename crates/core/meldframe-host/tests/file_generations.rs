@@ -48,7 +48,16 @@ fn a_deleted_files_floor_is_one_above_its_head_and_a_new_file_counts_from_it() {
     store.remove_room("a").unwrap();
     // One number is skipped, so a client that had read the whole old file (3) is still below the floor.
     assert_eq!(store.seq_floor("a").unwrap(), 4);
-    assert_eq!(store.latest_seq("a").unwrap(), 0, "the log itself is empty");
+    assert_eq!(
+        store.latest_seq("a").unwrap(),
+        4,
+        "the head of a name with no file is its floor: the log is empty and the next op follows it"
+    );
+    assert_eq!(
+        store.ops_after("a", 0, 10).unwrap().len(),
+        0,
+        "the log itself is empty"
+    );
     let first = store.append("a", new_op(1)).unwrap();
     assert_eq!(first.seq, 5, "above the floor, not from 1");
     assert_eq!(

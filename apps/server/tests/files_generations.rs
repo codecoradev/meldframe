@@ -183,8 +183,7 @@ async fn a_live_socket_resumed_from_a_number_of_the_old_file_is_sent_a_resync_an
     let seqs: Vec<u64> = got.iter().filter_map(|f| f["seq"].as_u64()).collect();
     assert_eq!(seqs, [5, 6], "{got:?}");
     assert!(got.iter().all(|f| f["type"] != "resync"), "{got:?}");
-    // The stream waits for the client's `subscribe` after a marker, as after any other (the app does it from the marker);
-    // an op written meanwhile is not sent, and the subscribe replays the new file from its floor and then goes live.
+    // The stream waits for the client's `subscribe` after a marker, as after any other; an op written meanwhile is not sent.
     let mut stale = live(&h, "f", 3).await;
     let marker = frames(&mut stale, Duration::from_millis(200)).await;
     assert_eq!(marker[0]["type"], "resync", "{marker:?}");
@@ -195,6 +194,8 @@ async fn a_live_socket_resumed_from_a_number_of_the_old_file_is_sent_a_resync_an
             .is_empty(),
         "nothing is sent between the marker and the subscribe"
     );
+    // What the app sends after that marker is the marker's own number (`app_file_made_again.rs` drives the real app through
+    // it): the replay is the new file from its start, and the stream goes live.
     stale
         .send(Message::text(
             json!({"type": "subscribe", "id": "r1", "room": "f", "sinceSeq": 4}).to_string(),
@@ -207,6 +208,40 @@ async fn a_live_socket_resumed_from_a_number_of_the_old_file_is_sent_a_resync_an
     assert_eq!(write(&h, &ALL, "f", "g", "n6").await.0, 200);
     let got = frames(&mut stale, Duration::from_millis(500)).await;
     assert!(got.iter().any(|f| f["seq"] == 8), "{got:?}");
+}
+
+#[tokio::test]
+async fn a_subscribe_after_the_marker_from_the_old_number_is_raised_to_the_marker_and_cannot_be_repeated()
+ {
+    // The socket never starts a subscribe from before the marker (`sinceSeq` is raised to it), so a client that is still at
+    // the old number and asks from it is replayed the new file from its floor and meets op 5 with a gap; it cannot ask again,
+    // because there is no marker to answer. That is why the app starts the new file at the marker instead of asking from the
+    // number it holds, which the server cannot continue.
+    let h = files_world().await;
+    made_again(&h).await;
+    let mut ws = live(&h, "f", 3).await;
+    let marker = frames(&mut ws, Duration::from_millis(200)).await;
+    assert_eq!(marker[0]["type"], "resync", "{marker:?}");
+    ws.send(Message::text(
+        json!({"type": "subscribe", "id": "r0", "room": "f", "sinceSeq": 3}).to_string(),
+    ))
+    .await
+    .unwrap();
+    let raised = frames(&mut ws, Duration::from_millis(500)).await;
+    let seqs: Vec<u64> = raised.iter().filter_map(|f| f["seq"].as_u64()).collect();
+    assert_eq!(seqs, [5, 6], "raised to the marker: {raised:?}");
+    ws.send(Message::text(
+        json!({"type": "subscribe", "id": "r0b", "room": "f", "sinceSeq": 3}).to_string(),
+    ))
+    .await
+    .unwrap();
+    let refused = frames(&mut ws, Duration::from_millis(300)).await;
+    assert!(
+        refused
+            .iter()
+            .any(|f| f["type"] == "error" && f["code"] == "bad_request"),
+        "{refused:?}"
+    );
 }
 
 #[tokio::test]
@@ -255,4 +290,110 @@ async fn another_workspaces_file_of_the_same_name_keeps_its_own_numbers() {
     assert_eq!(s, 200, "{v}");
     assert!(v["resync"].is_null(), "their file was not deleted: {v}");
     assert_eq!(seqs_of(&v), [1], "{v}");
+}
+
+/// A file `d` that had three ops, was deleted, and has not been made again: its name is free and its floor is 4.
+async fn deleted(h: &Harness, file: &str) {
+    for (k, id) in [("a", "n1"), ("b", "n2"), ("c", "n3")] {
+        assert_eq!(write(h, &ALL, file, k, id).await.0, 200);
+    }
+    assert_eq!(
+        rest(h, &BEA, "DELETE", &format!("/v1/files/{file}"), None)
+            .await
+            .0,
+        200
+    );
+}
+
+#[tokio::test]
+async fn the_snapshot_of_a_deleted_name_is_the_empty_file_at_its_floor_and_a_name_never_used_is_still_a_404()
+ {
+    let h = files_world().await;
+    deleted(&h, "d").await;
+    // A client that reads the name starts from the floor, so the first op it sees is the one above it: no gap, no marker.
+    let (s, v) = rest(&h, &BEA, "GET", "/v1/files/d", None).await;
+    assert_eq!(s, 200, "{v}");
+    assert_eq!(v["seq"], 4, "{v}");
+    assert_eq!(v["nodes"].as_array().map(Vec::len), Some(0), "{v}");
+    let (s, v) = rest(&h, &BEA, "GET", "/v1/files/never", None).await;
+    assert_eq!(s, 404, "a name that never held a file: {v}");
+    // The read made nothing: the name is not listed, and the next file made under it is the first of its name from the floor.
+    let (s, v) = rest(&h, &BEA, "GET", "/v1/files", None).await;
+    assert_eq!(s, 200, "{v}");
+    assert_eq!(v["files"].as_array().map(Vec::len), Some(0), "{v}");
+}
+
+#[tokio::test]
+async fn the_changes_of_a_deleted_name_are_a_resync_below_its_floor_and_nothing_at_it() {
+    let h = files_world().await;
+    deleted(&h, "d").await;
+    let below = changes(&h, "d", 0).await;
+    assert_eq!(below["resync"]["afterSeq"], 4, "{below}");
+    assert_eq!(below["seq"], 4, "{below}");
+    let at = changes(&h, "d", 4).await;
+    assert!(at["resync"].is_null() && seqs_of(&at).is_empty(), "{at}");
+    assert_eq!(at["seq"], 4, "{at}");
+    // The first op of the file made under the name is the floor plus one, and a poller at the floor reads it.
+    assert_eq!(
+        write(&h, &ALL, "d", "z", "n9").await.1["accepted"][0]["seq"],
+        5
+    );
+    assert_eq!(seqs_of(&changes(&h, "d", 4).await), [5]);
+}
+
+#[tokio::test]
+async fn an_if_seq_read_from_a_deleted_name_is_its_floor_and_passes_while_one_read_as_0_conflicts()
+{
+    let h = files_world().await;
+    deleted(&h, "d").await;
+    let guarded = |key: &str, if_seq: u64| {
+        json!({"ops": [{"key": key, "ifSeq": if_seq, "command": {"type": "addNode",
+            "node": {"id": "n9", "type": "frame", "name": "n9", "w": 10, "h": 10}}}]})
+    };
+    // A guard of 0 (the number a 404 read used to give) is one of the file that went.
+    let (s, v) = rest(
+        &h,
+        &ALL,
+        "POST",
+        "/v1/files/d/tools/apply_commands",
+        Some(guarded("g0", 0)),
+    )
+    .await;
+    assert_eq!((s, code_of(&v)), (409, "conflict"), "{v}");
+    // What a read of the name says now is the floor, and that passes.
+    let (s, v) = rest(
+        &h,
+        &ALL,
+        "POST",
+        "/v1/files/d/tools/apply_commands",
+        Some(guarded("g4", 4)),
+    )
+    .await;
+    assert_eq!(s, 200, "{v}");
+    assert_eq!(v["accepted"][0]["seq"], 5, "{v}");
+}
+
+#[tokio::test]
+async fn a_live_socket_subscribed_to_a_deleted_name_from_its_floor_is_sent_the_first_op_and_no_marker()
+ {
+    let h = files_world().await;
+    deleted(&h, "d").await;
+    let mut ws = live(&h, "d", 4).await;
+    assert!(frames(&mut ws, Duration::from_millis(200)).await.is_empty());
+    assert_eq!(
+        write(&h, &ALL, "d", "z", "n9").await.1["accepted"][0]["seq"],
+        5
+    );
+    let got = frames(&mut ws, Duration::from_millis(500)).await;
+    assert!(got.iter().any(|f| f["seq"] == 5), "{got:?}");
+    assert!(got.iter().all(|f| f["type"] != "resync"), "{got:?}");
+    // From 0 (a copy from before the floor was told) the socket gets the marker at the floor and no op.
+    let mut old = live(&h, "d", 0).await;
+    let got = frames(&mut old, Duration::from_millis(300)).await;
+    assert_eq!(got.len(), 1, "{got:?}");
+    assert_eq!(
+        (&got[0]["type"], &got[0]["afterSeq"]),
+        (&json!("resync"), &json!(4)),
+        "{got:?}"
+    );
 }

@@ -17,7 +17,9 @@ pub trait Store {
     /// The sequence number of an actor's op by key, if it is in the log.
     fn find(&self, room: &str, actor: &str, key: &str) -> Result<Option<u64>, StoreError>;
 
-    /// The highest sequence number in the room's log, 0 when it is empty.
+    /// The number the next op follows: the highest sequence number in the room's log. For a room with no ops it is the
+    /// floor (see [`Store::seq_floor`]): 0 for a name that never held a file, and for one that was deleted the number a
+    /// file made again counts from (ADR-0029), so a client that loads such a name and then writes is contiguous.
     fn latest_seq(&self, room: &str) -> Result<u64, StoreError>;
 
     /// The number below which this key has no ops: the number of the op before the first one the room's log holds. 0 for

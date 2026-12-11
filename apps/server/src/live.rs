@@ -154,6 +154,8 @@ impl Server {
             .transpose()
             .map_err(SubscribeError::Store)?
             .unwrap_or(0);
+        // A hub that outlived a delete still counts from the old head: it catches up to the room before the stream joins.
+        self.live.catch_up(&key, opened.seq);
         let behind = from_seq < floor && floor <= opened.seq;
         let from_seq = if behind { opened.seq } else { from_seq };
         let Server { rooms, live, .. } = self;

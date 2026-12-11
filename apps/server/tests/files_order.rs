@@ -78,6 +78,45 @@ async fn a_first_op_that_finds_no_place_costs_the_gate_nothing() {
 }
 
 #[tokio::test]
+async fn a_first_op_the_tool_forbids_is_forbidden_before_a_full_workspace_is_told() {
+    let h = files_world().await;
+    fill(&h, LIMIT).await;
+    // A caller who may not call the tool at all is refused before any room is opened, and an op above the tool's tier (a delete
+    // of a node that is not there, sent as the first op of a new file) is refused by the tool check inside the room: both come
+    // before the place in the workspace, so neither learns that it is full.
+    let delete = json!({"ops": [{"key": "k", "command": {"type": "removeNode", "id": "ghost"}}]});
+    for who in [&READER, &NOBODY, &ALL, &BEA] {
+        let (s, v) = rest(
+            &h,
+            who,
+            "POST",
+            "/v1/files/new/tools/apply_commands",
+            Some(delete.clone()),
+        )
+        .await;
+        assert_eq!(
+            (s, code_of(&v)),
+            (403, "forbidden"),
+            "{}: the policy comes first: {v}",
+            who.name
+        );
+    }
+    // The one that may write is told the truth about the place.
+    let body = json!({"ops": [{"key": "k", "command": {"type": "addNode",
+        "node": {"id": "n", "type": "frame", "name": "N", "w": 10, "h": 10}}}]});
+    let (s, v) = rest(
+        &h,
+        &ALL,
+        "POST",
+        "/v1/files/new/tools/apply_commands",
+        Some(body),
+    )
+    .await;
+    assert_eq!((s, code_of(&v)), (409, "files_full"), "{v}");
+    assert_eq!(count(&h).await, LIMIT);
+}
+
+#[tokio::test]
 async fn a_first_op_the_room_refuses_leaves_no_file_and_takes_no_place() {
     let h = files_world().await;
     fill(&h, LIMIT - 1).await;

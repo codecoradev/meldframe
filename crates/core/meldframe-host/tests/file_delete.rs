@@ -212,7 +212,9 @@ fn a_memory_store_stamps_its_rooms_and_forgets_a_removed_one() {
     );
     assert!(!store.set_room_title("a", None), "no such room");
     assert_eq!(store.room_meta("a"), None);
-    assert_eq!(store.latest_seq("a").unwrap(), 0);
+    // The head of a name with no room is its floor (ADR-0029): the number the next op of a file made again follows.
+    assert_eq!(store.latest_seq("a").unwrap(), 3);
+    assert_eq!(store.latest_seq("never-used").unwrap(), 0);
     assert_eq!(
         store.remove_room("a"),
         None,

@@ -13,6 +13,11 @@ pub fn a_recreated_file_numbers_its_ops_above_the_old_head(h: &dyn Harness) {
     // Without a row the next generation's floor is already known: one above the old head, so the old head itself is
     // not a number the new file can be mistaken for.
     assert_eq!(h.seq_floor("ws", "f"), 6);
+    assert_eq!(
+        h.log_seq("ws", "f"),
+        6,
+        "a name with no file is at its floor, the number the next op follows"
+    );
     h.write("ws", "f", 2).unwrap();
     assert_eq!(h.seq_floor("ws", "f"), 6);
     assert_eq!(
@@ -54,6 +59,7 @@ pub fn a_file_with_no_ops_that_is_deleted_leaves_no_floor(h: &dyn Harness) {
     h.index().create("ws", "empty", None, AT).unwrap();
     h.index().delete("ws", "empty").unwrap();
     assert_eq!(h.seq_floor("ws", "empty"), 0);
+    assert_eq!(h.log_seq("ws", "empty"), 0);
     h.write("ws", "empty", 1).unwrap();
     assert_eq!(
         h.seqs_after("ws", "empty", 0),

@@ -159,7 +159,13 @@ async fn a_write_after_a_delete_makes_a_new_empty_file_not_the_old_one() {
     assert_eq!(s, 200);
     assert!(files(&h, &BEA).await.is_empty());
     let (s, v) = rest(&h, &BEA, "GET", "/v1/files/again", None).await;
-    assert_eq!(s, 404, "the old file is gone: {v}");
+    // The old file is gone: what is read is an empty file at the floor (one above the old head), where a client that opens
+    // the name starts, so that its first op follows its number (ADR-0029).
+    assert_eq!(
+        (s, &v["nodes"], &v["seq"]),
+        (200, &json!([]), &json!(3)),
+        "{v}"
+    );
     // The same key as before is a new write: the old op does not answer for it.
     let (s, v) = write(&h, &ALL, "again", "k1").await;
     assert_eq!(s, 200, "{v}");

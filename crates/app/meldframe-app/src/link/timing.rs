@@ -13,6 +13,10 @@ pub const SILENT_MS: u64 = 45_000;
 pub const ATTEMPT_MS: u64 = 10_000;
 /// A connection that stayed live this long is stable: the backoff starts again from the first step.
 pub const STABLE_MS: u64 = 10_000;
+/// Resync markers the app answers with a subscribe, one after the other with no op applied between them, before it counts
+/// the connection as lost and backs off: a server that answers every subscribe with a marker cannot keep the app subscribing
+/// at once for ever.
+pub const MAX_MARKERS: u32 = 4;
 const BACKOFF_FIRST_MS: u64 = 1_000;
 const BACKOFF_MAX_MS: u64 = 30_000;
 
@@ -31,6 +35,10 @@ pub struct Link {
     resub: bool,
     /// The retries of that subscribe, when the server refuses it.
     retry: Resubscribe,
+    /// The number the latest subscribe asked from (`Effect::Subscribe`).
+    asked: Option<u64>,
+    /// Markers answered with a subscribe since an op was applied or an attempt began.
+    markers: u32,
 }
 
 /// How long to wait before attempt number `step + 1` when no jitter is applied: 1 s, doubling, up to 30 s. This is the
@@ -57,6 +65,7 @@ impl Link {
         self.heard_ms = now_ms;
         self.seen(now_ms);
         self.resub = false;
+        self.markers = 0;
         self.retry.clear();
     }
 
@@ -156,6 +165,24 @@ impl Link {
     /// A frame was applied: the subscribe for a gap did its work.
     pub fn gap_closed(&mut self) {
         self.resub = false;
+        self.markers = 0;
         self.retry.clear();
+    }
+
+    /// A subscribe goes out asking from `after_seq`.
+    pub fn asked(&mut self, after_seq: u64) {
+        self.asked = Some(after_seq);
+    }
+
+    /// The number the latest subscribe asked from, if one went out.
+    pub fn asked_from(&self) -> Option<u64> {
+        self.asked
+    }
+
+    /// A marker arrived and the app means to subscribe again: false when that has happened [`MAX_MARKERS`] times with no
+    /// op applied between, so the caller treats the connection as lost.
+    pub fn marker_run(&mut self) -> bool {
+        self.markers = self.markers.saturating_add(1);
+        self.markers <= MAX_MARKERS
     }
 }

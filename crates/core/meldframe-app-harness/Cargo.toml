@@ -14,7 +14,10 @@ meldframe-app = { path = "../../app/meldframe-app" }
 meldframe-host = { path = "../meldframe-host" }
 meldframe-module = { path = "../meldframe-module" }
 meldframe-protocol = { path = "../meldframe-protocol" }
-meldframe-server = { path = "../../../apps/server" }
+# Without the default features of the server: this crate is a dev-dependency of the server, and cargo unifies features across
+# the build, so naming the defaults here would turn every feature on in `cargo test -p meldframe-server --no-default-features`
+# and the tests that prove a feature left out (`files_feature_off`, `agent_metadata_off`) would run no test.
+meldframe-server = { path = "../../../apps/server", default-features = false }
 serde_json = "1"
 
 [lints]
