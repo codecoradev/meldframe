@@ -241,6 +241,7 @@ if [ -n "$oidc_fn" ] && (
   sleep 1
   name=$(ps -o comm= -p "$pid" 2>/dev/null | tr -d ' ')
   kill "$pid" 2>/dev/null
+  name=${name##*/} # macOS prints the path in comm, Linux the bare name
   case "$name" in sleep) exit 0 ;; *) exit 1 ;; esac
 ); then echo "pass  release-binary.sh: the server it starts is the process it kills (no orphan)"; else echo "FAIL  release-binary.sh: oidc() does not exec, so a killed start leaves the server running"; fail=1; fi
 
