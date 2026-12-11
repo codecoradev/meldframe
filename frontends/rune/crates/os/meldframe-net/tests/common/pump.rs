@@ -51,7 +51,7 @@ impl Pump {
     pub fn action<T>(&mut self, from: usize, mut found: impl FnMut(&Action) -> Option<T>) -> T {
         self.wait(from, |o| match o {
             Output::Action(a) => found(a),
-            Output::Problem(_) => None,
+            Output::Problem(_) | Output::Asset { .. } => None,
         })
     }
 

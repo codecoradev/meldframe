@@ -55,6 +55,8 @@ impl State {
 
     /// Start the network half. Rune calls this once, with the waker the network threads use to ask for a frame.
     pub(crate) fn start(&mut self, wake: Waker) {
+        // The decoders of the images ask for a frame the same way the network threads do.
+        self.images.set_waker(wake.clone());
         if let Some(config) = self.config.take() {
             self.restart = Some(Restart {
                 config: config.clone(),
@@ -88,6 +90,7 @@ impl State {
         for output in outputs {
             match output {
                 Output::Action(action) => actions.push(action),
+                Output::Asset { id, fetched } => changed |= self.asset_arrived(&id, fetched),
                 Output::Problem(problem) => {
                     let notice = problem.map(Notice::Net);
                     changed |= notice != self.notice;

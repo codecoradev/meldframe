@@ -15,6 +15,7 @@ workspace = true
 rune = { workspace = true }
 meldframe-layout = { path = "../../../../../crates/core/meldframe-layout" }
 meldframe-protocol = { path = "../../../../../crates/core/meldframe-protocol" }
+meldframe-text = { path = "../../../../../crates/core/meldframe-text" }
 
 [dev-dependencies]
 serde_json = "1"
