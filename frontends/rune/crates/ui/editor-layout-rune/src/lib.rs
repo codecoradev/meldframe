@@ -46,7 +46,7 @@ pub use menus::MenuId;
 pub use status::zoom_text;
 
 use card::{card as make_card, folded, header, open_left, open_right};
-use controls::{glyph, toggle};
+use controls::{glyph, icon_toggle};
 use measure::{BAR_BOTTOM, LAYERS_WIDTH, PANEL_INSET, reserved, right_width};
 use meldframe_app::{
     Action, ActivityOp, AppState, Overlay, OverlayOp, PaletteEntry, Panel, RightTab,
@@ -237,11 +237,12 @@ pub fn editor<S: 'static>(
     let (layers_open, right_open) = (state.panels.layers, state.panels.properties);
     let room = reserved(layers_open, right_open, state.right_tab);
     let layers_toggle = |on| {
-        toggle(
+        icon_toggle(
             &send,
             theme,
             "layers-toggle",
-            "Layers",
+            "Layers panel",
+            &icons::PANEL_LEFT,
             on,
             Action::TogglePanel {
                 panel: Panel::Layers,
@@ -249,11 +250,12 @@ pub fn editor<S: 'static>(
         )
     };
     let right_toggle = |on| {
-        toggle(
+        icon_toggle(
             &send,
             theme,
             "right-toggle",
             "Right panel",
+            &icons::PANEL_RIGHT,
             on,
             Action::TogglePanel {
                 panel: Panel::Properties,

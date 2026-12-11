@@ -387,17 +387,16 @@ fn a_count_of_up_to_three_digits_keeps_the_tab_list_inside_the_design_header_and
     }
 }
 
-/// A known gap, pinned: the kit's badge is a number, with no capped form such as `999+`, and capping it here would draw a number that
-/// is not the count (or need a wording rule the shell does not own), so from four digits the end of the tab list is pushed out of the
-/// 288 point header of the Design side, by 5 points at 9,999 and 47 at the largest `u32` (a file holds up to 20,000 batch headers, so
-/// four and five digits can happen). The tab keeps its whole name. The follow-up is a capped badge in the kit.
+/// The former known gap, now closed: the kit's badge is a number with no capped form such as `999+`, but the header's icon toggle
+/// freed the room the counts needed, and at the largest `u32` (a file holds up to 20,000 batch headers) the list still ends inside
+/// the header. The test pins the closure, which fails when the gap reopens.
 #[test]
-fn from_four_digits_the_count_overflows_the_design_header_and_the_tab_keeps_its_name() {
-    for n in [1_000, 9_999, 20_000, u32::MAX] {
+fn the_largest_count_keeps_the_tab_list_inside_the_design_header_and_the_tab_its_name() {
+    for n in [1_000u32, 20_000, u32::MAX] {
         let (_rt, head, tabs, tab) = design_header_with(n);
         assert!(
-            !inside(&tabs, &head),
-            "{n}: the gap closed: the list is inside {:?}",
+            inside(&tabs, &head),
+            "{n}: the gap reopened: the list is outside {:?}",
             head.rect
         );
         assert_eq!(
