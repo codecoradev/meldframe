@@ -108,7 +108,7 @@ pub use camera::{magnify, modifiers, place, viewport, wheel};
 pub use canvas_images_rune::{AssetState, Assets, LoadedAssets, NoAssets};
 pub use overlay::{overlay, overlay_themed};
 pub use paint::paint;
-pub use pointer::{click, drag, hover, leave, now_ms};
+pub use pointer::{Space, click, drag, hover, leave, now_ms};
 pub use scene::SceneShape;
 
 /// The canvas element: the held shape on the page colour, drawn through the camera of the app, with the overlay over it. `send`
@@ -135,13 +135,27 @@ pub fn view_with<S: 'static>(
 }
 
 /// [`view_with`] in the colours of `theme`'s table: the page behind the scene and the overlay (the selection, the hover and the
-/// gesture). The scene is the file's own colours and does not follow the theme.
+/// gesture). The scene is the file's own colours and does not follow the theme. `space` is the shell's Space flag: the shell writes
+/// it (`Space::set`, from its key handler) and the pointer actions stamp it onto `PointerInput::space` each event, so a press while
+/// Space is held pans. A `Space::default()` (the flag off) is for a host with no key handler.
 pub fn view_themed<S: 'static>(
     app: &App,
     shape: &SceneShape,
     send: impl Fn(&mut S, Vec<Action>) + 'static,
     over: Option<El>,
     theme: Theme,
+) -> El {
+    view_themed_with_space(app, shape, send, over, theme, pointer::Space::default())
+}
+
+/// [`view_themed`] with the shell's Space flag.
+pub fn view_themed_with_space<S: 'static>(
+    app: &App,
+    shape: &SceneShape,
+    send: impl Fn(&mut S, Vec<Action>) + 'static,
+    over: Option<El>,
+    theme: Theme,
+    space: pointer::Space,
 ) -> El {
     let (to, held) = (Rc::new(send), |tx: &Tx| tx.mods());
     let (drag_to, move_to, leave_to, wheel_to, pinch_to, size_to) = (
@@ -152,6 +166,7 @@ pub fn view_themed<S: 'static>(
         to.clone(),
         to.clone(),
     );
+    let drag_space = space.clone();
     let host = el()
         .key("canvas-host")
         .label("Canvas")
@@ -163,13 +178,18 @@ pub fn view_themed<S: 'static>(
         // springs to a new zoom, would be drawn where the app layer says nothing is.
         .instant_changes()
         .on_layout(move |s: &mut S, [_, _, w, h]| size_to(s, vec![viewport(w, h)]))
+        .pointer_buttons([rune::PointerButton::Middle])
         .on_drag(move |s: &mut S, d: &mut rune::Drag, tx: &mut Tx| {
-            drag_to(s, vec![pointer::drag(d, held(tx), now_ms(tx))])
+            let middle = tx.button() == rune::PointerButton::Middle;
+            drag_to(
+                s,
+                vec![pointer::drag(d, held(tx), now_ms(tx), &drag_space, middle)],
+            )
         })
         .on_pointer_move_local(move |s: &mut S, e, tx: &mut Tx| {
             // A move with a button down is a phase of the drag, which `on_drag` sends.
             if !e.pressing {
-                move_to(s, vec![pointer::hover(e.x, e.y, held(tx))]);
+                move_to(s, vec![pointer::hover(e.x, e.y, held(tx), &space)]);
             }
         })
         .on_hover_change(move |s: &mut S, over, _: &mut Tx| {

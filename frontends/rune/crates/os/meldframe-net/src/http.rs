@@ -3,9 +3,7 @@
 //! app layer reads a refusal, so the shell hands over the status and the text as they came.
 
 use crate::config::Config;
-use meldframe_net_core::{
-    Answer, Fetched, Method, NoAnswer, UNAVAILABLE, of_asset_answer, of_asset_oversize,
-};
+use meldframe_net_core::{Answer, Fetched, Method, NoAnswer, UNAVAILABLE, of_asset_answer};
 use meldframe_protocol::MAX_ASSET_BYTES;
 use std::time::Duration;
 
@@ -90,8 +88,8 @@ impl Http {
             .limit(MAX_ASSET_BYTES as u64 + 1)
             .read_to_vec()
         {
-            Ok(body) => of_asset_answer(status, body),
-            Err(ureq::Error::BodyExceedsLimit(_)) => of_asset_oversize(status),
+            Ok(body) => of_asset_answer(status, Some(body)),
+            Err(ureq::Error::BodyExceedsLimit(_)) => of_asset_answer(status, None),
             Err(_) => Fetched::Failed(UNAVAILABLE),
         }
     }

@@ -155,10 +155,10 @@ export async function startStack({ dir, here, actor = 'user:dev', workspace = 'w
  * draws none handles no change from its socket.
  */
 export function opener({ chromium, pageUrl, root, browsers, actor = 'user:dev' }) {
-    return async function open(name, { failFirstLoad = false, failWebSocket = false, actor: as = actor, loadStatus, outage = false, query = '' } = {}) {
+    return async function open(name, { failFirstLoad = false, failWebSocket = false, actor: as = actor, loadStatus, outage = false, query = '', timezoneId } = {}) {
         const browser = await chromium.launch();
         browsers.push(browser);
-        const page = await browser.newPage({ viewport: VIEWPORT });
+        const page = await browser.newPage({ viewport: VIEWPORT, timezoneId });
         page.problems = [];
         page.calls = [];
         page.keys = [];
@@ -207,8 +207,13 @@ export function opener({ chromium, pageUrl, root, browsers, actor = 'user:dev' }
         }
         page.on('console', (m) => m.type() === 'error' && page.problems.push(`console error: ${m.text()} (${m.location().url})`));
         page.on('pageerror', (e) => page.problems.push(`page error: ${e.message}`));
-        page.on('requestfailed', (r) => page.problems.push(`request failed: ${r.url()}`));
+        const session404 = new WeakSet();
+        page.on('requestfailed', (r) => {
+            // Chromium can report a failed body read after it already received the expected 404.
+            if (!session404.has(r)) page.problems.push(`request failed: ${r.url()}`);
+        });
         page.on('response', (r) => {
+            if (r.url() === `${pageUrl}/v1/session` && r.status() === 404) session404.add(r.request());
             if (r.url().includes('/v1/')) page.calls.push(`${r.request().method()} ${new URL(r.url()).pathname} ${r.status()}`);
         });
         // The first request for the file, and the first frame, so that the gap between them does not depend on how long a cold page took.

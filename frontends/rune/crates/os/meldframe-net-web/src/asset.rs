@@ -6,7 +6,7 @@
 //! does, and the link decides nothing about it.
 
 use crate::config::WebConfig;
-use meldframe_net_core::{Fetched, UNAVAILABLE, asset_path, of_asset_answer, of_asset_oversize};
+use meldframe_net_core::{Fetched, UNAVAILABLE, asset_path, of_asset_answer};
 use meldframe_protocol::MAX_ASSET_BYTES;
 use wasm_bindgen::JsCast;
 use wasm_bindgen_futures::JsFuture;
@@ -51,7 +51,7 @@ pub async fn fetch(config: &WebConfig, id: &str) -> Fetched {
     }
     let status = response.status();
     if status != 200 {
-        return of_asset_answer(status, Vec::new());
+        return of_asset_answer(status, None);
     }
     let declared = response
         .headers()
@@ -63,11 +63,11 @@ pub async fn fetch(config: &WebConfig, id: &str) -> Fetched {
         if let Some(body) = response.body() {
             let _ = body.cancel();
         }
-        return of_asset_oversize(status);
+        return of_asset_answer(status, None);
     }
     match read_bounded(&response).await {
-        Read::Bytes(bytes) => of_asset_answer(status, bytes),
-        Read::Over => of_asset_oversize(status),
+        Read::Bytes(bytes) => of_asset_answer(status, Some(bytes)),
+        Read::Over => of_asset_answer(status, None),
         Read::Failed => Fetched::Failed(UNAVAILABLE),
     }
 }

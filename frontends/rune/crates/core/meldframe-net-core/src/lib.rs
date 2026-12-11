@@ -1,9 +1,9 @@
 //! The part of a shell's network half that needs no platform (E8.4.2). The native client (`meldframe-net`, threads and blocking
-//! sockets) and the browser's (`meldframe-net-web`, `fetch` and `WebSocket`) carry out the effects of the app layer with the same
-//! routes, so what does not depend on the machinery is here, once: the paths and bodies of the routes ([`paths`]), the request behind
-//! each effect that is not an op ([`routes`]), the route of an image's bytes ([`asset_path`]), the reading of a snapshot ([`load`]),
-//! of a frame of the live socket ([`frames`]) and of a page of changes (the polling fallback), and the connection itself as a machine
-//! with no platform in it ([`link`]). It opens no socket, starts no thread and builds for every target.
+//! sockets) and the browser's (`meldframe-net-web`, `fetch` and `WebSocket`) carry out the effects of the app layer on different
+//! machinery but with the same routes, so what does not depend on the machinery is here, once: the paths and bodies of the routes
+//! ([`paths`]), the request behind each effect that is not an op ([`routes`]), the route of an image's bytes ([`asset_path`]), the
+//! reading of a snapshot ([`load`]), of a frame of the live socket ([`frames`]) and of a page of changes (the polling fallback), and
+//! the connection itself as a machine with no platform in it ([`link`]). It opens no socket, starts no thread, builds everywhere.
 
 mod access;
 mod asset;
@@ -17,10 +17,7 @@ mod routes;
 mod steps;
 
 pub use access::{LOGIN_PATH, access_call, login_path};
-pub use asset::{
-    EMPTY, Fetched, NOT_FOUND, TOO_LARGE, UNAVAILABLE, asset_path, of_asset_answer,
-    of_asset_oversize,
-};
+pub use asset::{EMPTY, Fetched, TOO_LARGE, UNAVAILABLE, asset_path, of_asset_answer};
 pub use changes::{of_changes, page_actions};
 pub use frames::{Heard, hear};
 pub use load::{LoadOutcome, Loaded, Problem, of_answer, of_load};

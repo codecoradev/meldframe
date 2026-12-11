@@ -57,7 +57,7 @@
     "text": null
   },
   {
-    "fill": "#1f2540ff",
+    "fill": "#2e2e34ff",
     "focusable": true,
     "key": "right-toggle",
     "label": "Right panel",
@@ -67,9 +67,9 @@
     "radius": 8.0,
     "rect": [
       1076.0,
-      23.5,
-      89.16,
-      28.0
+      21.5,
+      32.0,
+      32.0
     ],
     "role": "button",
     "scale": 1.0,
@@ -78,21 +78,21 @@
   {
     "fill": "#00000000",
     "focusable": false,
-    "key": "label",
+    "key": "icon",
     "label": null,
     "opacity": 1.0,
     "parent": 70,
-    "path": "kit-root/editor/right-card/right-header/#0/right-toggle/label",
+    "path": "kit-root/editor/right-card/right-header/#0/right-toggle/icon",
     "radius": 0.0,
     "rect": [
-      1088.0,
-      29.0,
-      65.16,
-      17.0
+      1084.0,
+      29.5,
+      16.0,
+      16.0
     ],
-    "role": "text",
+    "role": "icon",
     "scale": 1.0,
-    "text": "Right panel"
+    "text": null
   },
   {
     "fill": "#00000000",
@@ -104,7 +104,7 @@
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs",
     "radius": 0.0,
     "rect": [
-      1173.16,
+      1116.0,
       23.5,
       165.17,
       28.0
@@ -123,7 +123,7 @@
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design",
     "radius": 8.0,
     "rect": [
-      1173.16,
+      1116.0,
       23.5,
       63.86,
       28.0
@@ -142,7 +142,7 @@
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design/label",
     "radius": 0.0,
     "rect": [
-      1185.16,
+      1128.0,
       29.0,
       39.86,
       17.0
@@ -161,7 +161,7 @@
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity",
     "radius": 8.0,
     "rect": [
-      1241.02,
+      1183.86,
       23.5,
       97.31,
       28.0
@@ -180,7 +180,7 @@
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/label",
     "radius": 0.0,
     "rect": [
-      1253.02,
+      1195.86,
       29.0,
       44.66,
       17.0
@@ -199,7 +199,7 @@
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge",
     "radius": 999.0,
     "rect": [
-      1305.67,
+      1248.52,
       29.5,
       20.66,
       16.0
@@ -218,7 +218,7 @@
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge/#0",
     "radius": 0.0,
     "rect": [
-      1313.67,
+      1256.52,
       29.5,
       4.66,
       16.0

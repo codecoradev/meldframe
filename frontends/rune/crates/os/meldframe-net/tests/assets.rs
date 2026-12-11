@@ -199,30 +199,30 @@ fn the_real_server_gives_back_the_bytes_it_was_given_and_says_missing_for_an_unk
 #[test]
 fn only_an_asset_id_makes_a_request_and_only_a_200_within_the_limit_gives_bytes() {
     use meldframe_net_core::{
-        EMPTY, TOO_LARGE, UNAVAILABLE, asset_path, of_asset_answer, of_asset_oversize,
+        EMPTY, TOO_LARGE, UNAVAILABLE, asset_path, of_asset_answer as answer,
     };
     let id = "ab".repeat(32);
     assert_eq!(asset_path(&id), Some(format!("/v1/assets/{id}")));
     for bad in ["", "abc", "../v1/files", &"AB".repeat(32), &"ab".repeat(33)] {
         assert_eq!(asset_path(bad), None, "{bad}");
     }
-    assert_eq!(of_asset_answer(200, vec![1, 2]), Fetched::Bytes(vec![1, 2]));
-    assert_eq!(of_asset_answer(200, Vec::new()), Fetched::Failed(EMPTY));
+    assert_eq!(answer(200, Some(vec![1, 2])), Fetched::Bytes(vec![1, 2]));
+    assert_eq!(answer(200, Some(Vec::new())), Fetched::Failed(EMPTY));
     let edge = vec![0u8; MAX_ASSET_BYTES];
-    assert_eq!(of_asset_answer(200, edge.clone()), Fetched::Bytes(edge));
+    assert_eq!(answer(200, Some(edge.clone())), Fetched::Bytes(edge));
     let over = vec![0u8; MAX_ASSET_BYTES + 1];
-    assert_eq!(of_asset_answer(200, over), Fetched::Failed(TOO_LARGE));
-    assert_eq!(of_asset_answer(404, vec![1]), Fetched::Missing);
+    assert_eq!(answer(200, Some(over)), Fetched::Failed(TOO_LARGE));
+    assert_eq!(answer(404, Some(vec![1])), Fetched::Missing);
     for status in [204, 301, 400, 401, 403, 429, 500, 503] {
-        let answer = of_asset_answer(status, vec![1]);
-        assert_eq!(answer, Fetched::Failed(UNAVAILABLE), "{status}");
+        let got = answer(status, Some(vec![1]));
+        assert_eq!(got, Fetched::Failed(UNAVAILABLE), "{status}");
     }
-    // A body known to be too long is told by its status alone, with no bytes to hold.
-    assert_eq!(of_asset_oversize(200), Fetched::Failed(TOO_LARGE));
-    assert_eq!(of_asset_oversize(404), Fetched::Missing);
+    // A body that a client stopped reading at the limit has no bytes: the status alone tells it.
+    assert_eq!(answer(200, None), Fetched::Failed(TOO_LARGE));
+    assert_eq!(answer(404, None), Fetched::Missing);
     for status in [204, 301, 400, 500] {
         assert_eq!(
-            of_asset_oversize(status),
+            answer(status, None),
             Fetched::Failed(UNAVAILABLE),
             "{status}"
         );

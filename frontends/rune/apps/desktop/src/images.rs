@@ -2,8 +2,11 @@
 
 use crate::State;
 use canvas_ui_rune::Assets;
-use meldframe_net_core::{Fetched, NOT_FOUND};
+use meldframe_net_core::Fetched;
 use rune::Tx;
+
+/// The code of an asset the server does not have: the web cache's (`packages/web-assets`).
+const NOT_FOUND: &str = "asset_not_found";
 
 impl State {
     /// The host half of the images, for a test that answers its asks itself.

@@ -145,6 +145,11 @@ fn open_live_with(file: String, actor: String, bar: bool) -> Result<(), JsError>
     crate::intake::install(config.clone());
     let mut state = State::connect_web(config);
     state.set_export_io(crate::export_io::web());
+    // The Activity panel's times are written in the zone the host names (`State::set_utc_offset_min`; the app
+    // layer reads no system zone itself). The browser knows the person's zone: `getTimezoneOffset` answers
+    // minutes west of UTC, the app layer wants minutes east, so the sign flips.
+    let offset_min = -js_sys::Date::new_0().get_timezone_offset() as i32;
+    state.set_utc_offset_min(offset_min);
     START.with(|s| *s.borrow_mut() = Some(state));
     App::new(entry_spec(bar, init))
         .on_frame_drawn(publish)

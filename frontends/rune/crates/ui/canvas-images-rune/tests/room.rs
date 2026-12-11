@@ -4,8 +4,8 @@
 //! is a number the test moves, so no test sleeps for a retry.
 
 use canvas_images_rune::{
-    AssetState, Assets, ImageHost, MAX_ALIVE, MAX_DECODING_SOURCE_PIXELS, RETRY_DELAYS_MS,
-    TOO_MANY, UNAVAILABLE, UNDECODABLE,
+    AssetState, Assets, ImageHost, MAX_ALIVE, MAX_DECODING_SOURCE_PIXELS, MAX_IN_FLIGHT,
+    RETRY_DELAYS_MS, TOO_MANY, UNAVAILABLE, UNDECODABLE,
 };
 use image::{DynamicImage, ImageFormat, RgbaImage};
 use meldframe_app::{Action, App, CameraOp};
@@ -207,4 +207,94 @@ fn a_decoder_at_work_on_an_image_the_scene_dropped_keeps_its_place_until_its_job
     wait(&host);
     assert_eq!(host.decoders(), 0, "free when the job ends");
     assert_eq!(host.alive(), 0);
+}
+
+#[test]
+fn a_file_that_is_not_one_of_the_four_formats_or_claims_too_much_is_refused_before_a_decoder_sees_it()
+ {
+    let jpeg_no_frame = {
+        // SOI, then a comment segment, then the start of the scan: no frame header.
+        let mut b = vec![
+            0xFF, 0xD8, 0xFF, 0xFE, 0x00, 0x04, b'h', b'i', 0xFF, 0xDA, 0x00, 0x02,
+        ];
+        b.extend([0; 8]);
+        b
+    };
+    let gif_huge = {
+        let mut b = b"GIF89a".to_vec();
+        b.extend(65535u16.to_le_bytes());
+        b.extend(65535u16.to_le_bytes());
+        b.extend([0; 8]);
+        b
+    };
+    let webp_cut = b"RIFF\x04\0\0\0WEBPVP8 ".to_vec();
+    let cases: Vec<(&str, Vec<u8>, &str)> = vec![
+        ("empty", Vec::new(), "unsupported"),
+        (
+            "html",
+            b"<!doctype html><script>alert(1)</script>".to_vec(),
+            "unsupported",
+        ),
+        (
+            "svg",
+            b"<svg xmlns='http://www.w3.org/2000/svg' width='9999' height='9999'/>".to_vec(),
+            "unsupported",
+        ),
+        (
+            "bmp",
+            b"BM\x36\0\0\0\0\0\0\0\x36\0\0\0".to_vec(),
+            "unsupported",
+        ),
+        ("png magic only", b"\x89PNG\r\n\x1a\n".to_vec(), "corrupt"),
+        (
+            "png with no header chunk",
+            {
+                let mut b = b"\x89PNG\r\n\x1a\n".to_vec();
+                b.extend([0, 0, 0, 13]);
+                b.extend(b"IDAT");
+                b.extend([0; 16]);
+                b
+            },
+            "corrupt",
+        ),
+        ("png of no width", png_header(0, 10), "corrupt"),
+        ("png of no height", png_header(10, 0), "corrupt"),
+        (
+            "png 20000 by 20000",
+            png_header(20_000, 20_000),
+            "image_too_big",
+        ),
+        ("png 8193 by 1", png_header(8193, 1), "image_too_big"),
+        ("png 8000 by 4000", png_header(8000, 4000), "image_too_big"),
+        (
+            "png 4 billion by 4 billion",
+            png_header(u32::MAX, u32::MAX),
+            "image_too_big",
+        ),
+        ("jpeg with no frame header", jpeg_no_frame, "corrupt"),
+        ("gif 65535 by 65535", gif_huge, "image_too_big"),
+        ("webp cut short", webp_cut, "corrupt"),
+        (
+            "a riff that is not webp",
+            b"RIFF\x04\0\0\0WAVEfmt ".to_vec(),
+            "unsupported",
+        ),
+    ];
+    let (app, host) = (app(cases.len()), ImageHost::new());
+    let mut asked: std::collections::VecDeque<String> = host.pump_at(&app, 0).into();
+    assert_eq!(asked.len(), MAX_IN_FLIGHT);
+    for (i, (name, bytes, code)) in cases.into_iter().enumerate() {
+        // The host asks a few at a time: the one this case is for is asked for after the earlier ones were answered.
+        if asked.is_empty() {
+            asked.extend(host.pump_at(&app, 0));
+        }
+        assert_eq!(asked.pop_front(), Some(id(i)), "{name}");
+        host.bytes(&id(i), bytes);
+        assert!(
+            matches!(&state(&host, i), AssetState::Failed(c) if c == code),
+            "{name}: {:?}",
+            state(&host, i)
+        );
+    }
+    assert_eq!(host.alive(), 0, "no refused file was handed to a decoder");
 }

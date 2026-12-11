@@ -48,6 +48,7 @@ pub fn sign_in_as(rt: &mut Rt, actor: &str) {
     answer(
         rt,
         AccessAnswer::Session {
+            now_ms: 0,
             status: 200,
             body: json!({"workspace": WORKSPACE, "actor": actor, "tiers": ["read", "change", "delete"]})
                 .to_string(),
@@ -64,6 +65,7 @@ pub fn session_down(rt: &mut Rt) {
     answer(
         rt,
         AccessAnswer::Session {
+            now_ms: 0,
             status: 503,
             body: json!({"error": {"code": "unavailable", "message": "x", "retryable": true}})
                 .to_string(),
@@ -76,6 +78,7 @@ pub fn signed_out(rt: &mut Rt) {
     answer(
         rt,
         AccessAnswer::Session {
+            now_ms: 0,
             status: 401,
             body: json!({"error": {"code": "unauthenticated", "message": "x", "retryable": false}})
                 .to_string(),

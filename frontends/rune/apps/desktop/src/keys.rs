@@ -101,7 +101,16 @@ fn focus(state: &State, tx: &Tx) -> KeyFocus {
 ///
 /// The key that opens the palette is not sent while a menu is open, and is consumed all the same, as the web page does (it calls
 /// `preventDefault` and dispatches nothing): the menu keeps the key.
+///
+/// Space is the shell's: the pointer machine of the app layer pans while `PointerInput::space` is held, and it reads the flag off
+/// each pointer event, so the shell tracks the key here (a press sets the flag the pointer actions stamp through
+/// [`State::set_space`], and the key is consumed without reaching the app layer — the app layer's table has no row for a bare
+/// Space, and a held Space would repeat into it), and [`on_key_up`] clears the flag.
 pub fn on_key(state: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
+    if is_space(event) {
+        state.set_space(true);
+        return true;
+    }
     let focus = focus(state, tx);
     let Some(input) = input(
         event,
@@ -116,6 +125,23 @@ pub fn on_key(state: &mut State, event: &KeyEvent, tx: &mut Tx) -> bool {
         return true;
     }
     state.apply_key(input)
+}
+
+/// The window's key releases: the shell's Space goes, and the app layer answers nothing (it reads the releases it needs off the
+/// pointer events' `space` flag). True only when the key was the shell's. The `Tx` is unused today; the handler keeps it because
+/// a root's `on_key_up` takes one.
+pub fn on_key_up(state: &mut State, event: &KeyEvent, _tx: &mut Tx) -> bool {
+    if is_space(event) {
+        state.set_space(false);
+        return true;
+    }
+    false
+}
+
+/// Whether this event is Space, whatever the platform names it (`Key::Text(" ")`, and a browser's `code: "Space"` has the same
+/// logical key). A composition never produces a bare space, so the field is not in the way.
+fn is_space(event: &KeyEvent) -> bool {
+    event.key == Key::Text(" ".into())
 }
 
 /// Whether the app layer reads this key as the one that opens or closes the palette (its own table says which key that is).

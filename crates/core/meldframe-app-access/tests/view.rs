@@ -27,6 +27,7 @@ fn signed_in_as(s: &mut AccessState, actor: &str) {
         AccessAnswer::Session {
             status: 200,
             body: json!({"workspace": WORKSPACE, "actor": actor, "tiers": ["read"]}).to_string(),
+            now_ms: 0,
         },
     );
 }
@@ -67,6 +68,7 @@ fn only_an_actor_that_starts_with_person_is_a_person() {
         AccessAnswer::Session {
             status: 401,
             body: String::new(),
+            now_ms: 0,
         },
     );
     assert!(matches!(s.session, SessionState::SignedOut {}));

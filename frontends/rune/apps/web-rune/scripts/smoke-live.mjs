@@ -110,15 +110,14 @@ async function run(root) {
         .catch(() => {});
     const after = await elementOf(page, 'selection');
     check(after && before && after.rect[0] === before.rect[0] + 10 && after.rect[1] === before.rect[1], 'the edit shifts the box 10 to the right on this page', `${JSON.stringify(before?.rect)} to ${JSON.stringify(after?.rect)}`);
+    // The canvas moves optimistically. Wait for the server's answer before reading its log.
+    const posted = () => page.calls.some((call) => call === `POST /v1/files/${file}/tools/apply_commands 200`);
+    for (const end = Date.now() + 2_000; !posted() && Date.now() < end; ) await page.waitForTimeout(50);
+    check(posted(), 'the op went out as one POST the proxy forwarded', page.calls.join(', '));
     const log = await current();
     const moved = log.nodes.find((n) => n.id === 'box1');
     check(log.seq > seq && moved?.x === 20 && moved?.y === 10, 'the op is in the log of the server: the node is at x 20', `seq ${seq} to ${log.seq}, x ${moved?.x}`);
     check(moved?.lastActor === ACTOR, `the server attributes the edit to ${ACTOR}`, String(moved?.lastActor));
-    // The answer reaches the page a few milliseconds after the server has applied the op, and the page's own record of it a little
-    // later (the first run of four read it too early): give it two seconds.
-    const posted = () => page.calls.some((c2) => /^POST \/v1\/files\/[^/]+\/tools\/apply_commands 200$/.test(c2));
-    for (const end = Date.now() + 2_000; !posted() && Date.now() < end; ) await page.waitForTimeout(50);
-    check(posted(), 'the op went out as one POST the proxy forwarded', page.calls.join(', '));
     check(page.keys.length === 1 && log.seq === seq + 1, 'and it was one op: one POST, one number in the log', `${page.keys.length} POST(s), seq ${seq} to ${log.seq}`);
 
     // x 115 is inside the box only after the move (10 to 110 before, 20 to 120 after): the live socket brought the change.
