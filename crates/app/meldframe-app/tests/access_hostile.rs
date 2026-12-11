@@ -53,6 +53,7 @@ fn a_session_answer_holds_no_name_and_a_hostile_id_or_actor_is_refused_for_each_
             AccessAnswer::Session {
                 status: 200,
                 body: body.to_string(),
+                now_ms: 0,
             },
         );
         assert_eq!(

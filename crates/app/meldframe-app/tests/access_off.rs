@@ -60,8 +60,9 @@ fn a_raw_answer_of_an_access_route_is_dropped_too() {
                 status: 200,
                 body: r#"{"workspace":"ws_aaaaaaaaaaaaaaaaaaaa","actor":"person:per_aaaaaaaaaaaaaaaaaaaa","tiers":[]}"#
                     .into(),
-            },
-        },
+            now_ms: 0,
+        }
+        }
     });
     assert!(fx.is_empty(), "{fx:?}");
     assert_eq!(serde_json::to_value(&l.app.state().access).unwrap(), before);

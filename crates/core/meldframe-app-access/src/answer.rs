@@ -22,7 +22,11 @@ fn stale(status: u16) -> bool {
 /// Take an answer.
 pub(crate) fn take(s: &mut AccessState, answer: AccessAnswer, out: &mut Out) {
     match answer {
-        AccessAnswer::Session { status, body } => session_answer(s, status, &body, out),
+        AccessAnswer::Session {
+            status,
+            body,
+            now_ms,
+        } => session_answer(s, status, &body, now_ms, out),
         AccessAnswer::SignOut { status, .. } if done(status) || status == 401 => signed_out(s),
         AccessAnswer::SignOut { body, .. } => out.refuse(&error_code(&body)),
         _ if !signed_in(s) => {}
@@ -44,7 +48,7 @@ pub(crate) fn take(s: &mut AccessState, answer: AccessAnswer, out: &mut Out) {
     }
 }
 
-fn session_answer(s: &mut AccessState, status: u16, body: &str, out: &mut Out) {
+fn session_answer(s: &mut AccessState, status: u16, body: &str, now_ms: u64, out: &mut Out) {
     if status == 401 {
         return signed_out(s);
     }
@@ -60,7 +64,10 @@ fn session_answer(s: &mut AccessState, status: u16, body: &str, out: &mut Out) {
                 s.approvals.loaded = false;
             }
             s.session = now;
+            // The lists a badge shows follow the sign-in: one read now, then the clock arms the background period (`clock::tick`
+            // keeps the person read on it, open screen or not).
             fetch_open(s, out);
+            s.clock.poll_at_ms = Some(now_ms + crate::clock::BACKGROUND_POLL_MS);
         }
         // A failed look at the session does not sign out a person who is signed in: a `401` does that.
         None if signed_in(s) => {}

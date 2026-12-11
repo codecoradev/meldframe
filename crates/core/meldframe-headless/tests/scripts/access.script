@@ -12,10 +12,14 @@ expect refused not_signed_in
 # The shell asks who is signed in and is told.
 action {"type":"access","op":{"type":"checkSession"}}
 expect effect access request {"type":"fetchSession"}
-action {"type":"wire","wire":{"kind":"access","answer":{"route":"session","status":200,"body":"{\"workspace\":\"ws_aaaaaaaaaaaaaaaaaaaa\",\"actor\":\"person:per_aaaaaaaaaaaaaaaaaaaa\",\"tiers\":[\"read\",\"change\",\"delete\"]}"}}}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"session","status":200,"nowMs":0,"body":"{\"workspace\":\"ws_aaaaaaaaaaaaaaaaaaaa\",\"actor\":\"person:per_aaaaaaaaaaaaaaaaaaaa\",\"tiers\":[\"read\",\"change\",\"delete\"]}"}}}
 expect state /access/session/state "signedIn"
 expect state /access/session/name "per_aaaaaaaaaaaaaaaaaaaa"
 expect state /access/session/actor "person:per_aaaaaaaaaaaaaaaaaaaa"
+# The sign-in read arms the background period: grants and approvals are asked once (the fetch is out, so the next ask waits for
+# its answer).
+expect effect access request {"type":"fetchGrants"}
+expect effect access request {"type":"fetchApprovals"}
 
 # The Connected agents screen: one grant waits, and what it asked for is the cap it holds; the person starts at Read only.
 action {"type":"access","op":{"type":"show","screen":"agents"}}
