@@ -63,6 +63,24 @@ icon!(
         path!("M6.3 6.2a1.8 1.8 0 1 1 3 1.2C8.5 8 8 8.3 8 9.2M8 11.4v.1")
     )
 );
+icon!(
+    PANEL_LEFT,
+    "panel-left",
+    concat!(
+        r#"<rect x="3" y="3" width="10" height="10" rx="1.5" "#,
+        r#"stroke="currentColor" stroke-width="1.5" fill="none"/>"#,
+        path!("M6 3v10")
+    )
+);
+icon!(
+    PANEL_RIGHT,
+    "panel-right",
+    concat!(
+        r#"<rect x="3" y="3" width="10" height="10" rx="1.5" "#,
+        r#"stroke="currentColor" stroke-width="1.5" fill="none"/>"#,
+        path!("M10 3v10")
+    )
+);
 // A disc with its right half filled: the web icon set has no theme glyph, so this one is drawn here, in its grid and stroke.
 icon!(
     THEME,
@@ -74,6 +92,18 @@ icon!(
 );
 
 /// Every glyph of this set, for a test that walks them.
-pub static ALL: [&Icon; 11] = [
-    &SELECT, &FRAME, &RECTANGLE, &ELLIPSE, &TEXT, &PLUS, &MENU, &UNDO, &REDO, &HELP, &THEME,
+pub static ALL: [&Icon; 13] = [
+    &SELECT,
+    &FRAME,
+    &RECTANGLE,
+    &ELLIPSE,
+    &TEXT,
+    &PLUS,
+    &MENU,
+    &UNDO,
+    &REDO,
+    &HELP,
+    &THEME,
+    &PANEL_LEFT,
+    &PANEL_RIGHT,
 ];

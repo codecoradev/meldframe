@@ -145,7 +145,15 @@ pub(crate) fn plan_line(theme: Theme, key: &'static str, words: String, too_larg
         .key(key)
         .role("status")
         .w_full()
-        .child(text(words).key("text").font(font).color(colour(theme, ink)))
+        // The plan can name a file and a size: a long unbroken one would push past the card's edge (the web copy's
+        // `break-all`), so the text breaks anywhere and stays in its box.
+        .child(
+            text(words)
+                .key("text")
+                .font(font)
+                .color(colour(theme, ink))
+                .wrap_anywhere(),
+        )
 }
 
 /// The caption size at the regular weight, for a note (the kit's `caption` is the bold one of a count).
