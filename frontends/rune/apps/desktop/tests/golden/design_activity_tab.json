@@ -24,7 +24,7 @@
     "key": "right-header",
     "label": null,
     "opacity": 1.0,
-    "parent": 64,
+    "parent": 67,
     "path": "kit-root/editor/right-card/right-header",
     "radius": 0.0,
     "rect": [
@@ -43,7 +43,7 @@
     "key": null,
     "label": null,
     "opacity": 1.0,
-    "parent": 65,
+    "parent": 68,
     "path": "kit-root/editor/right-card/right-header/#0",
     "radius": 0.0,
     "rect": [
@@ -62,7 +62,7 @@
     "key": "right-toggle",
     "label": "Right panel",
     "opacity": 1.0,
-    "parent": 66,
+    "parent": 69,
     "path": "kit-root/editor/right-card/right-header/#0/right-toggle",
     "radius": 8.0,
     "rect": [
@@ -81,7 +81,7 @@
     "key": "icon",
     "label": null,
     "opacity": 1.0,
-    "parent": 67,
+    "parent": 70,
     "path": "kit-root/editor/right-card/right-header/#0/right-toggle/icon",
     "radius": 0.0,
     "rect": [
@@ -100,7 +100,7 @@
     "key": "right-tabs",
     "label": "Panel sections",
     "opacity": 1.0,
-    "parent": 66,
+    "parent": 69,
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs",
     "radius": 0.0,
     "rect": [
@@ -119,7 +119,7 @@
     "key": "tab-design",
     "label": "Design",
     "opacity": 1.0,
-    "parent": 69,
+    "parent": 72,
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design",
     "radius": 8.0,
     "rect": [
@@ -138,7 +138,7 @@
     "key": "label",
     "label": null,
     "opacity": 1.0,
-    "parent": 70,
+    "parent": 73,
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-design/label",
     "radius": 0.0,
     "rect": [
@@ -157,7 +157,7 @@
     "key": "tab-activity",
     "label": "Activity 1 batch to review",
     "opacity": 1.0,
-    "parent": 69,
+    "parent": 72,
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity",
     "radius": 8.0,
     "rect": [
@@ -176,7 +176,7 @@
     "key": "label",
     "label": null,
     "opacity": 1.0,
-    "parent": 72,
+    "parent": 75,
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/label",
     "radius": 0.0,
     "rect": [
@@ -195,7 +195,7 @@
     "key": "badge",
     "label": null,
     "opacity": 1.0,
-    "parent": 72,
+    "parent": 75,
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge",
     "radius": 999.0,
     "rect": [
@@ -214,7 +214,7 @@
     "key": null,
     "label": null,
     "opacity": 1.0,
-    "parent": 74,
+    "parent": 77,
     "path": "kit-root/editor/right-card/right-header/#0/right-tabs/tab-activity/badge/#0",
     "radius": 0.0,
     "rect": [
@@ -233,7 +233,7 @@
     "key": "right-header-line",
     "label": null,
     "opacity": 1.0,
-    "parent": 65,
+    "parent": 68,
     "path": "kit-root/editor/right-card/right-header/right-header-line",
     "radius": 0.0,
     "rect": [
@@ -252,7 +252,7 @@
     "key": "activity-body",
     "label": null,
     "opacity": 1.0,
-    "parent": 64,
+    "parent": 67,
     "path": "kit-root/editor/right-card/activity-body",
     "radius": 0.0,
     "rect": [
@@ -271,7 +271,7 @@
     "key": "activity",
     "label": null,
     "opacity": 1.0,
-    "parent": 77,
+    "parent": 80,
     "path": "kit-root/editor/right-card/activity-body/activity",
     "radius": 0.0,
     "rect": [
@@ -290,7 +290,7 @@
     "key": "activity-message",
     "label": null,
     "opacity": 1.0,
-    "parent": 78,
+    "parent": 81,
     "path": "kit-root/editor/right-card/activity-body/activity/activity-message",
     "radius": 0.0,
     "rect": [
@@ -309,7 +309,7 @@
     "key": "recent-title",
     "label": null,
     "opacity": 1.0,
-    "parent": 78,
+    "parent": 81,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-title",
     "radius": 0.0,
     "rect": [
@@ -328,7 +328,7 @@
     "key": "recent-work",
     "label": null,
     "opacity": 1.0,
-    "parent": 78,
+    "parent": 81,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work",
     "radius": 0.0,
     "rect": [
@@ -347,7 +347,7 @@
     "key": "review-count",
     "label": null,
     "opacity": 1.0,
-    "parent": 81,
+    "parent": 84,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/review-count",
     "radius": 0.0,
     "rect": [
@@ -366,7 +366,7 @@
     "key": "lane@agent:claude",
     "label": "claude lane",
     "opacity": 1.0,
-    "parent": 81,
+    "parent": 84,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude",
     "radius": 0.0,
     "rect": [
@@ -385,7 +385,7 @@
     "key": "lane-head@agent:claude",
     "label": "Fold claude, Agent, working, 1 change, 1 batch",
     "opacity": 1.0,
-    "parent": 83,
+    "parent": 86,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude",
     "radius": 8.0,
     "rect": [
@@ -404,7 +404,7 @@
     "key": null,
     "label": null,
     "opacity": 1.0,
-    "parent": 84,
+    "parent": 87,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0",
     "radius": 0.0,
     "rect": [
@@ -423,7 +423,7 @@
     "key": null,
     "label": null,
     "opacity": 1.0,
-    "parent": 85,
+    "parent": 88,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0",
     "radius": 0.0,
     "rect": [
@@ -442,7 +442,7 @@
     "key": null,
     "label": null,
     "opacity": 1.0,
-    "parent": 86,
+    "parent": 89,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0/#0",
     "radius": 0.0,
     "rect": [
@@ -461,7 +461,7 @@
     "key": "lane-dot@agent:claude",
     "label": null,
     "opacity": 1.0,
-    "parent": 86,
+    "parent": 89,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0/lane-dot@agent:claude",
     "radius": 999.0,
     "rect": [
@@ -480,7 +480,7 @@
     "key": "lane-name@agent:claude",
     "label": null,
     "opacity": 1.0,
-    "parent": 86,
+    "parent": 89,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/#0/lane-name@agent:claude",
     "radius": 0.0,
     "rect": [
@@ -499,7 +499,7 @@
     "key": "lane-summary@agent:claude",
     "label": null,
     "opacity": 1.0,
-    "parent": 85,
+    "parent": 88,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-head@agent:claude/#0/lane-summary@agent:claude",
     "radius": 0.0,
     "rect": [
@@ -518,7 +518,7 @@
     "key": "lane-body@agent:claude",
     "label": null,
     "opacity": 1.0,
-    "parent": 83,
+    "parent": 86,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude",
     "radius": 0.0,
     "rect": [
@@ -537,7 +537,7 @@
     "key": "batch@12.agent:claude.b1",
     "label": "Batch 1",
     "opacity": 1.0,
-    "parent": 91,
+    "parent": 94,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1",
     "radius": 8.0,
     "rect": [
@@ -556,7 +556,7 @@
     "key": "head@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
-    "parent": 92,
+    "parent": 95,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/head@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
@@ -575,7 +575,7 @@
     "key": "heading@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
-    "parent": 93,
+    "parent": 96,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/head@12.agent:claude.b1/heading@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
@@ -594,7 +594,7 @@
     "key": "clock@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
-    "parent": 93,
+    "parent": 96,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/head@12.agent:claude.b1/clock@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
@@ -613,7 +613,7 @@
     "key": "status@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
-    "parent": 92,
+    "parent": 95,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/status@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
@@ -632,7 +632,7 @@
     "key": "meta@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
-    "parent": 92,
+    "parent": 95,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/meta@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
@@ -651,7 +651,7 @@
     "key": "review@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
-    "parent": 97,
+    "parent": 100,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/meta@12.agent:claude.b1/review@12.agent:claude.b1",
     "radius": 999.0,
     "rect": [
@@ -670,7 +670,7 @@
     "key": null,
     "label": null,
     "opacity": 1.0,
-    "parent": 98,
+    "parent": 101,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/meta@12.agent:claude.b1/review@12.agent:claude.b1/#0",
     "radius": 0.0,
     "rect": [
@@ -689,7 +689,7 @@
     "key": "summary@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
-    "parent": 92,
+    "parent": 95,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/summary@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
@@ -708,7 +708,7 @@
     "key": "note@12.agent:claude.b1",
     "label": "Agent note from agent:claude",
     "opacity": 1.0,
-    "parent": 92,
+    "parent": 95,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/note@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
@@ -727,7 +727,7 @@
     "key": "note-from@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
-    "parent": 101,
+    "parent": 104,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/note@12.agent:claude.b1/note-from@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
@@ -746,7 +746,7 @@
     "key": "note-text@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
-    "parent": 101,
+    "parent": 104,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/note@12.agent:claude.b1/note-text@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
@@ -765,7 +765,7 @@
     "key": "actions@12.agent:claude.b1",
     "label": null,
     "opacity": 1.0,
-    "parent": 92,
+    "parent": 95,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1",
     "radius": 0.0,
     "rect": [
@@ -784,7 +784,7 @@
     "key": "show@12.agent:claude.b1",
     "label": "Show",
     "opacity": 1.0,
-    "parent": 104,
+    "parent": 107,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1/show@12.agent:claude.b1",
     "radius": 8.0,
     "rect": [
@@ -803,7 +803,7 @@
     "key": "label",
     "label": null,
     "opacity": 1.0,
-    "parent": 105,
+    "parent": 108,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1/show@12.agent:claude.b1/label",
     "radius": 0.0,
     "rect": [
@@ -822,7 +822,7 @@
     "key": "revert@12.agent:claude.b1",
     "label": "Revert",
     "opacity": 1.0,
-    "parent": 104,
+    "parent": 107,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1/revert@12.agent:claude.b1",
     "radius": 8.0,
     "rect": [
@@ -841,7 +841,7 @@
     "key": "label",
     "label": null,
     "opacity": 1.0,
-    "parent": 107,
+    "parent": 110,
     "path": "kit-root/editor/right-card/activity-body/activity/recent-work/lane@agent:claude/lane-body@agent:claude/batch@12.agent:claude.b1/actions@12.agent:claude.b1/revert@12.agent:claude.b1/label",
     "radius": 0.0,
     "rect": [
@@ -860,7 +860,7 @@
     "key": "checkpoints-title",
     "label": null,
     "opacity": 1.0,
-    "parent": 78,
+    "parent": 81,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoints-title",
     "radius": 0.0,
     "rect": [
@@ -879,7 +879,7 @@
     "key": "checkpoint-new",
     "label": null,
     "opacity": 1.0,
-    "parent": 78,
+    "parent": 81,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoint-new",
     "radius": 0.0,
     "rect": [
@@ -898,7 +898,7 @@
     "key": null,
     "label": null,
     "opacity": 1.0,
-    "parent": 110,
+    "parent": 113,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoint-new/#0",
     "radius": 0.0,
     "rect": [
@@ -917,7 +917,7 @@
     "key": "checkpoint-create",
     "label": "Create checkpoint",
     "opacity": 1.0,
-    "parent": 111,
+    "parent": 114,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoint-new/#0/checkpoint-create",
     "radius": 8.0,
     "rect": [
@@ -936,7 +936,7 @@
     "key": "label",
     "label": null,
     "opacity": 1.0,
-    "parent": 112,
+    "parent": 115,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoint-new/#0/checkpoint-create/label",
     "radius": 0.0,
     "rect": [
@@ -955,7 +955,7 @@
     "key": "checkpoints",
     "label": null,
     "opacity": 1.0,
-    "parent": 78,
+    "parent": 81,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoints",
     "radius": 0.0,
     "rect": [
@@ -974,7 +974,7 @@
     "key": "checkpoint@1",
     "label": "Before the hero",
     "opacity": 1.0,
-    "parent": 114,
+    "parent": 117,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1",
     "radius": 8.0,
     "rect": [
@@ -993,7 +993,7 @@
     "key": null,
     "label": null,
     "opacity": 1.0,
-    "parent": 115,
+    "parent": 118,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#0",
     "radius": 0.0,
     "rect": [
@@ -1012,7 +1012,7 @@
     "key": "checkpoint-name@1",
     "label": null,
     "opacity": 1.0,
-    "parent": 116,
+    "parent": 119,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#0/checkpoint-name@1",
     "radius": 0.0,
     "rect": [
@@ -1031,7 +1031,7 @@
     "key": "checkpoint-seq@1",
     "label": null,
     "opacity": 1.0,
-    "parent": 116,
+    "parent": 119,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#0/checkpoint-seq@1",
     "radius": 0.0,
     "rect": [
@@ -1050,7 +1050,7 @@
     "key": "checkpoint-by@1",
     "label": null,
     "opacity": 1.0,
-    "parent": 115,
+    "parent": 118,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/checkpoint-by@1",
     "radius": 0.0,
     "rect": [
@@ -1069,7 +1069,7 @@
     "key": null,
     "label": null,
     "opacity": 1.0,
-    "parent": 115,
+    "parent": 118,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#2",
     "radius": 0.0,
     "rect": [
@@ -1088,7 +1088,7 @@
     "key": "restore@1",
     "label": "Restore",
     "opacity": 1.0,
-    "parent": 120,
+    "parent": 123,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#2/restore@1",
     "radius": 8.0,
     "rect": [
@@ -1107,7 +1107,7 @@
     "key": "label",
     "label": null,
     "opacity": 1.0,
-    "parent": 121,
+    "parent": 124,
     "path": "kit-root/editor/right-card/activity-body/activity/checkpoints/checkpoint@1/#2/restore@1/label",
     "radius": 0.0,
     "rect": [

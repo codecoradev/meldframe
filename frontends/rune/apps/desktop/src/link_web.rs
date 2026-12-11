@@ -62,6 +62,8 @@ impl State {
     /// frame.
     pub(crate) fn start_web(&mut self, wake: Waker) {
         WAKE.with(|w| *w.borrow_mut() = Some(wake.clone()));
+        // The decoders of the images ask for a frame the same way the network half does.
+        self.images.set_waker(wake.clone());
         if let Some(config) = self.web_config.take() {
             self.restart = Some(Restart {
                 config: config.clone(),
@@ -106,6 +108,9 @@ impl State {
             for output in net.poll() {
                 match output {
                     meldframe_net_core::Output::Action(action) => actions.push(action),
+                    meldframe_net_core::Output::Asset { id, fetched } => {
+                        changed |= self.asset_arrived(&id, fetched);
+                    }
                     meldframe_net_core::Output::Problem(problem) => {
                         let notice = problem.map(Notice::Net);
                         changed |= notice != self.notice;

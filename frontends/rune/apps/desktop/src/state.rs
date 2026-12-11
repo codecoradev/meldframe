@@ -1,5 +1,6 @@
 //! The state of the window: the app layer, the network half or what it has been asked to do, the notice about reaching the server and the cached shape of the canvas.
 
+use canvas_images_rune::ImageHost;
 use canvas_ui_rune::SceneShape;
 use editor_layout_rune::MenuId;
 use feedback_ui_rune::ToastUi;
@@ -64,6 +65,9 @@ pub struct State {
     /// What the last pasted or dropped file came to, when it was refused (`Incoming::Notice`); gone when the next one is taken.
     pub(crate) intake: Option<String>,
     pub(crate) shape: SceneShape,
+    /// The host half of the images of the file: it asks for the bytes of the assets the scene names, decodes them within its limits and
+    /// settles them for the painter (`images`). It starts again with the file.
+    pub(crate) images: ImageHost,
     /// Whether the platform is a Mac: how a key is written for the person, and which modifier the primary one is (`keys`).
     pub(crate) mac: bool,
     /// The view state of the command palette (`overlay`).
@@ -128,7 +132,10 @@ impl State {
         // choice, so a window made again starts on whatever it was left at.
         let mut app = app;
         app.set_layout_on_canvas(true);
+        let images = ImageHost::new();
         State {
+            shape: SceneShape::with_assets(images.assets()),
+            images,
             app,
             outbox: Vec::new(),
             #[cfg(not(target_arch = "wasm32"))]
@@ -138,7 +145,6 @@ impl State {
             net: None,
             notice: None,
             intake: None,
-            shape: SceneShape::default(),
             mac: cfg!(target_os = "macos"),
             palette: overlay::PaletteView::default(),
             file: None,
@@ -168,6 +174,8 @@ impl State {
         // so again, and a fresh app that does not know the size cannot centre a frame or fit the view.
         let viewport = self.app.state().viewport;
         let layout = self.app.layout_on_canvas();
+        // The images of the file that was dropped go with it; the window's waker is the host's, so the new host keeps it.
+        let wake = self.images.waker();
         let kept = State {
             theme: self.theme,
             mac: self.mac,
@@ -181,6 +189,9 @@ impl State {
             ..State::of(app)
         };
         *self = kept;
+        if let Some(wake) = wake {
+            self.images.set_waker(wake);
+        }
         self.app.set_layout_on_canvas(layout);
         self.apply(Action::Camera {
             op: CameraOp::SetViewport {
