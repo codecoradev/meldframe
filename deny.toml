@@ -16,6 +16,14 @@ allow = [
     "Unicode-3.0",
     "Zlib",
     "BSD-3-Clause",
+    # Outbound TLS for the OIDC client (ADR-0022 slice 10, owner question 10, answered 10 Dec 2026): `reqwest`'s `rustls`
+    # feature brings rustls over aws-lc-rs. These are the expressions `cargo deny check licenses` reported for it, no more:
+    # ISC for `aws-lc-rs`, `aws-lc-sys`, `rustls-webpki` and `untrusted` (the permissive, MIT-like ISC licence; the other
+    # terms of those expressions are already allowed above), and CDLA-Permissive-2.0 for `webpki-root-certs` (the
+    # Mozilla root set as data, permissive). `ring` is not in the build, so it needs no `clarify` entry; one is added with
+    # the first crate that brings it.
+    "ISC",
+    "CDLA-Permissive-2.0",
 ]
 confidence-threshold = 0.93
 unused-allowed-license = "allow"

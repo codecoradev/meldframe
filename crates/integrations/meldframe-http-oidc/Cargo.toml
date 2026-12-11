@@ -27,10 +27,18 @@ axum = { version = "0.8", default-features = false, features = ["http1", "tokio"
 base64 = "0.22"
 # The operating system's randomness for the state, nonce and verifier of a login, the session cookie and the ids.
 getrandom = "0.3"
-# The HTTP client. No default features: no TLS stack (ADR-0022 slice 10 and owner question 10 decide that), no system
-# proxy, no decompression, no cookie store, no HTTP/2 and no `json` helper (the strict reader of `meldframe-oidc` reads
-# every body). Already in the lock as a dependency of the tests of `apps/server`.
-reqwest = { version = "0.13", default-features = false }
+# The HTTP client, with the TLS stack of `reqwest`'s `rustls` feature (rustls over aws-lc-rs, the certificate chain and
+# the name checked by the operating system's verifier through `rustls-platform-verifier`, which reads the system trust
+# store, so a container image needs `ca-certificates`; owner question 10 of ADR-0022, answered 10 Dec 2026: follow the
+# other Rust services of the deployment, which use `reqwest` with rustls). No other default feature: no system proxy,
+# no decompression, no cookie store, no HTTP/2 and no `json` helper (the strict reader of `meldframe-oidc` reads every
+# body). The crate calls no method that switches a certificate check off; the last test of `tests/tls.rs` scans the
+# source and this manifest for the names of such switches (an honesty aid, not a proof: the behaviour is held by the
+# tests of a wrong chain, name and date in the same file).
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+# Only to tell a certificate or handshake failure from a dead connection (`rustls::Error` in the error chain): the crypto
+# provider and the roots are the ones `reqwest`'s `rustls` feature brings.
+rustls = { version = "0.23", default-features = false, features = ["std"] }
 # The strict reader of `meldframe-oidc` relies on the default features of `serde_json` (see its Cargo.toml): no crate
 # may turn `arbitrary_precision` or `unbounded_depth` on.
 serde_json = "1"
@@ -42,7 +50,13 @@ tokio = { version = "1", features = ["sync", "time", "rt"] }
 meldframe-fake-idp = { path = "../../core/meldframe-fake-idp" }
 # The kind of a principal, to show that a cookie makes a person.
 meldframe-principal = { path = "../../core/meldframe-principal" }
+# A throwaway certificate authority and leaf certificates for the TLS tests (`tests/tls*.rs`): they sign nothing outside
+# those tests. The same crypto provider as the client's (aws-lc-rs), so the tests add no second one.
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "aws_lc_rs"] }
+rustls = { version = "0.23", default-features = false, features = ["std", "aws-lc-rs"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "io-util", "sync", "test-util"] }
+# The TLS side of the stub provider of the tests.
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws-lc-rs"] }
 # The router is called in process, with the client address a connection would have added to the request.
 tower = { version = "0.5", features = ["util"] }
 

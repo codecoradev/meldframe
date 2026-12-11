@@ -3,13 +3,14 @@
 //! prints `SKIPPED`; `MELDFRAME_REQUIRE_IDP_CONTRACT=1` makes that a failure. The same function runs against the fake
 //! every time, so it is itself tested.
 //!
-//! This build speaks plain http on loopback only, so an `https` issuer is refused with its message and is not read: a
-//! real provider is reached after slice 10 (TLS), and until then only through something on loopback in front of it.
+//! The issuer may be `https` with a DNS name (the client checks the certificate against the roots of the system) or plain
+//! http on loopback, so the same reads run against a real provider such as a Gatehouse at its https issuer (the manual
+//! acceptance of `docs/operations.md`, "Connecting to Gatehouse"); the fake is the loopback one.
 
 mod common;
 
 use common::*;
-use meldframe_http_oidc::{OidcClient, Settings, SettingsError};
+use meldframe_http_oidc::{OidcClient, Settings};
 use meldframe_oidc::Lookup;
 
 const VARIABLE: &str = "MELDFRAME_IDP_CONTRACT_URL";
@@ -73,29 +74,10 @@ async fn the_reads_the_client_needs_work_against_the_provider_named_by_the_varia
             panic!("{VARIABLE} is not set and {REQUIRE}=1");
         }
         println!(
-            "SKIPPED: set {VARIABLE} to the issuer of a provider on loopback to run this against it"
+            "SKIPPED: set {VARIABLE} to the issuer of a provider (https, or http on loopback) to run this against it"
         );
         return;
     };
-    if issuer.starts_with("https://") {
-        // The one honest answer for now: refused, with the words that say why.
-        let error = Settings::new(
-            &issuer,
-            "contract-client",
-            "contract-secret-not-a-real-one",
-            REDIRECT,
-        )
-        .unwrap_err();
-        assert_eq!(error, SettingsError::Https);
-        assert!(error.to_string().contains("TLS"));
-        println!(
-            "SKIPPED: {VARIABLE} is an https issuer, which this build refuses (no TLS stack until slice 10)"
-        );
-        if std::env::var(REQUIRE).is_ok_and(|v| v == "1") {
-            panic!("{REQUIRE}=1 and the issuer is https");
-        }
-        return;
-    }
     let time = Time::at(
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)

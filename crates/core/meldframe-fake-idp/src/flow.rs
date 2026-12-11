@@ -217,8 +217,19 @@ pub(crate) fn basic_client<'a>(s: &'a Shared, headers: &HeaderMap) -> Option<&'a
         .decode(value.strip_prefix("Basic ")?)
         .ok()?;
     let (id, secret) = std::str::from_utf8(&decoded).ok()?.split_once(':')?;
-    let client = s.client(id)?;
-    (client.secret.as_deref() == Some(secret)).then_some(client)
+    // RFC 6749 section 2.3.1: each half is form-encoded before the base64, as Gatehouse reads it.
+    let (id, secret) = (form_decode(id)?, form_decode(secret)?);
+    let client = s.client(&id)?;
+    (client.secret.as_deref() == Some(secret.as_str())).then_some(client)
+}
+
+/// One half of a Basic credential, form-decoded (`+` is a space, `%XX` a byte); `None` for text that is not valid.
+fn form_decode(half: &str) -> Option<String> {
+    let pairs: Vec<(String, String)> = serde_urlencoded::from_str(&format!("v={half}")).ok()?;
+    match pairs.as_slice() {
+        [(name, value)] if name == "v" => Some(value.clone()),
+        _ => None,
+    }
 }
 
 /// The client a token request is from: `client_secret_basic`, `client_secret_post` or none (a public client).

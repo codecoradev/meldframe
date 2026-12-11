@@ -42,6 +42,10 @@ pub enum Cause {
     ContentEncoding,
     /// The body is not one JSON object: not JSON, not UTF-8, empty, trailing text, or a member name twice.
     NotJson,
+    /// The TLS handshake failed: the provider's certificate is not one the client trusts for that name (an authority it
+    /// does not know, a name that is not in the certificate, a certificate that is over or not yet valid), or what
+    /// answered did not speak TLS. No request was sent.
+    Tls,
     /// No attempt was made: the last one was too recent (a fetch is tried at most once a minute, or once in five
     /// seconds while nothing is held) and nothing held can answer.
     Backoff,
@@ -59,6 +63,7 @@ impl Cause {
             Cause::ContentType => "provider_content_type",
             Cause::ContentEncoding => "provider_content_encoding",
             Cause::NotJson => "provider_not_json",
+            Cause::Tls => "provider_tls",
             Cause::Backoff => "provider_backoff",
         }
     }

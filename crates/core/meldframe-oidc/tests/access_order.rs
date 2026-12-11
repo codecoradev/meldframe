@@ -32,6 +32,11 @@ fn faults() -> Vec<Fault> {
             |c| _ = c.insert("nonce".into(), json!("n")),
             E::NotAnAccessToken,
         ),
+        (
+            "cnf",
+            |c| _ = c.insert("cnf".into(), json!({"jkt": "t"})),
+            E::SenderConstrained,
+        ),
         ("sub", |c| _ = c.remove("sub"), E::SubjectMissing),
         ("client", |c| _ = c.remove("client_id"), E::ClientMissing),
         (
@@ -41,8 +46,8 @@ fn faults() -> Vec<Fault> {
         ),
         (
             "jti",
-            |c| _ = c.remove("jti"),
-            E::Jti(meldframe_oidc::JtiError::Missing),
+            |c| _ = c.insert("jti".into(), json!(7)),
+            E::Jti(meldframe_oidc::JtiError::Invalid),
         ),
         (
             "tier",
@@ -99,12 +104,12 @@ fn faults_are_judged_in_the_documented_order() {
 #[test]
 fn the_scope_comes_into_the_order_only_when_required() {
     let mut p = good();
-    (faults()[5].1)(p.as_object_mut().unwrap());
+    (faults()[6].1)(p.as_object_mut().unwrap());
     assert_eq!(check_with(TierMode::Off, &p).map(|_| ()), Ok(()));
     // With a later fault beside it, the tiers off say the later one: the scope is not in the way.
-    p.as_object_mut().unwrap().remove("jti");
+    p.as_object_mut().unwrap().insert("jti".into(), json!(7));
     assert_eq!(
         check_with(TierMode::Off, &p).map(|_| ()),
-        Err(E::Jti(meldframe_oidc::JtiError::Missing))
+        Err(E::Jti(meldframe_oidc::JtiError::Invalid))
     );
 }
