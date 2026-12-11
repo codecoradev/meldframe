@@ -106,3 +106,38 @@ fn a_frame_after_the_file_was_gone_changes_nothing() {
     });
     assert!(fx.is_empty());
 }
+
+#[test]
+fn a_local_edit_after_the_file_was_deleted_sends_no_op() {
+    // The server would make the file again from the first op it gets (a name that has no ops is empty, and a write creates it), so
+    // an app that holds a deleted file must not send one. Positive control first: the same edits do send an op while the file is open.
+    let edits = || {
+        [
+            Action::Move {
+                id: "r1".into(),
+                x: 3.0,
+                y: 0.0,
+            },
+            Action::Delete {
+                ids: vec!["r1".into()],
+            },
+            Action::Undo {},
+        ]
+    };
+    let mut open = open_file();
+    let sent_open = edits()
+        .into_iter()
+        .map(|a| open.app.dispatch(a))
+        .any(|fx| fx.iter().any(|e| matches!(e, Effect::SendOps { .. })));
+    assert!(sent_open, "the edits send an op while the file is open");
+
+    let mut l = open_file();
+    op(&mut l, FilesOp::Deleted {});
+    for action in edits() {
+        let fx = l.app.dispatch(action);
+        assert!(
+            fx.iter().all(|e| !matches!(e, Effect::SendOps { .. })),
+            "an op was sent for a deleted file: {fx:?}"
+        );
+    }
+}
