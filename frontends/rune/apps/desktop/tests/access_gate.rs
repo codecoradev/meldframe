@@ -4,7 +4,7 @@
 //! sign-in, and when the app asks, are the app layer's (`access_session.rs` of `meldframe-app`). Headless, no browser, no server: the
 //! answers are made up.
 
-use meldframe_app::{AccessAnswer, AccessRequest, Action, Effect, Wire};
+use meldframe_app::{AccessAnswer, AccessRequest, Action, Direction, Effect, Wire};
 use meldframe_desktop::State;
 use serde_json::json;
 use std::cell::Cell;
@@ -12,13 +12,23 @@ use std::rc::Rc;
 
 const PERSON: &str = "person:per_aaaaaaaaaaaaaaaaaaaa";
 
-/// A state with a hook that counts its calls.
+/// A state with a hook that counts its calls and keeps the last count of unsent ops it was told.
 fn counted() -> (State, Rc<Cell<u32>>) {
-    let calls = Rc::new(Cell::new(0));
-    let mut state = State::with_nodes(Vec::new(), true);
-    let seen = Rc::clone(&calls);
-    state.set_on_signed_out(move || seen.set(seen.get() + 1));
+    let (state, calls, _) = told(Vec::new());
     (state, calls)
+}
+
+/// The same over a file with these nodes, and the number the hook was told.
+fn told(nodes: Vec<meldframe_protocol::Node>) -> (State, Rc<Cell<u32>>, Rc<Cell<usize>>) {
+    let calls = Rc::new(Cell::new(0));
+    let unsent = Rc::new(Cell::new(usize::MAX));
+    let mut state = State::with_nodes(nodes, true);
+    let (seen, said) = (Rc::clone(&calls), Rc::clone(&unsent));
+    state.set_on_signed_out(move |n| {
+        seen.set(seen.get() + 1);
+        said.set(n);
+    });
+    (state, calls, unsent)
 }
 
 fn answer(state: &mut State, answer: AccessAnswer) {
@@ -130,4 +140,46 @@ fn a_page_that_never_knew_a_person_never_leaves() {
         0,
         "and a lost connection asks nothing of it"
     );
+}
+
+fn one_rect() -> Vec<meldframe_protocol::Node> {
+    serde_json::from_str(
+        r##"[{"id": "r1", "type": "rect", "name": "Box", "x": 10, "y": 10, "w": 50, "h": 40, "fill": "#3366cc"}]"##,
+    )
+    .expect("the node parses")
+}
+
+#[test]
+fn the_hook_is_told_how_many_ops_the_server_had_not_confirmed() {
+    // An edit made while the connection is lost waits for the server; the sign-out that follows drops it with the page, and the page says so.
+    let (mut state, calls, unsent) = told(one_rect());
+    session(&mut state, 200, PERSON);
+    state.apply(Action::Select {
+        ids: vec!["r1".into()],
+    });
+    state.apply(Action::Disconnected {});
+    for _ in 0..2 {
+        state.apply(Action::Nudge {
+            direction: Direction::Right,
+            coarse: false,
+        });
+    }
+    let waiting = state.app().state().pending.len();
+    assert!(waiting > 0, "the edits are waiting for the server");
+    session(&mut state, 401, "");
+    assert_eq!(calls.get(), 1);
+    assert_eq!(
+        unsent.get(),
+        waiting,
+        "the hook hears the app layer's own count"
+    );
+}
+
+#[test]
+fn a_sign_out_with_nothing_waiting_says_zero() {
+    let (mut state, calls, unsent) = told(one_rect());
+    session(&mut state, 200, PERSON);
+    session(&mut state, 401, "");
+    assert_eq!(calls.get(), 1);
+    assert_eq!(unsent.get(), 0);
 }

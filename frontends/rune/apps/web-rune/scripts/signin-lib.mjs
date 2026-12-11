@@ -63,10 +63,12 @@ export function judgeCredentials({ secrets, texts, headers }) {
 
 /**
  * The failed requests (`<status> <path>`) the page may meet on this stack, each for a reason: the gate and the access screens ask who
- * is signed in (401 `/v1/session`, `/v1/grants`, `/v1/approvals`: how the page learns a session ended), and a file the server does
- * not know yet is a 404.
+ * is signed in (401 `/v1/session`, `/v1/grants`, `/v1/approvals`: how the page learns a session ended), the app reads the Activity
+ * lists of its file again after each subscribe (`checkpoints_connected`; 401 `/v1/files/file_dev/batches` and `.../checkpoints`: a read of the
+ * moments between the end of a sign-in and the page loading itself again, with the cookie already dead; the app's reconnect and the
+ * end of the sign-in race, so the read is there in some runs and not in others), and a file the server does not know yet is a 404.
  */
-export const EXPECTED_FAILED = [/^401 \/v1\/(session|grants|approvals)$/, /^404 \/v1\/files\/file_dev$/];
+export const EXPECTED_FAILED = [/^401 \/v1\/(session|grants|approvals)$/, /^401 \/v1\/files\/file_dev\/(batches|checkpoints)$/, /^404 \/v1\/files\/file_dev$/];
 export const unexpectedFailed = (failed) => failed.filter((f) => !EXPECTED_FAILED.some((re) => re.test(f)));
 
 /** A PKCE pair (RFC 7636, S256): the verifier and its challenge. */

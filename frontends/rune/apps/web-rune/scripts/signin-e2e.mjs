@@ -319,15 +319,22 @@ async function steps(page, context, info, web, watch, stackLines) {
 
     // 7. The provider ends the sign-in by back channel: every socket the cookie opened closes 4401 session_ended.
     const probe = (kind, on = page) => on.evaluate((k) => new WebSocket(`${location.origin.replace('http', 'ws')}${k === 'live' ? '/v1/live/file_dev?after=0' : '/v1/ws'}`) && true, kind);
-    await probe('live');
-    await probe('ws');
-    check(await until(page, async () => (await sockets()).length === 3 && (await sockets()).every((x) => x.opened), 15_000), 'the app\'s live socket and a probe of /v1/live and one of /v1/ws are open with the page\'s cookie');
+    // The probes are opened from a second page of the same context (the same cookie): the app's page loads itself again as soon as its own
+    // socket is seen to close, and a probe of its own would go with it before its close frame was read.
+    const side1 = await context.newPage();
+    await side1.goto(`${web}/v1/health`);
+    const side1Doc = await side1.evaluate(() => globalThis.__doc);
+    const probes1 = () => watch.sockets.get(side1Doc) ?? [];
+    await probe('live', side1);
+    await probe('ws', side1);
+    check(await until(page, async () => (await sockets()).length === 1 && (await sockets())[0].opened && probes1().length === 2 && probes1().every((x) => x.opened), 15_000), 'the app\'s live socket and, from a second page with the same cookie, a probe of /v1/live and one of /v1/ws are open');
     const dead = (x) => x.close?.code === 4401 && x.close?.reason === 'session_ended';
     const firstCookie = `mf_sid=${sid.value}`;
     const ended = await fetch(`${info.issuer}/end-session?client_id=${info.clientId}`);
     check(ended.status === 200, 'the provider ends the sign-in (its end-session answers 200)', String(ended.status));
-    await until(page, async () => (await sockets()).slice(0, 3).every((x) => x.close !== null), 20_000);
-    check((await sockets()).slice(0, 3).every(dead), 'the back-channel logout closes the app\'s socket and both probes with 4401 session_ended', JSON.stringify((await sockets()).slice(0, 3)));
+    await until(page, async () => [...(await sockets()), ...probes1()].every((x) => x.close !== null), 20_000);
+    check([...(await sockets()), ...probes1()].every(dead), 'the back-channel logout closes the app\'s socket and both probes with 4401 session_ended', JSON.stringify([...(await sockets()), ...probes1()]));
+    await side1.close();
     check((await fetch(`${web}/v1/session`, { headers: { cookie: firstCookie } })).status === 401, 'and the old cookie is a 401 at the server');
     // The page goes back to its gate by itself. The app asked the server who is signed in when its socket was lost (the browser reports a
     // socket refused for a dead cookie as a plain 1006, so a lost connection is the one moment it can learn the sign-in ended), the server
@@ -376,11 +383,38 @@ async function steps(page, context, info, web, watch, stackLines) {
     check(third && third.value !== again.value && third.value !== sid.value, 'a sign-in after Sign out is a third session (another cookie)');
     check(await until(page, async () => (await live()).length === 1 && (await has('access-bar')), 30_000), 'and the editor opens on it, with its live socket and the bar of a person');
 
+    // 8b. What a sign-out costs is said at the gate. The page's own writes are cut (the connection is lost as far as the app can tell), so an
+    // edit made through the real New frame menu waits in the app and is never sent; then the provider ends the sign-in, the page returns
+    // to its gate, and the gate says in fixed words that one change was not saved (the app left the number in the session storage, one key,
+    // before the page loaded itself again). A page that loads again afterwards says nothing.
+    await page.route('**/tools/apply_commands', (route) => route.abort('connectionrefused'));
+    await pressKey('frame-presets');
+    await pressKey('preset-a4');
+    await new Promise((resolve) => setTimeout(resolve, 1_500)); // the app's request is cut; the edit stays queued
+    check((await snapshot()).nodes.length === 1, 'an edit made while the page cannot write (New frame, A4) never reaches the server, which still holds one frame');
+    const endedAgain = await fetch(`${info.issuer}/end-session?client_id=${info.clientId}`);
+    check(endedAgain.status === 200, 'the provider ends the third sign-in as well');
+    check(await onGate(), 'and the page shows the gate by itself');
+    const GATE_LINE = 'You were signed out. 1 unsent change was not saved.';
+    const gateText = await page.locator('#status').innerText();
+    check(gateText.includes(GATE_LINE), 'with one line in fixed words: one unsent change was not saved', gateText);
+    check((await page.evaluate(() => sessionStorage.getItem('meldframe.unsent'))) === null, 'the count is read once and its key is cleared from the session storage');
+    await page.unroute('**/tools/apply_commands');
+    await page.reload();
+    await page.locator('#status a').waitFor({ timeout: 20_000 });
+    check(!(await page.locator('#status').innerText()).includes('unsent'), 'a gate loaded again says nothing of it');
+    await page.locator('#status a').click();
+    await page.waitForFunction(() => globalThis.__booted === true, null, { timeout: 60_000 });
+    signedDoc = await docOf();
+    const fourth = await until(page, async () => (await context.cookies()).find((x) => x.name === 'mf_sid'), 10_000);
+    check(fourth && ![sid.value, again.value, third.value].includes(fourth.value), 'a sign-in after it is a fourth session (another cookie) and the editor opens');
+    check(await until(page, async () => (await live()).length === 1 && (await has('access-bar')), 30_000), 'with its live socket and the bar of a person');
+
     // 9. The policy: the server's headers on every document and file of the page, no violation but the known one of Rune's own glue.
     judgePage(watch);
     // 10. No credential anywhere the page, the console or the network could show it.
     const stored = await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, document.documentElement.outerHTML]));
-    const found = judgeCredentials({ secrets: [sid.value, again.value, third.value], texts: [...watch.console, ...watch.urls, ...watch.bodies, ...stackLines, stored], headers: watch.headers });
+    const found = judgeCredentials({ secrets: [sid.value, again.value, third.value, fourth.value], texts: [...watch.console, ...watch.urls, ...watch.bodies, ...stackLines, stored], headers: watch.headers });
     check(found.length === 0, 'no cookie value or token in the console, any address, any header the page set, any response, storage, the page or the stack\'s output', found.join('; '));
     check(watch.urls.filter((u) => /\/v1\//.test(u) && !u.startsWith(web)).length === 0, 'every call of the page is to its own origin');
     const failed = unexpectedFailed(watch.failed);

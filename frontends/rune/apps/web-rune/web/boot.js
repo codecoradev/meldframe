@@ -29,8 +29,12 @@ try {
         // the gate (a person without a session is sent to the sign-in, which returns here); a server that is
         // away or answers something else is not "signed out", and a server with no sign-in routes (404: the
         // development token behind the proxy) opens the file as before.
-        const say = (words, label, href) => {
+        const say = (words, label, href, extra) => {
             status.textContent = words;
+            if (extra) {
+                status.appendChild(document.createElement('br'));
+                status.appendChild(document.createTextNode(extra));
+            }
             const link = document.createElement('a');
             link.href = href;
             link.textContent = label;
@@ -76,6 +80,15 @@ try {
             say('The server could not be reached.', 'Try again', location.pathname + location.search);
             await new Promise(() => {}); // the person is on this page: nothing below runs
         }
+        // What a sign-out cost: the app left a number in the session storage before this page loaded itself again. It is read and cleared
+        // here whatever the answer is, so it is said once, at the gate, and never later on a page that opened the editor.
+        let lost = null;
+        try {
+            const unsent = await import('./unsent.js');
+            lost = unsent.words(unsent.take(window.sessionStorage));
+        } catch (error) {
+            console.warn('meldframe-web-rune: the unsent count was not read: ' + error);
+        }
         if (session.status === 401) {
             const back = new URLSearchParams(location.search);
             back.delete('login_error');
@@ -85,6 +98,7 @@ try {
                 failed ? failed + ' You can start again.' : 'Sign in to open your designs and to decide which agents may work in them.',
                 'Sign in',
                 '/v1/auth/login?return_to=' + encodeURIComponent(here),
+                lost,
             );
             await new Promise(() => {}); // the person is on the gate: nothing below runs
         }

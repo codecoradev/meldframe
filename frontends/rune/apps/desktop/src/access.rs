@@ -21,7 +21,12 @@
 //!
 //! Not done: the editor has no Sign in button of its own (the gate has it; `AccessOp::SignIn` is carried out by the browser half but
 //! nothing here sends it), and the native desktop has no carrier for these requests, so no signed-in person is ever known there and no
-//! bar is drawn. What the person had not sent when the session ended is lost with the page.
+//! bar is drawn. What the person had not sent when the session ended is lost with the page, and the hook says how much (the web page
+//! keeps the number across the reload and its gate says it in fixed words).
+//!
+//! Two things the question of a lost connection does that are worth knowing. A `200` answer to it also re-arms the clock of the 5 second
+//! read of an open screen and may add one grants or approvals read for it. And a server that alternates `200` and `401` on
+//! `/v1/session` can make the page reload on each loss; that needs control of the origin the page is served from.
 
 use crate::State;
 use access_ui_rune::{Out, Props, agents_dialog, approvals_dialog, bar};
@@ -29,11 +34,12 @@ use meldframe_app::{Event, SessionState};
 use rune::El;
 use std::rc::Rc;
 
-/// What the host does when the person who was signed in is not any more (the browser page loads itself again, to meet its gate), and
-/// whether the app has known a signed-in person since it was made.
+/// What the host does when the person who was signed in is not any more (the browser page loads itself again, to meet its gate; it is
+/// told how many ops of the person's the server had not confirmed, which the reload drops), and whether the app has known a signed-in
+/// person since it was made.
 #[derive(Default)]
 pub(crate) struct SignedOut {
-    go: Option<Rc<dyn Fn()>>,
+    go: Option<Rc<dyn Fn(usize)>>,
     was_signed_in: bool,
 }
 
@@ -58,7 +64,9 @@ impl std::fmt::Debug for SignedOut {
 
 impl State {
     /// Say what the host does when a person who was signed in is signed out (once for each time): the browser page loads itself again.
-    pub fn set_on_signed_out(&mut self, go: impl Fn() + 'static) {
+    /// The hook is told how many ops of the person's the server had not confirmed (`AppState::pending`), so the page can say what the
+    /// reload loses: the shell keeps no text of its own for it.
+    pub fn set_on_signed_out(&mut self, go: impl Fn(usize) + 'static) {
         self.signed_out.go = Some(Rc::new(go));
     }
 
@@ -75,7 +83,7 @@ impl State {
             SessionState::SignedOut {} if self.signed_out.was_signed_in => {
                 self.signed_out.was_signed_in = false;
                 if let Some(go) = &self.signed_out.go {
-                    go();
+                    go(self.app.state().pending.len());
                 }
             }
             _ => {}

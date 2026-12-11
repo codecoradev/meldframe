@@ -33,6 +33,11 @@ fn init() -> State {
         .expect("open_live made the state before the app started")
 }
 
+/// The one key of the session storage that the reload after a sign-out leaves for the gate: a whole number, the ops of the person's that the
+/// server had not confirmed (`web/unsent.js` reads and clears it; `scripts/unsent.test.mjs` fails when the two spell it differently).
+#[cfg(target_arch = "wasm32")]
+pub(crate) const UNSENT_KEY: &str = "meldframe.unsent";
+
 /// The `file` and `actor` of a query string (`?file=x&actor=y`, as `location.search` says it), or
 /// the defaults for one that is missing or empty. A name the app layer's text rules refuse (not
 /// `.` or `..`, no hidden character, within the cap: `meldframe_text`, the rules every other
@@ -148,8 +153,14 @@ fn open_live_with(file: String, actor: String, bar: bool) -> Result<(), JsError>
     // A person who was signed in and is not any more (Sign out, a sign-in the provider ended) goes back to the page's gate: the page loads
     // itself again, and `boot.js` asks the server who is signed in before it starts the app, so a dead cookie meets the gate and not an
     // editor that cannot reach its file.
-    state.set_on_signed_out(|| {
+    // The reload drops what was queued and not yet sent: the count goes into the session storage (one key, a number) for the gate to say.
+    state.set_on_signed_out(|unsent| {
         if let Some(window) = web_sys::window() {
+            if unsent > 0
+                && let Ok(Some(storage)) = window.session_storage()
+            {
+                let _ = storage.set_item(UNSENT_KEY, &unsent.to_string());
+            }
             let _ = window.location().reload();
         }
     });
