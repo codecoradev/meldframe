@@ -26,6 +26,8 @@ mod config;
 mod conn;
 #[cfg(feature = "export")]
 pub mod export;
+#[cfg(feature = "files")]
+pub mod files;
 #[cfg(feature = "html-import")]
 pub mod html_import;
 pub mod live;

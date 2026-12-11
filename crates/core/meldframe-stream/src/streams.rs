@@ -158,6 +158,23 @@ impl<D: Clone, E: Clone> Streams<D, E> {
         Ok(Joined { id: sub.id, replay })
     }
 
+    /// The key's file is at `latest` (the number of its room): a hub that is behind it resyncs its streams
+    /// ([`Hub::catch_up`]). A key with no hub has nothing to catch up.
+    pub fn catch_up(&mut self, key: &str, latest: u64) {
+        if let Some(hub) = self.hubs.get_mut(key) {
+            hub.catch_up(latest);
+        }
+    }
+
+    /// Send stream `id` of `key` a resync marker at `after_seq` instead of anything it was queued: the number it asked
+    /// from is not one this key can replay from (ADR-0029: a file made again after a delete numbers above the old one).
+    /// Nothing happens for a stream that is not there.
+    pub fn resync(&mut self, key: &str, id: StreamId, after_seq: u64) {
+        if let Some(hub) = self.hubs.get_mut(key) {
+            hub.cut(id, after_seq);
+        }
+    }
+
     /// Restart a stream of `key` from `from_seq`, keeping its slot.
     pub fn resubscribe(
         &mut self,

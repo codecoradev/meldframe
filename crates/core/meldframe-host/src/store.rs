@@ -11,6 +11,6 @@ mod seam;
 mod types;
 
 pub use error::StoreError;
-pub use memory::MemoryStore;
+pub use memory::{MemoryStore, OnRemove, RoomMeta};
 pub use seam::Store;
 pub use types::{Appended, NewOp, Snapshot, StoredOp};

@@ -18,9 +18,13 @@ impl App {
     pub(crate) fn start(&mut self, now_ms: u64, fx: &mut Vec<Effect>) {
         self.link.attempt(now_ms);
         self.set_connection(Connection::Connecting);
-        fx.push(Effect::Subscribe {
-            after_seq: self.replica.seq(),
-        });
+        self.subscribe(self.replica.seq(), fx);
+    }
+
+    /// Ask the shell to subscribe from `after_seq`, and remember the number: a marker that answers it is read against it.
+    fn subscribe(&mut self, after_seq: u64, fx: &mut Vec<Effect>) {
+        self.link.asked(after_seq);
+        fx.push(Effect::Subscribe { after_seq });
     }
 
     /// The shell loaded the file again: the replica starts from the snapshot and the app subscribes from
@@ -99,9 +103,7 @@ impl App {
         self.set_connection(Connection::Reconnecting {
             attempt: self.link.failures(),
         });
-        fx.push(Effect::Subscribe {
-            after_seq: self.replica.seq(),
-        });
+        self.subscribe(self.replica.seq(), fx);
     }
 
     /// The shell's timer: a silent connection or a stuck attempt counts as dropped; due retries go out.
@@ -137,7 +139,71 @@ impl App {
     /// Frames after `after_seq` are lost: subscribe again from there.
     pub(crate) fn resubscribe(&mut self, after_seq: u64, fx: &mut Vec<Effect>) {
         self.link.resubscribing(after_seq);
-        fx.push(Effect::Subscribe { after_seq });
+        self.subscribe(after_seq, fx);
+    }
+
+    /// The server's marker: the stream stopped and waits for a subscribe from `after_seq` (`latest_seq` is the file's newest
+    /// number). Three things can be behind it.
+    ///
+    /// The subscribe asked from the replica's own number and the marker is above it, with no op between: the server has
+    /// nothing to continue the replica with, because the file was deleted and made again and the new file counts from above the
+    /// old head (ADR-0029). The replica starts again as that new file ([`App::new_file`]); asking again from its own number would
+    /// be answered with the same marker for ever.
+    ///
+    /// A marker above the replica that does not answer a subscribe from its number is a stale one, or a replay that lost frames:
+    /// it must not skip ops the replica has not got, so the subscribe goes out again from the replica's number, which is the
+    /// one case above if the server still cannot serve it.
+    ///
+    /// Any other marker (at or below the replica) is the cut of a long replay or a client ahead of the log: subscribe from it.
+    ///
+    /// Whichever of the three it is, a marker counts against [`MAX_MARKERS`](crate::link::timing::MAX_MARKERS): the count
+    /// starts again when an op is applied or a connection attempt begins, and the marker after the limit is a lost connection,
+    /// which waits the backoff. So a server that answers every subscribe with another marker costs at most `MAX_MARKERS`
+    /// subscribes (and as many restarts of the replica) for each attempt, and the attempts are spaced by the backoff.
+    pub(crate) fn marker(
+        &mut self,
+        now_ms: u64,
+        after_seq: u64,
+        latest_seq: u64,
+        fx: &mut Vec<Effect>,
+    ) {
+        // Every marker counts, whichever branch answers it: a server that answers each subscribe with a newer marker would
+        // otherwise restart the replica again on every round trip.
+        if !self.link.marker_run() {
+            self.disconnected(fx);
+            return;
+        }
+        let held = self.replica.seq();
+        if after_seq > held && after_seq <= latest_seq && self.link.asked_from() == Some(held) {
+            self.new_file(now_ms, after_seq, fx);
+            return;
+        }
+        self.resubscribe(after_seq.min(held), fx);
+        self.fetched(|f, _| f.connected(now_ms), fx);
+        self.checkpoints_connected(fx);
+    }
+
+    /// The file was deleted and made again, and the server's file counts from `floor`, above the old head (ADR-0029): the
+    /// replica starts again as an empty file at `floor` and the stream asks from there, so the new file's ops (the first is
+    /// `floor + 1`) continue it. What the person did in the old file is gone with it: the pending ops are dropped (the event
+    /// `OpsDropped` says how many), and so are the review marks, the activity list and the checkpoints, which are read again.
+    fn new_file(&mut self, now_ms: u64, floor: u64, fx: &mut Vec<Effect>) {
+        match self.replica.restart(floor) {
+            Ok(dropped) => self.dropped(dropped),
+            Err(_) => {
+                self.disconnected(fx);
+                return;
+            }
+        }
+        self.review
+            .reset(self.replica.base().to_vec(), self.replica.seq());
+        self.feed.reset(self.replica.seq());
+        self.checkpoints_reset();
+        self.retries = Retries::default();
+        self.resubscribe(floor, fx);
+        self.fetched(|f, _| f.connected(now_ms), fx);
+        self.checkpoints_connected(fx);
+        self.changed(self.replica.actor().to_string(), false, Vec::new(), fx);
     }
 
     /// The server refused the subscribe sent after a marker or a gap (audit finding T14): send it again after the wait,
@@ -168,7 +234,7 @@ impl App {
     /// A refused subscribe whose wait is over goes out again from the number it first asked from.
     fn send_due_subscribe(&mut self, now_ms: u64, fx: &mut Vec<Effect>) {
         if let Some(after_seq) = self.link.take_due_subscribe(now_ms) {
-            fx.push(Effect::Subscribe { after_seq });
+            self.subscribe(after_seq, fx);
         }
     }
 

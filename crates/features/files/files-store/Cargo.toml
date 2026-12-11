@@ -1,0 +1,28 @@
+[package]
+name = "files-store"
+description = "Files feature module: the file list of a workspace (ADR-0029): list, create, rename and delete the files, behind one seam with a contract suite that every adapter passes."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "feature"
+group = "files"
+
+[features]
+# The contract suite every adapter passes. Off by default: a product build, WASM included, does not carry it.
+contract = []
+
+[dependencies]
+meldframe-text = { path = "../../../core/meldframe-text" }
+
+[dev-dependencies]
+files-store = { path = ".", features = ["contract"] }
+
+# See meldframe-order/Cargo.toml: the tests run under WASM through wasm-bindgen-test.
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "=0.3.80"
+
+[lints]
+workspace = true

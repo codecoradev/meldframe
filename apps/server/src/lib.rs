@@ -8,6 +8,9 @@ mod calls;
 mod clock;
 mod config;
 mod error;
+#[cfg(feature = "files")]
+mod file_admit;
+mod files;
 mod http;
 mod limits;
 mod live;
@@ -22,6 +25,7 @@ mod tools;
 pub use approval::APPROVAL_TTL_MS;
 pub use config::{IDLE_AFTER_MS, MAX_CALL_LOG, MAX_OPEN_ROOMS};
 pub use error::SubmitError;
+pub use files::FileCallError;
 pub use http::{SharedServer, failure_of};
 pub use limits::{
     MAX_BATCH_OPS, MAX_NAME_BYTES, MAX_OPS_PER_MINUTE, MAX_ROOMS_PER_WORKSPACE, MAX_STORAGE_BYTES,

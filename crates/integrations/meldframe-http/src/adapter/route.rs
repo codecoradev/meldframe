@@ -7,6 +7,13 @@ use serde_json::{Value, json};
 /// A failed call: the status, the stable code and the JSON body.
 pub(crate) struct Fail {
     pub(crate) status: StatusCode,
+    #[cfg_attr(
+        not(any(feature = "activity", feature = "checkpoints")),
+        allow(
+            dead_code,
+            reason = "only the call log of the activity routes reads the code"
+        )
+    )]
     pub(crate) code: String,
     pub(crate) body: Value,
 }

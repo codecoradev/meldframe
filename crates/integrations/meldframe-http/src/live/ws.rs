@@ -20,6 +20,9 @@
 //! whether its session was revoked or its bearer token expired, and closes with code 4401 and the reason
 //! `session_ended` or `token_expired`. A JSON `ping` is not use of the session; any other frame the client sends that
 //! parses is.
+//!
+//! A file that is deleted (ADR-0029) queues one `fileDeleted` frame on its streams; the socket sends it, and then closes with code
+//! 4404 and the reason `file_deleted`.
 
 use super::LiveState;
 use super::frames::{error, retry_error, text, wire};
@@ -115,6 +118,8 @@ struct Session {
     /// What the credential that opened the socket says of it, and the reason it ended the socket, if it did.
     bound: Binding,
     ended: Option<Ended>,
+    /// The file was deleted (ADR-0029): the `fileDeleted` frame was sent, and the socket closes with 4404.
+    deleted: bool,
 }
 
 /// The outcome of a call on the live source.
@@ -239,7 +244,13 @@ impl Session {
                 if let Frame::Resync { after_seq, .. } = &frame {
                     self.marker = Some(*after_seq);
                 }
-                if !self.send(socket, &wire(&self.file, frame)).await {
+                let msg = wire(&self.file, frame);
+                if !self.send(socket, &msg).await {
+                    return false;
+                }
+                if matches!(msg, ServerMsg::FileDeleted { .. }) {
+                    // The last frame of the stream: the file is gone, and nothing more will come for it.
+                    self.deleted = true;
                     return false;
                 }
             }
@@ -426,6 +437,16 @@ impl Session {
     }
 }
 
+/// The close of a stream whose file was deleted: code 4404 (the application range, beside 4401 `session_ended`) and the
+/// reason `file_deleted`. The server only closes: what the client does with the close is the client's (the app layer and the
+/// shells handle it in slice 2 of ADR-0029), and nothing here stops it connecting to the name again.
+fn file_deleted_close() -> Message {
+    Message::Close(Some(axum::extract::ws::CloseFrame {
+        code: 4404,
+        reason: "file_deleted".into(),
+    }))
+}
+
 async fn serve(
     mut socket: WebSocket,
     s: Arc<LiveState>,
@@ -454,6 +475,7 @@ async fn serve(
         unsent: AtomicBool::new(false),
         bound,
         ended: None,
+        deleted: false,
     };
     match &held.conn {
         Some(conn) => session.run(&mut socket, conn, opened.replay).await,
@@ -467,8 +489,9 @@ async fn serve(
     }
     let slow = session.unsent.load(Ordering::Relaxed);
     let shutdown = &session.s.shared.shutdown;
-    let close = session
-        .ended
-        .map_or_else(|| shutdown.close_frame(slow), Ended::frame);
+    let close = match (session.deleted, session.ended) {
+        (true, _) => file_deleted_close(),
+        (false, ended) => ended.map_or_else(|| shutdown.close_frame(slow), Ended::frame),
+    };
     let _ = tokio::time::timeout(session.s.shared.ws_send_timeout, socket.send(close)).await;
 }

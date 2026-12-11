@@ -239,6 +239,13 @@ impl<S: Store, L: ActivityLog, F: FnMut(&str) -> S> Rooms<S, L, F> {
         self.open.is_empty()
     }
 
+    /// Close the room of `file` and drop its activity entries: the file was deleted (ADR-0029), so nothing of it is read
+    /// again, and a file made under the same name starts with an empty log. False when the file was not open.
+    pub fn remove(&mut self, file: &str) -> bool {
+        self.log.forget(file);
+        self.close(file)
+    }
+
     /// The activity log of every room.
     pub fn activity(&self) -> &L {
         &self.log

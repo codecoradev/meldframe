@@ -10,3 +10,5 @@
 pub mod activity;
 #[cfg(feature = "checkpoints")]
 pub mod checkpoints;
+#[cfg(any(feature = "activity", feature = "checkpoints"))]
+mod keyed;

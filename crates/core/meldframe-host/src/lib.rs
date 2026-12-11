@@ -38,4 +38,6 @@ pub use meldframe_principal::{ClientKind, Principal};
 pub use op::Op;
 pub use refusal::Refusal;
 pub use room::{Accepted, REPLAY_PAGE, Room, RoomError, SnapshotWarning, touches};
-pub use store::{Appended, MemoryStore, NewOp, Snapshot, Store, StoreError, StoredOp};
+pub use store::{
+    Appended, MemoryStore, NewOp, OnRemove, RoomMeta, Snapshot, Store, StoreError, StoredOp,
+};

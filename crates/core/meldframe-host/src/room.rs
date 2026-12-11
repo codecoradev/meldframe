@@ -90,6 +90,8 @@ pub struct Room<S: Store> {
     touched: HashMap<String, u64>,
     /// The snapshot's sequence number after a restart, 0 otherwise.
     floor: u64,
+    /// The number before the first op of this file's log (the store's `seq_floor`): the head of a file with no ops.
+    start: u64,
     seq: u64,
     snapshot_every: u64,
     snapshot_failures: u64,
@@ -143,6 +145,10 @@ impl<S: Store> Room<S> {
             after = last;
         }
         let seq = store.latest_seq(&id)?;
+        // A file made again after a delete counts from above the old head: an `if_seq` below that conflicts, as one below a
+        // snapshot does, so a read of the deleted file never passes against the new one (ADR-0029).
+        let start = store.seq_floor(&id)?;
+        let floor = floor.max(start);
         Ok(Room {
             workspace: workspace.into(),
             id,
@@ -151,6 +157,7 @@ impl<S: Store> Room<S> {
             limits,
             touched,
             floor,
+            start,
             seq,
             snapshot_every: SNAPSHOT_EVERY,
             snapshot_failures: 0,
@@ -184,9 +191,17 @@ impl<S: Store> Room<S> {
         &self.workspace
     }
 
-    /// The sequence number of the last accepted op, 0 for a new room.
+    /// The sequence number of the last accepted op: the number the next op follows. For a room with no ops it is the
+    /// room's floor, 0 for a name that never held a file and, for one that was deleted, the number a file made again
+    /// counts from (ADR-0029), so a client that loads such a room and then writes has no gap.
     pub fn seq(&self) -> u64 {
         self.seq
+    }
+
+    /// Whether the room's log holds an op. A room that has none is a file that is not made yet, or one that was made and
+    /// not written to, whatever its [`Room::seq`] is.
+    pub fn has_ops(&self) -> bool {
+        self.seq > self.start
     }
 
     /// The newest snapshot that could not be saved, with the store's error, or `None` when the last

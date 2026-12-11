@@ -1,6 +1,10 @@
 //! Where the files are kept: in memory, or in Postgres through [`PgStore`]. The server picks one with [`Backing`].
 
-use crate::PgStore;
+mod memory_files;
+
+pub use memory_files::MemoryFiles;
+
+use crate::{PgStore, split_room_key};
 use meldframe_host::{Appended, MemoryStore, NewOp, Snapshot, Store, StoreError, StoredOp};
 use std::sync::{Arc, Mutex};
 
@@ -23,7 +27,7 @@ pub enum Backing {
 
 impl Backing {
     pub fn memory() -> Self {
-        Backing::Memory(Arc::default())
+        Backing::Memory(Arc::new(Mutex::new(MemoryStore::with_clock(wall_ms))))
     }
 
     /// Postgres when `DATABASE_URL` is set and not empty (applying the migrations), memory otherwise.
@@ -49,7 +53,12 @@ impl Backing {
     /// The critique lists of the files (E5.4): in Postgres with the files, else in memory (a restart loses them).
     pub fn reviews(&self) -> Arc<dyn design_review::ReviewStore> {
         match self {
-            Backing::Memory(_) => Arc::new(design_review::MemoryReviews::default()),
+            Backing::Memory(m) => {
+                let store = Arc::new(design_review::MemoryReviews::default());
+                let own = store.clone();
+                forget_with(m, move |ws, file| own.forget(ws, file));
+                store
+            }
             Backing::Postgres(p) => Arc::new(p.clone()),
         }
     }
@@ -57,7 +66,12 @@ impl Backing {
     /// The batch headers of the files (E5.1): in Postgres with the files, else in memory (a restart loses them).
     pub fn batches(&self) -> Arc<dyn activity_store::activity::BatchStore> {
         match self {
-            Backing::Memory(_) => Arc::new(activity_store::activity::MemoryBatches::default()),
+            Backing::Memory(m) => {
+                let store = Arc::new(activity_store::activity::MemoryBatches::default());
+                let own = store.clone();
+                forget_with(m, move |ws, file| own.forget(ws, file));
+                store
+            }
             Backing::Postgres(p) => Arc::new(p.clone()),
         }
     }
@@ -65,9 +79,24 @@ impl Backing {
     /// The checkpoints of the files (E5.3, ADR-0023): in Postgres with the files, else in memory (a restart loses them).
     pub fn checkpoints(&self) -> Arc<dyn activity_store::checkpoints::CheckpointStore> {
         match self {
-            Backing::Memory(_) => {
-                Arc::new(activity_store::checkpoints::MemoryCheckpoints::default())
+            Backing::Memory(m) => {
+                let store = Arc::new(activity_store::checkpoints::MemoryCheckpoints::default());
+                let own = store.clone();
+                forget_with(m, move |ws, file| {
+                    own.forget(ws, file);
+                });
+                store
             }
+            Backing::Postgres(p) => Arc::new(p.clone()),
+        }
+    }
+
+    /// The file list (ADR-0029): the rows of the files in Postgres, or the rooms of the in-memory store. Call it after the
+    /// stores beside the log (`batches`, `checkpoints`, `reviews`) are made, as the server does: a file that is deleted
+    /// tells the ones made before it to drop their rows.
+    pub fn files(&self) -> Arc<dyn files_store::FileIndex> {
+        match self {
+            Backing::Memory(m) => Arc::new(MemoryFiles::new(m.clone())),
             Backing::Postgres(p) => Arc::new(p.clone()),
         }
     }
@@ -78,6 +107,27 @@ impl Backing {
             Backing::Memory(m) => AnyStore::Memory(m.clone()),
             Backing::Postgres(p) => AnyStore::Pg(p.clone()),
         }
+    }
+}
+
+/// Milliseconds since the Unix epoch: the clock the in-memory store stamps its files with.
+fn wall_ms() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| u64::try_from(d.as_millis()).unwrap_or(u64::MAX))
+}
+
+/// Tell `forget` the workspace and name of every file the in-memory store removes from now on.
+fn forget_with(
+    store: &Arc<Mutex<MemoryStore>>,
+    forget: impl Fn(&str, &str) + Send + Sync + 'static,
+) {
+    if let Ok(mut store) = store.lock() {
+        store.on_remove(Box::new(move |room| {
+            if let Some((workspace, file)) = split_room_key(room) {
+                forget(workspace, file);
+            }
+        }));
     }
 }
 
@@ -104,6 +154,13 @@ impl Store for AnyStore {
         match self {
             AnyStore::Memory(m) => m.lock().map_err(poisoned)?.latest_seq(room),
             AnyStore::Pg(p) => p.latest_seq(room),
+        }
+    }
+
+    fn seq_floor(&self, room: &str) -> Result<u64, StoreError> {
+        match self {
+            AnyStore::Memory(m) => m.lock().map_err(poisoned)?.seq_floor(room),
+            AnyStore::Pg(p) => p.seq_floor(room),
         }
     }
 

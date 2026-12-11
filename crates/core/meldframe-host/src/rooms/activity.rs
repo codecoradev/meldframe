@@ -23,20 +23,24 @@ pub enum ActivityKind {
     Reorder,
     /// Any variable command (`add_variable`, `set_variable_value`, a collection or a mode).
     Variable,
+    /// Removing a whole file (ADR-0029): never an op of a file's log, so no entry of the activity log has it, but an
+    /// approval for an agent's `delete_file` names it, in `node_id` the file.
+    RemoveFile,
 }
 
 impl ActivityKind {
     /// Every kind, in a fixed order.
-    pub const ALL: [ActivityKind; 6] = [
+    pub const ALL: [ActivityKind; 7] = [
         ActivityKind::AddNode,
         ActivityKind::UpdateNode,
         ActivityKind::RemoveNode,
         ActivityKind::Reparent,
         ActivityKind::Reorder,
         ActivityKind::Variable,
+        ActivityKind::RemoveFile,
     ];
 
-    /// The stable name (`add_node`, `update_node`, `remove_node`, `reparent`, `reorder`, `variable`).
+    /// The stable name (`add_node`, `update_node`, `remove_node`, `reparent`, `reorder`, `variable`, `remove_file`).
     pub fn as_str(self) -> &'static str {
         match self {
             ActivityKind::AddNode => "add_node",
@@ -45,6 +49,7 @@ impl ActivityKind {
             ActivityKind::Reparent => "reparent",
             ActivityKind::Reorder => "reorder",
             ActivityKind::Variable => "variable",
+            ActivityKind::RemoveFile => "remove_file",
         }
     }
 
@@ -129,6 +134,10 @@ pub trait ActivityLog {
         seq: u64,
         limit: usize,
     ) -> Result<Vec<ActivityEntry>, ActivityError>;
+
+    /// Drop what is kept for the room: its file was deleted (ADR-0029). The provided answer keeps everything, which is
+    /// right for a log that lives in a database with the file's own rows.
+    fn forget(&mut self, _room: &str) {}
 }
 
 /// A log that keeps everything in memory. For tests and for a room that does not need its activity to
@@ -145,6 +154,10 @@ impl MemoryActivityLog {
 }
 
 impl ActivityLog for MemoryActivityLog {
+    fn forget(&mut self, room: &str) {
+        self.rooms.remove(room);
+    }
+
     fn record(&mut self, room: &str, entry: ActivityEntry) -> Result<(), ActivityError> {
         let log = self.rooms.entry(room.to_string()).or_default();
         if let Some(last) = log.last().map(|e| e.seq)

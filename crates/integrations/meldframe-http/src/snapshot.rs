@@ -143,7 +143,9 @@ fn build<S: Store>(room: &Room<S>, last: &Last) -> FileSnapshot {
 }
 
 /// The file of `room` with the last actor of each node, from the newest `window` ops of its log. `None`
-/// when the file has no ops: it does not exist (nothing is written for a name that was only read).
+/// when the name never had an op: it does not exist (nothing is written for a name that was only read). A name that
+/// was deleted has its floor as its number (ADR-0029) and is read as an empty file at that number, so a client that
+/// opens it starts where its first op follows.
 pub fn snapshot_of<S: Store>(
     room: &Room<S>,
     window: u64,

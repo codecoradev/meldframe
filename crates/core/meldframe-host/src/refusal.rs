@@ -27,6 +27,9 @@ pub enum Refusal {
     Invalid { reason: String },
     /// A dependency was not applied for this actor.
     DependencyRejected { key: String },
+    /// The workspace holds the most files it may (ADR-0029): a new file, made by `create_file` or by the first op sent
+    /// to a name, is refused until one is deleted.
+    FilesFull { limit: u64 },
     /// The command itself was refused by the document core; it keeps its own `E_` code.
     Apply(ApplyError),
 }
@@ -43,6 +46,7 @@ impl Refusal {
             Refusal::Conflict { .. } => "conflict",
             Refusal::Invalid { .. } => "invalid",
             Refusal::DependencyRejected { .. } => "dependency_rejected",
+            Refusal::FilesFull { .. } => "files_full",
             Refusal::Apply(e) => e.code(),
         }
     }
@@ -95,6 +99,10 @@ impl fmt::Display for Refusal {
             Refusal::DependencyRejected { key } => {
                 write!(f, "dependency rejected: {key} was not applied")
             }
+            Refusal::FilesFull { limit } => write!(
+                f,
+                "the workspace holds {limit} files, the most it may; delete one before making another"
+            ),
             Refusal::Apply(e) => write!(f, "{e}"),
         }
     }

@@ -30,6 +30,8 @@ capture = ["mcp", "dep:capture", "dep:base64", "dep:futures-util", "dep:getrando
 activity = ["mcp", "dep:activity-store", "activity-store/activity", "dep:serde_urlencoded"]
 # The run sink, the checkpoint routes and the registry entries of the two calls (E5.3, ADR-0023): the `checkpoints` module. It reads through the MCP reader, so it needs `mcp`. It stays tied to `activity` (the people who may make a checkpoint were the reviewers of the `activity` module until ADR-0022, slice 14; they are people by kind now, and the tie is kept so that no feature set changes in that slice).
 checkpoints = ["mcp", "activity", "activity-store/checkpoints", "dep:meldframe-history"]
+# The file list (ADR-0029): the routes `GET` and `POST /v1/files`, `PATCH` and `DELETE /v1/files/{file}`, and the tools list_files, create_file, rename_file and delete_file: the `files` module. It is an MCP tool surface, so it needs `mcp`.
+files = ["mcp", "dep:files-store", "dep:serde_urlencoded", "dep:getrandom"]
 
 [dependencies]
 meldframe-activity = { path = "../../core/meldframe-activity" }
@@ -48,6 +50,7 @@ assets = { path = "../../features/assets/assets", optional = true }
 html-import = { path = "../../features/html-import/html-import", optional = true }
 capture = { path = "../../features/capture/capture", optional = true }
 activity-store = { path = "../../features/activity/activity-store", optional = true }
+files-store = { path = "../../features/files/files-store", optional = true }
 meldframe-history = { path = "../../core/meldframe-history", optional = true }
 meldframe-module = { path = "../../core/meldframe-module", optional = true }
 meldframe-mcp-defs = { path = "../../core/meldframe-mcp-defs" }

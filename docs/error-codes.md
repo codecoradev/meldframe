@@ -71,6 +71,7 @@ row, a row has no variant, or two variants share a code.
 | `quota_ops_per_minute` | The workspace sent more ops in this minute than its rate allows (the count starts again at the next minute). Retryable. HTTP 429 with `Retry-After`. | Wait the time in the message (or `Retry-After`), then send the same batch again; the refused batch was not counted. |
 | `batch_too_large` | One call carries more ops than the batch limit (100), or more than the ops per minute of the workspace (no minute can hold it). HTTP 413. | Split the batch into calls of at most the limit in the message. |
 | `quota_storage` | The workspace used up its storage: the bytes of the ops it wrote. The op log only grows, so removing content does not free room, and a remove is refused too once the storage is used up. HTTP 413. | Do not retry. Ask the owner for more room. |
+| `files_full` | The workspace already holds the most files it may (500): the first op written to a new file id is refused, as is `POST /v1/files` and `create_file` (see the file list codes). Nothing was written, and the refusal counted nothing against the workspace's rate or storage. A build without the cargo feature `files` has no limit. A file that is there already still takes ops. HTTP 409. Not retryable until a file is deleted. | Delete a file you do not need (`delete_file`; an agent's delete waits for a person to approve it), or write to a file that already exists. Send the ops again after making room. |
 | `conflict` | A node the command touches was changed by another op after the `ifSeq` the caller sent. | Read the node again, rework the command on the new state, and send it with a fresh `ifSeq`. |
 | `invalid` | The op is malformed before it is applied: an empty batch, an empty or repeated idempotency key, an op that depends on itself, an empty or repeated dependency key, or more than 512 dependencies. | Fix the op as the message says and send it again. |
 | `dependency_rejected` | A dependency was not applied for this actor: it was refused, never sent, or belongs to another actor. | Resend the dependency first, or send the op without it. |
@@ -124,7 +125,7 @@ row or a row has no code.
 ## Approval routes (ADR-0022, slice 17)
 
 The routes of `meldframe-http-approvals` are the person's: `GET /v1/approvals` lists what waits in the workspace of the
-credential, oldest first, at most 100, each as `{id, actor, file, kind, nodeId, state, createdAt, expiresAt}` and never
+credential, oldest first, at most 100, each as `{id, actor, file, kind, nodeId, state, createdAt, expiresAt}` (`kind` is `remove_file` for an agent's delete of a whole file, ADR-0029, with `nodeId` the file's name) and never
 the command, a name, a text or the idempotency key, and `POST /v1/approvals/{id}/decision` with
 `{"decision": "approve"}` or `{"decision": "deny"}` answers one. They take the session cookie of a signed-in person
 only: a request with an `Authorization` header is judged as a bearer token alone and is `person_required`, an agent's
@@ -493,3 +494,43 @@ The access screens of the app layer (ADR-0022, slice 18; `meldframe-app-access`)
 | `not_allowed` | The row has no such button in its state (for example Approve on an active grant, or a tier picked on a grant that cannot be approved). | Press a button the row shows. |
 | `invalid` | The step is not allowed by a rule: Read cannot be left out of a cap. | Leave Read in. |
 | `expired` | The approval is past its time (15 minutes after the request); the row is taken off the screen. | Nothing: the agent asks again if it still needs the change. |
+
+## File list codes (ADR-0029)
+
+The file list is `GET` and `POST /v1/files`, `PATCH` and `DELETE /v1/files/{file}` and the MCP tools `list_files` (Read),
+`create_file` and `rename_file` (Change) and `delete_file` (Delete); the module is the cargo feature `files` of `apps/server`.
+Every route answers `Cache-Control: no-store` and in the shape of the transport codes above; the workspace is the credential's,
+so another workspace's file is `not_found`, never `forbidden`. A person's request from the page takes the session cookie and the
+`Origin` rule of every write; an agent's takes its bearer token, and its tier must hold the tool's (`forbidden` 403 otherwise).
+Besides `unauthenticated`, `rate_limited`, `too_large` (a body over 4,096 bytes), `bad_request` (a body that is not a JSON
+object), `unsupported_media_type` (415: a write whose `Content-Type` is not exactly one `application/json`, a `charset` or another
+case of the type being allowed), `quota_ops_per_minute` (a create or a rename counts as one call in the workspace's minute, like an op,
+and is refused with this code and 429 when the minute is full; a delete does not count) and `request_timeout`, these codes:
+
+| Code | Status | Meaning and typical cause | What an agent should do next |
+| --- | --- | --- | --- |
+| `invalid` | 400 | A file id that is empty, over 128 bytes or has a slash, a control or a hidden character; a title that is blank, over 128 characters or 512 bytes, or has a control character, a line break, a hidden character or a long run of combining marks (refused and never cleaned); a `limit` that is not 1 to 100 or not plain digits; a cursor the server did not give; a query member that is not `limit` or `after`; a body with a member that is not listed, or a `PATCH` with no `title` member (send `{"title": null}` to clear it). | Fix the input named in the message and send it again. |
+| `not_found` | 404 | The workspace has no such file: a rename or a delete of an id that was never made, was deleted, or belongs to another workspace. A caller whose policy for the delete is `Deny` gets `forbidden` instead, whether or not the file exists. | List the files again. |
+| `file_exists` | 409 | `POST /v1/files` or `create_file` named a file that is there already, whether it was made by this call or by its first op. The title of the refused call was not kept. | Use another id, or leave `file` out and let the server pick one. |
+| `files_full` | 409 | The workspace holds 500 files (see the gate refusal codes): `POST /v1/files`, `create_file` and the first op on a new id are refused (the first op costs the rate and the storage nothing, and leaves no empty file: a file is made by the first op that is accepted). | Delete a file, or write to one that exists. |
+| `unavailable` | 503 | The store cannot take the call (retryable). | Try again later. |
+
+A delete of a file is final: its ops, snapshots, batch headers with their notes, checkpoints and critique list go with it, the
+storage its ops took is given back to the workspace's quota, and the workspace's assets stay. An agent's delete is the approval
+path of the Delete tier (`approval_required`, `approval_denied`, `approval_expired`, listed above; the approval's `kind` is
+`remove_file`); an agent whose cap lacks the Delete tier is `forbidden` and opens no approval, whether or not the file exists, and a delete of an id the workspace
+does not have is `not_found` before any approval is opened. The approval is spent when the delete begins and given back if the
+store fails (`unavailable`), so the same call can be sent again. A delete denies every open approval for that file of any actor
+(a retry of the same call meets `approval_denied` for twice the approval's time and never the old approval), so a file made again under the id is not hit by what was asked or approved for the old one. A person's delete is made at once. The call log has one entry for
+each create, rename and delete, with the tool `create_file`, `rename_file` or `delete_file`, the file and the outcome, never a title.
+
+A file that is deleted ends its live sockets: `GET /v1/live/{file}` sends one last frame, `{"type": "fileDeleted", "room": <file>}`,
+and closes with code 4404 (in the range the protocol leaves to applications) and the reason `file_deleted`. The close is final for
+that file's stream: a client should not subscribe to the same file again by itself but read the file list (a rule the page implements in
+slice 2 of ADR-0029; the server does not enforce it, and a client that reconnects anyway is protected by the floor below). A write to the
+same id afterwards makes a new, empty file whose ops are numbered from above the old file's last number (the old head plus two for
+the first op: the number after the head is skipped, so the old head is never a number of the new file). A request to replay from a
+number of the old file, on `GET /v1/live/{file}?after=` or `GET /v1/files/{file}/changes?after=` (a number below that floor), is not answered with ops: it
+gets the `resync` marker with `afterSeq` the floor and `latestSeq` the head (`changes` answers the same marker and no op), and an `ifSeq` taken
+from the old file conflicts. A socket of another file, or of another workspace's file of the same id, is not told. `/v1/ws` has no stream
+and is not told: its next write to the id makes the new file.

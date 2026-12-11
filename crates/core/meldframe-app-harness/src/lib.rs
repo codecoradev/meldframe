@@ -96,6 +96,19 @@ impl World {
     /// A new editor that loads the file as it is now and opens its connection.
     pub fn join(&mut self, actor: &str, prefix: &str, session: u64) -> usize {
         let (nodes, seq) = self.room();
+        self.join_loaded(actor, prefix, session, nodes, seq)
+    }
+
+    /// A new editor that loaded `nodes` at `seq` (a copy that may be older than the file, or of a file that has since been
+    /// deleted and made again) and opens its connection.
+    pub fn join_loaded(
+        &mut self,
+        actor: &str,
+        prefix: &str,
+        session: u64,
+        nodes: Vec<Node>,
+        seq: u64,
+    ) -> usize {
         let app = App::new(actor, prefix, session, nodes, seq).unwrap();
         self.clients.push(Client {
             name: actor.to_string(),

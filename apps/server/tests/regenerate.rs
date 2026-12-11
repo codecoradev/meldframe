@@ -68,6 +68,18 @@ fn regenerate() {
         json!({"name": gb.name, "tier": gb.tier.as_str(), "description": gb.description,
         "inputSchema": meldframe_http::activity::input_schema()}),
     );
+    for name in [
+        meldframe_http::files::LIST_TOOL,
+        meldframe_http::files::CREATE_TOOL,
+        meldframe_http::files::RENAME_TOOL,
+        meldframe_http::files::DELETE_TOOL,
+    ] {
+        let t = server.registry().agent_tool(name).unwrap();
+        tools.push(
+            json!({"name": t.name, "tier": t.tier.as_str(), "description": t.description,
+            "inputSchema": meldframe_http::files::input_schema(name).unwrap()}),
+        );
+    }
     let doc = json!({"batchLimit": meldframe_http::mcp::MAX_BATCH, "tools": tools});
     let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../docs/mcp-tools.json");
     std::fs::write(path, serde_json::to_string_pretty(&doc).unwrap() + "\n").unwrap();

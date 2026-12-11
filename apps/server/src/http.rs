@@ -3,6 +3,8 @@
 
 mod changes;
 mod failure;
+#[cfg(feature = "files")]
+mod files;
 /// The reads of the state route of a checkpoint (ADR-0023).
 #[cfg(feature = "checkpoints")]
 mod past;

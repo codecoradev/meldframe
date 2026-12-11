@@ -23,10 +23,11 @@ fn index(r: &Refusal) -> usize {
         Refusal::RateExceeded { .. } => 6,
         Refusal::BatchTooLarge { .. } => 7,
         Refusal::StorageExceeded { .. } => 8,
+        Refusal::FilesFull { .. } => 9,
     }
 }
 
-const VARIANTS: usize = 9;
+const VARIANTS: usize = 10;
 
 fn samples() -> Vec<Refusal> {
     vec![
@@ -47,6 +48,7 @@ fn samples() -> Vec<Refusal> {
         },
         Refusal::BatchTooLarge { limit: 1 },
         Refusal::StorageExceeded { limit: 1 },
+        Refusal::FilesFull { limit: 1 },
     ]
 }
 
@@ -91,7 +93,8 @@ fn the_gate_codes_are_stable_and_apply_keeps_its_own() {
             "E_CYCLE",
             "quota_ops_per_minute",
             "batch_too_large",
-            "quota_storage"
+            "quota_storage",
+            "files_full"
         ]
     );
 }

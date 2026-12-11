@@ -4,13 +4,18 @@ use super::gate::Lift;
 use super::{
     Approval, ApprovalGate, ApprovalRefusal, ApprovalState, DecideError, Decision, Verdict,
 };
-use crate::rooms::ActivityEntry;
+use crate::rooms::{ActivityEntry, ActivityKind};
 use crate::{Gate, NodeFacts, Op, Principal, Refusal, Report};
 use meldframe_module::{Policy, RiskTier};
 use std::collections::hash_map::RandomState;
 use std::hash::{BuildHasher, Hasher};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+
+/// The approval a call spent, if it spent one (see [`Approvals::begin_file_delete`]).
+#[derive(Debug)]
+#[must_use = "a call that fails after spending an approval gives it back with Approvals::unspend"]
+pub struct Spent(Option<String>);
 
 /// The approvals of a process, and the log of their decisions.
 #[derive(Debug)]
@@ -119,6 +124,91 @@ impl Approvals {
         }
     }
 
+    /// The key every approval of a file delete carries: a delete of a file has no idempotency key of its own, and an
+    /// approval of it is one actor's, for one file, once.
+    pub const FILE_DELETE_KEY: &'static str = "delete_file";
+
+    /// Judge an agent's delete of a whole file (ADR-0029), as [`Approvals::submit`] judges the delete of a frame:
+    /// `policy` is what `Principal::policy` says for the Delete tier and the registry's policy of `delete_file`.
+    /// `Auto` needs no approval (a person's delete, or a registry that relaxes it) and spends one that covers the
+    /// file, so it cannot admit a later delete; `Deny` is `forbidden` and opens nothing; `Ask` opens a pending
+    /// approval (or finds the one that covers it) and says `Required`, `Denied` or `Expired`, and an approved one is
+    /// consumed here and lets the delete through, once. The approval's kind is `remove_file` and its node the file.
+    pub fn submit_file_delete(
+        &mut self,
+        who: &Principal,
+        file: &str,
+        policy: Policy,
+        at: u64,
+    ) -> Result<(), ApprovalRefusal> {
+        self.begin_file_delete(who, file, policy, at).map(|_| ())
+    }
+
+    /// [`Approvals::submit_file_delete`] that says which approval it spent, so a caller whose delete then fails in the
+    /// store can give it back with [`Approvals::unspend`]: a database that is down must not burn the person's answer.
+    pub fn begin_file_delete(
+        &mut self,
+        who: &Principal,
+        file: &str,
+        policy: Policy,
+        at: u64,
+    ) -> Result<Spent, ApprovalRefusal> {
+        self.expire_due(at);
+        let (key, command) = (Self::FILE_DELETE_KEY, format!("remove_file:{file}"));
+        let covering = |s: &Self, state| s.matching_raw(who, file, key, &command, state);
+        match policy {
+            Policy::Auto => {
+                let mut spent = Spent(None);
+                if let Some(i) = covering(self, Some(ApprovalState::Approved)) {
+                    self.items[i].state = ApprovalState::Consumed;
+                    spent = Spent(Some(self.items[i].id.clone()));
+                }
+                return Ok(spent);
+            }
+            Policy::Deny => {
+                return Err(ApprovalRefusal::Refused(Refusal::Forbidden {
+                    tier: RiskTier::Delete,
+                    policy: Policy::Deny,
+                }));
+            }
+            Policy::Ask => {}
+        }
+        let i = match covering(self, None) {
+            Some(i) => i,
+            None => self.open(
+                who,
+                file,
+                (key, command),
+                (ActivityKind::RemoveFile, file.to_owned()),
+                at,
+            )?,
+        };
+        let id = self.items[i].id.clone();
+        match self.items[i].state {
+            ApprovalState::Pending | ApprovalState::Consumed => {
+                Err(ApprovalRefusal::Required { id })
+            }
+            ApprovalState::Denied => Err(ApprovalRefusal::Denied { id }),
+            ApprovalState::Expired => Err(ApprovalRefusal::Expired { id }),
+            ApprovalState::Approved => {
+                self.items[i].state = ApprovalState::Consumed;
+                Ok(Spent(Some(id)))
+            }
+        }
+    }
+
+    /// Give back the approval a call spent, when the call failed after that: an approval that [`Approvals::begin_file_delete`]
+    /// consumed is Approved again (unless its time ran out meanwhile, when the next scan expires it). Nothing happens
+    /// for a call that spent none, or an approval that is not Consumed any more.
+    pub fn unspend(&mut self, spent: Spent) {
+        if let Some(id) = spent.0
+            && let Some(a) = self.items.iter_mut().find(|a| a.id == id)
+            && a.state == ApprovalState::Consumed
+        {
+            a.state = ApprovalState::Approved;
+        }
+    }
+
     /// Open a pending approval for `op`, or return the one that already covers it (same workspace, actor, file
     /// and whole op, not yet consumed): asking again never opens a second one.
     pub fn request(
@@ -215,12 +305,22 @@ impl Approvals {
         op: &Op,
         state: Option<ApprovalState>,
     ) -> Option<usize> {
-        let command = format!("{op:?}");
+        self.matching_raw(who, file, &op.key, &format!("{op:?}"), state)
+    }
+
+    fn matching_raw(
+        &self,
+        who: &Principal,
+        file: &str,
+        key: &str,
+        command: &str,
+        state: Option<ApprovalState>,
+    ) -> Option<usize> {
         self.items.iter().rposition(|a| {
             a.workspace == who.workspace
                 && a.actor == who.actor
                 && a.file == file
-                && a.key == op.key
+                && a.key == key
                 && a.command == command
                 && a.state != ApprovalState::Consumed
                 && state.is_none_or(|s| a.state == s)
@@ -245,9 +345,20 @@ impl Approvals {
                 policy: Policy::Deny,
             }));
         }
-        self.check_room(who)?;
-        let command = format!("{op:?}");
         let (kind, node_id) = ActivityEntry::describe(&op.command);
+        self.open(who, file, (&op.key, format!("{op:?}")), (kind, node_id), at)
+    }
+
+    /// Open a pending approval and return its place. The caller has checked that none covers the call.
+    fn open(
+        &mut self,
+        who: &Principal,
+        file: &str,
+        (key, command): (&str, String),
+        (kind, node_id): (ActivityKind, String),
+        at: u64,
+    ) -> Result<usize, ApprovalRefusal> {
+        self.check_room(who)?;
         self.issued += 1;
         let id = self.next_id();
         self.items.push(Approval {
@@ -255,7 +366,7 @@ impl Approvals {
             workspace: who.workspace.clone(),
             actor: who.actor.clone(),
             file: file.into(),
-            key: op.key.clone(),
+            key: key.into(),
             kind,
             node_id,
             state: ApprovalState::Pending,

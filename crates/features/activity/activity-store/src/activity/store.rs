@@ -36,6 +36,12 @@ pub struct MemoryBatches {
 }
 
 impl MemoryBatches {
+    /// Drop the headers of a file that was removed (ADR-0029), as the cascade of the Postgres schema does. Its numbers
+    /// start again from 1 if the name is used again, as for a file that never had any.
+    pub fn forget(&self, workspace: &str, file: &str) {
+        let _held = crate::keyed::forget(&self.files, workspace, file);
+    }
+
     /// A store with caps other than the default.
     pub fn with_caps(caps: Caps) -> Self {
         MemoryBatches {

@@ -29,6 +29,30 @@ impl Replica {
         self.resync_doc(Doc::of_nodes(nodes), seq, applied)
     }
 
+    /// The file this replica follows was deleted and made again under the same name, and the new file is empty at `seq`
+    /// (a file made again counts from above the old head, ADR-0029): start again as that empty file. Nothing of the old
+    /// file is kept: the pending ops were written against a document that is gone, so they are all dropped, with their
+    /// number returned (they cannot be recovered), and the undo history starts empty. Refused when `seq` is below the number
+    /// already applied (a new file never numbers below the old one) or the empty file is refused: then nothing is dropped and
+    /// the replica is as it was. Follow the stream from `seq` after it.
+    pub fn restart(&mut self, seq: u64) -> Result<usize, ResyncError> {
+        if seq < self.seq {
+            return Err(ResyncError::Behind {
+                have: self.seq,
+                got: seq,
+            });
+        }
+        // The pending ops are set aside so that `resync_doc` replays none of them, and put back if it refuses.
+        let held = std::mem::take(&mut self.pending);
+        match self.resync_doc(Doc::default(), seq, &[]) {
+            Ok(_) => Ok(held.len()),
+            Err(e) => {
+                self.pending = held;
+                Err(e)
+            }
+        }
+    }
+
     /// Like [`Replica::resync`] for a file with variables.
     pub fn resync_doc(
         &mut self,

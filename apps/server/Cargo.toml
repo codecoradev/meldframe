@@ -20,7 +20,7 @@ dev = ["dev-tokens", "example"]
 # Everything a release build has: the feature modules that are for users, and none of the development aids (`example`,
 # `dev-tokens`). CI builds with `--no-default-features --features release` and checks what the binary does not hold
 # (`scripts/ci/release-binary.sh`, ADR-0022, slice 13a).
-release = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+release = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 # Development tokens (ADR-0022, slice 13a): the only code that reads MELDFRAME_DEV_TOKENS, MELDFRAME_REVIEWERS and
 # MELDFRAME_DEV_TOKEN_KINDS and builds the table. Opt-in, not in `default`: the development recipes and the tests that
 # start the binary turn it on. With it off a set variable is a start-up error that names it; with it on in a release
@@ -60,6 +60,11 @@ activity = ["mcp", "dep:activity-store", "activity-store/activity", "meldframe-h
 # and the tie is kept so that no feature set changes in that slice).
 checkpoints = ["mcp", "activity", "activity-store/checkpoints", "meldframe-http/checkpoints"]
 
+# The file list (ADR-0029): list, create, rename and delete a workspace's files, as routes and four MCP tools. The list
+# itself (the store and the limit on implicit creation) is always built; this feature is the surface. It is an MCP
+# tool surface, so it needs `mcp`.
+files = ["mcp", "meldframe-http/files"]
+
 [dependencies]
 meldframe-http = { path = "../../crates/integrations/meldframe-http" }
 meldframe-host = { path = "../../crates/core/meldframe-host" }
@@ -79,6 +84,7 @@ variables-import = { path = "../../crates/features/variables-import/variables-im
 html-import = { path = "../../crates/features/html-import/html-import", optional = true }
 activity-store = { path = "../../crates/features/activity/activity-store", optional = true }
 meldframe-protocol = { path = "../../crates/core/meldframe-protocol" }
+files-store = { path = "../../crates/features/files/files-store" }
 meldframe-stream = { path = "../../crates/core/meldframe-stream" }
 meldframe-text = { path = "../../crates/core/meldframe-text" }
 serde_json = { version = "1", features = ["float_roundtrip"] }
@@ -117,6 +123,7 @@ meldframe-store-contract = { path = "../../crates/core/meldframe-store-contract"
 sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "postgres"] }
 meldframe-activity = { path = "../../crates/core/meldframe-activity" }
 activity-store = { path = "../../crates/features/activity/activity-store", features = ["activity", "checkpoints", "contract"] }
+files-store = { path = "../../crates/features/files/files-store", features = ["contract"] }
 meldframe-render = { path = "../../crates/core/meldframe-render" }
 meldframe-app = { path = "../../crates/app/meldframe-app" }
 meldframe-app-harness = { path = "../../crates/core/meldframe-app-harness" }
@@ -137,7 +144,12 @@ rmcp = { version = "3.10", default-features = false, features = ["client", "serv
 reqwest = { version = "0.13", default-features = false, features = ["json"] }
 
 # A test that needs a cargo feature is not built without it, so `cargo test -p meldframe-server --no-default-features`
-# still proves that a feature left out removes its tools.
+# still proves that a feature left out removes its tools, and a test that says `cfg(not(feature = "x"))` runs only when x
+# is off. That holds only while no dev-dependency turns this crate's default features back on (cargo unifies features
+# across the build): `meldframe-app-harness` names this crate with `default-features = false` for that reason, and a new
+# dev-dependency that depends on `meldframe-server` must do the same, or those tests build with every feature and run no
+# test (the `files_feature_off` and `agent_metadata_off` tests did that until this was found). `agent_metadata_off` also
+# needs `--features dev-tokens`: `cargo test -p meldframe-server --no-default-features --features dev-tokens`.
 [[test]]
 name = "server_limits"
 required-features = ["mcp"]
@@ -180,7 +192,7 @@ required-features = ["mcp"]
 
 [[test]]
 name = "catalogue"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "files"]
 
 [[test]]
 name = "demo"
@@ -300,7 +312,7 @@ required-features = ["activity"]
 
 [[test]]
 name = "reviewer_kind"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 [[test]]
 name = "reviewer_binary"
@@ -365,7 +377,7 @@ required-features = ["variant"]
 # The catalogue it rewrites holds the tool of every one of these modules.
 [[test]]
 name = "regenerate"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "files"]
 
 [[test]]
 name = "capture_calls"
@@ -395,24 +407,24 @@ required-features = ["mcp", "example"]
 # ADR-0022, slice 15a: the whole server as `main.rs` wires it, so every feature that adds a tool or a route is on.
 [[test]]
 name = "principal_routes"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 [[test]]
 name = "principal_delete"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 # ADR-0022, slice 17: the person's routes for approvals, on the world of slice 15a with a cookie authenticator.
 [[test]]
 name = "approvals_routes"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 [[test]]
 name = "approvals_hostile"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 [[test]]
 name = "approvals_input"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 # ADR-0022, slice 15b: `/mcp` as an OAuth protected resource. These use the world of slice 15a (every tool), so they
 # need every feature; the env test runs the real binary and needs only `mcp`.
@@ -423,20 +435,20 @@ required-features = ["example"]
 
 [[test]]
 name = "agent_metadata_routes"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 [[test]]
 name = "agent_challenge"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 [[test]]
 name = "agent_whoami"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 # ADR-0022, slice 15c: the bearer resolver behind the real MCP route, with the fake provider.
 [[test]]
 name = "agent_bearer"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 [[test]]
 name = "agent_metadata_env"
@@ -470,20 +482,58 @@ required-features = ["dev-tokens"]
 # serves, but not `dev-tokens`: it signs in; one case of it needs a development token and is built only with the feature.
 [[test]]
 name = "boot_oidc"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 # E2.2 with the tiers handled by Meldframe (`MELDFRAME_TIER_SCOPES` off, tokens as Gatehouse issues them): the story of a first
 # connection through the real binary, from no credential to the revoke.
 [[test]]
 name = "boot_oidc_tiers_off"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 # Every way a session or a grant ends closes the sockets it opened, through the real binary.
 [[test]]
 name = "boot_sockets"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
 
 # The same on Postgres, with a restart of the server in the middle (skips without `DATABASE_URL`).
 [[test]]
 name = "boot_pg"
-required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints"]
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+
+# ADR-0029: the file list, on the world of slice 15a with the file routes, the snapshot route and the live socket merged.
+[[test]]
+name = "files_routes"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+
+[[test]]
+name = "files_tools"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+
+[[test]]
+name = "files_delete"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+
+[[test]]
+name = "files_limits"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+
+[[test]]
+name = "files_pg"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+
+[[test]]
+name = "files_hostile"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+
+[[test]]
+name = "files_generations"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+
+[[test]]
+name = "files_body"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+
+[[test]]
+name = "files_order"
+required-features = ["mcp", "capture", "assets", "design-review", "export", "variables-import", "html-import", "variant", "activity", "checkpoints", "files"]
+

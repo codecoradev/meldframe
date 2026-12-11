@@ -125,6 +125,22 @@ impl<D: Clone, E: Clone> Hub<D, E> {
         self.subscribe_as(id, from_seq, now)
     }
 
+    /// The file is at `latest` and this hub is not: the hub missed ops (a file that was deleted and made again counts from a
+    /// number above its old head, ADR-0029, and a hub that outlived the delete still holds the old one). Nothing it holds can
+    /// be replayed across the jump, so its window is dropped and every stream resyncs, as for a skipped number in
+    /// [`Hub::publish`]; the store covers the range. Does nothing when the hub is at `latest` or ahead of it.
+    pub fn catch_up(&mut self, latest: u64) {
+        if latest <= self.latest {
+            return;
+        }
+        self.latest = latest;
+        self.window.clear();
+        for s in self.streams.values_mut() {
+            s.stalled = true;
+            s.marker_sent = false;
+        }
+    }
+
     /// Open a stream under an id the caller keeps unique (the cap is the caller's to check).
     pub(crate) fn subscribe_as(
         &mut self,
