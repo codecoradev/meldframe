@@ -1,7 +1,8 @@
 // The browser I/O of the Rune web app in Chromium (E8.4.2): a Blob download, the clipboard from a person's click, an external link
 // in another tab, and what is refused. The page is the build of `build.sh` on the scene file, the calls are the wasm exports `io_save`, `io_copy_text` and
-// `io_copy_png` and `io_open` (the bridge, `meldframe-browser-io`), made from the click handler of a button that Playwright presses with the
-// real mouse, so there is a person's input behind them.
+// `io_copy_png` and `io_open` (the bridge, `meldframe-browser-io`; a link goes through the app layer's link rule first, and `source` says
+// where its text came from), made from the click handler of a button that Playwright presses with the real mouse, so there is a person's
+// input behind them.
 //
 //   bash apps/web-rune/build.sh && node apps/web-rune/scripts/io-e2e.mjs [--dir DIR]
 //
@@ -77,7 +78,7 @@ async function open(context) {
         };
         run('save', (io, a) => io.io_save(a.name, a.mime, a.length ? new Uint8Array(a.length).fill(a.fill) : new Uint8Array(a.bytes)));
         run('copyText', (io, a) => io.io_copy_text(a.text));
-        run('open', (io, a) => io.io_open(a.url));
+        run('open', (io, a) => io.io_open(a.url, a.source));
         run('copyPng', (io, a) => io.io_copy_png(new Uint8Array(a.bytes)));
         globalThis.__direct = async (fn, a) => {
             const io = await import('./app.js');
@@ -166,7 +167,7 @@ try {
     });
     const tabs = [];
     granted.on('page', (p) => tabs.push(p));
-    const [tab] = await Promise.all([granted.waitForEvent('page', { timeout: 5_000 }), press(page, 'open', { url: 'https://docs.example.org/start?x=1#y' })]);
+    const [tab] = await Promise.all([granted.waitForEvent('page', { timeout: 5_000 }), press(page, 'open', { url: 'https://docs.example.org/start?x=1#y', source: 'person' })]);
     await tab.waitForLoadState('domcontentloaded').catch(() => {});
     check(tab.url() === 'https://docs.example.org/start?x=1#y', 'a click opens a plain https link in another tab', tab.url());
     // Playwright still names the page that opened a tab (`tab.opener()`), whatever the flags; what the tab itself can reach is `window.opener`.
@@ -184,7 +185,7 @@ try {
     let linksRefused = true;
     let linkLeaked = 0;
     for (const url of hostileLinks) {
-        const out = await press(page, 'open', { url });
+        const out = await press(page, 'open', { url, source: 'person' });
         linksRefused &&= out === 'threw:the address is not a link that may be opened';
         if (url.length > 3 && out.includes(url.slice(0, 20))) linkLeaked += 1;
     }

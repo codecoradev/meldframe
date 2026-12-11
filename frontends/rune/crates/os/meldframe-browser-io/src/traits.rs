@@ -1,7 +1,8 @@
 //! The seams: what a shell asks of the browser, and the adapters that answer "not here".
 
-use crate::link::{Link, LinkRefused};
+use crate::link::Link;
 use crate::name::{NameRefused, download_name, media_type};
+use meldframe_text::LinkRefused;
 
 /// Why an I/O call did not happen.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -10,7 +11,7 @@ pub enum IoError {
     Unavailable,
     /// The name or the type was refused before anything was made.
     Refused(NameRefused),
-    /// The URL is not a link that may be opened ([`crate::check_url`]).
+    /// The URL is not a link that may be opened ([`meldframe_text::check_url`]).
     LinkRefused(LinkRefused),
     /// The browser said no (a permission, no focus, no person's input behind the call).
     Browser,

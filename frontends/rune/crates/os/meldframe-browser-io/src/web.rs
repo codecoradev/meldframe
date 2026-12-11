@@ -2,9 +2,10 @@
 //! straight from the call it was given, so a clipboard write is made in the person's input callback and not after an await.
 
 use crate::intake::{MAX_UPLOAD_BYTES, Refusal, check_read};
-use crate::link::{Link, check_url};
+use crate::link::Link;
 use crate::traits::{Clipboard, Download, IoError, Opener, save_check};
 use js_sys::{Promise, Uint8Array};
+use meldframe_text::check_url;
 use wasm_bindgen::prelude::*;
 use wasm_bindgen_futures::JsFuture;
 
@@ -85,9 +86,9 @@ impl Opener for WebOpener {
     }
 }
 
-/// Open `url` if it passes the rule of a link, for a script of the page and for the checks. The shell opens a [`Link`] through
-/// [`WebOpener`]; this takes text, so nothing that came from a model may be given to it, and nothing in the app layer or the shell
-/// calls it: the rule here is the second look, not the permission.
+/// Open `url` in another tab if it passes the rule of an address. This takes text of the run, so it is the second look and not the
+/// permission: `io_open` of `meldframe-web-rune` calls it for a link the app layer's link rule (`meldframe-app`, `link_rule`) let
+/// through and found to be of another origin, and nothing else does.
 pub fn open_checked(url: &str) -> Result<(), IoError> {
     check_url(url).map_err(IoError::LinkRefused)?;
     open_tab(url).map_err(|_| IoError::Browser)
