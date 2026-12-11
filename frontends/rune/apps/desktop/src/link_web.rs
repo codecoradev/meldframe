@@ -8,7 +8,7 @@
 
 use crate::feedback::Restart;
 use crate::{Incoming, Notice, State};
-use meldframe_app::{AccessOp, Action, App};
+use meldframe_app::{AccessOp, Action, App, FilesOp};
 use meldframe_net_web::{Waker, WebConfig, WebNet};
 use std::cell::RefCell;
 use std::collections::VecDeque;
@@ -50,12 +50,31 @@ impl State {
     pub fn connect_web(config: WebConfig) -> State {
         let app =
             App::new(&config.actor, "web", session(), Vec::new(), 0).expect("an empty file loads");
-        State {
+        let mut state = State {
             file: Some(config.file.clone()),
             actor: config.actor.clone(),
+            files_origin: Some(config.server.clone()),
             web_config: Some(config),
             ..State::of(app)
-        }
+        };
+        state.mark_current();
+        state
+    }
+
+    /// A page with no file: it opens on the list of the workspace's files (ADR-0029, slice 2), asked of the page's own `origin`, as the
+    /// person `actor`. There is no browser half, because no file is open: the list's requests go out by themselves
+    /// (`files.rs`), and Open on a row navigates the page to `?file=<id>`.
+    pub fn files_web(origin: &str, actor: &str) -> State {
+        let app = App::new(actor, "web", session(), Vec::new(), 0).expect("an empty file loads");
+        let mut state = State {
+            actor: actor.to_owned(),
+            files_origin: Some(origin.to_owned()),
+            ..State::of(app)
+        };
+        state.act(Action::Files {
+            op: FilesOp::Show {},
+        });
+        state
     }
 
     /// Start the browser half. Rune calls this once, with the waker the half uses to ask for a

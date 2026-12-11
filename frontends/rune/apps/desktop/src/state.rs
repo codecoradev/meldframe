@@ -105,6 +105,9 @@ pub struct State {
     pub(crate) error_focused: bool,
     /// What the Export section and dialog use of the platform: the file save, the clipboard and whether a PNG can be drawn (`export`).
     pub(crate) export_io: crate::export::ExportIo,
+    /// The origin the requests of the file list go to in the browser, which has no file to ask through (`files.rs`): the page's own.
+    #[cfg(target_arch = "wasm32")]
+    pub(crate) files_origin: Option<String>,
 }
 
 impl State {
@@ -152,6 +155,8 @@ impl State {
             menu: None,
             error_focused: false,
             export_io: crate::export::ExportIo::default(),
+            #[cfg(target_arch = "wasm32")]
+            files_origin: None,
         }
     }
 
@@ -173,9 +178,12 @@ impl State {
             clock: self.clock,
             restart: self.restart.take(),
             export_io: self.export_io.clone(),
+            #[cfg(target_arch = "wasm32")]
+            files_origin: self.files_origin.take(),
             ..State::of(app)
         };
         *self = kept;
+        self.mark_current();
         self.app.set_layout_on_canvas(layout);
         self.apply(Action::Camera {
             op: CameraOp::SetViewport {
@@ -242,6 +250,8 @@ impl State {
 
     /// Hand the effects of the app to the half of this target; a state with none keeps them in its outbox.
     pub(crate) fn route(&mut self, effects: Vec<Effect>) {
+        // The file list's own effects first: another file is opened by the shell, and in the browser the list's requests go out by themselves.
+        let effects = self.take_file_effects(effects);
         #[cfg(target_arch = "wasm32")]
         if let Some(net) = &mut self.net {
             net.sync(effects, &self.app.state().connection);

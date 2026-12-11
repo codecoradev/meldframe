@@ -3,8 +3,9 @@
 //! (E8.4.2, slice 3) `open_live` starts the shell on the page's own
 //! origin, reading the file of the dev server through the dev proxy (`scripts/proxy.mjs`, which
 //! adds the development token). The page args say which file and actor: `?file=` and `?actor=`,
-//! read by [`page_args_of`]; the defaults are the seeded file and the dev token's actor, which the
-//! proxy authenticates as.
+//! read by [`page_args_of`]; the default actor is the dev token's, which the proxy authenticates as.
+//! With no `?file=` the editor root opens the list of the workspace's files (ADR-0029, slice 2) and the
+//! bar root (`?root=bar`, what the transport scripts ask for) the seeded file, as before.
 
 #[cfg(target_arch = "wasm32")]
 use crate::web;
@@ -33,14 +34,15 @@ fn init() -> State {
         .expect("open_live made the state before the app started")
 }
 
-/// The `file` and `actor` of a query string (`?file=x&actor=y`, as `location.search` says it), or
-/// the defaults for one that is missing or empty. A name the app layer's text rules refuse (not
+/// The `file` and `actor` of a query string (`?file=x&actor=y`, as `location.search` says it): no
+/// file for one that is missing or empty (the page then opens the list of files), the default actor
+/// for an actor that is missing or empty. A name the app layer's text rules refuse (not
 /// `.` or `..`, no hidden character, within the cap: `meldframe_text`, the rules every other
 /// entry of a file name has) is an error with fixed words, not a request: `GET /v1/` answered 404
 /// and the page sat at "Reconnecting". The server reads the actor from the credential, not from
 /// here, so a wrong `?actor=` is accepted if it is text, and what it costs is in `AGENTS.md`.
 #[cfg(any(target_arch = "wasm32", test))]
-pub(crate) fn page_args_of(query: &str) -> Result<(String, String), &'static str> {
+pub(crate) fn page_args_of(query: &str) -> Result<(Option<String>, String), &'static str> {
     let one = |name: &str| {
         for pair in query.trim_start_matches('?').split('&') {
             let (k, v) = pair.split_once('=').unwrap_or((pair, ""));
@@ -51,17 +53,15 @@ pub(crate) fn page_args_of(query: &str) -> Result<(String, String), &'static str
         String::new()
     };
     let (file, actor) = (one("file"), one("actor"));
-    let file = if file.is_empty() {
-        meldframe_net_web::DEFAULT_FILE.to_string()
-    } else {
-        file
-    };
+    let file = (!file.is_empty()).then_some(file);
     let actor = if actor.is_empty() {
         meldframe_net_web::DEFAULT_ACTOR.to_string()
     } else {
         actor
     };
-    meldframe_text::file_name(&file).map_err(|_| "?file= is not a usable file name")?;
+    if let Some(file) = &file {
+        meldframe_text::file_name(file).map_err(|_| "?file= is not a usable file name")?;
+    }
     meldframe_text::actor(&actor).map_err(|_| "?actor= is not a usable actor name")?;
     Ok((file, actor))
 }
@@ -131,19 +131,35 @@ pub fn open_live_actor(bar: bool, actor: String) -> Result<(), JsError> {
 }
 
 #[cfg(target_arch = "wasm32")]
-fn open_live_with(file: String, actor: String, bar: bool) -> Result<(), JsError> {
+fn open_live_with(file: Option<String>, actor: String, bar: bool) -> Result<(), JsError> {
     let origin = web_sys::window()
         .and_then(|w| w.location().origin().ok())
         .ok_or_else(|| JsError::new("the page has no origin"))?;
     let query = web_sys::window()
         .and_then(|w| w.location().search().ok())
         .unwrap_or_default();
-    let config = WebConfig::of(&origin, file, actor)
-        .map_err(|e| JsError::new(&e.to_string()))?
-        .with_fallback(crate::poll::fallback_of(&query));
-    // A file pasted or dropped on the page goes to the server of the page's own origin.
-    crate::intake::install(config.clone());
-    let mut state = State::connect_web(config);
+    // No file: the editor root lists the workspace's files, the bar root keeps the seeded one.
+    let file = match (file, bar) {
+        (Some(file), _) => Some(file),
+        (None, true) => Some(meldframe_net_web::DEFAULT_FILE.to_string()),
+        (None, false) => None,
+    };
+    let mut state = match file {
+        Some(file) => {
+            let config = WebConfig::of(&origin, file, actor)
+                .map_err(|e| JsError::new(&e.to_string()))?
+                .with_fallback(crate::poll::fallback_of(&query));
+            // A file pasted or dropped on the page goes to the server of the page's own origin.
+            crate::intake::install(config.clone());
+            State::connect_web(config)
+        }
+        None => {
+            // The list asks the page's own origin, which `WebConfig` checks (http or https, no credentials in it).
+            let config = WebConfig::of(&origin, "-", actor)
+                .map_err(|e| JsError::new(&e.to_string()))?;
+            State::files_web(&config.server, &config.actor)
+        }
+    };
     state.set_export_io(crate::export_io::web());
     START.with(|s| *s.borrow_mut() = Some(state));
     App::new(entry_spec(bar, init))
@@ -166,10 +182,10 @@ mod tests {
     fn a_space_reaches_the_app_as_a_space_whichever_way_the_query_wrote_it() {
         // `%20` is what the address bar keeps, `+` is what `URLSearchParams` writes again (the page of a refused browser).
         for query in ["?live=1&file=f%20x", "?live=1&file=f+x"] {
-            assert_eq!(page_args_of(query).unwrap().0, "f x", "{query}");
+            assert_eq!(page_args_of(query).unwrap().0.as_deref(), Some("f x"), "{query}");
         }
         // A plus that is meant is `%2B`, and `URLSearchParams` writes it so.
-        assert_eq!(page_args_of("?file=f%2Bx").unwrap().0, "f+x");
+        assert_eq!(page_args_of("?file=f%2Bx").unwrap().0.as_deref(), Some("f+x"));
     }
 
     #[test]
@@ -182,16 +198,17 @@ mod tests {
     }
 
     #[test]
-    fn a_missing_or_empty_name_is_the_default() {
-        let defaults = (
-            meldframe_net_web::DEFAULT_FILE.to_string(),
-            meldframe_net_web::DEFAULT_ACTOR.to_string(),
-        );
-        assert_eq!(page_args_of(""), Ok(defaults.clone()));
-        assert_eq!(page_args_of("?live=1&file=&actor="), Ok(defaults));
+    fn a_missing_or_empty_file_is_none_and_a_missing_actor_is_the_default() {
+        let list_first = (None, meldframe_net_web::DEFAULT_ACTOR.to_string());
+        assert_eq!(page_args_of(""), Ok(list_first.clone()));
+        assert_eq!(page_args_of("?live=1&file=&actor="), Ok(list_first));
         assert_eq!(
             page_args_of("?actor=user:dev&file=f1"),
-            Ok(("f1".to_string(), "user:dev".to_string()))
+            Ok((Some("f1".to_string()), "user:dev".to_string()))
+        );
+        assert_eq!(
+            page_args_of("?live=1"),
+            Ok((None, meldframe_net_web::DEFAULT_ACTOR.to_string()))
         );
     }
 

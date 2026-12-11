@@ -22,6 +22,7 @@ mod activity;
 pub mod editor;
 mod export;
 mod feedback;
+mod files;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod flight;
 #[cfg(not(target_arch = "wasm32"))]

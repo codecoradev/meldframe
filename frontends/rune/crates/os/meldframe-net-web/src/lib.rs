@@ -31,6 +31,7 @@
 mod clock;
 mod config;
 mod driver;
+mod files;
 #[cfg(target_arch = "wasm32")]
 mod fetch;
 #[cfg(target_arch = "wasm32")]
@@ -46,6 +47,7 @@ mod timer;
 
 pub use config::{ConfigError, DEFAULT_ACTOR, DEFAULT_FILE, WebConfig};
 pub use driver::WebNet;
+pub use files::{carry_files, file_url, open_file, page_origin};
 #[cfg(target_arch = "wasm32")]
 pub use fetch::upload;
 pub use meldframe_net_core::link::Fallback;

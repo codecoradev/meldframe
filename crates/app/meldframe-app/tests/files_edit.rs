@@ -374,6 +374,16 @@ fn opening_the_file_that_is_open_goes_back_to_the_editor_and_any_other_is_the_sh
 fn hide_goes_back_and_the_page_holds_the_plain_keys_while_it_shows() {
     let mut l = two();
     assert!(l.app.state().files.shown);
+    // A page that started on the list has no editor to go back to: the step is refused and the page stays.
+    op(&mut l, FilesOp::Hide {});
+    assert!(l.app.state().files.shown);
+    assert_eq!(refused(&mut l), ["not_allowed"]);
+    op(
+        &mut l,
+        FilesOp::SetCurrent {
+            id: Some("a".into()),
+        },
+    );
     op(&mut l, FilesOp::Hide {});
     assert!(!l.app.state().files.shown);
 }

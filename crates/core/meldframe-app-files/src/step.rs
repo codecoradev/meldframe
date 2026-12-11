@@ -29,9 +29,10 @@ pub(crate) fn show(s: &mut FilesState, out: &mut Out) {
     fetch_first(s, out);
 }
 
-/// Back to the editor. Refused when the file it shows is gone: there is nothing to go back to.
+/// Back to the editor. Refused when the file it shows is gone, or when there is none (a page that started on the list): there is
+/// nothing to go back to.
 pub(crate) fn hide(s: &mut FilesState, out: &mut Out) {
-    if s.gone.is_some() {
+    if s.gone.is_some() || s.current.is_none() {
         out.refuse("not_allowed");
     } else {
         s.shown = false;

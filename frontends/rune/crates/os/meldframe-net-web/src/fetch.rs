@@ -36,16 +36,26 @@ pub async fn call(
     path: &str,
     body: Option<&str>,
 ) -> Result<Answer, NoAnswer> {
+    call_at(&config.server, method, path, body).await
+}
+
+/// [`call`] for a server named by its origin alone: the requests that belong to no file (the file list) have no [`WebConfig`].
+pub async fn call_at(
+    server: &str,
+    method: Method,
+    path: &str,
+    body: Option<&str>,
+) -> Result<Answer, NoAnswer> {
     #[cfg(not(target_arch = "wasm32"))]
     {
-        let _ = (config, method, path, body);
+        let _ = (server, method, path, body);
         Err(NoAnswer)
     }
     #[cfg(target_arch = "wasm32")]
     {
         let kind = crate::proxy::content_type(method);
         send(
-            config,
+            server,
             method,
             path,
             kind,
@@ -70,7 +80,7 @@ pub async fn upload(config: &WebConfig, bytes: &[u8]) -> Result<Answer, NoAnswer
         let kind = Some(meldframe_net_core::UPLOAD_CONTENT_TYPE);
         let timeout = crate::proxy::upload_timeout_ms(bytes.len());
         send(
-            config,
+            &config.server,
             Method::Post,
             meldframe_net_core::upload_path(),
             kind,
@@ -83,7 +93,7 @@ pub async fn upload(config: &WebConfig, bytes: &[u8]) -> Result<Answer, NoAnswer
 
 #[cfg(target_arch = "wasm32")]
 async fn send(
-    config: &WebConfig,
+    server: &str,
     method: Method,
     path: &str,
     content_type: Option<&str>,
@@ -108,7 +118,7 @@ async fn send(
             .map_err(|_| NoAnswer)?;
         init.set_headers(&headers);
     }
-    let url = format!("{}{path}", config.server);
+    let url = format!("{server}{path}");
     let window = web_sys::window().ok_or(NoAnswer)?;
     let promise = window.fetch_with_str_and_init(&url, &init);
     let response: Response = JsFuture::from(promise)

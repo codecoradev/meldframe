@@ -23,12 +23,14 @@ impl State {
     pub fn connect(config: Config) -> State {
         let app = App::new(&config.actor, "desktop", session(), Vec::new(), 0)
             .expect("an empty file loads");
-        State {
+        let mut state = State {
             file: Some(config.file.clone()),
             actor: config.actor.clone(),
             config: Some(config),
             ..State::of(app)
-        }
+        };
+        state.mark_current();
+        state
     }
 
     /// The server of the environment (`MELDFRAME_SERVER`, `MELDFRAME_FILE`, `MELDFRAME_ACTOR`, and the token of

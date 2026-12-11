@@ -12,7 +12,7 @@
 //! shortcut sheet above it.
 
 use crate::state::{connection_words, status_words};
-use crate::{State, activity, canvas, feedback, overlay, panels, spec_with};
+use crate::{State, activity, canvas, feedback, files, overlay, panels, spec_with};
 use activity_ui_rune::{tab_badge, tab_badge_label};
 use editor_layout_rune::{Hooks, Info, Parts, editor};
 use layers_ui_rune::layers_panel;
@@ -50,6 +50,13 @@ const HOOKS: Hooks<State> = Hooks {
 
 /// The editor layout around the canvas of the app layer.
 pub fn view(state: &State, cx: &mut Cx<State>) -> El {
+    // The file list takes the window while the app layer shows it (the page that started with no file, or the File menu's Files).
+    if files::shown(state) {
+        let k = shared_kit(state.theme);
+        let mut layer = Vec::new();
+        let page = files::page(state, &mut layer);
+        return mount(cx, &k, page, layer);
+    }
     // A file that did not open has no editor to show: the page says why, and Try again starts the load once more.
     if let Some(page) = feedback::failed(state, cx) {
         return page;

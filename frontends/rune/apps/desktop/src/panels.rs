@@ -43,6 +43,8 @@ pub(crate) struct PanelsUi {
     pub(crate) export: export_ui_rune::ExportUi,
     /// The line the access screens say (a refusal), which the events of each dispatch feed while a screen is open.
     pub(crate) access: access_ui_rune::PanelUi,
+    /// The draft of the title being edited on the file list page.
+    pub(crate) files: files_ui_rune::FilesUi,
     /// What the Properties panel was last synced with, none while its body is not drawn.
     last: Option<Synced>,
     /// How many syncs each panel really ran, for the tests (`State::panel_syncs`).
@@ -69,6 +71,7 @@ impl PanelsUi {
     pub(crate) fn sync(&mut self, app: &AppState) {
         // The Export dialog's view starts again whenever the dialog closes or moves to another frame, whoever dispatched it.
         self.export.sync(app.export.dialog.as_ref());
+        self.files.sync(&app.files);
         self.variables.sync(app);
         self.runs.1 += 1;
         if !design_shown(app) {
