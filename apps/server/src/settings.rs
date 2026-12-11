@@ -5,7 +5,10 @@
 
 use crate::{LIVE_CONFIG, MAX_LIVE_STREAMS};
 use meldframe_host::{AcceptedKinds, MinVersions};
+use meldframe_http_observe::settings::{LOG, LOG_FORMAT, METRICS_LISTEN};
+use meldframe_http_observe::{Format, Level, parse_format, parse_level, parse_listen};
 use meldframe_stream::Config;
+use std::net::SocketAddr;
 
 /// One variable: its name, the value used when it is unset, and the inclusive bounds a set value must be inside.
 /// The floor is never below 1 and the ceiling is a guard rail against a typo, not a claim of capacity: none of the
@@ -122,6 +125,12 @@ pub struct Settings {
     pub shutdown_secs: u64,
     pub client_kinds: AcceptedKinds,
     pub min_client_versions: MinVersions,
+    /// The least important event written to the log (`MELDFRAME_LOG`).
+    pub log: Level,
+    /// The shape of a log line (`MELDFRAME_LOG_FORMAT`).
+    pub log_format: Format,
+    /// Where the counters are served, on a loopback address; `None` serves none (`MELDFRAME_METRICS_LISTEN`).
+    pub metrics_listen: Option<SocketAddr>,
 }
 
 impl Default for Settings {
@@ -136,6 +145,9 @@ impl Default for Settings {
             shutdown_secs: SHUTDOWN_SECS.default,
             client_kinds: AcceptedKinds::all(),
             min_client_versions: MinVersions::default(),
+            log: Level::INFO,
+            log_format: Format::Text,
+            metrics_listen: None,
         }
     }
 }
@@ -189,6 +201,9 @@ impl Settings {
                     MinVersions::parse(&raw).map_err(|e| format!("{MIN_CLIENT_VERSION}: {e}"))?
                 }
             },
+            log: parse_level(get(LOG).as_deref())?,
+            log_format: parse_format(get(LOG_FORMAT).as_deref())?,
+            metrics_listen: parse_listen(get(METRICS_LISTEN).as_deref())?,
         })
     }
 
@@ -204,7 +219,8 @@ impl Settings {
     pub fn summary(&self) -> String {
         format!(
             "limits max_connections={} max_connections_per_client={} live_max_streams={} \
-             live_streams_per_file={} db_pool={} ws_idle_secs={} shutdown_secs={} client_kinds={} min_client_version={}",
+             live_streams_per_file={} db_pool={} ws_idle_secs={} shutdown_secs={} client_kinds={} min_client_version={} \
+             log={} log_format={} metrics={}",
             self.max_connections,
             self.max_connections_per_client,
             self.live_max_streams,
@@ -216,7 +232,11 @@ impl Settings {
             match self.min_client_versions.names() {
                 n if n.is_empty() => "none".to_owned(),
                 n => n.replace(", ", ","),
-            }
+            },
+            self.log.to_string().to_ascii_lowercase(),
+            self.log_format.as_str(),
+            self.metrics_listen
+                .map_or_else(|| "off".to_owned(), |a| a.to_string())
         )
     }
 }

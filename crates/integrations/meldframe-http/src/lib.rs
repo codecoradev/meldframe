@@ -71,7 +71,7 @@ pub use rest::peer;
 #[cfg(feature = "mcp")]
 pub use routing::router_with_mcp_config;
 pub use routing::{router, routes};
-pub use shared::{Shared, WriteHook, shared};
+pub use shared::{IdentifiedHook, Shared, WriteHook, shared};
 pub use shutdown::Shutdown;
 pub use slots::{Slot, Slots};
 pub use submitter::Submitter;

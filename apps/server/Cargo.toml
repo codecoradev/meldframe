@@ -87,6 +87,8 @@ meldframe-store-pg = { path = "../../crates/integrations/meldframe-store-pg" }
 meldframe-http-oidc = { path = "../../crates/integrations/meldframe-http-oidc" }
 # The assembly of sign-in, sign-out, grants, approvals and the one authenticator (ADR-0022, slice 13a).
 meldframe-identity-wire = { path = "../../crates/integrations/meldframe-identity-wire" }
+# The access log and the counters of the off-by-default metrics listener (docs/operations.md, "Seeing what the server does").
+meldframe-http-observe = { path = "../../crates/integrations/meldframe-http-observe" }
 # The built editor, served from the API origin (ADR-0022, slice 13c).
 meldframe-http-web = { path = "../../crates/integrations/meldframe-http-web" }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
@@ -208,6 +210,10 @@ required-features = ["mcp"]
 
 [[test]]
 name = "layer_names"
+required-features = ["mcp"]
+
+[[test]]
+name = "get_tree_bounds"
 required-features = ["mcp"]
 
 [[test]]
@@ -452,6 +458,10 @@ required-features = ["dev-tokens"]
 [[test]]
 name = "start_env"
 required-features = ["dev-tokens"]
+
+[[test]]
+name = "observe_binary"
+required-features = ["dev-tokens", "example"]
 
 [[test]]
 name = "start_order"

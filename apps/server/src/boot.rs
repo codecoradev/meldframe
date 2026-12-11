@@ -7,7 +7,9 @@ use crate::dev::Dev;
 use crate::routes::{self, Parts, Policies, Stores};
 use crate::web;
 use meldframe_http::{CappedListener, Config, Shutdown, serve_with_shutdown};
+use meldframe_http_observe::{Metrics, PrincipalKind, Snapshot, Source};
 use meldframe_identity_wire::Config as SignIn;
+use meldframe_principal::Kind;
 use meldframe_server::signals::{Signals, drive};
 use meldframe_server::{Backing, Server, Settings, SharedServer};
 use std::net::SocketAddr;
@@ -119,6 +121,13 @@ pub(crate) fn serve(
     let clock = config.clock.clone();
     // One state for every transport: one authenticator, one set of limits, one path to the submitter.
     let state = meldframe_http::shared(auth, shared.clone(), config);
+    // Who each request came from, for the access log: the principal's kind, never its name.
+    let _ = state.on_identified.set(Box::new(|who| {
+        meldframe_http_observe::note_principal(match who.kind() {
+            Kind::Person => PrincipalKind::Person,
+            Kind::Agent => PrincipalKind::Agent,
+        });
+    }));
     let extra = match &wired {
         Some(w) => w.routes(state.clone()),
         None => axum::Router::new(),
@@ -142,6 +151,24 @@ pub(crate) fn serve(
         Some(site) => web::mount(app, site),
         None => app,
     };
+    // The access log and the request counters go around everything, the site included, so they go on after it is mounted.
+    let metrics = Arc::new(Metrics::new());
+    let app = meldframe_http_observe::apply(app, metrics.clone());
+    // What only the server knows, read when the counters are scraped (never on a request's path).
+    // A weak reference: the counters' task must not be what keeps the state alive past the end of `block_on` (see below).
+    let source: Source = {
+        let shared = Arc::downgrade(&shared);
+        Arc::new(move || {
+            shared.upgrade().map_or_else(Snapshot::default, |shared| {
+                shared.with_server(|s| Snapshot {
+                    live_streams: s.live_stream_count() as u64,
+                    ops_applied: s.ops_applied(),
+                    approvals_pending: s.pending_approval_count() as u64,
+                    open_rooms: s.open_room_count() as u64,
+                })
+            })
+        })
+    };
     let rt = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()?;
@@ -152,6 +179,14 @@ pub(crate) fn serve(
         // The address that was bound: a port of 0 is the one the system gave.
         println!("listening on {}", listener.local_addr()?);
         println!("{}", settings.summary());
+        // The counters have their own listener, on loopback, and only when asked for.
+        if let Some(wanted) = settings.metrics_listen {
+            let counters = tokio::net::TcpListener::bind(wanted).await.map_err(|e| {
+                std::io::Error::new(e.kind(), format!("MELDFRAME_METRICS_LISTEN {wanted}: {e}"))
+            })?;
+            println!("metrics on {}", counters.local_addr()?);
+            tokio::spawn(meldframe_http_observe::serve(counters, metrics, source));
+        }
         // Heartbeats and the reaping of silent live clients (ADR-0009), the janitor and the revoke worker run here.
         tokio::spawn(timer.run());
         if let Some(w) = &wired {

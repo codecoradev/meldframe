@@ -22,6 +22,11 @@ use std::time::Duration;
 /// sockets with it).
 pub type WriteHook = Box<dyn Fn(&Principal, &str) + Send + Sync>;
 
+/// Called with the principal each time a credential is resolved, before the client policy is applied (so a credential
+/// of a kind the server refuses is told too). The server's access log uses it to name the kind of the caller; it must
+/// not block and must not keep the principal.
+pub type IdentifiedHook = Box<dyn Fn(&Principal) + Send + Sync>;
+
 /// State of one router: every transport shares it, so there is one path to the submitter. Another crate (the
 /// live WebSocket) builds on its checks and limits: `client_ok`, `caller`, `principal_ok`, `blocking`.
 pub struct Shared {
@@ -38,6 +43,8 @@ pub struct Shared {
     slots: Slots,
     /// Set once by a transport that wants to know about writes.
     pub on_write: OnceLock<WriteHook>,
+    /// Set once by a host that wants to know who each request came from (the access log).
+    pub on_identified: OnceLock<IdentifiedHook>,
     /// Set once by the server that keeps batch headers; without it `apply_commands` refuses a `note`.
     pub batches: OnceLock<Arc<dyn BatchSink>>,
     /// Set once by the server that keeps checkpoints: told after an agent's write, so a run start takes a row.
@@ -93,6 +100,9 @@ impl Shared {
             )),
         };
         let identity = answer.map_err(refusal)?;
+        if let Some(told) = self.on_identified.get() {
+            told(identity.principal());
+        }
         self.admit(identity.principal(), headers)?;
         Ok(identity)
     }
@@ -223,6 +233,7 @@ pub fn shared(
         timeout: config.timeout,
         slots: Slots::new(config.max_in_flight, config.max_per_principal),
         on_write: OnceLock::new(),
+        on_identified: OnceLock::new(),
         batches: OnceLock::new(),
         runs: OnceLock::new(),
         clients: RateLimiter::new(config.per_client, config.clock.clone()),

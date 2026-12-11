@@ -71,9 +71,19 @@ impl Handler {
         struct A {
             file: String,
             max_depth: Option<usize>,
+            limit: Option<usize>,
+            after: Option<String>,
         }
-        let A { file, max_depth } = args(a)?;
+        let A {
+            file,
+            max_depth,
+            limit,
+            after,
+        } = args(a)?;
         check_file(&file)?;
+        let refused = |view::TreeError::Invalid(why)| invalid(why);
+        // Refuse a bad page before the file is read.
+        view::check_page(limit, after.as_deref()).map_err(refused)?;
         let name = file.clone();
         let (f, recent) = self
             .read(who, move |r, w| r.tree(w, &name, TREE_WINDOW))
@@ -88,9 +98,11 @@ impl Handler {
             .collect();
         warnings.extend(meldframe_core::check::name_warnings_of_nodes(&f.nodes));
         warnings.truncate(meldframe_core::check::MAX_NAME_WARNINGS);
+        let page = view::tree_page(&f.nodes, &last, max_depth, limit, after.as_deref())
+            .map_err(refused)?;
         Ok(
-            json!({"ok": true, "file": file, "seq": f.seq, "roots": view::tree(&f.nodes, &last, max_depth),
-            "warnings": warnings}),
+            json!({"ok": true, "file": file, "seq": f.seq, "roots": page.roots, "total": page.total,
+            "truncated": page.next.is_some(), "next": page.next, "warnings": warnings}),
         )
     }
 

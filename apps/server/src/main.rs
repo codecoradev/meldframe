@@ -31,6 +31,7 @@ fn main() {
     // plan, so what the server needs of it is read first.
     let live = (settings.live_config(), settings.live_max_streams);
     let db_pool = settings.db_pool;
+    let log = (settings.log, settings.log_format);
     let plan = listen.as_deref().map(|listen| {
         let env = boot::Env {
             settings,
@@ -41,6 +42,10 @@ fn main() {
         };
         boot::plan(listen, env).unwrap_or_else(|e| fail(&e))
     });
+    // The log is installed for a server that serves, before it opens anything, so the first request is logged.
+    if plan.is_some() {
+        meldframe_http_observe::install(log.0, log.1).unwrap_or_else(|e| fail(&e));
+    }
     let backing = if plan.is_some() {
         Backing::from_env_sized(db_pool).unwrap_or_else(|e| fail(&e))
     } else {

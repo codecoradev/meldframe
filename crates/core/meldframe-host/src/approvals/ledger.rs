@@ -187,6 +187,14 @@ impl Approvals {
             .collect()
     }
 
+    /// How many approvals wait for an owner in all workspaces (at most [`Approvals::MAX_ITEMS`]).
+    pub fn pending_total(&self) -> usize {
+        self.items
+            .iter()
+            .filter(|a| a.state == ApprovalState::Pending)
+            .count()
+    }
+
     /// Forget what is finished: an approval that is not open, one more ttl after its time (`expires_at`), so a
     /// retry in that while still meets `approval_denied` or `approval_expired`; and the oldest decisions beyond
     /// [`Approvals::MAX_DECISIONS`]. After that the same op can ask again. A caller that runs for long calls this

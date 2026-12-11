@@ -42,6 +42,11 @@ fn a_bad_value_stops_the_start_and_names_the_variable() {
         ("MELDFRAME_LIVE_MAX_STREAMS", "many"),
         ("MELDFRAME_CLIENT_KINDS", "phone"),
         ("MELDFRAME_CLIENT_KINDS", ""),
+        ("MELDFRAME_LOG", "loud"),
+        ("MELDFRAME_LOG", ""),
+        ("MELDFRAME_LOG_FORMAT", "xml"),
+        ("MELDFRAME_METRICS_LISTEN", "0.0.0.0:9100"),
+        ("MELDFRAME_METRICS_LISTEN", "localhost:9100"),
         ("MELDFRAME_MIN_CLIENT_VERSION", "0.3.0"),
         ("MELDFRAME_MIN_CLIENT_VERSION", "desktop=0.3"),
         // A kind for a token that is not listed.
@@ -82,5 +87,9 @@ fn the_effective_values_are_printed_once_at_start() {
     assert!(line.contains("db_pool=12"), "{line}");
     assert!(line.contains("ws_idle_secs=120"), "{line}");
     assert!(line.contains("shutdown_secs=10"), "{line}");
+    assert!(
+        line.contains("log=info log_format=text metrics=off"),
+        "{line}"
+    );
     assert!(!line.contains("token"), "{line}");
 }
