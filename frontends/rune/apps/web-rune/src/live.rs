@@ -145,6 +145,14 @@ fn open_live_with(file: String, actor: String, bar: bool) -> Result<(), JsError>
     crate::intake::install(config.clone());
     let mut state = State::connect_web(config);
     state.set_export_io(crate::export_io::web());
+    // A person who was signed in and is not any more (Sign out, a sign-in the provider ended) goes back to the page's gate: the page loads
+    // itself again, and `boot.js` asks the server who is signed in before it starts the app, so a dead cookie meets the gate and not an
+    // editor that cannot reach its file.
+    state.set_on_signed_out(|| {
+        if let Some(window) = web_sys::window() {
+            let _ = window.location().reload();
+        }
+    });
     // The Activity panel's times are written in the zone the host names (`State::set_utc_offset_min`; the app
     // layer reads no system zone itself). The browser knows the person's zone: `getTimezoneOffset` answers
     // minutes west of UTC, the app layer wants minutes east, so the sign flips.

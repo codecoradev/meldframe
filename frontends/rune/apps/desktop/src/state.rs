@@ -113,6 +113,8 @@ pub struct State {
     pub(crate) error_focused: bool,
     /// What the Export section and dialog use of the platform: the file save, the clipboard and whether a PNG can be drawn (`export`).
     pub(crate) export_io: crate::export::ExportIo,
+    /// What the host does when a person who was signed in is signed out (`access`).
+    pub(crate) signed_out: crate::access::SignedOut,
 }
 
 impl State {
@@ -163,6 +165,7 @@ impl State {
             space_flag_cell: std::rc::Rc::new(std::cell::Cell::new(false)),
             error_focused: false,
             export_io: crate::export::ExportIo::default(),
+            signed_out: crate::access::SignedOut::default(),
         }
     }
 
@@ -186,6 +189,7 @@ impl State {
             clock: self.clock,
             restart: self.restart.take(),
             export_io: self.export_io.clone(),
+            signed_out: self.signed_out.hook(),
             ..State::of(app)
         };
         *self = kept;

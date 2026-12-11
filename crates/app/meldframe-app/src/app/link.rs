@@ -80,6 +80,7 @@ impl App {
         let after_ms = self.link.failed(self.replica.actor());
         self.set_connection(Connection::Offline);
         fx.push(Effect::Reconnect { after_ms });
+        fx.extend(self.connection_lost());
     }
 
     /// The server turned this client away for good (E8.1.8): the connection halts, so nothing is tried again, and the state

@@ -12,13 +12,76 @@
 //! none, and neither has a page with no server. The screens are mounted in the layer above the page whether the card shows or not, as
 //! the other dialogs are, and the app layer's `dialog_open` keeps the plain keys from the canvas while one is open.
 //!
-//! Not done: no sign-in gate (a page that is signed out shows the editor, or the error page of a refused load, and the person signs in
-//! by the address `/v1/auth/login`; `AccessOp::SignIn` is carried out by the browser half but nothing here has a button for it), and
-//! the native desktop has no carrier for these requests, so no signed-in person is ever known there and no bar is drawn.
+//! The way back to the sign-in: a person who was signed in and is not any more (Sign out, a `401` from any route, or the answer to the
+//! question the app layer asks when a connection is lost while signed in, `App::connection_lost`) leaves the editor. The gate is the
+//! platform's page (`web/boot.js`), so the shell only tells its host, once, with the hook of [`State::set_on_signed_out`]; the browser
+//! page loads itself again, and its gate asks the server who is signed in before it starts anything. Nothing happens for a page that
+//! never knew a person (a development token, no server), and a session that is signed out from the first answer (a cookie that died
+//! between the gate and the app) is the gate's own business and never loops.
+//!
+//! Not done: the editor has no Sign in button of its own (the gate has it; `AccessOp::SignIn` is carried out by the browser half but
+//! nothing here sends it), and the native desktop has no carrier for these requests, so no signed-in person is ever known there and no
+//! bar is drawn. What the person had not sent when the session ended is lost with the page.
 
 use crate::State;
 use access_ui_rune::{Out, Props, agents_dialog, approvals_dialog, bar};
+use meldframe_app::{Event, SessionState};
 use rune::El;
+use std::rc::Rc;
+
+/// What the host does when the person who was signed in is not any more (the browser page loads itself again, to meet its gate), and
+/// whether the app has known a signed-in person since it was made.
+#[derive(Default)]
+pub(crate) struct SignedOut {
+    go: Option<Rc<dyn Fn()>>,
+    was_signed_in: bool,
+}
+
+impl SignedOut {
+    /// The host's hook, kept across a new app (the page's own is the same page).
+    pub(crate) fn hook(&self) -> Self {
+        SignedOut {
+            go: self.go.clone(),
+            was_signed_in: false,
+        }
+    }
+}
+
+impl std::fmt::Debug for SignedOut {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("SignedOut")
+            .field("hooked", &self.go.is_some())
+            .field("was_signed_in", &self.was_signed_in)
+            .finish()
+    }
+}
+
+impl State {
+    /// Say what the host does when a person who was signed in is signed out (once for each time): the browser page loads itself again.
+    pub fn set_on_signed_out(&mut self, go: impl Fn() + 'static) {
+        self.signed_out.go = Some(Rc::new(go));
+    }
+
+    /// Look at the events of a dispatch: a change of the access state that takes a signed-in person to signed out calls the hook.
+    pub(crate) fn signed_out_saw(&mut self, events: &[Event]) {
+        if !events
+            .iter()
+            .any(|e| matches!(e, Event::AccessChanged { .. }))
+        {
+            return;
+        }
+        match self.app.state().access.session {
+            SessionState::SignedIn { .. } => self.signed_out.was_signed_in = true,
+            SessionState::SignedOut {} if self.signed_out.was_signed_in => {
+                self.signed_out.was_signed_in = false;
+                if let Some(go) = &self.signed_out.go {
+                    go();
+                }
+            }
+            _ => {}
+        }
+    }
+}
 
 fn props(state: &State) -> Props<'_> {
     Props {
