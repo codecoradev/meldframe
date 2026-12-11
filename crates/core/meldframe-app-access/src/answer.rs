@@ -64,10 +64,10 @@ fn session_answer(s: &mut AccessState, status: u16, body: &str, now_ms: u64, out
                 s.approvals.loaded = false;
             }
             s.session = now;
-            // The lists a badge shows follow the sign-in: one read now, then the clock arms the background period (`clock::tick`
+            // The lists a badge shows follow the sign-in: one read now, then the clock arms the period in force (`clock::tick`
             // keeps the person read on it, open screen or not).
             fetch_open(s, out);
-            s.clock.poll_at_ms = Some(now_ms + crate::clock::BACKGROUND_POLL_MS);
+            s.clock.poll_at_ms = Some(now_ms.saturating_add(crate::clock::period(s)));
         }
         // A failed look at the session does not sign out a person who is signed in: a `401` does that.
         None if signed_in(s) => {}
