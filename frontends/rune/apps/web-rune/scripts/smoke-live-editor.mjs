@@ -4,6 +4,7 @@
 // failed first load) are `smoke-live.mjs`, which runs them on this root too; this script asks about the editor's own parts:
 //  - the load: the Layers panel lists the nodes the server sent, by name, the file's name is in the Layers header, a click on the
 //    canvas selects a node and the Layers row and the Properties panel follow;
+//  - the Activity tab displays a UTC timestamp in the browser's time zone;
 //  - an edit through the real controls: Shift and the right arrow is one POST and one op (the node 10 to the right, as the page's
 //    actor), and a number typed in the X field of the Properties panel is one POST and one op too;
 //  - a second page shows the edits on its canvas and in its Properties panel, and a node an agent adds over REST shows in its Layers
@@ -72,7 +73,7 @@ try {
     // This page is the one whose sockets are refused below, to ask the app's own backoff and Retry now: it keeps the socket only
     // (`?poll=off`). With the polling fallback on (the default since #859) the page takes up polling after the third refused attempt and says
     // Connected again, which is what `poll-e2e.mjs` asks; the timing of the socket's retries is asked here.
-    const page = await open(file, { query: '&poll=off' });
+    const page = await open(file, { query: '&poll=off', timezoneId: 'Asia/Jakarta' });
     check((await hasStatus(page, 'editor', 'Connected')) === 'Connected', 'the status strip says Connected', await statusOf(page, 'editor'));
     await until(page, async () => (await rowNames(page)).length === 4, 10_000);
     check(JSON.stringify(await rowNames(page)) === JSON.stringify(['Page', 'Pill', 'Card', 'Box']), 'the Layers panel lists the nodes the server sent, by name', (await rowNames(page)).join(', '));
@@ -86,6 +87,23 @@ try {
     const rowFill = async (id) => (await elementOf(page, `layer-${id}`))?.fill;
     check(await until(page, async () => (await rowFill('r1')) !== (await rowFill('r2')), 5_000), 'and its row in the Layers panel is drawn differently from the unselected row of the Pill', `Box ${await rowFill('r1')}, Pill ${await rowFill('r2')}`);
 
+    // The Activity list supplies a fixed UTC instant so the browser's conversion is independent of the server clock.
+    const batchPath = `**/v1/files/${file}/batches**`;
+    await page.route(batchPath, (route) => route.fulfill({ json: {
+        batches: [{
+            n: 1, rev: 1, actor: 'agent:clock', keyPrefix: 'timezone', tool: 'apply_commands',
+            commands: 1, written: 1, atomic: false, firstSeq: 1, lastSeq: 1,
+            atMs: 1_700_000_000_000, review: 'unreviewed',
+        }],
+        hasMore: false, unreviewedCount: 1, canReview: true,
+    } }));
+    await click(page, 'tab-activity');
+    const clock = await until(page, () => elementOf(page, 'clock@11.agent:clock.timezone'), 5_000);
+    check(clock?.text === '05:13:20', 'Activity shows 22:13:20 UTC as 05:13:20 in Jakarta', clock?.text);
+    await click(page, 'tab-design');
+    await page.unroute(batchPath);
+    await selectAt(page, 135, 130);
+
     // An edit through the real controls: one POST and one op each.
     const seq0 = (await currentOf(file)).seq;
     await page.keyboard.press('Shift+ArrowRight');
@@ -96,7 +114,7 @@ try {
     const x = (await readTree(page)).elements.find((e) => e.role === 'textbox' && e.label === 'X').rect;
     await page.mouse.click(x[0] + x[2] / 2, x[1] + x[3] / 2);
     await page.waitForTimeout(400);
-    await page.keyboard.press('Control+a');
+    await page.keyboard.press('ControlOrMeta+a');
     await page.keyboard.type('45');
     await page.keyboard.press('Enter');
     await until(page, async () => (await nodeOf(file, 'r1'))?.x === 45, 10_000);

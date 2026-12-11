@@ -405,11 +405,18 @@ fn both_open_screens_are_read_by_the_one_timer() {
     agents_with(&mut l, vec![]);
     open_screen(&mut l, AccessScreen::Approvals);
     approvals_answer(&mut l, T, vec![]);
-    op(&mut l, AccessOp::Tick { now_ms: T });
+    // The sign-in read armed the background period at `now_ms: 0`; the sign-in read is long past due at `T` (an hour later), so
+    // this tick is the background read (grants and approvals both), and the next re-arms for the period in force, which the open
+    // screens make the short one.
+    let background = op(&mut l, AccessOp::Tick { now_ms: T });
+    assert!(asks(&background, AccessRequest::FetchGrants {}));
+    assert!(asks(&background, AccessRequest::FetchApprovals {}));
+    grants_answer(&mut l, vec![]);
+    approvals_answer(&mut l, T, vec![]);
     let fx = op(
         &mut l,
         AccessOp::Tick {
-            now_ms: T + POLL_MS,
+            now_ms: T + 1 + POLL_MS,
         },
     );
     assert!(asks(&fx, AccessRequest::FetchGrants {}));

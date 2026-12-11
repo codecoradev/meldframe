@@ -50,7 +50,7 @@ fn call(
 }
 
 /// The request an access effect stands for, or `None` for the sign-in, which is a navigation. `now_ms` is the shell's clock when the
-/// request is made: the app layer needs the time an approvals list was read at, to know which rows are past their time.
+/// request is made: the app layer uses it to schedule access reads and to check approval expiry.
 pub fn access_call(request: &AccessRequest, now_ms: u64) -> Option<Call> {
     Some(match request {
         AccessRequest::SignIn {} => return None,
@@ -58,8 +58,16 @@ pub fn access_call(request: &AccessRequest, now_ms: u64) -> Option<Call> {
             Method::Get,
             "/v1/session".into(),
             None,
-            |status, body| AccessAnswer::Session { status, body },
-            nothing(|status, body| AccessAnswer::Session { status, body }),
+            move |status, body| AccessAnswer::Session {
+                status,
+                body,
+                now_ms,
+            },
+            nothing(move |status, body| AccessAnswer::Session {
+                status,
+                body,
+                now_ms,
+            }),
         ),
         AccessRequest::SignOut { all } => call(
             Method::Post,

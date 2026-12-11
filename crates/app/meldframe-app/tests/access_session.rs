@@ -24,6 +24,7 @@ fn session(l: &mut Loopback, status: u16, body: &str) {
         AccessAnswer::Session {
             status,
             body: body.into(),
+            now_ms: 0,
         },
     );
 }
@@ -228,6 +229,7 @@ fn a_session_answer_for_the_same_person_reads_the_open_screens_again_and_for_ano
         AccessAnswer::Session {
             status: 200,
             body: session_body(),
+            now_ms: 0,
         },
     );
     assert!(asks(&fx, AccessRequest::FetchGrants {}));
@@ -239,6 +241,7 @@ fn a_session_answer_for_the_same_person_reads_the_open_screens_again_and_for_ano
         AccessAnswer::Session {
             status: 200,
             body: other,
+            now_ms: 0,
         },
     );
     assert!(l.app.state().access.agents.rows.is_empty());
@@ -332,8 +335,8 @@ fn an_access_action_is_answered_while_the_connection_is_halted() {
         wire: meldframe_app::Wire::ConnectRefused {
             now_ms: 5,
             status: 403,
-            body: json!({"error": {"code": "client_too_old", "message": "update the app", "retryable": false}}).to_string(),
-        },
+            body: json!({"error": {"code": "client_too_old", "message": "update the app", "retryable": false}}).to_string()
+        }
     });
     assert_eq!(l.app.state().connection, meldframe_app::Connection::Halted);
     assert!(asks(

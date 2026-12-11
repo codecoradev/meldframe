@@ -158,12 +158,22 @@ fn an_answer_goes_back_as_it_came_with_its_status_and_text_unread() {
             body: "not read".into()
         }
     );
-    let c = access_call(&AccessRequest::FetchSession {}, 0).expect("a call");
+    let now_ms = 1_700_000_000_123;
+    let c = access_call(&AccessRequest::FetchSession {}, now_ms).expect("a call");
     assert_eq!(
-        wire_of((c.answer)(401, String::new())),
+        wire_of((c.answer)(200, "{}".into())),
         AccessAnswer::Session {
-            status: 401,
-            body: String::new()
+            status: 200,
+            body: "{}".into(),
+            now_ms,
+        }
+    );
+    assert_eq!(
+        wire_of(c.failure),
+        AccessAnswer::Session {
+            status: 0,
+            body: String::new(),
+            now_ms,
         }
     );
 }
@@ -206,7 +216,7 @@ fn a_request_with_no_answer_is_the_same_route_with_status_zero_for_every_kind() 
     ];
     for c in calls.into_iter().map(|c| c.expect("a call")) {
         match wire_of(c.failure) {
-            AccessAnswer::Session { status, body }
+            AccessAnswer::Session { status, body, .. }
             | AccessAnswer::SignOut { status, body }
             | AccessAnswer::Grants { status, body }
             | AccessAnswer::Grant { status, body, .. }

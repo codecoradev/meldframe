@@ -9,9 +9,8 @@
 //! region says), tells it what was sent (`PanelUi::sent`) and what happened (`PanelUi::saw`, with the events of each dispatch, only
 //! while the panel is on screen, as the web panel's own state lives and dies with the panel), and turns `Out` into an action.
 //!
-//! Not done here: the line of the status region is not cleared after `duration::NOTICE` (the shell has no timer that wakes an idle
-//! window; the line stays until the next change of it or until the tab is left), and the times of the batches are written in UTC
-//! (`State::set_utc_offset_min` takes the zone, and nothing reads the system's zone yet).
+//! The status line stays until its next change or until the tab is left. Batch times use the offset the host provides via
+//! `State::set_utc_offset_min`. The browser supplies its local offset and the native shell defaults to UTC.
 
 use crate::State;
 use activity_ui_rune::{Out, Props, panel};

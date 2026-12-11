@@ -95,6 +95,7 @@ fn a_screen_on_a_bare_state_from_sign_in_to_a_revoke() {
         AccessAnswer::Session {
             status: 200,
             body: who.to_string(),
+            now_ms: 0,
         },
     );
     assert!(fx.is_empty());
