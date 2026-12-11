@@ -22,9 +22,10 @@ use std::sync::Arc;
 /// The scope of a web sign-in (ADR-0022: `openid profile`, no `offline_access`).
 const SIGN_IN_SCOPE: &[&str] = &["openid", "profile"];
 const DISCOVERY_PATH: &str = "/.well-known/openid-configuration";
-/// Where the grant revoke is, under the issuer's address. The discovery document does not name it, and the path is the fake
-/// provider's own invention that M2 S0 confirms against the real Gatehouse (ADR-0022, slice 16b).
-pub(crate) const REVOKE_PATH: &str = "/grants/revoke";
+/// Where the grant revoke is, under the issuer's ORIGIN and not under the issuer's path: Gatehouse mounts its internal
+/// routes at the root of its host, apart from the `/api/auth` of the issuer (`src/routes/internal-oauth.ts`), and the
+/// discovery document does not name it.
+pub(crate) const REVOKE_PATH: &str = "/api/internal/oauth/grants/revoke";
 const KEY_SET_TYPES: &[&str] = &["application/json", "application/jwk-set+json"];
 const JSON: &[&str] = &["application/json"];
 
@@ -89,10 +90,11 @@ impl fmt::Debug for OidcClient {
 impl OidcClient {
     /// A client for `settings`, reading time from `clock`. Nothing is fetched until it is needed.
     pub fn new(settings: Settings, clock: Arc<dyn Clock>) -> Result<OidcClient, SettingsError> {
-        let fetcher = Fetcher::new(&settings).ok_or(SettingsError::HttpClient)?;
+        let fetcher = Fetcher::new(&settings)?;
         let discovery = format!("{}{DISCOVERY_PATH}", settings.issuer.trim_end_matches('/'));
         let discovery_target = Target::parse(&discovery).map_err(|_| SettingsError::Issuer)?;
-        let revoke = format!("{}{}", settings.issuer.trim_end_matches('/'), REVOKE_PATH);
+        let issuer_target = Target::parse(&settings.issuer).map_err(|_| SettingsError::Issuer)?;
+        let revoke = format!("{}{}", issuer_target.origin(), REVOKE_PATH);
         let revoke_target = Target::parse(&revoke).map_err(|_| SettingsError::Issuer)?;
         Ok(OidcClient(Arc::new(Inner {
             settings,

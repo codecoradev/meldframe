@@ -6,6 +6,7 @@ pub mod agent;
 pub mod signin;
 pub mod signout;
 pub mod stub;
+pub mod tls;
 
 use meldframe_fake_idp::{Client, Clock as FakeClock, FakeIdp, Settings as FakeSettings, request};
 use meldframe_http_oidc::{Clock, OidcClient, OidcError, Settings};

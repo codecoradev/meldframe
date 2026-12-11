@@ -20,11 +20,13 @@
 //! evidence of what Gatehouse does (M2 S0 confirms them against a running instance): a client that sends `resource`
 //! gets a JWT access token for that resource and one that does not gets an opaque token; an authorization response
 //! carries `iss`; a request without `openid` is served; a refresh token is used once and replaced; an access token has
-//! `typ` `at+jwt` and the claims `sub`, `client_id`, `sid`, `scope` and `jti`, an ID token has `typ` `JWT`; the key set
-//! is served with `Cache-Control: public, max-age=3600`. The revoke endpoint is only partly the ADR's: the ADR gives
-//! `{user_sub, client_id}` in and `revoked: true|false` out, and the fake adds its path, `client_secret_basic` by a
-//! client with `may_revoke_grants`, `401` and `403`, a body of exactly those two members, `415` and `413` (all of
-//! these are the fake's inventions, which M2 S0 confirms or replaces).
+//! `typ` `at+jwt` and the claims `sub`, `azp` (no `client_id`), `sid`, `scope` and an `aud` that lists the resource and the
+//! userinfo endpoint, and no `jti`, an ID token has `typ` `JWT`; the key set
+//! is served with `Cache-Control: public, max-age=3600`. The revoke endpoint is modelled on Gatehouse's own route, read
+//! from its source and not run (`src/revoke.rs` of this crate): `POST /api/internal/oauth/grants/revoke` at the origin,
+//! `client_secret_basic` by a client with `may_revoke_grants`, `401 invalid_client` and `403 forbidden`, `{user_sub,
+//! client_id}` in and `revoked: true|false` out; the exact two members and the `413` over 16 KiB are the fake's, stricter
+//! than the real route.
 //!
 //! What it does not do, so that a test does not lean on it:
 //!

@@ -44,6 +44,13 @@ pub(crate) struct Plan {
 /// is the point: `main` calls this before it connects and migrates, so a misconfigured host stops with nothing changed.
 pub(crate) fn plan(listen: &str, env: Env) -> Result<Plan, Box<dyn std::error::Error>> {
     let addr: SocketAddr = listen.parse()?;
+    // The origins of a browser-based MCP client: a bad list is an error at start naming the variable, not a silent no-op.
+    #[cfg(feature = "mcp")]
+    if let Err(why) = meldframe_http::mcp::McpCors::parse(
+        &std::env::var("MELDFRAME_MCP_CORS_ORIGINS").unwrap_or_default(),
+    ) {
+        return Err(format!("MELDFRAME_MCP_CORS_ORIGINS: {why}").into());
+    }
     let Env {
         settings,
         sign_in,
