@@ -102,7 +102,7 @@ impl Config {
                 Some(secs) => s.id_token_lifetime_secs(secs),
             })
             .map_err(|e| match e {
-                SettingsError::Issuer | SettingsError::Https => format!("{OIDC_ISSUER}: {e}"),
+                SettingsError::Issuer => format!("{OIDC_ISSUER}: {e}"),
                 SettingsError::ClientId => format!("{CLIENT_ID}: {e}"),
                 SettingsError::IdTokenLifetime => format!("{ID_TOKEN_TTL_S}: {e}"),
                 // The variable the operator has to fix is the one the secret came from.

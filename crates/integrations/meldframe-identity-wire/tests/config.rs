@@ -84,10 +84,28 @@ fn a_sign_in_variable_without_the_origin_and_the_issuer_is_a_half_configuration(
 }
 
 #[test]
-fn an_https_issuer_is_refused_because_the_build_has_no_tls() {
-    let mut vars = without("MELDFRAME_OIDC_ISSUER");
-    vars.push(("MELDFRAME_OIDC_ISSUER", "https://gatehouse.example"));
-    refused(&vars, "MELDFRAME_OIDC_ISSUER");
+fn an_https_issuer_is_for_a_name_and_an_address_in_its_place_is_refused() {
+    // The real shapes: Gatehouse at an https issuer with a path (`MELDFRAME_OIDC_ISSUER`, ADR-0022 slice 10).
+    for issuer in [
+        "https://identity.azfirazka.com/api/auth",
+        "https://gatehouse-labs.azfirazka.com/api/auth",
+    ] {
+        let mut vars = without("MELDFRAME_OIDC_ISSUER");
+        vars.push(("MELDFRAME_OIDC_ISSUER", issuer));
+        let config = read(&vars).unwrap().expect("a configuration");
+        assert_eq!(config.oidc.issuer(), issuer);
+        meldframe_identity_wire::check(&config).expect("the configuration can be wired");
+    }
+    for issuer in [
+        "https://203.0.113.7",
+        "https://[2001:db8::1]/api/auth",
+        "https://localhost",
+        "http://gatehouse.example",
+    ] {
+        let mut vars = without("MELDFRAME_OIDC_ISSUER");
+        vars.push(("MELDFRAME_OIDC_ISSUER", issuer));
+        refused(&vars, "MELDFRAME_OIDC_ISSUER");
+    }
 }
 
 #[test]

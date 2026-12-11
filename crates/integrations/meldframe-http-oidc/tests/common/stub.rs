@@ -5,7 +5,7 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use tokio::net::TcpListener;
 use tokio::task::JoinHandle;
 
@@ -74,55 +74,46 @@ impl Stub {
     pub async fn start_with(make: impl FnOnce(&str) -> Box<Handler>) -> Stub {
         let listener = TcpListener::bind(("127.0.0.1", 0)).await.unwrap();
         let issuer = format!("http://{}", listener.local_addr().unwrap());
+        Stub::serve(listener, issuer, None, make)
+    }
+
+    /// Starts a stub that speaks TLS with `identity`. `host` is the name the client calls it by (a name the identity's
+    /// certificate is for, or not: that is what a test asks); the issuer is `https://<host>:<port>`, and the client
+    /// must be told to connect to loopback for that name (`Settings::pin_address`).
+    pub async fn start_tls(
+        host: &str,
+        identity: &super::tls::Identity,
+        make: impl FnOnce(&str) -> Box<Handler>,
+    ) -> Stub {
+        let listener = TcpListener::bind(("127.0.0.1", 0)).await.unwrap();
+        let issuer = format!("https://{host}:{}", listener.local_addr().unwrap().port());
+        Stub::serve(listener, issuer, Some(identity.acceptor()), make)
+    }
+
+    fn serve(
+        listener: TcpListener,
+        issuer: String,
+        tls: Option<tokio_rustls::TlsAcceptor>,
+        make: impl FnOnce(&str) -> Box<Handler>,
+    ) -> Stub {
         let seen = Arc::new(Mutex::new(Vec::new()));
         let handler: Arc<Handler> = Arc::from(make(&issuer));
         let log = seen.clone();
         let task = tokio::spawn(async move {
             loop {
-                let Ok((mut stream, _)) = listener.accept().await else {
+                let Ok((tcp, _)) = listener.accept().await else {
                     return;
                 };
-                let (handler, log) = (handler.clone(), log.clone());
+                let (handler, log, tls) = (handler.clone(), log.clone(), tls.clone());
                 tokio::spawn(async move {
-                    let Some(req) = read_request(&mut stream).await else {
-                        return;
-                    };
-                    log.lock().unwrap().push(req.clone());
-                    let mut answer = handler(&req);
-                    while let Answer::After(wait, inner) = answer {
-                        tokio::time::sleep(wait).await;
-                        answer = *inner;
-                    }
-                    match answer {
-                        Answer::After(..) => unreachable!("taken off above"),
-                        Answer::BodyTrickle { head, body, pause } => {
-                            if stream.write_all(&head).await.is_err() {
-                                return;
-                            }
-                            let _ = stream.flush().await;
-                            for byte in body {
-                                if stream.write_all(&[byte]).await.is_err() {
-                                    return;
-                                }
-                                let _ = stream.flush().await;
-                                tokio::time::sleep(pause).await;
+                    match tls {
+                        None => connection(tcp, handler, log).await,
+                        Some(acceptor) => {
+                            // A client that refuses the certificate ends the handshake with an alert: nothing to serve.
+                            if let Ok(stream) = acceptor.accept(tcp).await {
+                                connection(stream, handler, log).await;
                             }
                         }
-                        Answer::Raw(bytes) => {
-                            let _ = stream.write_all(&bytes).await;
-                            let _ = stream.shutdown().await;
-                        }
-                        Answer::Trickle(bytes, pause) => {
-                            for byte in bytes {
-                                if stream.write_all(&[byte]).await.is_err() {
-                                    return;
-                                }
-                                let _ = stream.flush().await;
-                                tokio::time::sleep(pause).await;
-                            }
-                        }
-                        Answer::Hang => tokio::time::sleep(Duration::from_secs(3600)).await,
-                        Answer::Close => {}
                     }
                 });
             }
@@ -147,7 +138,55 @@ impl Stub {
     }
 }
 
-async fn read_request(stream: &mut tokio::net::TcpStream) -> Option<Req> {
+/// One accepted connection (plain or TLS): reads the request, records it and does what the handler scripts.
+async fn connection<S: AsyncRead + AsyncWrite + Unpin>(
+    mut stream: S,
+    handler: Arc<Handler>,
+    log: Arc<Mutex<Vec<Req>>>,
+) {
+    let Some(req) = read_request(&mut stream).await else {
+        return;
+    };
+    log.lock().unwrap().push(req.clone());
+    let mut answer = handler(&req);
+    while let Answer::After(wait, inner) = answer {
+        tokio::time::sleep(wait).await;
+        answer = *inner;
+    }
+    match answer {
+        Answer::After(..) => unreachable!("taken off above"),
+        Answer::BodyTrickle { head, body, pause } => {
+            if stream.write_all(&head).await.is_err() {
+                return;
+            }
+            let _ = stream.flush().await;
+            for byte in body {
+                if stream.write_all(&[byte]).await.is_err() {
+                    return;
+                }
+                let _ = stream.flush().await;
+                tokio::time::sleep(pause).await;
+            }
+        }
+        Answer::Raw(bytes) => {
+            let _ = stream.write_all(&bytes).await;
+            let _ = stream.shutdown().await;
+        }
+        Answer::Trickle(bytes, pause) => {
+            for byte in bytes {
+                if stream.write_all(&[byte]).await.is_err() {
+                    return;
+                }
+                let _ = stream.flush().await;
+                tokio::time::sleep(pause).await;
+            }
+        }
+        Answer::Hang => tokio::time::sleep(Duration::from_secs(3600)).await,
+        Answer::Close => {}
+    }
+}
+
+async fn read_request<S: AsyncRead + Unpin>(stream: &mut S) -> Option<Req> {
     let mut raw = Vec::new();
     let mut chunk = [0u8; 4096];
     let head_end = loop {

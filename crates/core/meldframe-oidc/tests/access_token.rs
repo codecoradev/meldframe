@@ -26,7 +26,7 @@ fn the_good_access_token_is_read() {
     let t = check_with(TierMode::Off, &access_claims()).unwrap();
     assert_eq!(
         (t.subject(), t.client_id(), t.jti(), t.kid()),
-        ("gh_subject", CLIENT_ID, "j-1", "kid-a")
+        ("gh_subject", CLIENT_ID, Some("j-1"), "kid-a")
     );
     // With the tiers off the `scope` is not read.
     assert!(t.scopes().is_empty());
@@ -306,7 +306,12 @@ fn the_client_is_client_id_or_azp_and_when_both_are_there_they_agree() {
 fn the_jti_is_a_visible_ascii_string_of_1_to_255_bytes() {
     assert_eq!(check(&with_claim("jti", json!("j".repeat(255)))), Ok(()));
     assert_eq!(check(&with_claim("jti", json!("a1-B2_c3.d4:e5"))), Ok(()));
-    assert_eq!(check(&without("jti")), Err(E::Jti(JtiError::Missing)));
+    // No `jti` at all is a token as Gatehouse issues it; the id is read when it is there and is never invented.
+    assert_eq!(check(&without("jti")), Ok(()));
+    assert_eq!(
+        check_with(TierMode::Off, &without("jti")).unwrap().jti(),
+        None
+    );
     let long = "j".repeat(256);
     for bad in [
         json!(""),
@@ -442,6 +447,7 @@ fn every_refusal_has_a_distinct_stable_code_that_is_its_text() {
         E::Jti(JtiError::Missing),
         E::Jti(JtiError::Invalid),
         E::TierMissing,
+        E::SenderConstrained,
     ];
     let codes: Vec<&str> = all.iter().map(|e| e.code()).collect();
     for (e, code) in all.iter().zip(&codes) {

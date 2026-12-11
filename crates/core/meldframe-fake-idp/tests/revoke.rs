@@ -1,6 +1,7 @@
 //! The grant revoke endpoint: what Meldframe's server sends Gatehouse when a person revokes an agent's grant, as the
-//! fake takes it. The path and the body shape are the ADR's (`{user_sub, client_id}` answered `revoked`); the path is the
-//! fake's own, because the ADR does not know the real one (M2 S0).
+//! fake takes it. The path, the authentication and the answers are Gatehouse's own route as its source and runbook give it
+//! (`POST /api/internal/oauth/grants/revoke` at the origin, Basic by a listed client, `401 invalid_client`, `403
+//! forbidden`, `{revoked}`), read and not run against a live Gatehouse.
 
 mod common;
 
@@ -25,7 +26,7 @@ async fn call(idp: &FakeIdp, auth: Option<(&str, &str)>, kind: &str, body: &[u8]
     }
     request(
         "POST",
-        &idp.url("/grants/revoke"),
+        &idp.url("/api/internal/oauth/grants/revoke"),
         &headers,
         body,
         std::time::Duration::from_secs(5),
@@ -175,7 +176,12 @@ async fn only_a_client_that_may_revoke_gets_an_answer() {
     .await;
     assert_eq!(
         (not_allowed.status, not_allowed.json()["error"].clone()),
-        (403, json!("access_denied"))
+        (403, json!("forbidden"))
+    );
+    assert_eq!(no_auth.json()["error"], json!("invalid_client"));
+    assert_eq!(
+        no_auth.header("www-authenticate"),
+        Some("Basic realm=\"gatehouse\"")
     );
     assert_eq!(
         refresh(&idp, &refresh_token).await.status,
@@ -231,21 +237,21 @@ async fn a_body_that_is_not_the_contract_revokes_nothing() {
             "application/x-www-form-urlencoded",
             format!("user_sub={SUB}&client_id={AGENT}"),
         ),
+        // The members are held to 255 characters, as the real route holds them.
         (
-            "text/plain",
-            json!({"user_sub": SUB, "client_id": AGENT}).to_string(),
+            "application/json",
+            json!({"user_sub": SUB, "client_id": "c".repeat(256)}).to_string(),
+        ),
+        (
+            "application/json",
+            json!({"user_sub": "s".repeat(256), "client_id": AGENT}).to_string(),
         ),
     ];
     for (kind, body) in &bodies {
         let status = call(&idp, Some((WEB, SECRET)), kind, body.as_bytes())
             .await
             .status;
-        let want = if *kind == "application/json" {
-            400
-        } else {
-            415
-        };
-        assert_eq!(status, want, "{kind} {}", &body[..body.len().min(60)]);
+        assert_eq!(status, 400, "{kind} {}", &body[..body.len().min(60)]);
     }
     let status = call(
         &idp,
@@ -258,7 +264,7 @@ async fn a_body_that_is_not_the_contract_revokes_nothing() {
     assert_eq!(status, 413, "a body over 16 KiB");
     let get = request(
         "GET",
-        &idp.url("/grants/revoke"),
+        &idp.url("/api/internal/oauth/grants/revoke"),
         &[],
         b"",
         std::time::Duration::from_secs(5),
@@ -280,7 +286,7 @@ async fn the_provider_that_refuses_revokes_nothing_and_says_no() {
     let reply = revoke(&idp, SUB, AGENT).await;
     assert_eq!(
         (reply.status, reply.json()["error"].clone()),
-        (403, json!("access_denied"))
+        (403, json!("forbidden"))
     );
     assert_eq!(refresh(&idp, &refresh_token).await.status, 200);
     idp.control().set(Fault::RevokeRefused, false);
@@ -313,50 +319,45 @@ async fn the_provider_that_answers_false_revokes_nothing() {
 }
 
 #[tokio::test]
-async fn the_content_type_of_a_revoke_is_read_as_a_media_type() {
+async fn the_content_type_of_a_revoke_is_not_read_as_the_real_route_does_not_read_it() {
     let idp = start().await;
     let body = json!({"user_sub": "nobody", "client_id": AGENT}).to_string();
-    // The body is read: it is a good pair that has nothing to revoke, so the answer is `false`.
+    // The body is read whatever it is called: it is a good pair that has nothing to revoke, so the answer is `false`.
     for kind in [
         "application/json",
-        "Application/JSON",
-        "application/json; charset=utf-8",
-        "application/json;charset=UTF-8",
-        "application/json ; charset=utf-8",
-    ] {
-        let reply = call(&idp, Some((WEB, SECRET)), kind, body.as_bytes()).await;
-        assert_eq!(reply.status, 200, "{kind}");
-        assert_eq!(reply.json()["revoked"], false, "{kind}");
-    }
-    // Not the media type, or not one that can be told: refused as `415` before the body is read.
-    for kind in [
-        "application/jsonx",
-        "application/json-seq",
-        "application/x-json",
-        "text/plain; application/json",
-        "text/plain;x=application/json",
+        "Application/JSON; charset=utf-8",
+        "text/plain",
+        "application/x-www-form-urlencoded",
         "",
     ] {
         let reply = call(&idp, Some((WEB, SECRET)), kind, body.as_bytes()).await;
-        assert_eq!(reply.status, 415, "{kind:?}");
+        assert_eq!(reply.status, 200, "{kind:?}");
+        assert_eq!(reply.json()["revoked"], false, "{kind:?}");
     }
-    // Two Content-Type headers are two answers to one question.
-    let basic = format!(
-        "Basic {}",
-        base64::engine::general_purpose::STANDARD.encode(format!("{WEB}:{SECRET}"))
-    );
-    let two = request(
-        "POST",
-        &idp.url("/grants/revoke"),
-        &[
-            ("Authorization", basic.as_str()),
-            ("Content-Type", "application/json"),
-            ("Content-Type", "application/json"),
-        ],
+}
+
+#[tokio::test]
+async fn the_halves_of_a_basic_credential_are_form_decoded_as_the_real_route_reads_them() {
+    let idp = start().await;
+    let body = json!({"user_sub": "nobody", "client_id": AGENT}).to_string();
+    // `%2D` is a hyphen once the half is form-decoded, so this is the right secret written the way RFC 6749 asks.
+    let encoded = SECRET.replace('-', "%2D");
+    let reply = call(
+        &idp,
+        Some((WEB, &encoded)),
+        "application/json",
         body.as_bytes(),
-        std::time::Duration::from_secs(5),
     )
-    .await
-    .expect("a reply");
-    assert_eq!(two.status, 415, "two headers");
+    .await;
+    assert_eq!(reply.status, 200, "the form-encoded secret is the secret");
+    // A literal percent sign that is no escape of the secret is a wrong secret.
+    let wrong = format!("{SECRET}%");
+    let reply = call(
+        &idp,
+        Some((WEB, &wrong)),
+        "application/json",
+        body.as_bytes(),
+    )
+    .await;
+    assert_eq!(reply.status, 401);
 }

@@ -20,7 +20,7 @@ pub(crate) const JWKS: &str = "/jwks.json";
 pub(crate) const AUTHORIZE: &str = "/authorize";
 pub(crate) const TOKEN: &str = "/token";
 pub(crate) const END_SESSION: &str = "/end-session";
-pub(crate) const REVOKE: &str = "/grants/revoke";
+pub(crate) const REVOKE: &str = "/api/internal/oauth/grants/revoke";
 
 /// The most a request body may hold: a token request is a few hundred bytes.
 const MAX_BODY: usize = 16 * 1024;
