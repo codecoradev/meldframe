@@ -42,6 +42,22 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
 
 /**
+ * The live page asks `GET /v1/session` before it starts anything (the sign-in gate of `web/boot.js`), and this script's static server has no
+ * API: the question is answered here, as a server with a signed-in person would, so that the page goes on to the file as these cases need
+ * and the browser logs no refused request for the gate's own question.
+ */
+const signedIn = (page) =>
+    page.route('**/v1/session', (route) =>
+        route.fulfill({
+            status: 200,
+            contentType: 'application/json',
+            body: JSON.stringify({ workspace: 'ws_aaaaaaaaaaaaaaaaaaaa', actor: 'person:per_aaaaaaaaaaaaaaaaaaaa', tiers: ['read', 'change', 'delete'] }),
+        }),
+    );
+/** The requests of the page for the server's API that are not the gate's question about who is signed in. */
+const apiRequests = (seen) => seen.requests.filter((p) => p.startsWith('/v1/') && p !== '/v1/session');
+
+/**
  * Open `path` in a context made with `options`; `run` gets the page and what was requested, logged and gone wrong. `before` runs
  * on the page before it opens (to route requests); a problem that matches `allow` is expected and is not counted.
  */
@@ -147,7 +163,7 @@ await scenario('Firefox user agent string with a query', { userAgent: FIREFOX_UA
     // the answer is a 404 (an empty file for the app) and the socket is refused: both are expected here and nothing else is.
     check(askedForApp(seen).length === 2 && !seen.requests.includes('/scene.json'), 'query: the app was asked for the glue and the wasm, not for scene.json', askedForApp(seen).join(', '));
     check(seen.requests.includes('/v1/files/file_a'), 'query: live=1 reached the app, which asked for the file of the page\'s origin', seen.requests.join(', '));
-}, { allow: /\/v1\/(files|live)\/file_a|Failed to load resource: the server responded with a status of 404/ });
+}, { before: signedIn, allow: /\/v1\/(files|live)\/file_a|Failed to load resource: the server responded with a status of 404/ });
 
 // A name with a space: the address bar keeps `%20`, the refusal page writes the query again with `URLSearchParams` (`+`), and the
 // app reads the same name either way: it asks for the file `f x`, which is `f%20x` in the path.
@@ -156,13 +172,13 @@ await scenario('Firefox user agent string with a file name with a space', { user
     await page.locator('#anyway').click();
     await appStarts(page);
     check(seen.requests.includes('/v1/files/f%20x'), 'space: the app asked for the file "f x" after the redirect and the override link', seen.requests.filter((p) => p.startsWith('/v1/')).join(', '));
-}, { allow: /\/v1\/(files|live)\/f%20x|Failed to load resource: the server responded with a status of 404/ });
+}, { before: signedIn, allow: /\/v1\/(files|live)\/f%20x|Failed to load resource: the server responded with a status of 404/ });
 
 // A file name that is only dots is refused with words on the page, and the page asks the server for nothing (it asked `GET /v1/`).
 await scenario('live page, a file name of two dots', { viewport: { width: 1280, height: 800 } }, '/?live=1&file=%2E%2E', async (page, seen) => {
     await page.waitForFunction(() => /not a usable file name/.test(document.querySelector('#status')?.textContent ?? ''), null, { timeout: 15000 });
-    check(!seen.requests.some((p) => p.startsWith('/v1/')), 'dots: the page asked the server for nothing', seen.requests.filter((p) => p.startsWith('/v1/')).join(', '));
-}, { allow: /not a usable file name/ });
+    check(apiRequests(seen).length === 0, 'dots: the page asked the server for no file and no socket (only who is signed in)', apiRequests(seen).join(', '));
+}, { before: signedIn, allow: /not a usable file name/ });
 
 // The check is a courtesy: if its module cannot be fetched, the app starts and the console says so.
 await scenario('support.js cannot be fetched', { viewport: { width: 1280, height: 800 } }, '/', async (page, seen) => {

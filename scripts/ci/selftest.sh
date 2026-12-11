@@ -229,6 +229,21 @@ for needle in 'invalid development token list' 'an entry is not token:workspace:
   if grep -qF "$needle" "$here/release-binary.sh" && grep -qF "$needle" "$dev_rs"; then echo "pass  release-binary.sh searches for \"$needle\""; else echo "FAIL  release-binary.sh and dev.rs disagree on \"$needle\""; fail=1; fi
 done
 
+# A server that release-binary.sh starts through its `oidc` function runs in the background, where the function is a subshell: unless the
+# function ends in `exec`, `$!` is the subshell's and the trap's `kill` leaves the server running (and holding the port). Run the real
+# function over `sleep` and read what the pid is.
+oidc_fn=$(sed -n '/^oidc() {/,/^}/p' "$here/release-binary.sh")
+if [ -n "$oidc_fn" ] && (
+  port=1 origin=http://127.0.0.1:1 assets=/nonexistent
+  eval "$oidc_fn"
+  oidc sleep 30 &
+  pid=$!
+  sleep 1
+  name=$(ps -o comm= -p "$pid" 2>/dev/null | tr -d ' ')
+  kill "$pid" 2>/dev/null
+  case "$name" in sleep) exit 0 ;; *) exit 1 ;; esac
+); then echo "pass  release-binary.sh: the server it starts is the process it kills (no orphan)"; else echo "FAIL  release-binary.sh: oidc() does not exec, so a killed start leaves the server running"; fail=1; fi
+
 # the shell scripts keep to what a stock Mac has (a scan, and the port function of tools/dev-smoke.sh)
 portable=$(mktemp)
 if bash "$here/../portable-shell-test.sh" >"$portable" 2>&1; then echo "pass  portable shell scripts"; else echo "FAIL  portable shell scripts"; sed 's/^/      /' "$portable"; fail=1; fi

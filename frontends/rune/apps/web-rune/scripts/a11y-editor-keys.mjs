@@ -8,7 +8,12 @@ export async function keysSection({ page, t }, c) {
     const press = (k) => page.keyboard.press(k);
     const items = async () => mirrorItems(await t.mirror());
     const item = async (role, name) => (await items()).find((i) => i.role === role && i.name === name);
-    const pressed = async (name) => (await item('button', name))?.flags.includes('pressed') === true;
+    // A button that is not in the mirror is an error, not "not pressed": a toggle that was renamed must not make a check pass by not being there.
+    const pressed = async (name) => {
+        const b = await item('button', name);
+        if (b === undefined) throw new Error(`no button "${name}" in the accessibility mirror`);
+        return b.flags.includes('pressed');
+    };
     const settle = (ms = 500) => page.waitForTimeout(ms);
     // Tab until `name` is the stop (at most `max` presses); each press waits for the focus to move.
     const goTo = async (name, max = 40) => {
@@ -29,7 +34,7 @@ export async function keysSection({ page, t }, c) {
     await press('Alt+1');
     check(await t.until(async () => !(await t.has('layers-body'))), 'Option+1 folds the Layers panel');
     await settle();
-    check(!(await pressed('Layers')) && (await canvasRect())[0] === 0, 'and its toggle says it is not pressed, and the canvas takes the room', JSON.stringify(await canvasRect()));
+    check(!(await pressed('Layers panel')) && (await canvasRect())[0] === 0, 'and its toggle says it is not pressed, and the canvas takes the room', JSON.stringify(await canvasRect()));
     await press('Alt+1');
     check(await t.until(() => t.has('layers-body')), 'a second Option+1 opens it again');
     await press('Alt+2');
