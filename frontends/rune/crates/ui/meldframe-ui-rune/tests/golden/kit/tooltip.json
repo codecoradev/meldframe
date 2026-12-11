@@ -41,7 +41,7 @@
                       "key": "first",
                       "name": "Search layers",
                       "role": "button",
-                      "shortcut": "⌘K"
+                      "shortcut": "Super+K"
                     },
                     {
                       "actions": [
@@ -300,7 +300,7 @@
                       "key": "first",
                       "name": "Search layers",
                       "role": "button",
-                      "shortcut": "⌘K",
+                      "shortcut": "Super+K",
                       "states": [
                         "disabled"
                       ]
@@ -571,11 +571,11 @@
                             32.0,
                             32.0
                           ],
-                          "description": "Search layers  ⌘K",
+                          "description": "Search layers  Super+K",
                           "key": "first",
                           "name": "Search layers",
                           "role": "button",
-                          "shortcut": "⌘K"
+                          "shortcut": "Super+K"
                         }
                       ],
                       "key": "tip-trigger",
@@ -604,11 +604,11 @@
                   "bounds": [
                     8.0,
                     52.0,
-                    119.9,
+                    149.0,
                     25.0
                   ],
                   "key": "tip-tooltip",
-                  "name": "Search layers  ⌘K",
+                  "name": "Search layers  Super+K",
                   "role": "tooltip"
                 }
               ],
@@ -743,7 +743,7 @@
           },
           {
             "border": null,
-            "description": "Search layers  ⌘K",
+            "description": "Search layers  Super+K",
             "fill": "#00000000",
             "focusable": true,
             "inert": false,
@@ -837,7 +837,7 @@
             "inert": false,
             "ink": null,
             "key": "tip-tooltip",
-            "label": "Search layers  ⌘K",
+            "label": "Search layers  Super+K",
             "opacity": 1.0,
             "parent": 0,
             "path": "kit-root/tip-tooltip",
@@ -845,7 +845,7 @@
             "rect": [
               8.0,
               52.0,
-              119.86,
+              148.97,
               25.0
             ],
             "role": "tooltip",
@@ -867,11 +867,11 @@
             "rect": [
               16.0,
               56.0,
-              103.86,
+              132.97,
               17.0
             ],
             "role": "text",
-            "text": "Search layers  ⌘K"
+            "text": "Search layers  Super+K"
           }
         ],
         "format": "meldframe-kit/1",
@@ -924,11 +924,11 @@
                             32.0,
                             32.0
                           ],
-                          "description": "Search layers  ⌘K",
+                          "description": "Search layers  Super+K",
                           "key": "first",
                           "name": "Search layers",
                           "role": "button",
-                          "shortcut": "⌘K"
+                          "shortcut": "Super+K"
                         }
                       ],
                       "key": "tip-trigger",
@@ -957,11 +957,11 @@
                   "bounds": [
                     8.0,
                     52.0,
-                    119.9,
+                    149.0,
                     25.0
                   ],
                   "key": "tip-tooltip",
-                  "name": "Search layers  ⌘K",
+                  "name": "Search layers  Super+K",
                   "role": "tooltip"
                 }
               ],
@@ -1096,7 +1096,7 @@
           },
           {
             "border": null,
-            "description": "Search layers  ⌘K",
+            "description": "Search layers  Super+K",
             "fill": "#00000000",
             "focusable": true,
             "inert": false,
@@ -1190,7 +1190,7 @@
             "inert": false,
             "ink": null,
             "key": "tip-tooltip",
-            "label": "Search layers  ⌘K",
+            "label": "Search layers  Super+K",
             "opacity": 1.0,
             "parent": 0,
             "path": "kit-root/tip-tooltip",
@@ -1198,7 +1198,7 @@
             "rect": [
               8.0,
               52.0,
-              119.86,
+              148.97,
               25.0
             ],
             "role": "tooltip",
@@ -1220,11 +1220,11 @@
             "rect": [
               16.0,
               56.0,
-              103.86,
+              132.97,
               17.0
             ],
             "role": "text",
-            "text": "Search layers  ⌘K"
+            "text": "Search layers  Super+K"
           }
         ],
         "format": "meldframe-kit/1",
@@ -1274,7 +1274,7 @@
                       "key": "first",
                       "name": "Search layers",
                       "role": "button",
-                      "shortcut": "⌘K"
+                      "shortcut": "Super+K"
                     },
                     {
                       "actions": [
@@ -1533,7 +1533,7 @@
                       "key": "first",
                       "name": "Search layers",
                       "role": "button",
-                      "shortcut": "⌘K",
+                      "shortcut": "Super+K",
                       "states": [
                         "disabled"
                       ]
@@ -1804,11 +1804,11 @@
                             32.0,
                             32.0
                           ],
-                          "description": "Search layers  ⌘K",
+                          "description": "Search layers  Super+K",
                           "key": "first",
                           "name": "Search layers",
                           "role": "button",
-                          "shortcut": "⌘K"
+                          "shortcut": "Super+K"
                         }
                       ],
                       "key": "tip-trigger",
@@ -1837,11 +1837,11 @@
                   "bounds": [
                     8.0,
                     52.0,
-                    119.9,
+                    149.0,
                     25.0
                   ],
                   "key": "tip-tooltip",
-                  "name": "Search layers  ⌘K",
+                  "name": "Search layers  Super+K",
                   "role": "tooltip"
                 }
               ],
@@ -1976,7 +1976,7 @@
           },
           {
             "border": null,
-            "description": "Search layers  ⌘K",
+            "description": "Search layers  Super+K",
             "fill": "#00000000",
             "focusable": true,
             "inert": false,
@@ -2070,7 +2070,7 @@
             "inert": false,
             "ink": null,
             "key": "tip-tooltip",
-            "label": "Search layers  ⌘K",
+            "label": "Search layers  Super+K",
             "opacity": 1.0,
             "parent": 0,
             "path": "kit-root/tip-tooltip",
@@ -2078,7 +2078,7 @@
             "rect": [
               8.0,
               52.0,
-              119.86,
+              148.97,
               25.0
             ],
             "role": "tooltip",
@@ -2100,11 +2100,11 @@
             "rect": [
               16.0,
               56.0,
-              103.86,
+              132.97,
               17.0
             ],
             "role": "text",
-            "text": "Search layers  ⌘K"
+            "text": "Search layers  Super+K"
           }
         ],
         "format": "meldframe-kit/1",
@@ -2157,11 +2157,11 @@
                             32.0,
                             32.0
                           ],
-                          "description": "Search layers  ⌘K",
+                          "description": "Search layers  Super+K",
                           "key": "first",
                           "name": "Search layers",
                           "role": "button",
-                          "shortcut": "⌘K"
+                          "shortcut": "Super+K"
                         }
                       ],
                       "key": "tip-trigger",
@@ -2190,11 +2190,11 @@
                   "bounds": [
                     8.0,
                     52.0,
-                    119.9,
+                    149.0,
                     25.0
                   ],
                   "key": "tip-tooltip",
-                  "name": "Search layers  ⌘K",
+                  "name": "Search layers  Super+K",
                   "role": "tooltip"
                 }
               ],
@@ -2329,7 +2329,7 @@
           },
           {
             "border": null,
-            "description": "Search layers  ⌘K",
+            "description": "Search layers  Super+K",
             "fill": "#00000000",
             "focusable": true,
             "inert": false,
@@ -2423,7 +2423,7 @@
             "inert": false,
             "ink": null,
             "key": "tip-tooltip",
-            "label": "Search layers  ⌘K",
+            "label": "Search layers  Super+K",
             "opacity": 1.0,
             "parent": 0,
             "path": "kit-root/tip-tooltip",
@@ -2431,7 +2431,7 @@
             "rect": [
               8.0,
               52.0,
-              119.86,
+              148.97,
               25.0
             ],
             "role": "tooltip",
@@ -2453,11 +2453,11 @@
             "rect": [
               16.0,
               56.0,
-              103.86,
+              132.97,
               17.0
             ],
             "role": "text",
-            "text": "Search layers  ⌘K"
+            "text": "Search layers  Super+K"
           }
         ],
         "format": "meldframe-kit/1",
