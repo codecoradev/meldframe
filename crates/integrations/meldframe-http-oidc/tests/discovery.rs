@@ -217,16 +217,29 @@ async fn an_endpoint_that_is_not_a_plain_address_is_refused_by_name() {
 }
 
 #[tokio::test]
-async fn an_endpoint_on_https_is_refused_while_the_build_has_no_tls() {
+async fn an_https_endpoint_is_another_origin_than_a_loopback_issuer_and_one_that_is_no_name_is_no_address()
+ {
     for (name, endpoint) in [
         ("authorization_endpoint", E::Authorization),
         ("token_endpoint", E::Token),
         ("jwks_uri", E::JwksUri),
     ] {
+        // A good https address, and it is not the origin of the issuer: the secret does not go there.
         let field = name.to_owned();
         let error =
             discovery_error(move |doc, _| doc[&field] = json!("https://gatehouse.example/x")).await;
-        is(error, P::DiscoveryEndpoint(endpoint));
+        is(error, P::DiscoveryOrigin(endpoint));
+        // An https address that is no name is not an address at all.
+        for bad in [
+            "https://127.0.0.1/x",
+            "https://[::1]/x",
+            "https://localhost/x",
+            "https://user@gatehouse.example/x",
+        ] {
+            let field = name.to_owned();
+            let error = discovery_error(move |doc, _| doc[&field] = json!(bad)).await;
+            is(error, P::DiscoveryEndpoint(endpoint));
+        }
     }
 }
 
@@ -453,17 +466,17 @@ async fn a_duplicate_issuer_is_not_read_as_the_last_one() {
 #[tokio::test]
 async fn settings_that_cannot_make_a_client_are_refused_at_start() {
     for issuer in [
-        "https://gatehouse.example",
-        "https://gatehouse.example/tenant",
         "https://127.0.0.1",
         "https://localhost:8443",
+        "http://gatehouse.example",
+        "http://gatehouse.example/tenant",
     ] {
         let error = Settings::new(issuer, WEB, SECRET, REDIRECT).unwrap_err();
-        assert_eq!(error, SettingsError::Https, "{issuer}");
+        assert_eq!(error, SettingsError::Issuer, "{issuer}");
     }
-    let message = SettingsError::Https.to_string();
+    let message = SettingsError::Issuer.to_string();
     assert!(
-        message.contains("https") && message.contains("TLS") && message.contains("loopback"),
+        message.contains("https") && message.contains("DNS name") && message.contains("loopback"),
         "{message}"
     );
 }

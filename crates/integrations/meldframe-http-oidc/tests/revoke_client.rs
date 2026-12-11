@@ -1,6 +1,6 @@
-//! The grant revoke call of the client (ADR-0022, slice 16b) against the fake provider, whose endpoint it is, and against
-//! a scripted stub for what the fake would never say. The endpoint is the fake's own invention; these tests hold the
-//! client to it, and M2 S0 confirms it against the real provider.
+//! The grant revoke call of the client (ADR-0022, slice 16b) against the fake provider, which models Gatehouse's own
+//! route (`POST /api/internal/oauth/grants/revoke` at the origin), and against a scripted stub for what the fake would
+//! never say. The route is read from Gatehouse's source and not run against a live one.
 
 mod common;
 
@@ -101,7 +101,7 @@ async fn a_subject_or_a_client_id_that_could_not_have_been_issued_makes_no_call(
     let served = stub::Stub::start(|_| stub::json(200, r#"{"revoked":true}"#)).await;
     let time = Time::at(NOW);
     let client = client(&served.issuer, &time);
-    let long_client = "c".repeat(2049);
+    let long_client = "c".repeat(256);
     let long_subject = "s".repeat(256);
     let bad: [(&str, &str); 9] = [
         ("", AGENT),
@@ -123,7 +123,7 @@ async fn a_subject_or_a_client_id_that_could_not_have_been_issued_makes_no_call(
     }
     assert_eq!(served.count(), 0);
     // The longest ones that are allowed go through.
-    let longest_client = "c".repeat(2048);
+    let longest_client = "c".repeat(255);
     let longest_subject = "s".repeat(255);
     assert_eq!(
         client.revoke_grant(&longest_subject, &longest_client).await,
@@ -146,7 +146,7 @@ async fn the_request_is_one_json_post_with_the_clients_basic_credential_and_exac
     let request = &seen[0];
     assert_eq!(
         (request.method.as_str(), request.path.as_str()),
-        ("POST", "/grants/revoke")
+        ("POST", "/api/internal/oauth/grants/revoke")
     );
     assert_eq!(request.header("content-type"), Some("application/json"));
     assert_eq!(request.header("accept-encoding"), Some("identity"));
@@ -417,4 +417,61 @@ async fn nothing_the_provider_says_or_the_call_holds_is_printed() {
     }
     assert_eq!(error.code(), "revoke_forbidden");
     assert_eq!(error.refusal(), None);
+}
+
+#[tokio::test]
+async fn the_revoke_goes_to_the_origin_of_the_issuer_and_not_under_its_path() {
+    let served = stub::Stub::start(|_| stub::json(200, r#"{"revoked":true}"#)).await;
+    let time = Time::at(NOW);
+    // Gatehouse's issuer carries a path (`/api/auth`); its internal routes are at the root of the host.
+    for path in ["/api/auth", "/api/auth/", "/some/other/path"] {
+        let issuer = format!("{}{path}", served.issuer);
+        assert_eq!(
+            client(&issuer, &time).revoke_grant(PERSON, AGENT).await,
+            Ok(true),
+            "{path}"
+        );
+    }
+    let seen = served.requests();
+    assert_eq!(seen.len(), 3);
+    for request in &seen {
+        assert_eq!(
+            (request.method.as_str(), request.path.as_str()),
+            ("POST", "/api/internal/oauth/grants/revoke")
+        );
+    }
+}
+
+#[tokio::test]
+async fn the_answers_of_the_real_route_are_the_ones_the_client_names() {
+    let time = Time::at(NOW);
+    let cases = [
+        (
+            401,
+            r#"{"error":"invalid_client"}"#,
+            Err(revoke_error(RevokeProblem::Unauthorized)),
+        ),
+        (
+            403,
+            r#"{"error":"forbidden"}"#,
+            Err(revoke_error(RevokeProblem::Forbidden)),
+        ),
+        (
+            400,
+            r#"{"error":"invalid_request","detail":"user_sub"}"#,
+            Err(revoke_error(RevokeProblem::Refused)),
+        ),
+        (200, r#"{"revoked":true}"#, Ok(true)),
+        (200, r#"{"revoked":false}"#, Ok(false)),
+    ];
+    for (status, body, expected) in cases {
+        let served = stub::Stub::start(move |_| stub::json(status, body)).await;
+        assert_eq!(
+            client(&served.issuer, &time)
+                .revoke_grant(PERSON, AGENT)
+                .await,
+            expected,
+            "{status} {body}"
+        );
+    }
 }

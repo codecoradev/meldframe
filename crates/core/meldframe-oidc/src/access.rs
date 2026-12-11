@@ -12,8 +12,10 @@
 //! 4. With [`TierMode::Required`], `scope` is there, is a text and is a good one ([`crate::scope_words`]: a word that
 //!    appears twice is read once). With [`TierMode::Off`] the claim is **not read at all** and never refuses a token: the
 //!    tiers do not travel in it, so an odd text from the issuer must not end every connection.
-//! 5. `jti` is a good id ([`JtiError`]). The token is a bearer credential and not one-time, so nothing remembers it; the
-//!    grant table, the short life and the audience are the controls.
+//! 5. `jti`, when the token has one, is a good id ([`JtiError`]); a token with none is read as it is. The token is a
+//!    bearer credential and not one-time, so nothing remembers the id and nothing needs it: the grant table, the short
+//!    life and the audience are the controls. Gatehouse's discovery document does not list `jti` among the claims it
+//!    issues (`claims_supported` of its labs instance, 10 Dec 2026), so a token without one must be a good one.
 //! 6. With [`TierMode::Required`], the word `meldframe:read` is among the scope words.
 //!
 //! `sub` and the `jti` are held to a length (and the `jti` to visible ASCII); `sub` has no character rule beyond that, so
@@ -82,7 +84,7 @@ pub struct AccessToken {
     client_id: String,
     scopes: Vec<String>,
     tiers: TierSet,
-    jti: String,
+    jti: Option<String>,
     mode: TierMode,
 }
 
@@ -116,9 +118,9 @@ impl AccessToken {
             TierMode::Required => self.tiers.intersect(cap),
         }
     }
-    /// The `jti`: 1 to 255 bytes of visible ASCII.
-    pub fn jti(&self) -> &str {
-        &self.jti
+    /// The `jti` when the token has one: 1 to 255 bytes of visible ASCII.
+    pub fn jti(&self) -> Option<&str> {
+        self.jti.as_deref()
     }
     /// `iat`, in seconds: the grant's `not_before` rule reads it.
     pub fn issued_at(&self) -> u64 {
@@ -156,6 +158,10 @@ pub fn verify_access_token(
     if claims.get("events").is_some() || claims.get("nonce").is_some() {
         return Err(AccessError::NotAnAccessToken);
     }
+    // A confirmation claim binds the token to a key the sender must prove; nothing here checks the proof.
+    if claims.get("cnf").is_some() {
+        return Err(AccessError::SenderConstrained);
+    }
     let subject = match claims.subject() {
         Some(sub) if !sub.is_empty() => sub.to_owned(),
         _ => return Err(AccessError::SubjectMissing),
@@ -166,7 +172,11 @@ pub fn verify_access_token(
         TierMode::Off => Vec::new(),
         TierMode::Required => scope_claim(claims.get("scope")).map_err(AccessError::Scope)?,
     };
-    let jti = jti::read(claims).map_err(AccessError::Jti)?;
+    // A `jti` that is there must be a good id; one that is not there is no refusal (see rule 5 above).
+    let jti = match claims.get("jti") {
+        None => None,
+        Some(_) => Some(jti::read(claims).map_err(AccessError::Jti)?),
+    };
     let tiers = TierSet::from_words(&scopes);
     if rules.mode == TierMode::Required && !tiers.read() {
         return Err(AccessError::TierMissing);
@@ -215,6 +225,8 @@ pub enum AccessError {
     Token(VerifyError),
     /// The token has an `events` or a `nonce` claim: it is a logout token or an ID token.
     NotAnAccessToken,
+    /// The token has a `cnf` claim: it is bound to a key whose proof this resource does not check (RFC 7800).
+    SenderConstrained,
     /// There is no `sub`, or it is empty.
     SubjectMissing,
     /// There is neither `client_id` nor `azp`.
@@ -225,7 +237,7 @@ pub enum AccessError {
     ClientMismatch,
     /// With [`TierMode::Required`], the `scope` is missing or is not a good text.
     Scope(ScopeError),
-    /// The `jti` is missing or is not a good id.
+    /// The `jti` is there and is not a good id.
     Jti(JtiError),
     /// The tier words are required and the token does not name `meldframe:read`.
     TierMissing,
@@ -237,6 +249,7 @@ impl AccessError {
         match self {
             AccessError::Token(e) => e.code(),
             AccessError::NotAnAccessToken => "access_token_wrong_kind",
+            AccessError::SenderConstrained => "access_token_sender_constrained",
             AccessError::SubjectMissing => "access_token_sub_missing",
             AccessError::ClientMissing => "access_token_client_missing",
             AccessError::ClientInvalid => "access_token_client_invalid",

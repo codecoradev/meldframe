@@ -3,7 +3,11 @@
 //! What every call has (ADR-0022, Bounds on every input; Meldframe has no outbound URL an attacker influences, so the
 //! defence is these limits and nothing more):
 //!
-//! - the address is a [`Target`] (a plain address, http on loopback in this build), so nothing else can be called;
+//! - the address is a [`Target`] (a plain address: https with a DNS name, or http on loopback), so nothing else can be
+//!   called;
+//! - an `https` connection is checked every time, with no switch to turn it off: the chain up to a root the system
+//!   trusts (or one the settings added), the name asked for, the dates, TLS 1.2 or later (a failure is [`Cause::Tls`],
+//!   before a byte of the request is sent);
 //! - a time limit on the whole exchange, connection and body included (5 seconds at most), so a provider that answers
 //!   a byte at a time is cut off as one that does not answer;
 //! - no redirect is followed: a `3xx` is an answer of its own and the address it names is never asked;
@@ -16,11 +20,11 @@
 //! What a status means is not decided here: the caller reads [`Reply::status`].
 
 use crate::error::Cause;
-use crate::settings::Settings;
+use crate::settings::{Settings, SettingsError};
 use crate::target::Target;
 use meldframe_oidc::strict_object;
 use reqwest::header::{ACCEPT, ACCEPT_ENCODING, AUTHORIZATION, CONTENT_ENCODING, CONTENT_TYPE};
-use reqwest::{Client, RequestBuilder, redirect};
+use reqwest::{Certificate, Client, RequestBuilder, redirect, tls};
 use serde_json::{Map, Value};
 use std::fmt;
 use std::net::SocketAddr;
@@ -44,8 +48,8 @@ pub(crate) struct Reply {
 }
 
 impl Fetcher {
-    pub(crate) fn new(settings: &Settings) -> Option<Fetcher> {
-        let client = Client::builder()
+    pub(crate) fn new(settings: &Settings) -> Result<Fetcher, SettingsError> {
+        let mut builder = Client::builder()
             .redirect(redirect::Policy::none())
             .timeout(settings.timeout)
             .connect_timeout(settings.timeout)
@@ -56,10 +60,19 @@ impl Fetcher {
             // `localhost` is the one name that is looked up, and it is looked up here, not in the resolver: it can only
             // mean the loopback address (the port is the one of the URL).
             .resolve("localhost", SocketAddr::from(([127, 0, 0, 1], 0)))
-            .user_agent("meldframe-oidc-client")
-            .build()
-            .ok()?;
-        Some(Fetcher {
+            // TLS 1.2 or later; the chain, the name and the dates are checked by the verifier of the TLS stack, and
+            // no method that turns a check off is called anywhere in this crate (`tests/tls.rs` reads the source).
+            .tls_version_min(tls::Version::TLS_1_2)
+            .user_agent("meldframe-oidc-client");
+        for root in &settings.extra_roots {
+            let root = Certificate::from_der(root).map_err(|_| SettingsError::HttpClient)?;
+            builder = builder.tls_certs_merge([root]);
+        }
+        for (host, address) in &settings.pins {
+            builder = builder.resolve(host, SocketAddr::new(*address, 0));
+        }
+        let client = builder.build().map_err(|e| crate::build_failure::of(&e))?;
+        Ok(Fetcher {
             client,
             requests: AtomicU64::new(0),
         })
@@ -175,9 +188,35 @@ fn cause_of(error: reqwest::Error) -> Cause {
         Cause::Timeout
     } else if error.is_redirect() {
         Cause::Redirect
+    } else if is_tls(&error) {
+        Cause::Tls
     } else {
         Cause::Unreachable
     }
+}
+
+/// Whether a `rustls` error is somewhere in the chain of causes: a certificate the client does not accept, or an answer
+/// that is no TLS. The error is wrapped in an `io::Error` (sometimes two) on its way up, and the `source` of an
+/// `io::Error` skips what it holds, so each is asked for it by `get_ref` as well.
+fn is_tls(error: &(dyn std::error::Error + 'static)) -> bool {
+    let mut next: Option<&(dyn std::error::Error + 'static)> = Some(error);
+    while let Some(e) = next {
+        if holds_rustls(e) {
+            return true;
+        }
+        next = e.source();
+    }
+    false
+}
+
+fn holds_rustls(error: &(dyn std::error::Error + 'static)) -> bool {
+    if error.downcast_ref::<rustls::Error>().is_some() {
+        return true;
+    }
+    error
+        .downcast_ref::<std::io::Error>()
+        .and_then(std::io::Error::get_ref)
+        .is_some_and(|inner| holds_rustls(inner))
 }
 
 impl fmt::Debug for Reply {
