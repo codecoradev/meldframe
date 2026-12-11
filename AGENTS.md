@@ -20,7 +20,7 @@ Full contributor rules: `CONTRIBUTING.md`.
 - Branch from `develop` with a prefix (`feat/`, `fix/`, `docs/`, `chore/`); rebase onto `develop`; one logical change per pull request (not one issue: small related issues may share one, a large issue is split into standalone slices, `CONTRIBUTING.md` item 6); squash merge with a clean message.
 - Sign off commits (`git commit -s`). Write repository artifacts in English.
 - Test first for behaviour changes: a failing test at the agreed seam, then the minimal change.
-- Put no AI attribution in commits, pull requests, docs or comments.
+- Follow the message standard (`CONTRIBUTING.md`) in commits, pull requests, docs and comments.
 - Before opening a pull request, run Cora as an agent reviewer on the full diff and put the verdict in the description (`CONTRIBUTING.md`). The CI Cora review also runs on every pull request, but the local agent review stays required. Do not edit a description after opening: it restarts CI.
 - Merge only after the owner approves.
 

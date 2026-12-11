@@ -8,7 +8,7 @@ Status: **draft for owner review** (13 Nov 2026). What E3.3 built of it, and whe
 
 Goals (concept v1, differentiator 2): tokens that are **rendered on the canvas** (not stored as literals), **exported as CSS variables** (and Tailwind), and **imported** from an existing Tailwind config or CSS variables so a real project's design system is the starting point (decision 7).
 
-Concept section 12 records that, in the owner's Wonder session, the agent reported `var(--...)` not rendering on the Wonder canvas and fell back to literals. The screenshot (`20.png`) shows the Variables section collapsed in the right panel and plain numeric fields; it cannot confirm or refute this. Treat it as an owner-reported observation, not a verified fact. The Wonder changelog lists variables, Display P3/OKLCH and Tailwind/CSS/DTCG export (research doc `research-wonder-deep-pricing-mcp-acp-nov-2026`, source marked primary there).
+Concept section 12 records that, in the owner's Wonder session, the agent reported `var(--...)` not rendering on the Wonder canvas and fell back to literals. The screenshot (`20.png`) shows the Variables section collapsed in the right panel and plain numeric fields; it cannot confirm or refute this. Treat it as an owner-reported observation, not a verified fact. The Wonder changelog lists variables, Display P3/OKLCH and Tailwind/CSS/DTCG export (research notes on Wonder pricing, MCP and ACP in the team knowledge rooms, source marked primary there).
 
 Non-goals now: component tokens, theming per component variant, token animation, Figma variable sync, a token marketplace, runtime theming API for the exported site beyond CSS variables.
 
@@ -275,7 +275,7 @@ Re-import: matches by name path within the collection; updates values, adds new 
 
 ### 8.4 Corpus (also the test input)
 
-shadcn/ui default theme (Tailwind v3 channel style and v4 OKLCH style), Tailwind default theme, the owner's `uteke-cloud` project (dogfood), a config with a plugin and a function value (expected: report skips), a v4 file with `@theme inline` and a `.dark` block.
+shadcn/ui default theme (Tailwind v3 channel style and v4 OKLCH style), Tailwind default theme, the owner's Uteke Cloud project (dogfood), a config with a plugin and a function value (expected: report skips), a v4 file with `@theme inline` and a `.dark` block.
 
 ## 9. Edge cases
 
