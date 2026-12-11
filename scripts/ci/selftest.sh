@@ -50,6 +50,7 @@ paths "Rune with the notes beside it" "main=false rune=true" "frontends/rune/x.r
 docs/epics.md
 AGENTS.md
 docs/rune-parity.md"
+paths "the roadmap only (no test or rule reads it)" "main=false rune=false" "docs/roadmap.md"
 paths "Rune with a doc a test reads" "main=true rune=true" "frontends/rune/x.rs
 docs/error-codes.md"
 paths "Rune with a main crate" "main=true rune=true" "frontends/rune/x.rs
