@@ -27,7 +27,7 @@ pub mod tooltip;
 
 pub use button::{Button, Size, Variant};
 pub use dialog::Dialog;
-pub use field::{Field, FieldSize};
+pub use field::{Commit, Field, FieldSize};
 pub use icon_button::IconButton;
 pub use menu::{Item as MenuItem, Menu, Placement};
 pub use popover::Popover;

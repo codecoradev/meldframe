@@ -102,6 +102,12 @@ fn escape_cancels_and_sends_nothing() {
         text(&rt, &rk("name", &fid(3))).as_deref(),
         Some("Landing page")
     );
+    rest(&mut rt);
+    assert_eq!(
+        focused(&rt).as_deref(),
+        Some(rk("rename", &fid(3)).as_str()),
+        "the field is gone, so the focus is on the Rename button of its row"
+    );
 }
 
 #[test]
@@ -124,6 +130,12 @@ fn an_accepted_title_shows_in_the_row_and_a_refused_one_says_why() {
     assert_eq!(
         text(&rt, &rk("name", &fid(3))).as_deref(),
         Some("Landing v2")
+    );
+    rest(&mut rt);
+    assert_eq!(
+        focused(&rt).as_deref(),
+        Some(rk("rename", &fid(3)).as_str()),
+        "after Return and the answer the focus is on the Rename button of the row"
     );
     // A title the server would refuse is refused before it is sent: the page says so and nothing was asked.
     press(&mut rt, &rk("rename", &fid(1)));
@@ -204,6 +216,11 @@ fn delete_in_the_question_sends_one_delete_and_the_row_goes_with_the_answer() {
     rest(&mut rt);
     assert!(!has(&rt, &rk("row", &fid(3))));
     assert!(has(&rt, &rk("row", &fid(2))));
+    assert_eq!(
+        focused(&rt).as_deref(),
+        Some(keys::CREATE),
+        "the row and its Delete are gone: the focus is on Create file, which stays"
+    );
 }
 
 #[test]

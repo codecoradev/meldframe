@@ -9,9 +9,9 @@ use crate::keys;
 use crate::ui::{Out, Props, Send};
 use meldframe_app::{FileRow, FilesOp};
 use meldframe_ui_rune::bound::{self, Colour, Theme, colour, radius, space};
-use meldframe_ui_rune::controls::{Button, Field, FieldSize, Kit, Size, Variant};
+use meldframe_ui_rune::controls::{Button, Commit, Field, FieldSize, Kit, Size, Variant};
 use meldframe_ui_rune::words::when;
-use rune::{El, TextEdit, col, row, text};
+use rune::{El, TextEdit, Tx, col, row, text};
 use std::rc::Rc;
 
 /// The title of a row as a person reads it: the file title, or the id of a file that has none.
@@ -52,12 +52,13 @@ fn title_field<S: 'static>(
     access: fn(&mut S) -> &mut TextEdit,
 ) -> El {
     let (on_commit, on_cancel, id) = (Rc::clone(send), Rc::clone(send), id.to_owned());
+    let (back, back_cancel) = (id.clone(), id.clone());
     Field::new(keys::TITLE_FIELD, "File title", shown, edit)
         .label_hidden()
         .placeholder("No title")
         .size(FieldSize::Dense)
         .on_edit(access)
-        .on_commit(move |s: &mut S, _tx| {
+        .on_commit_how(move |s: &mut S, tx: &mut Tx, how| {
             let title = Some(access(s).text.clone());
             on_commit(
                 s,
@@ -66,8 +67,16 @@ fn title_field<S: 'static>(
                     title,
                 }),
             );
+            // The field is replaced by the text when the edit ends and the focus would be nowhere: it goes to the Rename button of
+            // this row (keyed by the file, not by its place), once that is on screen. Leaving the field is the person's own move.
+            if how == Commit::Return {
+                tx.focus_when_shown(keys::row("rename", &back), true);
+            }
         })
-        .on_cancel(move |s: &mut S, _tx| on_cancel(s, Out::Op(FilesOp::CancelRename {})))
+        .on_cancel(move |s: &mut S, tx: &mut Tx| {
+            on_cancel(s, Out::Op(FilesOp::CancelRename {}));
+            tx.focus_when_shown(keys::row("rename", &back_cancel), true);
+        })
         .build(k)
 }
 

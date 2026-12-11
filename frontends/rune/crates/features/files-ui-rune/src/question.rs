@@ -3,7 +3,8 @@
 //! It is a modal surface over a scrim that names the file and says that a delete is final and cannot be undone, with two buttons, Delete
 //! and Cancel, and the focus on Cancel, the safe one, when it opens. The focus rules are the kit's: Tab cycles over the dialog's
 //! controls and the page under it takes neither focus nor press, Escape and a press on the scrim ask for the close (`FilesOp::CancelDelete`),
-//! and the focus goes back to the control that had it when the dialog opened (Delete of the row).
+//! and the focus goes back to the control that had it when the dialog opened (Delete of the row); after a confirmed delete, whose row is gone, it
+//! goes to Create file, which stays.
 //!
 //! The question and whether it is still open are the app layer's: this draws what it says and sends the answers.
 
@@ -13,7 +14,7 @@ use meldframe_app::FilesOp;
 use meldframe_ui_rune::bound::space;
 use meldframe_ui_rune::controls::{Button, Dialog, Kit, Size, Variant};
 use meldframe_ui_rune::words::name_of as safe;
-use rune::{El, col, row};
+use rune::{El, Tx, col, row};
 use std::rc::Rc;
 
 fn answer<S: 'static>(
@@ -28,7 +29,15 @@ fn answer<S: 'static>(
     Button::new("button", label)
         .size(Size::Small)
         .variant(variant)
-        .on_press(move |s: &mut S| send(s, Out::Op(op.clone())))
+        .on_press_tx(move |s: &mut S, tx: &mut Tx| {
+            let confirmed = matches!(op, FilesOp::ConfirmDelete {});
+            send(s, Out::Op(op.clone()));
+            // The row, and so the Delete button the dialog would give the focus back to, goes when the answer comes: the focus goes to
+            // the control that stays, once it is on screen. Cancel keeps the kit's own hand-back to the Delete of its row.
+            if confirmed {
+                tx.focus_when_shown(keys::CREATE, true);
+            }
+        })
         .build(k)
         .key(key)
 }

@@ -33,6 +33,14 @@ type Edit = Box<dyn FnOnce(rune_kit::TextInput) -> rune_kit::TextInput>;
 /// Where the edit lives in the shell's state `S`.
 type Access<S> = Rc<dyn for<'a> Fn(&'a mut S) -> &'a mut TextEdit>;
 
+/// How a commit of a field came (see [`Field::on_commit_how`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Commit {
+    /// Return was pressed in the field.
+    Return,
+    /// The field was left.
+    Leave,
+}
 pub struct Field {
     key: &'static str,
     label: String,
@@ -124,7 +132,15 @@ impl Field {
         self
     }
     /// Called when the person presses Return or leaves the field with text in the edit that is not `value`.
-    pub fn on_commit<S: 'static>(mut self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
+    pub fn on_commit<S: 'static>(self, f: impl Fn(&mut S, &mut Tx) + 'static) -> Self {
+        self.on_commit_how(move |s, tx, _| f(s, tx))
+    }
+    /// [`Field::on_commit`] that also says how the commit came: a host that moves the focus after a commit does it for Return, and not
+    /// for leaving the field, where the person has already put the focus somewhere.
+    pub fn on_commit_how<S: 'static>(
+        mut self,
+        f: impl Fn(&mut S, &mut Tx, Commit) + 'static,
+    ) -> Self {
         let (access, value, f) = (self.access::<S>(), self.value.clone(), Rc::new(f));
         let changed = Rc::new(move |s: &mut S| access(s).text != value);
         let (on_return, on_leave, changed_on_return, changed_on_leave) =
@@ -132,12 +148,12 @@ impl Field {
         self.wire.push(Box::new(move |i| {
             i.on_submit(move |s: &mut S, tx: &mut Tx| {
                 if changed_on_return(s) {
-                    on_return(s, tx);
+                    on_return(s, tx, Commit::Return);
                 }
             })
             .on_blur(move |s: &mut S, tx: &mut Tx| {
                 if changed_on_leave(s) {
-                    on_leave(s, tx);
+                    on_leave(s, tx, Commit::Leave);
                 }
             })
         }));
