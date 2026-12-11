@@ -16,10 +16,8 @@ action {"type":"wire","wire":{"kind":"access","answer":{"route":"session","statu
 expect state /access/session/state "signedIn"
 expect state /access/session/name "per_aaaaaaaaaaaaaaaaaaaa"
 expect state /access/session/actor "person:per_aaaaaaaaaaaaaaaaaaaa"
-# The sign-in read arms the background period: grants and approvals are asked once (the fetch is out, so the next ask waits for
-# its answer).
-expect effect access request {"type":"fetchGrants"}
-expect effect access request {"type":"fetchApprovals"}
+# The sign-in read only arms the background period: the lists are read by the clock (`clock::tick`), on the first tick that
+# is past it (a real shell ticks with the wall clock, so at once) or 30 seconds after the sign-in at the latest.
 
 # The Connected agents screen: one grant waits, and what it asked for is the cap it holds; the person starts at Read only.
 action {"type":"access","op":{"type":"show","screen":"agents"}}
@@ -51,6 +49,8 @@ expect state /access/agents/rows/0/lines/2/granted false
 action {"type":"access","op":{"type":"show","screen":"approvals"}}
 expect effect access request {"type":"fetchApprovals"}
 action {"type":"access","op":{"type":"tick","nowMs":1700000000000}}
+expect effect access request {"type":"fetchGrants"}
+action {"type":"wire","wire":{"kind":"access","answer":{"route":"grants","status":200,"body":"{\"grants\":[{\"id\":\"gr_aaaaaaaaaaaaaaaaaaaa\",\"label\":\"Claude\",\"state\":\"pending\",\"cap\":[\"read\",\"change\",\"delete\"],\"createdAt\":1700000000000}]}"}}}
 action {"type":"wire","wire":{"kind":"access","answer":{"route":"approvals","nowMs":1700000000000,"status":200,"body":"{\"approvals\":[{\"id\":\"apr_00000000000000000000000000000001\",\"actor\":\"agent:gr_aaaaaaaaaaaaaaaaaaaa\",\"file\":\"file_dev\",\"kind\":\"remove_node\",\"nodeId\":\"f1\",\"state\":\"pending\",\"createdAt\":1700000000000,\"expiresAt\":1700000900000}]}"}}}
 expect state /access/approvals/rows/0/id "apr_00000000000000000000000000000001"
 expect state /access/approvals/rows/0/can ["approve","deny"]
