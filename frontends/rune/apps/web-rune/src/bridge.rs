@@ -1,7 +1,9 @@
-//! The page's side of the browser I/O bridge for a link someone activated: the app layer's link rule decides first
-//! (`meldframe_app::link_rule`), and a link it lets through goes to the page's own address or to another tab. The words of a call
-//! the browser's I/O did not make are here too. No rule is: the decision is the app layer's, the reading of the link is
-//! `meldframe-text`'s, and the tab is the bridge's (`meldframe-browser-io`).
+//! The page's side of the browser I/O bridge: it opens a link in a tab only after the app layer's rule allows it.
+//!
+//! What holds, and what does not. The app layer's link rule decides first (`meldframe_app::link_rule`), and a link it
+//! lets through goes to the page's own address or to another tab. The words of a call the browser's I/O did not make are
+//! here too. No rule is: the decision is the app layer's, the reading of the link is `meldframe-text`'s, and the tab is
+//! the bridge's (`meldframe-browser-io`).
 
 use meldframe_app::link_rule::{LinkSource, Opening, Refusal, may_open};
 use meldframe_browser_io::IoError;
