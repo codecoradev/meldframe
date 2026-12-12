@@ -123,8 +123,11 @@ impl Server {
         (status, code)
     }
 
+    /// What the server wrote to its standard error besides the access log (one line for each request).
     fn printed(&self) -> String {
-        self.errors.lock().unwrap().join("\n")
+        let lines = self.errors.lock().unwrap();
+        let other = lines.iter().filter(|l| !l.contains("meldframe::access:"));
+        other.cloned().collect::<Vec<_>>().join("\n")
     }
 }
 

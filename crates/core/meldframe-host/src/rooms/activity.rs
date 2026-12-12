@@ -10,7 +10,7 @@
 
 use meldframe_module::RiskTier;
 use meldframe_protocol::Command;
-use std::collections::HashMap;
+use std::collections::{HashMap, VecDeque};
 use std::fmt;
 
 /// What a command did, with a stable name that reads back from a store.
@@ -129,25 +129,59 @@ pub trait ActivityLog {
         seq: u64,
         limit: usize,
     ) -> Result<Vec<ActivityEntry>, ActivityError>;
+
+    /// Drop what the log holds in memory for a room that has been closed. The registry calls it when it
+    /// closes a room (`close` and `close_idle`); a reopened room starts its log again, and its ops stay in the
+    /// store. The default does nothing, for an adapter that keeps its entries somewhere else.
+    fn forget(&mut self, _room: &str) {}
 }
 
-/// A log that keeps everything in memory. For tests and for a room that does not need its activity to
-/// survive a restart.
-#[derive(Debug, Default)]
+/// A log that keeps the newest entries of each room in memory. For tests and for a room that does not need
+/// its activity to survive a restart. It is bounded: a room keeps at most
+/// [`DEFAULT_ROOM_CAP`](Self::DEFAULT_ROOM_CAP) entries (the oldest go first), and the registry makes it
+/// forget a room when the room closes, so the memory it holds does not grow with the ops a server has
+/// ever accepted. The store's op log stays the source of truth and is not capped here.
+#[derive(Debug)]
 pub struct MemoryActivityLog {
-    rooms: HashMap<String, Vec<ActivityEntry>>,
+    rooms: HashMap<String, Kept>,
+    room_cap: usize,
+}
+
+/// One room's entries and the last sequence number written, which the order rule reads even after the
+/// entry itself has been dropped to make room.
+#[derive(Debug, Default)]
+struct Kept {
+    entries: VecDeque<ActivityEntry>,
+    last: Option<u64>,
+}
+
+impl Default for MemoryActivityLog {
+    fn default() -> Self {
+        Self::with_room_cap(Self::DEFAULT_ROOM_CAP)
+    }
 }
 
 impl MemoryActivityLog {
+    /// The entries a room keeps unless a cap is given.
+    pub const DEFAULT_ROOM_CAP: usize = 1_000;
+
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// A log that keeps at most `cap` entries for each room (at least 1).
+    pub fn with_room_cap(cap: usize) -> Self {
+        MemoryActivityLog {
+            rooms: HashMap::new(),
+            room_cap: cap.max(1),
+        }
     }
 }
 
 impl ActivityLog for MemoryActivityLog {
     fn record(&mut self, room: &str, entry: ActivityEntry) -> Result<(), ActivityError> {
-        let log = self.rooms.entry(room.to_string()).or_default();
-        if let Some(last) = log.last().map(|e| e.seq)
+        let kept = self.rooms.entry(room.to_string()).or_default();
+        if let Some(last) = kept.last
             && entry.seq <= last
         {
             return Err(ActivityError::OutOfOrder {
@@ -155,8 +189,16 @@ impl ActivityLog for MemoryActivityLog {
                 last,
             });
         }
-        log.push(entry);
+        kept.last = Some(entry.seq);
+        if kept.entries.len() >= self.room_cap {
+            kept.entries.pop_front();
+        }
+        kept.entries.push_back(entry);
         Ok(())
+    }
+
+    fn forget(&mut self, room: &str) {
+        self.rooms.remove(room);
     }
 
     fn entries_after(
@@ -168,8 +210,9 @@ impl ActivityLog for MemoryActivityLog {
         Ok(self
             .rooms
             .get(room)
-            .map(|l| {
-                l.iter()
+            .map(|k| {
+                k.entries
+                    .iter()
                     .filter(|e| e.seq > seq)
                     .take(limit)
                     .cloned()

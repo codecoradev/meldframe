@@ -40,6 +40,9 @@ pub struct Server {
     pub(crate) open_keys: HashSet<String>,
     /// One entry for every write call, refused or not (see `meldframe_host::calls::CallLog`).
     pub(crate) calls: Box<dyn CallLog>,
+    /// Ops written since this process started (a retried key that wrote nothing is not counted): what the counters
+    /// of `docs/operations.md` call `meldframe_ops_applied_total`.
+    pub(crate) ops_applied: u64,
 }
 
 impl Server {
@@ -107,6 +110,7 @@ impl Server {
             owners: Owners::default(),
             open_keys: HashSet::new(),
             calls,
+            ops_applied: 0,
         }
     }
 
@@ -155,6 +159,21 @@ impl Server {
     pub fn with_workspace_rooms(mut self, limit: usize) -> Self {
         self.rooms = self.rooms.with_workspace_limit(limit);
         self
+    }
+
+    /// Ops written since the process started.
+    pub fn ops_applied(&self) -> u64 {
+        self.ops_applied
+    }
+
+    /// Files open in memory now (at most [`MAX_OPEN_ROOMS`]).
+    pub fn open_room_count(&self) -> usize {
+        self.rooms.len()
+    }
+
+    /// Approvals that wait for a person's answer, in every workspace.
+    pub fn pending_approval_count(&self) -> usize {
+        self.approvals.pending_total()
     }
 
     /// What the server was built with: modules, tools and their tiers.

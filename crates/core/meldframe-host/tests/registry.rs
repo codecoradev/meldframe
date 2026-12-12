@@ -397,3 +397,30 @@ fn a_full_registry_that_closes_idle_rooms_can_open_a_new_file() {
         (2, true, true)
     );
 }
+
+#[test]
+fn closing_a_room_frees_its_activity_entries_and_an_idle_close_does_too() {
+    let (mut reg, _) = registry(4);
+    for file in ["f1", "f2", "f3"] {
+        reg.open("ws_1", file, 0).unwrap();
+        put(&mut reg, file, "a", "k1", "n1").unwrap();
+    }
+    assert!(reg.close("f1"));
+    assert!(
+        reg.activity()
+            .entries_after("f1", 0, 10)
+            .unwrap()
+            .is_empty()
+    );
+    assert_eq!(reg.activity().entries_after("f2", 0, 10).unwrap().len(), 1);
+    // `put` touches at 7: both remaining rooms are idle at 100 with a limit of 50.
+    assert_eq!(reg.close_idle(100, 50), ["f2", "f3"]);
+    for file in ["f2", "f3"] {
+        assert!(
+            reg.activity()
+                .entries_after(file, 0, 10)
+                .unwrap()
+                .is_empty()
+        );
+    }
+}

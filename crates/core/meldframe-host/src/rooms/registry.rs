@@ -167,7 +167,11 @@ impl<S: Store, L: ActivityLog, F: FnMut(&str) -> S> Rooms<S, L, F> {
     /// Close the room of `file` and free its slot. Every accepted op is already in the store, so nothing is
     /// lost. False when the file was not open.
     pub fn close(&mut self, file: &str) -> bool {
-        self.open.remove(file).is_some()
+        let was_open = self.open.remove(file).is_some();
+        if was_open {
+            self.log.forget(file);
+        }
+        was_open
     }
 
     /// Close every room that has been idle for at least `idle_for` clock units at `now`, and return the
@@ -190,6 +194,7 @@ impl<S: Store, L: ActivityLog, F: FnMut(&str) -> S> Rooms<S, L, F> {
         idle.sort();
         for file in &idle {
             self.open.remove(file);
+            self.log.forget(file);
         }
         idle
     }

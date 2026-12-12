@@ -217,3 +217,39 @@ fn the_shutdown_time_is_1_to_120_seconds_and_10_by_default() {
     assert!(parse_limit(&SHUTDOWN_SECS, Some("121")).is_err());
     assert!(parse_limit(&SHUTDOWN_SECS, Some("0")).is_err());
 }
+
+#[test]
+fn the_log_and_the_counters_are_off_the_beaten_path_by_default() {
+    let s = Settings::default();
+    assert_eq!(s.log, meldframe_http_observe::Level::INFO);
+    assert_eq!(s.log_format.as_str(), "text");
+    assert_eq!(s.metrics_listen, None);
+    let line = s.summary();
+    for part in ["log=info", "log_format=text", "metrics=off"] {
+        assert!(line.contains(part), "{part}: {line}");
+    }
+}
+
+#[test]
+fn the_log_variables_are_read_and_a_bad_one_names_itself() {
+    let s = Settings::from_lookup(env(&[
+        ("MELDFRAME_LOG", "debug"),
+        ("MELDFRAME_LOG_FORMAT", "json"),
+        ("MELDFRAME_METRICS_LISTEN", "127.0.0.1:9100"),
+    ]))
+    .unwrap();
+    let line = s.summary();
+    for part in ["log=debug", "log_format=json", "metrics=127.0.0.1:9100"] {
+        assert!(line.contains(part), "{part}: {line}");
+    }
+    for (name, value) in [
+        ("MELDFRAME_LOG", "loud"),
+        ("MELDFRAME_LOG", ""),
+        ("MELDFRAME_LOG_FORMAT", "xml"),
+        ("MELDFRAME_METRICS_LISTEN", "0.0.0.0:9100"),
+        ("MELDFRAME_METRICS_LISTEN", ""),
+    ] {
+        let error = Settings::from_lookup(env(&[(name, value)])).unwrap_err();
+        assert!(error.contains(name), "{name}={value:?}: {error}");
+    }
+}

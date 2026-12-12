@@ -48,7 +48,7 @@ pub const TOOLS: [ToolDef; 6] = [
     },
     ToolDef {
         name: "get_tree",
-        description: "Read the node tree of a file: every node with its id, name, kind, position and size, the actor that last changed it and the sequence number of that change, nested under its parent in sibling order. The result carries seq, the file's current sequence number: pass it as ifSeq to apply_commands so that your edit is refused with conflict if a node it touches changed after this read. A file that does not exist yet reads as seq 0 with no nodes. The result lists under warnings (at most 100) every layer that still has a default name (Frame 3, Text): rename it to a semantic name that says what the layer is; and the layout problems: a fixed auto layout frame whose children overflow it (overflow), a fill under a hug parent or in a frame without layout, which the export keeps at its own size while the canvas may size it from the parent (fill under a hug, code fill_under_hug), a fill that resolves to under 1 px (zero_fill) a frame smaller than its own padding (smaller_than_padding), and, for a grid frame, the tracks and gaps wider than a fixed frame (overflow) and a fill track or child that resolves to under 1 px (zero_fill) as above, a cell that reaches past the last column (grid_cell_outside), a fill track of a frame that hugs that axis, which is sized as hug (fill_track_under_hug), a fill child whose cell covers a hug track, which keeps its own size (fill_under_hug), and a child that spans two or more hug tracks, whose growth a browser may lay out differently (span_over_hug). Frames with hug text are not checked for the size rules (overflow, zero_fill, smaller_than_padding); the grid findings that read only the tracks and cells are still made. Changes nothing.",
+        description: "Read the node tree of a file: its nodes with their id, name, kind, position and size, the actor that last changed it and the sequence number of that change, nested under their parent in sibling order. A call lists a page of the nodes in that order (a node, then its children, then its next sibling): at most limit nodes (default 1000, at most 5000), with total (how many nodes the whole listing holds, down to maxDepth), truncated (true when nodes remain) and next: when next is not null, pass it as after to read the following page. A node whose children were cut by the end of a page lists the ones that fit and says how many it has in childCount; the nodes at the top of a later page carry parentId, the id of the parent that is on an earlier page. A limit outside 1 to 5000, or an after that is not a node of the listing, is refused as invalid; every page carries seq, and the pages are not a snapshot: compare seq between the pages, and if it changed, the file changed meanwhile, so start again without after. The result carries seq, the file's current sequence number: pass it as ifSeq to apply_commands so that your edit is refused with conflict if a node it touches changed after this read. A file that does not exist yet reads as seq 0 with no nodes. The result lists under warnings (at most 100) every layer that still has a default name (Frame 3, Text): rename it to a semantic name that says what the layer is; and the layout problems: a fixed auto layout frame whose children overflow it (overflow), a fill under a hug parent or in a frame without layout, which the export keeps at its own size while the canvas may size it from the parent (fill under a hug, code fill_under_hug), a fill that resolves to under 1 px (zero_fill) a frame smaller than its own padding (smaller_than_padding), and, for a grid frame, the tracks and gaps wider than a fixed frame (overflow) and a fill track or child that resolves to under 1 px (zero_fill) as above, a cell that reaches past the last column (grid_cell_outside), a fill track of a frame that hugs that axis, which is sized as hug (fill_track_under_hug), a fill child whose cell covers a hug track, which keeps its own size (fill_under_hug), and a child that spans two or more hug tracks, whose growth a browser may lay out differently (span_over_hug). Frames with hug text are not checked for the size rules (overflow, zero_fill, smaller_than_padding); the grid findings that read only the tracks and cells are still made. Changes nothing.",
         tier: RiskTier::Read,
         schema: get_tree_schema,
     },
@@ -99,7 +99,11 @@ fn get_tree_schema() -> Value {
     json!({"type": "object", "required": ["file"], "additionalProperties": false, "properties": {
         "file": file(),
         "maxDepth": {"type": "integer", "minimum": 0,
-            "description": "Do not list nodes nested deeper than this (0 lists only the nodes at the top). Default: all."}
+            "description": "Do not list nodes nested deeper than this (0 lists only the nodes at the top). Default: all."},
+        "limit": {"type": "integer", "minimum": 1, "maximum": MAX_TREE_PAGE, "default": TREE_PAGE_DEFAULT,
+            "description": "The most nodes to list: 1 to 5000, default 1000."},
+        "after": {"type": "string", "minLength": 1, "maxLength": 64,
+            "description": "The next value of the previous call: list the nodes that follow this id."}
     }})
 }
 
@@ -130,6 +134,13 @@ fn apply_commands_schema() -> Value {
             "description": "True (the default): write all commands or none. False: write the commands before the first one that fails."}
     }})
 }
+
+/// The most nodes one `get_tree` call lists when it is not given a `limit`.
+pub const TREE_PAGE_DEFAULT: usize = 1_000;
+
+/// The most nodes one `get_tree` call lists. A file holds at most 20,000, so the whole of the largest one is
+/// four calls.
+pub const MAX_TREE_PAGE: usize = 5_000;
 
 /// The most variables one `get_variables` call returns.
 pub const MAX_VARIABLES_PAGE: usize = 200;

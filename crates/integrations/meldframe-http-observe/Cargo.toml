@@ -1,0 +1,31 @@
+[package]
+name = "meldframe-http-observe"
+description = "What an operator sees of the server: one structured log line for each request (no path, query, header or body), and counters on an off-by-default loopback listener."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "bin"
+
+[dependencies]
+# `matched-path`: the router records the template it matched, which is what the log and the counters name.
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "matched-path"] }
+tokio = { version = "1", features = ["rt", "net", "sync", "time"] }
+getrandom = "0.3"
+tracing = "0.1"
+# No `ansi` (no colour codes in a log file), no `env-filter` (it brings a regular expression engine and a directive
+# language that could be told to log a library's text), no `tracing-log` (the `log` crate's lines stay out).
+tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "json", "std"] }
+
+# What the tests use: a current-thread runtime for the log capture (the subscriber of a test is the thread's own), a
+# real listener and a raw client for the metrics endpoint, and `tower` for `oneshot`.
+# Dev-dependencies do not ship and do not count for the layering (decision 44).
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "io-util", "time", "rt-multi-thread"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+serde_json = "1"
+
+[lints]
+workspace = true

@@ -96,6 +96,7 @@ impl Server {
             approvals,
             rooms,
             live,
+            ops_applied,
             ..
         } = self;
         approvals.prune(at);
@@ -151,6 +152,7 @@ impl Server {
             let op = sent.next().expect("one op per admission");
             let accepted = rooms.accept(key, admission, at)?.accepted;
             if accepted.written {
+                *ops_applied += 1;
                 touched.extend(meldframe_host::touches(&op.command));
                 newest = accepted.seq;
                 let stored = StoredOp {

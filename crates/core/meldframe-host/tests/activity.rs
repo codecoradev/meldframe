@@ -290,3 +290,64 @@ fn a_lost_entry_shows_as_a_gap_in_the_sequence_numbers() {
     assert_eq!(seqs, [2]);
     assert_eq!(r.seq(), 2);
 }
+
+fn numbered(seq: u64) -> ActivityEntry {
+    ActivityEntry {
+        seq,
+        actor: "a".into(),
+        kind: ActivityKind::AddNode,
+        node_id: format!("n{seq}"),
+        at: seq,
+        tier: RiskTier::Change,
+    }
+}
+
+#[test]
+fn a_room_keeps_only_its_newest_entries_and_still_refuses_an_old_sequence_number() {
+    let mut log = MemoryActivityLog::with_room_cap(3);
+    for seq in 1..=10 {
+        log.record("r1", numbered(seq)).unwrap();
+    }
+    let kept: Vec<u64> = log
+        .entries_after("r1", 0, usize::MAX)
+        .unwrap()
+        .iter()
+        .map(|e| e.seq)
+        .collect();
+    assert_eq!(kept, [8, 9, 10]);
+    // The order rule reads the last number written, not the entries that are still kept.
+    assert_eq!(
+        log.record("r1", numbered(10)),
+        Err(ActivityError::OutOfOrder { seq: 10, last: 10 })
+    );
+    log.record("r1", numbered(11)).unwrap();
+    // A room's cap is its own: another room keeps what it was given.
+    log.record("r2", numbered(1)).unwrap();
+    assert_eq!(log.entries_after("r2", 0, 10).unwrap().len(), 1);
+}
+
+#[test]
+fn the_default_cap_bounds_a_room_at_a_thousand_entries() {
+    let mut log = MemoryActivityLog::new();
+    for seq in 1..=1_500 {
+        log.record("r1", numbered(seq)).unwrap();
+    }
+    let kept = log.entries_after("r1", 0, usize::MAX).unwrap();
+    assert_eq!(kept.len(), MemoryActivityLog::DEFAULT_ROOM_CAP);
+    assert_eq!(kept.len(), 1_000);
+    assert_eq!(kept.first().map(|e| e.seq), Some(501));
+    assert_eq!(kept.last().map(|e| e.seq), Some(1_500));
+}
+
+#[test]
+fn forgetting_a_room_frees_its_entries_and_leaves_the_others() {
+    let mut log = MemoryActivityLog::new();
+    log.record("r1", numbered(1)).unwrap();
+    log.record("r2", numbered(1)).unwrap();
+    log.forget("r1");
+    assert!(log.entries_after("r1", 0, 10).unwrap().is_empty());
+    assert_eq!(log.entries_after("r2", 0, 10).unwrap().len(), 1);
+    // A room that is opened again starts a log of its own.
+    log.record("r1", numbered(7)).unwrap();
+    assert_eq!(log.entries_after("r1", 0, 10).unwrap().len(), 1);
+}

@@ -17,7 +17,12 @@ shown to them as it lands. Work so that each step is small, safe to repeat, and 
    accept your kind of client, and one refused with `client_too_old` means the client is older than the server
    allows: do not retry either, tell the person.
 2. **Read before you write.** Call `get_tree` on the file. Keep its `seq`: you pass it as `ifSeq` with your next
-   change. Read the full data of the nodes you will change with `get_nodes`. Read the `warnings` too: default layer
+   change. `get_tree` lists a page of the nodes (at most `limit`, default 1000): when `truncated` is true, pass
+   `next` as `after` to read the following page, and use `maxDepth` to see a large file's top first. The pages are not
+   a snapshot: every page carries `seq`, and if it differs from the first page's, the file changed meanwhile, so start
+   again without `after`. The nodes at the
+   top of a later page carry `parentId`. Read the full data of the nodes you will change with `get_nodes`. Read the
+   `warnings` too: default layer
    names and layout problems (`overflow`, `fill_under_hug`, `zero_fill`, `smaller_than_padding`, and for a grid
    `grid_cell_outside`, `fill_track_under_hug` and `span_over_hug`) are yours to fix.
 3. **Change in small, top-down batches.** Call `apply_commands` with one logical step at a time: a section frame, then
