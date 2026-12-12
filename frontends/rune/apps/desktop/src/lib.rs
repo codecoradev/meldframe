@@ -26,6 +26,7 @@ mod feedback;
 pub mod flight;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod headless;
+mod images;
 mod incoming;
 pub mod keys;
 #[cfg(not(target_arch = "wasm32"))]

@@ -1,0 +1,5 @@
+[
+  {"id": "page", "type": "frame", "x": 0, "y": 0, "w": 400, "h": 300, "fill": "#ffffff"},
+  {"id": "good", "type": "rect", "parentId": "page", "x": 20, "y": 20, "w": 100, "h": 100, "fill": "#00cc00", "image": {"assetId": "GOOD_ID", "fit": "cover"}},
+  {"id": "bad", "type": "rect", "parentId": "page", "x": 200, "y": 20, "w": 100, "h": 100, "fill": "#00cc00", "image": {"assetId": "BAD_ID", "fit": "cover"}}
+]

@@ -145,3 +145,66 @@ fn a_text_of_n_lines_is_n_times_the_pinned_line_height_for_any_size() {
         }
     }
 }
+
+#[test]
+fn the_style_the_canvas_draws_with_is_the_one_the_measurer_pins() {
+    // `pinned_style` is the one place the pin is made: the line height it gives is the one `exact` lays a text out with.
+    let m = measurer();
+    for (size, weight) in [(12.0, 400), (16.0, 700), (20.5, 500), (9.0, 900)] {
+        let style = meldframe_text_rune::pinned_style(size, weight);
+        assert_eq!(f64::from(style.line_height), pinned_line(&m, size, weight));
+        assert_eq!((style.size, style.weight), (size as f32, f32::from(weight)));
+        // The second ask is the remembered one and is the same.
+        assert_eq!(meldframe_text_rune::pinned_style(size, weight), style);
+    }
+}
+
+#[test]
+fn a_size_under_a_pixel_is_measured_and_drawn_at_that_size_as_it_was_before_the_canvas_drew_text() {
+    // The measurer's own formula before `pinned_style` existed, written out: Rune's face at the node's size, the line pinned to one
+    // measured `M` rounded up to a whole pixel. The boxes of a file must not change, whatever the size the file holds.
+    let m = measurer();
+    for size in [0.2, 0.5, 0.999, 1.0, 1.5] {
+        let base = rune::TextStyle::new(size as f32, 400.0);
+        let line = rune::text::measure("M", &[], base, None).1.ceil().max(1.0);
+        let (w, h) = rune::text::measure("Hello", &[], base.lh(line), None);
+        let node = text("Hello", size, 400);
+        assert_eq!(
+            m.exact(&node, None),
+            (f64::from(w), f64::from(h)),
+            "size {size}"
+        );
+        let style = meldframe_text_rune::pinned_style(size, 400);
+        assert_eq!(style.size, size as f32, "the canvas draws at the same size");
+        assert_eq!(style.line_height, line);
+    }
+}
+
+#[test]
+fn a_size_that_is_not_a_size_is_given_a_style_and_never_panics() {
+    for size in [f64::NAN, f64::INFINITY, -4.0, 0.0, 1e-300, 1e12] {
+        let style = meldframe_text_rune::pinned_style(size, 400);
+        assert!(
+            style.size > 0.0 && style.size <= MAX_MEASURE as f32,
+            "{size}: {style:?}"
+        );
+        assert!(style.line_height >= 1.0);
+    }
+}
+
+#[test]
+fn the_text_that_is_drawn_has_no_control_but_the_break_and_the_tab_and_is_cut() {
+    use meldframe_text_rune::{MAX_DRAWN_CHARS, drawn_text};
+    assert_eq!(drawn_text("one\ntwo\tthree"), "one\ntwo\tthree");
+    assert_eq!(drawn_text("a\u{0}b\u{7}c\u{9f}d"), "abcd");
+    // What changes how a text reads but is not a control stays: it is the file's text, inside its own element.
+    assert_eq!(drawn_text("a\u{202e}b\u{200b}c"), "a\u{202e}b\u{200b}c");
+    let long = "x".repeat(MAX_DRAWN_CHARS + 50);
+    assert_eq!(drawn_text(&long).chars().count(), MAX_DRAWN_CHARS);
+    // A text with a control in it is measured as the text that is drawn, so the box and the glyphs agree.
+    let m = measurer();
+    assert_eq!(
+        m.measure(&text("ab\u{0}cd", 16.0, 400), None),
+        m.measure(&text("abcd", 16.0, 400), None)
+    );
+}

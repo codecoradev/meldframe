@@ -87,6 +87,18 @@ pub(crate) fn drain(gen_id: u64) -> Vec<Output> {
     with(gen_id, |m| m.link.drain()).unwrap_or_default()
 }
 
+/// Ask for the bytes of the asset `id`: one request of its own on the page's task queue, beside the loop of the link, whose answer is an
+/// `Output::Asset` for the shell. A half that is gone by then takes nothing.
+pub(crate) fn fetch_asset(gen_id: u64, id: String) {
+    let Some(config) = with(gen_id, |m| m.config.clone()) else {
+        return;
+    };
+    spawn_local(async move {
+        let fetched = crate::asset::fetch(&config, &id).await;
+        let _ = with(gen_id, |m| m.link.asset(id, fetched));
+    });
+}
+
 /// The shell dropped the half: the loop closes the socket and ends.
 pub(crate) fn stop(gen_id: u64) {
     let _ = with(gen_id, |m| m.link.stop());
