@@ -1,6 +1,9 @@
 //! The scene a page opens on, and the shell it makes (E8.4.1). Native: the browser build reads the same text with the same
 //! function, so what these check is what the page starts from; `scripts/smoke.mjs` checks the page itself.
 
+mod common;
+
+use common::code_of;
 use meldframe_desktop::headless;
 use meldframe_web_rune::scene::{MAX_BYTES, state_from_scene};
 use serde_json::Value;
@@ -77,17 +80,7 @@ fn a_steps_list_of_the_harness_is_left_unread() {
 // flag the page gave (`?root=bar`) and nothing else, and the page passes that flag from its query and from nothing else. They are
 // wasm-only code and cannot be called natively, so this reads their source (code only, comments and spaces left out): a change that
 // fixes the root to the bar, or picks one another way, fails here. The behaviour of `entry_spec` is `meldframe-desktop`'s
-// `default_root.rs`, and the page itself is `scripts/smoke.mjs`.
-
-fn code_of(path: &str) -> String {
-    let path = format!("{}/{path}", env!("CARGO_MANIFEST_DIR"));
-    let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{path}: {e}"));
-    text.lines()
-        .filter(|l| !l.trim_start().starts_with("//"))
-        .collect::<String>()
-        .split_whitespace()
-        .collect()
-}
+// `default_root.rs`, and the page itself is `scripts/smoke.mjs`. The reader of the code is `tests/common`.
 
 #[test]
 fn both_entry_points_take_the_root_from_entry_spec_and_the_flag() {

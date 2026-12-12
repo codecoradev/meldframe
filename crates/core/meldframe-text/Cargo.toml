@@ -1,6 +1,6 @@
 [package]
 name = "meldframe-text"
-description = "Text that comes from a model, a server or a file, made safe to display and capped (U9): the one set of hidden characters, two profiles (strict for identifiers, display for a node name), the caps and one error type. Portable; no dependency of its own."
+description = "Text that comes from a model, a server or a file, made safe to display and capped (U9): the one set of hidden characters, two profiles (strict for identifiers, display for a node name), the caps and one error type; and the rule for the text of a link. Portable; no dependency of its own."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

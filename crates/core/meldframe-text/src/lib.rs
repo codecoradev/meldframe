@@ -65,9 +65,14 @@
 //!
 //! A host name and a port from outside (the public origin, the addresses of the sign-in) have one reader too,
 //! [`dns_name`] and [`port_number`], which refuse every spelling of an IP address.
+//!
+//! A link from outside has one reader too, the rules of the module `link`: [`check_text`] (what text a link is written in),
+//! [`check_url`] (which address may be opened in another tab) and [`same_origin`] (whether a link is of the page's own
+//! origin). The app layer's link rule (`meldframe-app`, `link_rule`) decides whether a link may be opened on top of them.
 
 mod charset;
 mod host;
+mod link;
 mod number;
 mod plain;
 mod sanitize;
@@ -77,6 +82,7 @@ pub use charset::{
     first_hidden, is_combining_mark, is_control_char, is_hidden_text, mark_run_exceeds,
 };
 pub use host::{dns_name, port_number};
+pub use link::{LinkRefused, MAX_LINK_BYTES, RESERVED, check_text, check_url, same_origin};
 pub use number::canonical_u32;
 pub use plain::{
     AGENT_PREFIX, PERSON_PREFIX, TextError, actor, file_name, is_agent, key, plain, workspace_name,

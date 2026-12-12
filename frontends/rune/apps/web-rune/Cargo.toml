@@ -19,6 +19,7 @@ workspace = true
 [dependencies]
 rune = { workspace = true }
 meldframe-desktop = { path = "../desktop" }
+meldframe-app = { path = "../../../../crates/app/meldframe-app", default-features = false }
 meldframe-browser-io = { path = "../../crates/os/meldframe-browser-io" }
 meldframe-io-core = { path = "../../crates/core/meldframe-io-core" }
 export-ui-rune = { path = "../../crates/features/export-ui-rune" }

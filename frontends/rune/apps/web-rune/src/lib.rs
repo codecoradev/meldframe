@@ -8,7 +8,11 @@
 //! own origin over `meldframe-net-web`, so the same spec drives the desktop window and the browser (`spec`). What is not
 //! here: the layout panels. The pages for a browser or a viewport the build is not for are plain files beside the page,
 //! checked before this crate's wasm is fetched (`web/support.js`, E8.4.3).
+//!
+//! A link someone activated goes through the app layer's link rule before the page moves or a tab opens ([`bridge`]): the bridge
+//! holds the words of the browser's refusals and nothing that decides.
 
+pub mod bridge;
 pub mod export_io;
 #[cfg(target_arch = "wasm32")]
 mod intake;
