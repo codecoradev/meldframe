@@ -34,7 +34,7 @@ pub use config::{
 };
 pub use http::Http;
 pub use load::load;
-pub use meldframe_net_core::{Loaded, Method, NoAnswer, Output, Problem};
+pub use meldframe_net_core::{Fetched, Loaded, Method, NoAnswer, Output, Problem};
 
 use driver::{Input, Out};
 use meldframe_app_model::Effect;
@@ -78,6 +78,13 @@ impl Net {
             effects,
             connection: *connection,
         });
+    }
+
+    /// Ask for the bytes of the asset `id` (`GET /v1/assets/{id}`): the answer comes back as an `Output::Asset`. Each ask is a request
+    /// of its own, so the caller bounds how many are out (`canvas_images_rune::ImageHost` does); an id that is not an asset id is
+    /// answered as failed without a request.
+    pub fn fetch_asset(&self, id: &str) {
+        let _ = self.input.send(Input::Asset(id.to_owned()));
     }
 
     /// Everything queued since the last call, oldest first.

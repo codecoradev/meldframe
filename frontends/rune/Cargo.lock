@@ -570,14 +570,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "canvas-images-rune"
+version = "0.0.0"
+dependencies = [
+ "image",
+ "meldframe-app",
+ "meldframe-protocol",
+ "meldframe-text",
+ "rune",
+ "serde_json",
+]
+
+[[package]]
 name = "canvas-ui-rune"
 version = "0.0.0"
 dependencies = [
+ "canvas-images-rune",
  "meldframe-app",
  "meldframe-camera",
  "meldframe-protocol",
  "meldframe-render",
  "meldframe-text",
+ "meldframe-text-rune",
  "meldframe-ui-rune",
  "png 0.18.1",
  "rune",
@@ -1858,6 +1872,7 @@ version = "0.0.0"
 dependencies = [
  "access-ui-rune",
  "activity-ui-rune",
+ "canvas-images-rune",
  "canvas-ui-rune",
  "command-ui-rune",
  "editor-layout-rune",
@@ -1876,6 +1891,7 @@ dependencies = [
  "meldframe-protocol",
  "meldframe-text",
  "meldframe-ui-rune",
+ "png 0.18.1",
  "properties-ui-rune",
  "rune",
  "serde_json",
@@ -2056,6 +2072,7 @@ version = "0.0.0"
 dependencies = [
  "meldframe-layout",
  "meldframe-protocol",
+ "meldframe-text",
  "rune",
  "serde_json",
 ]

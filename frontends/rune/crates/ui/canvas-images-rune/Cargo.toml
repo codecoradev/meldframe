@@ -1,0 +1,23 @@
+[package]
+name = "canvas-images-rune"
+description = "The images of the Rune canvas: what each asset is right now, and the host half that asks for the bytes of the assets a scene names, reads their headers, decodes them within limits and settles each result for the painter (E8.3.2)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[package.metadata.meldframe]
+kind = "ui"
+
+[lints]
+workspace = true
+
+[dependencies]
+rune = { workspace = true }
+meldframe-app = { path = "../../../../../crates/app/meldframe-app", default-features = false }
+meldframe-protocol = { path = "../../../../../crates/core/meldframe-protocol" }
+meldframe-text = { path = "../../../../../crates/core/meldframe-text" }
+
+[dev-dependencies]
+serde_json = "1"
+# The encoders of the four formats the host decodes: the tests make real files of each (the header readers are checked against them).
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }

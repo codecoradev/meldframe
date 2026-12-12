@@ -1,0 +1,4 @@
+[
+  {"id": "page", "type": "frame", "x": 0, "y": 0, "w": 400, "h": 300, "fill": "#ffffff"},
+  {"id": "box", "type": "rect", "parentId": "page", "x": 10, "y": 100, "w": 50, "h": 50, "fill": "#336699"}
+]

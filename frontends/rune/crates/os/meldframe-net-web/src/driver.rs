@@ -70,6 +70,16 @@ impl WebNet {
         drop(effects);
     }
 
+    /// Ask for the bytes of the asset `id` (`GET /v1/assets/{id}`): the answer comes back as an `Output::Asset`. Each ask is a request
+    /// of its own, beside the loop of the half, so the caller bounds how many are out; outside `wasm32` there is no half and nothing
+    /// comes back.
+    pub fn fetch_asset(&self, id: &str) {
+        #[cfg(target_arch = "wasm32")]
+        crate::machine::fetch_asset(self.gen_id, id.to_owned());
+        #[cfg(not(target_arch = "wasm32"))]
+        let _ = id;
+    }
+
     /// Everything queued since the last call, oldest first.
     pub fn poll(&self) -> Vec<crate::Output> {
         #[cfg(target_arch = "wasm32")]

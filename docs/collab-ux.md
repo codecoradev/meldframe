@@ -80,7 +80,7 @@ Gaps and proposals:
 
 ### 4.2 The agent works for a long time
 
-Facts: a call has `callTimeoutMs` (default 30 s); a batch is up to `maxBatch` (100 default) commands; the agent works as a series of calls (V1: 4 to 7 tool calls, 14 to 66 s per design). Wonder reports generations up to 30 minutes and timeouts leave unknown partial state (research doc `research-wonder-deep-pricing-mcp-acp-nov-2026`, primary sources `[P]` in that doc).
+Facts: a call has `callTimeoutMs` (default 30 s); a batch is up to `maxBatch` (100 default) commands; the agent works as a series of calls (V1: 4 to 7 tool calls, 14 to 66 s per design). Wonder reports generations up to 30 minutes and timeouts leave unknown partial state (research notes on Wonder pricing, MCP and ACP in the team knowledge rooms, primary sources `[P]` in those notes).
 
 What the user sees (proposed):
 - A **live run row** at the top of the activity panel: agent name (session label), a state (`working`, `waiting`, `idle`, `stopped`, `error`), elapsed time, ops applied so far, last batch summary. Built (E5.1) is the lane header, lanes ordered by last activity: the actor's name, Agent or Person, a state of `working` (an op or a touch in the last 10 s), `quiet` (10 to 60 s) or `idle` (60 s and more), and the counts of changes and of batches. The state is derived in the app layer from the front end's clock. Not built: elapsed time, the last-batch summary in the header, and `waiting`, `stopped` and `error`, which need session events (Stop and pause below, N9).
@@ -364,7 +364,7 @@ Web (accessed 13 Nov 2026). The sandbox blocked direct page fetches (`help.figma
 
 - Figma MCP server, `use_figma` writes through the Plugin API: https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts and https://www.figma.com/blog/the-figma-canvas-is-now-open-to-agents/ (snippets only). Claim that agent actions go through version history: third-party directory, **unverified**. No official description of live display of agent edits found: **unverified**.
 - v0 versions and restore: https://action.v0.build/docs/versions and https://community.vercel.com/t/restoring-previous-versions-after-branch-updates-in-v0/31990 (search snippets, third-party mirrors, **unverified**). No per-change accept/reject UI found for v0.
-- Competitor and Wonder facts come from the project memory documents above, which mark their own primary `[P]` and secondary `[S]` sources.
+- Competitor and Wonder facts come from the project notes above, which mark their own primary `[P]` and secondary `[S]` sources.
 
 ## 14. Alignment with architecture decisions (13 and 16 Nov 2026)
 

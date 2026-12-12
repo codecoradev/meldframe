@@ -13,7 +13,8 @@ use meldframe_app_model::state::Connection;
 use meldframe_app_model::wire::Wire;
 use meldframe_app_model::{Action, Effect, OutOp};
 use meldframe_net_core::{
-    Heard, Method, PING_MS, Problem, TICK_MS, call, hear, op_body, ops_path, resubscribe, send_on,
+    Fetched, Heard, Method, PING_MS, Problem, TICK_MS, UNAVAILABLE, asset_path, call, hear,
+    op_body, ops_path, resubscribe, send_on,
 };
 use meldframe_protocol::ClientMsg;
 use std::sync::Arc;
@@ -40,6 +41,8 @@ pub enum Input {
     },
     /// A request of the ops of the current connection got no answer, and the sender ended that connection's epoch.
     PostFailed,
+    /// The canvas wants the bytes of this asset.
+    Asset(String),
     Stop,
 }
 
@@ -63,6 +66,10 @@ impl Out {
 
     pub(crate) fn action(&self, action: Action) {
         self.put(Output::Action(action));
+    }
+
+    fn asset(&self, id: String, fetched: Fetched) {
+        self.put(Output::Asset { id, fetched });
     }
 
     fn problem(&self, problem: Option<Problem>) {
@@ -189,6 +196,7 @@ impl Driver {
             // before the app sends everything again); only a live connection is lost by it, one the app already knows is
             // down is on its way back.
             Input::PostFailed if self.connection == Connection::Live => self.lost(),
+            Input::Asset(id) => self.fetch_asset(id),
             _ => {}
         }
     }
@@ -249,6 +257,19 @@ impl Driver {
                 }
             }
         }
+    }
+
+    /// One request for the bytes of an image, on a thread of its own: the loop of this driver does not wait for it, and nothing it
+    /// does is in the order of the ops.
+    fn fetch_asset(&mut self, id: String) {
+        let (http, out) = (self.http.clone(), self.out.clone());
+        std::thread::spawn(move || {
+            let fetched = match asset_path(&id) {
+                None => Fetched::Failed(UNAVAILABLE),
+                Some(path) => http.get_asset(&path),
+            };
+            out.asset(id, fetched);
+        });
     }
 
     fn subscribe(&mut self, after_seq: u64) {
