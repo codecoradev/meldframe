@@ -50,7 +50,7 @@ const MIRROR_START = `- document:
   - complementary "Left panel":
     - button "File menu"
     - paragraph: Untitled
-    - button "Layers" [pressed]
+    - button "Layers panel" [pressed]
     - heading "Layers" [level=2]
     - list "Layers":
       - listitem:
@@ -97,7 +97,7 @@ const MIRROR_START = `- document:
 // The Tab stops with nothing selected, in order. Undo, Redo and Export variables are disabled and are no stop; the Activity tab is
 // not one either (the tabs are a roving group: the arrows move between them).
 const STOPS_NONE = [
-    'button "File menu"', 'button "Layers"', 'button "Collapse Page"', 'button "Page"', 'button "Pill"', 'button "Collapse Card"', 'button "Card"', 'button "Box"',
+    'button "File menu"', 'button "Layers panel"', 'button "Collapse Page"', 'button "Page"', 'button "Pill"', 'button "Collapse Card"', 'button "Card"', 'button "Box"',
     'button "Right panel"', 'tab "Design"', 'button "Variables"', 'field "Search variables"', 'button "Manage"', 'button "Import variables"',
     'button "Select"', 'button "Frame"', 'button "Rectangle"', 'button "Ellipse"', 'button "Text"', 'button "New frame"',
     'button "Shortcuts"', 'button "Light theme"', 'button "Zoom 100%"',
@@ -175,7 +175,7 @@ try {
     check(ax0.filter((n) => n.role === 'heading' && n.props.level === 2 && n.name === 'Layers').length === 1, 'the Layers panel has its heading, level 2');
     check(ax0.some((n) => n.role === 'StaticText' && n.name === STATUS), 'the status words are text in the tree', STATUS);
     const pressed = Object.fromEntries(ax0.filter((n) => n.role === 'button' && Object.hasOwn(n.props, 'pressed')).map((n) => [n.name, n.props.pressed]));
-    check(pressed.Select === 'true' && pressed.Frame === 'false' && pressed.Layers === 'true' && pressed['Right panel'] === 'true', 'the tool and the card toggles say whether they are pressed', JSON.stringify(pressed));
+    check(pressed.Select === 'true' && pressed.Frame === 'false' && pressed['Layers panel'] === 'true' && pressed['Right panel'] === 'true', 'the tool and the card toggles say whether they are pressed', JSON.stringify(pressed));
     check(named(ax0, 'button', 'Undo')?.props.disabled === true && named(ax0, 'button', 'Redo')?.props.disabled === true && named(ax0, 'button', 'Export variables')?.props.disabled === true, 'Undo, Redo and Export variables are disabled while the app layer would refuse them');
     check(named(ax0, 'tab', 'Design')?.props.selected === true && named(ax0, 'tab', 'Activity batches to review: unknown')?.props.selected === false, 'the Design tab is selected; the Activity tab says its count is not known', JSON.stringify(ax0.filter((n) => n.role === 'tab')));
     check(named(ax0, 'textbox', 'Search variables') !== undefined, 'the one text field is a text box named Search variables');

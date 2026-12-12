@@ -7,10 +7,15 @@
 //   a failed load       the load answers 500: the error page in place of the editor, its roles, the alert, the one button, and the focus.
 import { liveRegions, mirrorItems, named, ringKind, unnamed } from './a11y-lib.mjs';
 
-/** The page is live and the server answers every request under /v1 with `status`; the answers can be changed during the run. */
+/**
+ * The page is live and the server answers every request under /v1 with `status`; the answers can be changed during the run. The one
+ * exception is `GET /v1/session`, the sign-in gate's own question (web/boot.js): a server with no sign-in routes answers 404 to it and the
+ * page then opens the file as before, whatever the file itself is answered, so the states below are the file's and not the gate's (a 500
+ * there is "the server could not be reached", which is a page of its own, before the app starts).
+ */
 const serving = (answer) => async (page) => {
     await page.route('**/v1/**', (r) => {
-        const status = answer.status;
+        const status = new URL(r.request().url()).pathname === '/v1/session' ? 404 : answer.status;
         return r.fulfill({ status, body: '{"error":"unavailable"}', contentType: 'application/json' });
     });
 };

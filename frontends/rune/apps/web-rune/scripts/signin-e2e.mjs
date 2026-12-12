@@ -44,17 +44,22 @@ const file = 'file_dev';
 /** What every document of the context records: the sockets it opens and how each closes, and the policy violations it reports. */
 const recorder = () => {
     const Native = globalThis.WebSocket;
+    const doc = Math.random().toString(36).slice(2);
+    globalThis.__doc = doc;
     globalThis.__ws = [];
+    // The page loads itself again when the person is signed out (the way back to the gate), which takes its own list with it: every
+    // change of a socket is also told to the script, which keeps them by document.
     globalThis.WebSocket = class extends Native {
         constructor(...a) {
             super(...a);
             const rec = { url: String(a[0]), opened: false, close: null };
-            globalThis.__ws.push(rec);
-            this.addEventListener('open', () => (rec.opened = true));
-            this.addEventListener('close', (e) => (rec.close = { code: e.code, reason: e.reason }));
+            const at = globalThis.__ws.push(rec) - 1;
+            const tell = () => globalThis.__socket(doc, at, { ...rec });
+            tell();
+            this.addEventListener('open', () => ((rec.opened = true), tell()));
+            this.addEventListener('close', (e) => ((rec.close = { code: e.code, reason: e.reason }), tell()));
         }
     };
-    const doc = Math.random().toString(36).slice(2);
     document.addEventListener('securitypolicyviolation', (e) =>
         globalThis.__violation({ doc, effectiveDirective: e.effectiveDirective, blockedURI: e.blockedURI, disposition: e.disposition, sourceFile: e.sourceFile, lineNumber: e.lineNumber }),
     );
@@ -106,10 +111,15 @@ async function main() {
 async function run(browser, info, stackLines) {
     const web = info.origin;
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-    const watch = { console: [], errors: [], urls: [], headers: [], bodies: [], failed: [], violations: [], documents: [], boots: [] };
+    const watch = { console: [], errors: [], urls: [], headers: [], bodies: [], failed: [], violations: [], documents: [], boots: [], sockets: new Map() };
     // One list of violations for each document that has booted the app: the page (re)loads on every sign-in and sign-out.
     await context.exposeFunction('__violation', (v) => watch.violations.push({ doc: v.doc, text: describeViolation(v) }));
     await context.exposeFunction('__bootedDoc', (doc) => watch.boots.push(doc));
+    // The sockets of each document, as the page last told them (`recorder`): `watch.sockets.get(doc)[i]`.
+    await context.exposeFunction('__socket', (doc, i, rec) => {
+        if (!watch.sockets.has(doc)) watch.sockets.set(doc, []);
+        watch.sockets.get(doc)[i] = rec;
+    });
     await context.addInitScript(recorder);
     const page = await context.newPage();
     page.on('console', (m) => {
@@ -135,7 +145,7 @@ async function run(browser, info, stackLines) {
         await steps(page, context, info, web, watch, stackLines);
     } catch (e) {
         console.error(`the page said: ${await page.locator('body').innerText().catch(() => '')}`);
-        console.error(`sockets: ${JSON.stringify(await page.evaluate(() => globalThis.__ws).catch(() => null))}`);
+        console.error(`sockets: ${JSON.stringify([...watch.sockets])}`);
         console.error(`tree keys: ${JSON.stringify((await readTree(page).catch(() => ({ elements: [] }))).elements.map((x) => x.key).filter(Boolean))}`);
         throw e;
     }
@@ -234,7 +244,10 @@ async function agentGrant(page, info, web, { tree, has, pressKey, snapshot }) {
 }
 
 async function steps(page, context, info, web, watch, stackLines) {
-    const sockets = () => page.evaluate(() => globalThis.__ws);
+    // The sockets of one document: the one `session` names, the document that booted the app for the sign-in under test.
+    let signedDoc = null;
+    const docOf = () => page.evaluate(() => globalThis.__doc);
+    const sockets = async () => watch.sockets.get(signedDoc ?? (await docOf())) ?? [];
     const live = async () => (await sockets()).filter((s) => /\/v1\/live\//.test(s.url) && s.opened && s.close === null);
     const snapshot = () => page.evaluate((f) => fetch(`/v1/files/${f}`).then((r) => r.json()), file);
     const tree = () => readTree(page);
@@ -263,6 +276,7 @@ async function steps(page, context, info, web, watch, stackLines) {
     // 2. Sign in through the provider and back: the editor opens, on a file the server does not know yet.
     await page.locator('#status a').click();
     await page.waitForFunction(() => globalThis.__booted === true, null, { timeout: 60_000 });
+    signedDoc = await docOf();
     check(new URL(page.url()).pathname === '/' && new URL(page.url()).search === '?live=1&poll=off', 'Sign in goes through the provider and back to the same page and query', page.url());
     const session = await page.evaluate(() => fetch('/v1/session').then((r) => r.json()));
     const sid = (await context.cookies()).find((x) => x.name === 'mf_sid');
@@ -304,52 +318,103 @@ async function steps(page, context, info, web, watch, stackLines) {
     await agentGrant(page, info, web, { tree, has, pressKey, snapshot });
 
     // 7. The provider ends the sign-in by back channel: every socket the cookie opened closes 4401 session_ended.
-    const probe = (kind) => page.evaluate((k) => new WebSocket(`${location.origin.replace('http', 'ws')}${k === 'live' ? '/v1/live/file_dev?after=0' : '/v1/ws'}`) && true, kind);
-    await probe('live');
-    await probe('ws');
-    check(await until(page, async () => (await sockets()).length === 3 && (await sockets()).every((x) => x.opened), 15_000), 'the app\'s live socket and a probe of /v1/live and one of /v1/ws are open with the page\'s cookie');
+    const probe = (kind, on = page) => on.evaluate((k) => new WebSocket(`${location.origin.replace('http', 'ws')}${k === 'live' ? '/v1/live/file_dev?after=0' : '/v1/ws'}`) && true, kind);
+    // The probes are opened from a second page of the same context (the same cookie): the app's page loads itself again as soon as its own
+    // socket is seen to close, and a probe of its own would go with it before its close frame was read.
+    const side1 = await context.newPage();
+    await side1.goto(`${web}/v1/health`);
+    const side1Doc = await side1.evaluate(() => globalThis.__doc);
+    const probes1 = () => watch.sockets.get(side1Doc) ?? [];
+    await probe('live', side1);
+    await probe('ws', side1);
+    check(await until(page, async () => (await sockets()).length === 1 && (await sockets())[0].opened && probes1().length === 2 && probes1().every((x) => x.opened), 15_000), 'the app\'s live socket and, from a second page with the same cookie, a probe of /v1/live and one of /v1/ws are open');
     const dead = (x) => x.close?.code === 4401 && x.close?.reason === 'session_ended';
     const firstCookie = `mf_sid=${sid.value}`;
     const ended = await fetch(`${info.issuer}/end-session?client_id=${info.clientId}`);
     check(ended.status === 200, 'the provider ends the sign-in (its end-session answers 200)', String(ended.status));
-    await until(page, async () => (await sockets()).slice(0, 3).every((x) => x.close !== null), 20_000);
-    check((await sockets()).slice(0, 3).every(dead), 'the back-channel logout closes the app\'s socket and both probes with 4401 session_ended', JSON.stringify((await sockets()).slice(0, 3)));
+    await until(page, async () => [...(await sockets()), ...probes1()].every((x) => x.close !== null), 20_000);
+    check([...(await sockets()), ...probes1()].every(dead), 'the back-channel logout closes the app\'s socket and both probes with 4401 session_ended', JSON.stringify([...(await sockets()), ...probes1()]));
+    await side1.close();
     check((await fetch(`${web}/v1/session`, { headers: { cookie: firstCookie } })).status === 401, 'and the old cookie is a 401 at the server');
-    // KNOWN GAP, asserted as one (a product finding, see the report): the page has no way back to the gate on its own. Nothing asks the
-    // server who is signed in while no screen is open, the socket's refused handshake is a plain 1006 to a browser, so the app only says
-    // it cannot reach the server, keeps the bar of a person and offers no Sign in until the page is loaded again.
-    await until(page, async () => /^Offline|^Reconnecting/.test(textUnder(await tree(), 'banner-connection')), 30_000);
-    gap((await page.locator('#status').count()) === 0 && /^Offline|^Reconnecting/.test(textUnder(await tree(), 'banner-connection')) && (await has('access-bar')), 'after the provider ended the sign-in the page does not show the gate: it stays in the editor with the banner "Offline. Can\'t reach the server." and the bar of a person', textUnder(await tree(), 'banner-connection'));
-    await page.reload();
-    await page.locator('#status a').waitFor({ timeout: 20_000 });
-    check((await page.locator('#status').innerText()).startsWith('Sign in to open your designs'), 'a page loaded again shows the gate');
+    // The page goes back to its gate by itself. The app asked the server who is signed in when its socket was lost (the browser reports a
+    // socket refused for a dead cookie as a plain 1006, so a lost connection is the one moment it can learn the sign-in ended), the server
+    // said 401, and the page loaded itself again: `boot.js` asked for the session, met the 401 and shows the gate, with no editor and
+    // none of the app's sockets, and nothing was pressed or reloaded from here.
+    const onGate = async () => {
+        await page.locator('#status a').waitFor({ timeout: 30_000 });
+        return (await page.locator('#status').innerText()).startsWith('Sign in to open your designs') && (await page.locator('canvas').count()) === 0 && !(await booted());
+    };
+    check(await onGate(), 'after the provider ended the sign-in the page shows the gate by itself (Sign in, no canvas, no app), with no reload from here');
+    // The sockets of the document that is up now (the gate's): `sockets()` is the sign-in under test's, which the page has left.
+    const inGate = async () => watch.sockets.get(await docOf()) ?? [];
+    check((await inGate()).length === 0, 'and the document of the gate holds no socket of the app', JSON.stringify(await inGate()));
 
-    // 8. A second sign-in is a new session that shows the frame the first one made; Sign out, the page's own button, ends it.
+    // 8. A second sign-in is a new session that shows the frame the first one made; Sign out, the page's own button, ends it, and the
+    // page goes back to the gate the same way, and a third sign-in works.
     await page.locator('#status a').click();
     await page.waitForFunction(() => globalThis.__booted === true, null, { timeout: 60_000 });
+    signedDoc = await docOf();
     const again = await until(page, async () => (await context.cookies()).find((x) => x.name === 'mf_sid'), 10_000);
     check(again && again.value !== sid.value, 'a new sign-in is a new session (another cookie)');
     check(await until(page, async () => (await tree()).elements.some((e) => /^name-/.test(e.key ?? '')) && (await has('access-bar')), 30_000), 'the editor shows the frame the first sign-in made (the file is the workspace\'s) and the bar of a person');
     check((await snapshot()).nodes.length === 1, 'and the server\'s file still holds that one frame');
     await until(page, async () => (await live()).length === 1, 20_000);
-    await probe('live');
-    await probe('ws');
-    check(await until(page, async () => (await sockets()).length === 3 && (await sockets()).every((x) => x.opened), 15_000), 'the second session\'s live socket and the two probes are open before Sign out');
+    // The page loads itself again as soon as Sign out is answered, which takes its own sockets with it before their close is seen, so the
+    // two probes are opened from a second page of the same context (the same cookie, and no app that reloads): they are what shows the
+    // server closing the sockets of the ended session.
+    const side = await context.newPage();
+    await side.goto(`${web}/v1/health`);
+    const sideDoc = await side.evaluate(() => globalThis.__doc);
+    const probes = () => watch.sockets.get(sideDoc) ?? [];
+    await probe('live', side);
+    await probe('ws', side);
+    check(await until(page, async () => probes().length === 2 && probes().every((x) => x.opened), 15_000), 'the two probes (a /v1/live and a /v1/ws socket, opened from a second page with the same cookie) are open before Sign out, beside the app\'s own live socket');
     await pressKey('sign-out');
-    await until(page, async () => (await sockets()).slice(0, 3).every((x) => x.close !== null), 20_000);
-    check((await sockets()).slice(0, 3).every(dead), 'Sign out closes the app\'s socket and both probes with 4401 session_ended', JSON.stringify((await sockets()).slice(0, 3)));
+    await until(page, async () => probes().every((x) => x.close !== null), 20_000);
+    check(probes().every(dead), 'Sign out closes both probes with 4401 session_ended', JSON.stringify(probes()));
+    await side.close();
     check(!(await context.cookies()).some((x) => x.name === 'mf_sid') && (await fetch(`${web}/v1/session`, { headers: { cookie: `mf_sid=${again.value}` } })).status === 401, 'the cookie is gone from the browser and the second cookie is a 401 at the server');
-    check(await until(page, async () => !(await has('access-bar')), 10_000), 'and the bar of a person is gone');
-    gap((await page.locator('#status').count()) === 0 && /^Offline|^Reconnecting/.test(textUnder(await tree(), 'banner-connection')), 'but, as after the provider\'s logout, the page does not show the gate: it stays in the editor, Offline', textUnder(await tree(), 'banner-connection'));
+    check(await onGate(), 'and after Sign out the page shows the gate by itself: Sign in, no canvas, no app, so no editor on a dead cookie and no bar of a person');
+    check((await inGate()).length === 0, 'with none of the app\'s sockets in the document of the gate');
+    await page.locator('#status a').click();
+    await page.waitForFunction(() => globalThis.__booted === true, null, { timeout: 60_000 });
+    signedDoc = await docOf();
+    const third = await until(page, async () => (await context.cookies()).find((x) => x.name === 'mf_sid'), 10_000);
+    check(third && third.value !== again.value && third.value !== sid.value, 'a sign-in after Sign out is a third session (another cookie)');
+    check(await until(page, async () => (await live()).length === 1 && (await has('access-bar')), 30_000), 'and the editor opens on it, with its live socket and the bar of a person');
+
+    // 8b. What a sign-out costs is said at the gate. The page's own writes are cut (the connection is lost as far as the app can tell), so an
+    // edit made through the real New frame menu waits in the app and is never sent; then the provider ends the sign-in, the page returns
+    // to its gate, and the gate says in fixed words that one change was not saved (the app left the number in the session storage, one key,
+    // before the page loaded itself again). A page that loads again afterwards says nothing.
+    await page.route('**/tools/apply_commands', (route) => route.abort('connectionrefused'));
+    await pressKey('frame-presets');
+    await pressKey('preset-a4');
+    await new Promise((resolve) => setTimeout(resolve, 1_500)); // the app's request is cut; the edit stays queued
+    check((await snapshot()).nodes.length === 1, 'an edit made while the page cannot write (New frame, A4) never reaches the server, which still holds one frame');
+    const endedAgain = await fetch(`${info.issuer}/end-session?client_id=${info.clientId}`);
+    check(endedAgain.status === 200, 'the provider ends the third sign-in as well');
+    check(await onGate(), 'and the page shows the gate by itself');
+    const GATE_LINE = 'You were signed out. 1 unsent change was not saved.';
+    const gateText = await page.locator('#status').innerText();
+    check(gateText.includes(GATE_LINE), 'with one line in fixed words: one unsent change was not saved', gateText);
+    check((await page.evaluate(() => sessionStorage.getItem('meldframe.unsent'))) === null, 'the count is read once and its key is cleared from the session storage');
+    await page.unroute('**/tools/apply_commands');
     await page.reload();
     await page.locator('#status a').waitFor({ timeout: 20_000 });
-    check(true, 'a page loaded again shows the gate');
+    check(!(await page.locator('#status').innerText()).includes('unsent'), 'a gate loaded again says nothing of it');
+    await page.locator('#status a').click();
+    await page.waitForFunction(() => globalThis.__booted === true, null, { timeout: 60_000 });
+    signedDoc = await docOf();
+    const fourth = await until(page, async () => (await context.cookies()).find((x) => x.name === 'mf_sid'), 10_000);
+    check(fourth && ![sid.value, again.value, third.value].includes(fourth.value), 'a sign-in after it is a fourth session (another cookie) and the editor opens');
+    check(await until(page, async () => (await live()).length === 1 && (await has('access-bar')), 30_000), 'with its live socket and the bar of a person');
 
     // 9. The policy: the server's headers on every document and file of the page, no violation but the known one of Rune's own glue.
     judgePage(watch);
     // 10. No credential anywhere the page, the console or the network could show it.
     const stored = await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, document.documentElement.outerHTML]));
-    const found = judgeCredentials({ secrets: [sid.value, again.value], texts: [...watch.console, ...watch.urls, ...watch.bodies, ...stackLines, stored], headers: watch.headers });
+    const found = judgeCredentials({ secrets: [sid.value, again.value, third.value, fourth.value], texts: [...watch.console, ...watch.urls, ...watch.bodies, ...stackLines, stored], headers: watch.headers });
     check(found.length === 0, 'no cookie value or token in the console, any address, any header the page set, any response, storage, the page or the stack\'s output', found.join('; '));
     check(watch.urls.filter((u) => /\/v1\//.test(u) && !u.startsWith(web)).length === 0, 'every call of the page is to its own origin');
     const failed = unexpectedFailed(watch.failed);

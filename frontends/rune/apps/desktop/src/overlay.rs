@@ -78,6 +78,7 @@ impl State {
         self.text.sync(self.app.state());
         self.panels.saw(self.app.state(), &events);
         self.toast_saw(&events);
+        self.signed_out_saw(&events);
         if !self.batching {
             self.panels.sync(self.app.state());
         }

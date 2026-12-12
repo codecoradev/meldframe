@@ -63,8 +63,8 @@ test('judgeCredentials finds a cookie value, a token and an Authorization header
 });
 
 test('unexpectedFailed lets through the refusals the page asks for and no other', () => {
-    assert.deepEqual(unexpectedFailed(['401 /v1/session', '401 /v1/grants', '401 /v1/approvals', '404 /v1/files/file_dev']), []);
-    assert.deepEqual(unexpectedFailed(['500 /v1/session', '404 /v1/session', '404 /app_bg.wasm', '403 /mcp', '401 /v1/files/file_dev']), ['500 /v1/session', '404 /v1/session', '404 /app_bg.wasm', '403 /mcp', '401 /v1/files/file_dev']);
+    assert.deepEqual(unexpectedFailed(['401 /v1/session', '401 /v1/grants', '401 /v1/approvals', '401 /v1/files/file_dev/batches', '401 /v1/files/file_dev/checkpoints', '404 /v1/files/file_dev']), []);
+    assert.deepEqual(unexpectedFailed(['500 /v1/session', '404 /v1/session', '404 /app_bg.wasm', '403 /mcp', '401 /v1/files/file_dev', '500 /v1/files/file_dev/batches', '401 /v1/files/other/batches']), ['500 /v1/session', '404 /v1/session', '404 /app_bg.wasm', '403 /mcp', '401 /v1/files/file_dev', '500 /v1/files/file_dev/batches', '401 /v1/files/other/batches']);
 });
 
 test('pkce gives a verifier and its S256 challenge', () => {

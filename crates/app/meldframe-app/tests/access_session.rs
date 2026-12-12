@@ -14,7 +14,7 @@ mod common;
 use access_common::*;
 use common::Loopback;
 use meldframe_app::{
-    AccessAnswer, AccessOp, AccessRequest, AccessScreen, Event, GrantAction, SessionState,
+    AccessAnswer, AccessOp, AccessRequest, AccessScreen, Action, Event, GrantAction, SessionState,
 };
 use serde_json::json;
 
@@ -348,4 +348,48 @@ fn an_access_action_is_answered_while_the_connection_is_halted() {
         l.app.state().access.session,
         SessionState::SignedIn { .. }
     ));
+}
+
+#[test]
+fn a_connection_lost_while_signed_in_asks_who_is_signed_in() {
+    // The provider can end a sign-in with nothing the page sees but a socket that is refused: a lost connection is the one moment the
+    // app has to ask the server again whether the person is still signed in, and a 401 then ends the session.
+    let mut l = Loopback::live();
+    sign_in(&mut l);
+    let fx = l.send(Action::Disconnected {});
+    assert!(asks(&fx, AccessRequest::FetchSession {}));
+    session(&mut l, 401, "");
+    assert_eq!(l.app.state().access.session, SessionState::SignedOut {});
+    // a server that answers it still holds the session: the person stays signed in
+    let mut l = Loopback::live();
+    sign_in(&mut l);
+    l.send(Action::Disconnected {});
+    session(&mut l, 200, &session_body());
+    assert!(matches!(
+        l.app.state().access.session,
+        SessionState::SignedIn { .. }
+    ));
+}
+
+#[test]
+fn every_lost_attempt_asks_again_and_nobody_else_is_asked_about() {
+    let mut l = Loopback::live();
+    sign_in(&mut l);
+    l.send(Action::Disconnected {});
+    // the backoff is over, the attempt fails: the same question again
+    l.send(Action::Reconnect { now_ms: 1_000 });
+    assert!(asks(
+        &l.send(Action::Disconnected {}),
+        AccessRequest::FetchSession {}
+    ));
+    // a page nobody is signed in on (not asked, signed out, a server that has no sign-in) asks nothing of a lost connection
+    let mut unknown = Loopback::live();
+    assert!(requests(&unknown.send(Action::Disconnected {})).is_empty());
+    let mut out = Loopback::live();
+    sign_in(&mut out);
+    session(&mut out, 401, "");
+    assert!(requests(&out.send(Action::Disconnected {})).is_empty());
+    let mut none = Loopback::live();
+    session(&mut none, 404, "");
+    assert!(requests(&none.send(Action::Disconnected {})).is_empty());
 }

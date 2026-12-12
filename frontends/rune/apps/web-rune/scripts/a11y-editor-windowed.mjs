@@ -28,7 +28,7 @@ export async function windowedSection({ open, check, gap }) {
     gap(counts === 0, 'the mirror does not say how long the list is or where a row sits (no aria-setsize or aria-posinset on the list or its items)', `${counts} elements have one`);
 
     // The Tab walk: the File menu and the toggle of the card, the page row (its disclosure and its button), then the rows below it, front one first.
-    const head = ['button "File menu"', 'button "Layers"', 'button "Collapse Page"', 'button "Page"'];
+    const head = ['button "File menu"', 'button "Layers panel"', 'button "Collapse Page"', 'button "Page"'];
     const stops = [];
     for (let i = 0; i < STEPS + head.length; i += 1) {
         const before = await t.stopId();

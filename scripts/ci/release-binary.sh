@@ -82,8 +82,11 @@ pass "the binary holds no DevTokens symbol and no token list error text (a build
 # may sign in, so every start below names one.
 port=$(awk 'BEGIN { srand(); print 20000 + int(rand() * 30000) }')
 origin="http://127.0.0.1:$port"
+# Every use is in the background, where a function runs in a subshell of its own: `exec` makes the server that subshell, so `$!` is the
+# server's pid and the trap's `kill` reaches it. Without it `$!` is the subshell's and the server it started outlived the script (and,
+# after a failed check, kept the port), because `kill` of a subshell does not reach its child.
 oidc() {
-  env -i MELDFRAME_LISTEN="127.0.0.1:$port" MELDFRAME_PUBLIC_ORIGIN="$origin" MELDFRAME_OIDC_ISSUER="http://127.0.0.1:9" \
+  exec env -i MELDFRAME_LISTEN="127.0.0.1:$port" MELDFRAME_PUBLIC_ORIGIN="$origin" MELDFRAME_OIDC_ISSUER="http://127.0.0.1:9" \
     MELDFRAME_OIDC_CLIENT_ID=meldframe-web MELDFRAME_OIDC_CLIENT_SECRET=release-binary-check-secret-0123456789 \
     MELDFRAME_ASSETS_DIR="$assets" "$@"
 }
